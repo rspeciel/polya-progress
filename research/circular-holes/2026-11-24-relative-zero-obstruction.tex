@@ -1,0 +1,1034 @@
+% Created: 2026-11-24
+% Edited: 2026-11-24, 2026-12-10
+% Consolidation of the research investigations of 24 November 2026.
+% Standalone LaTeX source. No external figures or bibliography files.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\IfFileExists{rsfs10.tfm}{\usepackage{mathrsfs}}{\let\mathscr\mathcal}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{Ran}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Nlt}{N_{<}}
+\newcommand{\Nle}{N_{\le}}
+\newcommand{\Sone}{\mathfrak S_1}
+\newcommand{\Stwo}{\mathfrak S_2}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\area}{a_\Omega}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sqminus}{\operatorname{sq}_{-}}
+\title{Planar Dirichlet P\'olya: global operator identities,\protect\\ relative determinant counterexamples, and open reductions}
+\author{}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+
+\section*{Provenance and evidence at intake}
+The following text, from its abstract through its bibliography, is the supplied
+manuscript \path{polya_research_note.tex}, with its mathematical content and
+original section numbers retained. The SHA-256 digest of the original is
+\begin{center}\small\texttt{02349108726755d11093a67e0f3798c7}\texttt{162dedfbf53a251ea882b80b18f4df14}.\end{center}
+The eccentric test refers to the boundary transport construction. There is no accompanying computational certificate. The sign-line script belongs to the separate sign-line investigation.
+
+
+The claims below are the submitter's except in this paragraph and the
+integration record following the bibliography. In particular the return's
+closing discussion of a Gaussian determinant together with a projection
+defect predates the simultaneous real sign-line return. The finite
+two-input obstruction and the boundary reciprocity received the checks
+specified below. The remaining operator propositions are preserved as
+supplied arguments pending independent proof review.
+
+\begin{abstract}
+We consolidate three investigations of the planar Dirichlet P\'olya conjecture. First, the finite relative zero budget proposed for coupled annular determinants is disproved analytically, even for the full conformal factor of an eccentric circular annulus; genuine poles also occur under arbitrarily small eccentric perturbations. Second, the Bergman compression of plane-wave multiplication gives an exact Fredholm determinant with the sharp area coefficient. A complete holomorphic frame converts the physical eigenvalue count into the number of negative squares of a kernel, but a weighted Cauchy--Riemann example shows that the determinant alone cannot control this count. Third, we derive a skew-symmetric factorization, an operator Riccati equation with an exact area determinant, and a canonical Hankel representation of the inverse Dirichlet Laplacian. An abstract counterexample excludes a sharp inequality based only on the determinant, skew-symmetry, positive defects and Weyl asymptotics. The projection-valued defect of the Euclidean problem is not captured by that example. We also record reciprocal boundary spectral pairing and injectivity of holomorphic observation on real Dirichlet eigenspaces. The full P\'olya conjecture is not proved.
+\end{abstract}
+\tableofcontents
+
+\section{Objective and status of the reduction}
+
+Let $H=-\Delta_D$ be the Friedrichs Dirichlet Laplacian of a nonempty bounded open set $\Omega\subset\R^2$, and count eigenvalues with multiplicity. We seek
+\begin{equation}\label{eq:polya}
+ |\Omega|\lambda_j(\Omega)\geq 4\pi j\quad(j\geq1),
+ \qquad\text{equivalently}\qquad
+ \Nle(\Omega,E)\leq \frac{E|\Omega|}{4\pi}.
+\end{equation}
+The strict counting function is $\Nlt(\Omega,E)=\#\{j:\lambda_j<E\}$; an estimate for it at regular energies implies the inclusive estimate by decreasing regular energies to an endpoint. Throughout the operator constructions below we may assume a bounded smooth domain, with arbitrary finite connectivity. The disk and concentric annulus cases are known \cite{disk,annuli}. Tang and Wang's preprint \cite{tw} establishes the inequality for simply connected domains according to its stated theorem. The present work is a research note, not a proof of the general conjecture.
+
+\begin{proposition}[Circular reduction]\label{prop:circular}
+It suffices to prove \eqref{eq:polya} for domains
+\[
+ \D\setminus\bigcup_{j=1}^m\overline{B(c_j,\rho_j)},
+\]
+where the closed disks are pairwise disjoint and compactly contained in $\D$. No uniform bound on the number or geometry of the holes is imposed.
+\end{proposition}
+\begin{proof}
+A strict violation at a fixed rank persists on a smooth inner approximation $G\Subset\Omega$, by Dirichlet form-domain exhaustion and convergence of the areas. Enclose $G$ in a disk. In its open complement of $\overline G$, pack finitely many disjoint closed disks leaving arbitrarily small uncovered area. Such packings follow, for example, by successive square subdivisions and insertion of slightly shrunken inscribed disks, removing a fixed positive fraction of the residual area at each stage. The circular domains so obtained contain $G$ and their areas converge to $|G|$, since $\partial G$ has area zero. Domain monotonicity preserves the violation for sufficiently accurate packing, and scaling makes the outer disk the unit disk.
+\end{proof}
+
+The preceding handoff \cite{handoff} developed a coupled angular determinant and a global Hardy-space alternative. Sections~\ref{sec:finite}--\ref{sec:limit} address its first proposed tests. The remaining sections give independent, global reformulations. They separate the area identity from the still missing sharp comparison with the physical counting function.
+
+\section{Finite block determinants and their relative version}\label{sec:finite}
+
+Let $F:A_{a,b}\to\Omega$ be a conformal map of an annulus, set $t=\log|z|$, $I=(\alpha,\beta)=(\log a,\log b)$, $D_\vartheta=-i\partial_\vartheta$, and put
+\[
+ g(t,\vartheta)=kzF'(z),\quad k^2=E,\quad G=M_g,
+ \qquad d\sigma=\frac{d\vartheta}{2\pi}.
+\]
+The pulled-back equation is
+\[
+ (-\partial_t^2+D_\vartheta^2-|g|^2)u=0.
+\]
+Holomorphicity gives $G'=D_\vartheta G-GD_\vartheta$. Its first-order factorization is
+\begin{equation}\label{eq:first}
+ \frac{d}{dt}\begin{pmatrix}u\\p\end{pmatrix}=
+ \begin{pmatrix}D_\vartheta&G^*\\-G&-D_\vartheta\end{pmatrix}
+ \begin{pmatrix}u\\p\end{pmatrix},\qquad
+ p=(u_t-D_\vartheta u)/\bar g.
+\end{equation}
+This includes solutions singular in the hole; it is not asserted to give a bounded evolution on the full angular $L^2$ space.
+
+\subsection{The supplied finite estimate}
+For constant Hermitian matrices $A\in\C^{n\times n}$, $B\in\C^{m\times m}$ and continuous $G:I\to\C^{m\times n}$, consider
+\begin{equation}\label{eq:block}
+ \begin{pmatrix}X_\zeta\\Y_\zeta\end{pmatrix}'=
+ \begin{pmatrix}\zeta I+A&G^*\\-G&-\zeta I-B\end{pmatrix}
+ \begin{pmatrix}X_\zeta\\Y_\zeta\end{pmatrix},
+ \qquad X_\zeta(\alpha)=I,\quad Y_\zeta(\alpha)=0.
+\end{equation}
+Set $c=\min\spec A+\min\spec B$ and
+\[
+ d(\zeta)=e^{-(\beta-\alpha)(n\zeta+\Tr A)}\det X_\zeta(\beta).
+\]
+The finite block result from \cite{handoff} is
+\begin{align}
+ |d(\zeta)|&\leq1\quad(\Rea\zeta\geq-c/2),\label{eq:schur}\\
+ \lim_{R\to+\infty}R(1-d(R))&=\frac12\int_I\Tr(G^*G)\dd t,\label{eq:coeff}\\
+ \sum_{\substack{d(\eta)=0\\\Rea\eta>-c/2}}(2\Rea\eta+c)&\leq\frac12\int_I\Tr(G^*G)\dd t.\label{eq:absolute}
+\end{align}
+For completeness, the Hermitian part of the generator is block diagonal with blocks $\Rea\zeta I+A$ and $-\Rea\zeta I-B$. On the indicated half-plane its top $n$ eigenvalues are those of the first block; the induced $n$-volume bound and projection to the first block prove \eqref{eq:schur}. For real $R\to\infty$, remove $e^{R(t-\alpha)}$ from both unknowns. The second block is a Volterra convolution with kernel $e^{-(2RI+B)(t-s)}$ of $L^1$ size $O(R^{-1})$. Thus the first normalized block converges uniformly to $e^{(t-\alpha)A}$, and $R$ times the second converges for $t>\alpha$ to $-Ge^{(t-\alpha)A}/2$. Inserting this in the first block, integrating and using cyclicity of trace yields \eqref{eq:coeff}. Divide by any finite collection of half-plane Blaschke factors $(\zeta-\eta)/(\zeta+\bar\eta+c)$, with multiplicity. The quotient remains contractive, and the coefficient at positive infinity gives the corresponding finite sum in \eqref{eq:absolute}. Take the supremum over finite collections.
+
+If $G'=BG-GA$, elimination yields the exact second-order problem
+\begin{equation}\label{eq:robin}
+ -u''+((A+\zeta I)^2-G^*G)u=0,\qquad
+ u'(\alpha)=(A+\zeta I)u(\alpha),\quad u(\beta)=0.
+\end{equation}
+Its nontrivial solutions detect the zeros of $d$. This is a Robin--Dirichlet, not a Dirichlet--Dirichlet, problem.
+
+\subsection{The relative determinant and its proposed budget}
+For a finite Laurent polynomial $g$ with frequency support $J\subset\mathbb Z$, take input orders $0,\ldots,n-1$ and output orders $\{0,\ldots,n-1\}+J$. Let $P_n,Q_n$ denote their angular projections. Set
+\[
+ A_n=\operatorname{diag}(0,\ldots,n-1),\quad
+ B_n=D_\vartheta|_{\ran Q_n},\quad G_n=Q_nM_gP_n.
+\]
+Then $G_n'=B_nG_n-G_nA_n$ and $G_n^*G_n=P_nM_{|g|^2}P_n|_{\ran P_n}$. With
+\[
+ \mathcal B(g)=\frac12\int_I\int_{S^1}|g|^2\dd\sigma\dd t,
+\]
+the absolute coefficient in \eqref{eq:coeff} is $n\mathcal B(g)$. For the full conformal factor, $\mathcal B(g)=E|\Omega|/(4\pi)$ by change of variables. For Laurent approximations the corresponding coefficient converges to this value.
+
+Write $d_n$ for the determinant of this system, $d_0=1$, and $c=\min J$. Deletion of the lowest angular input order and translation by one yield the meromorphic quotient
+\[
+ \mathcal D_n(\zeta)=\frac{d_n(\zeta)}{d_{n-1}(\zeta+1)},\qquad
+ \lim_{R\to\infty}R(1-\mathcal D_n(R))=\mathcal B(g).
+\]
+The proposed relative estimate in the handoff was
+\begin{equation}\label{eq:relative}
+ \sum_{\substack{d_n(\eta)=0\\\Rea\eta>-c/2}}(2\Rea\eta+c)
+ -\sum_{\substack{d_{n-1}(\eta+1)=0\\\Rea\eta>-c/2}}(2\Rea\eta+c)
+ \ \stackrel{?}{\leq}\ \mathcal B(g).
+\end{equation}
+Separate contractivity of numerator and denominator does not control their quotient. The following two tests show that both the ordinary Schur interpretation and the signed budget itself fail.
+
+\section{Two analytic counterexamples in eccentric annuli}\label{sec:counter}
+
+\subsection{Failure of the signed relative zero budget}
+\begin{theorem}\label{thm:relative}
+Inequality \eqref{eq:relative} is false for $n=2$, $c=1$, including for sufficiently long finite Laurent truncations of the conformal factor of an eccentric circular annulus. The corresponding full conformal factor, interpreted through the two-input second-order system \eqref{eq:robin}, also violates the inequality.
+\end{theorem}
+\begin{proof}
+Let $I_L=(-L,0)$, $A_L=\{e^{-L}<|z|<1\}$ and
+\[
+ F_\varepsilon(z)=\frac{z-\varepsilon}{1-\varepsilon z},\qquad
+ h(z)=zF_\varepsilon'(z)=(1-\varepsilon^2)\sum_{j\geq1}j\varepsilon^{j-1}z^j,
+ \qquad\varepsilon=\frac34.
+\]
+The zeroth and first Fourier coefficients of $|h|^2$ on $|z|=1$ are
+\[
+ C_0=\frac{1+\varepsilon^2}{1-\varepsilon^2},\qquad C_1=\frac{2\varepsilon}{1-\varepsilon^2},\qquad \frac{C_1}{C_0}=\frac{24}{25}.
+\]
+Choose $k_L^2=2/(L^2C_0)$ and $g_L=k_Lh$. Let $V_{n,L}=P_nM_{|g_L|^2}P_n|_{\ran P_n}$ for $n=1,2$. Rescale $t=L(x-1)$, $0<x<1$. By continuity of the Fourier coefficients in the radial variable, uniformly in $x$,
+\begin{align}
+ L^2V_{1,L}(L(x-1))&\longrightarrow2,\label{eq:scalar-limit}\\
+ L^2V_{2,L}(L(x-1))&\longrightarrow2\begin{pmatrix}1&24/25\\24/25&1\end{pmatrix}.\label{eq:matrix-limit}
+\end{align}
+In particular the top limiting potential eigenvalue is $98/25$. Also
+\begin{equation}\label{eq:thin-area}
+ L\mathcal B(g_L)\longrightarrow1.
+\end{equation}
+
+\emph{The denominator has no zeros in the relevant half-plane.}
+A zero of $d_1(\zeta+1)$ corresponds to a nontrivial solution of
+\[
+ -u''+(\sigma^2-V_{1,L})u=0,\quad u'(-L)=\sigma u(-L),\quad u(0)=0,\qquad\sigma=\zeta+1.
+\]
+Here $\Rea\sigma>1/2$ when $\Rea\zeta>-1/2$. Integration by parts and taking imaginary parts give
+\[
+ \Ima\sigma\big(2\Rea\sigma\|u\|^2+|u(-L)|^2\big)=0.
+\]
+Thus $\sigma$ is real and positive. But the Neumann--Dirichlet Poincar\'e inequality and \eqref{eq:scalar-limit} imply, for sufficiently small $L$,
+\[
+ \int_{-L}^0|u'|^2\dd t\geq \frac{\pi^2}{4L^2}\|u\|^2,
+ \qquad \|V_{1,L}\|_\infty<\frac{\pi^2}{4L^2}.
+\]
+The integrated equation is impossible for a nonzero $u$. Hence there are no shifted denominator zeros in $\Rea\zeta>-1/2$.
+
+\emph{The numerator exceeds the entire budget.}
+Put $\zeta=s/L$, $A_2=\operatorname{diag}(0,1)$. The rescaled self-adjoint form for \eqref{eq:robin} is, with $u(1)=0$,
+\begin{align*}
+ q_{L,s}[u]={}&\int_0^1\big(|u'|^2+|(sI+LA_2)u|^2
+ -L^2\langle V_{2,L}(L(x-1))u,u\rangle\big)\dd x\\
+ &+\langle(sI+LA_2)u(0),u(0)\rangle.
+\end{align*}
+Test on $u(x)=\cos(\pi x/2)(1,1)^{\mathsf t}/\sqrt2$. By \eqref{eq:matrix-limit},
+\[
+ \lim_{L\to0}\frac{q_{L,s}[u]}{\|u\|^2}=\frac{\pi^2}{4}+s^2+2s-\frac{98}{25}.
+\]
+At $s=11/20$ this is strictly negative. For fixed $L$, the form is positive for sufficiently large positive $\zeta$. Continuity of the lowest eigenvalue gives a real numerator zero $\zeta_L>11/(20L)$, contributing
+\[
+ 2\zeta_L+1>\frac{11}{10L}+1>\mathcal B(g_L)
+\]
+for small $L$, by \eqref{eq:thin-area}. The denominator contributes zero.
+
+Finally, replace $h$ by $h_N=(1-\varepsilon^2)\sum_{j=1}^N j\varepsilon^{j-1}z^j$ and define $k_{L,N}$ using its own zeroth Fourier coefficient. Its zeroth and first coefficients converge to $C_0,C_1$. All strict inequalities have a positive margin. Thus for all sufficiently large fixed $N$, and then sufficiently small $L$, the argument applies to the literal finite block determinant of Section~\ref{sec:finite}. For the full $h$ the finite input second-order problem is the uniform limit of these truncations and the proof above applies directly to it.
+\end{proof}
+
+The mechanism is angular coupling: each scalar channel sees a subcritical mean potential, whereas the coupled system develops a supercritical eigenchannel. Its resonance weight need not be bounded by the incremental area coefficient. This does not contradict the absolute bound \eqref{eq:absolute}, which has twice that coefficient for $n=2$.
+
+\subsection{Failure of pole cancellation at arbitrarily small eccentricity}
+\begin{proposition}\label{prop:poles}
+For sufficiently thin annuli there is an energy at which $d_2(\zeta)/d_1(\zeta+1)$ has a genuine pole in $\Rea\zeta>-1/2$ for arbitrarily small nonzero eccentricity. This holds for the two-term truncation of $g_\varepsilon$ and for the full conformal factor.
+\end{proposition}
+\begin{proof}
+At $\varepsilon=0$, choose $k=k(L)$ so that the lowest scalar Robin--Dirichlet eigenvalue for order $1$ is zero. Such a $k$ exists uniquely by strict monotonicity in $k^2$. The shifted denominator zero is then $\zeta=0$. In the rescaled interval $(0,1)$ the two diagonal blocks are
+\[
+ H_-=-\partial_x^2-L^2k^2e^{2L(x-1)},\qquad H_+=H_-+L^2,
+\]
+with $u(1)=0$ and respective conditions $u'(0)=0$ and $u'(0)=Lu(0)$. If $w_L$ is the normalized ground state of $H_+$, then $H_+w_L=0$ and the forms satisfy
+\[
+ q_+[u]-q_-[u]=L^2\|u\|^2+L|u(0)|^2.
+\]
+Consequently $H_-$ has a negative eigenvalue. The choice of $k$ gives $L^2k^2\to\pi^2/4$: this follows by comparing the Robin ground eigenvalue of $-\partial_x^2+L^2$ with the minimum and maximum of the potential. Both blocks converge in norm resolvent sense to the Neumann--Dirichlet operator $-\partial_x^2-\pi^2/4$, by convergence of the forms on the common domain $\{u\in H^1(0,1):u(1)=0\}$. For small $L$, $H_-$ has exactly one negative eigenvalue $\lambda_-(L)\to0^-$ and its remaining eigenvalues are bounded away from zero. Both normalized ground states converge to $\sqrt2\cos(\pi x/2)$.
+
+The linearized off-diagonal coupling is multiplication by $-\varepsilon f_L$, where
+\[
+ f_L(x)=2L^2k^2e^{3L(x-1)}\longrightarrow\frac{\pi^2}{2}.
+\]
+The same first-order term holds for the full factor and its two-term truncation. The spectral decomposition of $H_-^{-1}$ gives
+\begin{equation}\label{eq:schur-negative}
+ \langle f_Lw_L,H_-^{-1}f_Lw_L\rangle\longrightarrow-\infty:
+\end{equation}
+the ground-state term tends to $-\infty$ and the other terms are uniformly bounded.
+
+Fix sufficiently small $L$. The simple scalar zero continues real analytically to $\zeta(\varepsilon)$, with $\zeta(0)=0$. Simplicity follows from the strictly positive derivative of the scalar form in its positive order parameter, so the implicit function theorem applies. At this shifted denominator zero the upper diagonal block of the numerator has exactly the same scalar zero eigenvalue. The lower block remains invertible. Eliminate the lower block: the upper Schur complement is
+\[
+ H_+(\varepsilon)-W(\varepsilon)^*H_-(\varepsilon)^{-1}W(\varepsilon),
+ \qquad W(\varepsilon)=-\varepsilon f_L+O(\varepsilon^2),
+\]
+where all operators are evaluated at $\zeta(\varepsilon)$. The eigenvalue of this complement bifurcating from zero is
+\[
+ -\varepsilon^2\langle f_Lw_L,H_-^{-1}f_Lw_L\rangle+o(\varepsilon^2)>0
+\]
+by \eqref{eq:schur-negative}. All other eigenvalues stay away from zero. Hence the numerator is nonzero while the denominator vanishes, producing a genuine pole. Continuity places it in the stated half-plane.
+\end{proof}
+
+Proposition~\ref{prop:poles} and Theorem~\ref{thm:relative} are independent: a signed meromorphic zero estimate could in principle survive a pole, but here it does not. Neither statement is a counterexample to the physical P\'olya conjecture.
+
+\section{A limiting self-adjoint replacement}\label{sec:limit}
+
+The finite counterexample does not settle the limit of the relative sum. Let $K_n(s)$, $s\geq0$, have the form
+\[
+ q_{n,s}[u]=\int_I\big(|u'|^2+|(A_n+sI)u|^2-|G_nu|^2\big)\dd t
+ +\langle(A_n+sI)u(\alpha),u(\alpha)\rangle,
+ \quad u(\beta)=0,
+\]
+and write $\mathcal N_n(s)=n_-(K_n(s))$. The notation $n_-$ denotes the strict negative index. For positive $s$ the form is strictly increasing in $s$. Integration by parts in \eqref{eq:robin} shows that a zero in $\Rea\zeta>0$ satisfies
+\[
+ \Ima\zeta\big(2\Rea\zeta\|u\|^2+2\langle A_nu,u\rangle_{L^2}+|u(\alpha)|^2\big)=0.
+\]
+Hence it is real. Positive zeros are the monotone zero crossings of $K_n(s)$, counted with multiplicity (the derivative form is positive definite on each crossing kernel). Thus
+\[
+ \sum_{d_n(\zeta)=0,\ \zeta>0}(2\zeta+1)
+ =2\int_0^\infty\mathcal N_n(s)\dd s+\mathcal N_n(0).
+\]
+If $S_n^+$ denotes the difference of the positive-real numerator and shifted denominator weighted sums, then
+\[
+ S_n^+=2\int_0^\infty\big(\mathcal N_n(s)-\mathcal N_{n-1}(s+1)\big)\dd s
+ +\mathcal N_n(0)-\mathcal N_{n-1}(1).
+\]
+For bounded $g$, the half-angular-space form (all nonnegative angular orders) has compact resolvent: it is a bounded potential perturbation of a form controlling radial derivatives and angular orders, with nonnegative Robin term. Finite angular cutoffs form a core. Galerkin exhaustion gives convergence of the strict negative indices to $\mathcal N_+(s)$, uniformly bounded in $n,s\geq0$ by the free-form comparison with $-\|g\|_\infty^2$; the indices vanish for $s>\|g\|_\infty$. Dominated convergence yields
+\begin{equation}\label{eq:limit}
+ \lim_{n\to\infty}S_n^+=2\int_0^1\mathcal N_+(s)\dd s+\mathcal N_+(0)-\mathcal N_+(1).
+\end{equation}
+For the concentric factor $g=ke^t e^{i\vartheta}$ this is $\sum_{\xi_j>0}(1+2\xi_j)$, where $\xi_j$ are the positive scalar Robin zeros: each zero contributes via the integer translations of its scalar branch. The absolute scalar estimate bounds this by $\mathcal B(g)$. More precisely, if $\ell_j$ are the radial Dirichlet--Dirichlet eigenvalues of $-\partial_t^2-Ee^{2t}$ and $\nu_j=\sqrt{-\ell_j}$ for $\ell_j\leq0$, monotonicity in the Robin parameter shows that $\xi_j>\nu_j$ for each such branch. The physical count is $\sum_{\ell_j\leq0}(1+2\lfloor\nu_j\rfloor)$, and hence is strictly below the scalar budget whenever nonzero.
+
+For a coupled potential the candidate inequality
+\begin{equation}\label{eq:lim-open}
+ 2\int_0^1\mathcal N_+(s)\dd s+\mathcal N_+(0)-\mathcal N_+(1)\ \stackrel{?}{\leq}\ \mathcal B(g)
+\end{equation}
+remains open in this investigation. This uses only positive-real zeros; it is not the full signed half-plane sum. Even \eqref{eq:lim-open} would require a separate comparison with both physical angular signs and the physical Dirichlet conditions.
+
+\section{The global Bergman determinant}\label{sec:bergman}
+
+From now on let $\Omega\subset\C$ be a bounded smooth domain, of arbitrary connectivity, and set
+\[
+ H=-\Delta_D,\qquad A=H^{-1},\qquad \area=\frac{|\Omega|}{4\pi}.
+\]
+Use the unweighted complex Hilbert space $L^2(\Omega)$. Let $D=2\partial_{\bar z}$ with maximal distributional domain, let $P$ be the Bergman projection onto $\HH=A^2(\Omega)=\ker D$, and put $Q=I-P$. Then $D^*=-2\partial_z$ with domain $H^1_0(\Omega)$, and $DD^*=H$. The canonical solution operator
+\[
+ C=D^*A
+\]
+is compact, and
+\begin{equation}\label{eq:canonical}
+ DC=I,\qquad PC=0,\qquad C^*C=A,\qquad CD=Q\quad\text{on }\mathcal D(D).
+\end{equation}
+Indeed, $D^*A^{1/2}$ is an isometry onto $\ran Q$ by polar decomposition, and $C$ is its product with $A^{1/2}$.
+
+Let $B=M_z|_{\HH}$ be the bounded Bergman shift. For $h\in\HH$, $Q(\bar z h)=2Ch$ by the minimal-solution property. Therefore
+\begin{equation}\label{eq:bergman-trace}
+ [B^*,B]=4(C|_{\HH})^*(C|_{\HH}),\qquad
+ \Tr[B^*,B]=\frac{|\Omega|}{\pi},\qquad
+ \Tr_{\HH}(PAP|_{\HH})=\area.
+\end{equation}
+The middle equality is the Bergman self-commutator trace identity of Berger and Shaw \cite[Theorem 7]{bs}; see also \cite[Remark 6]{speciel} for its role in a Dirichlet eigenvalue estimate. In particular, $C|_{\HH}$ is Hilbert--Schmidt.
+
+\subsection{Plane-wave compression}
+For $\xi\in\C$ let $U_\xi=M_{\exp(i\Rea(\bar\xi z))}$ and $T_\xi=PU_\xi|_{\HH}$. Since multiplication by the holomorphic exponential preserves $\HH$,
+\begin{equation}\label{eq:plane-compress}
+ T_\xi=e^{i\xi B^*/2}e^{i\bar\xi B/2}.
+\end{equation}
+In particular it is an invertible contraction. Put $X=i\xi B^*/2$ and $Y=i\bar\xi B/2$. We have $X^*=-Y$ and $T_\xi^*T_\xi=e^{-X}e^{-Y}e^Xe^Y$. The multiplicative commutator determinant formula for bounded operators with trace-class commutator gives
+\[
+ \det(T_\xi^*T_\xi)=\exp(\Tr[X,Y])=\exp(-\area|\xi|^2).
+\]
+This formula is the standard Helton--Howe--Pincus determinant identity \cite{hh,pincus}. All determinants below are ordinary Fredholm determinants of identity plus trace class, unless explicitly finite dimensional.
+
+For $h\in\HH$, $D(U_\xi h)=i\xi U_\xi h$, hence $QU_\xi h=i\xi CU_\xi h$. It follows from \eqref{eq:canonical} that
+\begin{equation}\label{eq:plane-det}
+ \boxed{\det_{\HH}\big(I-EPU_\xi^*AU_\xi|_{\HH}\big)=e^{-\area E},\quad |\xi|^2=E.}
+\end{equation}
+The operator in the determinant is $T_\xi^*T_\xi$, strictly positive and invertible. This is an exact topology-independent identity, not an asymptotic expansion.
+
+\subsection{A complete holomorphic resolvent frame}
+Define, for $w\in\C$,
+\begin{equation}\label{eq:frame}
+ F(w)h=e^{w\bar z/2}e^{-wB^*/2}h,\qquad h\in\HH.
+\end{equation}
+Then $PF(w)=I$, $DF(w)=wF(w)$, and $F(w)=I_{\HH}+wCF(w)$. In fact,
+\begin{equation}\label{eq:quasi}
+ \sigma(C)=\{0\},\qquad F(w)=(I-wC)^{-1}|_{\HH}.
+\end{equation}
+To see this, suppose $u=wCu$, $w\ne0$. Then $Pu=0$ and $Du=wu$. Thus $u=e^{w\bar z/2}h$ for some $h\in\HH$, and $0=Pu=e^{wB^*/2}h$. The exponential is invertible, so $u=0$. Compactness of $C$ proves \eqref{eq:quasi}.
+
+For $w=i\xi$, $F(w)=U_\xi|_{\HH}T_\xi^{-1}$: the holomorphic exponential in $U_\xi$ cancels the corresponding factor in $T_\xi^{-1}$. Consequently
+\begin{equation}\label{eq:gaussian}
+ \boxed{\det(F(w)^*F(w))=e^{\area|w|^2}.}
+\end{equation}
+The two-point version follows by polarization:
+\begin{equation}\label{eq:gaussian-two}
+ \boxed{\det(F(v)^*F(w))=e^{\area\bar v w}.}
+\end{equation}
+Indeed, $F(v)^*F(w)-I=\bar v w(CF(v))^*CF(w)$, and $CF(w)=(I-wC)^{-1}C|_{\HH}$ is Hilbert--Schmidt. The determinant is antiholomorphic in $v$ and holomorphic in $w$, so equality on the diagonal uniquely determines it. The determinant of this frame has the exact Gaussian form of a Bargmann--Fock kernel.
+
+\section{Negative squares and an obstruction from weighted spaces}\label{sec:negative}
+
+Define the operator-valued kernel
+\begin{equation}\label{eq:kernel}
+ \mathcal K_E(v,w)=F(v)^*(I-EA)F(w)
+ =I+(\bar v w-E)(CF(v))^*CF(w).
+\end{equation}
+On $|w|=\sqrt E$, its diagonal is $I$.
+
+\begin{proposition}\label{prop:negative}
+For every $E>0$, the kernel restricted to $|w|=\sqrt E$ has exactly $\Nlt(\Omega,E)$ negative squares.
+\end{proposition}
+\begin{proof}
+The number of negative squares is the supremum of negative indices of Gram matrices from arbitrary finite choices of circle points and Bergman vectors. Each is a compression of the form $I-EA$, so its negative index is at most $\Nlt(\Omega,E)$.
+
+The spans of $F(w)\HH$ over that circle are dense in $L^2(\Omega)$. Indeed, $F(w)\HH=e^{w\bar z/2}\HH$. Orthogonality to all these spaces on the circle, followed by analytic continuation and differentiation, gives orthogonality to $\bar z^n h(z)$ for every $n\geq0$, $h\in\HH$. In particular it gives orthogonality to all polynomials in $z,\bar z$, dense in $L^2(\Omega)$ by Stone--Weierstrass and density of continuous functions on $\overline\Omega$. Approximate a basis of the finite-dimensional negative spectral space of $I-EA$ by finite linear combinations of frame vectors. The negative definiteness of the Gram matrix is stable under these approximations, giving the reverse bound.
+\end{proof}
+
+Thus P\'olya is equivalent to
+\begin{equation}\label{eq:neg-open}
+ \sqminus(\mathcal K_E)\ \stackrel{?}{\leq}\ \frac1{2\pi}\int_0^{2\pi}
+ \log\det\big(F(\sqrt E e^{i\theta})^*F(\sqrt E e^{i\theta})\big)\dd\theta
+ =\area E.
+\end{equation}
+Unlike the angular formulation, neither completeness nor comparison with the physical spectrum is missing. The issue is the sharp negative-square bound itself.
+
+\subsection{The weighted counterexample}
+\begin{proposition}\label{prop:weighted}
+The Gaussian determinant, quasinilpotent canonical inverse, completeness of the frame, positivity on the energy circle, and realization by Cauchy--Riemann differentiation and normal coordinate multiplication do not suffice for \eqref{eq:neg-open}. There are weighted Bergman problems on the unit disk with fixed Gaussian coefficient $1/4$ but arbitrarily many negative squares at any fixed positive energy.
+\end{proposition}
+\begin{proof}
+Work in $L^2(\D,\rho\dd A)$ for a smooth positive radial density $\rho$, and retain $D=2\partial_{\bar z}$. Let $H_\rho=DD_\rho^*$, $C_\rho=D_\rho^*H_\rho^{-1}$, and use the weighted Bergman projection. For each fixed positive smooth density bounded above and below, the canonical identities, compactness and frame arguments remain valid. The Bergman shift weights squared are $m_{n+1}/m_n$, where $m_n=\int_\D |z|^{2n}\rho\dd A$. They converge to one, so the positive self-commutator trace telescopes to one. Hence
+\[
+ \det(F_\rho(v)^*F_\rho(w))=e^{\bar v w/4}.
+\]
+
+However, $D_\rho^*u=-2\rho^{-1}\partial_z(\rho u)$. Take $\rho_M=1$ on $|z|\leq1/2$ and $\rho_M=M$ on $|z|\geq3/4$, with smooth positive interpolation. Let $\chi$ be a smooth compactly supported cutoff on the disk equal to one on $|z|\leq3/4$. For $j=0,\ldots,m-1$ set $u_j=\rho_M^{-1}\chi\bar z^j$. Then
+\[
+ D_{\rho_M}^*u_j=-2\rho_M^{-1}(\partial_z\chi)\bar z^j,
+ \qquad \|D_{\rho_M}^*u_j\|_{\rho_M}^2=\frac4M\int_\D|\partial_z\chi|^2|z|^{2j}\dd A.
+\]
+Uniformly on their $m$-dimensional span, the weighted Rayleigh quotient is $O_m(M^{-1})$: the norm on the inner disk controls the coefficients of the antiholomorphic polynomial, while the derivative is supported in the region of density $M$. By min--max $\lambda_m(H_{\rho_M})\to0$. The argument of Proposition~\ref{prop:negative} remains valid in the weighted norm, so for any fixed $E>0$ the negative-square count tends to infinity, while the determinant budget is $E/4$.
+\end{proof}
+
+The distinction is that the Euclidean differential expressions commute, whereas
+\[
+ [D,D_\rho^*]=-\Delta\log\rho
+\]
+in the weighted interior. Thus a nontrivial curvature term is invisible to the determinant. Even the identity
+\begin{equation}\label{eq:Ccomm}
+ [M_{\bar z},C]=2C^2
+\end{equation}
+remains valid in the weighted problem: both sides take values in the Bergman orthogonal complement (which is invariant under $M_{\bar z}$), and application of $D$ to either side gives $2C$. The missing input must distinguish the flat Euclidean energy from the weighted one.
+
+\section{Chiral boundary operators and exact counting}\label{sec:boundary}
+
+The second Cauchy--Riemann equation supplies additional Euclidean information. Let $E=k^2>0$ be outside the Dirichlet spectrum, let $\Lambda_E$ denote the Dirichlet-to-Neumann map, and orient every boundary component positively with respect to $\Omega$. Define
+\[
+ K_\pm(E)=\Lambda_E\pm i\partial_\tau,
+ \qquad \nu=\nu_x+i\nu_y,
+\]
+where $\tau$ is oriented arclength and $\nu$ is the complex outward unit normal. In this section $K_\pm$ denote boundary operators, not the Hankel operator in Section~\ref{sec:hankel}.
+
+\subsection{Reciprocal pairing}
+\begin{proposition}\label{prop:pair}
+On smooth boundary data,
+\begin{equation}\label{eq:boundary-recip}
+ K_-(E)M_\nu K_+(E)=-E M_\nu.
+\end{equation}
+For the self-adjoint boundary realizations on a smooth finite circular configuration, every nonzero eigenvalue $\kappa$ of $K_+(E)$ is paired with $-E/\kappa$, with the same multiplicity.
+\end{proposition}
+\begin{proof}
+If $u$ solves $(-\Delta-E)u=0$, then $v=Du$ solves the same equation and $\bar Dv=-Eu$, where $\bar D=2\partial_z$. On the boundary,
+\[
+ v=\nu K_+(E)(u|_{\partial\Omega}),\qquad
+ \bar Dv=\bar\nu K_-(E)(v|_{\partial\Omega}).
+\]
+This proves \eqref{eq:boundary-recip}. Let $J$ be complex conjugation and $L_b=M_{\bar\nu}J$, an antiunitary involution. Because $JK_+J=K_-$, the identity reads $L_bK_+L_bK_+=-EI$. Hence $K_+f=\kappa f$ implies $K_+(L_b f)=-(E/\kappa)L_b f$.
+
+For clarity about domains, on finite circular configurations use arclength Fourier series on each component. The Dirichlet-to-Neumann operator differs from $|D_\tau|$, $D_\tau=-i\partial_\tau$, by an operator of order $-1$. This follows from the local harmonic collar model at zero energy (off-diagonal boundary blocks are smoothing), and the order $-1$ resolvent correction at energy $E$. Thus $K_+=|D_\tau|-D_\tau+R_E$ with $R_E$ self-adjoint of order $-1$. Its closure on the domain of the diagonal Fourier operator is self-adjoint and bounded below. Its nonzero eigenfunctions are smooth: projection to the positive-frequency and negative-frequency summands in the eigenvalue equation gives a gain of regularity using $R_E$ and the elliptic half of the Fourier operator. Its essential spectrum is $\{0\}$. This validates the eigenvalue pairing on the nonzero discrete spectrum.
+\end{proof}
+
+\subsection{A form-inertia identity}
+For $\alpha>0$, let $N_\alpha^{<}(E)$ be the strict count of the operator defined by the closure of the nonnegative form
+\[
+ q_\alpha[u]=\int_\Omega |Du|^2\dd A+\alpha\int_{\partial\Omega}|u|^2\dd s,
+ \qquad u\in H^1(\Omega).
+\]
+The form closure is important: the chiral boundary problem need not have form domain $H^1(\Omega)$ itself. To see closability and compact embedding, decompose $u=u_0+\mathcal P_0 f$, with $u_0\in H^1_0(\Omega)$ and $\mathcal P_0$ harmonic extension. The form becomes the sum of the Dirichlet form and the boundary form of $K_+(0)+\alpha$. The latter is positive and controls the boundary $L^2$ norm. The harmonic extension is compact from boundary $L^2$ to interior $L^2$, and the zero-boundary part is compact by Rellich. This decomposition identifies the closure using the completed boundary form domain; uniqueness of the decomposition follows from the zero trace of $u_0$ and the distributional boundary trace of harmonic extension.
+
+At regular $E$, instead use the Helmholtz extension $\mathcal P_E$ and write $u=u_0+\mathcal P_Ef$. The change of coordinates from the zero-energy decomposition is bounded on the form domain: $\mathcal P_E-\mathcal P_0=E(H-E)^{-1}\mathcal P_0$ maps boundary $L^2$ into $H^1_0(\Omega)$. Green's identity gives the diagonal form
+\begin{align*}
+ q_\alpha[u]-E\|u\|^2={}&\int_\Omega(|\nabla u_0|^2-E|u_0|^2)\dd A\\
+ &+\langle(K_+(E)+\alpha)f,f\rangle_{\partial\Omega}.
+\end{align*}
+The equality extends from the smooth core to the completed form domains. Taking negative indices and applying Proposition~\ref{prop:pair} yields
+\begin{equation}\label{eq:boundary-count}
+ \boxed{N_\alpha^{<}(E)=\Nlt(\Omega,E)+\#\{\kappa\in\spec K_+(E):0<\kappa<E/\alpha\}.}
+\end{equation}
+Here and below spectral sums count multiplicities. In particular there is no loss of physical eigenvalues in this comparison.
+
+\subsection{A candidate averaged phase bound}
+Consider the probability measure
+\[
+ d\mu(t)=\frac4\pi\frac{t^2}{(1+t^2)^2}\dd t,\qquad
+ p(x)=\mu((0,x))=\frac2\pi\left(\arctan x-\frac{x}{1+x^2}\right).
+\]
+Integrate \eqref{eq:boundary-count} with $\alpha=kt$. By Tonelli,
+\begin{equation}\label{eq:boundary-avg}
+ \int_0^\infty N_{kt}^{<}(E)\dd\mu(t)
+ =\Nlt(\Omega,E)+\sum_{\kappa>0}p(k/\kappa).
+\end{equation}
+The sum converges: $p(x)=O(x^3)$ near zero, and the unbounded positive eigenvalues of $K_+$ grow linearly. The latter follows from the Fourier model in Proposition~\ref{prop:pair}, with bounded perturbation and finite boundary length. There is no positive sequence tending to zero because the reciprocal negative eigenvalues would violate boundedness from below. The summands can be viewed as unfinished phases.
+
+The candidate inequality
+\begin{equation}\label{eq:boundary-open}
+ \int_0^\infty N_{t\sqrt E}^{<}(E)\frac{4t^2\dd t}{\pi(1+t^2)^2}
+ \ \stackrel{?}{\leq}\ \area E
+\end{equation}
+would imply P\'olya, but is stronger than it. The measure is an exploratory choice associated with a regularized Cayley phase; no area identity currently singles it out. Informal disk and thin-strip diagnostics did not refute it, but no certified numerical evidence is supplied here.
+
+A direct pointwise derivative bound by $\area$ cannot prove \eqref{eq:boundary-open}. On the unit disk one positive boundary branch (angular order $-1$) is
+\[
+ \kappa(E)=\frac{kJ_0(k)}{J_1(k)}.
+\]
+As $k\uparrow j_{0,1}$, the first positive zero of $J_0$, $\kappa\to0^+$ and $\kappa'(E)\to-1/2$. Therefore
+\[
+ \frac{d}{dE}p(k/\kappa(E))\longrightarrow\frac{2}{\pi j_{0,1}}>\frac14.
+\]
+The contribution of this one phase exceeds the area derivative of the unit disk. The other phases are nondecreasing between Dirichlet resonances (on the disk this follows branch by branch from $\Lambda'_E\leq0$). Thus an integrated rather than pointwise comparison would be needed.
+
+\section{A skew-symmetric factorization of the inverse}\label{sec:skew}
+
+Return to the interior notation of Section~\ref{sec:bergman}. Let $J$ be complex conjugation on $L^2(\Omega)$, $T^{\mathsf t}=JT^*J$ the transpose, and define
+\[
+ U=D^*A^{1/2},\qquad T=A^{1/2}D^*A^{1/2}=A^{1/2}U.
+\]
+\begin{proposition}\label{prop:skew}
+The operator $T$ is compact and quasinilpotent, $T^{\mathsf t}=-T$, and
+\begin{equation}\label{eq:defect}
+ R:=A-TT^*=A^{1/2}PA^{1/2}\geq0,
+ \qquad \Tr R=\area.
+\end{equation}
+Moreover $U^*U=I$, $UU^*=Q$, and $A-T^*T=JRJ\geq0$.
+\end{proposition}
+\begin{proof}
+The polar decomposition gives the isometry $U$ onto $\ran Q$, and $C=UA^{1/2}$. The compression $C_2=C|_{\ran Q}$ is unitarily equivalent to $T$ via $U$:
+\[
+ U^*C_2U=A^{1/2}U=T.
+\]
+It is quasinilpotent by \eqref{eq:quasi} (a nonzero spectral point of the compact restriction would be an eigenvalue of $C$). Compactness of $T$ is immediate. Since $A^{1/2}$ commutes with conjugation and maps into $H^1_0$, integration by parts for the bilinear pairing without conjugation gives $T^{\mathsf t}=-T$. The isometry identities give \eqref{eq:defect}, and its trace is \eqref{eq:bergman-trace}. Transposing the defect yields the last assertion.
+\end{proof}
+
+Every nonzero singular value of the compact skew-symmetric $T$ has even multiplicity: the antilinear operator $TJ$ squares to $-TT^*$ and preserves its positive eigenspaces after identifying the squared singular-value operator with $TT^*$. On each such eigenspace it gives an antilinear structure squaring to minus the identity after normalization. Equivalently, $QAQ|_{\ran Q}$ has even multiplicities, since $U^*QAQU=T^*T$.
+
+One can also express the pairing directly in terms of $C$. Write $\bar C=JCJ=-DA$, using the reality of $A$. By $D^*AD=Q$ on $\mathcal D(D)$ (from \eqref{eq:canonical}),
+\[
+ C\bar C=-D^*ADA=-QA.
+\]
+Thus $(CJ)^2=-QAQ$ on $\ran Q$, and the restriction of $CJ$ supplies the same quaternionic structure on each positive eigenspace. The use of the unweighted conjugate Cauchy--Riemann operator here is essential.
+
+\section{The operator Riccati equation and exact area determinant}\label{sec:riccati}
+
+For $E>0$, consider
+\begin{equation}\label{eq:riccati}
+ L=I+ER+ET(I-L^{-1})T^*.
+\end{equation}
+\begin{theorem}\label{thm:riccati}
+Equation \eqref{eq:riccati} has a positive solution $L=L(E)\geq I$ with $L-I\in\Sone$ satisfying
+\begin{equation}\label{eq:ric-det}
+ \boxed{\log\det L(E)=\area E.}
+\end{equation}
+It is the limit of monotone iteration from $I$. With $X=\sqrt E\,TL^{-1}$, one has $r(X)<1$ and the spectral factorization
+\begin{equation}\label{eq:spectral-factor}
+ I+EA-\sqrt E(\zeta T+\bar\zeta T^*)=(I-\zeta X)L(I-\bar\zeta X^*),
+ \qquad |\zeta|=1.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $L_0=I$ and iterate \eqref{eq:riccati}. The sequence is increasing by operator monotonicity of $I-L^{-1}$ on positive invertible operators. Since $0\leq I-L^{-1}\leq L-I$ for $L\geq I$,
+\[
+ 0\leq L_n-I\leq E\sum_{j=0}^{n-1}E^jT^jR(T^*)^j.
+\]
+Quasinilpotence implies convergence of the infinite upper-bound series in trace norm. Monotone convergence of positive operators under a trace-class upper bound gives trace-norm convergence of $L_n-I$. Passing to the limit gives the solution.
+
+Write $Z_0=L-I$. With $X=\sqrt E\,TL^{-1}$, the equation gives
+\[
+ Z_0=ER+X(Z_0+Z_0^2)X^*,\qquad L+XLX^*=I+EA.
+\]
+If $X^*f=\eta f$, $|\eta|\geq1$, taking the first identity on $f$ implies $Z_0 f=0$. Then $T^*f=(\eta/\sqrt E)f$, contradicting quasinilpotence. Compactness of $X$ now gives $r(X)<1$. Expanding the second identity and using $XL=\sqrt E\,T$ proves \eqref{eq:spectral-factor}.
+
+For the determinant, use the block decomposition of $C$ with respect to $\HH\oplus\ran Q$,
+\[
+ C=\begin{pmatrix}0&0\\C_1&C_2\end{pmatrix},\qquad
+ F(w)=\begin{pmatrix}I\\w(I-wC_2)^{-1}C_1\end{pmatrix}.
+\]
+The isometry $U:L^2\to\ran Q$ satisfies $U^*C_2U=T$ and $U^*C_1C_1^*U=R$. Applying $\det(I+VW)=\det(I+WV)$ to \eqref{eq:gaussian} gives, for $w=\sqrt E\,\zeta$, $|\zeta|=1$,
+\begin{equation}\label{eq:relative-gauss}
+ \det\left[(I-wT)^{-1}(I+EA-wT-\bar wT^*)(I-\bar wT^*)^{-1}\right]=e^{\area E}.
+\end{equation}
+In fact the bracket equals $I+E(I-wT)^{-1}R(I-\bar wT^*)^{-1}$. By polarization the same identity holds with independent variables $z,w$ in place of $w,\bar w$, replacing $E$ by $zw$ throughout.
+
+Insert \eqref{eq:spectral-factor} and set
+\[
+ G(\zeta)=(I-\sqrt E\,\zeta T)^{-1}(I-\zeta X).
+\]
+This is holomorphic and invertible on a neighborhood of the closed unit disk, and $G(0)=I$. Also $G-I$ is trace class since $\sqrt E\,T-X=\sqrt E\,T(I-L^{-1})$ is trace class. Equation \eqref{eq:relative-gauss} becomes $\det(G(\zeta)LG(\zeta)^*)=e^{\area E}$ on the unit circle. Multiplicativity and the harmonic mean-value property for $\log|\det G|$ give \eqref{eq:ric-det}.
+\end{proof}
+
+\subsection{An exact Lyapunov reformulation}
+Put
+\[
+ S=I-L^{-1},\qquad Y=\sqrt E\,L^{-1/2}TL^{-1/2}.
+\]
+Then $0\leq S<I$ and $Y$ is similar to $X$, hence stable. Congruence in the Riccati equation gives
+\[
+ L^{-1/2}(I-EA)L^{-1/2}=2L^{-1}-I-YY^*=I-2S-YY^*.
+\]
+Consequently
+\begin{equation}\label{eq:ric-count}
+ \boxed{\Nlt(\Omega,E)=n_-(I-2S-YY^*).}
+\end{equation}
+
+Differentiating \eqref{eq:riccati} yields
+\[
+ L'=\frac{L-I}{E}+XL'X^*.
+\]
+Here differentiation can be justified as follows. The linearization in $L$ is $B\mapsto B-XBX^*$, invertible on trace class by $r(X)<1$. The monotone-iteration solution varies continuously in trace norm with $E$ locally: the iteration upper-bound series is locally trace-norm summable; alternatively use the stable solution's uniqueness locally and monotone comparison as below. For completeness, if $L_1,L_2\geq I$ solve \eqref{eq:riccati}, their difference satisfies $L_1-L_2=X_1(L_1-L_2)X_2^*$, where both $X_i$ are stable by the proof above, hence they coincide by iteration. The implicit-function branch near $L(E)$ is stable by norm continuity, and its difference from the monotone solution at a neighboring energy satisfies the same identity (the latter is stable by the construction). Thus it coincides with the monotone solution, establishing differentiability without a separate continuity assumption.
+
+For $Z=EL^{-1/2}L'L^{-1/2}$, the differentiated equation becomes
+\begin{equation}\label{eq:lyapunov}
+ Z=S+YZY^*,\qquad Z=\sum_{j=0}^\infty Y^jS(Y^*)^j,\qquad \Tr Z=\area E,
+\end{equation}
+where the last identity follows by differentiating \eqref{eq:ric-det}. P\'olya is therefore equivalent to the inequality
+\begin{equation}\label{eq:ric-open}
+ \boxed{n_-(I-2S-YY^*)\ \stackrel{?}{\leq}\ \sum_{j=0}^\infty\Tr\big(Y^jS(Y^*)^j\big).}
+\end{equation}
+This reduction has the exact physical count and area coefficient. The next section shows that the abstract ingredients used so far do not suffice.
+
+\section{An abstract counterexample with skew-symmetry and Weyl density}\label{sec:abstract}
+
+\begin{theorem}\label{thm:abstract}
+There exist compact $A\geq0$ and $T$ on a Hilbert space with conjugation, satisfying
+\[
+ JAJ=A,\quad T^{\mathsf t}=-T,\quad \sigma(T)=\{0\},\quad
+ A-TT^*\geq0,\quad A-T^*T\geq0,
+\]
+and the full relative Gaussian identity
+\begin{equation}\label{eq:abstract-det}
+ \det[(I-zT)^{-1}(I-zT-wT^*+zwA)(I-wT^*)^{-1}]=e^{2zw}
+\end{equation}
+for every $z,w\in\C$. They satisfy $\Tr(A-TT^*)=2$ and the Weyl law $n_-(I-EA)\sim 2E$ as $E\to\infty$, but $n_-(I-EA)>2E$ for some $E$. In particular the abstract version of \eqref{eq:ric-open} fails.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: a weighted shift.} Work first on $\ell^2(\mathbb N)$ with the usual conjugation. Let $T_0e_n=t_ne_{n+1}$, $A_0e_n=a_ne_n$. Put
+\[
+ x=1-e^{-1},\qquad y=\frac1{e-1},\qquad
+ a_1=x,\quad a_2=y,\quad t_1^2=y-e^{-1}.
+\]
+Both $x$ and $y$ exceed $1/2$. Define the entire function
+\[
+ f(s)=e\int_0^1 e^{st}(1-e^{t-1})\dd t=\sum_{j=0}^\infty p_js^j
+ =e\frac{e^s-1-xs}{s(s+1)}.
+\]
+The apparent singularities are removable. Every $p_j$ is positive and $p_0=1$. Define
+\[
+ t_{2+j}^2=\frac{p_{j+1}}{p_j}\quad(j\geq0),\qquad a_n=t_{n-1}^2\quad(n\geq3).
+\]
+Writing $m_j=\int_0^1t^j(1-e^{t-1})\dd t$, we have $p_j=em_j/j!$. Hence $t_{2+j}^2=m_{j+1}/((j+1)m_j)\to0$. Both operators are compact; the shift is quasinilpotent because its weights tend to zero (or by approximating its tail by arbitrarily small norm and using triangularity). The forward defect is exactly
+\begin{equation}\label{eq:shift-defect}
+ A_0-T_0T_0^*=\operatorname{diag}(x,e^{-1},0,\ldots),\qquad \Tr(A_0-T_0T_0^*)=1.
+\end{equation}
+The reverse defect $A_0-T_0^*T_0$ is also nonnegative. Indeed $a_1\geq t_1^2$ and $a_2\geq t_2^2=p_1=e/2-1$. The remaining assertion is that the tail weights decrease. Put $\rho(t)=1-e^{t-1}$. Integration by parts gives
+\[
+ \frac{p_{j+1}}{p_j}=\frac{\int_0^1 t^j\int_t^1\rho(s)\dd s\dd t}{\int_0^1t^j\rho(t)\dd t}.
+\]
+The ratio $\int_t^1\rho(s)\dd s/\rho(t)=(1-t)/(1-e^{t-1})-1$ is decreasing. Increasing $j$ shifts the probability measure proportional to $t^j\rho(t)\dd t$ towards larger $t$ in stochastic order; hence these ratios decrease. The reverse defect has trace one, by telescoping and $t_n\to0$.
+
+\emph{Step 2: the determinant.} Let $A_{0,n}$ and $T_{0,n}$ denote the finite compressions. The tridiagonal determinant
+\[
+ d_n(s)=\det(I-zT_{0,n}-wT_{0,n}^*+zw A_{0,n}),\qquad s=zw,
+\]
+satisfies $d_0=1$, $d_1=1+xs$ and
+\[
+ d_n=(1+sa_n)d_{n-1}-st_{n-1}^2d_{n-2}.
+\]
+Since $xy=e^{-1}$, one has $d_2-d_1=e^{-1}s(s+1)$, while for $n\geq3$,
+\[
+ d_n-d_{n-1}=st_{n-1}^2(d_{n-1}-d_{n-2}).
+\]
+It follows that
+\[
+ \lim_{n\to\infty}d_n(s)=1+xs+e^{-1}s(s+1)f(s)=e^s.
+\]
+The finite determinant equals the relative determinant because the two triangular factors have determinant one. In the forward truncations $A_{0,n}-T_{0,n}T_{0,n}^*$ is exactly the finite compression of the rank-two defect \eqref{eq:shift-defect}. Operator norm convergence of the shifts and locally uniform resolvent convergence then imply trace-norm convergence of the relative pencils minus identity. Thus
+\begin{equation}\label{eq:shift-gauss}
+ \det[(I-zT_0)^{-1}(I-zT_0-wT_0^*+zwA_0)(I-wT_0^*)^{-1}]=e^{zw}.
+\end{equation}
+
+\emph{Step 3: skew-symmetry.} On two copies set $A=A_0\oplus A_0$, $T=T_0\oplus(-T_0^{\mathsf t})$ and choose $J(u,v)=(\bar v,\bar u)$. This gives $T^{\mathsf t}=-T$ relative to $J$ and $JAJ=A$. Both defect positivities hold and their traces are two. The second summand has the same finite determinants (transpose and change $(z,w)$ to $(-z,-w)$); trace-norm convergence of the reversed defects also holds, since their diagonal tails are summable and the extra last entry in a truncation is at most $t_n^2\to0$. Hence the relative determinants multiply to \eqref{eq:abstract-det}.
+
+Choose $E$ so that $\max(1/x,1/y)<E<2$, a nonempty interval. Then $EA$ has at least four eigenvalues greater than one, and
+\[
+ n_-(I-EA)\geq4>2E.
+\]
+The correct Weyl law also holds: $m_{j+1}/m_j\to1$, as the probability measures proportional to $t^j\rho(t)\dd t$ concentrate at $1$. Therefore $a_n\sim1/n$ on each copy and $n_-(I-EA)\sim2E$. Finally the construction and determinant computation of Theorem~\ref{thm:riccati} apply verbatim using the abstract identity \eqref{eq:abstract-det} in place of \eqref{eq:relative-gauss}. They give $\log\det L=2E$, so the same violation transfers to \eqref{eq:ric-open}.
+\end{proof}
+
+This example is not a planar Dirichlet inverse. It shows that the full two-variable Gaussian identity, compact quasinilpotence, complex skew-symmetry, both defect positivities, and the correct leading Weyl density are insufficient, even jointly. The geometric structure of the defect is the crucial additional feature left out of the construction.
+
+\section{The projection-valued defect and a canonical Hankel representation}\label{sec:hankel}
+
+The physical factorization in Proposition~\ref{prop:skew} satisfies the stronger identity
+\begin{equation}\label{eq:projection-defect}
+ A^{-1/2}(A-TT^*)A^{-1/2}=P,
+\end{equation}
+where the left side is initially understood as a quadratic form on the domain of $A^{-1/2}$ and extends to the orthogonal projection $P$. In the abstract example, the normalized forward defect on the second coordinate of the first summand is $e^{-1}/y=1-e^{-1}\in(0,1)$, so it is not a projection. Thus Theorem~\ref{thm:abstract} does not rule out an estimate that incorporates \eqref{eq:projection-defect}.
+
+\subsection{The anticommuting antilinear Hankel operator}
+Let
+\[
+ K=A^{1/2}J,\qquad U=D^*A^{1/2}.
+\]
+Here $K$ is compact antilinear self-adjoint, with $K^2=A$. We use the usual adjoint of antilinear maps, characterized by the conjugated Hilbert-space pairing. From $T^{\mathsf t}=-T$ and $JAJ=A$ we obtain
+\begin{equation}\label{eq:hankel-intertwine}
+ \boxed{KU=-U^*K.}
+\end{equation}
+Indeed $A^{1/2}U=-JU^*A^{1/2}J$, and conjugation on both sides gives the equivalent relation $A^{1/2}JU=-U^*A^{1/2}J$.
+
+\begin{proposition}[Purity of the isometry]\label{prop:pure}
+The isometry $U$ is pure. In particular there is a canonical orthogonal decomposition
+\begin{equation}\label{eq:wold}
+ L^2(\Omega)=\bigoplus_{j=0}^\infty U^j\HH,\qquad \HH=A^2(\Omega).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\mathscr M=\bigcap_{j\geq0}U^jL^2(\Omega)$ be the unitary part in the Wold decomposition of $U$, and let $\mathscr M^\perp$ be the unilateral-shift part. For $f\in\mathscr M$ write $f=U^nf_n$, with $\|f_n\|=\|f\|$. By \eqref{eq:hankel-intertwine},
+\[
+ Kf=(-1)^n(U^*)^nKf_n.
+\]
+On the shift part $(U^*)^n$ tends strongly to zero, uniformly on compact subsets. The projected set of $Kf_n$ is relatively compact because $K$ is compact. Projecting the preceding identity onto the shift part and letting $n\to\infty$ gives $Kf\in\mathscr M$. Antilinear self-adjointness implies that $\mathscr M$ reduces $K$, hence reduces $A=K^2$ and $A^{1/2}$. On $\mathscr M$, where $U$ is unitary, \eqref{eq:hankel-intertwine} also gives $KU^*=-UK$, so $AU=UA$. Therefore $T=A^{1/2}U$ is normal on $\mathscr M$. But it is quasinilpotent and injective. Its restriction to $\mathscr M$ must be zero, which forces $\mathscr M=\{0\}$. The Wold decomposition and $\ker U^*=\HH$ now give \eqref{eq:wold}.
+\end{proof}
+
+For $m\geq0$ define the antilinear coefficient
+\[
+ K_m=P(U^*)^mK|_{\HH}.
+\]
+Equation \eqref{eq:hankel-intertwine} implies
+\[
+ P(U^*)^iKU^j|_{\HH}=(-1)^jK_{i+j}.
+\]
+Thus, relative to \eqref{eq:wold}, the compact antilinear operator $K$ is block Hankel up to column signs:
+\begin{equation}\label{eq:hankel}
+ K\simeq\begin{pmatrix}
+ K_0&-K_1&K_2&-K_3&\cdots\\
+ K_1&-K_2&K_3&-K_4&\cdots\\
+ K_2&-K_3&K_4&-K_5&\cdots\\
+ K_3&-K_4&K_5&-K_6&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\ddots
+ \end{pmatrix}.
+\end{equation}
+The matrix acts on the orthogonal sum of copies of the Bergman space, not on an angular Fourier decomposition. Its singular values are precisely $s_n(K)=\lambda_n(\Omega)^{-1/2}$, since $K^*K=A$. Parseval in \eqref{eq:wold}, followed by \eqref{eq:bergman-trace}, gives
+\begin{equation}\label{eq:hankel-budget}
+ \sum_{m\geq0}\|K_m\|_{\mathrm{HS}}^2=\|KP\|_{\mathrm{HS}}^2=\Tr(PAP)=\area.
+\end{equation}
+The conjecture is now equivalent to the sharp singular-value inequality
+\begin{equation}\label{eq:hankel-open}
+ \boxed{n\,s_n(K)^2\ \stackrel{?}{\leq}\ \sum_{m=0}^\infty\|K_m\|_{\mathrm{HS}}^2.}
+\end{equation}
+It is false for general compact antilinear Hankel matrices of the signed form \eqref{eq:hankel}: in a scalar example take only $K_{2r}$ nonzero, equal to conjugation times a nonzero real number. The resulting matrix has $2r+1$ equal nonzero singular values, while the coefficient budget counts only one. This example does not have the Gaussian determinant identity of Section~\ref{sec:riccati}. Whether that identity together with the isometric Hankel structure suffices is not settled here.
+
+\subsection{An infinite hierarchy of compressions}
+Set $A_n=(U^*)^nAU^n$ for $n\geq0$. The intertwining relation gives
+\[
+ A-U^*AU=K(I-UU^*)K=KPK\geq0.
+\]
+It follows that $A_0\geq A_1\geq\cdots\geq0$. Also $\|A_n\|\to0$: purity gives $(U^*)^n\to0$ strongly, so compactness of $A^{1/2}$ implies $\|(U^*)^nA^{1/2}\|\to0$. The trace differences are finite and equal to explicit tails of the coefficient budget:
+\begin{equation}\label{eq:tails}
+ \boxed{\Tr(A_n-A_{n+1})=\|PKU^n\|_{\mathrm{HS}}^2
+ =\sum_{m\geq n}\|K_m\|_{\mathrm{HS}}^2.}
+\end{equation}
+Indeed $A_n-A_{n+1}=(U^*)^nKPKU^n$, and the matrix row of $PKU^n$ in \eqref{eq:wold} consists, up to signs, of $K_n,K_{n+1},\ldots$.
+
+Moreover $A_n=(KU^n)^*(KU^n)$, and $(KU^n)^*=(-1)^n KU^n$. Thus for odd $n$ each positive eigenvalue of $A_n$ has even multiplicity, by the same antilinear pairing as in Section~\ref{sec:skew}. This gives a sequence of nested spectral comparisons with alternating multiplicity constraints and exactly known trace losses. No sharp counting estimate has yet been extracted from this hierarchy.
+
+\section{Holomorphic observation and the topology of the holes}\label{sec:rellich}
+
+There is a separate spectral-detection fact that may be relevant to a global boundary-holonomy construction. It concerns holomorphic observation of volume eigenfunctions, not an assertion of completeness for a particular boundary walk.
+
+\begin{proposition}\label{prop:observation}
+Let $\Omega$ be a bounded connected smooth planar domain with finitely many boundary components. If a real Dirichlet eigenfunction $u$ satisfies $Pu=0$, then $u=0$. On a complex Dirichlet eigenspace the combined holomorphic and antiholomorphic projections $(P,JPJ)$ are injective.
+\end{proposition}
+\begin{proof}
+Write $-\Delta u=Eu$, $u|_{\partial\Omega}=0$, $E>0$. Since $u$ is real and $Pu=0$, it is orthogonal to every real harmonic function $v$ having a single-valued harmonic conjugate. Green's identity gives
+\begin{equation}\label{eq:obs}
+ \int_{\partial\Omega}v\,\partial_\nu u\dd s=0
+\end{equation}
+for all smooth such $v$.
+
+Let $\Gamma_1,\ldots,\Gamma_m$ be the inner boundary components and let $\omega_j$ denote their harmonic measures, equal to one on $\Gamma_j$ and zero on the other components. A smooth real harmonic $v$ has a single-valued conjugate if and only if its periods vanish, i.e.
+\[
+ \int_{\Gamma_j}\partial_\nu v\dd s=0\quad(1\leq j\leq m).
+\]
+These conditions are equivalent by Green's identity to $\int_{\partial\Omega}v\,\partial_\nu\omega_j\dd s=0$ for every $j$. Since every smooth real boundary datum has a smooth harmonic extension, \eqref{eq:obs} implies by finite-dimensional annihilator duality that
+\[
+ \partial_\nu u=\sum_{j=1}^m c_j\partial_\nu\omega_j=\partial_\nu w,
+ \qquad w=\sum_{j=1}^m c_j\omega_j.
+\]
+The harmonic function $w$ is constant on each component. The Dirichlet Rellich identity for $u$ gives
+\[
+ \int_{\partial\Omega}(x\cdot\nu)|\partial_\nu u|^2\dd s=2E\int_\Omega |u|^2\dd A.
+\]
+For harmonic $w$ the two-dimensional Rellich identity has zero interior term, and its tangential derivative on the boundary vanishes, hence
+\[
+ \int_{\partial\Omega}(x\cdot\nu)|\partial_\nu w|^2\dd s=0.
+\]
+Comparison yields $u=0$. If a complex eigenfunction lies in both projection kernels, its real and imaginary parts lie in $\ker P$ and are real eigenfunctions at the same energy, so both vanish.
+\end{proof}
+
+This removes an apparent period obstruction for full holomorphic/antiholomorphic observation. For real eigenfunctions no additional harmonic-measure directions are required. For complex spectral residues one must retain the combined observation unless one proves a stronger injectivity statement. This result alone supplies neither a boundary phase lift nor an area identity for it.
+
+\section{Other routes and the remaining problem}\label{sec:status}
+
+\subsection{Boundary holonomy, Hardy spaces, and surgery}
+The original handoff \cite{handoff} records several geometric approaches. We recall them here to distinguish them from the global identities above.
+
+The simply connected boundary transport of \cite{tw} uses the unilateral shift $Se_n=e_{n+1}$ on $\ell^2(\mathbb N_0)$ and an ODE along a positively oriented boundary curve $\gamma$, with generator
+\[
+ \frac{ik}{2}(\gamma' S^*+\overline{\gamma'}S).
+\]
+The resulting holonomy is unitary. The target lift for a general domain is $E|\Omega|/2$ in radians; after division by $2\pi$ it equals $\area E$. The hoped-for global construction would combine an exact signed lift with a full-rank physical resonance observation. On an annulus ordinary Herglotz waves give only the $J_m$ directions, whereas solutions singular in the hole supply independent $Y_m$ directions. Adding multipoles in the holes recovers trace density but does not by itself supply a suitable Hilbert-space norm and trace identity. Likewise independent signed boundary holonomies on the inner and outer circles may yield incompatible spectral accumulation at the identity. Proposition~\ref{prop:observation} resolves a volume observation issue but does not directly resolve these holonomy issues.
+
+A full Hardy trace space has aggregate positivity
+\[
+ \int_{\partial\Omega}(-i\partial_\tau f)\bar f\dd s
+ =2\int_\Omega|f'|^2\dd A\geq0
+\]
+for holomorphic $f$, including negative Laurent modes. Nevertheless its compressed tangential grading need not be integral, and its zero-energy exponential need not be the identity. The original handoff also explains why primitive-based descriptions of the observation kernel on an annulus require all-order, rather than finitely many, period constraints. The two global Bergman and chiral boundary constructions in this note bypass some of these obstructions, but we do not have a factorization linking their area and counting identities.
+
+Cutting a hole to the outer boundary introduces a seam of positive capacity, even when the area removed tends to zero. At regular energies, a common-trace response form $\mathcal T_\Sigma(E)$ on a cut $\Sigma$ yields the exact inertia identity
+\[
+ \Nlt(\Omega,E)=\Nlt(\Omega\setminus\Sigma,E)+n_-(\mathcal T_\Sigma(E)).
+\]
+Here regularity is required for the cut-domain Helmholtz extension, and the form is evaluated on data having the same trace on both cut faces and zero physical Dirichlet data. The identity is the Dirichlet-plus-extension decomposition used also in Section~\ref{sec:boundary}. A slit of vanishing area therefore does not justify a limiting simply connected argument: a new estimate controlling the seam index by the unfinished phase budget would be needed. Gluing pieces along a common boundary cancels oppositely oriented tangential forms, but no global holonomy gluing inequality, in particular none for a gluing that creates a hole, has been established here.
+
+Other exploratory routes (shape optimization, covering arguments, magnetic index theory, geometric quantization) did not produce a rigorous new comparison. We record no mathematical conclusions from them.
+
+\subsection{Precise status and next steps}
+The finite relative determinant cannot be the basis of a proof in its proposed form, by Theorem~\ref{thm:relative} and Proposition~\ref{prop:poles}. The infinite-dimensional half-angular identity \eqref{eq:limit} survives, but its inequality and its comparison with the full physical spectrum both remain unresolved.
+
+The global determinant construction has no topological restriction and the negative-square identity of Proposition~\ref{prop:negative} is exact. However, Proposition~\ref{prop:weighted} rules out a determinant-only argument even within weighted Cauchy--Riemann problems. The boundary pairing \eqref{eq:boundary-recip} incorporates both flat differential expressions and supplies exact physical inertia, but the stronger averaged bound \eqref{eq:boundary-open} is unproved.
+
+The Riccati factorization has both exact physical counting and the exact area identity. Its abstract sharp inequality is false by Theorem~\ref{thm:abstract}, even with skew-symmetry and Weyl density. What remains particularly interesting is the conjunction of the full Gaussian identity with the projection-valued defect \eqref{eq:projection-defect} and the associated Hankel structure. The precise question is whether one can prove \eqref{eq:ric-open}, or equivalently \eqref{eq:hankel-open} for the Euclidean operators, using additional geometric structure that the weighted shift does not possess. The hierarchy \eqref{eq:tails} supplies further exact information.
+
+\medskip
+\noindent\textbf{Handoff summary.} Established results in this note are the two finite relative determinant counterexamples, the limiting positive-real-zero formula, the Gaussian determinant and complete negative-square observation, the weighted counterexample, reciprocal boundary pairing and the inertia formula, the Riccati determinant and Lyapunov reduction, the abstract skew-symmetric counterexample, the canonical Hankel representation and its trace hierarchy, and the Rellich observation proposition. Open steps are \eqref{eq:lim-open} with physical comparison, \eqref{eq:neg-open} in the flat Euclidean setting, \eqref{eq:boundary-open}, and \eqref{eq:ric-open}/\eqref{eq:hankel-open} for the actual Dirichlet operators. The full conjecture \eqref{eq:polya} remains unproved. The exploratory numerical statements in the earlier discussions are not used in any proof. This is a consolidated working note, not an independently refereed manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{handoff}
+\emph{Full planar Dirichlet P\'olya via coupled boundary determinants},
+internal research handoff, 24 November 2026.
+\bibitem{disk}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls}, Invent. Math. \textbf{234} (2023), 129--169.
+\bibitem{annuli}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli}, J. London Math. Soc. \textbf{113} (2026), e70425,
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\bibitem{tw}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1} (2026).
+\bibitem{speciel}
+R.~Speciel,
+\emph{Planar Dirichlet eigenvalue bounds from a trace identity},
+\href{https://arxiv.org/abs/2610.05636v1}{arXiv:2610.05636v1} (2026).
+\bibitem{bs}
+C.~A.~Berger and B.~I.~Shaw,
+\emph{Selfcommutators of multicyclic hyponormal operators are always trace class},
+Bull. Amer. Math. Soc. \textbf{79} (1973), 1193--1199.
+\bibitem{hh}
+J.~W.~Helton and R.~E.~Howe,
+\emph{Traces of commutators of integral operators}, Acta Math. \textbf{135} (1975), 271--305.
+\bibitem{pincus}
+T.~Ehrhardt,
+\emph{A generalization of Pincus' formula and Toeplitz operator determinants},
+Arch. Math. \textbf{80} (2003), 302--309.
+\end{thebibliography}
+
+\section*{Integration record}
+\paragraph{Comparison with the previous question.}
+The relative determinant retains its sharp coefficient at large real
+parameter. Section~\ref{sec:counter} resolves both finite tests against
+the proposed method. We rederived $C_0=25/7$, $C_1=24/7$ by summing
+the geometric Fourier series. The limit of the numerator trial quotient
+at $s=11/20$ is $\pi^2/4-1007/400<0$ (use $\pi<22/7$);
+the denominator stays positive since $2<\pi^2/4$. Thus the
+zero costs more than $11/(10L)$ whereas $L\mathcal B\to1$.
+We also traced the small-eccentricity pole through the sign of the
+inverse on the single negative eigenvector of $H_-$, whose limiting
+overlap with $f_Lw_L$ is nonzero. For fixed small $L$ the retained
+diagonal block has a zero along the denominator branch, so the sign of
+the second-order Schur correction is positive. The pole and the excess
+are separate examples. The limit in \eqref{eq:limit} follows by
+strict negative-index exhaustion, with kernel values excluded at the
+endpoints. It does not take a limit of the full half-plane sums.
+
+\paragraph{Global identities and their dependencies.}
+In Sections~\ref{sec:bergman}--\ref{sec:negative} we checked the
+compression of the plane wave and the circle-frame density argument.
+The weighted cutoff defeats the proposed bound at fixed determinant
+budget, with a change of operator. The reciprocal eigenvalue pairing
+in Section~\ref{sec:boundary} follows from the two oriented boundary
+product rules. Inertia uses the completed chiral form domain and
+nonresonant energy. The positive-branch sum enters with a plus sign.
+The probability weight has no supplied derivation from the area trace.
+Sections~\ref{sec:skew}--\ref{sec:hankel} give supplied proofs of
+skew transposition, Riccati spectral factorization, the explicit
+quasinilpotent shift obstruction, Wold purity and the Hankel trace hierarchy.
+The finite-rank anti-diagonal example uses no Gaussian identity.
+Section~\ref{sec:rellich} compares the Rellich identities for a real
+Dirichlet mode and a harmonic function constant on each boundary;
+on a complex eigenspace it uses both projections. Route~2 independently
+returns a zero-extension proof of that observation. No uniform lower
+observation bound follows from injectivity.
+
+\paragraph{A stronger abstract obstruction from the simultaneous returns.}
+The \href{../all-domains/2026-11-24-sign-line-and-scalar-tail.tex}{route~2}
+certificate was replayed exactly: 229993 of 250000 Bloch parameter squares
+support a trial state at energy $23/4$. A fresh-context audit, taking
+the certified cell bounds and the scalar trace identity as inputs,
+found no gap in the eightfold Bloch symmetry, variational transfer
+to a bounded smooth domain at energy $144/25$, or preservation of
+the area trace. The following extension of the Gaussian determinant,
+projection defect, Hankel structure and chiral pairing to that real
+sign line is a separate intake deduction without a fresh independent audit.
+Let $D$ now be the maximal covariant
+$2\partial_{\bar z}$ on its complexification; its minimal adjoint has
+Dirichlet domain and $DD^*=H_\nabla$ by flatness. The real transition
+functions preserve conjugation $J$. The covariant area identity for
+the antiholomorphic energy projection gives
+$\Tr(PH_\nabla^{-1}P)=|\Omega|/(4\pi)$ for the holomorphic projection
+$P$ by real conjugation. With $A=H_\nabla^{-1}$, $C=D^*A$ and
+$U=D^*A^{1/2}$ one still has $C^*C=A$, $I-UU^*=P$, and
+$T=A^{1/2}U$ is skew for the bilinear pairing by integration by parts.
+The scalar multipliers $e^{w\bar z/2}$ are single-valued on the
+sign line. As before their Bergman compressions are the invertible
+$e^{wB^*/2}$, so $C$ and $T$ are quasinilpotent.
+Moreover $[B^*,B]=4(C|_{\HH})^*(C|_{\HH})$ follows from
+$D(\bar z h)=2h$ for holomorphic sections $h$. The same multiplicative
+commutator calculation gives the Gaussian with the physical area.
+The purity and Hankel proof now uses only the isometry, the conjugation,
+compactness, skew intertwinement and quasinilpotence just identified.
+In particular the normalized defect is an orthogonal projection and
+the signed Hankel structure and its trace tails survive. The reported
+strict spectral excess then defeats the abstract conjunction left
+open in Section~\ref{sec:hankel}. The scalar Euclidean inequality is open.
+The same local chiral reciprocity persists in parallel frames. In
+contrast a single-valued scalar on an annulus has angular orders
+$\mathbb Z$, while the nontrivial real sign line has orders
+$\mathbb Z+1/2$. The reported surplus uses many punctures.
+
+\href{../general-routes/2026-11-24-hole-response.tex}{Route~3} supplies a different small-hole obstruction: the frequency-circle
+holonomy of the two-boundary Hardy coordinate has no full turn at the
+first Dirichlet eigenvalue. The negative Hardy sector creates an avoided
+crossing. It concerns that holonomy, while \eqref{eq:boundary-count}
+uses the actual Helmholtz extensions.
+
+\paragraph{An annular test with an explicit bound for the omitted orders.}
+Rescale to radii $(a,1)$, $0<a<1$, and $E=k^2$ regular. The
+self-adjoint block $K_m$ of $K_+(E)$ is the arclength-normalized
+Dirichlet-to-Neumann matrix in angular mode $m$ plus
+$\operatorname{diag}(-m,m/a)$ in outer, inner order. Conjugation and
+multiplication by $\bar\nu$ pair $m$ and $-m-1$. Each eigenvalue
+$\eta$ of $K_m$, $m\ge0$, contributes $p(k/\eta)$ if $\eta>0$ and
+$p(-\eta/k)$ if $\eta<0$, counting the unique positive member of its
+reciprocal pair. At zero energy $K_m(0)$ has kernel the trace of
+$z^m$. For $m>\max(k,1)$ its other eigenvalue is
+\[
+ \ell_m=m(\coth(m\log(1/a))-1)
+       +(m/a)(\coth(m\log(1/a))+1)\ge 2m/a.
+\]
+Write $P_m$ for harmonic extension and $H_m$ for the radial
+Dirichlet operator with angular order $m$. Green's identity gives
+\[
+ K_m(0)-K_m(E)=E P_m^*(I-EH_m^{-1})^{-1}P_m.
+\]
+Here $H_m\ge m^2$ by its form. The harmonic basis functions for raw
+outer and inner boundary values are
+$(x^m-a^{2m}x^{-m})/(1-a^{2m})$ and
+$a^m(x^{-m}-x^m)/(1-a^{2m})$ for $a<x<1$.
+Bounding the squared norm of their two-column extension by the sum of
+the squared column norms, with the inner column divided by $\sqrt a$
+to account for arclength, gives
+\[
+ 0<K_m(0)-K_m(E)\le b_m I,\quad
+ b_m=\frac{k^2}{(1-k^2/m^2)(1-a^{2m})^2}
+       \left(\frac1{2m+2}+\frac a{2m-2}\right).
+\]
+When $b_m<2m/a$, the two eigenvalues of $K_m(E)$ lie respectively in
+$[-b_m,0)$ and $[2m/a-b_m,\infty)$. Since $p(x)\le4x^3/(3\pi)$,
+the phase contribution of this pair is at most
+\[
+ \frac4{3\pi}\left[ (b_m/k)^3+
+              \big(k/(2m/a-b_m)\big)^3\right].
+\]
+In particular if $0<a<1/100$, $5<k<6$, then $b_m\le20/m$ for
+$m\ge40$ by direct substitution. The omitted sum for $m\ge40$ is
+less than $(260/(3\pi))\sum_{m\ge40}m^{-3}
+\le 260/(6\pi\cdot39^2)<0.010$. This elementary bound is an
+integration calculation, without an independent audit.
+
+The diagnostic script\par\noindent
+\path{2026-11-24-relative-zero-obstruction/chiral_diagnostic.py}
+\par\noindent uses the system Bessel functions. For outer radius
+$k=j_{2,1}+0.05^3$ at energy one, with inner radius
+$0.05$ (equivalently unit outer radius and ratio $a=0.05/k$),
+the sampled root count was five. The unfinished sums at cutoffs
+$m<12,24,40$ were respectively $0.8838834$, $0.9016317$,
+$0.9054743$. The estimated area budget is $6.5933501$.
+The script also supports disk, annulus and flat-strip diagnostic scans.
+Floating-point Bessel values, root sampling and these finite sums carry
+no interval certificate. The analytic tail bound does not certify the
+low-mode result.
+
+\paragraph{Literature and verification scope.}
+The route's preexisting literature record checks the concentric
+annulus theorem of Filonov--Levitin--Polterovich--Sher, Theorem~1.1,
+and Tang--Wang, Theorem~1.2 (preprint), for simply connected domains.
+The Bergman trace and the bounded-operator multiplicative commutator
+formula are imported in the stated normalizations. This intake used
+the supplied bibliography and project records; it made no new
+literature or novelty determination. The two finite eccentric
+counterexamples are analytic. The full manuscript and its
+cross-route operator deductions have no fresh independent proof audit here. The
+more limited sign-line audit is described above.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] General scalar planar Dirichlet
+P\'olya as in \eqref{eq:polya}; the tested finite relative estimate is
+\eqref{eq:relative}.
+\item[Status.] The latter is refuted by the supplied analytic example,
+with the quantitative comparison checked above. The global comparisons
+and the scalar conjecture are open.
+\item[Hypotheses, conventions, and domain or data regime.] Count all
+multiplicities. Use regular positive energy for the chiral forms;
+use the right limit in energy for Dirichlet endpoints.
+\item[Inputs read and canonical dependencies.] Returned note and
+originating coupled-determinant export; previous coupled and annular
+runs; route briefs/status and relevant circular, annular and transport
+results. Sign-line and avoided-crossing comparisons use separate returns.
+\item[Established result or first unresolved implication.] Two-input
+angular compression can violate its incremental budget. Open in the
+scalar setting is the upper bound in \eqref{eq:boundary-open}, already
+on concentric annuli throughout their full parameter range.
+\item[Attempts ruled out, with the precise obstruction.] A
+shifted denominator zero can give a genuine pole of the quotient and
+the independent signed bound fails. Weighted and abstract examples
+defeat the specified determinant comparisons; the simultaneous twisted
+example adds the normalized projection defect by the separate intake deduction above.
+\item[Files created or changed.] This dated run, its diagnostic script,
+the route status, Runs index, and a new standalone chiral-annulus export.
+\item[Numerical evidence and unavailable material.] Finite-mode
+diagnostics above. No certificate was submitted for this report.
+\item[Checks actually completed and their limits.] Analytic checks
+specified above; numerical diagnostics rerun. The run, status, and standalone export were compiled in scratch space
+with shell escape disabled. The original abstract through bibliography
+was checked verbatim against the submission. Campaign audit and independent verification
+of the full operator argument remain outstanding.
+\item[Next decisive calculation or lemma.] Bound the complete scalar
+annular chiral remainder by the physical area deficit, or enclose
+a strict violation of this stronger comparison. Use a scalar
+periodicity input before extending a positive estimate to many holes.
+\end{description}
+
+\end{document}

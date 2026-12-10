@@ -1,0 +1,1693 @@
+% Created: 2026-09-08
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{gap}[theorem]{Open step}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{sourceblue}{RGB}{35,75,145}
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusSource}{\textcolor{sourceblue}{\textsc{Established in the supplied corpus}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Area}{A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+
+\hypersetup{
+  pdftitle={Beyond the three-halves barrier in planar Dirichlet Polya},
+  pdfauthor={Working research notes}
+}
+
+\title{Beyond the \(3/2\) Barrier in the Planar Dirichlet P\'olya Problem\\
+\large Matrix completion, concentration rigidity, and tensorized max--Riesz amplification}
+\author{Working research notes}
+\date{9 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let
+\(0<\lambda_1(\Omega)\leq\lambda_2(\Omega)\leq\cdots\)
+be the Dirichlet eigenvalues of a bounded planar domain and write
+\(A=|\Omega|\).  P\'olya's conjecture is
+\[
+  \lambda_m(\Omega)\geq \frac{4\pi m}{A}.
+\]
+The full conjecture is not proved here.  This manuscript continues the
+hyponormal oscillator argument of
+\path{research/all-domains/2026-09-11-note-12-three-halves-polya-bound.tex}, which established the universal
+factor \(3/2\) estimate, and the scalar extensions in
+\path{research/all-domains/2026-09-11-note-13-oscillator-transport-extensions.tex}:
+\[
+  \lambda_m(\Omega)\geq \frac{8\pi}{3}\frac mA.
+\]
+The purpose is to identify and exploit the exact information discarded by its
+scalar current model.
+
+There are several exact modules and one corrected local-model claim.
+First, the complete Euclidean coordinate
+algebra gives polarized Thomas--Reiche--Kuhn, Bethe, and flatness identities,
+as well as a new finite-cut product moment.  Second, an exact diagonal formula
+for the Bergman--Hankel self-commutator proves that the factor \(3/2\) is never
+attained on a smooth domain and quantifies every near-extremizer: the first
+\(m\) eigenvalues must collapse to one level, the crossing current must collapse
+to the pair \((\lambda_m,3\lambda_m)\), and the unused Hankel-shadow trace must
+vanish.  Third, the canonical inverse splits into a skew-symmetric internal
+part and a projected Bergman shadow, giving an exact operator formulation of
+the remaining sharp majorization.
+
+The former fourth advance, a sharp nearest-level matrix theorem, has an
+empty hypothesis class.  The correction of 5 September 2026 in
+\path{research/all-domains/2026-09-11-note-24-coordinate-tails-and-local-model-obstruction.tex} proves this
+directly from the first three polarized Bethe blocks.  Its old conditional
+deduction is retained below as a vacuous implication, not as a realizable
+sharp comparison model.  Actual Dirichlet coordinates have unavoidable long
+transitions; Note 24 quantifies them without assuming smallness.
+
+Fifth, a tensorized max--Riesz formulation converts the endpoint problem into
+an amplification problem.  If
+\[
+ \Tr\bigl(E-\max(H_1,\ldots,H_k)\bigr)_+
+ \leq \frac{C_k}{k+1}
+       \left(\frac{A}{4\pi}\right)^kE^{k+1}
+\]
+for an unbounded sequence of \(k\)'s with \(C_k^{1/k}\to1\), then P\'olya
+follows.  A normalized spectral \(\ell^k\)-mean has precisely the required
+phase-space constants.  A phase-space estimate for that spectral mean with
+subexponential loss would close the conjecture.  The proposed direct
+multiplicative comparison with the Friedrichs realization of its symbol is
+false: their first spectral thresholds differ.  The conditional amplification
+remains valid, but no sufficient estimate is proved here.
+\end{abstract}
+
+\tableofcontents
+
+\section{Target, status, and relation to the corpus}
+\label{sec:target}
+
+Let \(\Omega\subset\R^2\) be nonempty, bounded, and open.  Its Friedrichs
+Dirichlet Laplacian
+\[
+  \mathsf H=-\Delta_D
+\]
+has compact resolvent and eigenvalues
+\[
+  0<\lambda_1\leq\lambda_2\leq\cdots\nearrow\infty,
+\]
+repeated with multiplicity.  Set
+\[
+  N_D(E)=\#\{j:\lambda_j\leq E\},
+  \qquad
+  \overline\lambda_m=\frac1m\sum_{j=1}^m\lambda_j.
+\]
+P\'olya's conjecture~\cite{Polya1961} is equivalent to
+\begin{equation}
+  \lambda_m\geq\frac{4\pi m}{A}
+  \quad(m\geq1),
+  \qquad\text{or}\qquad
+  N_D(E)\leq\frac{AE}{4\pi}
+  \quad(E>0).
+  \label{eq:Polya}
+\end{equation}
+
+\status{\StatusGap\ for arbitrary bounded planar domains}
+
+The general conjecture remains open.  Current results include the exact theorem
+for Euclidean balls~\cite{FLPSballs}, the planar annulus theorem
+\cite{FLPSannuli}, and quantitative \(\eps\)-loss estimates above an explicit
+threshold on bounded Lipschitz domains~\cite{JiangLin}.  The supplied corpus
+organizes the known and attempted routes into separate canonical files.  The
+present note uses two exact results already proved there:
+\begin{enumerate}
+  \item the Bergman--Hankel area trace from
+        \path{research/general-routes/2026-09-10-note-11-beurling-hankel-grunsky-attempt.tex};
+  \item the finite-cut oscillator transport inequality from
+        \path{research/all-domains/2026-09-11-note-12-three-halves-polya-bound.tex} and its refinements in
+        \path{research/all-domains/2026-09-11-note-13-oscillator-transport-extensions.tex}.
+\end{enumerate}
+The exact modules below follow from those inputs and the displayed
+Euclidean commutator algebra; open steps are marked separately. The
+local-model implication has inconsistent premises, as corrected in
+Note 24. No assertion that the full conjecture has been settled is made.
+
+The argument is first written for a bounded \(C^\infty\) domain, so all
+operator-domain manipulations are classical.  The non-strict factor \(3/2\)
+bound extends to arbitrary bounded open sets by smooth exhaustion, exactly as
+in the preceding manuscript.  The new matrix identities and strictness
+statements are asserted only under the regularity stated in each result.
+
+\section{The inherited area transport and the factor \texorpdfstring{\(3/2\)}{3/2}}
+\label{sec:inherited}
+
+Identify \(\R^2\) with \(\C\), write \(z=x+iy\), and put
+\[
+  D=2\partial_{\bar z}=\partial_x+i\partial_y:
+  H^1_0(\Omega)\longrightarrow L^2(\Omega).
+\]
+Then \(D^*D=\mathsf H\), and
+\[
+  \cR=\Ran D=\overline{A^2(\Omega)}^{\perp}.
+\]
+Let \(P_-\) denote the orthogonal projection onto
+\(\overline{A^2(\Omega)}\).  Since \(Dz=0\), multiplication by \(z\)
+preserves \(\cR\).  Define
+\[
+  T=M_z|_{\cR},
+  \qquad
+  \cQ=[T^*,T].
+\]
+
+\begin{proposition}[Hyponormal area trace; inherited]
+\label{prop:area-trace}
+The operator \(T\) is hyponormal,
+\begin{equation}
+  \cQ=K^*K,
+  \qquad
+  K=P_-M_{\bar z}|_{\cR},
+  \label{eq:Q-shadow}
+\end{equation}
+and
+\begin{equation}
+  \boxed{\Tr\cQ=\frac A\pi.}
+  \label{eq:area-trace}
+\end{equation}
+\end{proposition}
+
+\status{\StatusSource}
+
+\begin{proof}
+If \(Q_-=I-P_-\), then invariance of \(\cR\) gives
+\(T^*=Q_-M_{\bar z}|_{\cR}\).  Normality of \(M_z\) yields
+\[
+  [T^*,T]=Q_-M_zP_-M_{\bar z}|_{\cR}=K^*K.
+\]
+The operator \(K\) is antiunitarily equivalent to the adjoint of the Bergman
+Hankel operator \(H_{\bar z}\).  The trace identity of
+Arazy--Fisher--Janson--Peetre~\cite{AFJP1990} gives
+\[
+  \norm{K}_{S_2}^2
+  =\norm{H_{\bar z}}_{S_2}^2
+  =\frac1\pi\int_\Omega 1\dd A
+  =\frac A\pi.
+\]
+\end{proof}
+
+Choose a real \(L^2\)-orthonormal Dirichlet eigenbasis \((u_j)\), and set
+\begin{equation}
+  e_j=\frac{Du_j}{\sqrt{\lambda_j}},
+  \qquad
+  z_{ab}=\int_\Omega z\,u_a u_b\dd A.
+  \label{eq:ej-zab}
+\end{equation}
+Then \((e_j)\) is an orthonormal basis of \(\cR\), \(z_{ab}=z_{ba}\), and
+\begin{equation}
+  \ip{Te_b}{e_a}
+  =\sqrt{\frac{\lambda_a}{\lambda_b}}\,z_{ab}.
+  \label{eq:T-matrix}
+\end{equation}
+For \(b<a\), introduce the nonnegative oscillator current
+\[
+  J_{ba}=(\lambda_a-\lambda_b)|z_{ab}|^2.
+\]
+The coordinate sum rules are
+\begin{align}
+  \sum_a(\lambda_a-\lambda_b)|z_{ab}|^2&=2,
+  \label{eq:TRK-scalar}\\
+  \sum_a(\lambda_a-\lambda_b)^2|z_{ab}|^2&=4\lambda_b.
+  \label{eq:Bethe-scalar}
+\end{align}
+They follow from
+\[
+  [\mathsf H,M_z]=-2D,
+  \qquad D^*D=\mathsf H;
+\]
+see \cite{HarrellStubbe1997,LevitinParnovski2002} for the general
+commutator framework.
+
+Let \(P_m\) project onto \(\spanop\{e_1,\ldots,e_m\}\), and set
+\(L=\lambda_m\).  Pairwise cancellation below the cut gives
+\begin{equation}
+  \Tr(P_m\cQ P_m)
+  =\sum_{b\leq m<a}J_{ba}
+     \left(\frac1{\lambda_b}+\frac1{\lambda_a}\right).
+  \label{eq:cut-trace}
+\end{equation}
+The first two sum rules give the exact cut laws
+\begin{align}
+  \sum_{b\leq m<a}J_{ba}&=2m,
+  \label{eq:cut-mass}\\
+  \sum_{b\leq m<a}(\lambda_a+\lambda_b)J_{ba}
+  &=8\sum_{b=1}^m\lambda_b.
+  \label{eq:cut-sum}
+\end{align}
+After normalizing \(J_{ba}/(2m)\) to a probability measure, write
+\((X,Y)=(\lambda_b,\lambda_a)\).  Then
+\begin{equation}
+  0<X\leq L\leq Y,
+  \qquad
+  \mathbb E(X+Y)=4\overline\lambda_m,
+  \label{eq:XY-basic}
+\end{equation}
+and
+\begin{equation}
+  \Tr(P_m\cQ P_m)
+  =2m\,\mathbb E\left(\frac1X+\frac1Y\right).
+  \label{eq:q-expectation}
+\end{equation}
+
+\begin{theorem}[Refined oscillator inequality; inherited]
+\label{thm:refined}
+For every bounded open planar set and every \(m\geq1\),
+\begin{equation}
+  \boxed{
+  \frac A\pi
+  \geq
+  2m\left(
+    \frac1{\lambda_m}
+    +\frac1{4\overline\lambda_m-\lambda_m}
+  \right).}
+  \label{eq:refined}
+\end{equation}
+Consequently,
+\begin{equation}
+  \boxed{
+  \lambda_m\geq\frac{8\pi}{3}\frac mA,
+  \qquad
+  N_D(E)\leq\frac{3AE}{8\pi}.}
+  \label{eq:three-halves}
+\end{equation}
+Moreover, the sharp P\'olya inequality holds at every rank for which
+\(\overline\lambda_m\leq\lambda_m/2\).
+\end{theorem}
+
+\status{\StatusSource}
+
+\begin{proof}
+For \(0<x\leq L\leq y\),
+\begin{equation}
+  \frac1x+\frac1y
+  \geq
+  \frac1L+\frac1{x+y-L},
+  \label{eq:endpoint-reciprocal}
+\end{equation}
+because the difference is
+\[
+  \frac{(L-x)(y-L)(x+y)}{Lxy(x+y-L)}\geq0.
+\]
+Apply \eqref{eq:endpoint-reciprocal} in \eqref{eq:q-expectation} and then
+Jensen's inequality to \(s\mapsto(s-L)^{-1}\).  Positivity of \(\cQ\) and
+\eqref{eq:area-trace} give
+\[
+  \frac A\pi
+  \geq\Tr(P_m\cQ P_m)
+  \geq2m\left(
+    \frac1L+
+    \frac1{\mathbb E(X+Y)-L}
+  \right),
+\]
+which is \eqref{eq:refined}.  Since
+\(\overline\lambda_m\leq\lambda_m\), the second denominator is at most
+\(3\lambda_m\), proving \eqref{eq:three-halves}.  If
+\(\overline\lambda_m\leq\lambda_m/2\), it is at most \(\lambda_m\), giving
+\(A/\pi\geq4m/\lambda_m\).
+\end{proof}
+
+The scalar optimization is exact: at
+\(\overline\lambda_m=\lambda_m\), it is saturated by the deterministic
+pair \((X,Y)=(L,3L)\).  Thus the missing factor cannot be recovered from
+\eqref{eq:cut-mass}--\eqref{eq:cut-sum} alone.
+
+\section{The exact scalar deficit and the sharp target}
+\label{sec:scalar-deficit}
+
+The scalar relaxation has an exact remainder, not merely an equality case.
+For \(b<a\), put
+\[
+  w_{ab}=J_{ba}=(\lambda_a-\lambda_b)|z_{ab}|^2,
+  \qquad S_m=\sum_{j\leq m}\lambda_j.
+\]
+The elementary factorization
+\begin{equation}
+\begin{split}
+  \frac1x+\frac1y+\frac{x+y}{9L^2}-\frac{16}{9L}
+  ={}&\frac{(L-x)(9L-x)}{9L^2x}
+     +\frac{(y-3L)^2}{9L^2y}
+\end{split}
+\label{eq:deficit-factorization}
+\end{equation}
+is nonnegative for \(0<x\leq L\leq y\).  Applying it edge by edge and using
+\eqref{eq:cut-mass}--\eqref{eq:cut-sum} gives
+\begin{equation}
+\begin{split}
+  \Tr(P_m\cQ P_m)-\frac{8m}{3L}
+  ={}&\frac{8(mL-S_m)}{9L^2}\\
+  &+\sum_{b\leq m<a}w_{ab}
+  \left[
+    \frac{(L-\lambda_b)(9L-\lambda_b)}{9L^2\lambda_b}
+    +\frac{(\lambda_a-3L)^2}{9L^2\lambda_a}
+  \right].
+\end{split}
+\label{eq:scalar-deficit}
+\end{equation}
+Every term on the right is nonnegative.  Splitting the trace of \(\cQ\) across
+\(P_m\oplus(I-P_m)\) yields the full identity
+\begin{equation}
+\begin{split}
+  \frac A\pi-\frac{8m}{3L}
+  ={}&\Tr((I-P_m)\cQ(I-P_m))
+      +\frac{8(mL-S_m)}{9L^2}\\
+  &+\sum_{b\leq m<a}w_{ab}
+  \left[
+    \frac{(L-\lambda_b)(9L-\lambda_b)}{9L^2\lambda_b}
+    +\frac{(\lambda_a-3L)^2}{9L^2\lambda_a}
+  \right].
+\end{split}
+\label{eq:full-deficit}
+\end{equation}
+Consequently the sharp P\'olya estimate at rank \(m\) is equivalent to the
+right side of \eqref{eq:full-deficit} being at least \(4m/(3L)\).  Strict
+positivity, proved below for smooth domains, is qualitatively insufficient;
+the missing estimate is scale-sharp.
+
+\section{The full Euclidean coordinate algebra}
+\label{sec:matrix-algebra}
+
+The scalar current remembers only \(|z_{ab}|\).  It discards phases,
+off-diagonal matrix identities, and the exact flatness of Euclidean coordinate
+multiplication.  These data are recorded next.
+
+\begin{lemma}[Flat complex-coordinate commutators]
+\label{lem:flat-commutators}
+On smooth Dirichlet functions,
+\begin{equation}
+  [\mathsf H,M_z]=-2D,
+  \qquad
+  [D,M_z]=0,
+  \qquad
+  [D,M_{\bar z}]=2I,
+  \qquad
+  [M_z,M_{\bar z}]=0.
+  \label{eq:flat-commutators}
+\end{equation}
+Equivalently,
+\begin{equation}
+  [[\mathsf H,M_z],M_z]=0,
+  \qquad
+  [M_{\bar z},[\mathsf H,M_z]]=4I,
+  \qquad
+  [\mathsf H,M_z]^*[\mathsf H,M_z]=4\mathsf H.
+  \label{eq:derived-commutators}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The identities follow directly from
+\(\mathsf H=-\partial_x^2-\partial_y^2\),
+\(z=x+iy\), and \(D=\partial_x+i\partial_y\).  The last identity uses
+\([\mathsf H,M_z]=-2D\) and \(D^*D=\mathsf H\).
+\end{proof}
+
+\begin{proposition}[Polarized oscillator identities]
+\label{prop:polarized}
+For all \(a,b\geq1\),
+\begin{align}
+  \sum_c(2\lambda_c-\lambda_a-\lambda_b)
+          z_{ac}z_{cb}
+  &=0,
+  \label{eq:flat-matrix}\\
+  \sum_c\Bigl[
+    (\lambda_c-\lambda_b)\overline{z_{ac}}z_{cb}
+    +(\lambda_c-\lambda_a)z_{ac}\overline{z_{cb}}
+  \Bigr]
+  &=4\delta_{ab},
+  \label{eq:TRK-matrix}\\
+  \sum_c(\lambda_c-\lambda_a)(\lambda_c-\lambda_b)
+          \overline{z_{ca}}z_{cb}
+  &=4\lambda_b\delta_{ab}.
+  \label{eq:Bethe-matrix}
+\end{align}
+In particular,
+\begin{equation}
+  \sum_c(\lambda_c-\lambda_b)z_{cb}^2=0.
+  \label{eq:isotropy-diagonal}
+\end{equation}
+All series converge absolutely.
+\end{proposition}
+
+\begin{proof}
+Take matrix elements of the three identities in
+\eqref{eq:derived-commutators}.  For example,
+\([\mathsf H,M_z]_{cb}=(\lambda_c-\lambda_b)z_{cb}\), which gives
+\eqref{eq:flat-matrix}.  The second identity is the matrix of
+\([M_{\bar z},[\mathsf H,M_z]]=4I\), and the third is the matrix of
+\([\mathsf H,M_z]^*[\mathsf H,M_z]=4\mathsf H\).
+Putting \(a=b\) in \eqref{eq:flat-matrix} gives
+\eqref{eq:isotropy-diagonal}.
+
+Since \(zu_b\in\dom\mathsf H\),
+\(\sum_c\lambda_c^2|z_{cb}|^2<\infty\).  Cauchy--Schwarz therefore gives
+absolute convergence of every polarized series above.
+\end{proof}
+
+\begin{warning}[A genuinely complex identity]
+The polarized Thomas--Reiche--Kuhn identity is the symmetrized formula
+\eqref{eq:TRK-matrix}.  It cannot be replaced by the false assertion that a
+single Gram matrix equals a scalar multiple of the identity.  At the bottom
+energy level such a scalar Gram identity will follow instead from the Bethe
+identity, and only then may it be inserted into \eqref{eq:TRK-matrix}.
+\end{warning}
+
+The first two scalar cut laws have an exact third companion.  It is finite even
+though the naive one-vertex cubic oscillator moment diverges.
+
+\begin{proposition}[Exact finite-cut product moment]
+\label{prop:product-moment}
+For every \(m\geq1\),
+\begin{equation}
+  \boxed{
+  \sum_{b\leq m<a}\lambda_a\lambda_bJ_{ba}
+  =6\sum_{b=1}^m\lambda_b^2.}
+  \label{eq:cut-product}
+\end{equation}
+Equivalently, for the normalized crossing pair in
+\eqref{eq:XY-basic},
+\begin{equation}
+  \mathbb E(XY)
+  =3\,\overline{\lambda^2}_m,
+  \qquad
+  \overline{\lambda^2}_m
+  =\frac1m\sum_{b=1}^m\lambda_b^2.
+  \label{eq:XY-product}
+\end{equation}
+\end{proposition}
+
+This is imported from Note 15, which owns the vertex-weighting proof and its
+Yang-inequality consequence.  It is restated here only because the full matrix
+identities below use the product moment.
+
+\begin{remark}[Why the new moment does not by itself improve \(3/2\)]
+At the scalar extremal configuration,
+\(\lambda_1=\cdots=\lambda_m=L\) and
+\((X,Y)=(L,3L)\).  Then
+\(\mathbb E(XY)=3L^2=3\overline{\lambda^2}_m\).  Thus
+\eqref{eq:cut-product} is exactly compatible with the factor \(3/2\)
+extremizer.  Its force is matrix-theoretic: together with
+\eqref{eq:flat-matrix}--\eqref{eq:Bethe-matrix}, it constrains how such a
+current can be realized by coordinate blocks.
+\end{remark}
+
+\section{The exact shadow diagonal and rigidity near \texorpdfstring{\(3/2\)}{3/2}}
+\label{sec:stability}
+
+The inherited proof used only the total trace of \(\cQ\).  Its diagonal in the
+Dirichlet basis is explicit.
+
+\begin{proposition}[Exact shadow diagonal]
+\label{prop:shadow-diagonal}
+Let \(U:L^2(\Omega)\to\cR\) be the unitary map \(Uu_j=e_j\).  Then
+\begin{equation}
+  U^*\cQ U
+  =4\mathsf H^{-1/2}P_-\mathsf H^{-1/2}.
+  \label{eq:Q-operator-diagonal}
+\end{equation}
+In particular,
+\begin{equation}
+  \ip{\cQ e_j}{e_j}
+  =\frac4{\lambda_j}\norm{P_-u_j}_2^2,
+  \qquad
+  \frac A\pi
+  =4\sum_{j=1}^{\infty}
+       \frac{\norm{P_-u_j}_2^2}{\lambda_j}.
+  \label{eq:shadow-series}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  D(\bar z u_j)=2u_j+\bar zDu_j
+\]
+and \(\Ran D\perp\Ran P_-\),
+\[
+  P_-(\bar zDu_j)=-2P_-u_j.
+\]
+Thus, by \eqref{eq:Q-shadow},
+\[
+  Ke_j=-\frac2{\sqrt{\lambda_j}}P_-u_j.
+\]
+Polarizing this identity gives \eqref{eq:Q-operator-diagonal}; taking diagonal
+matrix elements and summing gives \eqref{eq:shadow-series}.
+\end{proof}
+
+\section{Canonical inverse completion and the projection shadow}
+\label{sec:matrix-completion}
+
+The scalar current also discards an exact operator decomposition.  Define the
+canonical inverse
+\[
+  \mathcal C=2D^{-1}:\cR\longrightarrow L^2(\Omega).
+\]
+Then
+\begin{equation}
+  \mathcal C e_j=\frac{2u_j}{\sqrt{\lambda_j}},
+  \qquad
+  \mathsf G:=\mathcal C^*\mathcal C,
+  \qquad
+  \mu_j(\mathsf G)=\frac4{\lambda_j}.
+  \label{eq:canonical-inverse-spectrum}
+\end{equation}
+Since
+\(D(\bar z u)=2u+\bar zDu\in\cR\), projection onto
+\(\overline{A^2(\Omega)}\) gives the shadow identity
+\begin{equation}
+  P_-\mathcal C=-K.
+  \label{eq:canonical-shadow}
+\end{equation}
+
+Let \(Q_-=I-P_-\) and set
+\[
+  B=Q_-\mathcal C:\cR\longrightarrow\cR.
+\]
+Relative to
+\(L^2(\Omega)=\cR\oplus\overline{A^2(\Omega)}\), one therefore has
+\begin{equation}
+  \mathcal C=\begin{pmatrix}B\\-K\end{pmatrix},
+  \qquad
+  \mathsf G=B^*B+\cQ.
+  \label{eq:inverse-decomposition}
+\end{equation}
+
+\begin{proposition}[Skew and module completion]
+\label{prop:module-completion}
+With respect to the real eigenbasis \((e_j)\),
+\begin{equation}
+  \ip{Be_b}{e_a}
+  =\frac{\lambda_a-\lambda_b}{\sqrt{\lambda_a\lambda_b}}
+    \overline{z_{ab}},
+  \qquad
+  B^{\mathsf t}=-B.
+  \label{eq:B-skew}
+\end{equation}
+If \(J\) is coefficientwise conjugation in that basis, then
+\begin{equation}
+  B=JTJ-T^*,
+  \qquad
+  [T,JTJ]=0,
+  \qquad
+  [T,B]=\cQ.
+  \label{eq:module-completion}
+\end{equation}
+Moreover, with
+\(S=P_-M_z|_{\overline{A^2(\Omega)}}\),
+\begin{equation}
+  KT=SK.
+  \label{eq:shadow-module}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The matrix formula follows from integration by parts, the identity
+\((\mathsf H-\lambda_a)(\bar z u_a)=-2\bar D u_a\), and
+\eqref{eq:ej-zab}.  Symmetry of \(z_{ab}\) gives
+\(B^{\mathsf t}=-B\).  Comparing with \eqref{eq:T-matrix} yields
+\(B=JTJ-T^*\).  The identity
+\(\mathcal C(B+T^*)=M_{\bar z}\mathcal C\), together with
+\(\mathcal C T=M_z\mathcal C\), gives
+\([T,B+T^*]=0\), hence \([T,B]=\cQ\).  The lower component of
+\(\mathcal C T=M_z\mathcal C\) is \eqref{eq:shadow-module}.
+\end{proof}
+
+The shadow is even more rigid after normalization.  Let
+\(W:\cR\to L^2(\Omega)\) be the unitary map \(We_j=u_j\), and put
+\(\Pi=W^*P_-W\).  From
+\(\mathcal C=W\mathsf G^{1/2}\) and \eqref{eq:canonical-shadow},
+\begin{equation}
+  \boxed{
+  \cQ=\mathsf G^{1/2}\Pi\mathsf G^{1/2},
+  \qquad
+  B^*B=\mathsf G^{1/2}(I-\Pi)\mathsf G^{1/2},
+  \qquad
+  \Tr(\Pi\mathsf G)=\frac A\pi.}
+  \label{eq:projection-shadow}
+\end{equation}
+Here \(\Pi\) is an orthogonal projection, not an arbitrary positive
+contraction.  P\'olya's conjecture is exactly the matrix inequality
+\begin{equation}
+  \boxed{
+  m\,\mu_m(\mathsf G)\leq\Tr\cQ=\Tr(\Pi\mathsf G),
+  \qquad m\geq1.}
+  \label{eq:matrix-majorization-target}
+\end{equation}
+Thus \eqref{eq:full-deficit} and \eqref{eq:matrix-majorization-target} are two
+forms of the same sharp gap: the first resolves the scalar remainder, while the
+second records the module information that the scalar remainder omits.
+
+\begin{remark}[Skew-symmetry alone is insufficient]
+On \(\ell^2(\N)\), let \(\mathsf G e_n=n^{-1}e_n\) and, on every pair
+\((e_{2j-1},e_{2j})\), define
+\[
+  Be_{2j-1}=\frac1{\sqrt{2j}}e_{2j},
+  \qquad
+  Be_{2j}=-\frac1{\sqrt{2j}}e_{2j-1}.
+\]
+Then \(B\) is compact and skew-symmetric, while
+\[
+  \Gamma:=\mathsf G-B^*B\geq0,
+  \qquad
+  \Tr\Gamma
+  =\sum_{j\geq1}\left(\frac1{2j-1}-\frac1{2j}\right)=\log2.
+\]
+Nevertheless
+\(\sup_m m\mu_m(\mathsf G)=1>\log2\).  Hence positivity of the defect and
+skew-symmetry do not imply \eqref{eq:matrix-majorization-target}; a proof must
+use the projection and module relations in
+\eqref{eq:module-completion}--\eqref{eq:projection-shadow}.
+\end{remark}
+
+\begin{theorem}[Strictness of the factor \(3/2\) bound]
+\label{thm:strict-three-halves}
+If \(\Omega\) is a bounded smooth planar domain, then for every finite
+\(m\geq1\),
+\begin{equation}
+  \lambda_m(\Omega)
+  >\frac{8\pi}{3}\frac mA.
+  \label{eq:strict-three-halves}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose equality holds and put \(L=\lambda_m\).  The proof of
+Theorem~\ref{thm:refined} then forces equality at every step.  In particular,
+\(\overline\lambda_m=L\), the partial trace equals the total trace, and
+\[
+  \Tr((I-P_m)\cQ(I-P_m))=0.
+\]
+Since \(\cQ\geq0\), Proposition~\ref{prop:shadow-diagonal} gives
+\(P_-u_j=0\) for every \(j>m\).  Hence every element of
+\(\Ran P_-=\overline{A^2(\Omega)}\) is orthogonal to
+\(u_{m+1},u_{m+2},\ldots\), so \(\Ran P_-\) is contained in the
+finite-dimensional span of \(u_1,\ldots,u_m\).  This is impossible: the
+anti-holomorphic polynomials
+\(1,\bar z,\bar z^2,\ldots\) are linearly independent in \(L^2(\Omega)\).
+\end{proof}
+
+\begin{remark}[A shorter domain-specific exclusion]
+Equality in the factor-\(3/2\) estimate also forces
+\(\lambda_1=\cdots=\lambda_m=L\).  The ground state of each connected
+component is simple, so at least \(m\) components have first eigenvalue \(L\).
+Summing Faber--Krahn over those components gives
+\[
+  LA\geq m\pi j_{0,1}^2>\frac{8\pi m}{3},
+\]
+contradicting equality.  The shadow proof above is retained because its
+operator structure, unlike this shortcut, feeds the quantitative continuation.
+\end{remark}
+
+Strictness alone gives no uniform improvement, because the unused trace may
+tend to zero along a degenerating sequence.  The exact form of such a sequence
+can nevertheless be quantified.
+
+\begin{theorem}[Quantitative rigidity near \(3/2\)]
+\label{thm:near-extremizer}
+Let \(\Omega\) be smooth, put
+\[
+  L=\lambda_m,
+  \qquad
+  t_m=\frac{AL}{4\pi m},
+  \qquad
+  r_m=\frac{\overline\lambda_m}{L},
+\]
+and suppose
+\begin{equation}
+  t_m\leq\frac23+\eps.
+  \label{eq:near-three-halves-assumption}
+\end{equation}
+Then, with
+\begin{equation}
+  \delta_\eps=
+  \frac{9\eps}{2(1+6\eps)},
+  \label{eq:delta-eps}
+\end{equation}
+one has
+\begin{align}
+  1-r_m&\leq\delta_\eps,
+  \label{eq:low-cluster}\\
+  \frac1m\sum_{j=1}^m
+  \left(1-\frac{\lambda_j}{L}\right)^2
+  &\leq\delta_\eps,
+  \label{eq:low-variance}\\
+  \Tr((I-P_m)\cQ(I-P_m))
+  &\leq\frac{4m\eps}{L}.
+  \label{eq:shadow-tail-small}
+\end{align}
+For the normalized crossing variables \(x=X/L\), \(y=Y/L\),
+\begin{equation}
+  0\leq
+  \mathbb E\bigl[(1-x)(y-1)\bigr]
+  \leq2\delta_\eps.
+  \label{eq:current-collapse}
+\end{equation}
+Thus every sequence approaching the factor \(3/2\) must simultaneously
+collapse its low spectrum to \(L\), its crossing current to the endpoint
+configuration \((L,3L)\), and its unused Hankel-shadow trace to zero.
+\end{theorem}
+
+\begin{proof}
+The refined inequality is
+\[
+  t_m\geq f(r_m),
+  \qquad
+  f(r)=\frac12\left(1+\frac1{4r-1}\right)
+      =\frac{2r}{4r-1}.
+\]
+Since \(f\) is decreasing and \(r_m\leq1\), inversion gives
+\[
+  1-r_m
+  \leq
+  \frac{3t_m-2}{4t_m-2}
+  \leq\frac{9\eps}{2(1+6\eps)}.
+\]
+For \(a_j=\lambda_j/L\in(0,1]\),
+\((1-a_j)^2\leq1-a_j\), proving \eqref{eq:low-variance}.
+
+By Theorem~\ref{thm:refined},
+\[
+  \Tr(P_m\cQ P_m)\geq\frac{8m}{3L},
+\]
+whereas \eqref{eq:near-three-halves-assumption} and
+\eqref{eq:area-trace} give
+\[
+  \Tr\cQ=\frac A\pi
+  =\frac{4mt_m}{L}
+  \leq\frac{8m}{3L}+\frac{4m\eps}{L}.
+\]
+This proves \eqref{eq:shadow-tail-small}.
+
+Finally, let
+\(q_2=m^{-1}\sum_{j\leq m}(\lambda_j/L)^2\).  The exact cut moments give
+\[
+  \mathbb E(x+y)=4r_m,
+  \qquad
+  \mathbb E(xy)=3q_2.
+\]
+Hence
+\[
+  \mathbb E[(1-x)(y-1)]=4r_m-1-3q_2.
+\]
+The left side is nonnegative because \(x\leq1\leq y\).  Since
+\(a^2\geq2a-1\) on \([0,1]\), one has \(q_2\geq2r_m-1\), and therefore
+\[
+  4r_m-1-3q_2\leq2(1-r_m)\leq2\delta_\eps.
+\]
+\end{proof}
+
+\section{The historical local theorem: an empty hypothesis class}
+\label{sec:local-model}
+
+\begin{warning}[Correction, 5 September 2026]
+The hypotheses in this section are inconsistent.  Note 24 proves that
+diagonal Bethe at levels zero and one makes $B_0,B_1$ injective, whereas
+off-diagonal Bethe at $(0,2)$ gives $B_1\overline{B_0}=0$.  Thus the theorem
+below is vacuous, and supplies no sharp nonempty local model to perturb.
+Its proof is preserved to show exactly which diagonal consequences were
+used before the omitted off-diagonal constraint was checked.
+\end{warning}
+
+The scalar ladder in the preceding manuscript coupled only adjacent levels
+and retained only the moduli \(|z_{ab}|\).  The full matrix algebra excludes
+every such nearest-level realization under the hypotheses below.
+
+Let
+\[
+  L=\Lambda_0<\Lambda_1<\Lambda_2<\cdots
+\]
+be the distinct eigenvalues of an abstract positive operator, let
+\(E_n\) be the corresponding finite-dimensional eigenspaces, and write
+\(d_n=\dim E_n\).  Let \(Z\) have a complex symmetric matrix in a real
+eigenbasis, and assume the Euclidean identities
+\eqref{eq:flat-matrix}--\eqref{eq:Bethe-matrix}.  Define the normalized
+coordinate \(T\) by the same matrix formula \eqref{eq:T-matrix}, and assume
+\(\cQ=[T^*,T]\geq0\) is trace class.
+
+\begin{definition}[Nearest-neighbor spectral locality]
+\label{def:locality}
+The model is spectrally local if
+\begin{equation}
+  Z(E_n)\subset E_{n-1}\oplus E_n\oplus E_{n+1}
+  \qquad(n\geq0),
+  \label{eq:nearest-neighbor}
+\end{equation}
+where \(E_{-1}=\{0\}\).
+\end{definition}
+
+Put
+\[
+  \Delta_n=\Lambda_{n+1}-\Lambda_n,
+  \qquad
+  B_n=P_{E_{n+1}}Z|_{E_n}:E_n\longrightarrow E_{n+1}.
+\]
+Because the matrix of \(Z\) is symmetric, the reverse block is \(B_n^T\),
+not \(B_n^*\).
+
+\begin{lemma}[Level-block identities]
+\label{lem:level-blocks}
+Under \eqref{eq:nearest-neighbor}, with \(B_{-1}=0\),
+\begin{align}
+  \Delta_n^2B_n^*B_n
+  +\Delta_{n-1}^2\overline{B_{n-1}}B_{n-1}^T
+  &=4\Lambda_n I_{E_n},
+  \label{eq:level-Bethe}\\
+  \Delta_n B_n^TB_n
+  &=\Delta_{n-1}B_{n-1}B_{n-1}^T,
+  \label{eq:level-flat-diagonal}\\
+  (2\Lambda_{n+1}-\Lambda_n-\Lambda_{n+2})
+  B_{n+1}B_n
+  &=0.
+  \label{eq:level-flat-two-step}
+\end{align}
+At the bottom level,
+\begin{equation}
+  \Delta_0\bigl(B_0^*B_0+(B_0^*B_0)^T\bigr)
+  =4I_{E_0}.
+  \label{eq:bottom-TRK}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the \(E_n\)-diagonal block of \eqref{eq:Bethe-matrix}.  The only
+nonzero gap blocks are the outgoing block \(B_n\) and the reverse incoming
+block \(B_{n-1}^T\), which gives \eqref{eq:level-Bethe}.  The
+\(E_n\)-diagonal block of \eqref{eq:flat-matrix} gives
+\eqref{eq:level-flat-diagonal}.  Its block from \(E_n\) to \(E_{n+2}\)
+has the unique intermediate space \(E_{n+1}\), giving
+\eqref{eq:level-flat-two-step}.  Finally, the bottom diagonal block of
+\eqref{eq:TRK-matrix} is \eqref{eq:bottom-TRK}.
+\end{proof}
+
+\begin{theorem}[Matrix locality forces the sharp P\'olya constant]
+\label{thm:local-sharp}
+Every spectrally local matrix oscillator satisfying the hypotheses above has
+\begin{equation}
+  \Lambda_n\geq
+  \frac{4M_n}{\Tr\cQ},
+  \qquad
+  M_n=\sum_{r=0}^n d_r.
+  \label{eq:abstract-Polya}
+\end{equation}
+Equivalently, if \(\Tr\cQ=A/\pi\), then every eigenvalue in the model obeys
+\begin{equation}
+  \lambda_m\geq\frac{4\pi m}{A}.
+  \label{eq:local-Polya}
+\end{equation}
+More precisely:
+\begin{enumerate}
+  \item every \(B_n\) is injective;
+  \item \(\Lambda_n=(2n+1)L\);
+  \item \(d_{n+1}\geq d_n\) and \(d_1\geq2d_0\);
+  \item finite trace forces \(d_n\) to be eventually constant, say
+        \(d_n=D\), and
+        \(\Tr\cQ=2D/L\).
+\end{enumerate}
+\end{theorem}
+
+\status{Vacuous implication: the stated abstract model has no nonzero realization}
+
+\begin{proof}
+\emph{Step 1: injectivity.}
+At the bottom, \eqref{eq:level-Bethe} gives
+\[
+  \Delta_0^2B_0^*B_0=4L I,
+\]
+so \(B_0\) is injective.  For \(n\geq1\), the previous level of
+\eqref{eq:level-Bethe} implies
+\[
+  \Delta_{n-1}^2\norm{B_{n-1}}^2\leq4\Lambda_{n-1}.
+\]
+Since \(\overline{B_{n-1}}B_{n-1}^T\) has the same nonzero eigenvalues as
+\(B_{n-1}^*B_{n-1}\), \eqref{eq:level-Bethe} yields
+\[
+  \Delta_n^2B_n^*B_n
+  \geq4(\Lambda_n-\Lambda_{n-1})I>0.
+\]
+Thus every \(B_n\) is injective.
+
+\emph{Step 2: arithmetic levels.}
+The composition \(B_{n+1}B_n\) is injective and hence nonzero.  Therefore
+\eqref{eq:level-flat-two-step} forces
+\[
+  \Lambda_{n+2}-\Lambda_{n+1}
+  =\Lambda_{n+1}-\Lambda_n.
+\]
+All gaps are equal to a constant \(\delta\).  At the bottom,
+\eqref{eq:level-Bethe} gives
+\(B_0^*B_0=4L\delta^{-2}I\).  Insert this in
+\eqref{eq:bottom-TRK}:
+\[
+  \delta\frac{8L}{\delta^2}I=4I.
+\]
+Hence \(\delta=2L\), and
+\[
+  \Lambda_n=L+2nL=(2n+1)L.
+\]
+
+\emph{Step 3: multiplicities.}
+Injectivity of \(B_n:E_n\to E_{n+1}\) gives
+\(d_{n+1}\geq d_n\).  At the bottom,
+\eqref{eq:level-flat-diagonal} says \(B_0^TB_0=0\).  Since \(B_0\) is
+injective, its range is a \(d_0\)-dimensional totally isotropic subspace of
+\(\C^{d_1}\) for the nondegenerate symmetric bilinear form
+\(v^Tw\).  Such a subspace has dimension at most \(d_1/2\).  Thus
+\(d_1\geq2d_0\).
+
+\emph{Step 4: current through a complete level cut.}
+Let
+\[
+  F_n=2L\norm{B_n}_{S_2}^2.
+\]
+This is the total oscillator current from \(E_n\) to \(E_{n+1}\).  Summing
+the scalar Thomas--Reiche--Kuhn identity over all states in \(E_n\) gives
+\[
+  F_n-F_{n-1}=2d_n,
+  \qquad F_{-1}=0.
+\]
+Consequently,
+\begin{equation}
+  F_n=2M_n.
+  \label{eq:Fn-Mn}
+\end{equation}
+Since only the block \(B_n\) crosses the complete cut
+\(E_0\oplus\cdots\oplus E_n\), the finite-cut commutator identity is
+\begin{equation}
+  q_n:=\Tr(P_{\leq n}\cQ P_{\leq n})
+  =2M_n\left(\frac1{(2n+1)L}+\frac1{(2n+3)L}\right).
+  \label{eq:qn-local}
+\end{equation}
+
+\emph{Step 5: finite trace and eventual multiplicity.}
+Because \(\cQ\) is positive trace class, \(q_n\leq\Tr\cQ\).  The sequence
+\((d_n)\) is nondecreasing.  It is bounded: for fixed \(n\), put
+\(k=2n+1\).  Then
+\(M_k\geq(n+1)d_n\), and \eqref{eq:qn-local} gives
+\[
+  \Tr\cQ\geq q_k
+  \geq\frac{4(n+1)}{(4n+5)L}d_n
+  \geq\frac{4}{5L}d_n.
+\]
+A bounded nondecreasing integer sequence is eventually constant; denote its
+limit by \(D\).  Since \(P_{\leq n}\to I\) strongly and \(\cQ\) is trace
+class, \(q_n\to\Tr\cQ\).  Taking the limit in
+\eqref{eq:qn-local}, with \(M_n=Dn+O(1)\), gives
+\begin{equation}
+  \Tr\cQ=\frac{2D}{L}.
+  \label{eq:trace-D}
+\end{equation}
+
+\emph{Step 6: the sharp count.}
+Since \(d_1\geq2d_0\) and \(d_n\leq D\), one has \(d_0\leq D/2\).  Hence
+\[
+  M_n=d_0+\sum_{r=1}^n d_r
+  \leq\frac D2+nD
+  =\frac{2n+1}{2}D.
+\]
+Using \(\Lambda_n=(2n+1)L\) and \eqref{eq:trace-D},
+\[
+  \frac{4M_n}{\Lambda_n}
+  \leq\frac{2D}{L}
+  =\Tr\cQ,
+\]
+which is \eqref{eq:abstract-Polya}.  If a rank \(m\) lies inside the level
+\(E_n\), then \(m\leq M_n\) and \(\lambda_m=\Lambda_n\), so the same
+inequality holds at rank \(m\).  Substitution of \(\Tr\cQ=A/\pi\) gives
+\eqref{eq:local-Polya}.
+\end{proof}
+
+\begin{corollary}[The scalar \(3/2\) ladder is not Euclidean]
+\label{cor:ladder-excluded}
+The quadratic graded ladder from
+\path{research/all-domains/2026-09-11-note-13-oscillator-transport-extensions.tex},
+\[
+  \Lambda_n=\frac{(n+1)(n+2)}2L,
+  \qquad d_n=2n+3,
+\]
+cannot satisfy the full Euclidean matrix identities.
+\end{corollary}
+
+\begin{proof}
+Its gaps are \((n+2)L\), whereas Theorem~\ref{thm:local-sharp} forces the
+constant gap \(2L\).  There is already a bottom-level contradiction:
+\(d_0=3\), \(d_1=5\), while the isotropic rank constraint gives
+\(d_1\geq2d_0=6\).
+\end{proof}
+
+\begin{warning}[Why this is not yet a domain theorem]
+For a nonzero smooth Dirichlet eigenfunction \(u_b\),
+\[
+  \sum_a\lambda_a(\lambda_a-\lambda_b)^2|z_{ab}|^2=\infty.
+\]
+Indeed, finiteness would mean \(Du_b\in H^1_0(\Omega)\), but on the boundary
+\(Du_b=(\nu_x+i\nu_y)\partial_\nu u_b\), whose trace cannot vanish without
+forcing both Cauchy data of \(u_b\) to vanish.  Thus the actual coordinate
+matrix has an unavoidable long spectral tail.  Note 24 proves this on
+arbitrary bounded open sets by zero extension.  Theorem~\ref{thm:local-sharp}
+does not establish a sharp realizable local model: its assumptions are
+inconsistent.  The nonlocal terms supply essential off-diagonal cancellation.
+\end{warning}
+
+\begin{gap}[Historical stability proposal; no realizable base model]
+\label{gap:tail-stability}
+The former proposal was a stable version of Theorem~\ref{thm:local-sharp}:
+if the Bethe mass and
+flatness defect carried by jumps beyond neighboring spectral windows are
+\(\eta\), then
+\[
+  \Tr\cQ
+  \geq(1-o_{\eta\to0}(1))\frac{4m}{\lambda_m}.
+\]
+Note 24's forced-leakage inequality shows that this small-error limit is
+unavailable at fixed positive relative gaps.  A successful replacement must
+first specify a nonempty comparison class and retain the off-diagonal
+transitions.  The quantitative tail and retained-trace bounds in Note 24
+do not establish the displayed estimate.
+\end{gap}
+
+\section{Tensorized max--Riesz amplification}
+\label{sec:tensor}
+
+The preceding section retains a vacuous implication from inconsistent local
+premises.  This section gives an independent endpoint amplification in which the
+constant tends to one as the tensor order grows.  The construction is exact and
+does not assume simple eigenvalues or boundary regularity.
+
+For an integer \(k\geq1\), work on \(L^2(\Omega)^{\otimes k}\) and let
+\(\mathsf H_i\) denote the Dirichlet Laplacian acting in the \(i\)-th factor.
+The operators strongly commute.  Define their spectral maximum by
+\[
+  \mathsf M_k:=\max(\mathsf H_1,\ldots,\mathsf H_k).
+\]
+Thus, on the tensor-product eigenbasis,
+\[
+  \mathsf M_k
+  (u_{j_1}\otimes\cdots\otimes u_{j_k})
+  =\max_{1\leq i\leq k}\lambda_{j_i}
+   (u_{j_1}\otimes\cdots\otimes u_{j_k}).
+\]
+Set
+\begin{equation}
+  \mathcal R_k(E):=\Tr(E-\mathsf M_k)_+.
+  \label{eq:max-Riesz}
+\end{equation}
+
+\begin{lemma}[Layer-cake identity]
+\label{lem:max-layer}
+For every \(E>0\),
+\begin{equation}
+  \boxed{
+  \mathcal R_k(E)=\int_0^E N_D(t)^k\,\dd t.}
+  \label{eq:max-layer}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the tensor-product diagonalization,
+\[
+  \mathcal R_k(E)
+  =\sum_{j_1,\ldots,j_k}
+    \bigl(E-\max_i\lambda_{j_i}\bigr)_+.
+\]
+For each tuple,
+\[
+  \bigl(E-\max_i\lambda_{j_i}\bigr)_+
+  =\int_0^E
+    \one_{\{\lambda_{j_1}\leq t,\ldots,\lambda_{j_k}\leq t\}}\,\dd t.
+\]
+Tonelli's theorem gives \eqref{eq:max-layer}.
+\end{proof}
+
+\begin{theorem}[Root-constant amplification]
+\label{thm:root-amplification}
+Suppose that there is an unbounded set \(\mathcal K\subset\N\) and constants
+\(C_k\geq1\), \(k\in\mathcal K\), such that
+\begin{equation}
+  \mathcal R_k(E)
+  \leq
+  \frac{C_k}{k+1}
+  \left(\frac{A}{4\pi}\right)^kE^{k+1}
+  \qquad(E>0),
+  \label{eq:max-Riesz-bound}
+\end{equation}
+and
+\begin{equation}
+  \lim_{\substack{k\to\infty\\k\in\mathcal K}}C_k^{1/k}=1.
+  \label{eq:root-one}
+\end{equation}
+Then the planar Dirichlet P\'olya inequality holds on \(\Omega\).
+Conversely, P\'olya implies \eqref{eq:max-Riesz-bound} with \(C_k=1\) for
+every \(k\).
+\end{theorem}
+
+\begin{proof}
+Fix \(m\) and write \(L=\lambda_m\).  For every \(\alpha>1\),
+\(N_D(t)\geq m\) on \([L,\alpha L]\), hence Lemma~\ref{lem:max-layer} gives
+\[
+  (\alpha-1)Lm^k
+  \leq\mathcal R_k(\alpha L).
+\]
+Combining this with \eqref{eq:max-Riesz-bound} yields
+\[
+  \frac{m}{(A/(4\pi))L}
+  \leq
+  C_k^{1/k}
+  \left(
+    \frac{\alpha^{k+1}}{(k+1)(\alpha-1)}
+  \right)^{1/k}.
+\]
+The parenthesized quantity is minimized at
+\(\alpha=(k+1)/k\), where its \(k\)-th root equals \(1+1/k\).  Thus
+\begin{equation}
+  \frac{4\pi m}{AL}
+  \leq C_k^{1/k}\left(1+\frac1k\right).
+  \label{eq:amplified-rank}
+\end{equation}
+Letting \(k\to\infty\) through \(\mathcal K\) proves
+\(L\geq4\pi m/A\).
+
+Conversely, if P\'olya holds, then \(N_D(t)\leq At/(4\pi)\).  Inserting this
+in \eqref{eq:max-layer} gives
+\[
+  \mathcal R_k(E)
+  \leq\left(\frac A{4\pi}\right)^k
+       \int_0^E t^k\,\dd t,
+\]
+which is \eqref{eq:max-Riesz-bound} with \(C_k=1\).
+\end{proof}
+
+\begin{remark}[The factor \(3/2\) is the second tensor endpoint]
+At \(k=2\), the implication in the proof reads
+\[
+  \mathcal R_2(E)
+  \leq\frac13\left(\frac A{4\pi}\right)^2E^3
+  \quad\Longrightarrow\quad
+  \lambda_m\geq\frac{8\pi}{3}\frac mA.
+\]
+Thus the scalar oscillator constant is exactly the one-step loss of the
+max--Riesz amplification at tensor order two.  Higher tensor order removes the
+loss provided the constants are controlled only at the root scale.
+\end{remark}
+
+\subsection{\texorpdfstring{The arithmetic-mean route and its \(e\)-barrier}{The arithmetic-mean route and its e-barrier}}
+
+Since the \(\mathsf H_i\) commute,
+\[
+  \mathsf M_k\geq\frac1k\sum_{i=1}^k\mathsf H_i.
+\]
+Therefore the sharp Berezin inequality for the Dirichlet Laplacian on
+\(\Omega^k\) gives
+\begin{align}
+  \mathcal R_k(E)
+  &\leq
+  \Tr\left(E-\frac1k\sum_{i=1}^k\mathsf H_i\right)_+
+  \notag\\
+  &\leq
+  \frac1{k+1}\frac{k^k}{k!}
+  \left(\frac A{4\pi}\right)^kE^{k+1}.
+  \label{eq:e-barrier}
+\end{align}
+Indeed, \(k^{-1}\sum_i\mathsf H_i\) is \(k^{-1}\) times the Dirichlet
+Laplacian on the \(2k\)-dimensional product domain, and the displayed constant
+is the corresponding phase-space integral.  Stirling's formula gives
+\[
+  \left(\frac{k^k}{k!}\right)^{1/k}\longrightarrow e.
+\]
+Hence ordinary tensorization of the arithmetic mean cannot prove P\'olya: it
+reproduces the familiar exponential endpoint loss.
+
+\subsection{\texorpdfstring{Spectral \(\ell^p\)-means have the correct root constant}{Spectral lp-means have the correct root constant}}
+
+For \(p\geq1\), define
+\begin{equation}
+  \mathsf M_{k,p}
+  :=k^{-1/p}
+    \left(\sum_{i=1}^k\mathsf H_i^p\right)^{1/p}.
+  \label{eq:lp-mean}
+\end{equation}
+Joint functional calculus gives
+\(
+  \mathsf M_{k,p}\leq\mathsf M_k
+\), and consequently
+\begin{equation}
+  \mathcal R_k(E)
+  \leq\Tr(E-\mathsf M_{k,p})_+.
+  \label{eq:lp-domination}
+\end{equation}
+The homogeneous phase-space symbol is
+\[
+  m_{k,p}(\xi_1,\ldots,\xi_k)
+  =k^{-1/p}
+   \left(\sum_{i=1}^k|\xi_i|^{2p}\right)^{1/p}.
+\]
+
+\begin{lemma}[Exact \(\ell^p\) phase-space constant]
+\label{lem:lp-phase}
+One has
+\begin{equation}
+  \frac{A^k}{(2\pi)^{2k}}
+  \int_{(\R^2)^k}(E-m_{k,p}(\xi))_+\,\dd\xi
+  =
+  \frac{C_{k,p}}{k+1}
+  \left(\frac A{4\pi}\right)^kE^{k+1},
+  \label{eq:lp-phase}
+\end{equation}
+where
+\begin{equation}
+  C_{k,p}
+  =k^{k/p}
+   \frac{\Gamma(1+1/p)^k}{\Gamma(1+k/p)}.
+  \label{eq:Ckp}
+\end{equation}
+In particular,
+\begin{equation}
+  C_{k,k}=k\,\Gamma(1+1/k)^k,
+  \qquad
+  C_{k,k}^{1/k}\longrightarrow1.
+  \label{eq:Ckk}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(s_i=|\xi_i|^2\).  Since polar measure in each copy of \(\R^2\) is
+\(\pi\,\dd s_i\),
+\[
+  \bigl|\{\xi:m_{k,p}(\xi)\leq t\}\bigr|
+  =\pi^k k^{k/p}t^k
+    \frac{\Gamma(1+1/p)^k}{\Gamma(1+k/p)}.
+\]
+Layer cake in \(t\) gives \eqref{eq:lp-phase}.  Formula
+\eqref{eq:Ckk} follows by taking \(p=k\) and using \(\Gamma(2)=1\).  Finally,
+\[
+  \frac1k\log C_{k,k}
+  =\frac{\log k}{k}+\log\Gamma(1+1/k)\longrightarrow0.
+\]
+\end{proof}
+
+The phase-space computation has therefore reached the optimal root constant.
+It does not give a Riesz bound for the spectral mean: the required comparison
+with its phase-space integral remains open.
+
+\begin{theorem}[Subexponential boundary completion would prove P\'olya]
+\label{thm:boundary-completion}
+Assume that, for an unbounded set \(\mathcal K\subset\N\), there are constants
+\(D_k\geq1\) satisfying \(D_k^{1/k}\to1\) and
+\begin{equation}
+  \Tr(E-\mathsf M_{k,k})_+
+  \leq
+  D_k\frac{C_{k,k}}{k+1}
+  \left(\frac A{4\pi}\right)^kE^{k+1}
+  \qquad(E>0).
+  \label{eq:boundary-completion}
+\end{equation}
+Then P\'olya holds on \(\Omega\).
+\end{theorem}
+
+\begin{proof}
+Combine \eqref{eq:lp-domination}, \eqref{eq:Ckk}, and
+Theorem~\ref{thm:root-amplification}.  The resulting constants are
+\(D_kC_{k,k}\), whose \(k\)-th roots tend to one.
+\end{proof}
+
+\begin{warning}[Symbolic and spectral realizations must be distinguished]
+Laptev's constant-coefficient extension of the Berezin inequality
+\cite{Laptev1997} applies to the Friedrichs realization obtained by closing the
+symbolic quadratic form on \(C_c^\infty\).  That is not the operator in
+\eqref{eq:lp-mean}.  A related boundary distinction already occurs for one
+factor and \(p=2\): on a smooth domain the form domain of the spectral power
+\(\mathsf H^2\) is
+\[
+  \dom\mathsf H=H^2(\Omega)\cap H^1_0(\Omega),
+\]
+which gives the Navier realization, whereas the Friedrichs realization of
+\(|\xi|^4\) has form domain \(H^2_0(\Omega)\), corresponding to clamped
+conditions.  Since
+\[
+  H^2_0(\Omega)\subsetneq H^2(\Omega)\cap H^1_0(\Omega),
+\]
+the clamped operator is larger.  Hence its Riesz mean is smaller, and its
+Berezin upper bound does not control the spectral-power Riesz mean in the
+opposite direction.  This comparison of fourth-order powers must not be
+confused with the direct Friedrichs realization of the order-two symbol
+\(m_{k,k}\), whose form domain is \(H^1_0(\Omega^k)\).  The latter also fails
+to give the proposed direct multiplicative comparison, as follows.
+\end{warning}
+
+\begin{proposition}[The direct multiplicative comparison is false]
+\label{prop:symbolic-threshold-obstruction}
+For \(k\geq2\), let \(F_k\) be the Friedrichs realization on \(\Omega^k\)
+of the symbol \(m_{k,k}\) defined above.  No finite constant \(D_k\)
+can satisfy
+\[
+ \Tr(E-\mathsf M_{k,k})_+\leq D_k\Tr(E-F_k)_+
+ \qquad\text{for every }E>0.
+\]
+\end{proposition}
+\begin{proof}
+The power-mean inequality gives
+\[
+ m_{k,k}(\xi_1,\ldots,\xi_k)
+ \geq\frac1k\sum_{i=1}^k|\xi_i|^2,
+\]
+with equality only when all \(|\xi_i|^2\) agree.  That set has Lebesgue
+measure zero for \(k\geq2\).  Thus the Fourier quadratic form of \(F_k\)
+on every nonzero zero-extended \(u\in H^1_0(\Omega^k)\) is strictly larger
+than \(k^{-1}\sum_i\|\nabla_i u\|_2^2\), which is at least
+\(\lambda_1(\Omega)\|u\|_2^2\).  The symbol is comparable to
+\(\sum_i|\xi_i|^2\), so the form has compact resolvent and its minimum is
+attained.  Consequently \(\nu_1(F_k)>\lambda_1(\Omega)\).
+On the other hand, \(u_1^{\otimes k}\) is a first eigenfunction of
+\(\mathsf M_{k,k}\) with eigenvalue \(\lambda_1(\Omega)\).  For an energy
+strictly between these thresholds, the left Riesz mean is positive and the
+right Riesz mean is zero.
+\end{proof}
+
+\begin{gap}[Subexponential phase-space bound for the spectral mean]
+\label{gap:boundary-completion}
+Prove \eqref{eq:boundary-completion}, uniformly in the energy, with
+\(D_k=e^{o(k)}\) along an unbounded sequence.  Polynomial losses in \(k\)
+are harmless; a fixed exponential loss does not reach the sharp endpoint by
+this amplification.  The former claim that this was equivalent to a direct
+same-energy multiplicative comparison with a Friedrichs Riesz mean is false
+by Proposition~\ref{prop:symbolic-threshold-obstruction}.  The displayed
+phase-space bound is a separate unresolved target.
+\end{gap}
+
+\begin{remark}[Why this route is genuinely different]
+The tensor parameter \(k\) does not smooth the original counting function.  It
+raises the count to the \(k\)-th power before applying a first Riesz mean, so a
+single positive defect is exponentially amplified.  The limiting argument is
+therefore an \(L^k\to L^\infty\) principle rather than an attempted inversion of
+a fixed smoothing transform.
+\end{remark}
+
+\section{A planar Hodge doubling criterion}
+\label{sec:Hodge}
+
+There is a second way to supply the missing spectral copy.  It uses the
+special two-dimensional relation between scalar Dirichlet and Neumann spectra
+and the absolute Hodge Laplacian on one-forms.
+
+Assume in this section that \(\Omega\) is bounded, connected, simply connected,
+and Lipschitz.  Write
+\[
+  0=\mu_1<\mu_2\leq\mu_3\leq\cdots
+\]
+for its Neumann eigenvalues, and set
+\[
+  N_N^+(E):=\#\{j\geq2:\mu_j\leq E\}.
+\]
+Rohleder's planar theorem gives
+\begin{equation}
+  \mu_{m+2}\leq\lambda_m,
+  \qquad m\geq1.
+  \label{eq:Rohleder}
+\end{equation}
+Moreover, the positive spectrum of the absolute Hodge Laplacian on one-forms
+is the multiset union of the positive Neumann spectrum and the Dirichlet
+spectrum; see \cite{Rohleder2025,Muravyev2025}.
+
+\begin{theorem}[Weighted Hodge threshold criterion]
+\label{thm:Hodge-criterion}
+Fix \(\theta>0\).  Suppose that, at every Dirichlet threshold
+\(L=\lambda_m\),
+\begin{equation}
+  N_D(L)+\theta N_N^+(L)
+  \leq
+  (1+\theta)\frac{AL}{4\pi}+\theta.
+  \label{eq:Hodge-weighted}
+\end{equation}
+Then P\'olya holds on \(\Omega\).
+\end{theorem}
+
+\begin{proof}
+At \(L=\lambda_m\), one has \(N_D(L)\geq m\).  By
+\eqref{eq:Rohleder}, the positive Neumann eigenvalues
+\(\mu_2,\ldots,\mu_{m+2}\) are all at most \(L\), so
+\(N_N^+(L)\geq m+1\).  Therefore
+\[
+  (1+\theta)m+\theta
+  \leq N_D(L)+\theta N_N^+(L)
+  \leq(1+\theta)\frac{AL}{4\pi}+\theta.
+\]
+Canceling \(\theta\) and dividing by \(1+\theta\) gives
+\(m\leq AL/(4\pi)\).
+\end{proof}
+
+Two previously proposed versions are
+\begin{align}
+  N_D(\lambda_m)+N_N^+(\lambda_m)
+  &\leq\frac{A\lambda_m}{2\pi}+1,
+  \label{eq:Hodge-unweighted}\\
+  N_D(\lambda_m)+\frac12N_N^+(\lambda_m)
+  &\leq\frac{3A\lambda_m}{8\pi}+\frac12.
+  \label{eq:Hodge-half}
+\end{align}
+Both proposed estimates are false, including at Dirichlet thresholds, as
+the square calculation below shows.  The general conditional implication
+in Theorem~\ref{thm:Hodge-criterion} remains valid.
+
+\begin{remark}[Boundary terms cancel at the Weyl level]
+Whenever the two-term counting laws hold, the two scalar spectra forming the
+absolute one-form spectrum have opposite boundary terms.  Thus the combined count in
+\eqref{eq:Hodge-unweighted} has the correct leading term and no perimeter term.
+This asymptotic cancellation does not determine the sign at a finite
+Dirichlet threshold.
+\end{remark}
+
+\begin{warning}[No all-energy bound of this form is possible]
+The threshold restriction in Theorem~\ref{thm:Hodge-criterion} is essential.
+For a rectangle of length \(\ell\) and width \(w\), with \(\ell/w\to\infty\),
+choose \(E=x^2/w^2\) with \(0<x<\pi\).  Then \(N_D(E)=0\), while the
+longitudinal Neumann modes give
+\[
+  N_N^+(E)=\frac{x}{\pi}\frac{\ell}{w}+O(1).
+\]
+On the other hand,
+\[
+  (1+\theta)\frac{AE}{4\pi}+\theta
+  =\frac{1+\theta}{4\pi}x^2\frac{\ell}{w}+O(1).
+\]
+For every fixed \(\theta>0\), choosing
+\(0<x<4\theta/(1+\theta)\) makes the weighted Neumann count larger than the
+right side for all sufficiently large aspect ratios.  Thus any proof must use
+that \(E\) is a Dirichlet eigenvalue, or include an additional geometric
+remainder.
+\end{warning}
+
+\begin{proposition}[The two proposed threshold estimates fail on the square]
+\label{prop:Hodge-square}
+For \(\Omega=(0,1)^2\) and \(L=5\pi^2\),
+\[
+ N_D(L)=3,\qquad N_N^+(L)=7.
+\]
+Thus neither \eqref{eq:Hodge-unweighted} nor \eqref{eq:Hodge-half} holds.
+\end{proposition}
+\begin{proof}
+The Dirichlet pairs are \((1,1),(1,2),(2,1)\).  The positive Neumann
+pairs additionally include \((1,0),(2,0),(0,1),(0,2)\).  For \(\theta=1\),
+the proposed inequality would require \(10\leq5\pi/2+1\); for
+\(\theta=1/2\), it would require \(13/2\leq15\pi/8+1/2\).
+Both are contradicted by \(\pi<22/7<16/5\).
+\end{proof}
+
+\begin{gap}[A remaining weighted Hodge threshold question]
+\label{gap:Hodge}
+No fixed \(\theta>0\) satisfying \eqref{eq:Hodge-weighted} throughout the
+stated domain class is established here.  The square at \(L=5\pi^2\)
+requires \(\theta\leq(5\pi-12)/(24-5\pi)\), excluding the two preferred
+values.  Rohleder's variational space
+\[
+  \int_\Omega\bigl(|\operatorname{div}v|^2+|\operatorname{curl}v|^2\bigr)
+\]
+already combines the two spectra and makes the planar cancellation exact.
+The remaining question is whether any admissible weight permits the stated
+finite-threshold estimate.  Neither the all-energy comparison nor the two
+proposed threshold estimates can supply it.
+\end{gap}
+
+\section{Synthesis and exact remaining obstruction}
+\label{sec:synthesis}
+
+The two routes have different, explicitly limited statuses:
+\begin{enumerate}
+  \item The full Euclidean matrix algebra excludes the entire nearest-level
+        model, including the scalar \(3/2\) ladder.  Note 24 corrects the
+        former interpretation as a realizable sharp local theorem.
+  \item The tensor max--Riesz inequality has sharp constant one in the limit
+        \(k\to\infty\).  Its phase-space model also has root constant one,
+        but the required bound for the spectral mean is unproved and the
+        proposed direct multiplicative comparison is false.
+\end{enumerate}
+The Dirichlet boundary creates long spectral jumps in the coordinate matrix
+and additional traces in high spectral powers.  No equivalence between the
+matrix and tensor targets is proved.  The tensor route still requires
+its stated subexponential phase-space bound.  Notes 24 and 26 give quantitative
+tail estimates and additional obstructions for the matrix route.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}}
+\toprule
+Statement & Status & Content \\
+\midrule
+\endfirsthead
+\toprule
+Statement & Status & Content \\
+\midrule
+\endhead
+Universal factor \(3/2\) & \StatusSource &
+\(\lambda_m\geq(8\pi/3)m/A\), imported from the preceding oscillator manuscript. \\
+Exact scalar deficit & \StatusProved &
+Equation \eqref{eq:full-deficit} identifies all scalar remainder terms and the
+exact additional \(4m/(3\lambda_m)\) needed for P\'olya. \\
+Full polarized Euclidean identities & \StatusProved &
+Flatness, polarized TRK, and polarized Bethe are proved without scalarization;
+the product cut moment is imported from Note 15. \\
+Canonical inverse completion & \StatusProved &
+The internal inverse is skew-symmetric, the shadow is a normalized projection,
+and the coupled module identities \eqref{eq:module-completion} hold. \\
+Sharp projection majorization & \StatusGap &
+Equation \eqref{eq:matrix-majorization-target} is equivalent to P\'olya; skew
+symmetry and positivity alone are insufficient. \\
+Strictness and concentration at \(3/2\) & \StatusProved &
+Equality is impossible on a smooth domain; every near-extremizer has collapsed lower spectrum, crossing current, and Hankel tail. \\
+Historical local matrix theorem & Vacuous &
+Note 24 proves its hypotheses inconsistent from three polarized Bethe blocks;
+the retained implication gives no realizable sharp comparison model. \\
+Domain-level matrix continuation & \StatusGap &
+Note 24 retains long tails quantitatively; Note 26 refutes projection--skew
+closure alone.  Full module majorization remains unproved. \\
+Max--Riesz root amplification & \StatusProved &
+Any tensor estimate with \(C_k^{1/k}\to1\) implies P\'olya; P\'olya gives \(C_k=1\). \\
+Spectral \(\ell^k\) phase-space constant & \StatusProved &
+\(C_{k,k}=k\Gamma(1+1/k)^k\) and \(C_{k,k}^{1/k}\to1\). \\
+Subexponential spectral-mean bound & \StatusGap &
+Equation \eqref{eq:boundary-completion} would prove P\'olya; the direct
+multiplicative comparison with a Friedrichs Riesz mean is refuted. \\
+Weighted Hodge criterion & \StatusProved &
+The threshold estimate \eqref{eq:Hodge-weighted}, for any fixed \(\theta>0\), implies P\'olya on simply connected domains. \\
+Hodge threshold estimates & Mixed &
+The choices \(\theta=1/2\) and \(\theta=1\) are refuted on the square;
+no admissible fixed positive weight is established. \\
+Full planar Dirichlet P\'olya conjecture & \StatusGap &
+No unconditional proof of the optimal constant for arbitrary bounded planar domains is obtained. \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Remaining tensor target and its limitation.}
+Estimate \eqref{eq:boundary-completion} permits a subexponential multiplicative
+loss in the tensor order.  Such a loss must control the entire spectral-mean
+Riesz expression uniformly in the energy; a count of boundary channels or a
+fixed-order asymptotic expansion does not by itself supply that estimate.
+The direct multiplicative comparison proposed earlier is refuted above.
+The phase-space reformulation is therefore retained as an exact conditional
+reduction, without claiming that it makes the conjecture easier.
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G.~P\'olya,
+On the eigenvalues of vibrating membranes,
+\emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+
+\bibitem{FLPSballs}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A. Sher,
+P\'olya's conjecture for Euclidean balls,
+\emph{Invent. Math.} \textbf{234} (2023), 129--169.
+
+\bibitem{FLPSannuli}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70425.
+
+\bibitem{JiangLin}
+R.~Jiang and F.~Lin,
+P\'olya's conjecture up to \(\varepsilon\)-loss and quantitative estimates for
+the remainder of Weyl's law,
+\emph{Comm. Pure Appl. Math.} (2026), e70058.
+
+\bibitem{AFJP1990}
+J.~Arazy, S.~D. Fisher, S.~Janson, and J.~Peetre,
+An identity for reproducing kernels in a planar domain and
+Hilbert--Schmidt Hankel operators,
+\emph{J. Reine Angew. Math.} \textbf{406} (1990), 179--199,
+\href{https://doi.org/10.1515/crll.1990.406.179}
+{doi:10.1515/crll.1990.406.179}.
+
+\bibitem{HarrellStubbe1997}
+E.~M. Harrell II and J.~Stubbe,
+On trace identities and universal eigenvalue estimates for some partial
+differential operators,
+\emph{Trans. Amer. Math. Soc.} \textbf{349} (1997), 1797--1809.
+
+\bibitem{LevitinParnovski2002}
+M.~Levitin and L.~Parnovski,
+Commutators, spectral trace identities, and universal estimates for eigenvalues,
+\emph{J. Funct. Anal.} \textbf{192} (2002), 425--445.
+
+\bibitem{Laptev1997}
+A.~Laptev,
+Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces,
+\emph{J. Funct. Anal.} \textbf{151} (1997), 531--545.
+
+\bibitem{Rohleder2025}
+J.~Rohleder,
+Inequalities between Neumann and Dirichlet Laplacian eigenvalues on planar
+domains,
+\emph{Math. Ann.} \textbf{392} (2025), 5553--5571.
+
+\bibitem{Muravyev2025}
+M.~Muravyev,
+Hodge Laplacian eigenvalues on surfaces with boundary,
+\emph{Ann. Math. Qu\'ebec} (2025), 73--92;
+arXiv:2412.19349.
+
+\end{thebibliography}
+
+\end{document}

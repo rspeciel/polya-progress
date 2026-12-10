@@ -1,0 +1,994 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+
+\hypersetup{pdftitle={Geometric and Variational Reductions},pdfauthor={Working research notes}}
+\title{Geometric and Variational Reductions\\
+\large Packing, extremizers, and perturbation around the disk}
+\author{Working research notes}
+\date{Consolidated 8 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document combines the related standalone notes listed in its parts. It preserves their mathematical arguments, hypotheses, countermodels, and open steps. The full planar Dirichlet P\'olya conjecture remains open.
+\end{abstract}
+
+\tableofcontents
+
+\part{Packing, renewal, and bracketing}
+\label{part:note05}
+
+\paragraph{Scope.}
+P\'olya's tiling argument is pushed in three directions.  Congruent packing gives the
+conjectured constant multiplied by the packing density.  Arbitrarily small
+homothetic copies can fill a square almost everywhere and yield an exact multiscale
+renewal inequality for the spectral defect.  A fully checked dyadic spectrum proves
+that this averaged inequality does not force the pointwise sign.  Finally,
+Dirichlet--Neumann bracketing, zero-area seams, and complement subtraction are
+audited with their exact inequality directions; each creates an interface loss of
+the wrong sign.
+
+\section{Equal-copy packing and tiling inheritance}
+
+In this document use
+\[
+  N_\Omega(t)=\#\{j:\lambda_j(\Omega)\leq t\},
+  \qquad A=|\Omega|.
+\]
+
+\begin{proposition}[Packing-density bound]
+Suppose there are integers \(n_\nu\to\infty\), squares \(Q_{L_\nu}\) of side
+\(L_\nu\), and \(n_\nu\) pairwise disjoint congruent copies of \(\Omega\) contained
+in \(Q_{L_\nu}\), such that
+\[
+  \frac{n_\nu A}{L_\nu^2}\longrightarrow\rho>0.
+\]
+Then
+\[
+  N_\Omega(t)\leq\frac{A}{4\pi\rho}t,
+  \qquad
+  \lambda_k(\Omega)\geq\frac{4\pi\rho}{A}k.
+\]
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Let \(U_\nu\) be the disjoint union of the copies.  Spectral additivity, domain
+monotonicity, scaling, and Weyl's law for the unit square give
+\[
+  n_\nu N_\Omega(t)=N_{U_\nu}(t)
+  \leq N_{Q_{L_\nu}}(t)
+  =N_{Q_1}(L_\nu^2t)
+  =\frac{L_\nu^2t}{4\pi}+o(L_\nu^2).
+\]
+Divide by \(L_\nu^2\), pass to the limit, and then set
+\(t=\lambda_k(\Omega)\).
+\end{proof}
+
+The conjecture follows at density one.  For a general shape, the loss \(\rho\) is a
+bulk packing loss and does not vanish with a larger container.
+
+\begin{proposition}[Inheritance from a P\'olya container]
+Let \(D\) satisfy the Dirichlet P\'olya inequality.  Suppose that, up to interfaces
+of measure zero, \(D\) is tiled by \(m\) congruent copies of \(\Omega\).  Then
+\(\Omega\) satisfies the Dirichlet P\'olya inequality.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Impose Dirichlet conditions on all tile interfaces and call the resulting disjoint
+union \(U\).  Its form domain is a subspace of \(H_0^1(D)\), so
+\[
+  mN_\Omega(t)=N_U(t)\leq N_D(t)
+  \leq\frac{|D|}{4\pi}t=\frac{mA}{4\pi}t.
+\]
+Divide by \(m\).  This is the finite-container form of the inheritance principle
+used in \cite{FLPSballs}.
+\end{proof}
+
+The magnitude of the density obstruction is concrete.  Congruent disks have maximal
+packing density \(\pi/\sqrt{12}\) \cite{ChangWang}; equal-copy packing alone would
+therefore leave a relative gap
+\[
+  \frac{\sqrt{12}}\pi-1\approx0.10266.
+\]
+The disk itself satisfies strict P\'olya \cite{FLPSballs}; it is used here only to
+measure the limitation of the mechanism.
+
+\section{Full-density multiscale homothetic packing}
+
+Assume in this section that \(|\partial\Omega|=0\), as holds for bounded Lipschitz
+domains.  This hypothesis cannot be silently dropped: the boundaries of the selected
+open copies must not consume positive planar measure.
+
+\begin{lemma}[Full-measure packing]
+Let \(Q\) be an open square.  There are pairwise disjoint homothetic copies
+\[
+  \Omega_j=a_j+r_j\Omega,
+  \qquad r_j>0,
+\]
+contained in \(Q\), such that
+\[
+  \left|Q\setminus\bigcup_{j\geq1}\Omega_j\right|=0,
+  \qquad
+  A\sum_{j\geq1}r_j^2=|Q|.
+\]
+All the \(r_j\) may be required to be smaller than any prescribed positive number.
+\end{lemma}
+
+\status{\StatusProved\ using the regular Vitali covering theorem}
+\begin{proof}
+Choose \(x_0\in\Omega\) and \(0<b<R\) such that
+\[
+  \overline{B(x_0,b)}\subset\Omega,
+  \qquad \overline\Omega\subset\overline{B(x_0,R)}.
+\]
+For each \(x\in Q\), the sufficiently small sets
+\(x+r(\overline\Omega-x_0)\) lie in \(Q\), contain \(x\), and satisfy
+\[
+  \overline{B(x,rb)}
+  \subset x+r(\overline\Omega-x_0)
+  \subset\overline{B(x,rR)}.
+\]
+They form a fine regular Vitali cover of \(Q\).  The regular Vitali theorem supplies
+a countable pairwise disjoint subfamily covering \(Q\) up to a null set.  Restricting
+at the outset to \(r<\eta\) proves the final assertion.  Replace each selected set
+\(x+r(\overline\Omega-x_0)\) by the corresponding open copy
+\(x+r(\Omega-x_0)\).  The discarded part is contained in a scaled copy of
+\(\partial\Omega\), hence is null.  The open copies remain disjoint and still cover
+\(Q\) almost everywhere.  Countable additivity gives the area identity.
+\end{proof}
+
+Define the counting defect
+\[
+  \mathcal E_\Omega(s)=N_\Omega(s)-\frac{A}{4\pi}s.
+\]
+
+\begin{proposition}[Exact renewal inequality]
+For every full-measure packing above and every \(t\geq0\),
+\begin{equation}
+  \sum_{j\geq1}N_\Omega(r_j^2t)\leq N_Q(t),
+  \qquad
+  \boxed{\ \sum_{j\geq1}\mathcal E_\Omega(r_j^2t)\leq0\ }.
+  \label{note05:eq:renewal}
+\end{equation}
+For fixed \(t\), the sums of counting functions are finite.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Let \(U=\bigcup_j(a_j+r_j\Omega)\).  Its Dirichlet form is the Hilbert direct sum of
+the component forms.  This follows first for \(C_c^\infty(U)\), whose compact
+support meets only finitely many components, and then by completion.
+
+There is no interchange of an uncontrolled infinite spectral sum.  If
+\(N_\Omega(r_j^2t)>0\), then
+\[
+  r_j^2\geq\frac{\lambda_1(\Omega)}t.
+\]
+Since \(\sum_jr_j^2<\infty\), only finitely many components contribute.  Therefore
+\[
+  \sum_jN_\Omega(r_j^2t)=N_U(t)\leq N_Q(t)
+  \leq\frac{|Q|}{4\pi}t,
+\]
+where the last inequality is P\'olya for the square.  Substitute
+\(|Q|=A\sum_jr_j^2\) and subtract the leading terms.
+\end{proof}
+
+\section{The renewal inequality does not invert pointwise}
+
+\begin{proposition}[Fully checked dyadic countermodel]
+Let
+\[
+  \nu_k=k-\frac12,
+  \qquad
+  \mathcal N(s)=\#\{k:\nu_k\leq s\}
+                 =\left\lfloor s+\frac12\right\rfloor,
+\]
+and \(\alpha_j=2^{-j}\), \(j\geq1\).  Then
+\[
+  \sum_{j\geq1}\alpha_j=1,
+  \qquad
+  \boxed{\ \sum_{j\geq1}\mathcal N(\alpha_jt)=\lfloor t\rfloor\leq t\ }
+\]
+for every \(t\geq0\).  Nevertheless
+\[
+  \mathcal N\left(k-\frac12\right)=k>k-\frac12.
+\]
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+For fixed \(t\), only finitely many summands are nonzero.  Put
+\[
+  f_j(t)=\left\lfloor2^{-j}t+\frac12\right\rfloor.
+\]
+The right-continuous step function \(f_j\) jumps by one exactly at
+\[
+  t=2^j\left(m+\frac12\right)=2^{j-1}(2m+1),
+  \qquad m\geq0.
+\]
+Every positive integer \(n\) has a unique decomposition
+\(n=2^{v_2(n)}q\) with \(q\) odd.  Hence \(n\) is a jump point of exactly one
+\(f_j\), namely \(j=v_2(n)+1\).  The locally finite sum
+\(\sum_jf_j(t)\) starts at zero, has one unit jump at each positive integer, and no
+other jumps.  Right continuity, including at the integer endpoints, gives
+\(\sum_jf_j(t)=\lfloor t\rfloor\).
+\end{proof}
+
+This spectrum is abstract and is not claimed to arise from a planar domain.  It
+refutes only the formal implication from one scale-distribution identity and a
+weighted defect inequality to pointwise P\'olya.  A successful renewal proof would
+need either the whole family of geometrically realizable scale distributions or an
+additional rigidity property of actual Dirichlet spectra.
+
+\section{Decomposition and exact bracketing directions}
+
+Let \(\Omega\) be partitioned into finitely many Lipschitz pieces
+\(\Omega_1,\ldots,\Omega_M\).  On each piece let ``mix'' mean Dirichlet conditions
+on the original outer boundary and Neumann conditions on artificial interfaces.
+Form-domain inclusion gives
+\begin{equation}
+  \boxed{
+  \sum_{j=1}^M N_{\Omega_j}^{D}(t)
+  \leq N_\Omega^D(t)
+  \leq\sum_{j=1}^M N_{\Omega_j}^{\mathrm{mix}}(t).}
+  \label{note05:eq:bracketing}
+\end{equation}
+The Dirichlet-piece inequality is in the wrong direction for an upper counting
+bound; the useful direction introduces Neumann interface modes.
+
+For a square \(S_h\) of side \(h\), elementary lattice counting gives
+\begin{equation}
+  N^N_{S_h}(t)
+  \leq\frac{h^2t}{4\pi}+\frac{\sqrt2}{2}h\sqrt t+\frac\pi2.
+  \label{note05:eq:neumann-square}
+\end{equation}
+Indeed, attach a unit square to every first-quadrant lattice point
+\((m,n)\) with \(m^2+n^2\leq(h\sqrt t/\pi)^2\); their union lies in the
+first-quadrant disk with radius increased by \(\sqrt2\).  Subdividing the unit square
+into \(q^2\) cells and applying Neumann bracketing yields
+\[
+  N^D_{(0,1)^2}(t)
+  \leq\frac{t}{4\pi}+\frac{\sqrt2}{2}q\sqrt t+\frac\pi2q^2.
+\]
+The interface errors grow under refinement.
+
+Nor is a zero-area seam spectrally negligible.  If
+\[
+  Q=(0,1)^2,
+  \qquad \Gamma=\{1/2\}\times(0,1),
+  \qquad U=Q\setminus\Gamma,
+\]
+then \(|U|=|Q|\), but
+\[
+  \lambda_1(Q)=2\pi^2,
+  \qquad \lambda_1(U)=5\pi^2.
+\]
+The segment has positive relative \(H^1\)-capacity.  Consequently an outer
+polyomino cannot be replaced by the spectral disjoint union of its cells merely
+because the grid skeleton has area zero.
+
+\section{Outer approximation: a valid criterion and an invalid universal plan}
+
+\begin{proposition}[Sufficient outer approximation]
+Suppose \(\Omega\subset D_\ell\), \(|D_\ell|\to|\Omega|\), and every \(D_\ell\)
+satisfies Dirichlet P\'olya.  Then \(\Omega\) satisfies Dirichlet P\'olya.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Domain monotonicity gives
+\[
+  \lambda_k(\Omega)\geq\lambda_k(D_\ell)
+  \geq\frac{4\pi k}{|D_\ell|}.
+\]
+Let \(\ell\to\infty\).
+\end{proof}
+
+For \(|\partial\Omega|=0\), outer grid polyominoes converge in area.  The unresolved
+point is proving P\'olya for the \emph{glued} polyomino, not geometric measure
+approximation.
+
+There cannot be a universal replacement by area-sharp outer tiling domains.  If a
+plane-tiling domain \(T\) contains the unit disk \(B\), putting the corresponding
+copy of \(B\) in each tile gives a disk packing of density \(|B|/|T|\).  Thue's
+theorem gives
+\[
+  \frac{|T|}{|B|}\geq\frac{\sqrt{12}}\pi\approx1.10266.
+\]
+Thus even the disk cannot be approximated from outside in area by congruent plane
+tiles.  This does not exclude outer domains known to satisfy P\'olya by a non-tiling
+argument.
+
+\section{Complement subtraction has the wrong boundary sign}
+
+Suppose smooth domains satisfy \(\overline\Omega\subset T\), and put
+\(G=T\setminus\overline\Omega\).  Imposing Dirichlet conditions on the new interface
+gives
+\begin{equation}
+  N_\Omega(t)+N_G(t)\leq N_T(t),
+  \qquad
+  N_\Omega(t)\leq N_T(t)-N_G(t).
+  \label{note05:eq:complement-subtraction}
+\end{equation}
+Assume the usual hypotheses under which the two-term Dirichlet counting asymptotic
+holds:
+\[
+  N_D(t)=\frac{|D|}{4\pi}t-\frac{|\partial D|}{4\pi}\sqrt t+o(\sqrt t).
+\]
+Since \(|\partial G|=|\partial T|+|\partial\Omega|\), subtraction gives
+\begin{equation}
+  N_T(t)-N_G(t)
+  =\frac{|\Omega|}{4\pi}t
+   +\frac{|\partial\Omega|}{4\pi}\sqrt t+o(\sqrt t).
+  \label{note05:eq:wrong-sign}
+\end{equation}
+The artificial inner boundary enters with a positive sign, precisely opposite to
+what the target requires.  The use of the two-term expansion here is conditional on
+its dynamical hypotheses \cite{Ivrii}; the sign computation is exact under those
+hypotheses.  Quantitative strip-complement estimates can introduce an even larger
+\(O(\sqrt t\log t)\) loss \cite{JiangLin}.
+
+\section{First remaining step}
+
+\begin{gap}[Synchronization or interface cancellation]
+One needs a new principle which either
+\begin{enumerate}
+  \item converts the family of multiscale defect inequalities into the pointwise
+        sign using a rigidity property unavailable to the dyadic model, or
+  \item cancels the Neumann/interface contribution in a geometric decomposition at
+        each energy.
+\end{enumerate}
+Congruent packing, one renewal identity, area convergence, and two-term subtraction
+do not provide such a principle.
+\end{gap}
+
+\firstgap{The multiscale route first becomes unsupported when one tries to infer the
+sign of \(\mathcal E_\Omega(t)\) from weighted sums of
+\(\mathcal E_\Omega(r_j^2t)\).  The dyadic model proves that this inference is false
+without additional spectral structure.}
+
+\part{Extremal domains and minimal counterexamples}
+\label{part:note06}
+
+\paragraph{Scope.}
+This route assumes failure and studies a minimal counterexample.  Failure localizes
+to a connected component and any strict failure propagates to arbitrarily high ranks,
+even among connected domains, by scaled copies joined with thin tubes.  A first-rank
+fixed-area optimizer is spectrally indecomposable by the Wolf--Keller decomposition.
+Classical shape differentiation would turn a smooth optimizer into an
+overdetermined boundary problem, but known existence theory provides only a bounded
+quasi-open minimizer of finite perimeter, and the resulting multiple-eigenfunction
+systems have no available rigidity classification.  The reduction is rigorous; its
+regularity and classification steps remain conditional.
+
+\section{Failure localizes to one component}
+
+Use the endpoint-inclusive counting function
+\[
+  N_\Omega(t)=\#\{j:\lambda_j(\Omega)\leq t\}.
+\]
+
+\begin{proposition}[Connected localization]
+If a bounded open set violates Dirichlet P\'olya, then one connected component
+violates it, possibly at a different rank.  If \(k_0\) is the first rank at which
+any bounded open set can violate P\'olya, then a rank-\(k_0\) counterexample has a
+connected component which is itself a rank-\(k_0\) counterexample.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Write \(\Omega=\bigsqcup_i\Omega_i\), with \(A_i=|\Omega_i|\).  The Dirichlet
+form and spectrum split over the components.  Only finitely many components
+contribute below a fixed energy, since the Dirichlet Laplacian on bounded
+\(\Omega\) has compact resolvent.  Thus
+\[
+  N_\Omega(t)=\sum_iN_{\Omega_i}(t).
+\]
+If \(N_\Omega(t)>|\Omega|t/(4\pi)\), at least one component satisfies
+\(m:=N_{\Omega_i}(t)>A_it/(4\pi)\).  Hence
+\[
+  \lambda_m(\Omega_i)\leq t<\frac{4\pi m}{A_i}.
+\]
+
+Now let \(t=\lambda_{k_0}(\Omega)\) be a strict rank-\(k_0\) failure.  The
+component rank \(m\) found above cannot be smaller than \(k_0\).  Therefore
+\[
+  \lambda_{k_0}(\Omega_i)
+  \leq\lambda_m(\Omega_i)
+  \leq t
+  <\frac{4\pi k_0}{|\Omega|}
+  \leq\frac{4\pi k_0}{A_i}.
+\]
+\end{proof}
+
+\section{A strict failure propagates to high ranks}
+
+\begin{proposition}[Replication, including multiplicities]
+Normalize \(|\Omega|=1\).  If
+\[
+  \lambda_k(\Omega)<4\pi k,
+\]
+then for every \(n\geq1\), the area-one disjoint union
+\[
+  U_n=\bigsqcup_{\ell=1}^n n^{-1/2}\Omega
+\]
+satisfies
+\[
+  \lambda_{nk}(U_n)=n\lambda_k(\Omega)<4\pi nk.
+\]
+If \(\Omega\) is connected, there is also a bounded connected open
+rank-\(nk\) counterexample.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Scaling multiplies each eigenvalue by \(n\), and the \(n\) components repeat each
+value \(n\) times.  To check an eigenvalue cluster, put
+\[
+  q=\#\{j:\lambda_j(\Omega)<\lambda_k(\Omega)\},
+  \qquad
+  r=\#\{j:\lambda_j(\Omega)\leq\lambda_k(\Omega)\}.
+\]
+Then \(q<k\leq r\); in \(U_n\) there are \(nq<nk\) values strictly below
+\(n\lambda_k\) and \(nr\geq nk\) values at or below it.  Hence
+\(\lambda_{nk}(U_n)=n\lambda_k(\Omega)\).
+
+For connectedness, place the finitely many copies in a bounded region and join them
+by a finite collection of polygonal arcs.  Let \(T_\delta\) be a thin open tubular
+neighborhood of these arcs and set \(D_\delta=U_n\cup T_\delta\).  The tubes may be
+chosen so that \(D_\delta\) is bounded and connected and
+\(|D_\delta|\leq1+\eps\).  Domain monotonicity gives
+\[
+  \lambda_{nk}(D_\delta)\leq n\lambda_k(\Omega).
+\]
+Choose \(\eps>0\) so small that
+\((1+\eps)\lambda_k(\Omega)<4\pi k\).  Then
+\[
+  \lambda_{nk}(D_\delta)
+  <\frac{4\pi nk}{1+\eps}
+  \leq\frac{4\pi nk}{|D_\delta|}.
+\]
+\end{proof}
+
+No thin-handle spectral-convergence claim is hidden here: only inclusion, area
+control, and domain monotonicity were used.  Measure convergence alone would not
+justify eigenvalue convergence because thin sets can have positive capacity.
+
+\section{A first failing fixed-rank optimizer}
+
+Define
+\[
+  \Lambda_k=
+  \inf\{\lambda_k(E):E\subset\R^2\text{ quasi-open},\ |E|=1\}.
+\]
+Bucur proved that this problem has a bounded quasi-open minimizer of finite perimeter
+\cite{Bucur2012}.  This is an existence theorem, not a smoothness theorem.
+
+Assume that
+\[
+  k_0=\min\{k:\Lambda_k<4\pi k\}
+\]
+exists.  The Wolf--Keller decomposition theorem implies that if a minimizer for
+\(\Lambda_{k_0}\) has \(p\geq2\) spectrally nontrivial components, then for some
+positive integers \(j_1+\cdots+j_p=k_0\),
+\begin{equation}
+  \Lambda_{k_0}
+  =\Lambda_{j_1}+\cdots+\Lambda_{j_p}
+  \label{note06:eq:wolf-keller-2d}
+\end{equation}
+in dimension two \cite{WolfKeller}.  Since every \(j_\ell<k_0\), minimality gives
+\[
+  \Lambda_{k_0}
+  \geq4\pi\sum_{\ell=1}^p j_\ell=4\pi k_0,
+\]
+a contradiction.
+
+\status{\StatusProved\ modulo the cited optimizer and decomposition theorems}
+Thus a first-failing optimizer is spectrally indecomposable.  For a smooth open
+representative this means connectedness.  In the quasi-open setting the precise
+conclusion is quasi-connectedness in the spectral decomposition sense; ordinary
+topological connectedness is not supplied by the existence theorem.
+
+\section{Conditional stationarity for a fixed eigenvalue}
+
+Assume now, beyond the available existence result, that an area-constrained optimizer
+\(E\) has a smooth boundary and that \(\lambda_k(E)\) is simple.  If \(u\) is an
+\(L^2\)-normalized eigenfunction, the Hadamard formula is
+\[
+  \lambda_k'(E;V)
+  =-\int_{\partial E}(\partial_\nu u)^2(V\cdot\nu)\,ds,
+  \qquad
+  |E|'(V)=\int_{\partial E}V\cdot\nu\,ds.
+\]
+Stationarity under the area constraint yields
+\[
+  (\partial_\nu u)^2=\mu
+  \quad\text{on }\partial E.
+\]
+Rellich's identity and \(\int_{\partial E}x\cdot\nu\,ds=2|E|\) then determine
+\begin{equation}
+  \boxed{\ (\partial_\nu u)^2=\frac{\lambda_k(E)}{|E|}
+  \quad\text{on }\partial E.\ }
+  \label{note06:eq:simple-overdetermined}
+\end{equation}
+
+For an eigenvalue of multiplicity \(m\), the appropriate nonsmooth necessary
+condition has the form
+\begin{equation}
+  \sum_{\alpha,\beta=1}^m C_{\alpha\beta}
+  \partial_\nu u_\alpha\,\partial_\nu u_\beta
+  =\frac{\lambda_k(E)}{|E|}
+  \quad\text{on }\partial E,
+  \label{note06:eq:multiple-overdetermined}
+\end{equation}
+where \(C\) is positive semidefinite with \(\operatorname{tr}C=1\).  Diagonalizing
+\(C\) inside the eigenspace gives a weighted sum of squared normal derivatives.
+
+\status{\StatusConditional}
+The derivation is classical once smoothness and the relevant differentiability or
+subdifferential hypotheses hold.  Bucur's minimizer has only finite perimeter a
+priori.  Even after assuming smoothness, there is no general classification of the
+sign-changing and multiple-eigenfunction overdetermined systems
+\eqref{note06:eq:simple-overdetermined}--\eqref{note06:eq:multiple-overdetermined} that yields the
+numerical lower bound \(4\pi k\).
+
+\section{The convex critical Riesz optimizer}
+
+The fixed-eigenvalue functional is nonsmooth at multiplicity.  Riesz means offer a
+smoother alternative.  For \(\gamma>0\) and \(\Lambda>0\), write
+\[
+  R_\gamma(\Lambda)
+  =\sum_j(\Lambda-\lambda_j(\Omega))_+^\gamma,
+\]
+and use the strict counting convention
+\(R_0(\Lambda)=\#\{j:\lambda_j(\Omega)<\Lambda\}\).  For convex planar domains
+define the critical exponent
+\[
+  \gamma_2^D=
+  \inf\left\{\gamma\geq0:
+  R_\gamma(\Lambda)
+  \leq\frac{|\Omega|}{4\pi(\gamma+1)}\Lambda^{\gamma+1}
+  \text{ for every bounded convex }\Omega\text{ and }\Lambda>0\right\}.
+\]
+Frank--Larson prove \(\gamma_2^D<1\); moreover
+\(\gamma_2^D=0\) is equivalent to convex planar P\'olya, and if
+\(\gamma_2^D>0\), an optimizing convex domain saturates the critical inequality at
+some finite cutoff \cite{FrankLarsonConvex}.
+
+Suppose additionally that such an optimizer is smooth and strictly convex, and that
+the cutoff \(\Lambda_*\) is not an eigenvalue.  Shape differentiation at fixed area
+then yields
+\begin{equation}
+  \sum_{\lambda_j<\Lambda_*}
+    (\Lambda_*-\lambda_j)^{\gamma_2^D-1}
+    (\partial_\nu u_j)^2
+  =\text{constant}
+  \quad\text{on }\partial\Omega.
+  \label{note06:eq:riesz-flux}
+\end{equation}
+The sum over a multiple eigenspace is basis independent.  If the constant is denoted
+by \(c_*\), Rellich's identity gives
+\[
+  c_*=\frac1{|\Omega|}
+  \sum_{\lambda_j<\Lambda_*}
+  (\Lambda_*-\lambda_j)^{\gamma_2^D-1}\lambda_j.
+\]
+
+\status{\StatusConditional}
+This reduces a hypothetical positive critical exponent to a weighted boundary-flux
+equation.  The missing inputs are optimizer regularity, legitimate two-sided convex
+variations, avoidance of a spectral cutoff, and a rigidity theorem excluding
+\eqref{note06:eq:riesz-flux}.  None follows from the existence statement alone.
+
+\section{Why convexification is not a reduction of the full problem}
+
+The convex hull contains \(\Omega\), so it lowers every Dirichlet eigenvalue, but it
+also increases area.  For the scale-invariant product
+\(|\Omega|\lambda_k(\Omega)\), these effects have opposite signs and there is no
+general monotonicity.  Therefore a solution for all convex domains would be major
+progress but would not, without a new geometric comparison theorem, imply the
+conjecture for arbitrary planar domains.
+
+\section{First remaining steps}
+
+\begin{gap}[Regularity and rigidity]
+There are two distinct unsupported implications:
+\begin{enumerate}
+  \item upgrade a quasi-open finite-perimeter optimizer to a boundary regular enough
+        for the required shape derivatives;
+  \item classify the resulting multiple-eigenfunction or weighted Riesz
+        overdetermined system strongly enough to force the spectral inequality.
+\end{enumerate}
+Stationarity is not itself the desired numerical estimate.
+\end{gap}
+
+\firstgap{The first gap in the fixed-rank optimizer route is boundary regularity.
+Even granting smoothness, the first remaining mathematical obstruction is the lack
+of a rigidity theorem for the overdetermined systems above.}
+
+\part{Perturbation around the disk}
+\label{part:note07}
+
+\paragraph{Scope.}
+The strict all-index theorem for the disk has enough margin to prove a rigorous
+finite-rank neighborhood result by domain monotonicity.  A separate signed
+high-frequency counting estimate would then glue to all ranks.  The disk's recently
+quantified remainder makes the desired stability estimate explicit: it would suffice
+to control the counting-function change by \(C\delta\sqrt E\), with coefficient
+smaller than the disk margin.  Ordinary eigenvalue continuity changes an eigenvalue
+by \(O(\delta E)\) and therefore loses at high energy.  The proposed gluing theorem
+is proved; the required uniform signed remainder is open.
+
+\section{Normalization and strict disk margin}
+
+Let \(B\) be the unit disk, so \(|B|=\pi\), and write its Dirichlet eigenvalues as
+\[
+  0<\nu_1\leq\nu_2\leq\cdots.
+\]
+The strict disk theorem gives
+\begin{equation}
+  \nu_k>4k
+  \qquad(k\geq1)
+  \label{note07:eq:strict-disk}
+\end{equation}
+\cite{FLPSballs}.  All other domains in this document are normalized to area
+\(\pi\).
+
+\begin{proposition}[Exact finite-rank neighborhood]
+For \(K\geq1\), define
+\begin{equation}
+  \eps_K=\min_{1\leq k\leq K}
+  \left(\sqrt{\frac{\nu_k}{4k}}-1\right)>0.
+  \label{note07:eq:epsilon-K}
+\end{equation}
+If \(|\Omega|=\pi\), \(\Omega\subset(1+\eps)B\), and
+\(0\leq\eps<\eps_K\), then
+\[
+  \lambda_k(\Omega)>4k
+  \qquad(1\leq k\leq K).
+\]
+No regularity or connectedness of \(\Omega\) is required.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Domain monotonicity and scaling give
+\[
+  \lambda_k(\Omega)
+  \geq\lambda_k((1+\eps)B)
+  =\frac{\nu_k}{(1+\eps)^2}.
+\]
+The definition of \(\eps_K\) makes the last quantity strictly larger than \(4k\)
+for \(k\leq K\).  Positivity of \(\eps_K\) follows from
+\eqref{note07:eq:strict-disk} and finiteness of the minimum.
+\end{proof}
+
+This neighborhood is one-sided: a domain may have holes or a rough boundary, as
+long as it has the same area and fits inside the slightly expanded disk.  Removing
+material only raises Dirichlet eigenvalues.
+
+\section{A quantitative disk margin}
+
+Let
+\[
+  \mathcal N_B(\rho)=\#\{j:\nu_j\leq\rho^2\}.
+\]
+Guo--Miao--Wang--Zhan prove the following all-frequency refinement
+\cite{GuoMiaoWangZhan}:
+\begin{equation}
+  \mathcal N_B(\rho)
+  \leq\frac{\rho^2}{4}
+  -\frac18\lfloor\omega_0\rho\rfloor
+  -\frac38\lfloor\omega_1\rho\rfloor,
+  \label{note07:eq:guo-disk}
+\end{equation}
+where
+\begin{align*}
+  \omega_0&=\frac{\sqrt3}{2\pi}-\frac16\approx0.108998,\\
+  \omega_1&=\frac{\sqrt{2+\sqrt2}}{2\pi}
+       -\frac{3\sqrt{2-\sqrt2}}{16}\approx0.150574.
+\end{align*}
+This result is currently a preprint, so every deduction in this section is
+conditional on its stated theorem.
+
+Put
+\[
+  q(\rho)=\frac18\lfloor\omega_0\rho\rfloor
+          +\frac38\lfloor\omega_1\rho\rfloor,
+  \qquad
+  c_0=\frac{\omega_0+3\omega_1}{8}\approx0.07009.
+\]
+Then
+\begin{equation}
+  q(\rho)\geq c_0\rho-\frac12.
+  \label{note07:eq:q-linear}
+\end{equation}
+At \(\rho=\sqrt{\nu_k}\), equation~\eqref{note07:eq:guo-disk} yields
+\[
+  k\leq\frac{\nu_k}{4}-q(\sqrt{\nu_k}).
+\]
+Since \(\sqrt{\nu_k}\geq2\sqrt k\) and \(q\) is nondecreasing,
+\begin{equation}
+  \nu_k\geq4\bigl(k+q(2\sqrt k)\bigr).
+  \label{note07:eq:explicit-eigen-margin}
+\end{equation}
+Consequently, whenever the floor term is nonzero,
+\[
+  \sqrt{\frac{\nu_k}{4k}}-1
+  \geq\sqrt{1+\frac{q(2\sqrt k)}k}-1.
+\]
+This can be made uniform without a numerical Bessel table.  Let
+\[
+  k_0=\left\lceil\frac1{4c_0^2}\right\rceil,
+  \qquad
+  d_0=\min_{1\leq k<k_0}
+       \left(\sqrt{\frac{\nu_k}{4k}}-1\right)>0.
+\]
+For \(k\geq k_0\), equation~\eqref{note07:eq:q-linear} gives
+\[
+  \frac{q(2\sqrt k)}k
+  \geq\frac{2c_0}{\sqrt k}-\frac1{2k}
+  \geq\frac{c_0}{\sqrt k}.
+\]
+The last quantity is below one, and
+\(\sqrt{1+x}-1=x/(\sqrt{1+x}+1)\geq x/3\) for \(0\leq x\leq1\).
+Consequently, for \(K\geq k_0\),
+\begin{equation}
+  \eps_K\geq
+  \min\left\{d_0,\frac{c_0}{3\sqrt K}\right\}.
+  \label{note07:eq:epsilon-rate}
+\end{equation}
+In particular \(\eps_K\) has a rigorous lower bound of order \(K^{-1/2}\) for
+sufficiently large \(K\).  The constant \(d_0\) is positive by the strict disk
+theorem; computing it numerically is unnecessary for this asymptotic conclusion.
+
+\section{A finite/high-frequency gluing lemma}
+
+For a general area-\(\pi\) domain use
+\[
+  \mathcal N_\Omega(\rho)=\#\{j:\lambda_j(\Omega)\leq\rho^2\}.
+\]
+
+\begin{proposition}[Conditional all-rank neighborhood]
+Suppose \(|\Omega|=\pi\), \(\Omega\subset(1+\eps)B\), and there are
+\(R,\eta>0\) such that
+\begin{equation}
+  \mathcal N_\Omega(\rho)
+  \leq\frac{\rho^2}{4}-\eta\rho
+  \qquad(\rho\geq R).
+  \label{note07:eq:uniform-signed-remainder}
+\end{equation}
+Let \(K=\lceil R^2/4\rceil\).  If \(\eps<\eps_K\), then
+\[
+  \lambda_k(\Omega)>4k
+  \qquad(k\geq1).
+\]
+\end{proposition}
+
+\status{\StatusProved\ under hypothesis \eqref{note07:eq:uniform-signed-remainder}}
+\begin{proof}
+The finite-rank proposition treats \(k\leq K\).  If \(k>K\), then
+\(2\sqrt k\geq R\), and \eqref{note07:eq:uniform-signed-remainder} at
+\(\rho=2\sqrt k\) gives
+\[
+  \mathcal N_\Omega(2\sqrt k)
+  \leq k-2\eta\sqrt k<k.
+\]
+Thus fewer than \(k\) eigenvalues are at most \(4k\), so
+\(\lambda_k(\Omega)>4k\).
+\end{proof}
+
+For each fixed smooth domain satisfying the hypotheses of a two-term Weyl law, a
+bound of the form \eqref{note07:eq:uniform-signed-remainder} eventually follows from its
+negative boundary term.  What is needed here is an effective estimate uniform over
+a geometric neighborhood, with a cutoff \(R\) that can be matched to
+\(\eps_K\).
+
+\section{A precise spectral-shift target}
+
+The disk estimate suggests a concrete comparison theorem.
+
+\begin{proposition}[A sufficient linear spectral-shift estimate]
+Assume the disk estimate \eqref{note07:eq:guo-disk}.  Let \(C,\delta,R_0\geq0\), and suppose a class
+\(\mathcal U_\delta\) of area-\(\pi\) domains satisfies
+\begin{equation}
+  \mathcal N_\Omega(\rho)
+  \leq\mathcal N_B(\rho)+C\delta\rho
+  \qquad(\rho\geq R_0,\ \Omega\in\mathcal U_\delta)
+  \label{note07:eq:linear-shift}
+\end{equation}
+with \(C\delta<c_0\).  Define
+\[
+  R_*=\max\left\{R_0,\frac1{c_0-C\delta}\right\},
+  \qquad
+  K_*=\left\lceil\frac{R_*^2}{4}\right\rceil.
+\]
+Then every \(\Omega\in\mathcal U_\delta\) satisfies
+\eqref{note07:eq:uniform-signed-remainder} for \(\rho\geq R_*\), with
+\(\eta=(c_0-C\delta)/2\).  If, in addition, each
+\(\Omega\in\mathcal U_\delta\) lies in \((1+\eps)B\) for some
+\(\eps<\eps_{K_*}\), then P\'olya holds throughout the class.
+\end{proposition}
+
+\status{\StatusProved\ as an implication; hypothesis \eqref{note07:eq:linear-shift} is open}
+\begin{proof}
+Equations \eqref{note07:eq:guo-disk} and \eqref{note07:eq:q-linear} imply
+\[
+  \mathcal N_B(\rho)
+  \leq\frac{\rho^2}{4}-c_0\rho+\frac12.
+\]
+After adding \(C\delta\rho\), the constant \(1/2\) is absorbed by half of the
+remaining linear term once \(\rho\geq(c_0-C\delta)^{-1}\).  The preceding gluing
+lemma then applies.
+\end{proof}
+
+\section{Why ordinary perturbation theory has the wrong scale}
+
+The elementary inclusion estimate already shows the problem.  For a fixed radial
+error \(\eps\),
+\[
+  \lambda_k(\Omega)
+  \geq\frac{\nu_k}{(1+\eps)^2}
+  =\nu_k-O(\eps\nu_k).
+\]
+The quantified disk advantage over \(4k\) is only of order
+\(\sqrt{\nu_k}\).  Thus the perturbative loss \(O(\eps E)\) eventually dominates
+the margin \(O(\sqrt E)\) at every fixed \(\eps>0\).  Continuity of each fixed
+eigenvalue proves the finite-rank result, but cannot be iterated uniformly to
+infinite rank.
+
+A viable comparison must exploit the equal-area cancellation of the leading Weyl
+term and control only the boundary-scale spectral shift, as in
+\eqref{note07:eq:linear-shift}.  Standard bi-Lipschitz eigenvalue comparison does not see
+that cancellation.
+
+\section{First remaining step}
+
+\begin{gap}[Uniform boundary-scale stability]
+Prove a signed estimate of the form
+\[
+  \mathcal N_\Omega(\rho)-\mathcal N_B(\rho)
+  \leq C\delta\rho+o_\delta(\rho)
+\]
+uniformly for an explicit equal-area neighborhood of the disk, with coefficient
+strictly smaller than the disk margin.  The geometry must be strong enough to control
+the remainder but broad enough to constitute a genuine neighborhood.  No such
+all-energy estimate is established here.
+\end{gap}
+
+\firstgap{The first unsupported implication is the passage from fixed-rank spectral
+continuity to a uniform high-frequency signed remainder.  The energy scales show
+that ordinary relative eigenvalue continuity cannot supply it.}
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G. P\'olya,
+On the eigenvalues of vibrating membranes,
+\emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+
+\bibitem{LiYau}
+P. Li and S.-T. Yau,
+On the Schr\"odinger equation and the eigenvalue problem,
+\emph{Comm. Math. Phys.} \textbf{88} (1983), 309--318.
+
+\bibitem{Berezin1972}
+F. A. Berezin,
+Convex functions of operators,
+\emph{Mat. Sb. (N.S.)} \textbf{88(130)} (1972), 268--276;
+English translation in \emph{Math. USSR-Sb.} \textbf{17} (1972), 269--277.
+
+\bibitem{AizenmanLieb}
+M. Aizenman and E. H. Lieb,
+On semi-classical bounds for eigenvalues of Schr\"odinger operators,
+\emph{Phys. Lett. A} \textbf{66} (1978), 427--429.
+
+\bibitem{Ivrii}
+V. Ya. Ivrii,
+Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator
+on manifolds with boundary,
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), 98--106.
+
+\bibitem{Bucur2012}
+D. Bucur,
+Minimization of the \(k\)-th eigenvalue of the Dirichlet Laplacian,
+\emph{Arch. Ration. Mech. Anal.} \textbf{206} (2012), 1073--1083.
+
+\bibitem{WolfKeller}
+S. A. Wolf and J. B. Keller,
+Range of the first two eigenvalues of the Laplacian,
+\emph{Proc. Roy. Soc. London Ser. A} \textbf{447} (1994), 397--412.
+
+\bibitem{FLPSballs}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Euclidean balls,
+\emph{Invent. Math.} \textbf{234} (2023), 129--169.
+
+\bibitem{FLPSannuli}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70425.
+
+\bibitem{FrankLarsonConvex}
+R. L. Frank and S. Larson,
+Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains,
+\emph{Comm. Pure Appl. Math.} \textbf{79} (2026), 762--822.
+
+\bibitem{FrankLarsonRieszAsymptotics}
+R. L. Frank and S. Larson,
+Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz domains,
+\emph{Invent. Math.} \textbf{241} (2025), 999--1079.
+
+\bibitem{JiangLin}
+R. Jiang and F. Lin,
+P\'olya's conjecture up to \(\varepsilon\)-loss and quantitative estimates for
+the remainder of Weyl's law,
+\emph{Comm. Pure Appl. Math.} (2026), e70058.
+
+\bibitem{ChangWang}
+H.-C. Chang and L.-C. Wang,
+A simple proof of Thue's theorem on circle packing,
+\href{https://arxiv.org/abs/1009.4322}{arXiv:1009.4322}, 2010.
+
+\bibitem{GuoMiaoWangZhan}
+J. Guo, C. Miao, W. Wang, and G. Zhan,
+Improvement of P\'olya's conjecture for balls and cylinders,
+\href{https://arxiv.org/abs/2511.17050}{arXiv:2511.17050v2}, 2025.
+
+\end{thebibliography}
+\end{document}

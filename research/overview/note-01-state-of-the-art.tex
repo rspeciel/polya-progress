@@ -1,0 +1,1186 @@
+% Created: 2026-09-11
+% Edited: 2026-09-20, 2026-11-19
+% Purpose: Note 01 of the numbered corpus. September 2026 survey of the planar Pólya problems, known results and exact gaps.
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={The planar Polya problems: state of the art and research agenda},
+  pdfauthor={Research coordination notes},
+  pdfsubject={Spectral Polya conjecture and polygonal Polya--Szego conjecture}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.15}
+
+\newtheorem{target}{Research target}
+\newtheorem{warning}{Warning}
+\newtheorem{question}{Question}
+
+\definecolor{provedgreen}{RGB}{0,110,70}
+\definecolor{conditionalorange}{RGB}{180,95,0}
+\definecolor{opengray}{RGB}{90,90,90}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{preprintblue}{RGB}{35,75,155}
+
+\newcommand{\Proved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\Conditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\Open}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\Heuristic}{\textcolor{opengray}{\textsc{Heuristic}}}
+\newcommand{\Preprint}{\textcolor{preprintblue}{\textsc{Preprint}}}
+\newcommand{\Gap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\PN}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ND}{N_{D}^{\leq}}
+\newcommand{\NN}{N_{N}^{<}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+
+\title{The Planar P\'olya Problems\\
+\large State of the art, exact gaps, and a research-coordination agenda}
+\author{Working research document}
+\date{Literature checked through 9 August 2026}
+
+\begin{document}
+\maketitle
+
+\paragraph{Historical literature snapshot.}
+This reference retains its stated literature-check date and its separate
+polygonal Faber--Krahn and torsion discussion. Its original priorities are
+historical; the current project target and strategy are in
+\path{README.md} and \path{research/overview/strategy.tex}. This reorganization does not claim a
+new comprehensive literature verification. The explicitly dated Wang--Xie
+addition below was checked on 20 September 2026; it does not redate the
+remaining literature survey.
+
+\begin{abstract}
+This document separates and coordinates two distinct problems bearing P\'olya's name.
+The first is the spectral P\'olya conjecture for the Dirichlet and Neumann Laplacians,
+with special attention to the strict inequalities and to what would constitute a
+rigorous counterexample.  The second is the polygonal P\'olya--Szeg\H{o}
+(polygonal Faber--Krahn) conjecture that the regular \(n\)-gon minimizes the first
+Dirichlet eigenvalue at fixed area.  The regular pentagon is the first open case of
+the latter problem and also the first regular polygon not covered by a planar tiling
+argument for the former problem.  Published theorems, computer-assisted theorems,
+preprints, numerical evidence, and proposed research steps are labeled separately.
+The purpose is operational: each open direction is reduced to explicit lemmas,
+computational certificates, and stopping criteria that can be checked jointly.
+\end{abstract}
+
+\tableofcontents
+
+\section{Purpose, scope, and decisions to record}
+
+The default scope is the ordinary Laplacian on bounded Euclidean planar domains.
+Dirichlet statements need only the usual finite-measure hypotheses ensuring a
+discrete spectrum.  For Neumann statements we assume compactness of
+\(H^1(\Omega)\hookrightarrow L^2(\Omega)\) and take \(\Omega\) connected whenever the
+indexing \(\mu_1=0<\mu_2\) is used; the polygonal applications are Lipschitz.
+Eigenvalues are counted with multiplicity.  Results for magnetic, fractional,
+weighted, curved, or noncompact problems are mentioned only as nearby failure
+mechanisms and are never presented as counterexamples to the Euclidean conjecture.
+
+This file uses the following claim labels.
+\begin{itemize}
+  \item \Proved: a theorem in the stated setting, with a published source.
+  \item \Preprint: a claimed theorem in a current preprint; it is not silently
+        promoted to the published record.
+  \item \Conditional: a valid implication whose hypotheses remain to be proved or
+        checked in the intended setting.
+  \item \Heuristic: evidence or a search principle, not a proof.
+  \item \Open/\Gap: an unresolved statement or the first unjustified step in a
+        proposed argument.
+\end{itemize}
+
+Three choices should be kept explicit as the project evolves.
+\begin{question}[Boundary condition priority]
+Is the primary spectral target Dirichlet only, or should every argument be developed
+in parallel for Neumann boundary conditions?  This draft tracks both, but recommends
+Dirichlet first for counterexample certification and Neumann first for finite-mode
+verification of a positive result; see Section~\ref{sec:certification-asymmetry}.
+\end{question}
+
+\begin{question}[Meaning of P\'olya--Szeg\H{o}]
+The main usage below is the polygonal Faber--Krahn conjecture for
+\(\lvert P\rvert\lambda_1(P)\).  A separate note in Section~\ref{sec:torsion}
+covers the polygonal Saint--Venant/torsional-rigidity conjecture, which is also
+frequently called the P\'olya--Szeg\H{o} conjecture.
+\end{question}
+
+\begin{question}[First research milestone]
+The most concrete alternatives are: (i) certify all currently uncontrolled spectral
+indices for the regular pentagon; (ii) run a broad certified Dirichlet counterexample
+search over non-tiling pentagons; or (iii) globalize the validated local
+P\'olya--Szeg\H{o} result for the regular pentagon.  Section~\ref{sec:priorities}
+compares these projects.
+\end{question}
+
+\section{Conventions that prevent false claims}
+\label{sec:conventions}
+
+Let
+\[
+  0<\lambda_1(\Omega)\leq\lambda_2(\Omega)\leq\cdots,
+  \qquad
+  0=\mu_1(\Omega)<\mu_2(\Omega)\leq\mu_3(\Omega)\leq\cdots
+\]
+be the Dirichlet and Neumann eigenvalues of \(-\Delta\), respectively.  We use
+\emph{energy} \(E\), not frequency, and the endpoint conventions
+\[
+  \ND(E)=\#\{j:\lambda_j\leq E\},
+  \qquad
+  \NN(E)=\#\{j:\mu_j<E\}.
+\]
+With these deliberately asymmetric endpoints, the strict planar P\'olya inequalities
+are exactly equivalent to
+\begin{align}
+  \lambda_k(\Omega)&>\frac{4\pi k}{\Area}, && k\geq1,
+  \label{eq:strictD}\\
+  \mu_{k+1}(\Omega)&<\frac{4\pi k}{\Area}, && k\geq1,
+  \label{eq:strictN}
+\end{align}
+and to
+\begin{equation}
+  \ND(E)<\frac{\Area E}{4\pi}<\NN(E),\qquad E>0.
+  \label{eq:strict-counting}
+\end{equation}
+The weak conjecture replaces \(>\) and \(<\) in
+\eqref{eq:strictD}--\eqref{eq:strictN} by \(\geq\) and \(\leq\).
+Many sources write \(E=\rho^2\) and use a single \(\leq\)-counting convention;
+one must translate both the square and the endpoint before comparing statements.
+Filonov--Levitin--Polterovich--Sher explicitly note that their results are unchanged
+when the counting functions are defined with strict endpoints, which is the convention
+used here on the Neumann side \cite[footnote~2]{FLPSballs}.
+
+The Neumann shift by one is not cosmetic: \(\mu_1=0\) on a connected domain.
+Comparing \(\mu_k\) with \(4\pi k/\Area\) can manufacture a spurious numerical
+``counterexample.''  Multiplicities must also be retained throughout.
+
+The strict conjecture must be dimension-qualified.  On an interval of length \(L\),
+the one-dimensional Weyl comparator is attained exactly:
+\[
+  \lambda_k=\mu_{k+1}=\left(\frac{\pi k}{L}\right)^2.
+\]
+Thus strict P\'olya is false in dimension one.  This document concerns dimension two.
+
+Finally, the two main subjects of this document are logically independent:
+\begin{itemize}
+  \item spectral P\'olya compares \emph{every} eigenvalue of one domain with the
+        leading Weyl term;
+  \item polygonal P\'olya--Szeg\H{o} compares the \emph{first} Dirichlet eigenvalue
+        across all \(n\)-gons of fixed area.
+\end{itemize}
+The regular pentagon connects them as a test domain, not by a formal implication.
+
+\section{Executive status table}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.15\textwidth}
+                  >{\raggedright\arraybackslash}p{0.49\textwidth}}
+\toprule
+Problem or class & Status & Precise content \\
+\midrule
+\endfirsthead
+\toprule
+Problem or class & Status & Precise content \\
+\midrule
+\endhead
+Strict spectral P\'olya on every admissible planar domain
+& \Open
+& No counterexample is known.  Universally, only the first two Dirichlet and first
+two positive Neumann ranks are settled; the first open ranks are
+\(\lambda_3\) and \(\mu_4\). \\
+
+Planar tiling domains
+& \Proved\ (weak)
+& P\'olya's theorem gives the weak inequality; Neumann regularity issues were removed
+later.  Strictness should be attributed only when a strict modern theorem supplies it,
+not inferred automatically from the historical statement. \\
+
+Disk and circular sectors
+& \Proved\ (strict)
+& Both Dirichlet and Neumann strict counting inequalities hold for the disk and for
+every circular sector.  The disk was the first non-tiling planar domain settled for
+both boundary conditions \cite{FLPSballs}. \\
+
+Higher-dimensional Neumann balls
+& \Preprint\ (weak)
+& Two independent preprints give proofs of the Neumann P\'olya inequality for Euclidean balls
+in dimensions \(d\geq3\): Li's result in fact covers every \(d\geq2\), while
+Filonov--Levitin--Polterovich--Sher treat \(d\geq3\)
+\cite{LiNeumannBalls,FLPSNeumannBalls}.  No strict higher-dimensional conclusion is
+asserted here. \\
+
+Round planar annuli
+& \Proved\ D; \Open\ N
+& Strict Dirichlet P\'olya holds for every concentric circular annulus, up to
+similarity, \cite{FLPSannuli}.  No matching
+all-index Neumann-annulus theorem is used here. \\
+
+Triangles
+& \Proved\ D (quantitative)
+& Jiang--Lin give a negative \(\sqrt{\lambda_k}\) correction, strictly stronger than
+the leading P\'olya bound, for every triangle \cite{JiangLin}. \\
+
+Any fixed polygon, high indices
+& \Proved\ (eventual)
+& The two-term Weyl law has the favorable boundary sign for polygons, so both strict
+inequalities hold for all sufficiently large indices.  The threshold is generally
+ineffective \cite{Ivrii,FLPSballs}. \\
+
+Regular pentagon, spectral all-index statement
+& \Open
+& The first two ranks and all sufficiently large ranks are known; an uncontrolled
+finite intermediate range remains.  No all-index theorem was found. \\
+
+Euclidean counterexample
+& \Open
+& No accepted counterexample is known for the ordinary Dirichlet or Neumann Laplacian
+on a bounded Euclidean domain. \\
+
+Polygonal Faber--Krahn for \(n=3,4\)
+& \Proved
+& The equilateral triangle and square are the unique fixed-area minimizers, by classical
+symmetrization arguments \cite{PolyaSzego,BogoselBucur}. \\
+
+Polygonal Faber--Krahn for \(n=5\)
+& \Preprint\ theorem locally; \Open\ globally
+& A fully interval-validated preprint proves that the regular pentagon is a local
+minimizer.  Global minimality and uniqueness remain open
+\cite{BogoselBucurValidated}. \\
+
+Polygonal Faber--Krahn for \(n=6\)
+& \Preprint\ theorem locally; \Open\ globally
+& The same fully interval-validated preprint proves local minimality of the regular
+hexagon \cite{BogoselBucurValidated}. \\
+
+Polygonal Faber--Krahn for \(n=7,8\)
+& FE evidence (roundoff caveat)
+& The 2024 published computations certify discretization errors but explicitly leave
+machine roundoff uncontrolled; this is stronger than ordinary numerics but not the
+fully interval-validated theorem available for \(n=5,6\) \cite{BogoselBucur}. \\
+
+Polygonal Faber--Krahn for general \(n\ge5\)
+& \Open
+& Bogosel--Bucur prove a finite-computation alternative: either finitely many certified
+computations decide the conjecture (by proof or by a strict counterexample), or a
+nonregular \(n\)-gon has exactly the regular value and obstructs termination
+\cite[Thm.~7.6]{BogoselBucur}. \\
+
+Monotonicity along regular polygons
+& \Preprint
+& For fixed area, \(\lambda_1(P_n)\) is claimed and rigorously computer-assisted to be
+strictly decreasing in \(n\); this compares regular polygons only and does not solve
+the global \(n\)-gon problem \cite{DahneGomezPech}. \\
+\bottomrule
+\end{longtable}
+
+\section{The strict spectral P\'olya inequalities}
+\label{sec:strict-polya}
+
+\subsection{What is known without a geometric assumption}
+
+The Weyl law
+\[
+  N(E)=\frac{\Area}{4\pi}E+o(E)
+\]
+does not determine the sign of the remainder and therefore does not prove P\'olya.
+The sharp low-rank isoperimetric inequalities do prove strict P\'olya at the first
+two ranks.  Faber--Krahn and Krahn--Szeg\H{o} give
+\[
+  \Area\lambda_1\geq \pi j_{0,1}^2>4\pi,
+  \qquad
+  \Area\lambda_2\geq 2\pi j_{0,1}^2>8\pi.
+\]
+For Neumann eigenvalues, Szeg\H{o}--Weinberger and the sharp theorem of
+Bucur--Henrot give
+\[
+  \Area\mu_2\leq \pi(j'_{1,1})^2<4\pi,
+  \qquad
+  \Area\mu_3\leq2\pi(j'_{1,1})^2<8\pi
+\]
+under the compact-resolvent hypothesis \cite{BucurHenrot}.  Consequently the first
+genuinely open ranks are \(\lambda_3\) and \(\mu_4\).  These are the only universally
+settled ranks in the plane; low-frequency refinements in higher dimension are discussed
+by Freitas \cite{FreitasLow}.
+
+The universal averaged estimates remain quantitatively short of the target.
+In the plane, Berezin--Li--Yau gives
+\[
+  \sum_{j=1}^k\lambda_j\geq \frac{2\pi}{\Area}k^2,
+  \qquad
+  \lambda_k\geq\frac{2\pi k}{\Area},
+\]
+which misses the pointwise P\'olya coefficient by a factor of two
+\cite{LiYau}.  Kr\"oger's Neumann estimate has the analogous endpoint gap
+\cite{Kroger}.  Improved Riesz-mean inequalities, including Laptev's earlier
+formulation and the convex-domain
+results below exponent one of Frank--Larson, still stop at an exponent
+\(\gamma>0\), whereas the counting function is the endpoint \(\gamma=0\)
+\cite{Laptev,FrankLarson}.
+
+\paragraph{Targeted addition: Wang--Xie, checked 20 September 2026.}
+\Preprint. Wang and Xie~\cite[Proposition~3.1, Theorems~4.1--4.2]{WangXie2026}
+combine ordinary and energy Bessel bounds with a radial-capacity moment
+problem. For open sets of finite positive measure in \(\R^n\), \(n\geq2\),
+their individual coefficient strictly exceeds \(n/(n+2)\) times the Weyl
+coefficient. In the plane it is
+\[
+ \lambda_k\geq 0.5383068077\ldots\,\frac{4\pi k}{\Area}
+ =\frac{4\pi}{L_*}\frac{k}{\Area},
+ \qquad L_*=1.857676673945899\ldots.
+\]
+This is exactly the coefficient and scalar cap in project Note~02;
+their zero-mean refinement also matches that note. Their Theorem~5.3
+incorporates a certified counting lower bound into the exact Riesz deficit.
+Project Note~13 now owns the stronger oscillator-based version, its proof,
+the comparison criterion against the recorded multishift bound, and the
+strictly sub-Weyl endpoint obstruction. Their Corollary~5.5 supplies the
+corresponding obstruction for their Fourier moment. This targeted comparison
+does not establish priority or contemporary best-known status, and supplies
+no new unrestricted coefficient for the project.
+
+\subsection{Exact all-index positive classes}
+
+P\'olya proved the weak conjecture for domains tiling Euclidean space
+\cite{Polya1961}; Kellner and later Filonov clarified the Neumann tiling theorem
+\cite{Kellner,FilonovTiling}.  A useful inheritance principle says that if a domain
+\(\Omega'\) finitely tiles a domain \(\Omega\) already satisfying P\'olya, then
+\(\Omega'\) inherits the corresponding inequality; strictness is inherited when it
+is present for the ambient domain \cite[Thm.~1.8]{FLPSballs}.
+
+The principal modern non-tiling results are as follows.
+\begin{itemize}
+  \item Filonov--Levitin--Polterovich--Sher prove strict Dirichlet P\'olya for
+        Euclidean balls in all dimensions \(d\ge2\), strict Neumann P\'olya for the
+        planar disk, and both strict inequalities for all planar circular sectors
+        \cite{FLPSballs}.  Their Neumann disk proof is analytic outside a bounded
+        frequency interval and uses an exact rational, terminating computation on
+        that interval.
+  \item Two independent preprints give proofs of the weak Neumann counting inequality for
+        higher-dimensional Euclidean balls.  Li's preprint, revised to version~3 on
+        5 August 2026, treats every dimension \(d\ge2\)
+        \cite{LiNeumannBalls}.  Filonov--Levitin--Polterovich--Sher independently
+        treat dimensions \(d\ge3\) \cite{FLPSNeumannBalls}.  In dimension two the
+        published disk theorem above is already strict; neither preprint is promoted
+        here to a strict higher-dimensional inequality.
+  \item The same authors prove strict Dirichlet P\'olya for every concentric circular
+        annulus, up to similarity,
+        using Bessel phase estimates, lattice counting, and a rigorous computer-assisted
+        treatment of the residual compact parameter region \cite{FLPSannuli}.
+  \item Jiang--Lin prove a quantitative strict improvement for every triangle with
+        vertices \(a,b,c\):
+        \begin{equation}
+          k\leq \frac{\Area}{4\pi}\lambda_k
+          -\frac{\max\{|ab|,|bc|,|ca|\}}{12\pi}\sqrt{\lambda_k},
+          \qquad k\ge1.
+          \label{eq:triangle-improvement}
+        \end{equation}
+        This is a special case of a refined estimate for strip-tiling domains
+        \cite[Cor.~1.12]{JiangLin}.
+  \item Further non-tiling families arise from repeated geometric decompositions
+        \cite{FreitasSalavessa}.  Freitas--Lagac\'e--Payette also obtain a strict
+        conclusion for a tile that finitely tiles a domain having the appropriate
+        two-term Weyl law; this is a qualified subclass, not strictness for every
+        tiling domain \cite[Thm.~1.11]{FreitasLagacePayette}.
+\end{itemize}
+
+The general Lipschitz-domain estimate of Jiang--Lin gives, above an explicit
+threshold depending on \(\varepsilon\) and the geometry,
+\[
+  k\leq(1+\varepsilon)\frac{\Area}{4\pi}\lambda_k.
+\]
+This is useful quantitative Weyl control but is not the P\'olya inequality: the
+\(1+\varepsilon\) factor loses exactly the critical sign \cite{JiangLin}.
+
+\subsection{Every fixed polygon is eventually strict}
+\label{sec:eventual}
+
+Under the measure-zero periodic-billiards hypothesis, Ivrii's two-term law gives,
+in frequency \(\rho=\sqrt E\),
+\begin{align*}
+  N_D(\rho)&=\frac{\Area}{4\pi}\rho^2
+             -\frac{|\partial\Omega|}{4\pi}\rho+o(\rho),\\
+  N_N(\rho)&=\frac{\Area}{4\pi}\rho^2
+             +\frac{|\partial\Omega|}{4\pi}\rho+o(\rho).
+\end{align*}
+The hypothesis is known for polygons and convex analytic domains
+\cite{Ivrii,FLPSballs}.  The boundary term therefore proves strict P\'olya at all
+sufficiently large frequencies for each fixed polygon.
+
+This is a qualitative finite reduction, not a computational one.  The threshold at
+which the \(o(\rho)\) term is dominated by
+\(|\partial\Omega|\rho/(4\pi)\) is generally unspecified.  In particular:
+\begin{center}
+\fbox{\parbox{0.88\textwidth}{\centering
+For the regular pentagon, ranks \(1,2\) and all sufficiently large ranks are known;
+a finite but uncontrolled middle range remains.}}
+\end{center}
+The same statement holds for every regular \(n\)-gon.  It does not imply a uniform
+threshold over degenerating polygonal families.
+
+\subsection{Why the obvious approaches do not close the problem}
+
+\begin{warning}[Triangulation has the wrong one-sided implication]
+A regular pentagon decomposes into congruent triangles, and every triangle satisfies a
+strong Dirichlet inequality such as \eqref{eq:triangle-improvement}.  Adding internal
+Dirichlet boundaries raises eigenvalues and decreases the counting function.  Hence
+Dirichlet bracketing gives
+\[
+  N_D(\text{decoupled triangles},E)\leq N_D(P_5,E),
+\]
+whereas a proof of P\'olya needs an \emph{upper} bound for \(N_D(P_5,E)\).
+Thus the triangular theorem alone does not lift to the pentagon.  Internal Neumann
+bracketing reverses the inequality but introduces mixed or Neumann spectra that are
+not controlled by the same Dirichlet estimate.
+\end{warning}
+
+Other recurring obstructions are:
+\begin{itemize}
+  \item the leading Weyl law has no remainder sign;
+  \item the two-term Weyl law gives no effective finite cutoff in its usual form;
+  \item an \(\varepsilon\)-loss, however explicit, cannot prove the exact inequality;
+  \item Riesz-mean estimates at \(\gamma>0\) average away the jumps that matter at
+        \(\gamma=0\);
+  \item domain monotonicity compares eigenvalues and areas in competing directions,
+        so inclusion between a regular polygon and inscribed/circumscribed disks does
+        not by itself preserve the normalized target \(\Area\lambda_k>4\pi k\);
+  \item strictness cannot be inferred from a floating-point plot, especially near a
+        multiple eigenvalue or an integer crossing of the Weyl term.
+\end{itemize}
+
+\subsection{A viable fixed-pentagon proof architecture}
+\label{sec:fixed-pentagon}
+
+Let \(P_5\) be normalized to area one.  A complete all-index proof can be divided into
+two independently checkable certificates.
+
+\begin{target}[Effective high-frequency sign]
+Prove explicit constants \(E_0<\infty\) and \(\eta>0\) such that
+\[
+  N_{D,P_5}^{\leq}(E)\leq \frac{E}{4\pi}-\eta\sqrt E
+  \qquad(E\ge E_0),
+\]
+and, if Neumann is included,
+\[
+  N_{N,P_5}^{<}(E)\geq \frac{E}{4\pi}+\eta\sqrt E
+  \qquad(E\ge E_0).
+\]
+The key point is not the precise coefficient but an explicit remainder smaller than
+the favorable boundary term.
+\end{target}
+
+\begin{target}[Finite spectrum]
+For every remaining index, compute a mathematically certified enclosure proving
+\[
+  \lambda_k^{L}>4\pi k
+  \quad\text{and/or}\quad
+  \mu_{k+1}^{U}<4\pi k.
+\]
+Indexing and multiplicity must be certified, not inferred by matching plots.
+\end{target}
+
+Several high-frequency routes deserve comparison before committing to one:
+\begin{enumerate}
+  \item an explicit polygonal wave-trace or heat-kernel remainder with the correct
+        sign;
+  \item Dirichlet--Neumann bracketing on boundary-adapted cells, retaining enough of
+        the perimeter correction rather than only the volume term;
+  \item a regular-polygon analogue of the Bessel/lattice comparison used for disks and
+        annuli;
+  \item a quantitative perturbation from the disk for large \(n\), combining an
+        explicit disk margin with polygonal spectral stability.  This is more plausible
+        for large \(n\) than for \(n=5\), and the area-normalization loss must be
+        included explicitly.
+\end{enumerate}
+The first deliverable should be a numerical estimate of the smallest plausible \(E_0\)
+and of the finite-rank margins.  It is exploratory evidence only until replaced by
+certified inequalities.
+
+\section{Generating or ruling out a counterexample}
+\label{sec:counterexample}
+
+\subsection{Logical target and present status}
+
+As of the date of this document, there is no accepted counterexample to the ordinary
+Euclidean spectral P\'olya conjecture, for either Dirichlet or Neumann boundary
+conditions.  A genuine counterexample requires a strict reversal
+\[
+  \Area\lambda_k<4\pi k
+  \quad\text{or}\quad
+  \Area\mu_{k+1}>4\pi k.
+\]
+An equality would refute only the strict version.  A floating-point value compatible
+with equality within error bars proves neither statement.
+
+It is convenient to normalize \(\Area=1\) and define the signed safe margins
+\[
+  d_k^D(\Omega)=\lambda_k(\Omega)-4\pi k,
+  \qquad
+  d_k^N(\Omega)=4\pi k-\mu_{k+1}(\Omega).
+\]
+A counterexample is exactly a negative margin.  Search should begin at \(k=3\).
+
+\subsection{Structural reductions}
+
+\begin{enumerate}
+  \item \textbf{Connected domains suffice for a finite-component search.}
+  Counting functions and the Weyl term are additive under finite disjoint unions.  If
+  the sum violates either inequality at one energy, at least one component violates it
+  there.  Infinite-component Neumann examples may lose compact resolvent and fall
+  outside the stated problem.
+
+  \item \textbf{Triangles and quadrilaterals are excluded from a search for a weak
+  polygonal counterexample.}  Every triangle and every quadrilateral tiles the plane.
+  A search for a strict reversal therefore starts with non-tiling pentagons.  Tiling
+  alone does not exclude equality at a finite rank, which would refute only the strict
+  version; the boundary condition and the modern strict results must then be checked
+  separately.  The regular pentagon is the first symmetric test, although some
+  nonregular pentagons tile and should be filtered out.
+
+  \item \textbf{For each fixed polygon, only finitely many ranks can fail.}
+  Section~\ref{sec:eventual} proves eventual strictness.  The difficulty for a global
+  shape search is that the high-frequency threshold is not uniform as angles, necks,
+  or feature sizes degenerate.
+
+  \item \textbf{Simple degenerations are not automatically promising.}
+  Thin necks introduce small Neumann eigenvalues, which tend to move the low-rank
+  Neumann inequality in the safe direction.  Adding a Dirichlet hole raises each
+  eigenvalue but decreases the area, so its effect on the scale-invariant product
+  \(\Area\lambda_k\) has no determined sign.  Neither observation excludes
+  degenerating counterexamples.
+\end{enumerate}
+
+\subsection{A reproducible search pipeline}
+
+The search and the proof should be separate stages.
+
+\paragraph{Discovery stage (non-rigorous).}
+\begin{enumerate}
+  \item Parameterize area-one simple connected polygons, beginning with five to ten
+        vertices.  Quotient translations, rotation, and scaling; enforce lower bounds
+        on edge lengths and angles during the first sweep.
+  \item Optimize cluster-aware counting margins rather than differentiating a labeled
+        eigenvalue through multiplicity crossings.  Record all eigenvalues in the
+        relevant cluster and the solver residuals.
+  \item Use adaptive corner refinement and at least one independent numerical method
+        (for example, finite elements and the method of particular solutions or a
+        boundary method).  Jones provides high-precision polygon computations useful
+        at this stage \cite{JonesPolygon}.
+  \item Freeze a candidate only if the apparent violation exceeds conservative
+        discretization and shape-reconstruction errors by a substantial factor.
+\end{enumerate}
+
+\paragraph{Certification stage (rigorous).}
+\begin{enumerate}
+  \item Replace the candidate by an exact rational or algebraic polygon, or enclose
+        every vertex and the area by intervals.
+  \item Certify simplicity, connectedness, area, and the complete eigenvalue index.
+  \item Assemble interval matrices and certified approximation constants adapted to
+        corner singularities.  Liu--Oishi gives a directly relevant framework for
+        two-sided verified Dirichlet eigenvalue bounds on arbitrary polygons
+        \cite{LiuOishi}.
+  \item State the final certificate as an exact inequality with outward-rounded
+        intervals; archive the mesh, code version, parameters, and a machine-checkable
+        log.
+\end{enumerate}
+
+\subsection{The certification asymmetry}
+\label{sec:certification-asymmetry}
+
+The min--max principle makes the proof and disproof directions asymmetric.
+
+\begin{center}
+\begin{tabularx}{0.96\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth}
+                                 >{\raggedright\arraybackslash}X
+                                 >{\raggedright\arraybackslash}X}
+\toprule
+ & Prove P\'olya at rank \(k\) & Certify a counterexample \\
+\midrule
+Dirichlet
+& Need a lower bound \(\lambda_k^L>4\pi k/\Area\); ordinary conforming Ritz values do
+  not supply it.
+& A conforming Rayleigh--Ritz upper bound is enough:
+  \(\lambda_k\leq\lambda_k^U<4\pi k/\Area\). \\
+Neumann
+& A conforming Ritz upper bound is naturally useful:
+  \(\mu_{k+1}\leq\mu_{k+1}^U<4\pi k/\Area\).
+& Need a certified lower bound
+  \(\mu_{k+1}^L>4\pi k/\Area\), plus the index and zero-mode multiplicity. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Thus a broad falsification search should start Dirichlet, while a finite-mode positive
+verification on a fixed polygon is computationally friendlier on the Neumann side.
+Lower bounds can be sought through nonconforming methods, Lehmann--Goerisch or
+complementarity estimates, flux reconstruction, and interval arithmetic; a nominal
+Ritz eigenvalue is not a lower bound.
+
+\subsection{Nearby failures: mechanisms, not answers}
+
+Several analogues fail, but each changes a load-bearing hypothesis.
+\begin{itemize}
+  \item The restricted fractional Laplacian violates its corresponding P\'olya
+        inequality; this is not the spectral power of the ordinary Dirichlet Laplacian
+        \cite{KwasnickiLaugesenSiudeja}.
+  \item A constant magnetic field destroys the conjectured inequality, with Landau
+        level clustering as the relevant spectral mechanism
+        \cite{FrankLossWeidl}.
+  \item On spherical hemispheres, the Dirichlet analogue fails in dimensions greater
+        than two; curvature and multiplicity are essential
+        \cite{FreitasMaoSalavessa}.
+  \item Rooms-and-passages domains can create essential Neumann spectrum, thereby
+        destroying the discrete sequence required by the conjecture rather than
+        reversing the claimed inequality \cite{HempelSecoSimon}.
+\end{itemize}
+These examples suggest looking for clustering and nonuniform remainders, but they do
+not make a Euclidean counterexample likely.
+
+\subsection{Stopping rules for a counterexample campaign}
+
+A search iteration should terminate with exactly one of the following labels.
+\begin{itemize}
+  \item \Proved\ counterexample: a certified interval lies strictly on the violating
+        side, with domain and index verified.
+  \item \Proved\ safe on the searched compact family: certified enclosures cover the
+        whole parameter set and every targeted rank.
+  \item \Heuristic\ candidate: two independent solvers show a stable negative margin,
+        but no outward-rounded enclosure is complete.
+  \item \Gap: the candidate margin is comparable to numerical uncertainty, a cluster
+        is mis-indexed, the domain degenerates, or the high-rank cutoff is not uniform.
+\end{itemize}
+Negative numerical evidence on a finite sample must never be reported as evidence for
+the universal conjecture.
+
+\section{Polygonal P\'olya--Szeg\H{o}: the Faber--Krahn problem}
+\label{sec:polygonal-fk}
+
+\subsection{Statement and basic geometry}
+
+Let \(\mathcal P_n\) denote the class of nondegenerate simple planar \(n\)-gons, and
+let \(P_n^\ast\) be the regular \(n\)-gon.  The scale-invariant functional is
+\[
+  \F(P)=|P|\lambda_1(P).
+\]
+The polygonal Faber--Krahn conjecture of P\'olya and Szeg\H{o} is
+\begin{equation}
+  \F(P)\geq\F(P_n^\ast),
+  \qquad P\in\mathcal P_n,
+  \label{eq:polygonal-FK}
+\end{equation}
+with equality only for a regular polygon up to similarity
+\cite[p.~158]{PolyaSzego}.  Equivalently, the regular \(n\)-gon uniquely minimizes
+\(\lambda_1\) among \(n\)-gons of fixed area.
+
+For existence and global compactness one naturally passes to the Hausdorff closure of
+simple polygons with at most \(n\) sides.  Degenerate configurations and loss of an
+edge must then be excluded quantitatively.  The 2024 framework does this without
+assuming that a global optimizer is convex; convexity of an optimizer is itself an
+open and potentially valuable reduction.
+
+The full Faber--Krahn theorem says that the disk minimizes \(\F\) among all planar
+domains.  It does not identify the optimizer under a fixed number of sides.  Steiner
+symmetrization proves \eqref{eq:polygonal-FK} for triangles and quadrilaterals, but for
+\(n\ge5\) a symmetrization can change the number of vertices.  This is the first
+structural obstruction, not a technical omission.
+
+\subsection{Published 2024 finite-dimensional framework}
+
+Bogosel--Bucur develop the most complete general framework currently available
+\cite{BogoselBucur}.  The main components are:
+\begin{enumerate}
+  \item treat \(P\mapsto |P|\lambda_1(P)\) as a function of the \(2n\) vertex
+        coordinates and derive its polygonal shape Hessian;
+  \item exploit dihedral symmetry to analyze the Hessian at \(P_n^\ast\);
+  \item identify four zero directions, corresponding to two translations, rotation,
+        and scaling, so local minimality requires positivity in the remaining
+        \(2n-4\) directions;
+  \item derive quantitative continuity estimates for the Hessian under vertex
+        perturbations;
+  \item bound the diameter of an optimizer and bound its shortest edge and inradius
+        away from zero, thereby reducing the search to a compact subset of a
+        \(2n-4\)-dimensional coordinate space;
+  \item certify finite-element discretization errors for the Hessian computation at
+        \(n=5,6,7,8\), while explicitly retaining a machine-roundoff caveat.
+\end{enumerate}
+
+The precise global conclusion is an alternative, not an unconditional finite proof.
+For each \(n\ge5\), either finitely many certified computations decide
+\eqref{eq:polygonal-FK}---by proving it or by exhibiting a strict counterexample---or
+there exists a nonregular \(n\)-gon \(Q_n\) with
+\[
+  \F(Q_n)=\F(P_n^\ast).
+\]
+In the equality-competitor case the proposed subdivision algorithm need not terminate
+\cite[Thm.~7.6]{BogoselBucur}.  Statements that the full conjecture has simply been
+``reduced to a finite computation'' should retain this alternative.
+
+\subsection{The regular pentagon: exact present status}
+\label{sec:pentagon-fk}
+
+The subsequent validated-computing preprint of Bogosel--Bucur controls floating-point
+roundoff by interval arithmetic and proves the following preprint theorem:
+\begin{equation*}
+  \boxed{\text{The regular pentagon and regular hexagon are local minimizers of
+  \(P\mapsto |P|\lambda_1(P)\).}}
+\end{equation*}
+All finite-element matrices, eigenvalue enclosures, and Hessian eigenvalues used in the
+validation are interval-enclosed \cite{BogoselBucurValidated}.  For the pentagon,
+the six nonzero Hessian directions are certified positive.  The result is local in
+vertex space modulo similarities.
+
+What is not proved is equally important.
+\begin{itemize}
+  \item No theorem excludes a distant nonregular pentagon with lower objective value.
+  \item No theorem excludes a distant nonregular pentagon with exactly the same value,
+        which is the nontermination alternative in the global scheme.
+  \item Numerical gradient descent toward the regular pentagon is evidence only; it
+        does not cover the compact complement of the local neighborhood.
+\end{itemize}
+
+The floating-point benchmark in the 2024 computations is
+\(\F(P_5^\ast)\approx18.919104\).  It is useful for debugging, but a global proof must
+compare certified intervals, not rounded decimals.
+
+\subsection{A concrete pentagon globalization program}
+
+The published framework suggests a three-region proof.
+
+\begin{target}[Region I: a certified local basin]
+Extract an explicit radius \(r_{\mathrm{loc}}>0\) in normalized vertex coordinates for
+which the Hessian remains positive on the complement of the four similarity
+directions.  Record the norm, coordinate gauge, and the resulting quantitative gap
+\[
+  \F(P)-\F(P_5^\ast)\geq c_{\mathrm{loc}}
+  \operatorname{dist}(P,P_5^\ast)^2.
+\]
+The validated positivity at the center is already available; the work is to make the
+whole basin efficient and explicit.
+\end{target}
+
+\begin{target}[Region II: exclude degeneration]
+Use the diameter, inradius, and shortest-edge estimates of Bogosel--Bucur to produce
+numerically usable constants.  Degeneration to four sides has a spectral gap because
+the quadrilateral case is solved and the regular-square value exceeds the regular
+pentagon value.  Every rescaling and closure convention must be included.
+\end{target}
+
+\begin{target}[Region III: cover the compact complement]
+After fixing two consecutive vertices to quotient similarities, cover the remaining
+six-dimensional compact parameter set by interval boxes.  On each box, certify either
+\[
+  \inf_{P\text{ in box}}\F(P)>\F(P_5^\ast)
+\]
+or subdivision.  The eigenvalue bound must be uniform over the whole box, not merely
+computed at its center.
+\end{target}
+
+Brute-force interval subdivision in six dimensions may still be prohibitive.  Before
+launching it, pursue analytic reductions:
+\begin{itemize}
+  \item prove that a minimizer may be assumed convex;
+  \item derive usable first-variation balance conditions at every edge and vertex;
+  \item test whether an optimizer must be cyclic, tangential, equilateral, or possess a
+        reflection symmetry;
+  \item use partial symmetrizations that preserve exactly five sides;
+  \item classify or exclude nonregular critical pentagons.
+\end{itemize}
+These are proposed reductions, not known facts.  In particular, the existence of
+nonregular critical polygons is itself open in the general framework
+\cite[Rem.~4.4]{BogoselBucur}.
+
+\subsection{General \texorpdfstring{\(n\)}{n}-gons}
+
+For general \(n\), the same program has dimension \(2n-4\), and the smallest positive
+Hessian eigenvalue observed numerically decreases with \(n\).  Direct interval covering
+therefore suffers both dimensional growth and a weakening local gap.
+
+Two complementary large-\(n\) structures are available.
+\begin{itemize}
+  \item Berghaus--Georgiev--Monien--Radchenko derive a high-order asymptotic expansion
+        for the first Dirichlet eigenvalue of regular polygons in terms of multiple zeta
+        values \cite{BerghausEtAl}.  This describes the benchmark regular sequence,
+        not arbitrary competitors.
+  \item Dahne--G\'omez-Serrano--Pech-Alberich prove in a 2026 preprint that, at fixed
+        area,
+        \[
+          \lambda_1(P_3^\ast)>\lambda_1(P_4^\ast)>
+          \lambda_1(P_5^\ast)>\cdots>\lambda_1(B),
+        \]
+        together with monotonicity of successive ratios.  The proof combines rigorous
+        computer assistance for the finite small-\(n\) range with explicit asymptotics
+        for large \(n\) \cite{DahneGomezPech}.  It compares only regular polygons and
+        does not establish \eqref{eq:polygonal-FK}.
+\end{itemize}
+
+A plausible general strategy is to combine representation-theoretic block
+diagonalization of the Hessian with a quantitative disk-perturbation theorem uniform
+for large \(n\).  One would then solve finitely many small \(n\) cases separately.
+The load-bearing missing statement is a global stability estimate comparing an
+arbitrary \(n\)-gon to the regular one; asymptotics of \(P_n^\ast\) alone do not provide
+it.
+
+Indrei proves quantitative results for triangles and constructs explicit polygonal
+manifolds/subsets on which the regular polygon is optimal for sufficiently large \(n\)
+\cite{Indrei}.  These are meaningful partial classes but do not cover all simple
+\(n\)-gons.
+
+One scale mismatch limits a direct appeal to standard quantitative Faber--Krahn
+stability.  For area-normalized regular \(n\)-gons, the excess over the disk is of
+order \(n^{-3}\), whereas the usual squared Fraenkel-asymmetry scale is of order
+\(n^{-4}\).  A useful large-\(n\) theorem therefore needs polygon-sensitive
+information, not only the standard quadratic stability inequality.
+
+\section{Torsional P\'olya--Szeg\H{o}: terminology note}
+\label{sec:torsion}
+
+Let \(w_P\) solve
+\[
+  -\Delta w_P=1\quad\text{in }P,
+  \qquad w_P=0\quad\text{on }\partial P,
+\]
+and let the torsional rigidity be
+\[
+  \T(P)=\int_P w_P\,dx.
+\]
+P\'olya and Szeg\H{o} also conjectured that among fixed-area \(n\)-gons the regular
+one uniquely maximizes \(\T(P)\), equivalently \(\T(P)/|P|^2\) without area
+normalization \cite[p.~158]{PolyaSzego}.  This is the polygonal Saint--Venant
+conjecture, not the eigenvalue conjecture \eqref{eq:polygonal-FK}.  The cases
+\(n=3,4\) are classical; the global problem remains open for \(n\ge5\).
+
+Bogosel--Bucur observe that their Hessian and compactness program transfers to torsion
+and is computationally simpler because there is no eigenfunction normalization or
+orthogonality constraint \cite[Rem.~7.8]{BogoselBucur}.  The global conjecture for
+general \(n\ge5\) is still treated as open here.
+
+A June 2026 preprint of Gui--Hu--Li--Zhang proves monotonicity along the regular
+sequence: for regular area-\(\pi\) polygons,
+\[
+  \T(P_{N+1}^\ast)>\T(P_N^\ast),\qquad N\ge3,
+\]
+and obtains
+\[
+  \T(P_N^\ast)=\frac{\pi}{8}
+  -\frac{\pi\zeta(3)}{N^3}
+  +\frac{\pi^5}{45N^4}+O(N^{-5}).
+\]
+This is a strong regular-sequence theorem, not a comparison with arbitrary \(N\)-gons
+\cite{GuiHuLiZhang}.
+
+\section{Integrated research priorities}
+\label{sec:priorities}
+
+The three requested directions share tools but have different proof burdens.
+
+\begin{center}
+\begin{tabularx}{0.98\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth}
+                                 >{\raggedright\arraybackslash}X
+                                 >{\raggedright\arraybackslash}X}
+\toprule
+Project & Nearest rigorous milestone & Principal obstruction \\
+\midrule
+Strict spectral P\'olya for \(P_5\)
+& Certified finite-mode inequalities plus an explicit high-frequency cutoff.
+& Existing two-term asymptotics has the right sign but an ineffective threshold. \\
+
+Dirichlet counterexample search
+& Produce or rule out a negative margin on a compact family of non-tiling pentagons;
+certify any candidate by a conforming trial space.
+& No current evidence says a counterexample exists; a family-wide negative result
+needs a uniform high-rank cutoff. \\
+
+Global polygonal Faber--Krahn for \(n=5\)
+& Turn the validated local basin and degeneration estimates into a certified cover of
+the six-dimensional compact complement.
+& The equality-competitor alternative and interval-covering complexity. \\
+
+General polygonal Faber--Krahn
+& Prove uniform Hessian positivity/stability for large \(n\), leaving finitely many
+small \(n\) cases.
+& Dimension \(2n-4\), shrinking local Hessian gap, and lack of a global stability
+principle. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The recommended ordering is:
+\begin{enumerate}
+  \item \textbf{Benchmark the regular pentagon.}  Compute high-precision Dirichlet and
+        Neumann spectra, strict P\'olya margins, cluster structure, and polygonal
+        Faber--Krahn derivatives.  This creates a shared numerical test suite but makes
+        no theorem claim.
+  \item \textbf{Build a two-sided verified Dirichlet eigenvalue pipeline.}  Reproduce a
+        known Dirichlet polygonal eigenvalue enclosure from Liu--Oishi and the interval
+        methodology of Bogosel--Bucur before applying it to a new claim.  A Neumann
+        lower-bound pipeline is a separate requirement.
+  \item \textbf{Attempt the fixed-pentagon spectral finite range.}  This is the smallest
+        domain-specific question and will reveal whether an explicit high-frequency
+        estimate or the finite spectrum is the actual bottleneck.
+  \item \textbf{In parallel, quantify the P\'olya--Szeg\H{o} local basin.}  Reuse the
+        validated Hessian code and express the radius in the same normalized vertex
+        coordinates used by the global compactness theorem.
+  \item \textbf{Only then broaden the counterexample search.}  Search over exact
+        rational pentagons first; expand the number of sides or allow controlled
+        nonconvexity only if the initial family has a verified uniform margin map.
+\end{enumerate}
+
+\section{Collaboration protocol and claim ledger}
+
+Every research note or computation added to this project should contain the following
+fields.
+\begin{enumerate}
+  \item \textbf{Statement.}  Include domain class, boundary condition, dimension,
+        normalization, endpoint convention, index range, and multiplicity convention.
+  \item \textbf{Status.}  Use exactly one of \Proved, \Preprint, \Conditional,
+        \Heuristic, or \Gap.
+  \item \textbf{Dependencies.}  Name each external theorem with the hypothesis used.
+  \item \textbf{First unsupported step.}  If the argument is incomplete, identify the
+        earliest missing implication rather than only its desired conclusion.
+  \item \textbf{Numerical certificate.}  Distinguish floating-point evidence,
+        discretization error control, interval roundoff control, index certification,
+        and domain/area certification.
+  \item \textbf{Reproduction.}  Record code revision, exact input domain, mesh or basis,
+        precision, solver tolerances, interval package, and expected output.
+\end{enumerate}
+
+The following claims are expressly prohibited without additional proof:
+\begin{itemize}
+  \item ``Weyl's law proves P\'olya at high frequency'' without a signed second term;
+  \item ``triangulating the pentagon proves the Dirichlet inequality'' without checking
+        the bracketing direction;
+  \item ``validated finite elements'' when only mesh error, but not roundoff and index,
+        is controlled;
+  \item ``the regular pentagon is optimal'' when only local minimality is proved;
+  \item ``a counterexample'' when the interval enclosure meets zero;
+  \item transferring a failure for a magnetic, fractional, or curved operator to the
+        ordinary Euclidean Laplacian.
+\end{itemize}
+
+\section{Immediate reading list}
+
+For strict spectral P\'olya, begin with P\'olya's tiling argument
+\cite{Polya1961}, then the disk/ball/sector paper \cite{FLPSballs}, the annulus paper
+\cite{FLPSannuli}, and the quantitative strip-tiling work \cite{JiangLin}.  For the
+endpoint analytic landscape, use Frank--Larson \cite{FrankLarson} and the shape-union
+perspective of Freitas--Lagac\'e--Payette \cite{FreitasLagacePayette}.
+
+For polygonal P\'olya--Szeg\H{o}, the essential pair is the published global/local
+framework \cite{BogoselBucur} and the fully interval-validated local theorem for the
+pentagon and hexagon \cite{BogoselBucurValidated}.  The 2026 regular-sequence
+monotonicity result \cite{DahneGomezPech} and regular-polygon asymptotics
+\cite{BerghausEtAl} are complementary, not substitutes for global comparison.
+
+For certified Dirichlet computation, Liu--Oishi \cite{LiuOishi} is the first technical
+reference to reproduce.  Ordinary high-precision polygon eigenvalues such as those of Jones
+\cite{JonesPolygon} are useful for discovery and cross-checking, but not by themselves
+for theorem certification.
+
+\begin{thebibliography}{99}
+
+\bibitem{PolyaSzego}
+G. P\'olya and G. Szeg\H{o},
+\emph{Isoperimetric Inequalities in Mathematical Physics},
+Annals of Mathematics Studies 27, Princeton University Press, 1951.
+\href{https://doi.org/10.1515/9781400882663}{doi:10.1515/9781400882663}.
+
+\bibitem{Polya1961}
+G. P\'olya,
+On the eigenvalues of vibrating membranes,
+\emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+\href{https://doi.org/10.1112/plms/s3-11.1.419}{doi:10.1112/plms/s3-11.1.419}.
+
+\bibitem{Kellner}
+R. Kellner,
+\href{https://doi.org/10.2307/2314181}{On a theorem of Polya},
+\emph{Amer. Math. Monthly} \textbf{73} (1966), 856--858.
+
+\bibitem{Ivrii}
+V. Ya. Ivrii,
+Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on
+manifolds with boundary,
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), 98--106.
+\href{https://doi.org/10.1007/BF01086550}{doi:10.1007/BF01086550}.
+
+\bibitem{LiYau}
+P. Li and S.-T. Yau,
+On the Schr\"odinger equation and the eigenvalue problem,
+\emph{Comm. Math. Phys.} \textbf{88} (1983), 309--318.
+\href{https://doi.org/10.1007/BF01213210}{doi:10.1007/BF01213210}.
+
+\bibitem{Kroger}
+P. Kr\"oger,
+Upper bounds for the Neumann eigenvalues on a bounded domain in Euclidean space,
+\emph{J. Funct. Anal.} \textbf{106} (1992), 353--357.
+\href{https://doi.org/10.1016/0022-1236(92)90052-K}{doi:10.1016/0022-1236(92)90052-K}.
+
+\bibitem{HempelSecoSimon}
+R. Hempel, L. A. Seco, and B. Simon,
+The essential spectrum of Neumann Laplacians on some bounded singular domains,
+\emph{J. Funct. Anal.} \textbf{102} (1991), 448--483.
+\href{https://doi.org/10.1016/0022-1236(91)90130-W}{doi:10.1016/0022-1236(91)90130-W}.
+
+\bibitem{Laptev}
+A. Laptev,
+Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces,
+\emph{J. Funct. Anal.} \textbf{151} (1997), 531--545.
+
+\bibitem{FrankLossWeidl}
+R. L. Frank, M. Loss, and T. Weidl,
+P\'olya's conjecture in the presence of a constant magnetic field,
+\emph{J. Eur. Math. Soc.} \textbf{11} (2009), 1365--1383.
+\href{https://doi.org/10.4171/JEMS/184}{doi:10.4171/JEMS/184}.
+
+\bibitem{LiuOishi}
+X. Liu and S. Oishi,
+Verified eigenvalue evaluation for the Laplacian over polygonal domains of arbitrary
+shape,
+\emph{SIAM J. Numer. Anal.} \textbf{51} (2013), 1634--1654.
+\href{https://doi.org/10.1137/120878446}{doi:10.1137/120878446}.
+
+\bibitem{JonesPolygon}
+R. S. Jones,
+Computing ultra-precise eigenvalues of the Laplacian within polygons,
+\emph{Adv. Comput. Math.} \textbf{43} (2017), 945--971.
+\href{https://doi.org/10.1007/s10444-017-9527-y}{doi:10.1007/s10444-017-9527-y}.
+
+\bibitem{FreitasLow}
+P. Freitas,
+A remark on P\'olya's conjecture at low frequencies,
+\emph{Arch. Math.} \textbf{112} (2019), 305--311.
+\href{https://doi.org/10.1007/s00013-018-1258-x}{doi:10.1007/s00013-018-1258-x}.
+
+\bibitem{BucurHenrot}
+D. Bucur and A. Henrot,
+Maximization of the second non-trivial Neumann eigenvalue,
+\emph{Acta Math.} \textbf{222} (2019), 337--361.
+\href{https://doi.org/10.4310/ACTA.2019.v222.n2.a2}{doi:10.4310/ACTA.2019.v222.n2.a2}.
+
+\bibitem{KwasnickiLaugesenSiudeja}
+M. Kwa\'snicki, R. S. Laugesen, and B. A. Siudeja,
+P\'olya's conjecture fails for the fractional Laplacian,
+\emph{J. Spectr. Theory} \textbf{9} (2019), 127--135.
+\href{https://doi.org/10.4171/JST/242}{doi:10.4171/JST/242}.
+
+\bibitem{FilonovTiling}
+N. Filonov,
+On the P\'olya conjecture for the Neumann problem in tiling sets,
+\href{https://arxiv.org/abs/2006.10663}{arXiv:2006.10663}, 2020.
+
+\bibitem{FreitasLagacePayette}
+P. Freitas, J. Lagac\'e, and J. Payette,
+Optimal unions of scaled copies of domains and P\'olya's conjecture,
+\emph{Ark. Mat.} \textbf{59} (2021), 11--51.
+\href{https://doi.org/10.4310/ARKIV.2021.v59.n1.a2}{doi:10.4310/ARKIV.2021.v59.n1.a2}.
+
+\bibitem{FLPSballs}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Euclidean balls,
+\emph{Invent. Math.} \textbf{234} (2023), 129--169.
+\href{https://doi.org/10.1007/s00222-023-01198-1}{doi:10.1007/s00222-023-01198-1}.
+
+\bibitem{FreitasSalavessa}
+P. Freitas and I. Salavessa,
+Families of non-tiling domains satisfying P\'olya's conjecture,
+\emph{J. Math. Phys.} \textbf{64} (2023), 121503.
+\href{https://doi.org/10.1063/5.0161050}{doi:10.1063/5.0161050}.
+
+\bibitem{BogoselBucur}
+B. Bogosel and D. Bucur,
+On the polygonal Faber--Krahn inequality,
+\emph{J. \`Ec. polytech. Math.} \textbf{11} (2024), 19--105.
+\href{https://doi.org/10.5802/jep.250}{doi:10.5802/jep.250}.
+
+\bibitem{Indrei}
+E. Indrei,
+On the first eigenvalue of the Laplacian for polygons,
+\emph{J. Math. Phys.} \textbf{65} (2024), 041506; publisher's correction 059902.
+\href{https://doi.org/10.1063/5.0179618}{doi:10.1063/5.0179618} and
+\href{https://doi.org/10.1063/5.0216643}{doi:10.1063/5.0216643}.
+
+\bibitem{BerghausEtAl}
+D. Berghaus, B. Georgiev, H. Monien, and D. Radchenko,
+On Dirichlet eigenvalues of regular polygons,
+\emph{J. Math. Anal. Appl.} \textbf{538} (2024), 128460.
+\href{https://doi.org/10.1016/j.jmaa.2024.128460}{doi:10.1016/j.jmaa.2024.128460};
+\href{https://arxiv.org/abs/2103.01057}{arXiv:2103.01057}.
+
+\bibitem{BogoselBucurValidated}
+B. Bogosel and D. Bucur,
+Polygonal Faber--Krahn inequality: local minimality via validated computing,
+\href{https://arxiv.org/abs/2406.11575}{arXiv:2406.11575}, 2024.
+\emph{Preprint; all computations use interval arithmetic.}
+
+\bibitem{FreitasMaoSalavessa}
+P. Freitas, J. Mao, and I. Salavessa,
+P\'olya-type inequalities on spheres and hemispheres,
+\emph{Ann. Inst. Fourier} \textbf{75} (2025), 979--1051.
+\href{https://doi.org/10.5802/aif.3657}{doi:10.5802/aif.3657}.
+
+\bibitem{FLPSannuli}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+
+\bibitem{FrankLarson}
+R. L. Frank and S. Larson,
+Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains,
+\emph{Comm. Pure Appl. Math.} \textbf{79} (2026), 762--822.
+\href{https://doi.org/10.1002/cpa.70019}{doi:10.1002/cpa.70019}.
+
+\bibitem{JiangLin}
+R. Jiang and F. Lin,
+P\'olya's conjecture up to \(\varepsilon\)-loss and quantitative estimates for the
+remainder of Weyl's law,
+\emph{Comm. Pure Appl. Math.} (2026), e70058.
+\href{https://doi.org/10.1002/cpa.70058}{doi:10.1002/cpa.70058};
+\href{https://arxiv.org/abs/2507.04307}{arXiv:2507.04307v4}.
+
+\bibitem{DahneGomezPech}
+J. Dahne, J. G\'omez-Serrano, and J. Pech-Alberich,
+Monotonicity of the first Dirichlet eigenvalue of regular polygons,
+\href{https://arxiv.org/abs/2601.16285}{arXiv:2601.16285}, 2026.
+\emph{Preprint.}
+
+\bibitem{GuiHuLiZhang}
+C. Gui, Y. Hu, Q. Li, and C. Zhang,
+Mixed torsion on right triangles and the P\'olya--Szeg\H{o} monotonicity problem for
+regular polygons,
+\href{https://arxiv.org/abs/2606.13448}{arXiv:2606.13448}, 2026.
+\emph{Preprint.}
+
+\bibitem{LiNeumannBalls}
+Y. Li,
+P\'olya's conjecture for the Neumann eigenvalues on Euclidean balls,
+\href{https://arxiv.org/abs/2607.25958v3}{arXiv:2607.25958v3}, 2026.
+\emph{Preprint, submitted 28 July 2026; version~3 revised 5 August 2026.}
+
+\bibitem{FLPSNeumannBalls}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for higher-dimensional Neumann balls,
+\href{https://arxiv.org/abs/2607.29305}{arXiv:2607.29305}, 2026.
+\emph{Preprint, submitted 31 July 2026.}
+
+\bibitem{WangXie2026}
+Y. Wang and H. Xie,
+Toward P\'olya's Conjecture: Improving the Individual Li--Yau Bound
+via Energy Orthogonality,
+\href{https://arxiv.org/abs/2609.17219v1}{arXiv:2609.17219v1},
+15 September 2026. \emph{Preprint; version~1.}
+
+\end{thebibliography}
+
+\end{document}

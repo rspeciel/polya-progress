@@ -1,0 +1,1398 @@
+% Created: 2026-10-20
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; bundle/README.txt; bundle/polya_shifted_trace_spec.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{I}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\codim}{codim}
+\setlength{\emergencystretch}{3em}
+\title{A finite shifted-trace certificate search\\for the universal \(0.99\) planar P\'olya bound}
+\author{Research continuation and exact assembly specification}
+\date{20 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The original geometric mask enumeration can be avoided in a new certificate-search route.
+A shifted energy trace identity gives two positive moment functionals with an exact area normalization.
+A finite rational necessary-condition relaxation uses six operator letters.
+An exact rotation reduction, rational equality elimination, and removal of common matrix kernels leave only \(96\) free real variables, with positive semidefinite blocks of order at most \(12\).
+An explicitly specified derivative augmentation has principal blocks of order at most \(26\) after the same rotation reduction.
+No dimension depends on the number of eigenfunctions, holes, or geometric cells.
+A new Dirichlet collar localization reduces the global \(0.99\) theorem to a fixed local counting factor \(775/768\) in a square of side \(65536\).
+
+The analytic reductions are proved here. A base-program assembler is supplied, but no optimizer has been run.
+It remains unproved that this relaxation, or the stated augmentation, admits a dual certificate at the required value.
+Thus the work supplies a computationally realistic certificate search, not a proof that the \(0.99\) theorem has become decidable by this particular finite computation.
+\end{abstract}
+
+\tableofcontents
+
+\section{Goal and precise status}
+
+For every nonempty bounded open \(D\subset\R^2\), write
+\[
+ H=H_D=-\Delta_D,\qquad A=|D|,\qquad C=\frac{A}{4\pi},
+ \qquad N_D(E)=\#\{j:\lambda_j(D)\le E\}.
+\]
+Counts include equality and multiplicity. The desired theorem is
+\[
+ N_D(E)\le \frac{100}{99}\frac{AE}{4\pi}.
+\]
+There is no boundary regularity, connectivity, or topology restriction.
+
+The new route has three parts:
+\begin{enumerate}
+\item A proved collar localization reduces the global count to a fixed box with a completely paid loss.
+\item A proved shifted trace identity turns the fixed-box count into the objective of a small operator-moment relaxation.
+\item A finite dual certificate would prove the remaining local bound. No such certificate has yet been obtained.
+\end{enumerate}
+The supplied code performs only exact symbolic assembly and consistency checks. It has no optimization entry point. Its output is a necessary-condition relaxation, not a realization theorem.
+
+The earlier argument’s order-\(4096\) compensation target and enormous mask enumeration are not prerequisites for the new shifted-trace route.
+
+\section{Shifted energy removes the unbounded inverse}
+
+Normalize the spectral threshold to one. For \(\sigma>0\), equip \(H_0^1(D)\) with
+\[
+ q_\sigma(u)=\|\nabla u\|_2^2+\sigma\|u\|_2^2.
+\]
+Let \(Z\) be multiplication by \(z=x+iy\) on \(L^2(D)\), and put
+\[
+ R_\sigma=(H+\sigma)^{-1},\qquad
+ T_\sigma=R_\sigma^{1/2}D_+R_\sigma^{1/2},
+ \qquad D_\pm=\partial_x\pm i\partial_y.
+\]
+Let \(M_\sigma,N_\sigma\) be multiplication by \(z,\bar z\) on the energy space, transported unitarily to \(L^2(D)\). Formally,
+\[
+ M_\sigma=R_\sigma^{-1/2}ZR_\sigma^{1/2},\qquad
+ N_\sigma=R_\sigma^{-1/2}Z^*R_\sigma^{1/2}.
+\]
+These formulas mean their bounded energy-space realizations; no unbounded inverse is introduced as an SDP variable.
+
+\subsection{Subnormality and coordinate norms}
+
+For \(u\in H_0^1(D)\),
+\(\|D_+u\|_2=\|D_-u\|_2=\|\nabla u\|_2\).
+Also \(D_+(zu)=zD_+u\). Consequently
+\[
+ \mathcal V_+
+ =
+ \begin{pmatrix}
+ D_+R_\sigma^{1/2}\\
+ \sqrt{\sigma}R_\sigma^{1/2}
+ \end{pmatrix}
+\]
+is an isometry intertwining \(M_\sigma\) with
+\(\operatorname{diag}(Z,Z)\). Its range is invariant under that normal operator.
+Thus \(M_\sigma\) is subnormal and
+\[
+ \|M_\sigma\|\le \sup_{x\in D}|z(x)|.
+\]
+Using \(D_-\) proves the same statements for \(N_\sigma\).
+There is no derivative contribution to these coordinate norm bounds.
+
+\subsection{Exact bounded identities}
+
+Suppress the subscript \(\sigma\). The following identities hold:
+\begin{align}
+ N&=M^*+2T^*, & [M,N]&=0, \label{eq:MN}\\
+ [M,R]&=-2TR, & [N,R]&=2T^*R, \label{eq:MR}\\
+ [T,M]&=2T^2, \label{eq:TM}\\
+ [M^*,M]&=4B, & B&=R-TT^*\succeq0, \label{eq:B}\\
+ [N^*,N]&=4B', & B'&=R-T^*T\succeq0. \label{eq:Bprime}
+\end{align}
+For example, \(D_+z=0\), \(D_-\bar z=0\),
+\(D_+\bar z=D_-z=2\), and
+\([H,z]=-2D_+\), \([H,\bar z]=-2D_-\).
+These identities first give the corresponding form relations and then the displayed bounded identities by density.
+No derivative is assumed to preserve \(H_0^1(D)\).
+
+\subsection{The area trace is unchanged by the shift}
+
+The unshifted area trace identity is
+\(\Tr[M_0^*,M_0]=A/\pi\), as proved in \cite{Speciel}.
+The same trace holds after every positive energy shift:
+\begin{theorem}
+For every \(\sigma>0\),
+\[
+ \boxed{\Tr B_\sigma=\Tr B'_\sigma=C.}
+\]
+\end{theorem}
+\begin{proof}
+Take a complete real eigenbasis. Let
+\(c_{jk}=\langle zu_j,u_k\rangle\) and
+\(d_{jk}=(\lambda_k-\lambda_j)|c_{jk}|^2=-d_{kj}\).
+The two scalar sum rules from \cite{Speciel} are
+\[
+ \sum_kd_{jk}=2,\qquad
+ \sum_k(\lambda_j+\lambda_k)d_{jk}=8\lambda_j.
+\]
+Writing \(m_n=n^{-1}\sum_{j\le n}\lambda_j\), the partial trace of \(4B_\sigma\) is
+\[
+ A_n(\sigma)
+ =
+ \sum_{j\le n<k}
+ \left(\frac1{\lambda_j+\sigma}+
+       \frac1{\lambda_k+\sigma}\right)d_{jk}.
+\]
+Every summand is nonnegative, so
+\(A_n(\sigma)\le A_n(0)\le4C\).
+Across the same cut,
+\[
+ \sum d_{jk}=2n,\qquad
+ \sum(\lambda_j+\lambda_k+2\sigma)d_{jk}
+       =8nm_n+4\sigma n.
+\]
+Using \(1/a+1/b\ge4/(a+b)\), followed by Cauchy--Schwarz,
+\[
+ A_n(\sigma)\ge
+ \frac{4(2n)^2}{8nm_n+4\sigma n}
+ =\frac{4n}{2m_n+\sigma}\longrightarrow4C.
+\]
+The limit follows from Weyl asymptotics. Positivity of \(B_\sigma\) then proves its trace formula.
+Complex conjugation sends \(T_\sigma\) to \(-T_\sigma^*\), so it interchanges \(B_\sigma,B'_\sigma\) and proves equality of their traces.
+\end{proof}
+
+Crucially, \(R\), \(TT^*\), and \(T^*T\) generally are not trace class in dimension two. The proof never subtracts their divergent traces.
+
+\section{Uniform bounded operators and a fixed box}
+
+Take \(\sigma=1\) from now on. Then
+\[
+ 0\preceq R\preceq\Id,\qquad \|T\|\le\frac12,\qquad
+ 0\preceq B,B'\preceq\Id.
+\]
+To prove the bound on \(T\), put \(u=R^{1/2}f\), \(v=R^{1/2}g\) and use
+\[
+ |\langle D_+u,v\rangle|
+ \le\min\{\|\nabla u\|\|v\|,\ \|u\|\|\nabla v\|\}.
+\]
+The square of the minimum is at most the product.
+The inequalities \(2\|\nabla u\|\|u\|\le q_1(u)=\|f\|^2\)
+and its counterpart for \(v\) finish the proof.
+
+Both operator matrices
+\begin{equation}\label{eq:flat}
+ \boxed{
+ \begin{pmatrix}R&T\\T^*&\Id-R\end{pmatrix}\succeq0,
+ \qquad
+ \begin{pmatrix}R&T^*\\T&\Id-R\end{pmatrix}\succeq0
+ }
+\end{equation}
+must be retained. For example,
+\(V_+=D_+R^{1/2}\) satisfies
+\(T=R^{1/2}V_+\), \(V_+^*V_+=\Id-R\), giving the first Gram factorization.
+The other uses \(-D_-R^{1/2}\).
+Keeping only one of these blocks can admit magnetic Pauli/Landau models which are not flat Dirichlet Laplacians.
+
+The localization below uses
+\[
+ U\subset(-32768,32768)^2,\qquad L=65536,\qquad
+ \eta=\frac2L=\frac1{32768}.
+\]
+Define normalized coordinate operators \(m=M/L\) and \(n=N/L\). Thus
+\[
+ n=m^*+\eta T^*,\qquad
+ \|m\|,\|n\|\le1/\sqrt2.
+\]
+Keep \(R,T,B\) unscaled. The identities become
+\begin{align}
+ [m,n]&=0, &
+ [m,R]&=-\eta TR, &
+ [T,m]&=\eta T^2, \label{eq:scaled}\\
+ [m^*,m]&=\eta^2B, &
+ [n^*,n]&=\eta^2B'.
+\end{align}
+All coefficients are rational, with the only small coordinate factors powers of \(2^{-15}\).
+
+Finally set
+\[
+ P=\mathbf1_{\{H\le1\}}=\mathbf1_{\{R\ge1/2\}}.
+\]
+Then \(P=P^*=P^2\), \(PR=RP\), and
+\[
+ PR-\frac12P\succeq0,\qquad
+ (\Id-P)\left(\frac12\Id-R\right)\succeq0.
+\]
+The weak inequalities correctly allow the inclusive spectral endpoint.
+
+\section{Two trace functionals retain the same data}
+
+For bounded operator words \(W\), define
+\[
+ \phi(W)=\frac{\Tr(PW)}C,\qquad
+ \psi(W)=\frac{\Tr(BW)}C.
+\]
+They are positive functionals with
+\[
+ \phi(1)=\frac{N_U(1)}C,\qquad \psi(1)=1.
+\]
+The objective is to maximize \(\phi(1)\).
+Use the established universal \(2/3\) theorem \cite{Speciel} as the optional valid cut
+\[
+ 0\le\phi(1)\le\frac32.
+\]
+This cut is an imported analytic theorem; the degree-four relaxation has not independently been shown to reproduce it.
+
+Neither functional is an ordinary trace on unrestricted words.
+The legitimate identities are
+\begin{align}
+ \phi(PW)&=\phi(WP)=\phi(W), \label{eq:support}\\
+ \phi(XPY)&=\phi(YPX), \label{eq:Pcycle}\\
+ \psi(XBY)&=\psi(YBX). \label{eq:Bcycle}
+\end{align}
+\begin{equation}\label{eq:bridge}
+ \boxed{\phi(XBY)=\psi(YPX).}
+\end{equation}
+Every identity follows by cycling a genuinely trace-class product.
+For example,
+\(\Tr(PXBY)=\Tr(BYPX)\).
+No \(\Tr R\), \(\Tr TT^*\), \(\Tr M^*M\), or \(\Tr MM^*\) is introduced.
+
+\subsection{Real moments and the second defect}
+
+All polynomial coefficients are real. A convenient real formulation takes real parts of the moment tables, equivalently averaging with the reflected-domain data.
+Let \(\mathcal S\) be the degree-preserving real \(*\)-substitution
+\[
+ \mathcal S(m)=n=m^*+\eta T^*,\qquad
+ \mathcal S(T)=-T^*,\qquad
+ \mathcal S(R)=R,\qquad \mathcal S(P)=P.
+\]
+Then \(\mathcal S^2=\Id\).
+Complex conjugation on the physical real domain gives
+\[
+ \phi(\mathcal S W)=\overline{\phi(W)},\qquad
+ \psi_{B'}(\mathcal S W)=\overline{\psi_B(W)}.
+\]
+After taking real moment tables,
+\[
+ \phi\circ\mathcal S=\phi,\qquad
+ \psi_{B'}=\psi\circ\mathcal S.
+\]
+Thus the \(B'\) bridge can be added with no third functional:
+\[
+ \phi(XB'Y)=\psi\bigl(\mathcal S(YPX)\bigr).
+\]
+Positivity and cyclicity with weight \(B'\) are interpreted through the same substitution.
+Using complex moments without this reduction is also valid.
+
+\subsection{A linear cut from varying the energy shift}
+\label{sec:shift-linear-cut}
+
+Let $D\subset\mathbb R^2$ be bounded, nonempty and open, put
+$C=|D|/(4\pi)$, and use
+\[
+ R_s=(H_D+s)^{-1},\qquad
+ T_s=R_s^{1/2}D_+R_s^{1/2},\qquad
+ B_s=R_s-T_sT_s^*,\qquad
+ B'_s=R_s-T_s^*T_s
+ \quad(s>0).
+\]
+Here the prime on $B'_s$ denotes the second defect, not a derivative;
+derivatives below carry a dot.  The shifted area identity established
+above is $\operatorname{Tr}B_s=\operatorname{Tr}B'_s=C$.  Then
+\begin{equation}
+ \operatorname{Tr}R_s^2
+ =\operatorname{Tr}\bigl(R_s(B_s+B'_s)\bigr)
+ =2\operatorname{Tr}(B_sR_s).
+ \label{eq:shift-weighted-trace}
+\end{equation}
+In particular, at $s=1$, the defect functional
+$\psi(W)=\operatorname{Tr}(B_1W)/C$ satisfies the additional linear
+constraint
+\begin{equation}
+ \boxed{\psi(R_1)\le\frac12.}
+ \label{eq:shift-cheap-cut}
+\end{equation}
+
+\paragraph{Proof.}
+First, an elementary Fourier--Berezin estimate gives
+\begin{equation}
+ \operatorname{Tr}R_s^2\le\frac{C}{s}.
+ \label{eq:shift-berezin}
+\end{equation}
+Indeed, zero-extend a complete normalized Dirichlet eigenbasis $u_j$,
+write $b_j(p)=\int_D e^{ip\cdot x}u_j(x)\,dx$, and use
+$d\nu(p)=dp/(2\pi)^2$.  Plancherel gives
+$\int|b_j|^2d\nu=1$ and
+$\int|p|^2|b_j|^2d\nu=\lambda_j$.
+Scalar Jensen applied to the convex function $(t+s)^{-2}$, followed
+by completeness $\sum_j|b_j(p)|^2=|D|$, yields
+\[
+ \sum_j(\lambda_j+s)^{-2}
+ \le |D|\int_{\mathbb R^2}(|p|^2+s)^{-2}d\nu(p)
+ =\frac{|D|}{4\pi s}.
+\]
+Thus $R_s\in\mathcal S_2$.  Also $T_s\in\mathcal S_4$, because
+$T_s=R_s^{1/2}(D_+R_s^{1/2})$ and the second factor is bounded.
+Here $\mathcal S_p$ denotes the Schatten class.
+
+We justify differentiation before taking a trace.  Fix $s_0>0$ and
+put $A_s=(I+(s-s_0)R_{s_0})^{-1/2}$ locally in $s$.  Then
+\[
+ R_s=R_{s_0}A_s^2,\qquad
+ T_s=A_sT_{s_0}A_s.
+\]
+Functional calculus shows that $R_s$ is continuous in
+$\mathcal S_2$, $T_s$ is continuous in $\mathcal S_4$, and
+$A_s$ is differentiable in operator norm with
+$\dot A_s=-\tfrac12R_{s_0}A_s^3$ continuous in $\mathcal S_2$.
+Consequently, $T_s-T_{s_0}$ is differentiable in
+$\mathcal S_{4/3}$, with
+\[
+ \dot R_s=-R_s^2\in\mathcal S_1,
+ \qquad
+ \dot T_s=-\tfrac12(R_sT_s+T_sR_s)
+       \in\mathcal S_{4/3}.
+\]
+The resolvent identity makes $R_s-R_{s_0}$ differentiable in
+$\mathcal S_1$.  Expanding the difference of $T_sT_s^*$ and using
+$\mathcal S_{4/3}\mathcal S_4\subset\mathcal S_1$ shows that
+$B_s-B_{s_0}$ is differentiable in trace norm.  Its derivative is
+\[
+ \dot B_s=-R_s^2
+ +\tfrac12(R_sT_sT_s^*+T_sT_s^*R_s)
+ +T_sR_sT_s^*.
+\]
+Every displayed summand is trace class by Schatten H\"older.
+Differentiating the constant trace $\operatorname{Tr}B_s=C$ is
+therefore legitimate and, by cyclicity of these trace-class
+products, gives
+\[
+ 0=-\operatorname{Tr}R_s^2
+   +\operatorname{Tr}\bigl(R_s(T_sT_s^*+T_s^*T_s)\bigr).
+\]
+Substitution of the two defects proves the first equality in
+\eqref{eq:shift-weighted-trace}.  Complex conjugation fixes $R_s$
+and sends $T_s$ to $-T_s^*$, so it interchanges $B_s,B'_s$.
+The two traces $\operatorname{Tr}(R_sB_s)$ and
+$\operatorname{Tr}(R_sB'_s)$ are real and equal, proving the second
+equality.  Finally, \eqref{eq:shift-berezin} at $s=1$ gives
+$2C\psi(R_1)=\operatorname{Tr}R_1^2\le C$.
+\hfill$\square$
+
+The cut \eqref{eq:shift-cheap-cut} uses an existing degree-one moment.
+It adds one scalar positive-semidefinite constraint and no new moment
+variable to the base relaxation.
+
+\subsection{Higher resolvent power cuts}
+\label{sec:shift-power-cuts}
+
+With $R=(H_D+1)^{-1}$, $T=R^{1/2}D_+R^{1/2}$,
+$B=R-TT^*$, $C=|D|/(4\pi)$, and
+$\psi(W)=\operatorname{Tr}(BW)/C$, one has
+\begin{equation}
+ \boxed{\psi(R^k)\le\frac1{k+1}
+        \qquad(k=1,2,3,\ldots).}
+ \label{eq:shift-power-family}
+\end{equation}
+The supplied base relaxation includes
+\[
+ \psi(R^2)\le\frac13,\qquad
+ \psi(R^3)\le\frac14,\qquad
+ \psi(R^4)\le\frac15.
+\]
+These use existing moments and add only three scalar inequalities.
+
+\paragraph{Proof.}
+We use the constant shifted area trace
+$\operatorname{Tr}B_s=C$, together with
+$R\in\mathcal S_2$, $T\in\mathcal S_4$, as justified in the
+preceding shift argument.  For $|t|<1$, set
+\[
+ F_t=(I+tR)^{-1},\qquad A_t=F_t^{1/2}.
+\]
+The actual shifted operators satisfy
+\[
+ R_{1+t}=RF_t,\qquad
+ T_{1+t}=A_tTA_t.
+\]
+All the differences in the following identity are trace class:
+\begin{equation}
+ 0=\operatorname{Tr}(B_{1+t}-B)
+  =\operatorname{Tr}(RF_t-R)
+   -\operatorname{Tr}(F_tTF_tT^*-TT^*).
+ \label{eq:shift-trace-difference}
+\end{equation}
+For precision, $A_t-I\in\mathcal S_2$, while
+$A_tTF_tT^*\in\mathcal S_2$.  Hence cycling the final $A_t$ in
+$A_tTF_tT^*A_t$ changes the expression by the trace-zero
+trace-class commutator
+$[A_tTF_tT^*,A_t-I]$.  This proves
+\eqref{eq:shift-trace-difference} without assigning traces to its
+individual divergent terms.
+
+Expand $F_t=\sum_{j\ge0}(-t)^jR^j$.
+After the constant terms have been removed, both series in
+\eqref{eq:shift-trace-difference} converge in trace norm locally for
+$|t|<1$.  Indeed, for $k\ge1$,
+$R^{k+1}\in\mathcal S_1$ and
+$R^\ell T R^{k-\ell}T^*\in\mathcal S_1$ for $0\le\ell\le k$;
+Schatten H\"older bounds the latter uniformly by
+$\|R\|_2\|T\|_4^2$, since $\|R\|\le1$.  There are only $k+1$
+such terms at degree $k$.  Comparing the coefficients of $(-t)^k$
+therefore gives the exact identity
+\begin{equation}
+ A_k:=\operatorname{Tr}R^{k+1}
+ =\sum_{\ell=0}^k
+   \operatorname{Tr}(R^\ell T R^{k-\ell}T^*).
+ \label{eq:shift-power-identity}
+\end{equation}
+
+Let $X_k=\operatorname{Tr}(R^kTT^*)$.  Complex conjugation fixes
+$R$ and sends $T$ to $-T^*$, so
+$\operatorname{Tr}(R^kT^*T)=X_k$.  In an eigenbasis of $R$, with
+eigenvalues $r_i$, each summand in \eqref{eq:shift-power-identity}
+is
+\[
+ \sum_{i,j}r_i^\ell r_j^{k-\ell}|T_{ij}|^2.
+\]
+Weighted arithmetic--geometric mean gives
+\[
+ r_i^\ell r_j^{k-\ell}
+ \le\frac\ell k r_i^k+\frac{k-\ell}{k}r_j^k.
+\]
+Summing this nonnegative inequality shows that each of the $k+1$
+trace summands is at most $X_k$.  Consequently,
+\[
+ A_k\le(k+1)X_k,
+ \qquad
+ \operatorname{Tr}(BR^k)=A_k-X_k
+ \le\frac{k}{k+1}A_k.
+\]
+Finally, scalar Fourier--Jensen applied to $(\lambda+1)^{-(k+1)}$
+gives
+\[
+ A_k\le |D|\int_{\mathbb R^2}
+           (1+|p|^2)^{-(k+1)}\frac{dp}{(2\pi)^2}
+       =\frac{C}{k}.
+\]
+Combining the last two estimates proves
+\eqref{eq:shift-power-family}.
+\hfill$\square$
+
+\section{A finite rational SDP}
+
+\subsection{Words, variables, and sizes}
+
+Use the six-letter \(*\)-alphabet
+\[
+ \mathcal A=\{m,m^*,T,T^*,R,P\}.
+\]
+Let \(\mathcal W_j\) be all words of length at most \(j\). Then
+\[
+ |\mathcal W_1|=7,\qquad |\mathcal W_2|=43,
+ \qquad |\mathcal W_4|=1555.
+\]
+Introduce \(f(w)\), \(f\in\{\phi,\psi\}\), for all \(w\in\mathcal W_4\), identifying \(f(w^*)=\overline{f(w)}\).
+This is at most \(3110\) real variables in the complex formulation.
+In the real formulation there are \(57\) words fixed by the word-adjoint, so only
+\[
+ 2\cdot\frac{1555+57}{2}=\boxed{1612}
+\]
+real moment variables before additional identities.
+
+For each functional impose the \(43\times43\) Gram matrix
+\[
+ \Gamma_f=[f(u^*v)]_{u,v\in\mathcal W_2}\succeq0.
+\]
+All occurrences of the same word use the same variable.
+
+\subsection{Equalities}
+
+Impose \eqref{eq:MN}--\eqref{eq:Bprime} in the scaled form \eqref{eq:scaled},
+including the adjoint identities, as well as
+\(P^2=P\), \([P,R]=0\).
+Test each identity with every prefix and suffix for which all words have length at most four.
+Expand \(n=m^*+\eta T^*\), \(B=R-TT^*\), \(B'=R-T^*T\); they are not extra letters.
+
+Impose \eqref{eq:support}--\eqref{eq:bridge} wherever the resulting degree is at most four.
+For the \(B\) bridge and \(B\)-weighted cyclicity, this includes all
+\(|X|+|Y|\le2\).
+The supplied assembler also records which redundant and reflected identities it includes.
+
+\subsection{Scalar and matrix localizers}
+
+For each functional and each of the following positive polynomials \(g\), impose
+\[
+ [f(u^*gv)]_{u,v\in\mathcal W_1}\succeq0:
+\]
+\[
+ R,\quad\Id-R,\quad P,\quad\Id-P,\quad B,\quad B',\quad\Id-B,\quad\Id-B',
+\]
+\[
+ \tfrac14\Id-T^*T,\quad \tfrac14\Id-TT^*,\quad
+ \tfrac12\Id-m^*m,\quad \tfrac12\Id-mm^*,
+\]
+the corresponding \(n\) norm bounds, and the two spectral-projector localizers
+\[
+ PR-\tfrac12P,\qquad(\Id-P)(\tfrac12\Id-R).
+\]
+These are \(7\times7\) matrices.
+Localizing both matrices in \eqref{eq:flat} by \(\mathcal W_1\) gives \(14\times14\) matrices.
+
+Add the valid word norm guards
+\[
+ f(w^*w)\le f(1)\qquad(w\in\mathcal W_2).
+\]
+Together with the mass bounds and Gram positivity, these make every moment uniformly bounded. They are redundant for actual domain data and useful numerically.
+
+\subsection{Subnormality}
+
+For \(a=m,n\), subnormality gives the positive operator matrix
+\[
+ [a^{*j}a^i]_{i,j=0}^{2}\succeq0.
+\]
+Use graded indices
+\[
+ (i,u),\qquad i=0,1,2,\quad |u|\le2-i.
+\]
+The scalar localizer has entries
+\[
+ f(u^*a^{*j}a^iv)
+\]
+and size \(43+7+1=51\).
+Every entry has degree at most four.
+There are four such \(51\times51\) localizers, one for each \(a\) and \(f\).
+
+\subsection{A shared Hilbert--Schmidt Gram}
+
+Retain the genuine trace Gram of
+\[
+ \{uP:u\in\mathcal W_1\}\ \cup\
+ \{vB:v\in\mathcal W_1\}.
+\]
+Its \(14\times14\) matrix has blocks
+\[
+ G_{PP}(u,v)=\phi(u^*v),\qquad
+ G_{PB}(u,v)=\phi(u^*vB),\qquad
+ G_{BB}(u,v)=\psi(u^*vB).
+\]
+The lower cross block is the adjoint.
+A reflected \(B'\) version is available through \(\mathcal S\).
+These constraints keep additional joint positivity that separate functional moment matrices can lose.
+
+\subsection{Exact rotation reduction: largest block seventeen}
+\label{sec:rotation}
+
+Assign angular charges
+\[
+ q(m)=q(T)=1,\qquad q(m^*)=q(T^*)=-1,\qquad q(R)=q(P)=0,
+\]
+and add charges under word concatenation.
+For actual domain data, simultaneous rotation acts by
+\(m\mapsto e^{i\theta}m\), \(T\mapsto e^{i\theta}T\), leaving \(R,P,B,B'\) and the counting objective invariant.
+Rotating a square need not leave the square invariant, but it preserves the radial coordinate norm bounds used by this program.
+Taking the rotation average, followed by the real/reflection reduction, gives feasible moments with
+\[
+ f(w)=0\quad\hbox{whenever }q(w)\ne0.
+\]
+
+In fact, this operation preserves the optimum of the entire base relaxation.
+Every ordinary equality is homogeneous in charge.
+The reflection and reflected-bridge equations pair charges \(q\) and \(-q\), so both sides vanish unless \(q=0\).
+Each positive matrix becomes its block pinching by charge, which preserves positivity.
+The objective and both mass conditions are unchanged.
+Thus this is an exact symmetry reduction, not an additional necessary-condition approximation.
+
+The numbers of charge-zero words of lengths zero through four are
+\[
+ 1,\quad2,\quad12,\quad56,\quad304.
+\]
+All \(57\) words fixed by the word adjoint have charge zero.
+The number of real moment variables is therefore
+\[
+ 2\cdot\frac{375+57}{2}=\boxed{432}
+\]
+before the linear identities.
+The principal matrix sizes split as follows:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Matrix family & Original order & Orders after charge pinching\\
+\midrule
+Ordinary moment Gram & \(43\) & \(15,10,10,4,4\)\\
+Graded subnormality & \(51\) & \(17,13,10,7,4\)\\
+Scalar localizer & \(7\) & \(3,2,2\)\\
+Flat derivative localizer & \(14\) & \(5,5,2,2\)\\
+Shared trace Gram & \(14\) & \(6,4,4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the subnormality matrix the column charge is
+\(q(u)-i q(a)\) at index \((i,u)\).
+For the first flat block the two column families have charges
+\(q(u)\) and \(q(v)+1\); the other uses \(q(v)-1\).
+These signs ensure that each entry has the difference of its column charges.
+
+Exact sparse rational elimination of the assembled equality system has rank \(336\), leaving
+\[
+ \boxed{96\text{ free real variables, largest PSD block }17.}
+\]
+All original equality rows are verified after back substitution.
+No optimization is used to obtain these counts.
+
+\subsection{Removing common kernels: largest block twelve}
+
+After affine equality elimination, write each matrix as
+\[
+ A(y)=A_0+\sum_{j=1}^{96}y_j A_j.
+\]
+An exact common kernel is a vector annihilated by every coefficient matrix \(A_j\), including \(A_0\).
+Choose a subset \(I\) of column indices spanning the columns of all coefficient matrices simultaneously, with one common rational reconstruction matrix \(K\).
+Symmetry then gives
+\[
+ A_j=K^T(A_j)_{I,I}K\qquad\hbox{for every }j.
+\]
+Since \(K\) contains the identity in its selected columns, it follows exactly that
+\[
+ A(y)\succeq0\quad\Longleftrightarrow\quad A(y)_{I,I}\succeq0.
+\]
+The implementation records and verifies these coefficient-by-coefficient reconstruction identities.
+This removes \(101\) common kernel dimensions across \(53\) blocks, reducing the maximum block order from \(17\) to \(12\).
+It does not establish strict feasibility or rule out other positive-semidefinite faces that would require additional analysis.
+
+The final compressed block inventory is
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+Order & 1&2&3&4&5&7&8&9&10&12\\
+Number &87&90&20&6&9&4&1&6&3&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are \(230\) blocks in total and \(96\) free variables.
+No matrix dimension depends on a spectral rank or geometric discretization.
+
+\subsection{A selected-column derivative augmentation}
+
+This is a specified strengthening, not part of the base assembler unless its manifest explicitly says so.
+Let
+\[
+ S=R^{1/2},\qquad V_\pm=D_\pm S.
+\]
+The exact relations are
+\[
+ S^2=R,\quad0\preceq S\preceq\Id,\quad
+ V_\pm^*V_\pm=\Id-R,\quad
+ SV_+=T,\quad SV_-=-T^*.
+\]
+Also \([S,R]=[S,P]=0\) and \(SV_+=-V_-^*S\).
+
+For each functional augment \(\mathcal W_2\) only with
+\[
+ S\mathcal W_1,\quad V_+\mathcal W_1,\quad V_-\mathcal W_1,
+ \quad V_+^*\mathcal W_1,\quad V_-^*\mathcal W_1.
+\]
+There are \(43+5\cdot7=\boxed{78}\) columns.
+Use one common word dictionary for all their pairings.
+For example,
+\begin{align*}
+ f((Su)^*(Sv))&=f(u^*Rv),\\
+ f((V_+u)^*(V_+v))&=f(u^*(\Id-R)v),\\
+ f((Su)^*(V_+v))&=f(u^*Tv).
+\end{align*}
+Apply all displayed identities wherever the required entries exist, and add contraction norm guards for all selected columns.
+The \(51\times51\) subnormality localizers need not be enlarged.
+In the real formulation, the two \(78\times78\) symmetric Gram matrices have at most \(6162\) independent entries before common-word and identity reductions.
+The same rotation reduction assigns charges zero to \(S\), one to \(V_+\) and \(V_-^*\), and minus one to \(V_-\) and \(V_+^*\).
+It splits each \(78\)-column Gram into orders \(26,18,18,8,8\).
+The two split Gram matrices have at most \(1530\) independent real entries before further identities.
+This augmentation is specified analytically but is not implemented in the supplied base assembler.
+
+\subsection{What is retained and omitted}
+
+The program retains a common shifted resolvent, both flat derivative directions, the same spectral projection, commuting coordinate multiplications, subnormality, holomorphic derivative transport, and a shared trace-class defect of exactly known trace.
+The two functionals are coupled by actual trace identities and mixed Gram positivity.
+
+It does not assert realization of an arbitrary feasible moment table by a domain.
+It does not retain every product/current identity in the original handoff, every higher-degree operator identity, or every possible mixed trace Gram.
+This is a new necessary-condition relaxation, not an equivalent finite parametrization of all domains.
+A primal value above the target would reject this relaxation, not the eigenvalue conjecture.
+
+\section{A single local box certificate suffices}
+\label{sec:local-box-reduction}
+
+For a bounded nonempty open set $D\subset\mathbb R^2$, let $H_D$ be
+the Dirichlet Laplacian associated with the form
+\[
+ q_D[u]=\int_D|\nabla u|^2,
+ \qquad \operatorname{Dom}q_D=H_0^1(D),
+\]
+and use the inclusive convention
+\[
+ N_D(E)=\#\{j:\lambda_j(D)\le E\}.
+\]
+The reduction below is valid for arbitrary bounded open sets.  It
+requires neither boundary regularity nor a bound on the number of
+holes.
+
+\subsection{One Dirichlet collar and an exact IMS estimate}
+
+Fix $E>0$, $\varepsilon>0$, and $v>0$, and put
+\begin{equation}
+ T=(1+\varepsilon)E,
+ \qquad V=vE,
+ \qquad
+ w=E^{-1/2}\int_0^{\pi/2}
+       \frac{d\theta}{\sqrt{v\sin^2\theta+\varepsilon}}.
+ \label{eq:loc-width-definition}
+\end{equation}
+Take a square grid of side $\ell>2w$.  Write $Q$ for its open cells,
+let $d(x)$ be the distance to its grid lines, and define the open
+collar
+\[
+ W=\{x\in\mathbb R^2:d(x)<w\}.
+\]
+Then
+\begin{equation}
+ \boxed{
+ N_D(E)\le
+ \sum_Q N_{D\cap Q}(T)+N_{D\cap W}(T+V).
+ }
+ \label{eq:loc-collar-count}
+\end{equation}
+Every operator on the right has Dirichlet boundary conditions on its
+entire boundary.
+
+\paragraph{Proof.}
+Define $\theta:[0,\infty)\to[0,\pi/2]$ by
+\[
+ \theta(0)=\pi/2,
+ \qquad
+ \theta'(s)=-\sqrt{V\sin^2\theta(s)+\varepsilon E}
+       \quad(0<s<w),
+ \qquad \theta(s)=0\quad(s\ge w).
+\]
+The definition of $w$ makes $\theta(w)=0$.  Put
+\[
+ \chi_Q(x)=
+ \begin{cases}
+  \cos\theta(d(x)),&x\in Q,\\
+  0,&x\notin Q,
+ \end{cases}
+ \qquad
+ \eta(x)=\sin\theta(d(x)).
+\]
+These are Lipschitz functions.  They satisfy
+\begin{equation}
+ \sum_Q\chi_Q^2+\eta^2=1,
+ \qquad
+ \sum_Q|\nabla\chi_Q|^2+|\nabla\eta|^2
+ \le V\eta^2+\varepsilon E
+ \quad\text{almost everywhere}.
+ \label{eq:loc-ims-density}
+\end{equation}
+Indeed, inside $W$ the second identity holds with equality because
+$|\nabla d|=1$ almost everywhere; outside $W$ its left side is zero.
+The nonsmooth bisectors of the distance function have measure zero.
+Multiplication sends $u\in H_0^1(D)$ to
+\[
+ \chi_Q u\in H_0^1(D\cap Q),
+ \qquad
+ \eta u\in H_0^1(D\cap W).
+\]
+These assertions follow either by approximation or from the
+quasi-everywhere characterization of $H_0^1$; no regularity of $D$ is
+needed.
+
+In the spectral subspace
+$\mathcal E=\mathbf1_{[0,E]}(H_D)L^2(D)$, impose the linear conditions
+that $\eta u$ be orthogonal to all eigenfunctions of $H_{D\cap W}$
+with eigenvalues at most $T+V$.  The resulting subspace
+$\mathcal F\subset\mathcal E$ has codimension at most
+$N_{D\cap W}(T+V)$.  For $u\in\mathcal F$,
+\[
+ q_{D\cap W}[\eta u]\ge(T+V)\|\eta u\|^2.
+\]
+The IMS identity and \eqref{eq:loc-ims-density} therefore give
+\begin{align*}
+ \sum_Qq_{D\cap Q}[\chi_Q u]
+ &\le E\|u\|^2+\varepsilon E\|u\|^2
+        +V\|\eta u\|^2-q_{D\cap W}[\eta u]\\
+ &\le T\bigl(\|u\|^2-\|\eta u\|^2\bigr)
+  =T\sum_Q\|\chi_Q u\|^2.
+\end{align*}
+The map $u\mapsto(\chi_Q u)_Q$ is injective: the relevant $\chi_Q$ is
+strictly positive at every point inside its cell, while the grid
+lines have measure zero.  Min--max on the direct sum of the cell
+operators proves \eqref{eq:loc-collar-count}.  In particular, no
+uniform lower bound on the norm of this injective map is required.
+\hfill$\square$
+
+\subsection{An elementary bound on the collar width}
+
+For the width in \eqref{eq:loc-width-definition},
+\begin{equation}
+ w\sqrt E\le
+ \frac{2}{\sqrt{v+\varepsilon}}
+ \operatorname{arsinh}
+       \left(\frac{v+\varepsilon}{\varepsilon}\right)^{1/4}.
+ \label{eq:loc-width-bound}
+\end{equation}
+To verify this, set $a=v+\varepsilon$ and $t=\tan\theta$.  The
+integral defining $w\sqrt E$ becomes
+\[
+ \int_0^\infty
+  \frac{dt}{\sqrt{1+t^2}\sqrt{\varepsilon+at^2}}.
+\]
+Split it at $t_0=(\varepsilon/a)^{1/4}$.  On $[0,t_0]$, discard
+$\sqrt{1+t^2}$ from the denominator.  On $[t_0,\infty)$, replace
+$\sqrt{\varepsilon+at^2}$ by $\sqrt a\,t$.  Each resulting integral
+equals $a^{-1/2}\operatorname{arsinh}((a/\varepsilon)^{1/4})$.
+
+\subsection{Occupied area averaging and absorption}
+
+As the grid is translated uniformly over one cell, the probability
+that a fixed point belongs to its collar is
+\begin{equation}
+ f=1-\left(1-\frac{2w}{\ell}\right)^2
+   =\frac{4w}{\ell}-\frac{4w^2}{\ell^2}.
+ \label{eq:loc-collar-fraction}
+\end{equation}
+Fubini's theorem consequently supplies a translation for which
+\begin{equation}
+ |D\cap W|\le f|D|.
+ \label{eq:loc-occupied-area}
+\end{equation}
+Only occupied area appears in this estimate.
+
+Define the finite universal counting constant
+\[
+ \nu=\sup_{D,E>0}\frac{4\pi N_D(E)}{|D|E}.
+\]
+Its finiteness is independent of the desired result: the elementary
+Fourier inequality
+$\sum_{j=1}^n\lambda_j(D)\ge2\pi n^2/|D|$ implies $\nu\le2$.
+
+Let $L>0$, take $\ell=L/\sqrt T$, and suppose that
+\begin{equation}
+ N_U(1)\le M\frac{|U|}{4\pi}
+ \quad\text{for every bounded open set }
+ U\subset(-L/2,L/2)^2.
+ \label{eq:loc-unit-box-hypothesis}
+\end{equation}
+Translation and scaling by $\sqrt T$ give
+$N_{D\cap Q}(T)\le M T|D\cap Q|/(4\pi)$ for every cell.  Apply
+\eqref{eq:loc-collar-count} to a translation satisfying
+\eqref{eq:loc-occupied-area}, and use the definition of $\nu$ on the
+collar.  Since the cell areas sum to $|D|$,
+\[
+ \frac{4\pi N_D(E)}{|D|E}
+ \le (1+\varepsilon)M
+       +\nu(1+\varepsilon+v)f.
+\]
+Thus, whenever a uniform upper bound $f\le f_*$ satisfies
+$(1+\varepsilon+v)f_*<1$,
+\begin{equation}
+ \boxed{
+ \nu\le
+ \frac{(1+\varepsilon)M}
+      {1-(1+\varepsilon+v)f_*}.
+ }
+ \label{eq:loc-supremum-absorption}
+\end{equation}
+This argument takes a supremum; it does not assume an extremizing
+domain exists.  It is not circular, because $\nu\le2$ was established
+independently.
+
+\subsection{Exact parameters for the $0.99$ target}
+
+Choose
+\begin{equation}
+ \varepsilon=\frac1{10000},
+ \qquad v=1,
+ \qquad L=65536,
+ \qquad \ell=\frac{65536}{\sqrt T}.
+ \label{eq:loc-final-parameters}
+\end{equation}
+Here $T=(1+\varepsilon)E$.  Equation \eqref{eq:loc-width-bound}
+gives
+\[
+ w\sqrt T\le2\operatorname{arsinh}(10001^{1/4})<6.
+\]
+A short exact rational guard for the strict inequality is
+\[
+ \sinh3>
+ \sum_{j=0}^{4}\frac{3^{2j+1}}{(2j+1)!}
+ =\frac{44859}{4480},
+ \qquad
+ \left(\frac{44859}{4480}\right)^4>10001.
+\]
+In particular, $\ell>2w$.  Since $4\rho-4\rho^2$ is increasing for
+$0\le\rho\le1/2$, the collar fraction obeys
+\begin{equation}
+ f\le f_*=
+ \frac{24}{65536}-\frac{144}{65536^2}
+ =\frac{98295}{268435456}.
+ \label{eq:loc-final-fraction}
+\end{equation}
+The denominator in \eqref{eq:loc-supremum-absorption} is therefore
+\begin{equation}
+ d_*:=1-\frac{20001}{10000}f_*
+ =\frac{536477712341}{536870912000}.
+ \label{eq:loc-final-denominator}
+\end{equation}
+
+Consequently, the following fixed local certificate is sufficient:
+\begin{equation}
+ \boxed{
+ N_U(1)\le\frac{775}{768}\frac{|U|}{4\pi}
+ \quad\text{for every bounded open }
+ U\subset(-32768,32768)^2.
+ }
+ \label{eq:loc-fixed-certificate}
+\end{equation}
+Indeed, \eqref{eq:loc-supremum-absorption} then yields
+\[
+ \nu\le F_{\mathrm{loc}}
+ :=\frac{(10001/10000)(775/768)}{d_*}
+ =1.0099551773158073\ldots<\frac{100}{99}.
+\]
+The exact positive margin is
+\begin{equation}
+ \frac{100}{99}-F_{\mathrm{loc}}
+ =\frac{7745367860}{53111293521759}>0.
+ \label{eq:loc-exact-global-margin}
+\end{equation}
+More generally, any local coefficient
+\[
+ M\le
+ \frac{67059714042625}{66444419137536}
+ =1.009260294740712\ldots
+\]
+would suffice for the non-strict global counting factor $100/99$.
+The choice $775/768$ leaves the strict margin displayed above.
+Evaluating the resulting global count at $E=\lambda_k(D)$ gives
+$|D|\lambda_k(D)>0.99\,(4\pi k)$.
+
+\subsection{Rational coordinate normalization}
+
+On the fixed square in \eqref{eq:loc-fixed-certificate}, multiplication
+by $z/65536$ has squared norm at most $1/2$.
+The subnormal energy-space realization has the same bound, so the
+program's $m=M/65536$ and $n=N/65536$ satisfy precisely the rational
+norm localizers stated earlier.
+The shifted resolvent $R=(H_U+1)^{-1}$ is a contraction, and the local
+Hamiltonian remains at energy $1$.
+
+The localization and all parameter comparisons above are proved.
+Equation \eqref{eq:loc-fixed-certificate} is the remaining local
+operator certificate requirement; this reduction does not assert
+that the certificate has already been established.
+
+
+\section{Dual certification without spectral or momentum tails}
+
+Let \(\mu_*\) be the optimum of the stated finite relaxation.
+Every actual localized domain induces feasible moments, so
+\[
+ N_U(1)\le \mu_*\frac{|U|}{4\pi}.
+\]
+A dual certificate proving
+\[
+ \boxed{\mu_*\le775/768}
+\]
+would therefore establish the universal \(0.99\) theorem through the proved localization.
+
+A useful search target is \(1009/1000\), leaving
+\[
+ \frac{775}{768}-\frac{1009}{1000}
+ =\frac{11}{96000}
+\]
+for rationalization and certificate residuals.
+No claim is made that this value is attainable.
+
+For a candidate numerical dual:
+\begin{enumerate}
+\item Replace positive Gram matrices by rational Gram factors \(LL^T\), preserving positivity exactly.
+\item Keep all relation coefficients, coordinate factors, and localization constants rational.
+\item Expand the resulting dual identity in the common word dictionary.
+\item Pay its coefficient residuals with the uniform moment bounds.
+\end{enumerate}
+Because every letter is a contraction,
+\[
+ |\phi(w)|\le\frac32,\qquad |\psi(w)|\le1.
+\]
+If \(r_\phi,r_\psi\) are the residual coefficient vectors after normalizations are eliminated, the total error is at most
+\[
+ \boxed{\frac32\|r_\phi\|_1+\|r_\psi\|_1.}
+\]
+For example, an error at most \(1/10000\) fits within the displayed reserve.
+The same bound works for the selected-column augmentation.
+There is no Fourier quadrature error, omitted output-energy mass, geometric mask error, or unbounded-rank error in this certificate.
+
+Exact linear moment elimination and common-kernel compression are implemented before optimization, including the corresponding \(P\)-support null directions.
+Additional facial reduction may be needed if a solver detects a remaining lack of strict feasibility.
+The coordinate commutator uses the small coefficient \(2^{-30}\).
+The reduced cone coefficients range from \(2^{-61}\) to \(2^{61}\); exact equality elimination creates reciprocal powers of the coordinate scale.
+Thus unscaled double precision is not a justified default.
+The bundle also supplies the \(432\)-variable rotation-reduced model before equality elimination, permitting alternative pivots and equilibration.
+Its coefficients still include small powers of the coordinate scale.
+Preserving the exact input and using sufficient arithmetic precision are necessary; no solver timing or conditioning experiment has been performed.
+A successful floating-point objective alone is not a proof.
+
+\section{Assembly and audit status}
+
+The supplied \texttt{assemble\_trace\_sdp.py} uses only Python's standard library and exact rational coefficients.
+Its default operation constructs the base moment system and prints a structural summary.
+An explicit output flag writes a sparse rational JSON specification.
+It does not call a solver or perform spectral enumeration.
+
+The bundle's assembly summary records the actual counts from the implementation.
+The implemented constraints are distinguished from the optional \(78\)-column extension.
+An independent audit accompanies the source.
+
+The unrotated base has \(1612\) real moment variables, \(2582\) deduplicated equality rows, and \(132\) positive semidefinite blocks, the largest of order \(51\).
+Exact equality elimination alone leaves \(356\) free variables.
+With the optimum-preserving rotation reduction, assembly has \(432\) variables and \(694\) deduplicated equality rows, of rank \(336\).
+After common-kernel compression the directly computable reduced model has \(96\) free variables, no remaining linear equalities, and \(230\) positive semidefinite blocks of order at most \(12\).
+Most blocks have order one, two, or three.
+The final model has \(4589\) nonzero variable coefficients in \(1553\) stored upper-triangular entries; constants are stored separately.
+Its exact JSON specification, including reconstruction data, is \(277252\) bytes.
+The reported assembly and exact elimination took less than a second each in this environment; these are preprocessing timings, not solver timings.
+Observed rational numerators and denominators during elimination stayed within \(62\) bits.
+The common-kernel calculation used rational coefficients of at most \(77\) bits.
+
+The JSON outputs record rational coefficients as integer numerator/denominator pairs and include the exact affine reconstruction of the original moments.
+Consequently a solver can operate on the small reduced model, and any candidate certificate can be pulled back to the common moment dictionary for the residual check above.
+
+The principal open question is now explicit:
+does this finite common-data relaxation have a dual certificate below the paid local threshold?
+The mathematical reductions and model assembly do not answer that question.
+No claim of a new universal coefficient beyond established results is made.
+
+\appendix
+\section{A separate simplification of the original scalar filter}
+
+This appendix is not needed by the shifted-trace program.
+It removes the order-\(4096\) scalar filter and all negative-support tails in an alternative formulation.
+
+Write \(a=\lambda_j/E\), \(s=|p|^2/E\), \(C_E=AE/(4\pi)\), with the Fourier normalization of the handoff.
+Set \(\delta=1/1024\), \(b=1+\delta\), and
+\[
+ f(a)=
+ \begin{cases}
+ 1,&0\le a\le1,\\
+ (b-a)/\delta,&1<a<b,\\
+ 0,&a\ge b.
+ \end{cases}
+\]
+Then \(\int_0^\infty f=1+\delta/2\).
+Define \(\kappa(a)=f(a)/(2-a)\) for \(a<b\), and zero otherwise.
+It satisfies \(0\le\kappa\le1\).
+The row first moment permits the correction
+\[
+ \mathcal R(a,s)
+ =f(s)-f(a)+\kappa(a)(s-a)
+ =f(s)+\kappa(a)(s-2).
+\]
+Let \(\mathcal P,\mathcal N\) be its complete positive and negative integrals against the actual common Fourier coefficients.
+Exactly,
+\[
+ C_E(1+\delta/2)-\Tr f(H/E)=\mathcal P-\mathcal N.
+\]
+The correction integrates to zero on each row.
+The negative part is at most one and has support in
+\[
+ \boxed{[0,1+1/1024]\times[0,2].}
+\]
+There is no inverse singularity or discarded negative tail.
+The scalar kernel has separation rank two.
+
+Consequently the still-open inequality
+\[
+ \mathcal N\le\mathcal P+\frac{19}{2000}C_E
+\]
+would imply
+\[
+ \frac{N_D(E)}{C_E}
+ \le 1+\frac1{2048}+\frac{19}{2000}
+ =\frac{258557}{256000}<\frac{100}{99}.
+\]
+This is an exact simplification of a sufficient sign problem. It does not prove the sign and is not used to justify the shifted-trace relaxation.
+
+\begin{thebibliography}{9}
+\bibitem{Speciel}
+R.~Speciel,
+\emph{Planar Dirichlet eigenvalue bounds from a trace identity},
+arXiv:2610.05636 (2026).
+\url{https://arxiv.org/html/2610.05636}.
+\bibitem{Handoff}
+\emph{Making a universal \(0.99\) P\'olya certificate smaller:
+Reductions, usable estimates, and the remaining feasibility gap},
+earlier research handoff, 20 October 2026.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{shifted-trace-certificate-package-and-october-20-integration}{%
+\section{Shifted-trace certificate package and October 20 integration}\label{shifted-trace-certificate-package-and-october-20-integration}}
+
+Prepared 20 October 2026. \textbf{Status: conditional certificate search; no new universal bound.} The supplied note and audit describe a necessary-condition relaxation for a local counting inequality. Its optimum has not been computed or bounded at the required value. Full planar Dirichlet Pólya remains open, and the recorded unrestricted coefficient is unchanged.
+
+\hypertarget{mathematical-ownership-and-evidence}{%
+\subsection{Mathematical ownership and evidence}\label{mathematical-ownership-and-evidence}}
+
+The unchanged complete note, supplied PDF, \protect\hyperlink{f-bundle-readme-txt}{bundle guide} and \href{2026-10-20-shifted-trace-certificate/bundle/AUDIT.txt}{originating audit} own:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Energy-space coordinate realizations, two derivative isometries and positive shifted defects with exact area trace. The separate divergent traces must not be subtracted.
+\item
+  Six-letter, degree-four common-data moment constraints, both derivative blocks, supported spectral projection, valid trace-class cyclic identities and two coupled positive functionals. Neither functional is unrestrictedly tracial.
+\item
+  Four cuts \texttt{psi(R\^{}k)\ ≤\ 1/(k+1)}, exact rotation reduction, rational equality substitution and coefficientwise common-kernel reconstruction.
+\item
+  Paid Dirichlet-collar localization: a local inclusive bound \texttt{N\_U(1)\ ≤\ (775/768)\textbar{}U\textbar{}/(4π)} for every bounded open \texttt{U\ ⊂\ (−32768,32768)²} would give the global 0.99 eigenvalue bound, with all localization losses included.
+\item
+  A separately specified 78-column derivative augmentation, \textbf{not assembled}, and an independent compact-support/rank-two scalar-filter appendix whose compensation estimate remains open.
+\end{enumerate}
+
+The final \href{2026-10-20-shifted-trace-certificate/bundle/trace_sdp_reduced.json}{reduced model} has 96 free real variables, 230 PSD blocks and largest order 12. The \href{2026-10-20-shifted-trace-certificate/bundle/trace_sdp.json}{base model} and \href{2026-10-20-shifted-trace-certificate/bundle/trace_sdp_rotation.json}{rotation model} are useful alternative representations, not redundant files. Reduced coefficients range from \texttt{2\ensuremath{^{\mathrm{-61}}}} to \texttt{2\ensuremath{^{\mathrm{61}}}}; common-kernel removal proves equivalence, not strict feasibility. A successful rigorous dual certificate is still required. No optimizer, spectral-family enumeration or universal certificate execution is reported.
+
+Historical \texttt{shift\_cut.tex} references in the unchanged code, audit and metadata name an absent intermediate note. The complete cut proofs are now in §§4.2--4.3 of the retained note. They are not an external build dependency.
+
+\hypertarget{reproduction-and-checks-performed-in-this-integration}{%
+\subsection{Reproduction and checks performed in this integration}\label{reproduction-and-checks-performed-in-this-integration}}
+
+All three models were freshly regenerated using the standard-library \href{2026-10-20-shifted-trace-certificate/bundle/assemble_trace_sdp.py}{assembler}, with assertions enabled and temporary output. They agree recursively with the supplied JSON after excluding timing metadata. The current source hash matches the final supplied audit. See \href{2026-10-20-shifted-trace-certificate/assembly_replay.json}{assembly replay}. To reproduce the base JSON's optional equality-analysis metadata, add \texttt{-\/-analyze-equalities} to the base command in the bundle README. Use temporary output paths to preserve the supplied records.
+
+Three scratch pdfLaTeX passes per source built the growing-necklace plan (15 pages), 0.99 feasibility handoff (30), mixed-annulus continuation (10), and trace specification (17). Three previously absent PDFs were retained; the supplied trace PDF was preserved. Final passes had no unresolved references/citations, duplicate labels, missing glyphs or overfull boxes. The continuation has two underfull bibliography lines; the trace note has PDF-bookmark math-token warnings. No detailed visual review or full analytic audit was performed. \href{2026-10-20-shifted-trace-certificate/build_receipt.json}{Build receipt}.
+
+The continuation's separate integer certificate was freshly executed: all assertions passed and the disk/annulus totals were 646/854. \href{../circular-holes/2026-10-20-moving-mixed-annulus.tex\#f-continuation-md}{Receiving record}. Earlier long certificate runs and their analytic audits were not repeated. Stored necklace channel totals and script hashes, and two-hole receipt agreement, were checked structurally.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: specify the finite shifted-trace certificate needed for a universal 0.99 bound.
+\item
+  Status: \textbf{conditional / open} for the target; exact assembly and integration checks completed.
+\item
+  Hypotheses, conventions, and domain or data regime: arbitrary bounded open planar domains after paid localization; inclusive counts and multiplicities; fixed finite moment degree.
+\item
+  Inputs read and canonical dependencies: shifted-trace construction, mixed-annulus continuation and the prior estimates cited above.
+\item
+  Established result or first unresolved implication: exact finite necessary-condition model; the dual upper bound \texttt{775/768} is unknown.
+\item
+  Attempts ruled out, with the precise obstruction: scalar/free-exterior countermodels omit constraints retained here and do not refute this SDP; assembly, small block size and kernel compression do not certify its target value.
+\item
+  Mathematical evidence: the assembled model and the integer radial calculations are documented above.
+\item
+  Numerical evidence and unavailable material: no optimizer output or dual certificate; optional derivative augmentation is not implemented; historical intermediate cut note absent, with proofs incorporated in the complete note.
+\item
+  Checks actually completed and their limits: complete source reading, independent bounded documentation reviews, exact model replay, integer radial replay, scratch builds, source preservation and link checks; no fresh full analytic audit, old exhaustive replay or Lean build.
+\item
+  Next decisive calculation or lemma: obtain and independently certify a dual upper bound at \texttt{775/768} for the retained model, with conditioning and residuals paid; failure of this finite relaxation would not refute the domain inequality.
+\end{itemize}
+
+\protect\hypertarget{f-bundle-readme-txt}{}{}
+
+\emph{Originally \texttt{bundle/README.txt} in the run folder.}
+
+\hypertarget{bundlereadmetxt}{%
+\subsection{bundle/README.txt}\label{bundlereadmetxt}}
+
+\begin{verbatim}
+SHIFTED-TRACE CERTIFICATE SEARCH FOR THE UNIVERSAL PLANAR 0.99 POLYA BOUND
+20 October 2026
+
+STATUS
+
+This bundle specifies and assembles a finite sufficient-certificate search.
+It does NOT prove the 0.99 bound, does NOT claim that the finite relaxation
+attains the required value, and contains no optimizer invocation.
+
+The final program has 96 free real variables, 230 positive semidefinite
+blocks, and maximum block order 12. Every actual localized Dirichlet domain
+induces feasible moment data. A rigorous dual upper bound of 775/768 would,
+by the proved localization in the note, establish the requested theorem for
+every bounded open planar domain and every rank. Whether that certificate
+exists in this finite relaxation remains unknown.
+
+FILES
+
+polya_shifted_trace_spec.pdf
+    Complete mathematical note: shifted area identity, finite moment model,
+    shift-derived scalar cuts, rotation reduction, kernel compression,
+    Dirichlet localization and exact one-percent budget, certification
+    procedure, and an optional derivative augmentation.
+
+polya_shifted_trace_spec.tex
+    Standalone source of the complete note. It needs no other source file
+    in this bundle. Standard LaTeX packages are used.
+
+assemble_trace_sdp.py
+    Python standard-library-only exact rational assembler. No solver or
+    numerical optimization dependency. All preprocessing is exact.
+
+trace_sdp.json
+    Original six-letter, degree-four base relaxation: 1612 real moments,
+    2582 deduplicated equality rows, 132 PSD blocks, largest order 51.
+
+trace_sdp_rotation.json
+    Optimum-preserving rotation reduction before equality elimination:
+    432 real moments, 694 equality rows, 234 PSD blocks, largest order 17.
+    This alternative representation can be useful for choosing different
+    equality pivots or numerical scaling.
+
+trace_sdp_reduced.json
+    Final exact reduction: 96 free variables, no linear equalities,
+    230 PSD blocks, largest order 12. It includes original-moment affine
+    reconstruction and exact common-kernel reconstruction certificates.
+    It has 4589 nonzero variable coefficients and 63 nonzero constants in
+    1553 stored upper-triangular entries, and is 277252 bytes.
+
+assembly_summary.json
+    Final structural counts and exact-preprocessing verification results.
+
+assembly_summary_base.json
+    Structural counts for the original unrotated model.
+
+AUDIT.txt
+    Independent mathematical and implementation audit, including the exact
+    distinctions between valid necessary conditions, equivalence-preserving
+    preprocessing, and the unproved target value.
+
+REPRODUCING THE ASSEMBLY (NO OPTIMIZATION)
+
+Use Python 3 in the extracted bundle directory. The following commands
+assemble exact coefficient files; none computes an SDP optimum.
+
+Original base:
+
+    python3 assemble_trace_sdp.py --output trace_sdp.json \
+        --summary-output assembly_summary_base.json
+
+Rotation reduction before equality elimination:
+
+    python3 assemble_trace_sdp.py --rotation-invariant \
+        --output trace_sdp_rotation.json
+
+Final small model:
+
+    python3 assemble_trace_sdp.py --rotation-invariant \
+        --reduce-equalities --compress-common-kernels \
+        --output trace_sdp_reduced.json \
+        --summary-output assembly_summary.json
+
+The default invocation prints counts without writing an output file.
+Use --help for all available flags. Existing output paths are overwritten
+only if explicitly supplied to the assembler.
+
+JSON CONVENTIONS
+
+The objective is maximize y[0], which is phi(1)=4*pi*N_U(1)/area(U).
+Every block is an affine real symmetric matrix A_0 + sum_j y[j] A_j.
+Only its upper triangle is stored. Missing entries are zero; mirror the
+upper triangle to obtain the lower triangle, without doubling it.
+
+Each entry's "constant" is [numerator, denominator]. Each item in "terms"
+is [variable_id, numerator, denominator]. Variable ids are zero-based.
+All denominators are positive. Repeated occurrences of a word use the same
+moment variable. The "size" field gives the exported block size.
+Historical "original_indices" and reconstruction fields describe prior
+coordinates; they do not change the exported matrix size.
+
+The final model has no remaining linear equalities. Its objective, cones,
+and constants are already expressed in the 96 free variables. The other
+two models retain equality rows and must enforce those rows exactly.
+
+NUMERICAL AND CERTIFICATION CONSIDERATIONS
+
+The small dimensions make this a concrete finite search, but no solve time,
+optimal value, or successful dual certificate is claimed.
+
+Coordinate normalization uses eta=1/32768, and the commutator coefficient
+is eta^2=2^(-30). Exact elimination creates coefficients ranging from
+2^(-61) to 2^61 in the reduced cone matrices. The rotation-only model also
+contains small coefficients, with an overall range 2^(-60) to 2^30.
+Unscaled double precision is therefore not a justified default. Preserve
+the rational input; use suitable equilibration and sufficient arithmetic
+precision, or choose a different equality elimination from the supplied
+rotation-only model. Common-kernel compression removes 101 exact null
+directions, but does not prove strict feasibility of the remaining model.
+
+A useful numerical dual target would be 1009/1000. The difference from
+the sufficient local factor is exactly
+
+    775/768 - 1009/1000 = 11/96000.
+
+For final certification, replace PSD factors by rational Gram factors,
+expand the identity in the common moment dictionary, and bound residuals
+by (3/2)*||r_phi||_1 + ||r_psi||_1. An error at most 1/10000 fits within
+the displayed reserve. The note proves the moment bounds underlying this
+error estimate. A floating-point objective alone is not a certificate.
+
+The base includes all four scalar cuts psi(R^k)<=1/(k+1), k=1,2,3,4.
+Their exact proofs are in the note.
+
+There are no Fourier tails, geometric masks, or occupied-rank cutoffs in
+this formulation. The optional 78-column derivative augmentation in the
+note is NOT implemented in these JSON files; after rotation its principal
+blocks would have orders 26, 18, 18, 8, 8 before additional reductions.
+
+EXACT LOCALIZATION TARGET
+
+For every bounded open U in (-32768,32768)^2, it is sufficient to prove
+
+    N_U(1) <= (775/768) * area(U)/(4*pi),
+
+with inclusive eigenvalue counts and multiplicities. The proved collar
+reduction then gives the global counting factor
+
+    ((10001/10000)*(775/768)) /
+        (536477712341/536870912000)
+      = 1.0099551773158073... < 100/99.
+
+This implies lambda_k(D) >= 0.99*4*pi*k/area(D) for every bounded open
+planar D. No connectivity or boundary regularity hypothesis is introduced.
+
+WHAT WAS EXECUTED
+
+Only exact symbolic assembly, rational linear elimination, exact matrix
+kernel compression, coefficientwise reconstruction checks, source audits,
+small analytic/scalar diagnostics, and document rendering. The bound's
+optimization, any domain enumeration, and any final universal certificate
+computation have not been performed.
+
+
+\end{verbatim}
+
+\end{document}

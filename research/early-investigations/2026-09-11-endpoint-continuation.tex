@@ -1,0 +1,1728 @@
+% Created: 2026-09-11
+% Edited: 2026-09-12, 2026-10-05, 2026-11-19, 2026-12-08, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+}\makeatother
+\begin{document}
+\hypertarget{three-tools-toward-the-planar-puxf3lya-endpoint}{%
+\section{Three tools toward the planar Pólya endpoint}\label{three-tools-toward-the-planar-puxf3lya-endpoint}}
+
+The strongest new direction is a quantitative estimate for the angular energy of a spectral projector. A planar matrix model satisfies the proposed square-root law, and an explicit graph construction now transfers that law to almost disjoint trial functions. The remaining estimate concerns the physical low-energy cut of a Dirichlet grid; it is stated below with its exact normalization.
+
+Two independent directions also yield concrete results: a signed interface comparison repairs an earlier failure near opposite poles, and a density-weighted Fourier residual has constants independent of rank. The interface method proves Pólya on a specified three-rectangle family over a finite spectral window. These results do \textbf{not} establish the unrestricted coefficient \(4\pi\), and none of the newly derived analytic arguments is yet formalized in Lean.
+
+The target remains \[
+\lambda_m(\Omega)\ge\frac{4\pi m}{|\Omega|}
+\quad\text{for every nonempty bounded open }\Omega\subset\mathbb R^2
+\text{ and every }m\ge1,
+\] with Dirichlet eigenvalues counted with multiplicity. The general statement assumes neither connectedness nor boundary regularity. Restricted results below are explicitly distinguished from this target. ``New'' describes deductions developed in these notes; it does not assert literature priority.
+
+\begin{longtable}{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+Direction\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Established result\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Missing step\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Priority\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Spectral density and planar localization\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Square-root theorem at the matrix diagonal; arbitrary-mass localization; exact density-to-partition implication\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Square-root bound at the physical low-energy grid cut\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+First analytic target\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Signed interface matrices\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Full coupled index upper bound; uniform opposite-pole repair; finite-window three-rectangle theorem\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Area payment for arbitrary decompositions and energies\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+First geometric test\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Density-weighted Fourier residual\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+All-phase exclusion; quantitative residual/tail inequality with rank-independent normalization\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Uniform residual retention and a sufficiently strong area consequence\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Independent route\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{1-spectral-density-and-the-square-root-law}{%
+\subsection{1. Spectral density and the square-root law}\label{1-spectral-density-and-the-square-root-law}}
+
+Let \(u_1,\ldots,u_m\) be a real orthonormal initial Dirichlet spectral family, with \(\lambda_j\le E\). Define \[
+\rho=\sum_{j=1}^m u_j^2,\qquad \phi=\sqrt\rho,\qquad
+\mathcal J=\sum_{j=1}^m\int|\nabla u_j|^2-\int|\nabla\phi|^2,
+\qquad
+\tau=\sum_{j=1}^m(E-\lambda_j)=mE\delta.
+\] The nonnegative quantity \(\mathcal J\) measures variation of the direction of the vector \((u_1,\ldots,u_m)\) after its length has been removed. In the positive-density region, \[
+\mathcal J=\int\rho\sum_j\left|\nabla\frac{u_j}{\sqrt\rho}\right|^2.
+\] The sign is the elementary density-gradient inequality; it gives no upper bound on \(\mathcal J\) in terms of \(\tau\). A primary proof of the sign appears in Nam, Lemma 2.\footnote{Phan Thành Nam, \href{https://link.springer.com/article/10.1007/s40306-022-00490-1}{\emph{A Proof of the Lieb--Thirring Inequality via the Besicovitch Covering Lemma}}, Acta Mathematica Vietnamica \textbf{48} (2023), 75--81, Lemma 2. Used for the elementary density-gradient sign, not the conjectured defect estimate.}
+
+The proposed new estimate is \[
+\boxed{\mathcal J\le C\sqrt{mE\tau}=CmE\sqrt\delta.}\tag{1}
+\] Its precise first target is the discrete version on the exact interior square grids used to approximate the Dirichlet form. No proof of (1) for those grids or for arbitrary planar domains is claimed.
+
+\hypertarget{a-proved-model-with-the-correct-exponent}{%
+\subsubsection{A proved model with the correct exponent}\label{a-proved-model-with-the-correct-exponent}}
+
+Let \(H=EI-A\ge0\), where \(A\) is symmetric, entrywise nonnegative, has zero diagonal, and its off-diagonal support graph is planar. Let \(P=\mathbf1_{H\le E}\), \(m=\operatorname{rank}P\), \(\phi_x=\sqrt{P_{xx}}\), and \[
+\tau=\operatorname{Tr}(A_+),\qquad
+\mathcal J=\operatorname{Tr}(HP)-\langle\phi,H\phi\rangle.
+\] Then \[
+\boxed{(\mathcal J+\tau)^2\le72mE\tau.}\tag{2}
+\] This is an analytic finite-matrix theorem, valid for arbitrary positive edge weights. Its proof is short. Projection positivity gives \(\mathcal J\ge0\) and \(\mathcal J+\tau\le\sum_{x,y}A_{xy}\). If there are \(M\) edges, Cauchy--Schwarz gives an upper bound \(2M\operatorname{Tr}A^2\) for the square of that sum. Nonnegativity of \(A\), \(H\ge0\), and zero trace give \(\operatorname{Tr}A^2\le2E\tau\). Finally planarity gives \(M\le3N\), while elementary six-coloring and min--max give \(N\le6m\).
+
+The exponent cannot be improved in this graph class. For the normalized Laplacian of the planar graph \(K_{2,n}\), at \(E=1\), \[
+m=n+1,\qquad\tau=1,\qquad
+\mathcal J=\sqrt{6n-3}-1\sim\sqrt{6m}.
+\] A linear bound in \(\delta\) is therefore false. Conversely the bipartite graphs \(K_{n,n}\) have \(\delta\to0\) but \(\mathcal J/(mE)\to1\). Thus semigroup positivity and bipartiteness alone cannot supply (1); the geometry of the graph matters.
+
+\textbf{The exact limitation of (2)} is that the cutoff equals the matrix diagonal. A fine Dirichlet grid has \[
+H_h=h^{-2}(4I-\operatorname{Adj}),
+\] while its physical cutoff \(E\) remains finite as \(h\to0\). The shifted matrix \(EI-H_h\) has a large negative diagonal. The zero-trace estimate and the comparison \(N\le6m\) used above are then unavailable. Applying (2) at \(4/h^2\) would change the spectral cut.
+
+\hypertarget{a-new-transfer-construction-removes-the-vertex-mass-obstacle}{%
+\subsubsection{A new transfer construction removes the vertex-mass obstacle}\label{a-new-transfer-construction-removes-the-vertex-mass-obstacle}}
+
+The planar localization theorem of Lee--Oveis Gharan--Trevisan is stated with weighted degree as vertex measure. Its minor-free version produces almost \(k\) disjoint functions with Rayleigh quotient at most \(K\eta^{-4}\lambda_k\).\footnote{James R. Lee, Shayan Oveis Gharan and Luca Trevisan, \href{https://arxiv.org/pdf/1111.1055}{\emph{Multi-way spectral partitioning and higher-order Cheeger inequalities}}, version 6 (2014), Section 2.1 and Theorem 3.7, equation (17). The external input is localization with weighted degree measure; arbitrary positive vertex mass is handled by the pendant construction above.}
+
+The spectral-density transform instead supplies an arbitrary positive measure \(\mu_x\). This mismatch can be removed rigorously. To each vertex \(x\), attach one pendant vertex \(x'\) with edge conductance \(T\mu_x\). Lift every original trial function by setting \(f(x')=f(x)\). Its energy is unchanged and its degree norm becomes \[
+2T\sum_x\mu_xf(x)^2+\sum_xd(x)f(x)^2.
+\] Hence the augmented normalized \(k\)-th eigenvalue is at most \(\lambda_k^{\mu}/(2T)\). The graph remains planar.
+
+Apply the published theorem and normalize each output to have degree norm \(2T\). Its energy is uniformly bounded. The pendant contribution \(T\sum_x\mu_x|g(x)-g(x')|^2\) then forces equal endpoint values as \(T\to\infty\). Finite-dimensional compactness produces disjoint nonnegative limits of \(\mu\)-norm one on the original vertices, with the same bound \(K\eta^{-4}\lambda_k^{\mu}\). This proves the required arbitrary-mass version, including disconnected graphs and isolated original vertices. The external localization theorem is used with its original normalization; its extension follows from this construction.\footnote{James R. Lee, Shayan Oveis Gharan and Luca Trevisan, \href{https://arxiv.org/pdf/1111.1055}{\emph{Multi-way spectral partitioning and higher-order Cheeger inequalities}}, version 6 (2014), Section 2.1 and Theorem 3.7, equation (17). The external input is localization with weighted degree measure; arbitrary positive vertex mass is handled by the pendant construction above.}
+
+\hypertarget{the-density-to-partition-implication}{%
+\subsubsection{The density-to-partition implication}\label{the-density-to-partition-implication}}
+
+For a finite planar Dirichlet matrix \(H\), take an initial spectral projection and restrict to components where \(\phi_x>0\). Set \[
+W_x=(H\phi)_x/\phi_x,\qquad K_H=H-\operatorname{diag}W.
+\] The nonpositive off-diagonal entries of \(H\) and projection Cauchy--Schwarz imply \(W_x\le E\). The exact ground-state transform makes \(K_H\ge0\), with edge conductances \(-H_{xy}\phi_x\phi_y\) and vertex mass \(\phi_x^2\). Its first \(m\) trial vectors have total energy \(\mathcal J\).
+
+Put \(l=\lceil(1-\eta)m\rceil\). Min--max for sums gives \(\lambda_l(K_H)\le\mathcal J/(\eta m)\). The arbitrary-mass theorem consequently produces at least \[
+q=\lceil(1-\eta)^2m\rceil
+\] nonnegative disjointly supported functions whose original quotients obey \[
+\boxed{R_H(v_i)\le E+K\eta^{-5}\mathcal J/m.}\tag{3}
+\] This implication is proved. It makes the proposed square-root estimate useful without discarding the positive ground-state structure or assuming a spectral gap.
+
+If (1) holds uniformly for the physical grid cuts, the existing interpolation and compactness argument passes (3) to every bounded open planar domain. With \(\eta=\delta^{1/12}\), the loss in count is at most \(2\delta^{1/12}\), and the quotient is at most \(E(1+KC\delta^{1/12})\). Functional Faber--Krahn would then give \[
+\frac{|\Omega|E}{4\pi m}
+\ge\frac{j_{0,1}^2}{4}
+\frac{(1-\delta^{1/12})^2}{1+KC\delta^{1/12}}.
+\tag{4}
+\] The limit \(j_{0,1}^2/4>1\) would settle a uniform mean-flat neighborhood. It would not settle the whole range of spectral averages.
+
+The complete \protect\hyperlink{f-mean-deficit-density-localization-md}{localization bridge} proves the pendant construction, handles partial cutoff multiplicities and gives the conditional continuum passage. The \protect\hyperlink{f-mean-deficit-result-md}{density report} also proves a mean-flat result under a bounded component-occupancy hypothesis and an exact semigroup clipping estimate. Those provide checks on the proposal, with their narrower scopes preserved.
+
+\hypertarget{2-signed-interface-matrices-that-retain-positive-poles}{%
+\subsection{2. Signed interface matrices that retain positive poles}\label{2-signed-interface-matrices-that-retain-positive-poles}}
+
+Cut a rectangular chain along its vertical junctions. At a nonresonant energy, \[
+N_{<,\Omega}(E)=\sum_jN_{<,R_j}(E)+n_-(\mathcal D_E),
+\] where \(\mathcal D_E\) is the full interface form. An interior rectangle contributes a two-face block; its off-diagonal coupling is essential. In an evanescent transverse channel that block is \[
+\kappa\begin{pmatrix}
+\coth(\ell\kappa)&-\operatorname{csch}(\ell\kappa)\\
+-\operatorname{csch}(\ell\kappa)&\coth(\ell\kappa)
+\end{pmatrix}.
+\] Its smaller eigenvalue is \(\kappa\tanh(\ell\kappa/2)\), which can be much smaller than the individual diagonal entries.
+
+The new comparison keeps every chosen low block exactly, including its positive eigenvalues, and bounds only the omitted evanescent channels. It produces \[
+\mathcal D_E\succeq L_M=P_0+F^*JF,\qquad P_0>0,
+\quad J=\operatorname{diag}(\pm1),\quad G=FP_0^{-1}F^*.
+\] Two square completions give the exact finite inertia formula \[
+\boxed{n_-(\mathcal D_E)\le n_+(J+G)-n_+(J).}\tag{5}
+\] The signs count strictly positive eigenvalues. Every omitted mode has an explicit lower bound, and all overlaps occur in the finite Gram entries. The former positive-Gram comparison corresponds to discarding every positive correction and setting \(J=-I\). That loss was responsible for a specific failure near opposite poles.
+
+\hypertarget{two-concrete-successes}{%
+\subsubsection{Two concrete successes}\label{two-concrete-successes}}
+
+For the earlier opposite-pole pair, let \(0<\varepsilon\le1/100\), \(E=2\pi^2\), widths \(1\) and \(1-\varepsilon^2\), and choose longitudinal phases \(\pi+\varepsilon\) and \(\pi-\varepsilon-\varepsilon^2\). Retaining only the first transverse channel on each side gives \[
+L_1\succeq(\pi/2)I.
+\] The exact interface index is zero throughout this degenerating family. The old comparison has index one throughout the same range. The proof balances the size \(O(\varepsilon^{-1})\) of the positive pole against the \(O(\varepsilon^2)\) difference between its trace direction and the negative pole's direction. This is a quantified repair of a failed truncation rule.
+
+There is also a finite-window Pólya theorem. Join three rectangles of dimensions \[
+(\ell,w)=(1/4,1),\quad(1/2,1/2),\quad(1/4,1)
+\] in that order, with arbitrary vertical offsets having positive adjacent overlaps. Fill the internal seams and impose Dirichlet conditions only on the physical exterior. Their total area is \(3/4\). Then \[
+\boxed{N_{\le,\Omega}(E)\le\frac{3E}{16\pi}
+\qquad(0\le E\le10\pi^2).}\tag{6}
+\] The proof uses mixed bracketing at low energies and codimension-one or codimension-three positive subspaces of the full two-face form. It handles the middle piece's pole by one-sided counting limits. Neither reflection symmetry nor a positive lower bound on overlap lengths is required.
+
+These are useful tests of (5), but arbitrary rectangle lengths, unbounded energy, branching junctions and holes remain outside (6). Even a theorem for every chain would not exhaust arbitrary planar domains. The exact full-target requirement is to control the interface index by the sum of the pieces' Weyl deficits for a class admitting inner approximation of every domain.
+
+An asymmetric example also has a finite arithmetic certificate. For the dimensions in (6), vertical offsets \((0,1/8,3/8)\), energy \(9\pi^2\), and transverse cutoffs \((3,1,3)\), exact rational interval arithmetic encloses the full eight-dimensional signed matrix and proves inertia \((1,7,0)\). Since \(J\) has one positive eigenvalue, (5) gives interface index zero. The middle rectangle contributes exactly one separated mode, so \(N_{<,\Omega}(9\pi^2)=1\). The \protect\hyperlink{f-interface-tools-result-md}{certificate and its analytic inputs} retain every selected channel and bound the entire omitted tail; this conclusion does not rest on floating eigenvalue signs.
+
+Recent Duistermaat-index formulas offer ways of representing finite boundary data through chart singularities. Their spectral theorems assume finite equal defect numbers, so they do not by themselves control the infinitely many planar interface channels.\footnote{Gregory Berkolaiko, Graham Cox, Yuri Latushkin and Selim Sukhtaiev, \href{https://ems.press/content/serial-article-files/52264}{\emph{The Duistermaat index and eigenvalue interlacing for self-adjoint extensions of a symmetric operator}}, Journal of Spectral Theory \textbf{16} (2026), 1--49, Theorems 1.1--1.3 and 3.5. Its finite-defect hypothesis limits its direct interface application.} The signed bound above has its own direct proof. The complete \protect\hyperlink{f-interface-tools-result-md}{interface report} includes the trace domain, pole estimates, three-rectangle argument, and a long-rectangle example where pairwise indices miss a number of coupled negative directions proportional to the chain length.
+
+\hypertarget{3-a-density-weighted-fourier-residual}{%
+\subsection{3. A density-weighted Fourier residual}\label{3-a-density-weighted-fourier-residual}}
+
+The surviving scalar witnesses prescribe Fourier moduli but discard phase. That gap can now be tested for every real-compatible phase. Let \(u\) be a real, normalized bandlimited function of mean energy \(\lambda\), and define \[
+g_\lambda(u)=u(-\Delta-\lambda)u.
+\] For a genuine zero-extended Dirichlet eigenfunction, the corresponding expression \(|\nabla u|^2-\lambda u^2-\tfrac12\Delta(u^2)\) vanishes distributionally. The opposite-modulation identities alone require \(\widehat g_\lambda(u)\) to vanish outside the disk of radius \(2\sqrt\lambda\).
+
+If \(K\) is the convex hull of the support of \(\widehat u\), multiplication by \(|\xi|^2-\lambda\) does not change that support: its zero circle has measure zero. The compact-distribution convolution theorem therefore gives \[
+\operatorname{conv\,supp}\widehat g_\lambda(u)=2K.
+\] The required vanishing would force \(K\subset\overline B_{\sqrt\lambda}\); the mean-energy identity would then force \(\widehat u\) onto a measure-zero circle. Thus \textbf{every} real-compatible phase of the compactly supported scalar profiles is excluded. The imported convolution theorem is stated in Comech, Theorem 1, equation (2.1).\footnote{Andrew Comech, \href{https://armj.math.stonybrook.edu/pdf-Springer-final/019-0122.pdf}{\emph{Solutions with Compact Time Spectrum to Nonlinear Klein--Gordon and Schrödinger Equations and the Titchmarsh Theorem for Partial Convolution}}, Arnold Mathematical Journal \textbf{5} (2019), 315--338, Theorem 1, equation (2.1), p. 319. Only the stated classical convolution support theorem is imported.}
+
+This is not yet a uniform separation. For the normalized triangular modulus, the explicit odd phases \(e^{in\xi_1^3}\) give real functions with unchanged scalar data and \[
+\|u_n(-\Delta-1)u_n\|_2^2\le\frac{100}{\pi n^{2/3}},
+\qquad
+\sup_{|S|\le A}\int_S|u_n|^2\le\frac{200A}{\pi n^{2/3}}.
+\tag{7}
+\] The defect becomes small by spatial dilution. A useful estimate must retain the common spatial concentration of the actual spectral family.
+
+\hypertarget{the-quantitative-replacement}{%
+\subsubsection{The quantitative replacement}\label{the-quantitative-replacement}}
+
+Take real eigenfunctions \(u_j\), \(\lambda_j\le E\), and a common bandlimited approximation \(f_j\) supported in \(|\xi|\le R\), with Gram matrix at most the identity. Put \[
+r_j=(-\Delta-\lambda_j)f_j,\quad v_j=u_j-f_j,\quad
+\rho_f=\sum_j f_j^2,
+\quad W=\int\chi^2\frac{\rho_f}{\rho_f+\epsilon}\sum_jr_j^2,
+\] where \(\epsilon>0\) and \(\chi\in C_c^\infty(\Omega)\), \(0\le\chi\le1\). Testing the weak eigenfunction equations against the regularized residuals proves \[
+W\le\|r\|_2\left[
+\left(2\|\nabla\chi\|_\infty+R+\frac{R^2}{2\sqrt{2\pi\epsilon}}\right)
+\|\nabla v\|_2+E\|v\|_2\right].\tag{8}
+\] The key cancellation in rank comes from Bessel: \(\sum_j|\nabla f_j(x)|^2\le R^4/(8\pi)\).
+
+Let \(t=AE/(4\pi m)\), \(R^2=cE\), \(\epsilon=\kappa m/A\), and \(\|\nabla\chi\|_\infty=\ell\sqrt E\). Normalize the residual variance by \(\nu=\|r\|_2^2/(mE^2)\), and the two tails by \(\varepsilon_0=\|v\|_2^2/m\), \(\varepsilon_1=\|\nabla v\|_2^2/(mE)\). Then \[
+\boxed{\frac{W}{mE^2}\le\sqrt\nu\left[
+\left(2\ell+\sqrt c+c\sqrt{\frac{t}{2\kappa}}\right)\sqrt{\varepsilon_1}
++\sqrt{\varepsilon_0}\right].}\tag{9}
+\] Under a hypothetical violation \(t<1\), the coefficient is bounded independently of rank.
+
+If at least half of the residual variance remains under the cutoff on \(\{\rho_f\ge\kappa m/A\}\), then \(W\ge\|r\|_2^2/4\). For the exactly flat triangular aggregate, \(c=3\) and \(\nu=1/2\), so (9) forces a positive, explicit lower bound on the approximation tails. This is a meaningful quantitative separation under a checkable retention hypothesis.
+
+\textbf{The unresolved issue is retention at a fixed wavelength cutoff.} On a square, smooth Fourier truncations of an explicit eigenfunction converge in \(H^1\), while their residual variance diverges and concentrates at the boundary. Its fraction inside any fixed compact interior region tends to zero. Consequently sending \(R\to\infty\) cannot justify the retention hypothesis. Dividing by the zero Dirichlet trace would also be invalid: the whole-plane Laplacian carries a boundary distribution.
+
+Standard support uncertainty provides a positive leakage bound, but at the relevant area-frequency scale its known estimate can decay exponentially in \(\sqrt m\); it does not supply a fixed fraction of rank.\footnote{Philippe Jaming, \href{https://arxiv.org/pdf/math/0612367}{\emph{Nazarov's uncertainty principles in higher dimension}}, primary preprint (2006), main theorem on p. 2. The Fourier convention and the disk-width specialization are detailed in the phase report.} The \protect\hyperlink{f-phase-tools-report-md}{phase report} gives the complete all-phase argument, explicit chirp estimates, regularized weak tests, and the square countertest. Its remaining task is to retain enough residual at fixed \(c,\ell,\kappa\), and then turn the resulting separation into the required area gain. A hypothetical Pólya failure has not been shown to approximate the triangular model.
+
+\hypertarget{4-the-amount-of-improvement-required-across-spectral-profiles}{%
+\subsection{4. The amount of improvement required across spectral profiles}\label{4-the-amount-of-improvement-required-across-spectral-profiles}}
+
+A uniform mean-flat result would cover only one end of the spectrum of possibilities. Let \[
+r=\frac{\lambda_1+\cdots+\lambda_m}{m\lambda_m},\qquad
+t=\frac{A\lambda_m}{4\pi m}.
+\] The existing refined oscillator transport inequality is \(t\ge2r/(4r-1)\). It proves Pólya for \(r\le1/2\), but is weaker in the remaining interval.
+
+An exact refinement identifies three nonnegative contributions: the trace of the commutator outside the initial cut, the slack in the reciprocal endpoint inequality, and the variance slack in Jensen. With the normalization and full derivation in \protect\hyperlink{f-mixed-profile-result-md}{the budget note}, \[
+t=\frac{2r}{4r-1}+B_{\rm tail}+B_{\rm edge}+B_{\rm spread}.
+\] Thus a new geometric or matrix estimate must pay \[
+\boxed{B_{\rm tail}+B_{\rm edge}+B_{\rm spread}
+\ge\frac{2r-1}{4r-1}\quad(1/2\le r\le1).}\tag{10}
+\] For example the required extra normalized budget is \(1/6\) at \(r=5/8\), \(1/4\) at \(r=3/4\), and \(1/3\) at \(r=1\). This identity is an accounting test, not a proof. It prevents exact rigidity, a positive remainder of unknown size, or a result near \(r=1\) from being mistaken for a uniform endpoint estimate.
+
+\hypertarget{5-the-next-decisive-investigations}{%
+\subsection{5. The next decisive investigations}\label{5-the-next-decisive-investigations}}
+
+The first analytic task should be the physical-grid square-root estimate (1). Its exponent has a sharp planar test, its favorable-diagonal analogue is proved, and the transfer to localization is now explicit. A successful argument must exploit the small differences between neighboring rows of the low spectral projection; the coarse proof of (2) discarded precisely that information. A refutation must retain the actual Dirichlet grid, boundary killing, physical cutoff, and all modes below the cut. An arbitrary planar matrix with another diagonal would answer a different question.
+
+The first geometric test should be three rectangles near simultaneous unequal piece poles, with the complete signed resonant blocks retained. The two-piece calculation proves why this changes the previous failure. A rigorous finite inertia enclosure, compared with the exact separated counts and area budget, would tell whether remaining loss comes from omitted channels or from a deeper obstruction. A finite numerical sign check alone would not suffice.
+
+The Fourier route should first measure residual retention separately in the interior, the boundary transition region, and the low-density set at a fixed \(R^2/E\). Increasing the cutoff or suppressing the boundary contribution has already failed on a square. The meaningful alternative is an estimate that either retains a fixed amount in the interior or charges the boundary contribution to a positive area remainder.
+
+These tasks each change an assumption responsible for a recorded failure. None is guaranteed to yield a breakthrough. Together they supply proved intermediate tools, exact countertests, and explicit quantitative targets for further work on the unchanged conjecture.
+
+\hypertarget{sources-and-supporting-proofs}{%
+\subsection{Sources and supporting proofs}\label{sources-and-supporting-proofs}}
+
+The analytic developments are proved in \protect\hyperlink{f-mean-deficit-result-md}{mean-deficit/RESULT.md}, \protect\hyperlink{f-interface-tools-result-md}{interface-tools/RESULT.md}, \protect\hyperlink{f-phase-tools-report-md}{phase-tools/REPORT.md}, and \protect\hyperlink{f-mixed-profile-result-md}{mixed-profile/RESULT.md}. The existing source dependencies are linked there. Formalization status, reproduction instructions and limits of the computational checks are recorded separately in \protect\hyperlink{f-verification-md}{VERIFICATION.md}.
+
+\protect\hypertarget{f-verification-md}{}{}
+
+
+\hypertarget{verification-and-handoff}{%
+\subsection{Verification and handoff}\label{verification-and-handoff}}
+
+This is the dated verification record from 11 September 2026. The recorded compiler runs and mathematical reviews are distinct from the current file and retained-evidence checker.
+
+\hypertarget{exact-status}{%
+\subsubsection{Exact status}\label{exact-status}}
+
+This continuation develops and tests approaches to the unchanged planar Dirichlet Pólya statement. It does not prove the unrestricted coefficient \(4\pi\). The new proofs are analytic arguments in Markdown; no new Lean declaration or assumption was added. The nine existing Lean source/configuration files listed in the dated input inventory remain byte-for-byte unchanged, including the original formal conjecture statement.
+
+The main research artifact is RESULT.md. Complete arguments are in:
+
+\begin{itemize}
+\tightlist
+\item
+  \protect\hyperlink{f-mean-deficit-result-md}{Mean deficit: model theorem and exact tests}.
+\item
+  \protect\hyperlink{f-mean-deficit-density-localization-md}{Arbitrary-mass and spectral-density localization}.
+\item
+  \protect\hyperlink{f-interface-tools-result-md}{Signed interfaces, opposite poles and the three-rectangle theorem}.
+\item
+  \protect\hyperlink{f-phase-tools-report-md}{Fourier phases and weighted residuals}.
+\item
+  \protect\hyperlink{f-mixed-profile-result-md}{Exact mixed-profile budget}.
+\end{itemize}
+
+\hypertarget{mathematical-checks}{%
+\subsubsection{Mathematical checks}\label{mathematical-checks}}
+
+The principal reviewer read all five complete branch arguments, including the square-root constant, active-component and partial-multiplicity cases, pendant normalization and compactness, density-transform sign, weak test functions, Fourier convention, oscillatory constants, signed Schur inertia, omitted-channel bounds, opposite-pole estimates and strict-to-weak counting endpoints. Independent internal reviewers also checked the density and pendant arguments, mixed-profile decomposition, signed inertia identity and opposite-pole repair. No gap was found in their stated scopes. Internal review is not a formal proof certificate.
+
+The following remain unproved: the square-root bound at the physical low-energy Dirichlet grid cut; the resulting unrestricted mean-flat localization; uniform residual retention at fixed wavelength scale; the interface area budget for general decompositions and energies; and any argument covering all intermediate spectral averages. The main report identifies these separately.
+
+The \href{2026-09-11-full-proof.tex}{preceding investigation} gives the earlier reductions and obstructions. This continuation reread the complete dependencies it used, rather than claiming a second independent audit of every source file. Primary sources were consulted for the exact convolution-support theorem, weighted planar localization, density-gradient inequality, finite-defect Duistermaat formulas and support-uncertainty estimate. External theorem statements and applicable normalization were checked; their complete proofs were not all independently reproved. The branch reports specify the applicable hypotheses and source limits.
+
+\hypertarget{computational-evidence}{%
+\subsubsection{Computational evidence}\label{computational-evidence}}
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Check\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Arithmetic and scope\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Result\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Phase moments and chirp example constants\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact rational arithmetic\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Passed\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Transport budget identities and table\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact rational finite diagnostics; 605 endpoint samples and one finite probability distribution\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Passed\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Eight explicit graph matrices\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+80-digit decimal projection and energy calculations\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Passed; no interval or continuum certificate\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Six chain configurations under both comparison rules, plus four opposite-pole parameters\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact rational dimensions and separated counts; floating sine integrals and matrix eigenvalues\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Diagnostic results agree with the stated comparisons; floating inertia is not certified\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Asymmetric three-rectangle example at \(E=9\pi^2\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact rational outward intervals, rigorous series remainders and interval LDL elimination on the full eight-dimensional signed matrix\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Certified inertia \((1,7,0)\), giving exact strict continuum count one together with the written tail/gluing arguments\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The analytic theorems do not follow from these finite checks. The interface theorem already proves the uniform opposite-pole repair and the stated three-rectangle spectral window without relying on floating signs. Complete diagnostic matrices, retained channels and exact dimensions are preserved in the JSON outputs.
+
+For the separate exact certificate, the principal reviewer read the complete interval implementation and checked the outward-rounding formulas, integer square-root enclosure, Machin/arctangent enclosure of pi, trigonometric Taylor remainder, positive exponential tail, sine-product integrals, units of pi, and Schur/LDL updates. A fresh run passed. Its finite inertia claim is certified by exact arithmetic; its continuum conclusion additionally uses the written analytic comparison theorem, which is not verified by Python or Lean. The certificate is restricted to the specified geometry and energy.
+
+From the project root, the checks can be reproduced without additional packages:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-endpoint-continuation/phase-tools/exact_checks.py
+python3 -B lean/investigations/2026-09-11-endpoint-continuation/mean-deficit/check_families.py
+python3 -B lean/investigations/2026-09-11-endpoint-continuation/interface-tools/check_chain.py
+python3 -B lean/investigations/2026-09-11-endpoint-continuation/interface-tools/certify_signed_example.py
+python3 -B lean/investigations/2026-09-11-endpoint-continuation/mixed-profile/check_budget.py
+python3 -B lean/check_investigations.py
+\end{verbatim}
+
+The final command checks current Python syntax, JSON readability, local report links, retained axiom outputs and current mathematical-source identity against the latest audit. It performs no fresh Lean compilation and is not a mathematical verifier.
+
+\hypertarget{handoff}{%
+\subsubsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective:} develop new tools toward the exact \(4\pi\) bound for every nonempty bounded open planar set.
+\item
+  \textbf{Established:} a restricted planar square-root theorem with sharp exponent; arbitrary-mass planar localization; a density-to-disjointization theorem; an exact signed interface comparison that repairs the old pole failure; a finite-window theorem for specified three-rectangle domains; all-phase exclusion of bandlimited scalar witnesses; and a regularized residual/tail estimate independent of rank after normalization.
+\item
+  \textbf{First remaining analytic implication:} prove or refute the physical-grid estimate \texttt{(G)} in \protect\hyperlink{f-mean-deficit-density-localization-md}{DENSITY\_LOCALIZATION.md}.
+\item
+  \textbf{Failed variants:} linear deficit control, geometry-free/bipartite deficit control, unweighted phase-defect coercivity, unrestricted cutoff refinement for residual retention, discarding positive resonant interface channels, and summing isolated pairwise interface indices.
+\item
+  \textbf{Next informative test:} retain the true physical cut and boundary killing while testing \texttt{(G)} on fine grids of increasingly unequal rooms joined by thin corridors. A uniform estimate would have the proved localization consequence; a failure must preserve that exact class and normalization.
+\end{itemize}
+
+\protect\hypertarget{f-interface-tools-readme-md}{}{}
+
+
+\hypertarget{coupled-interface-investigation}{%
+\subsection{Coupled interface investigation}\label{coupled-interface-investigation}}
+
+The complete arguments and their scope are in \protect\hyperlink{f-interface-tools-result-md}{RESULT.md}. The principal new tool retains both signs of every selected low-frequency DtN block, then uses a signed finite-matrix inertia identity to control the full interface index. It repairs a previously failing comparison on an explicit opposite-pole family. A separate analytic argument proves planar Dirichlet Pólya for one family of three rectangles through energy \(10\pi^2\), including arbitrary positive-overlap vertical offsets. These results do not settle unrestricted Pólya and are not Lean formalizations.
+
+\hypertarget{evidence-and-reproduction}{%
+\subsubsection{Evidence and reproduction}\label{evidence-and-reproduction}}
+
+Run either command from the project root. Both use only Python's standard library and write their corresponding durable result in this directory.
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-endpoint-continuation/interface-tools/check_chain.py
+\end{verbatim}
+
+This produces \href{2026-09-11-endpoint-continuation/interface-tools/chain_checks.json}{chain\_checks.json}: complete finite matrices, exact rational parameters, separated mode lists, floating eigenvalue diagnostics, and elementary exact arithmetic controls. Floating signs are not certificates. The report independently proves the opposite-pole result and the finite-window theorem.
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-endpoint-continuation/interface-tools/certify_signed_example.py
+\end{verbatim}
+
+This produces \href{2026-09-11-endpoint-continuation/interface-tools/signed_certificate.json}{signed\_certificate.json}: exact rational interval enclosures of a complete asymmetric eight-feature matrix, including all pivot intervals. The expected result is a passed interval certificate with inertia \((1,7,0)\), signed upper interface index zero, and separated count one. The printed continuum conclusion \(N_{<,\Omega}(9\pi^2)=1\) also requires the written analytic trace, tail and index proofs. The checker uses rational comparisons for every sign decision; optional decimal display fields do not enter the proof.
+
+The certificate records the parameters, feature ordering and signature, tail caps, every Gram entry, every entry of the inertia matrix, the elimination pivots, and the rigorous series bounds. Section 5.1 explains its arithmetic and the continuum implication. An uncertified sign or a division interval containing zero stops execution.
+
+\hypertarget{sources-and-remaining-target}{%
+\subsubsection{Sources and remaining target}\label{sources-and-remaining-target}}
+
+Section 6 of the report records current primary-source checks and their precise scope: the 2026 \href{https://ems.press/content/serial-article-files/52264}{Duistermaat-index paper} assumes finite defect numbers, while the \href{https://arxiv.org/pdf/1506.07431}{manifold decomposition paper} assumes an interface disjoint from the exterior boundary. Neither is applied outside those hypotheses. The polygonal comparison here has a direct Fourier and variational proof.
+
+The missing general estimate is payment of the sharp area budget by the signed coupled index plus the separated counts for a family exhausting arbitrary bounded planar open sets. No fixed cutoff uniform under arbitrary degenerating geometry has been proved. The next specific test is a three-rectangle family approaching simultaneous unequal piece poles with its entire resonant block retained.
+
+\protect\hypertarget{f-interface-tools-result-md}{}{}
+
+
+\hypertarget{coupled-interface-bounds-retaining-positive-poles}{%
+\subsection{Coupled interface bounds retaining positive poles}\label{coupled-interface-bounds-retaining-positive-poles}}
+
+\textbf{11 September 2026. Status:} analytic results and one exact rational interval certificate, not Lean formalizations. This investigation supplies a signed finite-matrix upper bound for the full interface index, repairs the earlier opposite-pole failure on an explicit uniform parameter range, and proves a finite-energy Pólya theorem for a three-rectangle family with unequal widths and arbitrary positive-overlap offsets. A complete signed matrix also certifies the exact strict count at one energy for an asymmetric example. None is a proof of the unrestricted conjecture. No literature-priority claim is made.
+
+The new construction changes the hypothesis responsible for the old failure: it retains every selected low-channel matrix \textbf{including its large positive eigenvalues}, and bounds only the omitted channels. Positive poles are useful cancellation, not disposable error. The exact finite inertia calculation accommodates both signs.
+
+\hypertarget{1-full-chain-form-and-conventions}{%
+\subsubsection{1. Full chain form and conventions}\label{1-full-chain-form-and-conventions}}
+
+Let \(N\ge2\), \(x_0<\cdots<x_N\), \(\ell_j=x_j-x_{j-1}>0\), and \(I_j=(b_j,b_j+w_j)\), \(w_j>0\). Form
+
+\[
+R_j=(x_{j-1},x_j)\times I_j,
+\qquad \Omega=\operatorname{int}\bigcup_{j=1}^N\overline R_j,
+\qquad \Gamma_j=I_j\cap I_{j+1}.
+\tag{1}
+\]
+
+Assume every \(\Gamma_j\) has positive length. The resulting connected polygon has Dirichlet boundary conditions on its physical exterior and area \(A=\sum_j\ell_jw_j\). Each internal vertical face may be only partly open. The interior is taken after joining the closed rectangles, so shared open segments are not Dirichlet slits.
+
+For \(f=(f_1,\ldots,f_{N-1})\), with \(f_j\in L^2(\Gamma_j)\), extend each face trace by zero into the corresponding full interval \(I_j\). Write
+
+\[
+e_{jm}(y)=\sqrt{2/w_j}\sin\bigl(m\pi(y-b_j)/w_j\bigr),
+\qquad Z_{jm}=(F_{jm}^{L},F_{jm}^{R}),
+\tag{2}
+\]
+
+where the \(F\)'s are the Fourier coefficients of the two face traces; discard the exterior entry on the first and last rectangle. The actual trace form domain is
+
+\[
+\mathcal X=\left\{f:\sum_{j,m}m\,|Z_{jm}|^2<\infty\right\}.
+\tag{3}
+\]
+
+This includes zero-extension compatibility at every interface endpoint. It is not an unrestricted product of \(H^{1/2}(\Gamma_j)\). Separated harmonic extension gives necessity and sufficiency of (3), and matching flat-edge traces glues the extensions into \(H^1_0(\Omega)\). Smooth traces compactly supported in each \(\Gamma_j\) lie in \(\mathcal X\) and are dense in the ambient interface \(L^2\) space.
+
+Fix \(E\ge0\) outside every rectangle's Dirichlet spectrum. For \(\mu_{jm}=m^2\pi^2/w_j^2\), the full two-edge block is
+
+\[
+R_{jm}(E)=
+\begin{cases}
+\kappa\begin{pmatrix}\coth(\ell_j\kappa)&-\operatorname{csch}(\ell_j\kappa)\\-\operatorname{csch}(\ell_j\kappa)&\coth(\ell_j\kappa)\end{pmatrix},&\kappa=\sqrt{\mu_{jm}-E}>0,\\[3pt]
+\ell_j^{-1}\begin{pmatrix}1&-1\\-1&1\end{pmatrix},&\mu_{jm}=E,\\[3pt]
+p\begin{pmatrix}\cot(\ell_jp)&-\csc(\ell_jp)\\-\csc(\ell_jp)&\cot(\ell_jp)\end{pmatrix},&p=\sqrt{E-\mu_{jm}}>0.
+\end{cases}
+\tag{4}
+\]
+
+On a terminal rectangle use its scalar diagonal entry, since the exterior trace is zero. Define
+
+\[
+\mathcal D_E[f]=\sum_{j,m} Z_{jm}^*R_{jm}(E)Z_{jm}.
+\tag{5}
+\]
+
+The quotient decomposition gives the exact strict-count identity
+
+\[
+N_{<,\Omega}(E)=\sum_jN_{<,R_j}(E)+n_-(\mathcal D_E).
+\tag{6}
+\]
+
+For completeness, \(q_E[u,v]=\int\nabla u\cdot\nabla\bar v-E\int u\bar v\) is invertible on the separated subspace \(V_0=\bigoplus_jH^1_0(R_j)\), by piece nonresonance. Every \(u\in H^1_0(\Omega)\) uniquely decomposes into a vector of \(V_0\) and its \(q_E\)-orthogonal piecewise Helmholtz lift. The lift's action is (5), so negative indices add. This does not assume mass orthogonality: the full lift mass is \(-\partial_E\mathcal D_E\) at fixed traces, including derivatives of off-diagonal entries. Piece poles must be crossed by limits, not substituted into (4).
+
+This is the explicit rectangular form-domain argument of the complete earlier gluing report, extended to both faces of every interior rectangle. The chain has no loops, but already requires the full two-edge blocks.
+
+\hypertarget{2-a-signed-finite-matrix-bound-stable-under-chain-attachments}{%
+\subsubsection{2. A signed finite-matrix bound stable under chain attachments}\label{2-a-signed-finite-matrix-bound-stable-under-chain-attachments}}
+
+Choose integers \(M_j\ge0\) such that \((M_j+1)^2\pi^2/w_j^2>E\). Put \(\kappa_j=\sqrt{(M_j+1)^2\pi^2/w_j^2-E}\), and
+
+\[
+c_j=
+\begin{cases}
+\kappa_j\coth(\ell_j\kappa_j),&j=1,N,\\
+\kappa_j\tanh(\ell_j\kappa_j/2),&1<j<N.
+\end{cases}
+\tag{7}
+\]
+
+These numbers are positive. The two evanescent eigenvalues in the symmetric and antisymmetric face directions are
+
+\[
+\kappa\tanh(\ell\kappa/2),\qquad
+\kappa\coth(\ell\kappa/2).
+\tag{8}
+\]
+
+Both are increasing in \(\kappa>0\): differentiation reduces respectively to positivity of \(\tanh z+z\operatorname{sech}^2z\) and \(\sinh z\cosh z-z\). Thus every omitted block satisfies \(R_{jm}\succeq c_jI\). Parseval on each zero-extended full face gives
+
+\[
+\boxed{\mathcal D_E\succeq L_M:=P+
+ \sum_{j=1}^N\sum_{m=1}^{M_j}Z_{jm}^*(R_{jm}-c_jI)Z_{jm},}
+\tag{9}
+\]
+
+where \(P\) is the positive multiplication operator with value \(c_j+c_{j+1}\) on edge \(\Gamma_j\). The sum denotes its corresponding finite-rank form. Crucially, \(R_{jm}-c_jI\) is kept with \textbf{both} signs. The estimate holds for arbitrarily many chain attachments and arbitrary adjacent offsets because it is first proved for each whole rectangle and then summed. It asserts validity of the comparison, not automatic payment of the area budget.
+
+Diagonalize the finitely many Hermitian corrections. For each nonzero eigenvalue \(\omega_a\), let the corresponding interface feature functional be the appropriate linear combination of the coefficients in (2), multiplied by \(\sqrt{|\omega_a|}\). Collect these into \(F\), and set
+
+\[
+J=\operatorname{diag}(\operatorname{sgn}\omega_a),\quad
+L_M=P+F^*JF,\quad G=FP^{-1}F^*.
+\tag{10}
+\]
+
+All entries of \(G\) are finite sums of elementary sine-product integrals over actual overlap intervals. No trace modes have been silently omitted: all omissions are bounded in (7)--(9).
+
+\textbf{Theorem 1 (signed upper index).} With the hypotheses above,
+
+\[
+\boxed{n_-(\mathcal D_E)\le n_-(L_M)
+=n_+(J+G)-n_+(J).}
+\tag{11}
+\]
+
+Here \(n_+\) counts strictly positive eigenvalues, including multiplicity. A zero eigenvalue is excluded.
+
+\textbf{Proof.} Form ordering gives the first inequality; passing from \(\mathcal X\) to the full interface \(L^2\) space can only increase the negative index of the bounded form \(L_M\). Consider the block form
+
+\[
+\begin{pmatrix}P&F^*\\F&-J\end{pmatrix}.
+\]
+
+Completing the square first in the interface variable, whose block \(P\) is strictly positive and invertible, gives negative index \(n_-(-J-G)=n_+(J+G)\). Completing the square first in the finite variable, whose block \(-J\) is invertible, gives \(n_-(-J)+n_-(P+F^*JF)=n_+(J)+n_-(L_M)\). Both congruences are bounded and invertible; the finite-rank perturbation of \(P\) has finite negative index. Equating the two expressions proves (11). ∎
+
+The former positive-Gram comparison replaces each correction by its negative part, discarding positive \(\omega_a\). In that weaker case \(J=-I\) and (11) becomes \(n_{>1}(G)\). The new bound is at least as strong because its lower comparison form is larger. It explicitly preserves large positive poles in every retained channel.
+
+\textbf{Dependence on geometry.} For a short interior rectangle, \(c_j\sim\ell_j\kappa_j^2/2\) as \(\ell_j\kappa_j\to0\); it is not \(\kappa_j\coth(\ell_j\kappa_j)\). Thus no uniform tail coercivity independent of aspect ratio is supplied. The cutoff must exceed every propagating channel, and the Gram entries retain the actual partial overlaps. This theorem does not establish a geometry-uniform fixed-cutoff exact index theorem or the sharp area inequality. It does, however, change the mechanism that failed in the specific opposite-pole example, as the next section proves.
+
+\hypertarget{3-exact-repair-of-the-old-opposite-pole-family}{%
+\subsubsection{3. Exact repair of the old opposite-pole family}\label{3-exact-repair-of-the-old-opposite-pole-family}}
+
+Specialize to two rectangles and set \(0<\delta\le1/100\), \(E=2\pi^2\),
+
+\[
+w_1=1,\quad w_2=w=1-\delta^2,\quad
+I_1=(0,1),\quad I_2=\Gamma=(0,w),
+\] \[
+p_1=\pi,\quad p_2=\pi\sqrt{2-w^{-2}},\quad
+\ell_1=(\pi+\delta)/\pi,\quad
+\ell_2=(\pi-\delta-\delta^2)/p_2.
+\tag{12}
+\]
+
+Lengths are positive, both first channels propagate and all higher channels are evanescent. Both pieces avoid their Dirichlet poles. This is the earlier opposite-pole family with its parameter \(a=1\).
+
+Retain just the first channel on each side: \(M_1=M_2=1\). Let
+
+\[
+g_1=\sqrt2\sin(\pi y)|_\Gamma,\quad
+g_2=\sqrt{2/w}\sin(\pi y/w),\quad
+d_1=\pi\cot\delta,\quad d_2=-p_2\cot(\delta+\delta^2),
+\]
+
+and let \(c_1,c_2\) be the positive second-channel multipliers. The new lower form is exactly
+
+\[
+L_1=C I+(d_1-c_1)|g_1\rangle\langle g_1|
+ +(d_2-c_2)|g_2\rangle\langle g_2|,
+\qquad C=c_1+c_2.
+\tag{13}
+\]
+
+\textbf{Theorem 2.} Uniformly for (12), \(L_1\succeq(\pi/2)I\). Consequently the exact interface index is zero and the glued strict count at \(2\pi^2\) is one. The former cap which discards the positive first-channel correction has negative index one throughout the same range.
+
+\textbf{Proof with explicit estimates.} For \(0<x\le1\), \(x^{-1}-x/2\le\cot x\le x^{-1}\), using \(\sin x\le x\), \(\cos x\ge1-x^2/2\), and \(\tan x\ge x\). Since \(p_2\le\pi\),
+
+\[
+d_1+d_2\ge\pi\left(\frac1{1+\delta}-\frac\delta2\right)
+\ge\frac{19899}{20200}\pi.
+\tag{14}
+\]
+
+Also \(C>2\sqrt2\pi>\pi\). For the first wide evanescent channel, \(c_1=\sqrt2\pi\coth(\ell_1\sqrt2\pi)<2\pi\). Indeed \(\ell_1\sqrt2\pi>1\), and \(e^2>7\) implies \(\coth1<4/3\); use \(\sqrt2<3/2\). The elementary series for \(e^2\) through degree four sums to seven and has a strictly positive remaining tail.
+
+On \(\Gamma\), \(\|g_1\|\le1\), \(\|g_2\|=1\), and \(\|g_1-g_2\|\le8\delta^2\). To see the last estimate, use \(w\ge3/4\), \(w^{-1/2}-1\le\delta^2\), the unit Lipschitz constant of sine and \(|\pi y/w-\pi y|\le\pi\delta^2\). The pointwise difference is at most \((\sqrt2+2\pi)\delta^2<8\delta^2\), and \(|\Gamma|\le1\). Therefore the norm of the difference of their rank-one operators is at most \(16\delta^2\).
+
+Compare (13) with
+
+\[
+L_{\mathrm{ref}}=CI+(d_1+d_2-C)|g_2\rangle\langle g_2|.
+\]
+
+Its lower bound is \(\min(C,d_1+d_2)\ge19899\pi/20200\). Since \(|d_1-c_1|\le\pi/\delta+2\pi\le2\pi/\delta\),
+
+\[
+\|L_1-L_{\mathrm{ref}}\|\le32\pi\delta\le\frac8{25}\pi,
+\quad
+L_1\succeq\left(\frac{19899}{20200}-\frac8{25}\right)\pi I
+\succ\frac\pi2 I.
+\tag{15}
+\]
+
+The wide rectangle has exactly one separated mode below \(E\), because its first longitudinal phase is \(\pi+\delta\); the narrow rectangle has none, because its phase is \(\pi-\delta-\delta^2\). Thus (6) gives the claimed count.
+
+By contrast, \(d_1>c_1\), so discarding positive retained corrections produces \(L_{\mathrm{old}}=CI+(d_2-c_2)|g_2\rangle\langle g_2|\). Its exceptional eigenvalue is \(c_1+d_2<0\): here \(p_2>\pi/2\), \(y=\delta+\delta^2<1/50\), and \(\cot y\ge1/y-y/2>49\), whereas \(c_1<2\pi\). Every orthogonal direction has eigenvalue \(C>0\). Hence its negative index is exactly one. ∎
+
+This is an actual improvement of the comparison, at a fixed two-channel feature dimension, on the entire specified degenerating family. It does not establish the area bound for arbitrary configurations. It shows that the earlier counterexample to one truncation rule is not a counterexample to every finite-dimensional interface treatment.
+
+\hypertarget{4-a-three-rectangle-theorem-with-no-symmetry-assumption}{%
+\subsubsection{4. A three-rectangle theorem with no symmetry assumption}\label{4-a-three-rectangle-theorem-with-no-symmetry-assumption}}
+
+Use (1) with
+
+\[
+(\ell_1,w_1)=(1/4,1),\quad
+(\ell_2,w_2)=(1/2,1/2),\quad
+(\ell_3,w_3)=(1/4,1),\quad A=3/4,
+\tag{16}
+\]
+
+and arbitrary vertical offsets having positive adjacent overlaps. Write \(e=E/\pi^2\).
+
+\textbf{Theorem 3.} Every domain (16) obeys
+
+\[
+N_{\le,\Omega}(E)\le\frac{3E}{16\pi}
+\quad(0\le E\le10\pi^2).
+\tag{17}
+\]
+
+The proof retains both middle faces and includes the piece pole at \(8\pi^2\). There is no lower bound on the overlap lengths and no reflection symmetry assumption.
+
+\textbf{A. Below the first mixed thresholds.} Decouple all vertical junctions with Neumann conditions, also relaxing exposed portions of those vertical faces. The two terminals have DN longitudinal spectrum \(4(2p+1)^2+q^2\), \(p\ge0,q\ge1\), and the middle has NN longitudinal spectrum \(4p^2+4q^2\), \(p\ge0,q\ge1\), all in units \(\pi^2\). Their first levels are five and four. Consequently the global strict count is zero for \(e<4\) and at most one for \(4\le e<5\).
+
+\textbf{B. A one-dimensional correction throughout \(5\le e\le16/3\).} The middle first channel has \(p=\pi\sqrt{e-4}\). Its symmetric and antisymmetric eigenvalues are
+
+\[
+r_s=-p\tan(p/4)<0,\qquad r_a=p\cot(p/4)>\pi/2.
+\tag{18}
+\]
+
+Indeed \(p\ge\pi\) and \(p/4<\pi/3\), so \(r_a>\pi/\sqrt3>\pi/2\). Every higher middle channel has \(\kappa\ge\pi\sqrt{16-e}>3\pi\), and hence its smaller eigenvalue \(\kappa\tanh(\kappa/4)>\pi/2\) (already \(\tanh1>3/4\)).
+
+Impose the single linear condition
+
+\[
+F_{21}^{L}+F_{21}^{R}=0.
+\tag{19}
+\]
+
+On this subspace the entire middle form is at least \((\pi/2)(\|f_1\|^2+\|f_2\|^2)\), by Parseval. This uses the symmetric face combination, not separate positivity of the two diagonal entries.
+
+For either outer rectangle only its first channel can be negative. Its momentum is \(p_1=\pi\sqrt{e-1}<9\pi/4\), and \(p_1/4<13\pi/24\). Thus
+
+\[
+d_{11}=p_1\cot(p_1/4)>-\frac{9\pi}4\tan(\pi/24)>-3\pi/8.
+\tag{20}
+\]
+
+Here \(\tan(\pi/24)<\tfrac12\tan(\pi/12)<1/6\), by the half-angle identity and \(\tan(\pi/12)=2-\sqrt3<1/3\). All outer channels \(m\ge2\) have positive diagonal multiplier, since their propagating momenta are below \(2\pi\), or are evanescent. Combining (19)--(20) gives
+
+\[
+\mathcal D_E\ge(\pi/8)I\quad\text{on a subspace of codimension at most one}.
+\tag{21}
+\]
+
+There are no separated Dirichlet modes below eight; thus \(N_{<,\Omega}(E)\le1\) throughout this interval.
+
+\textbf{C. From \(16/3\) to the middle pole.} For \(16/3<e<8\), each terminal still has at most one negative multiplier, while the middle first two-edge block has exactly one negative eigenvalue and every higher block is positive. Imposing the three corresponding scalar conditions leaves a nonnegative form. Hence \(n_-(\mathcal D_E)\le3\), and the separated count is zero: \(N_{<,\Omega}(E)\le3\).
+
+\textbf{D. Beyond the pole, up to \(41/4\).} For \(8<e\le41/4\), the middle has exactly one separated Dirichlet mode and the terminals have none. Its first momentum satisfies \(2\pi<p\le5\pi/2\). Now the symmetric eigenvalue is positive, \(-p\tan(p/4)>4\pi\), while the antisymmetric eigenvalue is negative. Impose
+
+\[
+F_{11}^{R}=0,\quad F_{31}^{L}=0,\quad
+F_{21}^{L}-F_{21}^{R}=0.
+\tag{22}
+\]
+
+On the middle first channel the remaining symmetric eigenvalue exceeds \(4\pi\), since \(-\tan(p/4)\ge\cot(\pi/8)=1+\sqrt2>2\). On every higher middle channel, \(\kappa\ge\pi\sqrt{16-e}>2\pi\), so
+
+\[
+\kappa\tanh(\kappa/4)>3\pi/2.
+\tag{23}
+\]
+
+After its first channel is removed, either outer rectangle has only its second channel possibly negative. Its momentum is this same \(p\), and
+
+\[
+p\cot(p/4)\ge-(5\pi/2)\tan(\pi/8)>-5\pi/4.
+\tag{24}
+\]
+
+For outer \(m\ge3\), any propagating momentum is less than \(2\pi\), making its one-edge multiplier positive; the remaining channels are evanescent. Thus (22) leaves \(\mathcal D_E\ge(\pi/4)I\), a positive subspace of codimension at most three. Equation (6), with its single separated middle mode, yields \(N_{<,\Omega}(E)\le4\) for \(8<e\le41/4\).
+
+\textbf{E. Endpoints and area.} At the piece pole \(e=8\), use a slightly larger nonresonant energy from D; do not evaluate the middle DtN there. The strict-count bounds are therefore: zero below four, at most one between four and \(16/3\), at most three up to eight, and at most four from eight through ten. At the joining threshold \(16/3\), a right limit may use the bound three; this still satisfies the area budget. Every weak count for \(e\le10\) is bounded using nearby strictly larger energies in the proved ranges, which extend past ten. The budgets are sufficient because
+
+\[
+3\pi e/16\ge3\pi/4>1\ (e\ge4),\quad
+3\pi(16/3)/16=\pi>3,\quad
+3\pi\cdot8/16=3\pi/2>4.
+\]
+
+For \(e<4\) the weak count is zero by choosing a larger energy still below four. This proves (17). ∎
+
+The argument also applies to the signed finite lower form (9) whenever every possibly negative channel is retained and the positive tail bounds used above are preserved. It supplies a regime in which the area payment has actually been proved, not just reformulated as a matrix question. Its fixed side lengths and finite energy window are essential to the present proof; additional attachments change those estimates.
+
+\hypertarget{5-concrete-complete-gram-matrices-and-an-obstruction-to-pairwise-indices}{%
+\subsubsection{5. Concrete complete Gram matrices and an obstruction to pairwise indices}\label{5-concrete-complete-gram-matrices-and-an-obstruction-to-pairwise-indices}}
+
+The script \texttt{check\_chain.py} saves every retained feature, every entry of the finite matrix, exact rational geometry and all separated mode lists in \texttt{chain\_checks.json}. It uses only the Python standard library. Its floating eigenvalues are diagnostics, not interval certificates.
+
+For (16), centered offsets \((b_1,b_2,b_3)=(0,1/4,0)\), \(e=21/4\) and cutoffs \((2,1,2)\), the weaker positive-Gram version already has six features: two per terminal, and the symmetric/antisymmetric first middle features. Its observed index is one. This particular index is also established analytically: the codimension-one proof above gives an upper bound one for the capped form; the domain contains the rectangle \((0,1)\times(1/4,3/4)\), whose first eigenvalue \(5\pi^2\) is strictly below \((21/4)\pi^2\), so the true count, exact interface index and this finite comparison index are all exactly one. The equality is not inferred from floating signs.
+
+The asymmetric offsets \((0,1/8,3/8)\) have overlap lengths \(1/2\) and \(1/4\); the same complete matrix reports zero comparison index at \(e=21/4\). This stronger numerical conclusion at \(21/4\) is uncertified. A third case uses two overlap lengths \(1/100\). Further complete cases at \(e=9,10\) include the separated middle eigenvalue. At these energies the signed rule retains eight features, including the positive symmetric middle correction; the weaker positive-only cap discards that correction and has seven features. Both full matrices and their numerical margins are preserved in the output. Four additional diagnostic cases check the opposite-pole family against the proved uniform bounds in Section 3.
+
+\hypertarget{51-certified-asymmetric-example-at-qqmath00346qq}{%
+\paragraph{5.1. Certified asymmetric example at \(E=9\pi^2\)}\label{51-certified-asymmetric-example-at-qqmath00346qq}}
+
+Keep (16), offsets \((0,1/8,3/8)\), and cutoffs \((M_1,M_2,M_3)=(3,1,3)\). The complete eight features, in order, are the first three terminal modes on the left, the symmetric and antisymmetric first middle modes, and the first three terminal modes on the right. Their correction signature is
+
+\[
+J=\operatorname{diag}(-1,-1,-1,+1,-1,-1,-1,-1).
+\]
+
+The normalizations and every overlap integral are exactly those of (2), (7) and (10). In particular, the middle feature coefficients on its two faces are \((1,1)/\sqrt2\) and \((1,-1)/\sqrt2\); both couple to the terminal features over their actual, unequal overlap intervals. There is no replacement by separate face calculations. The first, second and third terminal modes include the threshold mode \(m=3\), whose diagonal is \(1/\ell=4\), as prescribed by (4).
+
+The separate \href{2026-09-11-endpoint-continuation/interface-tools/signed_certificate.json}{exact certificate}, produced by \href{2026-09-11-endpoint-continuation/interface-tools/certify_signed_example.py}{the interval checker}, encloses all entries of the full \(G\) and \(J+G\) in rational intervals. Symmetric interval elimination gives eight strictly signed pivots
+
+\[
+(-,-,-,+,-,-,-,-),
+\]
+
+so \(J+G\) has inertia \((n_+,n_-,n_0)=(1,7,0)\). The exact rational pivot endpoints are stored in the certificate; decimal midpoint displays are not used to decide signs. Equation (11) therefore gives
+
+\[
+0\le n_-(\mathcal D_{9\pi^2})
+\le n_+(J+G)-n_+(J)=1-1=0.
+\]
+
+The first terminal eigenvalue is \(17\pi^2\), and the middle has exactly one eigenvalue below \(9\pi^2\), namely \(8\pi^2\), with its next eigenvalue at \(20\pi^2\). Thus (6) yields the certified continuum conclusion
+
+\[
+\boxed{N_{<,\Omega}(9\pi^2)=1.}
+\]
+
+This conclusion combines the exact arithmetic certificate with the analytic trace, tail and variational arguments of Sections 1--2. The Python checker does not formalize those arguments. The old positive-only cap's reported upper index one at the same parameters remains a floating diagnostic; the rigorous old-rule failure in this report is the distinct uniform family of Section 3.
+
+The arithmetic proof uses outward rounding to 220-bit dyadic intervals after every operation. Machin's identity encloses \(\pi\) using alternating arctangent series with 64 and 24 terms. Integer square roots give rational square-root bounds. Sine and cosine use their Taylor polynomials through degree 159 with remainder at most \(\max|x|^{160}/160!\). The positive exponential uses terms through degree 100 and the upper tail
+
+\[
+\frac{x_{\max}^{101}}{101!}\frac1{1-x_{\max}/102},
+\qquad 0\le x\le x_{\max}<10.
+\]
+
+All denominators are checked to exclude zero; all correction signs and all elimination pivot signs are decided using integer or rational comparisons. A failed enclosure would stop the checker. The interval calculation works in units where DtN coefficients are divided by \(\pi\); that factor cancels between the feature weights and \(P^{-1}\) in \(G\). Every bound and formula is explicit in the short standard-library script. No floating eigensolver participates in this certificate.
+
+\hypertarget{52-exact-obstruction-to-pairwise-index-addition}{%
+\paragraph{5.2. Exact obstruction to pairwise index addition}\label{52-exact-obstruction-to-pairwise-index-addition}}
+
+To see why one cannot replace these blocks by pairwise index data, join \(N\) unit squares into \((0,N)\times(0,1)\) and take \(E=29\pi^2/25\). Every isolated square and every adjacent two-square rectangle has zero strict count. The individual joining form with its other face closed is positive. Nevertheless, with \(p=2\pi/5\), the full first-channel interface matrix is
+
+\[
+T_{N-1}=p\begin{pmatrix}
+2\cot p&-\csc p&&\\
+-\csc p&2\cot p&-\csc p&\\
+&\ddots&\ddots&\ddots
+\end{pmatrix},
+\]
+
+whose eigenvalues are \(2p(\cos p-\cos(j\pi/N))/\sin p\), \(1\le j<N\). All higher channels are positive. Therefore
+
+\[
+N_{<,\Omega}(E)=n_-(T_{N-1})=
+\left\lceil\frac{2N}5\right\rceil-1.
+\tag{25}
+\]
+
+For \(N=3\), one negative direction occurs despite both pairwise tests being positive; \(2\cos(2\pi/5)=(\sqrt5-1)/2<1\). The discrepancy grows linearly with \(N\). If \(5\mid N\), the zero direction at the test energy is excluded by the strict convention. This refutes summing isolated pairwise negative indices or inferring positivity after attachment from those tests. It does not refute Pólya: the rectangle's area budget easily pays the actual count.
+
+\hypertarget{6-current-primary-sources-useful-framework-exact-scope-limitations}{%
+\subsubsection{6. Current primary sources: useful framework, exact scope limitations}\label{6-current-primary-sources-useful-framework-exact-scope-limitations}}
+
+\href{https://ems.press/content/serial-article-files/52264}{Berkolaiko, Cox, Latushkin and Sukhtaiev, \emph{The Duistermaat index and eigenvalue interlacing for self-adjoint extensions of a symmetric operator}, J. Spectr. Theory 16 (2026), 1--49, DOI 10.4171/JST/590}, Theorems 1.1--1.3 and 3.5, provide sharp spectral-shift identities and finite-frame formulas. Their spectral theorem assumes finite equal defect numbers. Their regularized frame slope \(Y(X+\varepsilon Y)^{-1}\) avoids an individual Dirichlet chart singularity; the triple index can be evaluated from three finite Hermitian inertias. This is a possible computational representation for finite models after a justified reduction. The full planar interface has infinitely many channels, so that theorem does not remove (7)--(9) or prove an area bound. No Loewner comparison is asserted to survive a Robin chart change automatically. The stated results and hypotheses were checked in the primary published text.
+
+\href{https://arxiv.org/pdf/1506.07431}{Cox, Jones and Marzuola, \emph{Manifold decompositions and indices of Schrödinger operators}, arXiv:1506.07431}, Section 2 and Theorems 1--3, relate gluing, Maslov and DtN indices. Their setup expressly requires the separating hypersurface to avoid the outer boundary. The present polygon interfaces meet that boundary, so their theorem is not cited as a direct justification of (6). Their nonpositive index notation also includes kernels. We instead use the explicit Fourier trace-domain and variational decomposition above. This source supports the broader symplectic viewpoint, not an unproved polygonal endpoint or quantitative Pólya bound.
+
+The new finite inequality (11) is proved here by two square completions. The three-rectangle bounds and opposite-pole estimates are derived directly, without a new external spectral theorem. These primary-source checks distinguish a potentially useful representation from a missing quantitative estimate.
+
+\hypertarget{handoff-1}{%
+\subsubsection{Handoff}\label{handoff-1}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{New tools/results:} signed full-low-block interface bound (11); explicit uniform repair (12)--(15) of the old opposite-pole failure at cutoff one; finite-window three-rectangle Pólya theorem (17); the certified asymmetric strict count in Section 5.1; rank-sized failure of pairwise index addition (25).
+\item
+  \textbf{First unresolved step toward \(4\pi\):} prove that the signed finite index plus all separated counts pays \(AE/(4\pi)\) for a class exhausting arbitrary domains, or prove a uniform approximation/budget theorem that permits that conclusion. The present chain theorem alone does not handle arbitrary side lengths, energies, junction graphs or holes.
+\item
+  \textbf{Novelty boundary:} these are new derivations within this investigation; no claim of mathematical priority. Signed Schur inertia is standard algebra. The combination is useful because it preserves positive pole cancellation discarded by the old cap.
+\item
+  \textbf{Files and verification:} new outputs only in this directory. \protect\hyperlink{f-interface-tools-readme-md}{The reproduction guide} separates analytic proofs, floating diagnostics (\texttt{check\_chain.py}, \texttt{chain\_checks.json}) and the exact rational interval certificate (\texttt{certify\_signed\_example.py}, \texttt{signed\_certificate.json}). An independent mathematical audit checked Sections 1--3; the root investigation separately checked the complete report, including Section 4, and the complete interval checker. No gap was found in these audits; agreement between audits is not a formal proof certificate. No original file changed, no Lean installation or claimed formal proof.
+\item
+  \textbf{Next decisive test:} use the signed rule on three rectangles near simultaneous but unequal piece poles, keeping the entire resonant low block. Compare its certified finite index against the area deficit before increasing nonresonant tail cutoffs. A remaining failure would identify genuine tail loss rather than the already repaired discarded-positive-pole mechanism.
+\end{itemize}
+
+Local dependencies read in full during the preceding investigation and used here are \href{2026-09-08-two-rectangle-gluing.tex}{the complete two-rectangle proof}, especially §§4,6,10, \href{../general-routes/2026-09-11-note-25-stepped-domains-and-interface-obstruction.tex}{Note 25}, and \href{../overview/failed-approaches.tex}{the failure register}, entries F-RECT-02--04. The present calculations retain the same strict-count and outward-DtN conventions.
+
+\protect\hypertarget{f-mean-deficit-density-localization-md}{}{}
+
+
+\hypertarget{a-proved-bridge-from-density-defect-to-disjoint-functions}{%
+\subsection{A proved bridge from density defect to disjoint functions}\label{a-proved-bridge-from-density-defect-to-disjoint-functions}}
+
+This addendum closes the arbitrary-vertex-measure normalization issue identified during the first draft of \texttt{RESULT.md}. The pendant-vertex construction was proposed by the parent investigation and checked here in full. The finite matrix theorem below is proved, using the published planar graph localization input. The resulting continuum mean-flat theorem is conditional on one precisely stated low-cut grid estimate; that estimate remains unproved.
+
+\hypertarget{1-arbitrary-positive-vertex-measure-without-self-loops}{%
+\subsubsection{1. Arbitrary positive vertex measure, without self-loops}\label{1-arbitrary-positive-vertex-measure-without-self-loops}}
+
+Let a finite planar graph have positive conductances \(w_{xy}\) on its edges and an arbitrary vertex measure \(\mu_x>0\). Isolated vertices are permitted. Define
+
+\[
+Q_w(f)=\sum_{\{x,y\}}w_{xy}(f_x-f_y)^2,
+\qquad M_\mu(f)=\sum_x\mu_x f_x^2,
+\]
+
+and let \(\nu_k\) be its \(k\)-th variational eigenvalue, counting zeros. There is a universal \(K\ge1\) such that, for \(0<\eta<1\), at least \(\lceil(1-\eta)k\rceil\) nonzero disjoint nonnegative functions satisfy
+
+\[
+Q_w(f_i)/M_\mu(f_i)\le K\eta^{-4}\nu_k.
+\tag{A1}
+\]
+
+\textbf{Proof from the degree-measure theorem.} To every vertex \(x\) attach a new leaf \(x'\) by an edge of conductance \(T\mu_x\), where \(T>0\). This is a finite planar graph without loops. If \(d_x=\sum_{y\sim x}w_{xy}\), the new degrees are
+
+\[
+d_T(x)=d_x+T\mu_x,\qquad d_T(x')=T\mu_x.
+\]
+
+The extended quadratic form and degree mass are
+
+\[
+Q_T(g)=Q_w(g|_V)+T\sum_x\mu_x(g_x-g_{x'})^2,
+\] \[
+D_T(g)=\sum_x(d_x+T\mu_x)g_x^2+T\sum_x\mu_x g_{x'}^2.
+\tag{A2}
+\]
+
+Lift the first \(k\) original variational eigenvectors by setting \(g_{x'}=g_x=f_x\). On their entire span, \(Q_T(g)=Q_w(f)\) and \(D_T(g)\ge2T M_\mu(f)\). Thus the augmented normalized-Laplacian eigenvalue satisfies
+
+\[
+\lambda_k(T)\le\nu_k/(2T).
+\]
+
+Apply Lee--Oveis Gharan--Trevisan's degree-measure planar theorem {[}1{]} to obtain exactly \(q=\lceil(1-\eta)k\rceil\) nonnegative, disjoint outputs. Normalize each so that \(D_T(g_i)/(2T)=1\). Their energies satisfy
+
+\[
+Q_T(g_i)\le K\eta^{-4}\nu_k.
+\tag{A3}
+\]
+
+Let \(T\to\infty\) along a sequence. Equation (A2) bounds every coordinate because \(\mu_x>0\). In this fixed finite-dimensional space, pass to a common convergent subsequence for all \(q\) functions. The pendant part of (A3) forces \(g_x-g_{x'}\to0\). The normalized mass identity becomes
+
+\[
+1=\lim\left[\frac1{2T}\sum_xd_x g_x^2+
+ \frac12\sum_x\mu_x(g_x^2+g_{x'}^2)\right]
+=\sum_x\mu_x f_x^2.
+\]
+
+In particular every limit is nonzero. Their nonnegativity and disjointness persist at every original vertex. Finally \(Q_w(f_i)\le\liminf Q_T(g_i)\), proving (A1). Each originally isolated vertex acquired a positive-degree pendant edge, so no undefined normalized zero-degree operator was used. No uniform bound in \(T\), \(\mu\) or the original vertex number is needed beyond the displayed estimates. ∎
+
+\hypertarget{2-finite-spectral-density-localization}{%
+\subsubsection{2. Finite spectral-density localization}\label{2-finite-spectral-density-localization}}
+
+Let \(H\ge0\) be a real symmetric matrix whose off-diagonal entries are nonpositive and whose nonzero off-diagonal graph is planar. Choose an orthonormal family of its first \(m\) eigenvectors, with \(\lambda_j\le E\). Let \(P\) be their projection, \(\phi_x=\sqrt{P_{xx}}\), and
+
+\[
+J=\operatorname{Tr}(HP)-\langle\phi,H\phi\rangle.
+\]
+
+On every graph component with a selected mode, \(\phi_x>0\). To see this, its positive simple ground vector belongs to the selected subspace if its ground is strictly below the selected cutoff \(\lambda_m\). If its ground equals \(\lambda_m\), every selected restriction to that component is a multiple of its positive ground vector; at least one coefficient is nonzero on an active component. This includes partial selection inside the global cutoff eigenspace, even when the individual component ground vector is not itself in the selected span. Components with identically zero selected restrictions can be removed. These are whole graph components, so the removal loses no graph edges or selected norm.
+
+Put \(w_{xy}=-H_{xy}>0\) on edges, \(\mu_x=\phi_x^2\), \(\widetilde w_{xy}=w_{xy}\phi_x\phi_y\), and
+
+\[
+W_x=(H\phi)_x/\phi_x.
+\]
+
+The row eigenvector equations and \(P_{xy}\le\phi_x\phi_y\) give
+
+\[
+W_x\mu_x
+=H_{xx}\mu_x-\sum_yw_{xy}\phi_x\phi_y
+\le H_{xx}\mu_x-\sum_yw_{xy}P_{xy}
+=\sum_j\lambda_j u_j(x)^2\le E\mu_x.
+\tag{A4}
+\]
+
+Direct expansion gives the exact variable-potential transform
+
+\[
+\langle\phi f,H(\phi f)\rangle
+=Q_{\widetilde w}(f)+\sum_xW_x\mu_x f_x^2
+\le Q_{\widetilde w}(f)+E M_\mu(f).
+\tag{A5}
+\]
+
+The functions \(v_j=u_j/\phi\) are orthonormal for \(M_\mu\). Their total transformed energy is
+
+\[
+\sum_{j\le m}Q_{\widetilde w}(v_j)
+=2\sum_{\{x,y\}}w_{xy}(\phi_x\phi_y-P_{xy})=J.
+\tag{A6}
+\]
+
+Let \(\nu_1\le\nu_2\le\cdots\) be the eigenvalues of \(Q_{\widetilde w}\) with vertex mass \(\mu\). Ky Fan's variational principle and (A6) give \(\sum_{j\le m}\nu_j\le J\). For \(\ell=\lceil(1-\eta)m\rceil\), positivity and ordering imply
+
+\[
+(m-\ell+1)\nu_\ell\le\sum_{j\le m}\nu_j\le J,
+\qquad \nu_\ell\le J/(\eta m).
+\]
+
+Apply (A1) at rank \(\ell\), with the same \(\eta\), and multiply its outputs by \(\phi\). Equation (A5) proves the following unconditional finite-matrix theorem:
+
+\[
+\boxed{
+q\ge\lceil(1-\eta)^2m\rceil,\qquad
+R_H(z_i)\le E+K\eta^{-5}\frac Jm,
+}
+\tag{A7}
+\]
+
+where the \(z_i\) are nonzero, nonnegative and disjointly supported. There is no constant-diagonal restriction in (A7). The theorem uses the actual vertex measure rather than replacing it by the transformed weighted degree.
+
+\hypertarget{3-the-one-remaining-quantitative-hypothesis-for-the-continuum-route}{%
+\subsubsection{3. The one remaining quantitative hypothesis for the continuum route}\label{3-the-one-remaining-quantitative-hypothesis-for-the-continuum-route}}
+
+For the exact grids \(H_h=h^{-2}(4I-\operatorname{Adj}_{S_h})\) in the preceding localization module, set \(E_h=\lambda_m(H_h)\), let \(P_h\) project onto any first \(m\) orthonormal eigenvectors, and put
+
+\[
+\tau_h=mE_h-\operatorname{Tr}(H_hP_h),\qquad
+J_h=\operatorname{Tr}(H_hP_h)-\langle\sqrt{\operatorname{diag}P_h},
+ H_h\sqrt{\operatorname{diag}P_h}\rangle.
+\]
+
+The following is the remaining \textbf{unproved} hypothesis:
+
+\[
+\boxed{J_h\le C\sqrt{mE_h\tau_h}}
+\tag{G}
+\]
+
+with \(C\) independent of the domain, mesh, rank and choice within a threshold multiplicity. An appropriate bound valid along the approximating grids would suffice; asserting it for all such grids is a clean sufficient target. The restricted theorem in \texttt{RESULT.md} does not establish (G), because its cutoff equals the matrix diagonal.
+
+\textbf{Conditional consequence.} If (G) holds, (A7) supplies \(\lceil(1-\eta)^2m\rceil\) disjoint discrete functions with quotients at most
+
+\[
+E_h\left(1+KC\eta^{-5}\sqrt{\delta_h}\right),
+\qquad\delta_h=\tau_h/(mE_h).
+\]
+
+Fix the continuum domain and rank before taking \(h\downarrow0\). The already established grid eigenvalue convergence gives \(E_h\to E=\lambda_m(\Omega)\) and \(\delta_h\to\delta\). Normalize in the grid mass \(h^2\sum_xu_x^2\); this rescaling does not change any quotient. The interpolation energy identity and lumped-mass estimate in the complete existing module give bounded \(H_0^1\) interpolants, simultaneous weak \(H_0^1\) and strong \(L^2\) limits, unit limiting masses, and pairwise zero limiting products. Its argument uses fixed output rank and therefore requires no convergence rate uniform in \(m\) or \(\Omega\).
+
+Thus the same count holds in \(H_0^1(\Omega)\), with
+
+\[
+R(v_i)\le E\left(1+KC\eta^{-5}\sqrt\delta\right).
+\tag{A8}
+\]
+
+For \(z=(KC)^{1/6}\delta^{1/12}<1\), choose \(\eta=z\). Then the count is at least \(\lceil(1-z)^2m\rceil\), the quotient is at most \((1+z)E\), and functional Faber--Krahn yields
+
+\[
+\frac{|\Omega|E}{4\pi m}
+\ge\frac{j_{0,1}^2}{4}\frac{(1-z)^2}{1+z}.
+\tag{A9}
+\]
+
+The zero-deficit case follows by taking \(\eta\downarrow0\). This would prove the uniform mean-flat limit and a corresponding neighborhood of Pólya. It would still not cover all intermediate spectral profiles.
+
+\hypertarget{source-and-verification-boundary}{%
+\subsubsection{Source and verification boundary}\label{source-and-verification-boundary}}
+
+{[}1{]} J. R. Lee, S. Oveis Gharan and L. Trevisan, \emph{Multi-way spectral partitioning and higher-order Cheeger inequalities}, \href{https://arxiv.org/pdf/1111.1055}{arXiv:1111.1055v6}, Theorem 3.7, equation (17), with Section 2.1's degree convention. This published theorem is the only external graph-localization input to (A1). Its full normalization and relevant proof were checked. Pendant attachment preserves planar support, and its \(T\to\infty\) argument above supplies the arbitrary-measure extension rather than assuming that extension.
+
+The continuum approximation uses \href{2026-09-10-creative-endpoint.tex\#f-planar-disjointization-md}{the complete existing localization module}, Sections 3--5, already read and audited. No Lean proof, numerical certification or proof of (G) is claimed.
+
+\protect\hypertarget{f-mean-deficit-result-md}{}{}
+
+
+\hypertarget{mean-deficit-through-spectral-density-sparse-graphs-and-positive-semigroups}{%
+\subsection{Mean deficit through spectral density, sparse graphs and positive semigroups}\label{mean-deficit-through-spectral-density-sparse-graphs-and-positive-semigroups}}
+
+\textbf{11 September 2026.} This continuation proves a square-root estimate for a precise class of finite planar matrices, derives an exact density transform on arbitrary bounded open planar domains, and proves a mean-flat localization theorem under a bounded component-occupancy hypothesis. It does not prove the unrestricted mean-flat lemma or Pólya. The new matrix theorem identifies a plausible quantitative target and the exact assumption preventing its direct application to fine Dirichlet grids.
+
+The preceding \href{2026-09-10-creative-endpoint.tex\#f-planar-disjointization-md}{complete localization module} was reread in full. Its existing conclusion is controlled by \(E-\lambda_1\), not by the mean deficit. The calculations below retain information that its single-ground-state transform discards. No literature-priority claim is made.
+
+\hypertarget{1-a-proved-square-root-theorem-at-the-matrix-diagonal}{%
+\subsubsection{1. A proved square-root theorem at the matrix diagonal}\label{1-a-proved-square-root-theorem-at-the-matrix-diagonal}}
+
+Let \(H=E I-A\) be a real symmetric \(N\times N\) positive semidefinite matrix, where \(E>0\), \(A_{xx}=0\), \(A_{xy}\ge0\), and the simple graph of its nonzero off-diagonal entries is planar. Thus \textbf{the cutoff equals every diagonal entry of \(H\)}. Let
+
+\[
+P=\mathbf1_{(-\infty,E]}(H)=\mathbf1_{[0,\infty)}(A),\quad
+m=\operatorname{rank}P,\quad \rho_x=P_{xx},\quad\phi_x=\sqrt{\rho_x},
+\] \[
+S=\operatorname{Tr}(HP),\qquad
+\tau=mE-S=\operatorname{Tr}(A_+),\qquad
+J=S-\langle\phi,H\phi\rangle.
+\tag{1}
+\]
+
+\textbf{Theorem 1.} With all threshold multiplicities included,
+
+\[
+0\le J,\qquad (J+\tau)^2\le72mE\tau,
+\qquad \frac{J}{mE}\le6\sqrt2\sqrt{\frac{\tau}{mE}}.
+\tag{2}
+\]
+
+\textbf{Proof.} Because \(P\) is an orthogonal projection, \(0\le\rho_x\le1\), \(\sum_x\rho_x=m\), and \(|P_{xy}|\le\sqrt{\rho_x\rho_y}\). Expanding diagonal and off-diagonal contributions gives
+
+\[
+J=2\sum_{\{x,y\}}A_{xy}
+ \bigl(\sqrt{\rho_x\rho_y}-P_{xy}\bigr)\ge0.
+\tag{3}
+\]
+
+Moreover,
+
+\[
+J+\tau=\langle\phi,A\phi\rangle
+ \le \sum_{x,y}A_{xy}.
+\tag{4}
+\]
+
+The sum is over ordered entries. If the graph has \(M\) unoriented edges, Cauchy--Schwarz yields
+
+\[
+\left(\sum_{x,y}A_{xy}\right)^2
+ \le 2M\sum_{x,y}A_{xy}^2=2M\operatorname{Tr}(A^2).
+\tag{5}
+\]
+
+Every eigenvalue \(\alpha\) of \(A\) lies in \([-E,E]\). Indeed \(H\ge0\) implies \(\lambda_{\max}(A)\le E\); entrywise nonnegativity gives \(|\langle v,Av\rangle|\le\langle |v|,A|v|\rangle\le E\|v\|^2\), proving the other side without an irreducibility assumption. Since \(\operatorname{Tr}A=0\), the sum of the positive eigenvalues and the sum of the absolute negative eigenvalues both equal \(\tau\). Consequently
+
+\[
+\operatorname{Tr}(A^2)\le E\operatorname{Tr}|A|=2E\tau.
+\tag{6}
+\]
+
+A planar simple graph has at most \(3N\) edges and an independent set of size at least \(N/6\). For completeness, every nonempty planar subgraph has a vertex of degree at most five, by the elementary planar edge bound (graphs with one or two vertices are immediate). Induction gives a proper six-coloring, whose largest class is independent. The coordinate subspace supported on that independent set has identically zero quadratic form for \(A\). By min--max, \(A\) has at least that many nonnegative eigenvalues; hence \(N\le6m\). Combining (4)--(6),
+
+\[
+(J+\tau)^2\le4ME\tau\le12NE\tau\le72mE\tau.
+\]
+
+This proves the theorem, including \(\tau=0\). The trivial empty-matrix case can be omitted; for \(N\ge1\), \(m\ge1\). ∎
+
+More generally, the same proof works whenever the support graph has \(M\le aN\) and an independent set of size at least \(N/b\), giving \((J+\tau)^2\le4abmE\tau\). Sparsity and independence are the exact graph inputs; the proof does not assume unweighted edges.
+
+\hypertarget{why-this-theorem-does-not-yet-apply-to-a-dirichlet-grid}{%
+\paragraph{Why this theorem does not yet apply to a Dirichlet grid}\label{why-this-theorem-does-not-yet-apply-to-a-dirichlet-grid}}
+
+The exact grid model in the existing localization proof is
+
+\[
+H_h=h^{-2}(4I-\operatorname{Adj}),
+\]
+
+while a physical threshold \(E\) stays finite as \(h\downarrow0\). Its diagonal is \(4/h^2\), much larger than \(E\). The shifted matrix \(EI-H_h\) has \textbf{negative diagonal}. It does not satisfy Theorem 1: its trace is not zero, its negative eigenvalues need not have magnitude at most \(E\), and the independent coordinate subspace has negative shifted form rather than zero form. Thus both (6) and \(N\le6m\) fail as available arguments. Applying the theorem at \(4/h^2\) studies a different cut and cannot be called an approximation to the desired physical threshold.
+
+The substantive unresolved matrix target is (2), with a universal constant, for the low-energy spectral projection of the fine Dirichlet grids despite this diagonal mismatch. A quantitative replacement of (5)--(6) would have to retain the small angular differences in (3), rather than discard them through (4).
+
+\hypertarget{2-exact-tests-square-root-scaling-and-the-necessity-of-graph-geometry}{%
+\subsubsection{2. Exact tests: square-root scaling and the necessity of graph geometry}\label{2-exact-tests-square-root-scaling-and-the-necessity-of-graph-geometry}}
+
+Consider the normalized Laplacian \(H=I-A\) of the complete bipartite graph \(K_{r,s}\), where \(r,s\ge1\), with off-diagonal adjacency entries \(1/\sqrt{rs}\). Its spectrum is
+
+\[
+0,\quad 1\ \text{with multiplicity }r+s-2,\quad2.
+\]
+
+At \(E=1\), \(m=r+s-1\), the projection excludes only the eigenvector \(g\) of eigenvalue two, whose entries are \(1/\sqrt{2r}\) on one side and \(-1/\sqrt{2s}\) on the other. Thus \(P=I-gg^T\), \(\rho=1-1/(2r)\) and \(1-1/(2s)\) on the two parts. Direct expansion gives
+
+\[
+\tau=1,\qquad \delta=\frac1m,\qquad
+\langle\phi,H\phi\rangle
+=m-\sqrt{(2r-1)(2s-1)},
+\] \[
+\boxed{J=\sqrt{(2r-1)(2s-1)}-1.}
+\tag{7}
+\]
+
+For the \textbf{planar} family \(K_{2,n}\),
+
+\[
+J=\sqrt{6n-3}-1,\qquad
+\frac{J}{mE}\sim\sqrt6\sqrt\delta.
+\tag{8}
+\]
+
+Therefore no bound \(J\le C mE\delta\) can hold even for normalized planar graph Laplacians. More generally, an estimate \(J/(mE)\le C\delta^\alpha\) in that class requires \(\alpha\le1/2\). Theorem 1 attains the correct exponent in its exact scope.
+
+For the balanced \textbf{nonplanar} family \(K_{n,n}\),
+
+\[
+\delta=\frac1{2n-1}\longrightarrow0,
+\qquad \frac{J}{mE}=\frac{2n-2}{2n-1}\longrightarrow1.
+\tag{9}
+\]
+
+Thus positivity of the semigroup, locality on a graph, bipartiteness and bounded chromatic number do not force the density defect to vanish. This is a counterexample to that proposed implication, \textbf{not} to the continuum mean-flat localization lemma. In fact the individual coordinate functions on these graphs already have quotient one and disjoint supports. Small \(J\) is a potentially useful sufficient condition, not a necessary condition for all possible localization constructions.
+
+A second exact planar test is the killed star \(H=(1-a)I+aL_{K_{1,n}}\), \(0<a<1\). It has positive killing, eigenvalues \(1-a,1^{(n-1)},1+an\), and at \(m=n,E=1\),
+
+\[
+\delta=\frac an,\qquad
+J=\frac{2a}{n+1}\left(\sqrt{n(n^2+n-1)}-n\right)
+\sim2a\sqrt n.
+\tag{10}
+\]
+
+Here \(\rho\) equals \(1/(n+1)\) at the center and \(1-1/[n(n+1)]\) at each leaf. The same square-root obstruction therefore occurs on a tree; it is not caused by cycles. None of these finite graph models has been asserted to be an exact or validated continuum domain realization.
+
+\hypertarget{3-the-mixed-state-ground-state-transform-in-the-actual-domain-class}{%
+\subsubsection{3. The mixed-state ground-state transform in the actual domain class}\label{3-the-mixed-state-ground-state-transform-in-the-actual-domain-class}}
+
+Let \(\Omega\) be any nonempty bounded open planar set. Take a real orthonormal basis \(u_1,\ldots,u_m\) for the full Dirichlet spectral subspace at energy at most \(E\), with eigenvalues \(\lambda_j\). Write
+
+\[
+\rho=\sum_{j\le m}u_j^2,\quad\phi=\sqrt\rho,\quad
+D=\sum_{j\le m}(E-\lambda_j)u_j^2,\quad
+J(x)=\sum_j|\nabla u_j|^2-|\nabla\phi|^2.
+\tag{11}
+\]
+
+These objects are invariant under a change of eigenbasis within eigenspaces. The map taking a vector to its Euclidean norm is Lipschitz and vanishes at zero, so Sobolev composition and smooth-core approximation give \(\phi\in H_0^1(\Omega)\). The pointwise Cauchy--Schwarz inequality gives \(J(x)\ge0\). This is the elementary finite-family form of the Hoffmann--Ostenhof density-gradient inequality; a primary proof is recorded in {[}1, Lemma 2{]}. The inequality is used here with its proof, rather than as an unexamined sharp estimate.
+
+On every component carrying the spectral subspace, the positive ground state is included. Thus \(\rho>0\) in that component, and interior elliptic regularity makes \(\phi\) smooth there. Components carrying no selected modes have \(\rho=0\) and contribute nothing. On the positive set define \(v_j=u_j/\phi\). Then
+
+\[
+\sum_jv_j^2=1,\qquad
+J(x)=\rho\sum_j|\nabla v_j|^2,
+\] \[
+\boxed{\frac{-\Delta\phi}{\phi}
+=E-\frac{D+J(x)}{\rho}.}
+\tag{12}
+\]
+
+To check the sign, expand \(\sum_j u_j\Delta u_j=\phi\Delta\phi-J(x)\) and substitute \(-\Delta u_j=\lambda_j u_j\). Equivalently, \(-\phi\Delta\phi=\sum_j\lambda_j u_j^2-J(x)\).
+
+For every smooth compactly supported \(\chi\) in the active open set, integration by parts now gives the exact identity
+
+\[
+\boxed{
+q(\chi\phi)-E\|\chi\phi\|_2^2
+=\int\rho|\nabla\chi|^2-\int(D+J(x))\chi^2.
+}
+\tag{13}
+\]
+
+There is no boundary regularity assumption in this identity; its cutoff is interior, so the integration by parts is classical there. The natural extension to bounded Sobolev cutoffs can be obtained by form approximation when the displayed integrals converge. No such extension is needed for the stated identity.
+
+The exact total budgets are
+
+\[
+\int D=mE\delta,\qquad
+\int J=S-q(\phi),\qquad
+\int\rho=m,\quad S=mE(1-\delta).
+\tag{14}
+\]
+
+The negative \(J(x)\) term in (13) is potentially useful: a localization theorem that preserves its cancellation could be stronger than one that merely bounds \(\int J\). Simply discarding it, or identifying it with \(D\), is unjustified. The graph tests above show why a linear bound in \(\delta\) cannot be imported from a general positivity argument.
+
+\hypertarget{a-proved-finite-density-bridge-and-one-remaining-quantitative-hypothesis}{%
+\paragraph{A proved finite density bridge and one remaining quantitative hypothesis}\label{a-proved-finite-density-bridge-and-one-remaining-quantitative-hypothesis}}
+
+The full proof in \protect\hyperlink{f-mean-deficit-density-localization-md}{DENSITY\_LOCALIZATION.md} closes the vertex-measure issue without identifying vertex mass with degree. Attach a leaf of conductance \(T\mu_x\) to every vertex, apply the published degree-measure planar theorem {[}2{]}, and take \(T\to\infty\). This yields the same localization estimate for arbitrary positive vertex measure \(\mu\), with every normalization and support limit checked in the addendum.
+
+For any positive semidefinite planar matrix with nonpositive off-diagonal entries, the mixed-state transform has vertex mass \(\phi_x^2\), variable potential at most \(E\), and an orthonormal transformed spectral family whose total weighted gradient energy is exactly \(J\). Ky Fan's principle followed by the proved arbitrary-mass localization gives
+
+\[
+\boxed{q\ge\lceil(1-\eta)^2m\rceil,\qquad
+R_H(z_i)\le E+K\eta^{-5}\frac Jm.}
+\tag{15}
+\]
+
+This finite-matrix statement has no constant-diagonal restriction and permits partial threshold multiplicities. The active-component positivity argument and all cross terms are included in the addendum.
+
+The \textbf{sole new quantitative hypothesis} in this route is now \(J_h\le C\sqrt{mE_h\tau_h}\) on the initial physical-energy cuts of the exact fine Dirichlet grids. Theorem 1 does not prove that bound at those cuts. If it were established uniformly, the existing fixed-rank interpolation and compactness argument would give roughly \(m\) disjoint continuum functions with quotient \((1+O(\delta^{1/12}))E\), as proved conditionally in the addendum. This would settle a mean-flat neighborhood, not every intermediate spectral profile.
+
+\hypertarget{4-a-proved-mean-flat-theorem-with-controlled-component-occupancy}{%
+\subsubsection{4. A proved mean-flat theorem with controlled component occupancy}\label{4-a-proved-mean-flat-theorem-with-controlled-component-occupancy}}
+
+Here is an unconditional consequence of the existing strong-flat localization theorem that genuinely allows a very low global ground state. Let each component contributing eigenvalues to the cut have at most \(R\) such eigenvalues, where \(R\ge1\). Put \(z=(R\delta)^{1/6}\), and suppose \(0<z<1\). If \(K\) is the universal constant in the existing theorem, there are at least
+
+\[
+q=\left\lceil(1-z)^2m\right\rceil
+\]
+
+nonnegative disjointly supported nonzero functions in \(H_0^1(\Omega)\) with
+
+\[
+R(v_i)\le (1+Kz)E.
+\tag{16}
+\]
+
+\textbf{Proof.} For a parameter \(0<\epsilon<1\), call a contributing component bad if its ground energy is below \((1-\epsilon)E\). Each bad component contributes more than \(\epsilon E\) to \(\sum_{j\le m}(E-\lambda_j)=mE\delta\). There are at most \(m\delta/\epsilon\) such components, so at most \(Rm\delta/\epsilon\) selected modes are lost by discarding them.
+
+On each remaining component its ground lies in \([(1-\epsilon)E,E]\). Apply the existing theorem with \(\eta=z\) to all its selected modes. Its quotient bound is at most \(E+Kz^{-4}\epsilon E\), and its output count is at least \((1-z)\) times its selected rank. Choose \(\epsilon=z^5\). Then \(R\delta/\epsilon=z\), the quotient is at most \((1+Kz)E\), and summing the integer counts gives at least \(\lceil(1-z)^2m\rceil\). Different components give disjoint supports. ∎
+
+At \(\delta=0\) the selected modes are component ground states and the exact flat conclusion follows directly. Functional Faber--Krahn applied to (16) gives
+
+\[
+\frac{|\Omega|E}{4\pi m}
+\ge\frac{j_{0,1}^2}{4}\frac{(1-z)^2}{1+Kz}.
+\tag{17}
+\]
+
+Consequently, whenever \(R\delta\to0\), the uniform lower limit of the area-energy ratio is at least \(j_{0,1}^2/4\). Equal disks attain this constant, so the lower limit is sharp over the stated class. This is not convergence of every admissible sequence: arbitrarily much inactive area can be added. The class includes one fixed large disk together with increasingly many equal small disks, even though its global ground-to-threshold ratio stays fixed far below one. It does not handle arbitrary connected domains: there \(R=m\), and the condition reintroduces rank dependence. The theorem is restricted, and cannot replace the proposed uniform mean-flat lemma.
+
+\hypertarget{5-a-separate-quantitative-semigroup-tool-and-its-precise-gap}{%
+\subsubsection{5. A separate quantitative semigroup tool and its precise gap}\label{5-a-separate-quantitative-semigroup-tool-and-its-precise-gap}}
+
+Let \(s=tE>0\), \(T_t=e^{t(E-H)}\), and cap its spectral values at one:
+
+\[
+C_t=\min(T_t,I),\qquad B_t=T_t-C_t=(T_t-I)_+.
+\]
+
+The original Dirichlet semigroup is positivity preserving; \(C_t\) is a self-adjoint positive semidefinite contraction, but is not thereby positivity preserving. The correction is finite rank and supported below \(E\). For \(d_j=1-\lambda_j/E\in[0,1]\), convexity on \([0,1]\) gives \(e^{sd_j}-1\le d_j(e^s-1)\). Therefore
+
+\[
+\boxed{\operatorname{Tr}B_t\le m\delta(e^s-1),\qquad
+\|B_t\|_{\mathrm{HS}}^2\le m\delta(e^s-1)^2.}
+\tag{18}
+\]
+
+The second estimate uses \(d_j^2\le d_j\). In particular \(s=\tfrac14\log(1/\delta)\) makes the correction small relative to rank in trace and Hilbert--Schmidt norms. These are exact estimates, with no discretization.
+
+An exactly positivity-preserving self-adjoint contraction has a fixed space closed under absolute values: if \(Tf=f\), then \(|f|\le T|f|\), and contraction of the norm forces equality. A finite-dimensional such fixed space is a sublattice and has a disjoint nonnegative basis. This motivates trying to turn (18) into a stable version of that statement.
+
+The missing implication is substantial. Relative Hilbert--Schmidt closeness to a positivity-preserving operator does not by itself control the high spectral tail, provide a positivity-preserving projection, or give energy bounds for an approximately disjoint basis. Powers of the capped operator do not inherit positivity for free. Equations (7)--(9) also show that semigroup positivity alone cannot establish small density defect. No abstract stability theorem sufficient to complete this route was verified in the literature search.
+
+\hypertarget{handoff-and-evidence}{%
+\subsubsection{Handoff and evidence}\label{handoff-and-evidence}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Proved here:} the restricted finite planar square-root theorem (2); exact graph formulas (7) and (10); actual-domain identities (12)--(14); arbitrary-positive-mass graph localization and the finite density bridge (15); the component-occupancy theorem (16)--(17), using the fully stated preceding localization theorem; and semigroup clipping estimates (18).
+\item
+  \textbf{Conditional:} the unrestricted continuum mean-flat consequence of the physical-cut grid square-root estimate. That estimate is open in this investigation; the arbitrary-measure normalization step has been proved in the addendum.
+\item
+  \textbf{Not proved:} uniform mean-flat localization, the full \(4\pi\) conjecture, or a Lean theorem containing those assertions. No assumptions on connectedness or regularity were inserted into the target.
+\item
+  \textbf{Numerical scope:} \texttt{check\_families.py} independently evaluates explicit matrices and the closed formulas at high decimal precision, retaining \texttt{checks.json}. It does not compute a continuum spectrum, establish interval bounds, or replace the analytic proofs.
+\item
+  \textbf{Next decisive test:} prove or refute a bound \(J_h\le C\sqrt{mE\tau_h}\) for the initial physical-energy cut of the exact fine Dirichlet grid. A counterexample must retain the grid, killing and cutoff normalization; a proof must repair the negative-diagonal failure identified after Theorem 1. This is sharper than an unspecified request for mean-flat localization.
+\end{itemize}
+
+\hypertarget{primary-sources}{%
+\subsubsection{Primary sources}\label{primary-sources}}
+
+{[}1{]} Phan Thành Nam, \emph{A Proof of the Lieb--Thirring Inequality via the Besicovitch Covering Lemma}, Acta Mathematica Vietnamica \textbf{48} (2023), 75--81, \href{https://link.springer.com/article/10.1007/s40306-022-00490-1}{primary published article}, Lemma 2 and its proof. It verifies the density-gradient inequality only; it does not supply the conjectured upper control of its defect.
+
+{[}2{]} J. R. Lee, S. Oveis Gharan and L. Trevisan, \emph{Multi-way spectral partitioning and higher-order Cheeger inequalities}, \href{https://arxiv.org/pdf/1111.1055}{primary preprint, arXiv:1111.1055v6}, Section 2.1 and Theorem 3.7, equation (17). The exact weighted-degree normalization and relevant proof were checked. The addendum supplies the arbitrary-measure extension by a separate pendant-vertex argument.
+
+\protect\hypertarget{f-mixed-profile-result-md}{}{}
+
+
+\hypertarget{the-quantitative-budget-a-new-tool-must-supply}{%
+\subsection{The quantitative budget a new tool must supply}\label{the-quantitative-budget-a-new-tool-must-supply}}
+
+\textbf{Status.} Exact algebraic refinement of the existing oscillator transport identity, conditional only on the analytic identities already proved in Notes 12 and 13. This note supplies a test for proposed improvements. It does not supply the missing geometric inequality or a new unrestricted eigenvalue coefficient. It is not a Lean formalization.
+
+Let \(\Omega\subset\mathbb R^2\) be nonempty, bounded and open, let \(A=|\Omega|\), and put \[
+E=\lambda_m(\Omega),\qquad r=\frac{\lambda_1+\cdots+\lambda_m}{mE},\qquad
+t=\frac{AE}{4\pi m}.
+\] Eigenvalues include multiplicity; the rank may cut a multiple eigenvalue. The desired conclusion is \(t\ge1\). The interval \(r\le1/2\) is already covered by Note 13. The unresolved interval is \(1/2<r\le1\).
+
+\hypertarget{an-exact-decomposition}{%
+\subsubsection{An exact decomposition}\label{an-exact-decomposition}}
+
+Use the notation of Note 12: \(T=M_z\) on the closed complex-gradient range, \(K=[T^*,T]\ge0\), and \(P=P_m\) the projection onto the first \(m\) normalized gradients. Its trace is \(\operatorname{Tr}K=A/\pi\). Normalize the crossing current to the probability measure \[
+p_{ab}=\frac{(\lambda_a-\lambda_b)|z_{ab}|^2}{2m},\quad b\le m<a,
+\qquad (x,y)=\left(\frac{\lambda_b}{E},\frac{\lambda_a}{E}\right).
+\] Terms with zero current can be omitted. The imported identities are \[
+0<x\le1\le y,\qquad \mathbb E(x+y)=4r,\qquad
+\operatorname{Tr}(PKP)=\frac{2m}{E}\mathbb E\left(\frac1x+\frac1y\right).
+\] Here \(\mathbb E\) denotes expectation with respect to \(p\), not the spectral cutoff. Set \(z=x+y\), and define three nonnegative quantities: \[
+\begin{aligned}
+B_{\rm tail}&=\frac{E}{4m}\operatorname{Tr}((I-P)K(I-P)),\\
+B_{\rm edge}&=\frac12\mathbb E\frac{(1-x)(y-1)(x+y)}{xy(x+y-1)},\\
+B_{\rm spread}&=\frac1{2(4r-1)^2}\mathbb E\frac{(x+y-4r)^2}{x+y-1}.
+\end{aligned}
+\] Then the exact identity is \[
+\boxed{t=\frac{2r}{4r-1}+B_{\rm tail}+B_{\rm edge}+B_{\rm spread}.}\tag{1}
+\]
+
+\textbf{Proof.} Trace decomposition gives \(t=B_{\rm tail}+\tfrac12\mathbb E(1/x+1/y)\). The two elementary identities are \[
+\frac1x+\frac1y=1+\frac1{z-1}
++\frac{(1-x)(y-1)z}{xy(z-1)}
+\] and, writing \(a=4r-1>0\), \[
+\frac1{z-1}=\frac1a-\frac{z-1-a}{a^2}
++\frac{(z-1-a)^2}{a^2(z-1)}.
+\] The linear term has expectation zero. This proves (1). All denominators are positive, since \(z-1\ge x>0\). The finite trace controls the reciprocal integrals; the first moment of \(z\) is finite by the imported energy sum rule. Thus the expectations and the cancellation are justified for the countable crossing measure. Positivity of \(K\) gives the sign of the tail term. No boundary regularity or spectral gap has been added.
+
+\hypertarget{the-exact-missing-amount}{%
+\subsubsection{The exact missing amount}\label{the-exact-missing-amount}}
+
+For \(r\ge1/2\), (1) shows that Pólya at the chosen cut is equivalent to \[
+\boxed{B_{\rm tail}+B_{\rm edge}+B_{\rm spread}
+\ \ge\ \frac{2r-1}{4r-1}.}\tag{2}
+\] This equivalence is an accounting identity, not progress by itself. Its usefulness is quantitative: a proposed positive remainder must pay the right-hand side. Excluding equality in a scalar relaxation, or proving that one of the three terms is positive, does not provide its required size.
+
+\begin{longtable}{@{}rrr@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedleft
+Spectral average \(r\)\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedleft
+Existing normalized bound \(2r/(4r-1)\)\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedleft
+Required extra budget\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(1/2\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(1\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(0\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(5/8\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(5/6\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(1/6\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(3/4\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(3/4\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(1/4\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(7/8\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(7/10\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(3/10\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(1\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(2/3\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedleft
+\(1/3\)\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Equality in both scalar remainders requires \(x+y=4r\) almost surely and \((1-x)(y-1)=0\). For \(r>1/2\), this forces \((x,y)=(1,4r-1)\) almost surely. The earlier scalar ladders realize precisely this sort of degeneracy at a cut, but do not supply the full coordinate algebra. Any argument using that algebra should therefore quantify distance from this configuration or force mass into the complementary commutator trace.
+
+The ordinary Li--Yau sum estimate would only give \(t\ge1/(2r)\). It is no stronger than the displayed transport bound on this interval: their difference is \[
+\frac{2r}{4r-1}-\frac1{2r}=\frac{(2r-1)^2}{2r(4r-1)}\ge0.
+\] Combining these two scalar estimates cannot remove the gap.
+
+\hypertarget{why-a-near-flat-theorem-alone-would-not-finish-the-problem}{%
+\subsubsection{Why a near-flat theorem alone would not finish the problem}\label{why-a-near-flat-theorem-alone-would-not-finish-the-problem}}
+
+Let \(\gamma=j_{0,1}^2/4>1\). If a new localization theorem gives at least \((1-a)m\) disjoint normalized functions of Rayleigh quotient at most \((1+b)E\), the functional Faber--Krahn inequality gives \[
+t\ge\gamma\frac{1-a}{1+b}.
+\] Consequently it proves Pólya in its stated regime when \((1-a)/(1+b)\ge1/\gamma\). A bound with \(a,b\to0\) as \(1-r\to0\) is valuable: it would settle a uniform neighborhood of the mean-flat endpoint. It leaves intermediate values of \(r\) unresolved unless its constants cover that interval or a second theorem overlaps it.
+
+The same requirement applies to the phase tool developed in this investigation. Its stability coefficient is uniform in rank after normalization, but a variance-to-area estimate with the required quantitative size is still needed. The signed interface tool has a different, exact endpoint: its global inertia must fit the sum of rectangle deficits. These are distinct mathematical bridges; none follows merely by combining their present statements.
+
+\hypertarget{inputs-and-verification}{%
+\subsubsection{Inputs and verification}\label{inputs-and-verification}}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{../all-domains/2026-09-11-note-12-three-halves-polya-bound.tex}{Note 12: area trace and crossing identities}, especially the finite-cut trace and mass/energy sum rules.
+\item
+  \href{../all-domains/2026-09-11-note-13-oscillator-transport-extensions.tex}{Note 13: refined scalar transport}, especially the reciprocal endpoint inequality and sharp scalar minimization.
+\item
+  \href{2026-09-10-creative-endpoint.tex\#f-planar-disjointization-md}{Planar disjointization}, for the functional Faber--Krahn implication and the distinction between strong and mean flatness.
+\end{itemize}
+
+The displayed decomposition was derived by exact algebra, including the convergence justification above. \href{2026-09-11-endpoint-continuation/mixed-profile/check_budget.py}{check\_budget.py} reproduces rational diagnostic checks of the two identities, the table, and a finite-distribution version; its finite checks are not a proof of the analytic inputs or of (2).
+
+\textbf{Next decisive test.} For any proposed matrix or geometric remainder, first express its lower bound in the normalization of (2) and check whether it pays the budget for every \(r\in[1/2,1]\). A bound that degenerates on an intermediate subinterval needs a separate covering argument before it can improve the unrestricted coefficient.
+
+\protect\hypertarget{f-phase-tools-report-md}{}{}
+
+
+\hypertarget{fourier-phases-bandlimiting-and-a-density-weighted-residual}{%
+\subsection{Fourier phases, bandlimiting, and a density-weighted residual}\label{fourier-phases-bandlimiting-and-a-density-weighted-residual}}
+Scope: an independent continuation toward planar Dirichlet Pólya, with the exact target unchanged. No Lean axiom or new endpoint theorem is asserted.
+
+\hypertarget{results-and-their-limits}{%
+\subsubsection{Results and their limits}\label{results-and-their-limits}}
+
+Three concrete results were obtained.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every real bandlimited nonzero function fails the complete opposite-modulation orthogonality identities at its own mean energy. This excludes every real-compatible Fourier phase of both surviving flat scalar profiles, not just the positive radial phase tested previously. The proof uses the classical convolution support theorem.
+\item
+  This exclusion has no positive lower bound in the natural unweighted \(L^2\) norm of its phase defect. For the triangular profile there is an explicit real cubic-chirp sequence preserving its exact Fourier modulus, with defect squared at most \(100/(\pi n^{2/3})\). At the same time a set of area \(A\) captures at most \(200A/(\pi n^{2/3})\) of its mass. The missing spatial concentration is quantified.
+\item
+  A regularized, localized, density-weighted residual satisfies an explicit bound in terms of approximation tails and the cutoff gradient. A finite-family version uses Bessel to remove an otherwise spurious factor \(\sqrt m\). After area-energy normalization its constants are independent of rank. It yields a quantitative separation from the triangular profile if enough residual energy remains away from the boundary and from regions of low total density. That retention hypothesis is not proved uniformly for arbitrary domains.
+\end{enumerate}
+
+These are new deductions within this investigation, not claims of literature priority. The first two are method obstructions. The third is a proved approximation inequality with an explicitly unproved endpoint application. None establishes \(A\lambda_m\ge4\pi m\).
+
+\hypertarget{1-normalization-and-the-phase-defect}{%
+\subsubsection{1. Normalization and the phase defect}\label{1-normalization-and-the-phase-defect}}
+
+Use the unitary planar Fourier transform \[
+ \widehat f(\xi)=\frac1{2\pi}\int_{\mathbb R^2}e^{-ix\cdot\xi}f(x)\,dx.
+\] Let \(u\) be real, \(\|u\|_2=1\), with mean energy \[
+ \lambda=\|\nabla u\|_2^2>0.
+\] For a bandlimited \(u\), all derivatives belong to \(L^2\), and define \[
+ R_\lambda u=(-\Delta-\lambda)u,\qquad
+ g_\lambda(u)=uR_\lambda u
+ =|\nabla u|^2-\lambda u^2-\frac12\Delta(u^2).                 \tag{1}
+\] The last identity also defines a distribution for arbitrary \(u\in H^1\). In the bandlimited case \(g_\lambda(u)\in L^1\cap L^2\).
+
+For \(a\ge\sqrt\lambda\), \(\theta\in S^1\), and \(t=a^2-\lambda\), the opposite modulation columns used in the existing phase module are \[
+ v_\pm=\frac{e^{\pm ia\theta\cdot x}u}{\sqrt{2a^2}}.
+\] Their energy inner product is \[
+ \begin{aligned}
+ h_t(v_+,v_-)
+ &=\frac1{2a^2}\int e^{2ia\theta\cdot x}
+     \bigl(|\nabla u|^2+(a^2+t)u^2\bigr)\,dx\\
+ &=\frac{\pi}{a^2}\widehat{g_\lambda(u)}(-2a\theta).           
+ \end{aligned}\tag{2}
+\] To check the first line, expand both gradients. The cross term is \(ia\,\theta\cdot\nabla(u^2)\); integration by parts contributes \(2a^2u^2\), changing the initial \(-a^2u^2+t u^2\) into \(a^2u^2+t u^2\). In the second line use (1), Fourier differentiation, and \(|2a\theta|^2/2-\lambda=a^2+t\). This fixes the sign and the factor \(2\pi\).
+
+For an actual real Dirichlet eigenfunction on any bounded open \(\Omega\), its zero extension satisfies \(g_\lambda(u)=0\) distributionally. Indeed, test the weak eigenfunction equation with \(\zeta u\in H^1_0(\Omega)\), for arbitrary real \(\zeta\in C_c^\infty(\mathbb R^2)\). It gives \[
+ \int\zeta(|\nabla u|^2-\lambda u^2)
+ =-\frac12\int\nabla\zeta\cdot\nabla(u^2)
+ =\frac12\int u^2\Delta\zeta.
+\] No boundary regularity is required. In particular the complete opposite-modulation identities require \[
+ \widehat{g_\lambda(u)}(k)=0\qquad (|k|\ge2\sqrt\lambda).       \tag{3}
+\] The bandlimited obstruction below uses only (3), not the stronger full distributional equation.
+
+The real assumption matches the real Dirichlet basis fixed in the corpus. ``Every phase'' below means every measurable Fourier phase compatible with reality, \(\widehat u(-\xi)=\overline{\widehat u(\xi)}\). A general complex basis requires the corresponding polarized equations, including conjugate states; it is not silently identified with a single real diagonal equation.
+
+\hypertarget{2-complete-exclusion-of-bandlimited-phase-completions}{%
+\subsubsection{2. Complete exclusion of bandlimited phase completions}\label{2-complete-exclusion-of-bandlimited-phase-completions}}
+
+\textbf{Theorem 1.} There is no nonzero real bandlimited \(u\in L^2(\mathbb R^2)\), normalized as above, satisfying (3).
+
+\textbf{Proof.} Write \(F=\widehat u\), and let \(K\) be the closed convex hull of its essential support. The nonzero compactly supported \(L^2\) function \[
+ G(\xi)=(|\xi|^2-\lambda)F(\xi)
+\] has exactly the same essential support as \(F\), since the multiplier vanishes only on a circle of measure zero. The Fourier product formula is \[
+ \widehat{g_\lambda(u)}=\frac1{2\pi}(F*G).
+\] The Titchmarsh--Lions convolution theorem for compactly supported distributions gives \[
+ \operatorname{conv\,supp}\widehat{g_\lambda(u)}
+ =K+K=2K.                                                   \tag{4}
+\] Condition (3) forces \(K\subset\overline B_{\sqrt\lambda}\). But then \[
+ 0=\int(\lambda-|\xi|^2)|F(\xi)|^2\,d\xi
+\] and nonnegativity imply that \(F\) is supported on the circle \(|\xi|^2=\lambda\). This is impossible for a nonzero \(L^2\) function. \(\square\)
+
+The imported support theorem is stated exactly as Theorem 1, equation (2.1), printed p. 319, in Andrew Comech's research paper; that theorem and its hypotheses were checked directly. No nonlinear Klein--Gordon result from the paper is used. The older Hörmander paper's publisher record was checked, but attempts to retrieve its complete PDF failed; this is not reported as an original-source proof audit. \href{https://armj.math.stonybrook.edu/pdf-Springer-final/019-0122.pdf}{Comech, primary journal PDF}; \href{https://doi.org/10.1007/BF02391861}{Hörmander, publisher record}.
+
+For the triangular profile, \[
+ \phi(x)=\frac{(3-x)_+}{4},\qquad
+ F(\xi)=\sqrt{\frac8{9\pi}}\sqrt{\phi(|\xi|^2)}\,e^{i\alpha(\xi)},
+                                                               \tag{5}
+\] with a real-compatible phase, \(K=\overline B_{\sqrt3}\), independently of \(\alpha\). Therefore (4) is exactly the disk of radius \(2\sqrt3\), whereas (3) requires radius at most \(2\). For the older joint-frame optimizer \(F=c(1+|\xi|^2)^{-1/2}1_{|\xi|\le\sqrt y}\), \(y=2\log(1+y)>2\), it is the disk of radius \(2\sqrt y\). Thus both are excluded for every such phase.
+
+This is an exact support-radius conclusion, not a lower bound for the amount of defect. Compact support of the aggregate Fourier density of a real spectral family forces every member to be bandlimited, so no such family can satisfy the full required opposite-modulation identities either. This does not exclude approximate profiles or produce a domain-area bound.
+
+\hypertarget{3-why-an-unweighted-quantitative-version-is-false}{%
+\subsubsection{3. Why an unweighted quantitative version is false}\label{3-why-an-unweighted-quantitative-version-is-false}}
+
+Define the nonnegative defect \[
+ {\cal D}_\lambda(u)
+   =\int_{|k|>2\sqrt\lambda}|\widehat{g_\lambda(u)}(k)|^2\,dk.
+                                                               \tag{6}
+\] Theorem 1 says this is positive for every real normalized bandlimited \(u\). Indeed its Fourier defect is continuous, so a nonzero value beyond the prescribed disk persists on a set of positive measure.
+
+Nevertheless its infimum over the phases in (5) is zero. This can be proved with explicit constants, rather than inferred from oscillatory numerics.
+
+Set \[
+ F_n(\xi)=\sqrt{\frac8{9\pi}}\sqrt{\phi(|\xi|^2)}\,e^{in\xi_1^3},
+ \qquad u_n={\cal F}^{-1}F_n,\qquad n>0.                       \tag{7}
+\] The phase is odd, so \(u_n\) is real. The radial moments are exactly \[
+ \int|F_n|^2=1,\qquad
+ \int|\xi|^2|F_n|^2=1,\qquad
+ \int|\xi|^4|F_n|^2=\frac32.
+\] Thus \[
+ \|(-\Delta-1)u_n\|_2^2=\frac12.                              \tag{8}
+\] The scalar caps, joint-frame scalar convex comparisons, and moment data in the earlier triangular witness are unchanged because they depend only on the modulus. This assertion does not extend to the full multi-direction Gram constraints.
+
+\hypertarget{an-elementary-oscillatory-bound-with-a-stated-constant}{%
+\paragraph{An elementary oscillatory bound with a stated constant}\label{an-elementary-oscillatory-bound-with-a-stated-constant}}
+
+For every finite interval \(I\subset\mathbb R\), \(x\in\mathbb R\), and \(n>0\), \[
+ \left|\int_Ie^{i(ns^3+xs)}\,ds\right|\le20n^{-1/3}.          \tag{9}
+\] Here is a proof avoiding an unspecified oscillatory-integral constant. Put \(\beta=n^{1/3}\). The set where \(|3ns^2+x|\le\beta\) has length at most \(4\sqrt{\beta/(3n)}\): solve the inequality as an interval condition on \(s^2\). Split its complement at zero. There are at most four intervals on each of which the first derivative has constant sign, is monotone, and has magnitude at least \(\beta\). Integration by parts bounds each integral by \(4/\beta\) (in fact a smaller constant suffices). The total is at most \((16+4/\sqrt3)n^{-1/3}<20n^{-1/3}\). The same bound holds for all primitives over subintervals.
+
+For fixed \(\eta=\xi_2\), the real amplitude in (7) is \[
+ \frac c2\sqrt{3-\eta^2-s^2}_+,\qquad c=\sqrt{\frac8{9\pi}}.
+\] Its total variation as a function of \(s\) is \(c\sqrt{3-\eta^2}_+\), and its endpoint values are zero. Stieltjes integration by parts and (9), followed by integration in \(\eta\), give \[
+ \begin{aligned}
+ \|u_n\|_\infty
+ &\le\frac{20c}{2\pi}n^{-1/3}
+       \int_{-\sqrt3}^{\sqrt3}\sqrt{3-\eta^2}\,d\eta\\
+ &=15c\,n^{-1/3}
+ =10\sqrt{\frac2\pi}\,n^{-1/3}.                              
+ \end{aligned}\tag{10}
+\] Consequently \[
+ 0<{\cal D}_1(u_n)
+ \le\|u_n(-\Delta-1)u_n\|_2^2
+ \le\boxed{\frac{100}{\pi}n^{-2/3}}.                         \tag{11}
+\] Every fixed phase has a nonzero defect, yet no positive phase-uniform lower bound in (6) exists.
+
+This dilution has a definite spatial cost. For every measurable \(S\) with \(|S|\le A\), \[
+ \int_S|u_n|^2\le\boxed{\frac{200A}{\pi}n^{-2/3}}.             \tag{12}
+\] Capturing mass at least \(1-\varepsilon\) therefore requires \[
+ A\ge\frac{\pi(1-\varepsilon)}{200}n^{2/3}.                  \tag{13}
+\] For example \(n=10^6\) makes the defect at most \(1/(100\pi)\), while an area equal to the rank-one triangular formal area \(32\pi/9\) captures at most \(16/225\) of the mass. These are rigorous coarse bounds, not measured values. The sequence is not supported on such a set or a Dirichlet domain.
+
+The analogous odd chirp works for the older joint optimizer. Its cross-sectional amplitude has bounded variation; (9) again gives \(\|u_n\|_\infty=O(n^{-1/3})\), and its fixed residual variance is \(y-2>0\). The triangular case supplies simpler explicit constants.
+
+\hypertarget{4-a-weighted-defect-avoids-dilution-but-not-the-boundary-issue}{%
+\subsubsection{4. A weighted defect avoids dilution, but not the boundary issue}\label{4-a-weighted-defect-avoids-dilution-but-not-the-boundary-issue}}
+
+For a nonzero bandlimited real \(f\), real analyticity implies its zero set has Lebesgue measure zero. Thus the formally density-weighted quantity is exactly \[
+ \int_{\{f\ne0\}}\frac{|f(-\Delta-\lambda)f|^2}{f^2}
+ =\|(-\Delta-\lambda)f\|_2^2
+ =\int(|\xi|^2-\lambda)^2|\widehat f(\xi)|^2\,d\xi.           \tag{14}
+\] For every phase of (5), with \(\lambda=1\), it equals \(1/2\). For the normalized older profile it equals \(y-2\). This is a phase-independent quantitative number.
+
+Equation (14) is a spectral variance identity, not an area estimate. In particular it cannot be applied after zero extension to a general Dirichlet eigenfunction as if its whole-plane Laplacian were an \(L^2\) function. Even on a smooth domain that Laplacian includes a normal-derivative boundary distribution. Multiplication by the vanishing Dirichlet trace removes it in (1); division by \(u\) across the zero boundary cannot recover it. This is the precise failure of the tempting argument ``the weighted defect is both zero and positive.''
+
+Regularization provides an honest substitute. For any real bandlimited \(f\), \(r=(-\Delta-\lambda)f\), \(\delta>0\), and \(0\le\chi\le1\), \[
+ {\cal W}_{\delta,\chi}(f)
+ =\int\chi^2\frac{f^2}{f^2+\delta}\,r^2.                    \tag{15}
+\] This never divides by zero. The next theorem compares it to an actual Dirichlet eigenfunction and explicitly retains the spatial cutoff and approximation tail.
+
+\hypertarget{5-a-localized-weighted-residual-estimate}{%
+\subsubsection{5. A localized weighted residual estimate}\label{5-a-localized-weighted-residual-estimate}}
+
+\textbf{Theorem 2, single function.} Let \(u\) be a real Dirichlet eigenfunction of eigenvalue \(\lambda>0\) on an arbitrary bounded open \(\Omega\), zero-extended. Let \(f\in L^2(\mathbb R^2)\) be real and bandlimited to \(\overline B_R\). Write \(v=u-f\), \(r=(-\Delta-\lambda)f\), and take \(\chi\in C_c^\infty(\Omega)\), \(0\le\chi\le1\), \(L=\|\nabla\chi\|_\infty\). Then \[
+ \boxed{
+ {\cal W}_{\delta,\chi}(f)\le\|r\|_2
+ \left[
+ \left(2L+R+\frac{R^2\|f\|_2}{2\sqrt{2\pi\delta}}\right)
+        \|\nabla v\|_2+\lambda\|v\|_2
+ \right].}                                                  \tag{16}
+\]
+
+\textbf{Proof.} Put \(a_\delta(s)=s^2/(s^2+\delta)\) and \(\psi=\chi^2a_\delta(f)r\). This is a legitimate real \(H^1_0(\Omega)\) test function; \(f,r\) are smooth and the cutoff is compactly supported. The weak eigenfunction equation gives \[
+ {\cal W}_{\delta,\chi}(f)=\int r\psi
+ =-\int\nabla v\cdot\nabla\psi+\lambda\int v\psi.             \tag{17}
+\] We have \[
+ 0\le a_\delta\le1,\quad |a_\delta'|\le\delta^{-1/2},\quad
+ \|\psi\|_2\le\|r\|_2.
+\] Fourier support gives \(\|\nabla r\|_2\le R\|r\|_2\), and Fourier inversion plus Cauchy--Schwarz gives the exact constant \[
+ \|\nabla f\|_\infty
+ \le\frac1{2\pi}\left(\int_{B_R}|\xi|^2\,d\xi\right)^{1/2}
+       \|f\|_2
+ =\frac{R^2}{2\sqrt{2\pi}}\|f\|_2.
+\] Consequently \[
+ \|\nabla\psi\|_2
+ \le\left(2L+R+\frac{R^2\|f\|_2}{2\sqrt{2\pi\delta}}\right)\|r\|_2.
+\] Cauchy--Schwarz in (17) proves (16). \(\square\)
+
+This holds for any such approximation \(f\), not only a Fourier truncation. For \(f=1_{|\xi|\le R}(-i\nabla)u\), both norms of \(v\) are exact omitted Fourier mass/energy tails. No unestimated boundary distribution appears in (16).
+
+There is also a useful, explicit sufficient lower test. Put \(V=\|r\|_2^2\) and \[
+ B_{\delta,\chi}
+ =\int(1-\chi^2)r^2+
+   \int_{\{f^2<\delta\}}\chi^2r^2.
+\] Then \[
+ {\cal W}_{\delta,\chi}(f)\ge\frac12(V-B_{\delta,\chi}).       \tag{18}
+\] If \(f\) has the triangular normalized modulus, \(V=1/2\); if additionally \(B_{\delta,\chi}\le1/4\), combining (16)--(18) forces \[
+ \left(2L+\sqrt3+\frac3{2\sqrt{2\pi\delta}}\right)
+ \|\nabla(u-f)\|_2+\|u-f\|_2
+ \ge\frac1{4\sqrt2}.                                        \tag{19}
+\] This is a genuine quantified separation under the displayed, checkable retention hypothesis. The hypothesis is not asserted for arbitrary eigenfunctions or phases.
+
+\hypertarget{6-a-finite-family-version-with-constants-independent-of-rank}{%
+\subsubsection{6. A finite-family version with constants independent of rank}\label{6-a-finite-family-version-with-constants-independent-of-rank}}
+
+The single-function density is sensitive to basis rotations. Use instead the total density of a suborthonormal family.
+
+Let \(u_1,\dots,u_m\) be real orthonormal Dirichlet eigenfunctions on \(\Omega\), with \(0<\lambda_j\le E\). Let real bandlimited \(f_j\) have Fourier support in \(\overline B_R\) and satisfy \[
+ \left\|\sum_jc_jf_j\right\|_2^2\le\sum_j|c_j|^2.            \tag{20}
+\] A common orthogonal Fourier truncation of the \(u_j\) always has this property. Put \[
+ v_j=u_j-f_j,\quad r_j=(-\Delta-\lambda_j)f_j,\quad
+ \rho=\sum_jf_j^2,\quad
+ W=\int\chi^2\frac{\rho}{\rho+\delta}\sum_jr_j^2.
+\] Write \(\|r\|_2^2=\sum_j\|r_j\|_2^2\), and similarly for \(v,\nabla v\).
+
+\textbf{Theorem 3.} \[
+ \boxed{
+ W\le\|r\|_2\left[
+ \left(2L+R+\frac{R^2}{2\sqrt{2\pi\delta}}\right)\|\nabla v\|_2
+ +E\|v\|_2
+ \right].}                                                  \tag{21}
+\]
+
+\textbf{Proof.} Apply Bessel to the two bandlimited derivative evaluation kernels. Their squared norms sum to \[
+ \sum_j|\nabla f_j(x)|^2\le\frac1{4\pi^2}\int_{B_R}|\xi|^2\,d\xi
+ =\frac{R^4}{8\pi}.                                        \tag{22}
+\] Thus \(|\nabla\rho|\le2\sqrt\rho(\sum_j|\nabla f_j|^2)^{1/2}\) and \[
+ \left|\nabla\frac{\rho}{\rho+\delta}\right|
+ \le\delta^{-1/2}\left(\sum_j|\nabla f_j|^2\right)^{1/2}
+ \le\frac{R^2}{2\sqrt{2\pi\delta}}.
+\] Test each weak eigenfunction equation with \(\psi_j=\chi^2\rho r_j/(\rho+\delta)\), and sum. The vector norm estimates from Theorem 2 apply, with \(\lambda_j\le E\). Equation (22) is why no factor \(\sqrt m\) appears. \(\square\)
+
+All quantities are invariant under simultaneous real orthogonal basis changes within each eigenspace, with the approximants transformed accordingly. In an exactly flat family the entire formula is invariant under every real orthogonal change of basis.
+
+For the relevant scaling put \[
+ t=\frac{AE}{4\pi m},\quad R^2=cE,\quad
+ \delta=\kappa\frac mA,\quad L=\ell\sqrt E,
+\] and \[
+ \nu=\frac{\|r\|_2^2}{mE^2},\quad
+ \varepsilon_0=\frac{\|v\|_2^2}{m},\quad
+ \varepsilon_1=\frac{\|\nabla v\|_2^2}{mE}.
+\] Then (21) becomes \[
+ \boxed{
+ \frac W{mE^2}
+ \le\sqrt\nu\left[
+ \left(2\ell+\sqrt c+c\sqrt{\frac{t}{2\kappa}}\right)
+     \sqrt{\varepsilon_1}
+ +\sqrt{\varepsilon_0}\right].}                             \tag{23}
+\] In the hypothetical failing range \(t<1\), the coefficient is at most \(2\ell+\sqrt c+c/\sqrt{2\kappa}\), independent of rank.
+
+If at least half the residual energy is retained with the \(\chi^2\) weight in the set \(\{\rho\ge\delta\}\), then \(W\ge\|r\|_2^2/4\). A flat triangular aggregate at scale \(E\) has \(c=3,\nu=1/2\). Thus it must satisfy \[
+ \left(2\ell+\sqrt3+3\sqrt{\frac{t}{2\kappa}}\right)
+       \sqrt{\varepsilon_1}
+ +\sqrt{\varepsilon_0}\ge\frac1{4\sqrt2}.                    \tag{24}
+\] This is the strongest useful quantitative statement obtained here. It changes the task from ``find any nonzero interference'' to retaining a specified fraction of residual variance at a density and distance from the boundary set by wavelength scale.
+
+\textbf{Exact missing implication.} No theorem here ensures such residual retention with fixed \(\ell,\kappa>0\), uniformly in all bounded open domains and all cuts, nor establishes a sufficiently close triangular approximation for every hypothetical failure. Residual energy can lie in the boundary layer removed by \(\chi\), or where \(\rho\) is small. It is not legitimate to discard those regions merely because their mass density is small. At fixed domain, taking \(R\to\infty\) makes the Fourier tails tend to zero, but the coefficient in (21) grows and the residual itself may concentrate at the boundary. There is no contradiction with the weak eigenfunction equation.
+
+The retention problem is a separate sufficient analytic statement; it is not just the Pólya counting deficit rewritten. A finite family and a cutoff allow every term of (23)--(24) to be evaluated or rigorously enclosed without first knowing the desired count.
+
+\hypertarget{7-degeneration-tests-and-alternative-architectures}{%
+\subsubsection{7. Degeneration tests and alternative architectures}\label{7-degeneration-tests-and-alternative-architectures}}
+
+\hypertarget{thin-and-disconnected-domains}{%
+\paragraph{Thin and disconnected domains}\label{thin-and-disconnected-domains}}
+
+Every rectangle eigenfunction, extended by zero, has \(g_\lambda(u)=0\) distributionally. Its Fourier transform has noncompact tails. On a thin rectangle, the physical cutoff needed to retain the middle transverse region has gradient of order the inverse width, comparable with \(\sqrt E\) for low transverse modes. This is compatible with the normalization \(L=\ell\sqrt E\), but gives no small \(\ell\). Residuals of a bandlimited truncation can remain near both long boundary edges. No argument above declares this contribution negligible.
+
+For \(m\) equal disjoint disks, rotate the \(m\)-dimensional ground eigenspace by an orthogonal matrix with entries of order \(m^{-1/2}\). Individual eigenfunctions can then spread across all components and have small sup norm, although each is an exact eigenfunction and the total density is unchanged. A single-state amplitude or entropy argument therefore cannot enforce a rank-uniform localization statement. The density \(\rho\) in (21) avoids this artificial basis dependence. The boundary residual issue remains on each disk.
+
+The chirps (7) also spread spatially, with the explicit cost (13). They are not finite-measure supported domain states. Scaling that lower area cost like \(m\) and the single-state residual like \(m^{-1}\) shows why an unweighted estimate loses the needed scale. This scaling observation is not a construction of \(m\) compatible orthonormal approximate eigenfunctions.
+
+\hypertarget{a-proved-boundary-concentration-countertest-on-the-square}{%
+\paragraph{A proved boundary-concentration countertest on the square}\label{a-proved-boundary-concentration-countertest-on-the-square}}
+
+There is a stronger warning than the qualitative boundary caveat. Let \[
+ \Omega=(0,1)^2,\qquad u=2\sin(\pi x)\sin(\pi y),\qquad
+ \lambda=2\pi^2.
+\] Its global distributional residual is the nonzero boundary measure \[
+ b=(-\Delta-\lambda)\widetilde u
+   =(\partial_\nu u)\,ds_{\partial\Omega},
+\] with density \(-2\pi\sin(\pi s)\) along each edge in its natural unit coordinate. This measure is not an \(L^2(\mathbb R^2)\) function.
+
+Choose a smooth real radial multiplier \(M_R(\xi)=M(\xi/R)\), where \(0\le M\le1\), \(M=1\) near zero and \(M=0\) outside the unit disk. Let \(f_R=M_R(-i\nabla)\widetilde u\). Then \(f_R\to\widetilde u\) in \(H^1\), but \[
+ r_R=(-\Delta-\lambda)f_R=M_R(-i\nabla)b,\qquad
+ \|r_R\|_2\longrightarrow\infty.
+\] The divergence follows from Fatou and \(b\notin L^2\), since \(M_R\widehat b\to\widehat b\) pointwise. On every fixed compact subset of \(\Omega\), \(r_R\to0\) faster than any inverse power of \(R\): convolve the finite boundary measure with the rescaled Schwartz kernel of \(M\), whose argument stays a positive distance from zero. Hence for every fixed compact interior cutoff \(\chi\), \[
+ \frac{\int\chi^2r_R^2}{\|r_R\|_2^2}\longrightarrow0.
+\] In particular the retention hypothesis in (18) cannot hold uniformly while increasing the Fourier cutoff without bound, even for this explicit square eigenfunction. Corners cause no difficulty because its boundary residual is the displayed finite edge measure. The example does not refute retention at one fixed ratio \(R^2/E=c\), which is the relevant remaining question.
+
+\hypertarget{ordinary-uncertainty-remains-quantitatively-too-weak}{%
+\paragraph{Ordinary uncertainty remains quantitatively too weak}\label{ordinary-uncertainty-remains-quantitatively-too-weak}}
+
+Jaming's main theorem applies to arbitrary finite-measure spatial and Fourier sets. For a Fourier disk of radius \(R\), after converting its \(2\pi\)-frequency convention to ours, it gives a positive leakage estimate of the form \[
+ \int_{\Omega^c}|f|^2+\int_{|\xi|>R}|\widehat f|^2
+ \ge c_0e^{-C_0R\sqrt A}\|f\|_2^2,                         \tag{25}
+\] with universal positive constants; a weaker product-measure version is also available. The theorem statement, dimensional hypotheses and Fourier convention were checked directly, not the entire proof. Its constants are not imported as sharp numerical values. \href{https://arxiv.org/pdf/math/0612367}{Jaming, primary preprint, main theorem on p. 2}.
+
+At \(AR^2=O(m)\), the displayed lower bound decreases exponentially in \(\sqrt m\). Summing it over \(m\) states does not yield a fixed positive fraction of the rank. This theorem certifies the impossibility of exact simultaneous support, but does not supply the retention input for (24).
+
+\hypertarget{fermionic-determinants-an-exact-test-with-the-loss-visible}{%
+\paragraph{Fermionic determinants: an exact test, with the loss visible}\label{fermionic-determinants-an-exact-test-with-the-loss-visible}}
+
+Let \(C_B=1_\Omega{\cal F}^{-1}1_B{\cal F}1_\Omega\), and let \(Q_{ij}=\langle u_i,C_Bu_j\rangle\). Exterior powers give \[
+ \det Q\le\operatorname{Tr}(\wedge^mC_B)
+ \le\frac{(\operatorname{Tr}C_B)^m}{m!}.                    \tag{26}
+\] The first inequality is the expectation of the positive operator \(\wedge^mC_B\) on the unit Slater vector; the second expands its nonnegative eigenvalues and discards the repeated-index restriction. This derivation is internal and needs no new theorem about fermionic entropy.
+
+For \(B=B_{\sqrt{\alpha E}}\), the energy bound on the whole occupied space gives \(Q\ge(1-\alpha^{-1})I\), \(\alpha>1\). Since \(\operatorname{Tr}C_B=\alpha AE/(4\pi)\), (26) gives only \[
+ \frac{AE}{4\pi m}
+ \ge\frac{(m!)^{1/m}}m\,\frac{\alpha-1}{\alpha^2}.
+\] The maximum right side in \(\alpha\) is \((m!)^{1/m}/(4m)\), tending to \(1/(4e)\). The determinant really retains antisymmetric structure, but this use of its trace discards too much. It is weaker than available estimates and is rejected as an endpoint closure. Keeping every determinant without a new area-energy upper bound is not itself an estimate.
+
+\hypertarget{8-verification-sources-and-next-concrete-test}{%
+\subsubsection{8. Verification, sources, and next concrete test}\label{8-verification-sources-and-next-concrete-test}}
+
+The complete existing phase module, support/entropy module and additional phase observations were read before these deductions; their omitted-tail, matrix-Gram, chirality and common-support limits are preserved. The previous triangular report and its normalization were used. No old source or Lean module was modified. The only external theorem imported into a new proof is the compact-distribution convolution support theorem in Theorem 1. The support-uncertainty theorem is used only to assess its quantitative scale. No numerical eigensolver or Lean compilation is asserted here.
+
+The accompanying exact arithmetic script verifies the triangular moments and the constants in the illustrative \(n=10^6\) bounds. Its success checks those arithmetic statements only. Equations (9), (16), and (21) are analytic arguments, not consequences of that script.
+
+The next informative calculation is to take a finite full spectral cut of a square, a long rectangle, and several equal disks; apply one common radial Fourier cutoff; and separately bound the residual retained where \(\rho\ge\kappa m/A\), the residual in the boundary transition region, and the two Fourier tails in (23). This would test whether any fixed choices of \(c,\ell,\kappa\) leave a useful fraction in (24). A failure would identify which of boundary concentration or low-density concentration defeats the weighted approach. Passing those examples would still not prove the uniform retention lemma or the endpoint.
+
+\end{document}

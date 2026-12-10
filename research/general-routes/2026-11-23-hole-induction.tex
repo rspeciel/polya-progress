@@ -1,0 +1,605 @@
+% Created: 2026-11-23
+% Edited: 2026-11-24
+% Purpose: Research record of the first-jump optimizer and hole-induction criteria.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\intr}{\operatorname{int}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\setlength{\emergencystretch}{3em}\setlength{\parskip}{3pt}
+\title{Induction on the number of holes for planar Dirichlet P\'olya}
+\author{}\date{23 November 2026}
+\begin{document}\maketitle
+
+\noindent Originally prepared on 23 November 2026 for the hole-induction
+campaign. Sections 1--6 and 8--10 preserve the reductions, evidence labels,
+obstructions and diagnostics available at that date. Section~7 records the
+24 November filling results and the alternative of opening a cut between
+complementary components. Exclusion of a first-jump optimizer is open.
+
+\noindent\textbf{Status tags.} \st{EXT} external source; \st{P-rev} in-project
+proof with a recorded bounded review; \st{P-unaud} in-project proof written
+in the project, checked only by its author, \emph{no independent audit};
+\st{CA} computer-assisted; \st{NUM} floating-point diagnostic; \st{HEUR}
+heuristic; \st{here} derived in this note, elementary, unaudited.
+
+\section{Target and the induction chain}
+Target: $|\Omega|\lambda_k(\Omega)\ge4\pi k$ for every nonempty bounded open
+$\Omega\subset\R^2$ (Friedrichs Dirichlet, multiplicity), i.e.\
+$4\pi N_\Omega(E)\le|\Omega|E$ with inclusive $N$. With $H(D)$ the number of
+bounded components of $\R^2\setminus D$, put
+$\Gamma_h=\sup\{4\pi N_D(E)/(|D|E):H(D)\le h,\ E>0\}$, $D$ possibly
+disconnected. Pólya $\iff\sup_h\Gamma_h=1$.
+\begin{enumerate}\itemsep0pt
+\item[C0] A strict violation transfers, at the same rank, to a disk minus
+finitely many disjoint closed disks; so Pólya fails $\Rightarrow$
+$\Gamma_h>1$ for a finite $h$.
+\st{P-rev} \href{../circular-holes/2026-10-14-circular-counterexample-reduction.tex}{circular reduction} (14 Oct).
+\item[C1] $\Gamma_0=1$: strict Pólya for bounded simply connected domains,
+no regularity; components of an $H=0$ set are simply connected and counts
+add; squares give $\Gamma_0\ge1$. \st{EXT} Tang--Wang, arXiv:2610.13139
+(supplied v7), read in full by the project on 9 Oct with no gap found
+(\href{../simply-connected/2026-10-09-simply-connected-preprints.tex}{record}); not refereed as far as recorded.
+\item[C2] Hence a first jump $h\ge1$: $\Gamma_{h-1}=1<\Gamma_h$, $g:=1-1/\Gamma_h$.
+The in-project coefficient $\lambda_k>3.0674\,\pi k/|\Omega|$ \st{CA}
+(\href{../all-domains/2026-10-12-doppler-coefficient-improvement.tex}{Doppler report})
+gives $g\le1-3.0674/4<0.234$.
+\item[C3] Attainment of a connected optimizer at rank $k\le Cg^{-3}$
+(Section 3, A). \st{P-unaud}
+\item[C4] Structure: perimeter and hole inradius (B), deficit in each hole
+(C), separation and hole count (F), strict drop after filling (D, E).
+All \st{P-unaud}; B rests on the \st{P-unaud} Airy stress theorem.
+\item[C5] \textbf{Open}: exclude the optimizer. Any filling of it that
+violates Pólya contradicts $\Gamma_{h-1}=1$.
+\end{enumerate}
+\textbf{Audit record.} The \href{../overview/argument-audit.tex}{audit ledger}
+(condensed 23 November) has no entry for the attainment, perimeter, Airy
+stress, uniform-drop, thick-path or separation files. Its only entry here,
+``Filled holes and moving disks'', records ``20 Nov; bounded checks'' of
+listed steps of the low-mode and deficit files and the Boolean construction,
+performer not stated; that is not an independent audit. Otherwise each file
+records only its author's checks in its handoff. Every 20 November input
+below is therefore unaudited.
+
+\section{Conventions, and conflicts between files}
+\begin{itemize}\itemsep0pt
+\item Counts are inclusive, $N(E)=\#\{j:\lambda_j\le E\}$; deficit
+$d_U(E)=|U|E/(4\pi)-N_{\intr U}(E)$ (for a closed hole $K$ use $|K|$ and
+$N_{\intr K}$). Normalize the tested energy to $E=1$ (wavelength units).
+At the first-jump optimizer: $\lambda_k(D)=1$, $N_D(1)=k$,
+$A=|D|=4\pi k/\Gamma_h=4\pi k(1-g)$, surplus $S=k-A/(4\pi)=gk$.
+\item Holes are the components of the \emph{actual} closed complement other
+than the unbounded one. Points and slits count as holes (points are polar
+and do not change the spectrum, so $H$ can exceed the spectrally visible
+topology). Filling $K$ adds all of $K$; $D\cup K$ is open because the
+finitely many complement components are pairwise separated. No smoothness,
+convexity or connectedness is assumed for competitors.
+\item Notation used here: $T$ a nonempty set of holes, $K_T=\bigcup_T K_i$,
+$D_T=D\cup K_T$, $\alpha_T=|K_T|/A$, $\beta_T=|K_T|/|D_T|=\alpha_T/(1+\alpha_T)$,
+$\delta_T=1-\lambda_k(D_T)$, gain $G_T(E)=N_{D_T}(E)-N_D(E)-N_{\intr K_T}(E)$.
+\end{itemize}
+\textbf{Conflicts to keep in mind.}
+(i) \href{2026-11-20-operators-on-shared-edges.tex}{Shared edges}
+uses \emph{strict} counts $\#\{\lambda<E\}$; its identities hold at regular
+energies. (ii) In the source files $G$ is the \emph{filled domain} (here
+$D_T$) and $S$ is the \emph{set} of filled holes in the uniform-drop and
+low-mode files but the \emph{surplus} in the deficit file; $\alpha$ is an
+observation mass there, a relative hole area here. (iii) In
+\href{../all-domains/2026-11-20-nodal-concentration-of-drillings.tex}{nodal concentration}
+$g$ is the spectral gap $\lambda_{k+1}-\lambda_k$ of a parent, and $A$
+switches to the drilled area in its filling section. (iv) The perimeter file
+writes $a=\Gamma_h/\Gamma_{h-1}-1=g/(1-g)$ and proves $g\le Ch^{-3/5}$,
+superseded by $g\le Ch^{-2/3}$ (separation file) and, at the first jump, by
+$h\le C(1+\log(2/g))/g$. (v) $A=4\pi k(1-g)$ and ``Pólya at the lower
+topology'' hold only at the first jump; at a later jump $\Gamma_h=
+\Gamma_{h-1}/(1-g)$ and the filling bound gains an extra
+$(\Gamma_{h-1}-1)|K|/(4\pi)$. (vi) Two optimizers exist: the all-rank one
+(surplus $gk$, $k\le Cg^{-3}$) and the first-violating-rank one (surplus
+$S_j\in(0,1]$, $g_j=S_j/j<1/(h+1)$); their relative surpluses differ.
+(vii) Upper bounds used: $\Gamma_h\le e$ (heat, attainment file),
+$\Gamma\le2$ (Li--Yau/Bessel, localization file), $\Gamma<1.3041$ \st{CA}.
+
+\section{Established inputs (exact statements)}
+\textbf{A. Attainment} \st{P-unaud}
+\href{2026-11-20-optimizers-at-fixed-connectivity.tex}{optimizers at fixed connectivity}.
+If $h\ge1$ and $g=1-\Gamma_{h-1}/\Gamma_h>0$, there are a bounded connected
+open $D$ with exactly $h$ holes and $k$ with $\lambda_k(D)=1$, $N_D(1)=k$,
+$|D|=4\pi k/\Gamma_h$, $k\le Cg^{-3}$; $D$ minimizes $|V|\lambda_k(V)$ over
+all bounded open $V$ with $H(V)\le h$; every hole has
+$|K|\ge g|D|/(1-g)$; $D$ lies in a ball of radius $Cg^{-6}$ about a point of
+any hole; the holes lie in a ball of radius $Cg^{-3/2}$; $hk\le Cg^{-4}$.
+Also: for $z\in\partial D$, $0<r\le1$, $\operatorname{ess\,sup}_{B_r(z)}\rho\ge
+cr^2/A$ and $\int_{B_r(z)}\rho\ge c'r^4/A$ ($\rho=\sum_{i\le k}|u_i|^2$);
+$|D\cap B_r(z)|\ge cr^2/[1+\log(2+A/r^2)]^2$; the optimized rank ends its
+cluster. Rank-truncated variant: at the first violating rank $j$ there is a
+bounded connected minimizer of $|D|\lambda_j$ with $H=h$, $N_D(1)=j$,
+$0<j-|D|/(4\pi)\le1$. Depends on the
+\href{../all-domains/2026-11-19-local-singular-values.tex}{finite-propagation estimate} \st{P-unaud}.
+
+\textbf{B. Perimeter and inradius} \st{P-unaud}
+\href{2026-11-20-perimeter-and-hole-inradius.tex}{perimeter and hole inradius},
+using the \href{2026-11-20-airy-stress-regularity.tex}{Airy stress theorem}
+(a trace-one $P\ge0$ with $U=P^{1/2}u$ Lipschitz, divergence-free stress,
+half-plane blowups $c(x\cdot n)_+$ with $|c|^2=\Lambda=\lambda/A$).
+A local minimizer of $A\lambda_k$ under smooth ambient diffeomorphisms has
+$P(D)\le\sqrt{\lambda A}\int_D|U|<\sqrt\lambda A$; if connected with holes
+of areas $b_i$, $2\sqrt\pi(\sqrt{A+\sum b_i}+\sum\sqrt{b_i})\le P(D)$ and
+$\operatorname{inrad}(K_i)\ge c\,b_i/P(D)$. At a jump:
+$\operatorname{inrad}(K_i)\ge c\,g/((1-g)\sqrt\lambda)$,
+$k>\Gamma_h(\sqrt{1+ha}+h\sqrt a)^2$, $\sqrt\lambda\operatorname{diam}D<A\lambda/2$.
+Consequence \st{here}: at $\lambda=1$, $\sum_i|K_i|<A(A/(4\pi)-1)=A(k-S-1)$
+and $\min_i|K_i|<A^2/(4\pi h^2)$.
+
+\textbf{C. Deficit inside each hole} \st{P-unaud}
+\href{2026-11-20-deficit-inside-each-filled-hole.tex}{deficit inside each filled hole}.
+At the first jump, for every hole $K$ ($b=|K|$, $p=P(K)$):
+$S\le b/(4\pi)-N_{\intr K}(1)\le Cp[1+\log_+(b/p)]$; hence
+$h\le C[1+\log(2/g)]/g$. With separation $d$:
+$hg\le C[1+\log_+(Ck/(h(1+d)))]$. Rank-truncated: $g_j<1/(h+1)$.
+The proof drops the gain, $G\ge0$.
+
+\textbf{D. Uniform drop (non-effective)} \st{P-unaud}
+\href{2026-11-20-uniform-drop-after-filling.tex}{uniform drop after filling}.
+Fix $h$ with $\Gamma_h>\Gamma_{h-1}$ and $L>1$. There are $\eta>0$,
+$0<c<1/(hL)$ such that if $H(D)\le h$, $k=N_D(1)$,
+$4\pi k/|D|\ge(1-\eta)\Gamma_h$, then $H(D)=h$ and for every nonempty $T$
+($s=|T|$) every unit $u\in\operatorname{ran}\mathbf 1_{[0,L]}(H_{D_T})$
+has $\int_{K_i}|u|^2\ge c$ ($i\in T$); $\lambda_k(D_T)\le1-(L-1)sc/(1-sc)$;
+$|D_T|/|D|\ge(4\pi k/|D|)\Gamma_{h-s}^{-1}(1-sc)/(1-Lsc)$. Constants come
+from compactness.
+
+\textbf{E. Effective observation} \st{P-unaud}
+\href{2026-11-20-measuring-low-modes-in-filled-holes.tex}{measuring low modes}.
+Absolute $c,C$: if $H(D)\le h$ and $4\pi k\ge(1-\eta)\Gamma_hA$ with
+$0\le\eta\le cg^6$, then $D$ has $h$ holes; with $p=\exp(Cg^{-15})$, for
+$i\in T$, measurable $F\subset K_i$, $\theta=|F|/|K_i|>0$, every unit $u$ in
+the spectral subspace of $H_{D_T}$ through energy $2$ has
+$\int_F|u|^2\ge e^{-p}\theta^p$. With relatively closed $F_i\subset K_i$,
+$V_i=\intr K_i\setminus F_i$, $\alpha=e^{-p}\sum\theta_i^p$:
+$\Gamma_{h-|T|}|D_T|/(4\pi)\ge\frac{1-\alpha}{1-2\alpha}(k+\sum N_{V_i}(1))$.
+Uses the \href{2026-11-20-thick-paths-at-a-topology-jump.tex}{thick-path theorem}
+(clearance $w\ge cg^6$, at most $Cg^{-15}$ steps), the
+\href{2026-11-20-separation-of-extremal-holes.tex}{separation theorem}
+and the \href{../all-domains/2026-11-19-capacity-of-connecting-cuts.tex}{connecting-cut theorem}, all \st{P-unaud}.
+
+\textbf{F. Separation} \st{P-unaud} (separation file): $d_{\min}\ge
+cg\min(1,\sqrt{gk})$, $g^2k\le C(1+d)$, $h\le Cg^{-3/2}$ (all jumps).
+
+\textbf{G. Drilling and small holes} \st{P-unaud}.
+\href{../all-domains/2026-11-20-nodal-concentration-of-drillings.tex}{Nodal concentration}
+(any fixed parent, gap $\gamma=\lambda_{k+1}-\lambda_k$, relatively closed
+$K$, $\sigma=|K\cap\{|u|\ge\tau\}|$): $\lambda_k(D\setminus K)-\lambda_k\ge
+\gamma c/(E+\gamma+c)$, $c=4\pi\tau^2/\log(A/\sigma)$. Its Corollary
+``fill'': if $D'$ violates at rank $k$, the parent $G\supset D'$ obeys Pólya at
+$k,k+1$, and $b=|K|/|D'|<1/k$, then every unit eigenfunction at
+$\lambda_k(G)$ has $|K\cap\{\sqrt B|u|\ge t\}|/B\le\exp(-(1-kb)t^2/(k(k+1)b))$,
+$B=|G|$. Fixed smooth parents with a gap
+(\href{../circular-holes/2026-11-19-optimal-nodal-drilling.tex}{nodal drilling},
+\href{../circular-holes/2026-11-20-round-holes-at-a-dirichlet-boundary.tex}{round holes}):
+a disk $\overline B_r(x)$ shifts the cluster by the eigenvalues of
+$2\pi(b_xb_x^T/|\log r|+r^2G_x^TG_x)+o(\cdot)$; per removed area the cost is
+$+\infty$ off common nodes, $\|G_p\|_{HS}^2$ for optimal ellipses at a node,
+$(\pi^2/3)|g_p|^2$ for a tangent boundary disk.
+
+\textbf{H. Interfaces} \st{P-unaud}
+\href{2026-11-20-operators-on-shared-edges.tex}{shared edges}.
+For disks $D_i\Subset Q$, $F=Q\setminus\bigcup\overline D_i$, at regular $E$:
+$N_Q=N_F+\sum N_{D_i}+\operatorname{ind}_-G_\Sigma$,
+$G_\Sigma=\gamma_\Sigma(-\Delta_Q^D-E)^{-1}\gamma_\Sigma^*$. Tree
+decompositions admit edge operators giving exact count splitting; on a
+column sweep the last column of width $h\to0$ can receive $\ge m+1$
+states; for three unit columns of $(0,3)\times(0,20/\sqrt{21})$ at
+$E=33\pi^2/80$ the split $(1,0,1)$ is impossible.
+
+\textbf{I. Two-hole comparison.} For $\Omega=\mathbb D\setminus(\overline B_1\cup\overline B_2)$,
+$d_\Omega=d_{F_i}-d_{B_i}+g_i$, $g_i\ge0$. The target
+$\max_i(d_{F_i}-d_{B_i})>0$ holds for $0<E\le j_{1,1}^2$ \st{CA, exact rational}
+(\href{../circular-holes/2026-10-20-two-hole-screen.tex}{two-hole screen}) and for
+$\sqrt E\ge T$ with unevaluated $T$
+(\href{../circular-holes/2026-10-19-two-hole-deficit-handoff.tex}{two-hole handoff}; microlocal successor unaudited).
+
+\textbf{J. Localization} \st{P-unaud}
+\href{../all-domains/2026-11-20-localization-of-counting-excess.tex}{localization}:
+$\Gamma/\Gamma_n-1\le(1+o(1))\sqrt{\sqrt3/(2\pi)}\log n/\sqrt n$; an excess
+$\delta$ localizes to rank $O(\delta^{-2}\log^2(1/\delta))$.
+
+\textbf{Supporting structure} \st{P-unaud}:
+\href{2026-11-20-essential-cracks.tex}{essential cracks}
+(zero-area-cost reduction of complement components; a local topology repair
+of cost $o(r^2)$ fails);
+\href{2026-11-20-simple-thresholds-and-nodal-slits.tex}{nodal slits}
+and \href{2026-11-20-conical-double-witnesses.tex}{conical doubles}
+(full conjecture $\iff$ smooth connected finitely connected domains with a
+transverse double top eigenvalue; witnesses need not minimize);
+\href{2026-11-20-conformal-index-of-cluster-minimizers.tex}{conformal index}
+(second-variation positive index $\le m(m+1)/2-1$);
+\href{2026-11-19-stable-simple-eigenvalue-topology.tex}{smooth simple minimizers are simply connected}
+(needs smoothness and simplicity, neither known at the optimizer).
+
+\section{The mechanism}
+\textbf{4.1 Attainment.} Windows $D\cap B_L(x)$ missing a hole have ratio
+$\le\Gamma_{h-1}$, so near-maximizers keep all holes in a window of radius
+$Cg^{-3/2}$; this bounds area and rank. Hausdorff limits of the $h+1$
+complement continua, an angular Poincaré trace argument at nonpoint
+continua and polarity of points give a limit optimizer; strictness of the
+jump keeps $h$ separated holes of positive area; ball-truncation optimality
+gives boundedness. Filling one hole gives $(A+|K|)\Gamma_{h-1}\ge A\Gamma_h$.
+
+\textbf{4.2 Filling identity and exclusion criteria} \st{here}.
+By orthogonal min--max, $G_T(E)\ge0$ is an integer for every $E$. Since
+$|D_T|=|D|+|K_T|$, $d_D=d_{D_T}-d_{K_T}+G_T$. At the optimizer at $E=1$,
+\[
+ S=d_{K_T}(1)-d_{D_T}(1)-G_T(1),\qquad d_{D_T}\ge0\ \text{(Pólya, }h-|T|<h\text{ holes)}.
+\]
+The optimizer is excluded as soon as some filling violates Pólya, i.e.\ for
+some $T$:
+\begin{align*}
+ \text{(F-int)}\quad & G_T(1)>d_{K_T}(1)-S \iff d_{D_T}(1)<0;\\
+ \text{(F-drop)}\quad & \delta_T>\frac{\beta_T-g}{1-g}\iff
+ \alpha_T<\frac1{(1-g)(1-\delta_T)}-1\iff |D_T|\lambda_k(D_T)<4\pi k .
+\end{align*}
+(F-drop) follows from $\lambda_k(D_T)\ge4\pi k/|D_T|=(1-\beta_T)/(1-g)$.
+With $\delta_T=0$ it is $\alpha_T\ge g/(1-g)$, the attainment bound; the
+strict drop (D, E) therefore excludes exactly minimal holes and nothing
+more: E gives $\delta_T\ge\alpha_o/(1-\alpha_o)$, $\alpha_o=|T|e^{-p}$, so
+only holes with $\beta_T-g\lesssim e^{-p}$ are excluded.
+
+\textbf{Spread bound} \st{here}. Let $V_D$ be the span of the first $k$
+eigenfunctions of $D$ (zero extended), $H=H_{D_T}$ with eigenfunctions
+$\phi_j$, and $v\in V_D$ a unit vector orthogonal to $\phi_1,\dots,\phi_{k-1}$.
+Its spectral measure $\mu$ lives on $[\lambda_k(D_T),\infty)$ and
+$\int\lambda\,d\mu=q(v)\le1$. Then $\int(\lambda-1)_+d\mu\le\int(1-\lambda)_+d\mu\le\delta_T$,
+so $\int|\lambda-1|d\mu\le2\delta_T$; since $|\lambda-1|\ge(\lambda-1)^2/(\lambda+1)$,
+\[
+ \delta_T\ \ge\ \tfrac12\|(H+1)^{-1/2}(H-1)v\|^2\ \ge\ \tfrac12m_T,\qquad
+ m_T=\min_{v\in V_D,\|v\|=1}\|(H+1)^{-1/2}(H-1)v\|^2 .
+\]
+Here $(H-1)v\in H^{-1}(D_T)$ acts by $\phi\mapsto\int_D\nabla v\cdot\nabla\phi-v\phi$:
+the residual $(\lambda_i-1)u_i$ inside $D$ plus, for smooth $\partial K_T$,
+the single layer of the normal derivative on $\partial K_T$. $m_T>0$ when
+$D_T$ is connected (an eigenfunction of $D_T$ vanishing on $K_T$ is zero by
+analyticity). So (F-drop) follows from $m_T>2(\beta_T-g)/(1-g)$. The
+Bernoulli law $|\nabla U|^2=\Lambda=1/A$ on the reduced boundary suggests a
+flux of size $A^{-1/2}$, polynomial in $g$; but combinations in $V_D$
+localized away from $K_T$ can make $m_T$ small, and the constraint
+$v\perp\phi_{<k}$ is the only extra information.
+
+\textbf{4.3 Small holes: log capacity versus area.} For a fixed parent with
+a gap, filling a radius-$r$ disk where the parent cluster has value
+$b_x\ne0$ drops the eigenvalue by about $2\pi|b_x|^2/|\log r|$, while it
+adds relative area of order $r^2$; then (F-drop) holds. So small holes of
+an optimizer must sit near common nodes of the filled parent's top
+cluster. This is non-uniform (fixed parent and gap; the parent $D_T$ moves
+with $g$). The uniform substitute is Corollary ``fill'' (G): at the first
+jump, for a hole with $b=\alpha_T<1/k$, integrating the tail gives
+\st{here}
+\[
+ \int_{K_T}|u|^2\le\frac{b}{1+b}\Big(1+\log\frac{1+b}{b}\Big)\frac{k(k+1)b}{1-kb}
+\]
+for every unit eigenfunction of $D_T$ at $\lambda_k(D_T)$, compared with the
+area fraction $b/(1+b)$. Against E's $e^{-p}$ there is no contradiction.
+The regime $b<1/k$ (hole below one Weyl cell, $4\pi(1-g)$) exists only if
+$S<1-g$, essentially the rank-truncated optimizer.
+
+\textbf{4.4 Interface-gain bookkeeping.} At regular $E$ with smooth
+$\partial K_T$, $G_T(E)=\operatorname{ind}_-\gamma(H_{D_T}-E)^{-1}\gamma^*$ on
+$L^2(\partial K_T)$ (H); for rough $\partial K_T$ the response-form lift
+splitting of H must be rechecked. Two-term Weyl heuristics for smooth $K$
+\st{HEUR}: $G_K\approx2P(K)\sqrt E/(4\pi)$ (both sides of the wall),
+$d_K\approx P(K)\sqrt E/(4\pi)$, so the gain pays the hole's deficit twice
+and (F-int) has margin $\approx P(K)\sqrt E/(4\pi)+S$. On unit-area annuli
+($2P(K)\sqrt E/(4\pi)=a\sqrt E$) the ratio $G/(a\sqrt E)$ at $E=3000$ is
+$0.65,1.27,1.18,0.92$ for $a/b=0.05,0.2,0.5,0.8$ \st{NUM}, consistent with
+this. At wavelength scale $G$ can vanish: small holes (annuli: $G=0$ for
+$E\le1000$ at $a/b=0.05$, and at $E=200$ for $a/b=0.2$), and holes at nodal
+crossings. Gains do
+not add over holes ($G_T\ne\sum G_{\{i\}}$). Every \emph{universal} version
+is Pólya again: ``$G_K\ge d_K-d_{D\cup K}$ for all $D,K,E$'' is $d_D\ge0$,
+and H's target $\operatorname{ind}_-G_\Sigma\ge\sum d_{D_i}-d_Q$ is Pólya for
+$F$. A useful lemma must use the surplus sign, global minimality or the
+audited structure. The boundary-transport slit form ($K\le T$ with Tang--Wang slack) is
+the same interface problem.
+
+\textbf{4.5 Size of the gap.} Need, for one $T$, $\alpha_T<g/(1-g)+O(\delta_T)$
+or a drop $\delta_T\gtrsim\beta_T-g$. Available: $\alpha_{\min}<(k-S)/h^2$
+(from B) with $k\le Cg^{-3}$, $h\le C\log(2/g)/g$, and
+$\delta\ge e^{-p}$, $p=\exp(Cg^{-15})$. The area side is off by up to
+$g^{-4}$; the drop side by a doubly exponential factor.
+
+\section{Obstructions and failed attempts}
+\begin{enumerate}\itemsep1pt
+\item \emph{Isolated pair-interface indices do not add} (F-RECT-03/04/06).
+Three serial rectangles: both pair indices $0$, full index
+$\lfloor M\sqrt5\rfloor$
+(\href{../all-domains/2026-09-26-new-endpoint-ingredients.tex}{26 September interface report});
+H's $(1,0,1)$ example. Scope: graph-only corrections. Change: keep the joint
+Dirichlet-to-Neumann/Green operator and off-diagonal coupling.
+\item \emph{One interface can carry unbounded counting interaction} (F-IF-04):
+H's column sweep ($\ge m+1$ states in a vanishing column). No estimate
+charges a cut to its own area, even with an additive constant. Change:
+charge globally.
+\item \emph{Filling can worsen the product} (F-TOP-02;
+\href{../all-domains/2026-11-20-boolean-functions-by-moving-round-holes.tex}{Boolean file},
+``A direct test of descent by filling holes''): holes at nodal crossings
+$p_i=(i\pi/m,\pi/m)$ of the simple square level $2m^2$ give
+$\lambda_k(U_S)=\lambda+O(r^4)$, so every filling raises $|D|\lambda_k$
+($\delta\ll\beta$), near the Weyl ratio from below. Change: use the
+surplus sign or global optimality.
+\item \emph{Cuts raise eigenvalues} (F-05-03): a zero-area segment moves the
+square ground state from $2\pi^2$ to $5\pi^2$
+(\href{2026-09-11-note-05-07-geometric-reductions.tex}{Note 05});
+slit-local accounting fails at low energy (annulus with $b=j_{2,1}+a^3$:
+kill count $1$ versus slit share $0.82$;
+\href{2026-11-23-route-triage.tex}{triage} Section 4).
+On lattice perforations no cut to prescribed connectivity keeps even one
+low state (F-TOP-08).
+\item \emph{Mode-restoration gains are not additive} (F-CIRC-01--08): two holes
+can block the same disk ground state.
+\item \emph{Dropping the gain fails} (F-TOP-05): $R=(0,73/25)\times(0,1)$ minus
+two $0.9\times0.98$ squares at $E=2.01\pi^2$ has all deficits positive but
+$\max_i(d_{F_i}-d_{Q_i})<0$ with $g_i=1$ (two-hole handoff, Section ``Why
+deficit positivity alone cannot close''). Change: estimate $G$.
+\item \emph{Descent and first-order tests} (F-TOP-04, 06, 07): torsion descent
+is refuted on annuli; a smooth five-hole domain has a positive-definite
+Möbius Hessian at a stationary simple rank 4; the conformal pole test is
+saturated by stationary annuli and healing a null connector costs order $r^2$.
+\item \emph{Whitney squares lose $T\log T$} inside a radius-$T$ disk
+(deficit file): source of the logarithm in $h\le C\log(2/g)/g$. Change:
+couple states across artificial squares, or prove $d_K\le CP(K)\sqrt E$.
+\item \emph{Inradius and connectedness give no observation}: a two-room
+polygon has a filled disk of fixed inradius with vanishing parent mass
+(nodal concentration file). Observation needs the strict jump (E).
+\item \emph{Fixed-parent drilling asymptotics are not uniform} (G); the
+uniform drop of D is non-effective; E's propagation is exponential in a
+chain of $Cg^{-15}$ steps.
+\item \emph{Regularity routes stall} (F-06-01, F-TOP-01): Bernoulli law alone
+does not exclude holes at a multiple top level (Airy file); smooth simple
+minimizers are simply connected but neither property is known.
+\item \emph{No universal hole cap from attainment or terminal filling}
+(F-CIRC-09--11, F-TOP-03): terminal-filling representatives can have
+$S/\sqrt k\to0$
+(\href{../circular-holes/2026-10-19-uniform-hole-cap.tex}{uniform hole cap});
+filling a hole of area $b$ improves a coefficient $c$ only to
+$\max(c,4A/(A+b))$ without a geometric fraction (F-DOP-04).
+\item \emph{Later jumps} carry the extra area term (deficit file); the
+induction is used only at the first jump.
+\end{enumerate}
+IDs refer to group (3) of the
+\href{../overview/failed-approaches.tex}{failure register}, which lists all
+entries on optimizers, filling, topology reduction and interfaces.
+
+\section{Unverified inputs and possible estimates}
+\textbf{Dependencies of the first-jump argument.}
+An independent audit of the following steps remains necessary for an
+unconditional exclusion based on these inputs.
+
+A: the window inequality $(1-\epsilon)(1-a/L)^2/(1+2\log2/a^2)\le1-g(1-p_L)$
+and its finite-propagation input; that windows have only old holes; the
+weak lower condition at Hausdorff limits (merging continua, slits, points);
+the equality chain $A_*\le|D|\lambda_k\le|D|\le A_*$; finite extinction; the
+boundary-mass bound; the rank-truncated selection with $\min(j,N)$.
+B: that the optimizer is a two-sided local minimizer under ambient
+diffeomorphisms; the Airy calibration and blowup law; Kato inequality
+$\mu\ge\sqrt\Lambda|D\mathbf 1_D|$; inradius covering.
+C: $N_{D\cup K}(1)\ge k+N_{\intr K}(1)$; connected exterior of $K$; the
+Whitney count.
+D: positive hole area in limits; the analyticity contradiction; the
+observation-matrix min--max.
+E: $R\ge c\min(1,\sqrt{gA})$, $d\ge cgR$, $w=c_1g^3R^3/A\ge cg^6$, step count
+$Cg^{-15}$; the point $|u(y)|\ge(2|G|)^{-1/2}$; harmonic lift bound $M=C/w$;
+interpolation $|u(z)|\le(C/\beta)^nm+M2^{-n}$; the chain iteration and
+$\beta=c\theta g^4$.
+
+\textbf{Filling criteria.} The criteria in 4.2 require inclusive counts
+with multiplicities and allow rough interfaces. A sufficient result would
+identify an optimizer property $X(D,K)$ and a computable $\Phi$ with
+$X\Rightarrow G_K(1)\ge\Phi>d_K(1)-S$, or
+$X\Rightarrow\delta_T\ge\Phi>(\beta_T-g)/(1-g)$.
+The choices $\Phi=d_K$ and $\Phi=\beta$ under geometric hypotheses alone
+are obstructed by concentric annuli and the nodal-crossing family
+(Section~8). The positive surplus, global minimality, Bernoulli flux
+and spectral observation are possible additional inputs.
+
+\textbf{Possible restricted regimes.} One could prove the lemma for
+(i) holes with $\alpha_T\le Cg$: a drop $\delta_T\ge(C-1)g+\epsilon$ with
+explicit constants; or (ii) a polynomial drop $\delta_T\ge cg^M$ (for
+instance $m_T\ge cg^M$ from boundary flux), replacing $e^{-p}$; state
+exactly which hole sizes it excludes; or (iii) the regime $S<1$ via
+Corollary ``fill'' and a matching mass lower bound.
+
+\section{Filling and cuts at a first jump (24 November)}
+\paragraph{What filling achieves.}
+The \href{2026-11-24-joint-interface-filling-criteria.tex}{joint-interface
+argument} writes the inverse-Laplacian gain for filling as the squared
+energy norm of the joint harmonic lift. Let $\ell=k+N_{\intr K_T}(1)$ and
+let $V$ be the separated occupied space of dimension $\ell$. If the least
+eigenvalue of the compression of $H_{D_T}^{-1}$ to $V$, minus one, exceeds
+$(d_{K_T}(1)-S)/\ell$, then $|D_T|\lambda_\ell(D_T)<4\pi\ell$.
+The \href{2026-11-24-hole-response.tex}{inclusive threshold formula}
+treats the equality directions and the residual mass on a rough interface.
+Selection of a filling that pays $d_{K_T}(1)-S$ remains open.
+The \href{2026-11-24-stationary-annulus-inverse-compression.tex}{stationary
+annulus calculation} exhibits a rank-five stationary doublet where filling
+raises the product. At radius ratio $1/5$ and rank $22$, the reported
+spectral drop is about $0.158$ while the fixed-child compression yields
+about $5.56\cdot10^{-7}$ (floating-point diagnostic). Rank reordering can
+thus matter greatly. The supporting-point cutoff in the
+\href{2026-11-20-optimizers-at-fixed-connectivity.tex}{attainment argument}
+uses all $N_D(1)$ states; rank truncation alone would leave the cluster
+endpoint unproved. No new independent audit of attainment is recorded.
+
+\paragraph{A sufficient quantitative test for opening a cut.}
+Assume the first-jump hypotheses in Section~1 with
+$\lambda_k(D)=1$, $N_D(1)=k$, $A=|D|$, and $S=k-A/(4\pi)>0$.
+Let $F$ be a relatively closed zero-area cut in $D$ for which
+$D'=D\setminus F$ has at most $h-1$ holes. For example, one can test
+the portion in $D$ of a simple rectifiable arc joining two distinct
+complementary components with interior in $D$. Write $P$ for the
+orthogonal projection in the Dirichlet-energy inner product onto the
+zero extension of $H^1_0(D')$ in $H^1_0(D)$. The lift
+$w_i=(I-P)u_i$ has the trace of a normalized eigenfunction $u_i$ on
+the cut and is energy-orthogonal to $H^1_0(D')$. For $e>1$ define
+\[
+ M_{ij}(e)=
+ \sqrt{\frac{e}{\lambda_i(e-\lambda_i)}}\
+ \langle w_i,w_j\rangle_\nabla\
+ \sqrt{\frac{e}{\lambda_j(e-\lambda_j)}},\qquad
+ 1\le i,j\le k .
+\]
+Let $\mu_1(M)\ge\cdots\ge\mu_k(M)$ be its eigenvalues. For any integer
+$0\le d<S$ set $e_d=4\pi(k-d)/A>1$. Then
+\[
+ \mu_{d+1}(M(e_d))<1
+ \quad\Longrightarrow\quad |D'|\lambda_{k-d}(D')<4\pi(k-d).
+\]
+Indeed, on the occupied vectors $v=\sum c_i u_i$ the cut inverse
+satisfies $H_{D'}^{-1}v=P H_D^{-1}v$ by the weak resolvent equation
+and zero extension. Its quadratic form minus $e^{-1}\|v\|^2$ equals
+\[
+ \sum_i\Big(\frac1{\lambda_i}-\frac1e\Big)|c_i|^2
+ -\Big\|\sum_i\frac{c_i}{\lambda_i}w_i\Big\|_\nabla^2 .
+\]
+After scaling the coefficients by
+$\sqrt{(e-\lambda_i)/(e\lambda_i)}$ this is the form of $I-M(e)$.
+The hypothesis gives a positive subspace of dimension $k-d$, hence
+$\lambda_{k-d}(D')<e_d$ by min--max. Multiplication by $|D'|=A$ gives
+the claim. This is a sufficient test for a hypothetical optimizer. When
+$0<S<1$, it permits no lost dimension, and every unit threshold
+eigenfunction $u$ would have to satisfy
+$\|(I-P)u\|_\nabla^2<S/k$ for the test to succeed. The missing step is to
+choose a cut using optimality and the positive surplus. Averaging segments
+joining two interior disks in different complementary components is one
+possible selection method. Weighted boundary stationarity alone has not
+provided the required estimate.
+
+\section{Model computations}
+\textbf{Recorded computations.} For unit-area annuli
+$a/b=0.02,0.2,0.5,0.8,0.95$, the
+\href{2026-11-23-route-triage/annulus_check.py}{Bessel root calculation}
+gives $N(6000)=455,451,438,412,364$ (two-term Weyl
+$455.2,450.7,439.6,411.9,341.0$) \st{NUM}.
+The \href{../circular-holes/2026-10-20-two-hole-screen/computations/certify_rectangle_gap.py}{two-hole rectangle-gap checker}
+is the computational dependency for the low-energy result in I \st{CA}.
+
+\textbf{Exact values.} Unit-area disk: $\lambda_1=\pi j_{0,1}^2=18.1684$,
+$\lambda_{2,3}=46.1248$, $\lambda_{4,5}=82.8583$, $\lambda_6=95.7283$
+($j_{0,1}=2.404826$, $j_{1,1}=3.831706$, $j_{2,1}=5.135622$, $j_{0,2}=5.520078$);
+$|D|\lambda_1/(4\pi)=1.4458$; unit square $\lambda_1=2\pi^2$. Disks and
+concentric annuli satisfy strict Pólya \st{EXT} (FLPS), so an inequality
+equivalent to Pólya is never tested by them; only stronger ones are.
+
+\textbf{Filling on annuli} \st{NUM}, unit area, $K$ the inner disk, parent
+the disk (script below, run 23 Nov, 16 s):
+\begin{center}\small
+\begin{tabular}{lll}
+$a/b$ & $G$ versus $d_K$ on $E\in[1,3000]$ & rank-$k$ drop $\delta/\beta$ ($\beta=a^2/b^2$)\\\hline
+$0.05$ & $G<d_K$ on $35.6\%$, last at $E=2928$; $G=0$ for $E\le1000$ & $k=1{:}\,154$, $k=5{:}\,0.07$, $k=20{:}\,{<}0.01$\\
+$0.2$ & $9.1\%$, last $2520$; at $E=200$: $G=0$, $d_K=0.66$ & $k=1{:}\,15.1$, $k=5{:}\,0.82$, $k=20{:}\,{<}0.01$\\
+$0.5$ & $0.9\%$, last $1018$ & $k=1{:}\,3.41$, $k=20{:}\,1.52$, $k=40{:}\,1.44$\\
+$0.8$ & $0.9\%$, last $489$ & $k=1{:}\,1.53$, $k=20{:}\,1.15$\\
+\end{tabular}\end{center}
+At $a/b=0.2$, $E=200$ the hole has inradius $a\sqrt E=1.63$ wavelengths,
+area fraction $0.04$, and $P=4.34<A\sqrt E=14.1$: perimeter, inradius
+and area hypotheses alone do not give $G\ge d_K$. $\delta/\beta<1$ means
+filling raises the product (high angular modes vanish at the center, as at
+nodal crossings); $\delta/\beta\gg1$ at $k=1$ is the log-capacity effect.
+\begin{verbatim}
+import numpy as np; from scipy import special, optimize
+def disk(R,Em):
+    out=[]
+    for n in range(400):
+        z=special.jn_zeros(n,200); z=z[z<R*np.sqrt(Em)]
+        if len(z)==0: break
+        for x in z: out+=[(x/R)**2]*(1 if n==0 else 2)
+    return np.sort(out)
+def annulus(a,b,Em):             # same root finder as annulus_check.py
+    out=[]; km=np.sqrt(Em); J,Y=special.jv,special.yv
+    for n in range(600):
+        f=lambda k:(J(n,k*a)*Y(n,k*b)-Y(n,k*a)*J(n,k*b))/np.sqrt(
+            (J(n,k*a)**2+Y(n,k*a)**2)*(J(n,k*b)**2+Y(n,k*b)**2))
+        k0=max(0.05,(n-2)/b*0.9) if n>5 else 0.05
+        if k0>km: break
+        ks=np.linspace(k0,km,int((km-k0)*200)+400); v=f(ks); ok=np.isfinite(v)
+        for i in range(len(ks)-1):
+            if ok[i] and ok[i+1] and np.sign(v[i])!=np.sign(v[i+1]) \
+               and abs(v[i]-v[i+1])<1.5:
+                out+=[optimize.brentq(f,ks[i],ks[i+1])**2]*(1 if n==0 else 2)
+    return np.sort(out)
+Em=3000; Es=np.linspace(1,Em,30000)
+for q in [0.05,0.2,0.5,0.8]:
+    b=1/np.sqrt(np.pi*(1-q*q)); a=q*b
+    eA,eB,eK=annulus(a,b,Em),disk(b,Em),disk(a,Em)
+    N=lambda e:np.searchsorted(e,Es,side='right')
+    G=N(eB)-N(eK)-N(eA); dK=a*a*Es/4-N(eK); bad=np.where(G<dK)[0]
+    print(q,len(bad)/len(Es),Es[bad[-1]])
+    for k in [1,5,20,40]: print(k,(1-eB[k-1]/eA[k-1])/(q*q))
+\end{verbatim}
+
+\textbf{Other computable families.} Nodal-crossing squares (obstruction 3);
+the two-square rectangle (obstruction 6, exact counts $N_{Q_i}=0$,
+$N_{F_i}=N_R=2$, $N_{\Omega_R}=1$); the triage annulus at $E=1$,
+$b=j_{2,1}+a^3$: $N=5$, slit count $4$, slack $T\approx2.59$.
+
+\section{Sources for the first-jump argument}
+\begin{enumerate}\itemsep0pt
+\item \href{2026-11-23-route-triage.tex}{Route triage}: Sections 4--5.
+\item \href{2026-11-20-optimizers-at-fixed-connectivity.tex}{Attainment}: all.
+\item \href{2026-11-20-perimeter-and-hole-inradius.tex}{Perimeter and inradius}: theorem and application.
+\item \href{2026-11-20-deficit-inside-each-filled-hole.tex}{Deficit in each hole}: all.
+\item \href{2026-11-20-uniform-drop-after-filling.tex}{Uniform drop}: observation-matrix section.
+\item \href{2026-11-20-measuring-low-modes-in-filled-holes.tex}{Low modes in filled holes}: all.
+\item \href{../all-domains/2026-11-20-nodal-concentration-of-drillings.tex}{Nodal concentration}: theorem, Corollary ``fill'', two-room example.
+\item \href{2026-11-20-operators-on-shared-edges.tex}{Shared edges}: tree proof, star lemma, circle traces, column sweep.
+\item \href{../all-domains/2026-11-20-boolean-functions-by-moving-round-holes.tex}{Boolean file}: filling section only.
+\item \href{../circular-holes/2026-10-14-circular-counterexample-reduction.tex}{Circular reduction}: Sections 1--2 (patch identity, nonadditivity).
+\end{enumerate}
+Additional dependencies for the attainment, perimeter and observation arguments are listed in A, B and E.
+
+\section{Pitfalls}
+\begin{itemize}\itemsep0pt
+\item \emph{Class and rank.} The optimizer minimizes over all bounded open
+$V$ with $H(V)\le h$, possibly disconnected; competitors that drill
+interior holes leave the class, closed balls attached at boundary points do
+not. Do not mix the all-rank optimizer ($S=gk$) with the rank-truncated one
+($S_j\le1$).
+\item \emph{Inclusive versus strict counts}, and endpoint multiplicities
+when passing through regular energies.
+\item \emph{Uniformity as $g\to0$.} $g$ is unknown; a proof must work for
+every $g\in(0,0.234)$. Compactness constants (D) cannot be compared with
+explicit bounds; fixed-parent asymptotics (G) are not uniform.
+\item \emph{Lower topology.} Pólya on fillings is available only at the
+first jump; later jumps add $(\Gamma_{h-1}-1)|K|/(4\pi)$.
+\item \emph{Equivalent reformulations} ((F-int), (F-drop), H's target) are not
+progress; neither is a positive remainder without the required size.
+\item \emph{Joint fillings}: observation masses and gains refer to the jointly
+filled parent; single-hole gains do not add.
+\item \emph{Actual complement}: point and slit holes count; $|\partial K|=0$
+holds at the optimizer (finite perimeter, connected exterior) but not in
+general.
+\item \emph{Numerics}: Ritz values are upper bounds; absence of a numerical
+surplus excludes nothing.
+\end{itemize}
+
+\section*{Handoff}
+\begin{description}\raggedright\itemsep0pt
+\item[Objective and exact claim.] Identify a filling or a topology-reducing cut that excludes a positive-surplus first-jump optimizer.
+\item[Status.] Inputs as tagged; 4.2, the spread bound, the tail integral
+in 4.3 and the hole-area consequences of B are elementary derivations made
+here, unaudited. The cut test in Section~7 is sufficient; the choice of a qualifying cut is open.
+\item[Hypotheses, conventions, and domain or data regime.] Section 2.
+\item[Inputs read and canonical dependencies.] The files linked in Sections
+1--5, the audit ledger and failure register (snapshot of 23 November).
+\item[Established result or first unresolved implication.] Excluding the
+first-jump optimizer (C5).
+\item[Attempts ruled out, with the precise obstruction.] Section 5; the
+annulus table rules out $G\ge d_K$ from geometric hypotheses alone.
+\item[Files created or changed.] This note incorporates the 23 November brief and the subsequent topology-status results.
+\item[Numerical evidence and unavailable material.] Section 8, floating
+point; the script is reproduced above, its output is not evidence for any theorem.
+\item[Checks actually completed and their limits.] Statements compared with
+the source files; annulus counts cross-checked against
+\texttt{annulus\_check.py} at $E=6000$; no proof audited.
+\item[Next decisive calculation or lemma.] Verify the first-jump inputs and prove an optimizer-specific estimate forcing either sufficient filling gain or a cut that passes the test of Section~7.
+\end{description}
+\end{document}

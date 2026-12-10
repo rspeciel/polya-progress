@@ -1,0 +1,436 @@
+% Created: 2026-11-24
+% Edited: 2026-11-24
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\negind}{n_-}
+\title{Certified branch pruning for a fixed square-lattice threshold}
+\author{}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an exact family bound for the ordinary killed square-lattice
+Laplacian and use it to compute the maximal normalized count in small
+boxes with an optional perimeter cap. For the $6\times6$ box at $t=3/4$
+the normalized optimum is $16\pi/51$. If a rectangular box has one or
+two occupied levels, centered Ferrers masks suffice. A three-level
+$4\times4$ example has higher density than any Ferrers mask. The number
+of branches needed at the continuum transfer scales remains open.
+\end{abstract}
+
+\section{The objective and the family bound}
+
+Fix an integer $M\ge1$, a positive nonintegral rational $t=p/q$ with
+$p,q$ relatively prime and $q>0$, and the box
+$B=\{0,\ldots,M-1\}^2$. For $J\subset B$ let $K_J=4I-\mathsf A_J$,
+with $\mathsf A_J$ the nearest-neighbour adjacency on $J$. This is
+the Dirichlet lattice operator, so its diagonal remains four at
+sites with fewer than four neighbours in $J$.
+Write $N_t(J)=\negind(K_J-tI)$ and $N_t(\varnothing)=0$.
+Since $K_J$ has a monic integer characteristic polynomial, $t$ is
+not an eigenvalue. Strict and inclusive conventions therefore agree.
+The objective is
+\[
+ d_M(t)=\max_{\varnothing\ne J\subset B}\frac{N_t(J)}{|J|},
+ \qquad g_M(t)=\frac{4\pi}{t}\,d_M(t).
+\]
+The positive common multiplier can be omitted in all optimization
+comparisons. If $J$ has several connected components for
+nearest-neighbour adjacency, its count is their sum. Its density
+$N_t(J)/|J|$ is their size-weighted average, so a maximizing component
+can be chosen connected.
+
+\begin{proposition}[Family bound]\label{prop:family}
+For $F\subset U\subset B$ put $f=|F|$, $a=N_t(F)$ and $b=N_t(U)$.
+If $b>0$, every nonempty $J$ with $F\subset J\subset U$ satisfies
+\[
+  \frac{N_t(J)}{|J|}\le\frac{b}{f+b-a}.
+\]
+If $b=0$, all those counts vanish.
+\end{proposition}
+
+\begin{proof}
+Intersecting a negative subspace on $J$ with the coordinate subspace
+on $F$ loses at most $|J|-f$ dimensions. Extension by zero maps
+negative subspaces on $J$ into negative subspaces on $U$. Hence,
+for $m=|J|$,
+\[
+  N_t(J)\le\min\{b,a+m-f\}.
+\]
+Let $m_0=f+b-a$. Since $a\le f$, the function
+$1-(f-a)/m$ is nondecreasing in $m>0$ and $b/m$ is decreasing.
+Their minimum is bounded by its value $b/m_0$ at their intersection.
+Here $m_0>0$ if $b>0$, since $m_0\ge b$. The case $b=0$
+follows directly from inclusion.
+\end{proof}
+
+Using only $b$ and the minimum size $f$ would give $b/f$ when
+$f>0$. The new denominator accounts for the minimum number of
+sites required to acquire the $b-a$ additional levels. The bound is
+valid without any monotonicity of the normalized ratio itself.
+
+\section{Exact search and arithmetic}
+
+A connected completion of $F\subset U$ lies in a single component
+of $U$ containing $F$. Split the branch over these components;
+an empty list gives no completion.
+
+Initialize the best density with rectangles; update it with $U$
+and improving components of $F$. If Proposition~\ref{prop:family}
+bounds the branch by this attained value, discard it. Otherwise
+split on the presence of a free site, preferring most neighbours in
+$F$, then in $U$, then the first site in row-major order.
+At $F=U$ the bound is exact.
+
+Apply each square symmetry to $(F,U)$ and translate the coordinate
+minima of $U$ to zero. Of these representatives, retain the least
+$(U,F)$ in lexicographic bit-pattern order. Each fits in $B$ and
+the isometries preserve all completion densities. A previously
+visited representative needs no repeat since the incumbent only
+increases. Mask inertias use this cache with $F=\varnothing$.
+Binary splits decrease the number of free sites; component splits
+decrease $|U|$.
+
+The inertia of the integer matrix $H=qK_J-pI$ is the inertia of
+$K_J-tI$. Every leading principal minor $\Delta_k$ is nonzero by the
+same rational-root argument applied to that principal submask.
+With $\Delta_0=1$, symmetric elimination gives diagonal entries
+$\Delta_k/\Delta_{k-1}$, so sign changes count negative eigenvalues.
+The implementation stores the trailing Schur complement scaled by
+the preceding determinant. Its entries are bordered determinants.
+At pivot $\Delta_k$ the next trailing entry is
+$(\Delta_k h_{ij}-h_{ik}h_{kj})/\Delta_{k-1}$ by the Schur update.
+The code checks exact division and compares ratios by integer cross-products.
+
+\section{Executed checks and counts}
+
+The stored \href{2026-11-24-fixed-threshold-mask-pruning/prune_masks.py}
+{search script} uses only the Python standard library. It checks
+fraction-free inertia against independent exact rational Schur
+elimination on all $511$ nonempty submasks of the $3\times3$ box
+at $t=7/4$. At each of the first three settings in the table,
+a separate unpruned traversal of all $65535$ nonempty masks using
+the integer inertia routine checks the optimum. With connectivity
+and symmetry quotient alone, the $4\times4$ box has $1280$
+connected mask classes.
+
+\begin{center}
+\begin{tabular}{c c c r r r}
+\hline
+$M$ & $t$ & $d_M(t)$ & branch states & pruned states & evaluated inertias\\
+\hline
+$4$ & $7/8$ & $1/14$ & $42$ & $21$ & $30$\\
+$4$ & $7/4$ & $1/6$ & $194$ & $87$ & $75$\\
+$4$ & $11/4$ & $3/8$ & $590$ & $241$ & $226$\\
+$6$ & $3/4$ & $1/17$ & $14410$ & $7075$ & $10780$\\
+\hline
+\end{tabular}
+\end{center}
+
+Branch states are distinct connected canonical pairs. Evaluated
+inertias count distinct nonempty canonical masks, including
+incumbents and the lower and upper sets appearing in pruning. The
+$6\times6$ box contains $2^{36}-1$ nonempty masks. The exact
+branch search gives $g_6(3/4)=16\pi/51<1$, using the indicated
+number of inertia evaluations; there is no separate exhaustive
+check at this size. The
+\href{2026-11-24-fixed-threshold-mask-pruning/benchmark.json}{benchmark receipt}
+records the settings, objective fractions and maximizing site sets.
+To rerun it from the project root:
+\begin{verbatim}
+PYTHONDONTWRITEBYTECODE=1 python3 -B \
+  research/almost-polya/2026-11-24-fixed-threshold-mask-pruning/prune_masks.py \
+  --benchmark
+\end{verbatim}
+The comparison measures checked matrices and states. No universal
+runtime extrapolation is made from these small boxes.
+
+\section{A smaller family when at most two levels are allowed}
+
+Write the rectangular host as $B=I_L\times I_H$, with the sites of
+each interval in centered order $0,1,-1,2,-2,\ldots$ after translation.
+A centered Ferrers mask has initial row intervals, with row lengths
+nonincreasing in centered row order. There are $\binom{L+H}{H}$,
+including the empty mask.
+
+\begin{proposition}[Low-count reduction]\label{prop:ferrers}
+If $N_t(B)\in\{1,2\}$, let $m_*(t)$ be the minimum cardinality
+of a mask $J\subset B$ with $N_t(J)>0$. A centered Ferrers mask
+attains $m_*(t)$, and the maximal count density equals $1/m_*(t)$.
+\end{proposition}
+
+\begin{proof}
+The form of $K_J$ on vectors extended by zero is
+\[
+  q(u)=\sum_{\{x,y\}:|x-y|_1=1}|u(x)-u(y)|^2
+\]
+over all unoriented edges of the infinite lattice. Replacing a real
+trial vector by its absolute value can only decrease this form.
+We show that a nonnegative trial vector can be made nonincreasing
+in both centered coordinate orders, preserving its norm and support
+cardinality and decreasing $q$.
+
+Rearrange each row into its centered decreasing order. Its
+one-dimensional edge energy decreases by the following observation.
+For nested finite nonempty sets $A\subset D\subset\mathbb Z$,
+the sum of the products of the edge differences of $1_A$ and
+$1_D$ equals the number of edges from $A$ to $D^c$. The two extreme
+outside neighbours of $A$ are distinct, and at most $|D|-|A|$ of
+them can belong to $D$. Hence the number is at least
+$\max(0,2+|A|-|D|)$. Nested centered intervals with the two prescribed
+sizes achieve this minimum, since the centered order alternately
+extends the interval at its two ends. Applying this observation to
+two superlevel sets of the row and integrating in both levels proves
+the energy comparison by the layer-cake identity. Empty levels
+have cross-energy zero.
+
+Across two consecutive rows, the vertical energy is the sum of
+their two squared norms minus twice their scalar product. Their
+scalar product increases under simultaneous centered ordering:
+each intersection of two superlevel sets now has the largest
+possible size, namely the minimum of the two sizes. The same
+argument then applies when sorting the columns. Sorting columns
+preserves the established inequalities between columns at each
+row, because decreasing order statistics preserve pointwise
+inequalities between two sequences. The final vector has the same
+positive values with multiplicity, is supported on a centered
+Ferrers mask, and has no larger Rayleigh quotient. This proves the
+claim about $m_*(t)$.
+
+By component additivity, consider a connected mask $J$. It cannot
+have more than two levels at $t$, by min--max in the ambient box.
+If it has one, its density is at most $1/m_*(t)$. If it has two,
+take a real second eigenvector $u$ orthogonal to the strictly
+positive ground eigenvector. The ground eigenvalue is simple on
+a connected mask, by Perron--Frobenius for its adjacency matrix.
+Both $u_+=\max(u,0)$ and $u_-=\max(-u,0)$ are nonzero. With
+$u=u_+-u_-$ and $\langle K_Ju_-,u_+\rangle\le0$ from the
+nonpositive off-diagonal entries, testing the equation against
+$u_+$ gives $q(u_+)\le\lambda_2\|u_+\|^2$. The same inequality
+holds for $u_-$. Their disjoint supports therefore both have
+size at least $m_*(t)$, and the density is again at most $1/m_*(t)$.
+A mask of minimum size with a level below $t$ attains this density.
+\end{proof}
+
+On an $M$-by-$M$ square, $M\ge2$, the second and third eigenvalues
+coincide: the product sine modes $(1,2)$ and $(2,1)$ have the same
+energy. Thus only the one-level case occurs there. Both cases occur
+on rectangles, for example a $2$-by-$3$ host at $t=13/4$ has two
+occupied levels.
+
+For the $6\times6$ test at $3/4$, the full box has one level and
+the minimum cardinality among its $923$ nonempty Ferrers masks
+is $17$. This independently verifies the shape search at that
+threshold. As a negative control, at $11/4$ in the $4\times4$ box
+the ambient count is three and all $69$ nonempty Ferrers masks
+have optimum density $1/3$, below the unrestricted optimum $3/8$.
+The compression is therefore specific to the low-count regime.
+The Ferrers calculation uses exact rational Schur elimination, separate
+from the branch search's fraction-free implementation.
+
+\section{Search under an exact perimeter cap}
+
+Let $P(J)$ count lattice edges between $J$ and its complement in
+$\mathbb Z^2$, including all exits from the host box. The input cap
+$P_*$ is a nonnegative integer. This is the family in the
+\href{2026-11-24-perimeter-bounded-polya-test.tex}{perimeter-bounded
+finite test}, with $K_J$ and weights $|J|$ as in Section~1.
+Perimeter is additive on the nearest-neighbour connected components
+of $J$. Thus any nonempty admissible $J$ has a connected admissible
+component of at least its density. For $P_*<4$ there is no nonempty
+admissible mask. The code returns an empty witness and the placeholder
+density zero.
+
+Proposition~\ref{prop:ferrers} also holds with a perimeter cap, with
+$m_*(t)$ taken among admissible masks whenever one has a level below
+$t$. Indeed, sorting a vector supported in $J$ gives a Ferrers
+support with at most the numbers of occupied rows and columns of $J$.
+For a Ferrers support meeting $r'$ rows and $c'$ columns its perimeter
+is $2(r'+c')\le P(J)$, since each occupied row and column of $J$ pays
+at least two edges. This applies to a ground vector and to each
+nodal part used in the proof. The implemented capped search uses
+the branch bounds below.
+
+For a branch $F\subset U$ define $r_F(U)$ to be the number of
+maximal allowed runs in all rows of $U$ meeting $F$. Define $c_F(U)$
+using columns. Every allowed run that meets $F$ contains a nonempty
+run of any completion $J$. Its endpoints account for two axial
+boundary edges, which include host exits when applicable.
+Distinct allowed runs in the same direction give distinct
+boundary edges. Hence
+\[
+ P(J)\ge 2\bigl(r_F(U)+c_F(U)\bigr).
+\]
+This is the sum of the best rowwise and columnwise bounds when the
+two directions are relaxed separately and the empty completion is
+allowed when $F=\varnothing$. Indeed, one can fill a single interval
+spanning the forced sites in each allowed run. When $F=U$, the
+sum is exactly $P(U)$.
+
+There is also a size bound. If $J$ meets $r$ rows and $c$ columns,
+then $P(J)\ge2(r+c)$ and $|J|\le rc$. Thus any admissible nonempty
+completion has
+\[
+ |J|\le m_*^{P}:=\lfloor P_*^2/16\rfloor.
+\]
+After the run-count pruning, the forced rows and columns also
+give $f=|F|\le m_*^{P}$. The search has already returned an empty
+witness when $P_*<4$. For $P_*\ge4$ and $b=N_t(U)>0$, the pointwise
+envelope in Proposition~\ref{prop:family} is maximized over sizes at
+\[
+ m=\min(f+b-a,m_*^{P}),\qquad a=N_t(F).
+\]
+The bound used by the script is therefore
+$\min(b,a+m-f)/m$. This follows from the same monotonicity on
+the two sides of the intersection as in the unrestricted proof.
+
+The run test rejects infeasible branches before an inertia
+calculation. Candidates update the incumbent only after checking
+their actual $P(J)=\sum_{v\in J}(4-\deg_J(v))$. The same check
+applies to every rectangle used as an initial candidate and any
+component of $F$ considered for an improving incumbent.
+At $F=U$ either the run test rejects that set or it is admissible,
+so singleton families are certified before any further split.
+Symmetry preserves the cap because it preserves the infinite-grid
+edge boundary. The same proof of exhaustive coverage therefore
+establishes exactness of the capped search.
+
+At $M=4$, $t=11/4$, the unrestricted optimum is $3/8$.
+Both caps below change the exact optimum. The exhaustive comparison
+scans all $65535$ nonempty masks, filters the cap using an independent
+coordinate-based boundary counter, and computes an exact inertia only
+on masks passing the filter.
+\begin{center}
+\begin{tabular}{c c r r r}
+\hline
+$P_*$ & capped optimum & admissible masks & branch inertias &
+  run-bound pruning states\\
+\hline
+$8$ & $1/3$ & $197$ & $43$ & $35$\\
+$14$ & $1/3$ & $5141$ & $251$ & $82$\\
+\hline
+\end{tabular}
+\end{center}
+The benchmark also checks the empty cap family $M=1$, $t=9/2$,
+$P_*=3$. The loose cap $14$ requires more exact matrices in this
+benchmark than the unrestricted query. The smaller incumbent
+weakens count-based pruning while the perimeter lower bound
+prunes infeasible branches.
+
+For a prescribed box, rational threshold, and cap, the command is
+\begin{verbatim}
+PYTHONDONTWRITEBYTECODE=1 python3 -B \
+  research/almost-polya/2026-11-24-fixed-threshold-mask-pruning/prune_masks.py \
+  --side 4 --threshold 11/4 --perimeter-cap 14
+\end{verbatim}
+Omit the cap for the unrestricted search. The final JSON records
+the exact density and the witness edge boundary. The two capped
+benchmarks and the empty-family check are also included in
+\texttt{--benchmark}.
+
+\section{Variant with the exact triangle support}
+
+At unit mesh let $H_J^{\rm FE}=K_J-TM_J$ be the consistent-mass
+conforming pencil and $A_J$ the area of the union of all incident
+triangles on the fixed southwest--northeast triangulation. Choose
+$\nu=n_-$ for a strict count or $\nu=n_{\le0}$ for the inclusive
+test. Extension and intersection of negative, respectively
+nonpositive, subspaces give
+$\nu(H_J^{\rm FE})\le\min(b,a+|J|-f)$ for $F\subset J\subset U$,
+where $a=\nu(H_F^{\rm FE})$ and $b=\nu(H_U^{\rm FE})$.
+For a free vertex $i\in U\setminus F$, let $d_i$ be the number of
+incident triangles not already charged by $F$. Write
+$d_{(1)}\le\cdots\le d_{(|U|-f)}$ for their sorted values. If
+$|J|-f=k$, each newly charged triangle is counted by at most three
+of the added vertices. Since each triangle has area $1/2$, we get
+\[
+ A_J\ge \max\left\{f+k,\ A_F+\frac16\sum_{i=1}^k d_{(i)}\right\}.
+\]
+The first term is the integral of the sum of the unit-mesh hats,
+which is at most one on the common support. Combining the two
+bounds gives a finite branch upper bound for
+$4\pi\nu(H_J^{\rm FE})-TA_J$, by maximizing over the integer
+$k$ in $[0,|U|-f]$. This is an analytic bound. Its implementation
+would require inertia that handles zero pivots and counts the kernel
+for the inclusive convention. Component splitting must use shared
+triangle edges, including the fixed diagonal: on different such
+components both the pencil and the charged area split. The grid
+symmetries available without changing the triangulation preserve
+that diagonal direction.
+
+\section{Relationship to earlier work and scale limitation}
+
+The \href{../finite-tests/2026-10-20-polya-099-reduction.tex}{October finite test}
+already uses inner--outer count and area bounds to certify whole
+polygon families when the largest permitted count is cheap to
+enclose. The \href{2026-11-17-finite-polya-test.tex}{November
+finite-test theorem} enumerates finite grid masks using
+exact conforming inertia. The
+\href{2026-11-24-finite-masks-and-lattice-edge.tex}{block-move return}
+gives exact ordinary-lattice and conforming pencils and shows that
+the ordinary count has both signs of uncrossing arbitrarily near
+the edge. This precludes the direct submodular minimization shortcut.
+The \href{../all-domains/2026-11-19-wired-forest-count.tex}{wired-forest
+transfer} supplies an all-mask lattice-to-continuum error of
+order $t^{1/4}$. The companion
+\href{2026-11-24-perimeter-bounded-polya-test.tex}{perimeter-bounded test}
+improves it to order $t^{2/5}$ and specifies a threshold and cap for the
+ordinary graph score. The boxed search code accepts these two parameters.
+
+For a literature comparison, Shlapentokh--Rothman's
+\href{https://arxiv.org/pdf/1008.4092}{\emph{An Asymptotic Faber--Krahn
+Inequality for the Combinatorial Laplacian on $\mathbb{Z}^2$}}, Section~5.1
+and Theorem~5.4, proves the decrease of the first killed eigenvalue under
+horizontal or vertical discrete Steiner rearrangement on the same
+$4I-\mathsf A$ operator. Section~4 above gives the support-preserving
+centered row and column argument used in the boxed algorithm and then
+combines it with the second-eigenfunction sign split. No priority claim
+is made for the rearrangement or the family bound.
+
+At $F=\varnothing$ the family bound is $1$ for every $b>0$,
+while the target density is of order $t$. A practical low-energy
+certificate needs a bound that covers many choices of free sites
+even when few sites are forced.
+
+\section*{Handoff}
+\begin{description}
+\raggedright
+\item[Objective and exact claim.]
+Maximize the fixed-threshold lattice count density by certifying whole families.
+\item[Status.]
+Pruning and low-count Ferrers reduction proved. Exact small-box benchmarks.
+Feasible complexity for the one-percent transfer remains open.
+\item[Hypotheses, conventions, and domain or data regime.]
+The code uses square boxes, the ordinary killed Laplacian,
+nonintegral positive rational $t$, site count, and an optional axial perimeter cap.
+\item[Inputs read and canonical dependencies.]
+Finite-mask and wired-forest transfers, the October family bounds and
+discrete Steiner rearrangement, linked above.
+\item[Established result or first unresolved implication.]
+The branch bound is $b/(f+b-a)$ for $b>0$. The Ferrers reduction
+covers rectangles with one or two occupied levels, including the capped variant.
+\item[Attempts ruled out, with the precise obstruction.]
+The empty-forced-set bound stays at $1$. Uncrossing has both signs.
+Ferrers masks miss the three-level square optimum.
+\item[Files created or changed.]
+This run and the adjacent Python checker and JSON receipt.
+\item[Numerical evidence and unavailable material.]
+The receipt gives witnesses for all reported optima. There is no
+continuum-scale run or conforming-pruning benchmark.
+\item[Checks actually completed and their limits.]
+The original independent audits covered the branch bound, inertia,
+uncapped square Ferrers argument and capped branch search. A separate
+independent reading checked the rectangular and capped extensions,
+including the perimeter of each rearranged sign support.
+Independent arithmetic was checked on $3\times3$ masks, exhaustive
+search on $4\times4$ (including two caps), and a separate rational
+Schur Ferrers search on the $6\times6$ example.
+\item[Next decisive calculation or lemma.]
+Bound the density of low-energy branches with sparse forced sets in
+boxes with growing ambient count.
+\end{description}
+\end{document}

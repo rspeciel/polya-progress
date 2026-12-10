@@ -1,0 +1,1898 @@
+% Created: 2026-09-10
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{80,80,80}
+\definecolor{sourceblue}{RGB}{35,75,145}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof architecture}
+\newtheorem{gap}[theorem]{Open step}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusSource}{\textcolor{sourceblue}{\textsc{Inherited from the project corpus}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Area}{|\Omega|}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\indm}{\operatorname{ind}_{-}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\weakS}{S_{2,\infty}}
+\newcommand{\Berg}{A^2}
+\newcommand{\proj}{P}
+\newcommand{\mathscr}{\mathcal}
+
+\hypersetup{
+  pdftitle={Planar Dirichlet Polya: a Beurling--Hankel--Grunsky attempt},
+  pdfauthor={Working research notes}
+}
+
+\title{Another Attempt at the Planar Dirichlet P\'olya Conjecture\\
+\large Beurling commutators, Bergman--Hankel shadows, and Grunsky coordinates}
+\author{Working research notes}
+\date{7 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let
+\(0<\lambda_1(\Omega)\leq\lambda_2(\Omega)\leq\cdots\)
+be the Dirichlet eigenvalues of a bounded planar domain.  P\'olya's conjecture is
+\[
+  \lambda_j(\Omega)\geq \frac{4\pi j}{|\Omega|},\qquad j\geq1.
+\]
+This manuscript records a new attempt after reading the full supplied project
+corpus.  I first test several mechanisms not developed there: area-preserving
+spectral deformation, Loewner flow, quasiconformal pullback, local spectral
+transport, critical Calder\'on--Zygmund commutators, and Grunsky coordinates.
+The first four do not retain the sharp all-index sign.  The last two lead to a
+new exact operator model.
+
+Let
+\(D_\Omega=2\partial_{\bar z}:H^1_0(\Omega)\to L^2(\Omega)\),
+let
+\(\cR_\Omega=\Ran D_\Omega=\overline{A^2(\Omega)}^{\perp}\),
+and let
+\(\cC_\Omega=2D_\Omega^{-1}:\cR_\Omega\to L^2(\Omega)\).
+The corpus proves
+\(s_j(\cC_\Omega)=2/\sqrt{\lambda_j(\Omega)}\).
+The first identity developed here is
+\[
+  \cC_\Omega
+  =[\mathfrak B_\Omega,M_z]\big|_{\cR_\Omega},
+\]
+where \(\mathfrak B_\Omega\) is the compression of the Beurling transform and
+\([A,B]=AB-BA\).  Thus the conjecture is a sharp nonasymptotic endpoint estimate
+for a critical weak-\(S_2\) commutator.
+
+The second identity developed here is a hierarchy of Bergman--Hankel shadows.  If \(P_-\)
+is the orthogonal projection onto the anti-holomorphic Bergman space and \(p\)
+is holomorphic, then
+\[
+  P_-M_{\overline{p'}}\cC_\Omega
+  =-P_-M_{\bar p}\big|_{\cR_\Omega},
+  \qquad
+  \big\|P_-M_{\overline{p'}}\cC_\Omega\big\|_{S_2}^2
+  =\frac1\pi\int_\Omega|p'|^2\dd A.
+\]
+In particular,
+\[
+  \big\|P_-\cC_\Omega\big\|_{S_2}^2=\frac{|\Omega|}{\pi}.
+\]
+Consequently P\'olya is exactly the following ``shadow-to-body'' estimate:
+\[
+  \boxed{\quad
+  \|\cC_\Omega\|_{S_{2,\infty}}^2
+  \leq \|P_-\cC_\Omega\|_{S_2}^2.
+  \quad}
+\]
+This inequality is false for arbitrary compact operators and projections; the
+special Beurling commutator, \(\bar\partial\)-inverse, and hyponormal structures
+must all be used.
+
+For simply connected domains, conformal transplantation gives two compatible
+fixed-disk gauges.  The first is
+\[
+  \cT_f=[\mathfrak B_\D,M_f]\big|_{\cR_\D},
+  \qquad
+  (\cT_fh)(z)=\frac1\pi\int_\D
+  \frac{f(z)-f(w)}{(z-w)^2}h(w)\dd A(w),
+\]
+whose singular values are \(2/\sqrt{\lambda_j(f(\D))}\).  The second has an
+exact Hankel shadow of squared Hilbert--Schmidt norm \(|f(\D)|/\pi\).
+After normalizing \(f(0)=0\), \(f'(0)=1\), the kernel is expressed by the
+interior Grunsky symbol
+\[
+  Q_f(z,w)=\log\frac{zw(f(z)-f(w))}{f(z)f(w)(z-w)}.
+\]
+The recent nonlinear-wave characterization of such symbols turns univalence
+into a precise bidisk PDE.  One additional M\"obius gauge parameter
+\(\beta=f''(0)/2\) is necessary; \(Q_f\) alone is invariant under
+\(f\mapsto f/(1+cf)\).  This yields an exact Grunsky--Riccati form of the
+missing weak-\(S_2\) majorization and a finite Galerkin formulation for univalent
+polynomials.
+
+No proof of the full conjecture is obtained.  The main advance is an exact area
+trace on a compact Hankel shadow of the full spectral inverse, together with a
+precise operator-majorization statement whose proof would settle the simply
+connected case.  The coefficientwise implementation is shown to fail because it
+factors through the noncompact critical hyperbolic Hardy embedding; the Grunsky
+symbol records exactly the nonlinear cancellations lost by that factorization.
+\end{abstract}
+
+\tableofcontents
+
+\section{Exact target, scope, and relation to the existing corpus}
+\label{sec:target}
+
+Let \(\Omega\subset\R^2\cong\C\) be nonempty, bounded, and open.  The
+Friedrichs Dirichlet Laplacian has compact resolvent and eigenvalues, repeated
+with multiplicity,
+\[
+  0<\lambda_1(\Omega)\leq\lambda_2(\Omega)\leq\cdots\nearrow\infty.
+\]
+Write
+\[
+  N_{<}(E)=\#\{j:\lambda_j<E\},
+  \qquad
+  N_{\leq}(E)=\#\{j:\lambda_j\leq E\}.
+\]
+P\'olya's conjecture~\cite{Polya1961} is equivalent to either all-energy estimate
+\begin{equation}
+  N_{<}(E)\leq\frac{|\Omega|}{4\pi}E,
+  \qquad
+  N_{\leq}(E)\leq\frac{|\Omega|}{4\pi}E,
+  \label{eq:Polya-count}
+\end{equation}
+with the standard limiting convention at spectral jumps.  Throughout,
+\(\dd A=\dd x\dd y\) is unnormalized Lebesgue area measure.
+
+\status{\StatusGap\ for arbitrary bounded planar domains}
+
+The supplied corpus already treats, in separate canonical files, the following
+routes:
+\begin{enumerate}
+  \item sharp Riesz and heat endpoint reductions, including abstract
+        countermodels to inversion of a fixed smoothing transform;
+  \item scalar Fourier occupancy and the factor-two Li--Yau obstruction;
+  \item the complex-gradient improvement to the universal constant
+        \(L_*=1.857676\ldots\), and a Reilly spin-two refinement for some convex
+        domains;
+  \item congruent and multiscale packing, exact renewal identities, and the wrong
+        bracketing sign at artificial interfaces;
+  \item first-failure extremizers, shape derivatives, and the unresolved
+        overdetermined rigidity problem;
+  \item finite-rank stability near the disk and the missing uniform
+        high-frequency remainder;
+  \item matched impedance, averaged positive Robin flow, and the exact Santal\'o
+        principal coefficient;
+  \item chiral Dirac, conformal Birman--Schwinger, Brownian erosion, Pauli-flux,
+        and nodal-index formulations;
+  \item a certified numerical counterexample protocol.
+\end{enumerate}
+I will use two exact facts from that corpus: the restricted Cauchy singular-value
+model and the standard exhaustion reductions.  The Beurling commutator identity,
+the Hankel shadow hierarchy, and the Grunsky--Riccati formulation below are new to
+this sequence of notes.  No global priority claim is made for them; the literature
+search was targeted rather than exhaustive.
+
+\begin{lemma}[Regular exhaustion reduction]
+\label{lem:exhaustion}
+To prove \eqref{eq:Polya-count} for every bounded open planar set, it is enough
+to prove it for finite unions of bounded connected domains with smooth boundary.
+For the simply connected part, it is enough to prove it for smooth bounded
+simply connected domains.
+\end{lemma}
+
+\begin{proof}
+Choose an increasing exhaustion \(\Omega_m\Subset\Omega\) by finite unions of
+smooth domains with \(|\Omega_m|\uparrow|\Omega|\).  Monotone convergence of
+Dirichlet forms gives
+\(\lambda_j(\Omega_m)\downarrow\lambda_j(\Omega)\) for each fixed \(j\).
+The eigenvalue form of P\'olya passes to the limit.  If \(\Omega\) is simply
+connected, one may choose a simply connected exhaustion, for instance by smooth
+inner approximation of a Riemann map.
+\end{proof}
+
+\begin{remark}
+This reduction does not remove holes.  Filling holes enlarges both the domain and
+its area; domain monotonicity then yields only
+\(\lambda_j(\Omega)\geq4\pi j/|\widetilde\Omega|\), where
+\(|\widetilde\Omega|\geq|\Omega|\).  Thus a proof for simply connected domains
+would still require a separate multiply connected argument.
+\end{remark}
+
+\section{A wide scan of new mechanisms}
+\label{sec:scan}
+
+This section tests several ideas before selecting the Beurling--Hankel route.
+The point is not to list analogies, but to locate the first exact obstruction in
+each mechanism.
+
+\subsection{An area-preserving deformation to the disk cannot decrease every eigenvalue}
+
+A natural proposal is to deform a simply connected domain into a disk, or into a
+tiling domain, while never increasing the Dirichlet eigenvalues.  The disk target
+already rules out an eigenvalue-by-eigenvalue monotonicity principle.
+
+\begin{proposition}[The second eigenvalue obstructs a monotone disk flow]
+\label{prop:dumbbell}
+There are smooth bounded simply connected domains of area \(A\) with
+\[
+  \lambda_2(\Omega)<\lambda_2(B_A),
+\]
+where \(B_A\) is the disk of area \(A\).  Consequently no area-preserving
+deformation from every simply connected domain to the disk can have all
+Dirichlet eigenvalues nonincreasing.
+\end{proposition}
+
+\begin{proof}
+Join two congruent disks of area \(A/2\) by a neck whose width tends to zero,
+while adjusting the lobes by a negligible amount to keep total area \(A\).
+Standard neck-pinching convergence gives
+\[
+  \lambda_2(\Omega_\varepsilon)
+  \longrightarrow \lambda_1(B_{A/2})
+  =\frac{2\pi j_{0,1}^2}{A}.
+\]
+For the disk of area \(A\), the second eigenvalue is
+\[
+  \lambda_2(B_A)=\frac{\pi j_{1,1}^2}{A}.
+\]
+The numerical inequality
+\(2j_{0,1}^2<j_{1,1}^2\) is strict.  Hence the desired inequality holds for a
+sufficiently thin smooth neck.  Any deformation ending at \(B_A\) must increase
+\(\lambda_2\) somewhere.
+\end{proof}
+
+\begin{remark}
+This does not rule out a deformation controlling the counting function only
+through a compensating change of area or a rank-dependent error.  It does show
+that the strongest monotonicity formulation cannot be the missing theorem.
+A deformation to an unspecified tiling domain is not refuted by this example,
+but there is no canonical tiling target with a compatible spectral order.
+\end{remark}
+
+\subsection{Loewner flow gives an exact derivative with no common sign}
+
+Let \(f_t:\D\to\Omega_t\) be a smooth conformal deformation and
+\(w_t=|f_t'|^2\).  Dirichlet eigenvalues of \(\Omega_t\) are the generalized
+eigenvalues of
+\[
+  -\Delta v=\lambda w_t v,
+  \qquad v|_{\partial\D}=0.
+\]
+
+\begin{proposition}[Generalized Hadamard formula on the fixed disk]
+\label{prop:loewner-variation}
+Suppose \(\lambda_j(t)\) is simple and choose a real eigenfunction \(v_j(t)\)
+normalized by
+\(\int_\D w_t v_j^2\dd A=1\).  Then
+\begin{equation}
+  \dot\lambda_j(t)
+  =-\lambda_j(t)\int_\D \dot w_t\,v_j(t)^2\dd A.
+  \label{eq:loewner-variation}
+\end{equation}
+If the deformation preserves area, then
+\(\int_\D\dot w_t\dd A=0\), but this gives no sign in
+\eqref{eq:loewner-variation} simultaneously for all \(j\).
+\end{proposition}
+
+\begin{proof}
+Differentiate
+\(\int_\D|\nabla v_j|^2\dd A=\lambda_j\int_\D w_t v_j^2\dd A\)
+and use the weak eigenvalue equation to cancel the terms containing
+\(\dot v_j\).  The normalization leaves exactly
+\eqref{eq:loewner-variation}.
+\end{proof}
+
+The obstruction is structural: the functions \(v_j^2\) are different probability
+densities with respect to \(w_t\dd A\).  An area-preserving velocity has zero
+mean against constants, not against all these densities.  A successful Loewner
+argument would need a new majorization theorem for the entire family of spectral
+densities, which is essentially another form of the original endpoint problem.
+
+\subsection{Quasiconformal pullback loses the sharp constant}
+
+A quasiconformal homeomorphism \(F:\D\to\Omega\) pulls the Dirichlet form back to
+an anisotropic uniformly elliptic form
+\[
+  \int_\D \langle A_F\nabla v,\nabla v\rangle\dd A,
+\]
+while the \(L^2\) norm acquires the Jacobian \(J_F\).  Ellipticity compares this
+problem with a scalar weighted Laplacian, but every direct comparison introduces
+the maximal dilatation \(K(F)\).  Since \(K(F)=1\) only in the conformal case,
+this route cannot retain the coefficient \(4\pi\) through an arbitrary geometric
+interpolation.  The conformal pullback is therefore the only sharp member of this
+family, and it leads back to a critical weighted endpoint inequality.
+
+\subsection{Local spectral transport is too strong}
+
+The desired integrated inequality would follow from a pointwise bound
+\[
+  \sum_{\lambda_j\leq E}|u_j(x)|^2\leq\frac{E}{4\pi},
+\]
+but this universal local estimate is false. Note 04 gives an exact square
+counterexample: on \((0,\pi)^2\), at \(E=4\) and its center, the projector
+equals \(4/\pi^2>1/\pi=E/(4\pi)\). Spectral projectors can concentrate at
+interior points, and the boundary creates a nonuniform transition layer.
+Optimal transport of the diagonal spectral measure
+to uniform phase space therefore asks for a stronger statement than P\'olya.
+Averaging in \(x\) removes the concentration but returns exactly the counting
+function one is trying to bound.
+
+\subsection{Wave trace and determinant ideas still smooth the jumps}
+
+A wave-trace or zeta-determinant formula retains periodic-orbit information that
+heat and Riesz means discard.  However, extracting a pointwise upper bound for the
+counting staircase requires a one-sided statement about the aggregate oscillatory
+contribution of all nonzero billiard trajectories.  This is the same sign problem
+encountered by the impedance/Santal\'o route in the corpus.  No general
+positivity of that oscillatory distribution is known, and generic stationary
+phase gives sizes rather than signs.
+
+\subsection{Critical commutators retain both the area and the jump scale}
+
+In two dimensions, commutators of Calder\'on--Zygmund operators with first-order
+Sobolev symbols lie at the critical weak Schatten exponent \(S_{2,\infty}\).
+This is the correct scale: the singular values of the restricted Cauchy inverse
+satisfy \(s_j\asymp j^{-1/2}\), and the sharp coefficient should be an
+\(L^2\)-gradient quantity, namely area.  Unlike a heat or Riesz transform, a
+singular-value inequality is nonasymptotic and sees each index separately.
+The remaining question is whether the special symbol \(z\), the support
+condition, and the exact \(\bar\partial\)-range produce the optimal constant.
+
+\subsection{Selection}
+
+The selected route is therefore:
+\begin{enumerate}
+  \item identify the restricted Cauchy inverse as a Beurling commutator;
+  \item project it onto the Bergman defect and compute an exact Hilbert--Schmidt
+        area trace;
+  \item formulate P\'olya as a sharp majorization from that defect shadow to the
+        full critical commutator;
+  \item on simply connected domains, encode the missing cancellations by the
+        Grunsky symbol and its nonlinear wave equation.
+\end{enumerate}
+
+\section{Imported restricted-Cauchy normalization}
+\label{sec:restricted-cauchy}
+
+The Hardy--Dirac note \path{research/general-routes/2026-09-08-note-09-advanced-analytic-routes.tex} is the canonical
+owner of the restricted inverse and its singular-value proof.  We record only
+the notation required for the Beurling calculation.  With
+\[
+  D_\Omega=2\partial_{\bar z}:H^1_0(\Omega)\longrightarrow L^2(\Omega),
+  \qquad
+  \cR_\Omega:=\Ran D_\Omega
+  =\overline{A^2(\Omega)}^\perp,
+\]
+let \(P_-\) project onto \(\overline{A^2(\Omega)}\), let \(Q_-=I-P_-\), and set
+\begin{equation}
+  \cC_\Omega:=2D_\Omega^{-1}:\cR_\Omega\longrightarrow L^2(\Omega).
+  \label{eq:C-def}
+\end{equation}
+The imported polar-decomposition calculation is
+\begin{equation}
+  s_j(\cC_\Omega)=\frac{2}{\sqrt{\lambda_j(\Omega)}},
+  \qquad
+  \sup_{j\geq1}j\,s_j(\cC_\Omega)^2\leq\frac{|\Omega|}{\pi}
+  \quad\Longleftrightarrow\quad\text{P\'olya}.
+  \label{eq:C-sv}
+\end{equation}
+The range restriction is essential: the full interior Cauchy transform is a
+different operator.  This file begins its independent work with the Beurling
+commutator representation below.
+\section{The restricted inverse is a Beurling commutator}
+\label{sec:beurling}
+
+Let \(e_\Omega:L^2(\Omega)\to L^2(\C)\) be extension by zero and
+\(r_\Omega:L^2(\C)\to L^2(\Omega)\) restriction.  On compactly supported smooth
+functions define the global Cauchy and Beurling transforms by
+\begin{align}
+  (\mathfrak C h)(z)
+  &=\frac1\pi\int_\C\frac{h(w)}{z-w}\dd A(w),
+  \label{eq:global-Cauchy}\\
+  (\mathfrak B h)(z)
+  &=-\frac1\pi\operatorname{p.v.}\int_\C
+    \frac{h(w)}{(z-w)^2}\dd A(w).
+  \label{eq:Beurling}
+\end{align}
+Then \(\bar\partial\mathfrak C=I\),
+\(\partial\mathfrak C=\mathfrak B\), and \(\mathfrak B\) extends to a unitary
+operator on \(L^2(\C)\).  Set
+\[
+  \mathfrak B_\Omega=r_\Omega\mathfrak B e_\Omega.
+\]
+We use the convention \([A,B]=AB-BA\).
+
+\begin{lemma}[The elementary global commutator]
+\label{lem:global-commutator}
+For compactly supported smooth \(h\),
+\begin{equation}
+  [\mathfrak B,M_z]h=\mathfrak C h.
+  \label{eq:global-commutator}
+\end{equation}
+The identity extends in the distributional and \(L^2_{\mathrm{loc}}\) senses
+whenever both sides are defined.
+\end{lemma}
+
+\begin{proof}
+Using \eqref{eq:Beurling},
+\begin{align*}
+  [\mathfrak B,M_z]h(z)
+  &=-\frac1\pi\operatorname{p.v.}\int_\C
+    \frac{w-z}{(z-w)^2}h(w)\dd A(w)\\
+  &=\frac1\pi\int_\C\frac{h(w)}{z-w}\dd A(w)
+   =\mathfrak C h(z).
+\end{align*}
+The singularity drops from order two to order one, so the final integral is
+locally integrable.
+\end{proof}
+
+\begin{theorem}[Exact Beurling commutator model]
+\label{thm:Beurling-model}
+On \(\cR_\Omega\),
+\begin{equation}
+  \boxed{
+  \cC_\Omega
+  =[\mathfrak B_\Omega,M_z]\big|_{\cR_\Omega}.}
+  \label{eq:Beurling-model}
+\end{equation}
+Equivalently, for \(h\in\cR_\Omega\),
+\begin{equation}
+  (\cC_\Omega h)(z)
+  =\frac1\pi\int_\Omega\frac{h(w)}{z-w}\dd A(w)
+  \quad\text{in }L^2(\Omega).
+  \label{eq:C-integral}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(h=D_\Omega u=2\bar\partial u\) with \(u\in H^1_0(\Omega)\), and extend
+\(u\) by zero to \(\C\).  Since the trace of \(u\) vanishes, its distributional
+\(\bar\partial\) has no boundary measure.  Hence
+\[
+  \mathfrak C(e_\Omega h)
+  =\mathfrak C(2\bar\partial e_\Omega u)=2e_\Omega u.
+\]
+Restriction gives \eqref{eq:C-integral}, because
+\(\cC_\Omega h=2u\).  Lemma~\ref{lem:global-commutator} gives
+\[
+  r_\Omega[\mathfrak B,M_z]e_\Omega h=\cC_\Omega h.
+\]
+Since multiplication by \(z\) preserves support in \(\overline\Omega\), the
+left side is exactly
+\([\mathfrak B_\Omega,M_z]h\).
+\end{proof}
+
+\begin{corollary}[Critical commutator form of P\'olya]
+\label{cor:critical-commutator}
+The planar Dirichlet P\'olya conjecture is equivalent to
+\begin{equation}
+  \sup_{j\geq1}j\,
+  s_j\!\left([\mathfrak B_\Omega,M_z]\big|_{\cR_\Omega}\right)^2
+  \leq\frac{|\Omega|}{\pi}.
+  \label{eq:critical-commutator-Polya}
+\end{equation}
+\end{corollary}
+
+\begin{remark}[Why the scale is natural but the constant is not automatic]
+General critical commutator theorems~\cite{Hytonen2026} identify the weak Schatten class
+\(S_{d,\infty}\) with first-order Sobolev regularity of the symbol in dimension
+\(d\).  In dimension two, the symbol \(z\) has
+\(\int_\Omega|\nabla z|^2\dd A=2|\Omega|\), so
+\eqref{eq:critical-commutator-Polya} lies at exactly that endpoint.  Those general
+theorems give norm equivalence with nonsharp constants and concern full
+commutators on ambient spaces.  P\'olya asks for the exact constant on the
+special range \(\cR_\Omega\), at every singular-value index.
+\end{remark}
+
+\section{Exact Bergman--Hankel shadows}
+\label{sec:shadows}
+
+The Beurling representation locates the correct critical operator, but by itself
+it does not explain why the coefficient should be exactly \(|\Omega|/\pi\).
+That coefficient appears as the trace of a canonical compact projection of the
+operator.
+
+\subsection{An algebraic shadow identity}
+
+Let \(p\) be holomorphic on a neighborhood of \(\overline\Omega\).  The same
+formula holds under weaker multiplier hypotheses, but this regularity avoids
+domain issues.
+
+\begin{theorem}[Holomorphic shadow hierarchy]
+\label{thm:shadow-hierarchy}
+For every such \(p\),
+\begin{equation}
+  \boxed{
+  P_-M_{\overline{p'}}\cC_\Omega
+  =-P_-M_{\bar p}\big|_{\cR_\Omega}.}
+  \label{eq:shadow-identity}
+\end{equation}
+The operator on the right is antiunitarily equivalent to the adjoint of the
+Bergman Hankel operator
+\[
+  H_{\bar p}:A^2(\Omega)\longrightarrow A^2(\Omega)^\perp,
+  \qquad
+  H_{\bar p}a=(I-P_+)\bar p a,
+\]
+where \(P_+\) is the holomorphic Bergman projection.
+\end{theorem}
+
+\begin{proof}
+Take \(h=D_\Omega u\in\cR_\Omega\).  Since \(p\) is holomorphic and
+\(\cC_\Omega h=2u\),
+\begin{align*}
+  D_\Omega(\bar p u)
+  &=2\bar\partial(\bar p u)\\
+  &=2\overline{p'}u+\bar p\,D_\Omega u\\
+  &=M_{\overline{p'}}\cC_\Omega h+M_{\bar p}h.
+\end{align*}
+Because \(\bar p u\in H^1_0(\Omega)\), the left side belongs to
+\(\cR_\Omega=\ker P_-\).  Applying \(P_-\) proves
+\eqref{eq:shadow-identity}.
+
+Let \(Jv=\bar v\) be complex conjugation.  It maps
+\(\cR_\Omega=\overline{A^2(\Omega)}^\perp\) antiunitarily onto
+\(A^2(\Omega)^\perp\), and maps \(\overline{A^2(\Omega)}\) onto
+\(A^2(\Omega)\).  Therefore
+\[
+  J\bigl(P_-M_{\bar p}|_{\cR_\Omega}\bigr)J
+  =P_+M_p|_{A^2(\Omega)^\perp}
+  =H_{\bar p}^*.
+\]
+\end{proof}
+
+\subsection{The exact trace}
+
+The planar Bergman--Hankel trace identity gives the norm of every shadow.  We
+state it in the regular setting of Lemma~\ref{lem:exhaustion}; the standard
+formulation is more general.
+
+\begin{theorem}[Exact Dirichlet trace of the shadow]
+\label{thm:shadow-trace}
+Let \(\Omega\) have smooth boundary and let \(p\) be holomorphic on a
+neighborhood of \(\overline\Omega\).  Then
+\begin{equation}
+  \boxed{
+  \big\|P_-M_{\overline{p'}}\cC_\Omega\big\|_{S_2}^2
+  =\frac1\pi\int_\Omega|p'(z)|^2\dd A(z).}
+  \label{eq:shadow-trace}
+\end{equation}
+In particular,
+\begin{equation}
+  \boxed{
+  \|P_-\cC_\Omega\|_{S_2}^2=\frac{|\Omega|}{\pi}.}
+  \label{eq:area-shadow}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:shadow-hierarchy}, the left side of
+\eqref{eq:shadow-trace} equals \(\|H_{\bar p}\|_{S_2}^2\).  The planar
+Bergman--Hankel trace formula of Arazy--Fisher--Janson--Peetre~\cite{AFJP1990} gives
+\[
+  \|H_{\bar p}\|_{S_2}^2
+  =\Tr[M_p^*,M_p]
+  =\frac1\pi\int_\Omega|p'|^2\dd A.
+\]
+Taking \(p(z)=z\) proves \eqref{eq:area-shadow}.
+\end{proof}
+
+\begin{remark}[No asymptotics]
+Equation \eqref{eq:area-shadow} is an exact finite trace identity.  The full
+operator \(\cC_\Omega\) is only weak \(S_2\) and is never Hilbert--Schmidt,
+because Weyl's law gives
+\(s_j(\cC_\Omega)^2\sim|\Omega|/(\pi j)\).  Thus the compact shadow contains a
+finite area budget while the body has logarithmically divergent square trace.
+The missing theorem must convert the geometry of the shadow, not its ordinary
+trace alone, into pointwise singular-value control of the body.
+\end{remark}
+
+\begin{corollary}[Exact shadow-to-body reformulation]
+\label{cor:shadow-body}
+For smooth bounded planar domains, P\'olya's conjecture is equivalent to
+\begin{equation}
+  \boxed{
+  \|\cC_\Omega\|_{S_{2,\infty}}^2
+  \leq \|P_-\cC_\Omega\|_{S_2}^2.}
+  \label{eq:shadow-body}
+\end{equation}
+By Lemma~\ref{lem:exhaustion}, proving this for all smooth domains proves the
+conjecture for all bounded open planar sets.
+\end{corollary}
+
+\begin{warning}[The inequality is not formal]
+For an arbitrary compact operator \(K:H_1\to H_2\) and an orthogonal projection
+\(P\) on \(H_2\), no inequality of the form
+\(\|K\|_{S_{2,\infty}}\leq\|PK\|_{S_2}\) can hold: one may take
+\(PK=0\) and \(K\neq0\).  Even requiring \(PK\) to be nonzero or to have a
+prescribed trace does not control the orthogonal component.  Any proof of
+\eqref{eq:shadow-body} must use the simultaneous facts that
+\begin{enumerate}
+  \item \(\cC_\Omega\) is the inverse of \(2\bar\partial_0\) on its exact range;
+  \item it is the Beurling commutator \eqref{eq:Beurling-model};
+  \item its shadow is a Bergman Hankel operator;
+  \item multiplication by \(z\) preserves \(\cR_\Omega\).
+\end{enumerate}
+\end{warning}
+
+\subsection{Hyponormal formulation}
+
+Let
+\[
+  T_\Omega=M_z|_{\cR_\Omega}:\cR_\Omega\to\cR_\Omega,
+  \qquad
+  H_\Omega=P_-M_{\bar z}|_{\cR_\Omega}.
+\]
+The space \(\cR_\Omega\) is invariant under \(M_z\): if
+\(h=D_\Omega u\), then \(zh=D_\Omega(zu)\).
+
+\begin{proposition}[Self-commutator and shadow]
+\label{prop:selfcommutator}
+The operator \(T_\Omega\) is hyponormal and
+\begin{equation}
+  [T_\Omega^*,T_\Omega]
+  =H_\Omega^*H_\Omega,
+  \qquad
+  H_\Omega=-P_-\cC_\Omega.
+  \label{eq:selfcommutator}
+\end{equation}
+Consequently
+\begin{equation}
+  \Tr[T_\Omega^*,T_\Omega]=\frac{|\Omega|}{\pi}.
+  \label{eq:selfcommutator-trace}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(Q_-=I-P_-\).  Since \(\cR_\Omega\) is invariant under \(M_z\),
+\(T_\Omega^*=Q_-M_{\bar z}|_{\cR_\Omega}\).  Hence, using normality of
+\(M_z\),
+\begin{align*}
+  [T_\Omega^*,T_\Omega]
+  &=Q_-M_{\bar z}M_z|_{\cR_\Omega}
+    -M_zQ_-M_{\bar z}|_{\cR_\Omega}\\
+  &=Q_-M_zP_-M_{\bar z}|_{\cR_\Omega}
+   =H_\Omega^*H_\Omega.
+\end{align*}
+The second identity in \eqref{eq:selfcommutator} is
+\eqref{eq:shadow-identity} with \(p(z)=z\).  Taking traces and applying
+\eqref{eq:area-shadow} gives \eqref{eq:selfcommutator-trace}.
+\end{proof}
+
+Thus the selected missing theorem may be stated intrinsically as follows.
+
+\begin{gap}[Hyponormal shadow-to-body majorization]
+\label{gap:hyponormal-majorization}
+Prove that the canonical compact intertwiner
+\(\cC_\Omega:\cR_\Omega\to L^2(\Omega)\) satisfies
+\begin{equation}
+  s_j(\cC_\Omega)^2
+  \leq\frac1j\Tr[T_\Omega^*,T_\Omega],
+  \qquad j\geq1.
+  \label{eq:hyponormal-target}
+\end{equation}
+The trace on the right is already exactly \(|\Omega|/\pi\).
+\end{gap}
+
+\subsection{Intertwining relations}
+
+The full inverse and its shadow are not unrelated pieces.  They obey exact
+module relations.
+
+\begin{proposition}[Module intertwining]
+\label{prop:intertwining}
+For every polynomial \(p\),
+\begin{equation}
+  \cC_\Omega M_p|_{\cR_\Omega}
+  =M_p\cC_\Omega.
+  \label{eq:module-intertwining}
+\end{equation}
+In particular,
+\(\cC_\Omega T_\Omega=M_z\cC_\Omega\).
+\end{proposition}
+
+\begin{proof}
+If \(h=D_\Omega u\), then
+\(p h=D_\Omega(pu)\), because \(p\) is holomorphic.  Therefore
+\[
+  \cC_\Omega(ph)=2pu=p\cC_\Omega h.
+\]
+\end{proof}
+
+Relative to the orthogonal decomposition
+\(L^2(\Omega)=\cR_\Omega\oplus\overline{A^2(\Omega)}\), write
+\[
+  \cC_\Omega=
+  \begin{pmatrix}A_\Omega\\-H_\Omega\end{pmatrix}.
+\]
+Multiplication by \(z\) is upper triangular because \(\cR_\Omega\) is invariant.
+Equation \eqref{eq:module-intertwining} becomes a coupled lifting system for
+\(A_\Omega\) with forcing determined by \(H_\Omega\).  This is a more rigid
+problem than estimating an arbitrary operator from a projection.  It suggests
+commutant lifting, model theory for subnormal operators, and principal-function
+trace formulas as possible tools.  The difficulty is critical: the spectra of
+the diagonal multiplication blocks overlap, so the associated Sylvester equation
+has no bounded spectral gap.
+
+\subsection{The full hierarchy of shadows}
+
+The case \(p=z\) gives the area.  Higher \(p\) retain spatial moments.
+
+\begin{corollary}[Moment shadows]
+\label{cor:moment-shadows}
+For every integer \(m\geq1\),
+\begin{equation}
+  \left\|P_-M_{m\bar z^{m-1}}\cC_\Omega\right\|_{S_2}^2
+  =\frac{m^2}{\pi}\int_\Omega|z|^{2m-2}\dd A(z).
+  \label{eq:moment-shadows}
+\end{equation}
+More generally, polarization of \eqref{eq:shadow-trace} gives, for holomorphic
+\(p,q\),
+\begin{equation}
+  \Tr\!\left[
+  (P_-M_{\overline{p'}}\cC_\Omega)^*
+  (P_-M_{\overline{q'}}\cC_\Omega)
+  \right]
+  =\frac1\pi\int_\Omega p'\overline{q'}\dd A.
+  \label{eq:polarized-shadow}
+\end{equation}
+\end{corollary}
+
+\begin{remark}
+The hierarchy \eqref{eq:polarized-shadow} is an exact isometric copy of the
+holomorphic Dirichlet seminorm inside the Hilbert--Schmidt class.  A proof of
+P\'olya might use a scale-dependent family of shadows rather than only the
+coordinate shadow \(p=z\).  A naive sum over a Dirichlet orthonormal basis
+diverges at the critical hyperbolic scale; Section~\ref{sec:taylor-failure}
+computes that obstruction explicitly on the disk.
+\end{remark}
+
+\section{Conformal transplantation: two fixed-disk gauges}
+\label{sec:conformal-gauges}
+
+Assume in this section that \(\Omega\) is simply connected and let
+\(f:\D\to\Omega\) be conformal.  Put \(g=f'\).  Define two unitaries
+\begin{align}
+  W_-:L^2(\Omega)&\longrightarrow L^2(\D),
+  &(W_-h)(z)&=\overline{g(z)}\,h(f(z)),
+  \label{eq:Wminus}\\
+  W_+:L^2(\Omega)&\longrightarrow L^2(\D),
+  &(W_+u)(z)&=g(z)\,u(f(z)).
+  \label{eq:Wplus}
+\end{align}
+The two choices differ by the unimodular multiplier \(g/\bar g\).
+
+\begin{lemma}[The exact range is conformally natural]
+\label{lem:range-conformal}
+The unitary \(W_-\) maps \(\cR_\Omega\) onto \(\cR_\D\).  More precisely, if
+\(u\in H^1_0(\Omega)\) and \(v=u\circ f\), then
+\begin{equation}
+  W_-(D_\Omega u)=D_\D v.
+  \label{eq:D-conformal}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The chain rule gives
+\[
+  2\bar\partial_z(u\circ f)
+  =2(\bar\partial u)(f(z))\overline{f'(z)}.
+\]
+This is exactly \eqref{eq:D-conformal}.  The inverse conformal map gives
+surjectivity.
+\end{proof}
+
+\begin{theorem}[Commutator gauge]
+\label{thm:commutator-gauge}
+The operator
+\begin{equation}
+  \cT_f:=W_+\cC_\Omega W_-^{-1}:\cR_\D\to L^2(\D)
+  \label{eq:Tf-def}
+\end{equation}
+satisfies
+\begin{equation}
+  \boxed{
+  \cT_f=M_g\cC_\D
+  =[\mathfrak B_\D,M_f]\big|_{\cR_\D}.}
+  \label{eq:Tf-commutator}
+\end{equation}
+Consequently
+\begin{equation}
+  (\cT_fh)(z)
+  =\frac1\pi\int_\D
+  \frac{f(z)-f(w)}{(z-w)^2}h(w)\dd A(w),
+  \qquad h\in\cR_\D,
+  \label{eq:Tf-kernel}
+\end{equation}
+and
+\begin{equation}
+  s_j(\cT_f)=\frac{2}{\sqrt{\lambda_j(\Omega)}}.
+  \label{eq:Tf-sv}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(h=D_\D v\) and set \(u=v\circ f^{-1}\).  Then
+\(W_-D_\Omega u=h\), and
+\[
+  W_+\cC_\Omega D_\Omega u
+  =W_+(2u)=2g v=g\cC_\D h.
+\]
+This proves the first equality in \eqref{eq:Tf-commutator}.  For the second,
+use \(fD_\D v=D_\D(fv)\) and
+\(\mathfrak B_\D D_\D v=2\partial v\), initially for smooth compactly
+supported \(v\), to obtain
+\[
+  [\mathfrak B_\D,M_f]D_\D v
+  =2\partial(fv)-2f\partial v
+  =2f'v=M_g\cC_\D D_\D v.
+\]
+Density gives the general case.  The integral kernel follows by subtracting the
+Beurling kernels, and \eqref{eq:Tf-sv} follows from the unitary definition
+\eqref{eq:Tf-def}.
+\end{proof}
+
+\begin{remark}[M\"obius covariance]
+For a M\"obius transformation
+\(m(\zeta)=(a\zeta+b)/(c\zeta+d)\),
+\[
+  \frac{m(f(z))-m(f(w))}{(z-w)^2}
+  =\frac{ad-bc}{(cf(z)+d)(cf(w)+d)}
+   \frac{f(z)-f(w)}{(z-w)^2}.
+\]
+Thus postcomposition acts on the commutator kernel by one holomorphic factor in
+each variable.  This covariance is invisible in a formulation involving only the
+scalar weight \(|f'|^2\).
+\end{remark}
+
+The commutator gauge has the cleanest kernel, but its direct Bergman projection
+does not have the area trace.  A unimodular output rotation restores the exact
+shadow.
+
+\begin{theorem}[Hankel-defect gauge]
+\label{thm:defect-gauge}
+Define
+\begin{equation}
+  \widetilde\cT_f
+  :=M_{\bar g/g}\cT_f
+  =M_{\bar g}\cC_\D.
+  \label{eq:Ttilde}
+\end{equation}
+Then \(\widetilde\cT_f\) and \(\cT_f\) have the same singular values, and
+\begin{equation}
+  \boxed{
+  P_-^\D\widetilde\cT_f
+  =-P_-^\D M_{\bar f}|_{\cR_\D}.}
+  \label{eq:Ttilde-shadow}
+\end{equation}
+Moreover,
+\begin{equation}
+  \big\|P_-^\D\widetilde\cT_f\big\|_{S_2}^2
+  =\frac1\pi\int_\D|f'|^2\dd A
+  =\frac{|\Omega|}{\pi}.
+  \label{eq:Ttilde-area}
+\end{equation}
+Hence P\'olya for smooth simply connected domains is equivalent to
+\begin{equation}
+  \boxed{
+  \|\widetilde\cT_f\|_{S_{2,\infty}}^2
+  \leq\|P_-^\D\widetilde\cT_f\|_{S_2}^2.}
+  \label{eq:disk-shadow-body}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The multiplier \(\bar g/g\) is unimodular, so it does not change singular
+values.  Apply Theorem~\ref{thm:shadow-hierarchy} on \(\D\) with \(p=f\):
+\[
+  P_-^\D M_{\overline{f'}}\cC_\D
+  =-P_-^\D M_{\bar f}|_{\cR_\D}.
+\]
+The left side is \(P_-^\D\widetilde\cT_f\).  The trace formula gives
+\eqref{eq:Ttilde-area}; the Jacobian formula gives
+\(\int_\D|f'|^2=|\Omega|\).  Finally use \eqref{eq:Tf-sv}.
+\end{proof}
+
+\begin{remark}[Relation with the earlier conformal Birman--Schwinger model]
+The corpus writes the Dirichlet resolvent as
+\(M_{f'}(-\Delta_\D^D)^{-1}M_{\overline{f'}}\), a positive weak-\(S_1\)
+operator.  The present factorization is its first-order square-root analogue on
+the exact \(\bar\partial\)-range.  The new information is not merely the square
+root: the commutator kernel \eqref{eq:Tf-kernel} and the exact Hankel shadow
+\eqref{eq:Ttilde-shadow} retain cancellations that the positive weight
+\(|f'|^2\) does not display.
+\end{remark}
+
+\section{Why Taylor coefficients do not close the estimate}
+\label{sec:taylor-failure}
+
+The fixed-disk commutator is linear in \(f\).  It is tempting to expand
+\(f(z)=\sum_{n\geq1}a_nz^n\) and estimate each monomial separately.  This gives
+a clean bounded factorization, but it destroys compactness at the critical
+hyperbolic scale.
+
+For \(n\geq1\), define
+\[
+  \cT_n=[\mathfrak B_\D,M_{z^n}]|_{\cR_\D}.
+\]
+
+\begin{proposition}[Exact monomial action]
+\label{prop:monomial-action}
+If \(h=D_\D u\), then
+\begin{equation}
+  \cT_nh=2n z^{n-1}u=nz^{n-1}\cC_\D h.
+  \label{eq:monomial-action}
+\end{equation}
+Consequently, for
+\begin{equation}
+  \mathscr R h
+  :=\bigl(n^{-1/2}\cT_nh\bigr)_{n\geq1},
+  \label{eq:row-def}
+\end{equation}
+one has the exact identity
+\begin{equation}
+  \|\mathscr Rh\|_{\ell^2(L^2(\D))}^2
+  =4\int_\D\frac{|u(z)|^2}{(1-|z|^2)^2}\dd A(z).
+  \label{eq:row-hyperbolic}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The calculation in the proof of Theorem~\ref{thm:commutator-gauge} with
+\(f(z)=z^n\) gives \eqref{eq:monomial-action}.  Therefore
+\begin{align*}
+  \|\mathscr Rh\|^2
+  &=\sum_{n\geq1}\frac1n\int_\D4n^2|z|^{2n-2}|u(z)|^2\dd A(z)\\
+  &=4\int_\D|u(z)|^2
+    \sum_{n\geq1}n|z|^{2n-2}\dd A(z)\\
+  &=4\int_\D\frac{|u(z)|^2}{(1-|z|^2)^2}\dd A(z).
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Critical disk Hardy inequality]
+\label{lem:disk-Hardy}
+For every \(u\in H^1_0(\D)\),
+\begin{equation}
+  \int_\D\frac{|u|^2}{(1-|z|^2)^2}\dd A
+  \leq\int_\D|\nabla u|^2\dd A.
+  \label{eq:disk-Hardy}
+\end{equation}
+The embedding in \eqref{eq:disk-Hardy} is not compact.
+\end{lemma}
+
+\begin{proof}
+Let \(\phi(z)=\sqrt{1-|z|^2}\).  A direct radial calculation gives
+\[
+  -\frac{\Delta\phi}{\phi}
+  =\frac{2-|z|^2}{(1-|z|^2)^2}
+  \geq\frac1{(1-|z|^2)^2}.
+\]
+The ground-state representation, first for compactly supported smooth \(u\),
+gives
+\[
+  \int_\D|\nabla u|^2\dd A
+  -\int_\D\left(-\frac{\Delta\phi}{\phi}\right)|u|^2\dd A
+  =\int_\D\phi^2\left|\nabla\!\left(\frac{u}{\phi}\right)\right|^2\dd A
+  \geq0,
+\]
+which proves \eqref{eq:disk-Hardy} by density.
+
+For noncompactness, choose a nonzero \(u\in C_c^\infty(\D)\) and disk
+automorphisms \(\gamma_k\) moving the support toward the boundary.  The functions
+\(u\circ\gamma_k\) converge weakly to zero in \(H^1_0(\D)\), while both the
+Dirichlet integral and the hyperbolic weighted integral in
+\eqref{eq:disk-Hardy} are invariant under \(\gamma_k\).  Thus no subsequence can
+converge strongly in the weighted target space.
+\end{proof}
+
+\begin{corollary}[Bounded but noncompact coefficient row]
+\label{cor:row-bound}
+The row operator \(\mathscr R:\cR_\D\to\ell^2(L^2(\D))\) is bounded with
+\(\|\mathscr R\|\leq2\), but it is not compact.
+\end{corollary}
+
+\begin{proof}
+If \(h=D_\D u\), then
+\(\|h\|_2^2=\|\nabla u\|_2^2\).  Combine
+\eqref{eq:row-hyperbolic} and \eqref{eq:disk-Hardy}.  The automorphism sequence
+in Lemma~\ref{lem:disk-Hardy} gives noncompactness.
+\end{proof}
+
+The area coefficient of \(f\) is
+\begin{equation}
+  |f(\D)|=\int_\D|f'|^2\dd A
+  =\pi\sum_{n\geq1}n|a_n|^2.
+  \label{eq:area-coefficients}
+\end{equation}
+Cauchy--Schwarz and Corollary~\ref{cor:row-bound} give only
+\[
+  \|\cT_f\|
+  \leq2\left(\sum_{n\geq1}n|a_n|^2\right)^{1/2}
+  =2\sqrt{\frac{|f(\D)|}{\pi}},
+\]
+a factor-four loss after squaring, with no singular-value decay.  More
+importantly, this displayed coefficient-row/Cauchy--Schwarz factorization passes
+through a noncompact row operator and therefore cannot recover the critical
+weak-\(S_2\) behavior.  This does not rule out every estimate formulated in
+coefficient space; it shows that compactness cannot be obtained by taking
+absolute values monomial by monomial before using cancellation between different
+coefficients.  This identifies the role of univalence more sharply than the
+statement that ``Taylor coefficients are constrained.''  The constraints must
+be used before Cauchy--Schwarz.
+
+\section{Grunsky--Riccati coordinates for the commutator kernel}
+\label{sec:grunsky}
+
+The Taylor expansion fails because it separates the monomials before using
+univalence.  The interior Grunsky symbol packages the nonlinear relations among
+all coefficients before any absolute values are taken.
+
+\subsection{The exact kernel factorization}
+
+Let \(\mathcal S\) be the standard class of univalent functions
+\(f:\D\to\C\) normalized by
+\[
+  f(0)=0,
+  \qquad
+  f'(0)=1.
+\]
+Write
+\[
+  f(z)=z a(z),
+  \qquad a(0)=1,
+  \qquad \beta:=a'(0)=\frac{f''(0)}2.
+\]
+The interior Grunsky symbol of \(f\) is the holomorphic function
+\begin{equation}
+  Q_f(z,w)
+  :=\log\frac{zw\bigl(f(z)-f(w)\bigr)}
+  {f(z)f(w)(z-w)},
+  \qquad (z,w)\in\D^2,
+  \label{eq:Q-def}
+\end{equation}
+where the branch is fixed by
+\(Q_f(z,0)=Q_f(0,w)=0\).  The quotient in
+\eqref{eq:Q-def} extends holomorphically and without zeros across the diagonal
+and the coordinate axes.
+
+\begin{proposition}[Grunsky factorization of the P\'olya kernel]
+\label{prop:Grunsky-factorization}
+For every \(f\in\mathcal S\),
+\begin{equation}
+  \frac{f(z)-f(w)}{(z-w)^2}
+  =\frac{a(z)a(w)e^{Q_f(z,w)}}{z-w}.
+  \label{eq:Grunsky-kernel-factor}
+\end{equation}
+If
+\[
+  q_f(z):=Q_f(z,z),
+\]
+then
+\begin{equation}
+  q_f(z)=\log\frac{z^2f'(z)}{f(z)^2},
+  \qquad
+  f'(z)=a(z)^2e^{q_f(z)},
+  \label{eq:diagonal-Q}
+\end{equation}
+and hence
+\begin{equation}
+  a(z)+za'(z)=a(z)^2e^{q_f(z)}.
+  \label{eq:Riccati-a}
+\end{equation}
+In particular,
+\begin{equation}
+  |f(\D)|
+  =\int_\D |a(z)|^4e^{2\operatorname{Re}q_f(z)}\dd A(z).
+  \label{eq:area-Grunsky}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since \(f(z)=za(z)\), exponentiating \eqref{eq:Q-def} gives
+\[
+  e^{Q_f(z,w)}
+  =\frac{f(z)-f(w)}{a(z)a(w)(z-w)},
+\]
+which is \eqref{eq:Grunsky-kernel-factor}.  Letting \(w\to z\) gives the
+first identity in \eqref{eq:diagonal-Q}.  Since \(f^2=z^2a^2\), the same
+identity gives \(f'=a^2e^{q_f}\).  Comparing this with
+\(f'=a+za'\) proves \eqref{eq:Riccati-a}; the Jacobian formula proves
+\eqref{eq:area-Grunsky}.
+\end{proof}
+
+Combining \eqref{eq:Tf-kernel} and
+\eqref{eq:Grunsky-kernel-factor}, the full singular-value operator becomes
+\begin{equation}
+  (\cT_fh)(z)
+  =\frac1\pi\int_\D
+  \frac{a(z)a(w)e^{Q_f(z,w)}}{z-w}h(w)\dd A(w),
+  \qquad h\in\cR_\D.
+  \label{eq:Tf-Grunsky}
+\end{equation}
+Thus the geometry has been reduced to the pair \((Q_f,\beta)\), provided one
+handles the residual M\"obius gauge correctly.
+
+\subsection{The nonlinear wave equation}
+
+The decisive advantage of \(Q_f\) is that univalence is equivalent to a closed
+bidisk equation.  Hedenmalm--Shimorin proved this characterization in their
+operator-symbol framework; a recent paper of Debnath--Hedenmalm develops its
+diagonal and Riccati geometry in detail
+\cite{HedenmalmShimorin2020,DebnathHedenmalm2026}.
+
+\begin{theorem}[Nonlinear-wave characterization; Hedenmalm--Shimorin]
+\label{thm:nonlinear-wave}
+A holomorphic function \(Q:\D^2\to\C\) is \(Q_f\) for some
+\(f\in\mathcal S\) if and only if
+\begin{equation}
+  Q(z,0)=Q(0,w)=0
+  \label{eq:Q-axes}
+\end{equation}
+and
+\begin{equation}
+  Q_{zw}+Q_zQ_w
+  -\frac{z^2Q_z-w^2Q_w}{zw(z-w)}=0
+  \qquad\text{on }\D^2.
+  \label{eq:nonlinear-wave}
+\end{equation}
+The apparent singularity in \eqref{eq:nonlinear-wave} is removable on the
+coordinate axes and the diagonal.
+\end{theorem}
+
+The theorem is much stronger than coefficient inequalities such as the classical
+Grunsky contraction: it characterizes the entire nonlinear manifold of symbols.
+However, it characterizes the conformal map only modulo a post-M\"obius freedom.
+That freedom cannot be discarded because it changes both area and spectrum.
+
+\subsection{The missing M\"obius gauge}
+
+\begin{proposition}[Exact gauge invariance and completeness]
+\label{prop:Q-gauge}
+Let \(f\in\mathcal S\), and let \(c\in\C\) be such that
+\(1+cf\) has no zero in \(\D\).  Then
+\begin{equation}
+  f_c:=\frac{f}{1+cf}\in\mathcal S,
+  \qquad
+  Q_{f_c}=Q_f,
+  \qquad
+  \frac{f_c''(0)}2=\frac{f''(0)}2-c.
+  \label{eq:post-Mobius}
+\end{equation}
+Conversely, if \(f_1,f_2\in\mathcal S\) and \(Q_{f_1}=Q_{f_2}\), then
+there is a constant \(c\in\C\) such that
+\begin{equation}
+  f_2=\frac{f_1}{1+cf_1}.
+  \label{eq:Q-complete-mod-Mobius}
+\end{equation}
+Hence the pair
+\begin{equation}
+  \left(Q_f,\beta_f\right),
+  \qquad \beta_f=\frac{f''(0)}2,
+  \label{eq:Q-beta-pair}
+\end{equation}
+determines the normalized map \(f\) uniquely.
+\end{proposition}
+
+\begin{proof}
+The identity
+\[
+  \frac{f(z)-f(w)}{f(z)f(w)}
+  =\frac1{f(w)}-\frac1{f(z)}
+\]
+shows directly that adding a constant to \(1/f\) leaves
+\eqref{eq:Q-def} unchanged.  Since
+\(1/f_c=1/f+c\), this proves \(Q_{f_c}=Q_f\).  Expanding at zero proves
+the formula for the second coefficient.
+
+Conversely, equality of the exponentials of the two Grunsky symbols gives
+\[
+  \frac1{f_2(w)}-\frac1{f_2(z)}
+  =\frac1{f_1(w)}-\frac1{f_1(z)}.
+\]
+Thus \(1/f_2-1/f_1\) is constant; the principal parts at zero cancel, so the
+difference is holomorphic there.  Solving for \(f_2\) gives
+\eqref{eq:Q-complete-mod-Mobius}.  The second coefficient determines \(c\),
+which proves the final assertion.
+\end{proof}
+
+The correction in Proposition~\ref{prop:Q-gauge} is essential.  For example,
+\(Q=0\) does not single out the identity map.  It gives the full family
+\begin{equation}
+  f_\beta(z)=\frac{z}{1-\beta z},
+  \qquad |\beta|<1,
+  \label{eq:Qzero-family}
+\end{equation}
+whose images are disks and whose areas are
+\begin{equation}
+  |f_\beta(\D)|
+  =\int_\D\frac{\dd A(z)}{|1-\beta z|^4}
+  =\frac{\pi}{(1-|\beta|^2)^2}.
+  \label{eq:Qzero-area}
+\end{equation}
+Thus the same interior Grunsky symbol can carry arbitrarily large area as
+\(|\beta|\uparrow1\).
+
+\subsection{Explicit Riccati reconstruction}
+
+The free gauge can be inserted without choosing an initial representative.
+Let \(Q\) satisfy Theorem~\ref{thm:nonlinear-wave}, and put
+\(q(z)=Q(z,z)\).  From \eqref{eq:Q-axes}, one has \(q(z)=O(z^2)\).  For
+\(\beta\in\C\), define
+\begin{equation}
+  b_{Q,\beta}(z)
+  :=1-\beta z
+  -z\int_0^z\frac{e^{q(\zeta)}-1}{\zeta^2}\dd\zeta.
+  \label{eq:b-reconstruction}
+\end{equation}
+The integrand is holomorphic at zero.
+
+\begin{proposition}[Riccati reconstruction with the correct free jet]
+\label{prop:Riccati-reconstruction}
+Suppose \(Q=Q_f\) for some \(f\in\mathcal S\), and let
+\(\beta=f''(0)/2\).  Then
+\begin{equation}
+  b_{Q,\beta}(z)=\frac{z}{f(z)},
+  \qquad
+  f(z)=\frac{z}{b_{Q,\beta}(z)}.
+  \label{eq:f-reconstruction}
+\end{equation}
+More generally, for fixed \(Q\), changing \(\beta\) produces exactly the
+post-M\"obius family in Proposition~\ref{prop:Q-gauge}.
+\end{proposition}
+
+\begin{proof}
+Set \(b=1/a=z/f\).  Equation \eqref{eq:Riccati-a} is equivalent to the
+linear singular equation
+\begin{equation}
+  b-zb'=e^q.
+  \label{eq:b-linear}
+\end{equation}
+Since \(b(0)=1\) and \(b'(0)=-\beta\), integration of
+\[
+  \left(\frac{b-1}{z}\right)'
+  =-\frac{e^q-1}{z^2}
+\]
+gives exactly \eqref{eq:b-reconstruction}.  This proves
+\eqref{eq:f-reconstruction}.  The difference between two solutions with
+parameters \(\beta_1,\beta_2\) is
+\(b_{Q,\beta_2}-b_{Q,\beta_1}=-(\beta_2-\beta_1)z\), which is equivalent to
+\eqref{eq:post-Mobius}.
+\end{proof}
+
+Call \((Q,\beta)\) \emph{bounded-admissible} if \(Q\) satisfies
+\eqref{eq:Q-axes}--\eqref{eq:nonlinear-wave}, the function
+\(b_{Q,\beta}\) has no zero in \(\D\), and
+\[
+  f_{Q,\beta}(z):=\frac{z}{b_{Q,\beta}(z)}
+\]
+is bounded on \(\D\).  The nonlinear-wave theorem and
+Proposition~\ref{prop:Q-gauge} imply that every bounded-admissible
+\(f_{Q,\beta}\) is automatically univalent: after choosing one representative
+for \(Q\), it is a pole-free post-M\"obius transform of that representative.
+Thus explicit testing of injectivity has disappeared from the final coordinate
+condition.
+
+\subsection{Exact Grunsky--Riccati form of the missing theorem}
+
+For a bounded-admissible pair, write
+\[
+  a_{Q,\beta}=b_{Q,\beta}^{-1},
+  \qquad q(z)=Q(z,z),
+\]
+and define
+\begin{equation}
+  (\cT_{Q,\beta}h)(z)
+  :=\frac1\pi\int_\D
+  \frac{a_{Q,\beta}(z)a_{Q,\beta}(w)e^{Q(z,w)}}{z-w}
+  h(w)\dd A(w),
+  \qquad h\in\cR_\D.
+  \label{eq:T-Q-beta}
+\end{equation}
+
+\begin{theorem}[Exact Grunsky--Riccati reduction]
+\label{thm:Grunsky-reduction}
+The Dirichlet P\'olya conjecture for bounded simply connected planar domains is
+equivalent to the following statement: for every bounded-admissible pair
+\((Q,\beta)\),
+\begin{equation}
+  s_j(\cT_{Q,\beta})^2
+  \leq\frac1{\pi j}
+  \int_\D |a_{Q,\beta}(z)|^4
+  e^{2\operatorname{Re}q(z)}\dd A(z),
+  \qquad j\geq1.
+  \label{eq:Grunsky-Polya}
+\end{equation}
+Equivalently,
+\begin{equation}
+  \|\cT_{Q,\beta}\|_{S_{2,\infty}}^2
+  \leq\frac1\pi
+  \int_\D |a_{Q,\beta}|^4e^{2\operatorname{Re}q}\dd A.
+  \label{eq:Grunsky-weakS2}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For \(f=f_{Q,\beta}\), Propositions
+\ref{prop:Grunsky-factorization} and \ref{prop:Riccati-reconstruction} show
+that \(\cT_{Q,\beta}=\cT_f\).  Equations
+\eqref{eq:Tf-sv} and \eqref{eq:area-Grunsky} turn
+\eqref{eq:Grunsky-Polya} into
+\[
+  \frac4{\lambda_j(f(\D))}
+  \leq\frac{|f(\D)|}{\pi j},
+\]
+which is precisely P\'olya.  Every normalized conformal map of a bounded simply
+connected domain gives a bounded-admissible pair, so the implication is
+reversible.
+\end{proof}
+
+\status{The reduction is \StatusProved; inequality
+\eqref{eq:Grunsky-Polya} is \StatusGap}
+
+The nonlinear-wave equation is not decorative.  If one forgets
+\eqref{eq:nonlinear-wave} and treats \(Q\) as an arbitrary function with a
+Dirichlet norm bound, then \(e^Q\) in \eqref{eq:T-Q-beta} is uncontrolled at
+the sharp endpoint.  Likewise, applying \(|e^Q|\leq e^{|Q|}\) destroys the
+post-M\"obius cancellations and cannot recover the area expression
+\eqref{eq:area-Grunsky}.  A successful proof must use the nonlinear equation
+before taking absolute values.
+
+\section{The disk diagnostic: the shadow has the exact tail budget}
+\label{sec:disk-diagnostic}
+
+For the unit disk, \(f(z)=z\), \(Q=0\), \(\beta=0\), and
+\(\cT_f=\cC_\D\).  The shadow can be diagonalized explicitly.
+
+\begin{proposition}[Singular values of the disk coordinate Hankel operator]
+\label{prop:disk-Hankel-spectrum}
+Let
+\[
+  e_n(z)=\sqrt{\frac{n+1}{\pi}}z^n,
+  \qquad n\geq0,
+\]
+be the standard orthonormal basis of \(A^2(\D)\).  Then the vectors
+\(H_{\bar z}e_n\) are mutually orthogonal and
+\begin{equation}
+  \|H_{\bar z}e_n\|_2^2
+  =\frac1{(n+1)(n+2)}.
+  \label{eq:disk-Hankel-values}
+\end{equation}
+Consequently, with decreasing singular values indexed by \(k\geq1\),
+\begin{equation}
+  s_k(H_{\bar z})^2=\frac1{k(k+1)},
+  \qquad
+  \sum_{k=1}^\infty s_k(H_{\bar z})^2=1,
+  \qquad
+  \sum_{k=j}^\infty s_k(H_{\bar z})^2=\frac1j.
+  \label{eq:disk-Hankel-tail}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The function \(\bar z e_n\) has angular frequency \(n-1\), and its Bergman
+projection is zero for \(n=0\), while for \(n\geq1\) it is a multiple of
+\(e_{n-1}\).  Directly,
+\[
+  \|\bar z e_n\|_2^2=\frac{n+1}{n+2},
+  \qquad
+  \|P_+(\bar z e_n)\|_2^2=\frac{n}{n+1},
+\]
+where the second formula is also valid at \(n=0\).  Their difference is
+\eqref{eq:disk-Hankel-values}.  Distinct \(n\) retain distinct angular
+frequencies after projection, so the images are orthogonal.  The two sums in
+\eqref{eq:disk-Hankel-tail} telescope.
+\end{proof}
+
+By Theorem~\ref{thm:shadow-hierarchy},
+\(P_-\cC_\D\) has the same singular values as \(H_{\bar z}\).  Therefore the
+sharp P\'olya budget for the disk may be written
+\begin{equation}
+  \frac{|\D|}{\pi j}
+  =\frac1j
+  =\sum_{k=j}^\infty s_k(P_-\cC_\D)^2.
+  \label{eq:disk-tail-budget}
+\end{equation}
+The disk inequality is thus
+\begin{equation}
+  s_j(\cC_\D)^2
+  \leq\sum_{k=j}^\infty s_k(P_-\cC_\D)^2.
+  \label{eq:disk-tail-majorization}
+\end{equation}
+This is stronger information than the total trace alone: the Hankel shadow
+allocates exactly \(1/j\) of its tail to index \(j\).
+
+\begin{warning}[Do not extrapolate the tail formula formally]
+Equation \eqref{eq:disk-Hankel-tail} uses rotational diagonalization and is
+special to the disk.  No inequality of the form
+\[
+  s_j(\cC_\Omega)^2
+  \leq\sum_{k\geq j}s_k(P_-\cC_\Omega)^2
+\]
+is proved here, and its validity for general domains is unknown.  The robust
+identity is only the total trace \eqref{eq:area-shadow}.  The disk calculation
+suggests that a successful proof may require a canonical scale decomposition of
+the shadow, rather than a single Hilbert--Schmidt estimate.
+\end{warning}
+
+\section{A polynomial core and an exact finite-matrix problem}
+\label{sec:polynomial-core}
+
+The Grunsky formulation is infinite-dimensional, but the simply connected
+problem has a concrete polynomial core.
+
+\begin{theorem}[Reduction to univalent polynomials]
+\label{thm:polynomial-reduction}
+To prove P\'olya for all bounded simply connected planar domains, it is enough to
+prove it for images \(p(\D)\), where \(p\) is a polynomial univalent on a
+neighborhood of \(\overline\D\).
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:exhaustion}, it is enough to treat smooth simply connected
+domains.  After a similarity, let \(f:\D\to\Omega\) satisfy
+\(f(0)=0\), \(f'(0)=1\).  For \(0<r<1\), put
+\[
+  f_r(z)=\frac{f(rz)}r.
+\]
+Then \(f_r\) is normalized and univalent on the larger disk
+\(|z|<r^{-1}\).  Its Taylor polynomials converge to \(f_r\), together with
+their first derivatives, on a neighborhood of \(\overline\D\).
+
+For sufficiently large degree, the Taylor polynomial \(p_N\) is univalent on
+\(\overline\D\).  Indeed, \(f_r'\) is bounded away from zero there, which
+controls pairs of nearby points; compactness and injectivity of \(f_r\) give a
+positive separation for pairs a fixed distance apart.  Uniform \(C^1\)
+closeness then preserves both properties.  The maps
+\(p_N\circ f_r^{-1}:f_r(\D)\to p_N(\D)\) converge to the identity in
+\(C^1\).  Pulling the Dirichlet forms back by these diffeomorphisms and using
+the min--max principle gives, for every fixed \(j\),
+\[
+  \lambda_j(p_N(\D))\longrightarrow\lambda_j(f_r(\D)),
+  \qquad
+  |p_N(\D)|\longrightarrow|f_r(\D)|.
+\]
+Thus P\'olya for the polynomial images implies it for \(f_r(\D)\).  Since
+P\'olya's inequality is invariant under similarities, the conclusion for
+\(f_r(\D)=r^{-1}f(r\D)\) is equivalent to the conclusion for
+\(f(r\D)\).  As \(r\uparrow1\), these latter domains increase to
+\(\Omega\); monotone form convergence and area convergence complete the proof.
+Standard univalent approximation facts used here may also be found in
+\cite{Duren1983}.
+\end{proof}
+
+The operator inequality for a fixed polynomial can itself be tested through
+finite exact matrices.  Let
+\[
+  v_{pq}(z)=(1-|z|^2)z^p\bar z^q,
+  \qquad p,q\geq0.
+\]
+Their linear span is dense in \(H^1_0(\D)\): divide a compactly supported smooth
+function by \(1-|z|^2\), approximate in \(C^1\) by polynomials in
+\(z,\bar z\), and use the density of \(C_c^\infty(\D)\).
+
+Choose nested finite-dimensional spaces
+\(V_N\subset\operatorname{span}\{v_{pq}\}\) with dense union, and put
+\(E_N=D_\D V_N\subset\cR_\D\).  For a basis
+\(v_1,\ldots,v_{d_N}\) of \(V_N\), define
+\begin{align}
+  G^{(N)}_{\alpha\beta}
+  &:=\ip{D_\D v_\beta}{D_\D v_\alpha}
+    =\int_\D\nabla v_\beta\cdot
+      \overline{\nabla v_\alpha}\dd A,
+  \label{eq:G-Galerkin}\\
+  H_f^{(N)}{}_{\alpha\beta}
+  &:=\ip{\cT_fD_\D v_\beta}{\cT_fD_\D v_\alpha}
+    =4\int_\D|f'|^2v_\beta\overline{v_\alpha}\dd A.
+  \label{eq:H-Galerkin}
+\end{align}
+
+\begin{proposition}[Exact Galerkin formulation]
+\label{prop:Galerkin}
+Let
+\[
+  \mu_1^{(N)}\geq\cdots\geq\mu_{d_N}^{(N)}\geq0
+\]
+be the generalized eigenvalues of
+\begin{equation}
+  H_f^{(N)}x=\mu G^{(N)}x.
+  \label{eq:generalized-matrix}
+\end{equation}
+Then \(\mu_j^{(N)}\) are the squared singular values of
+\(\cT_f|_{E_N}\), and for every fixed \(j\),
+\begin{equation}
+  \mu_j^{(N)}\longrightarrow s_j(\cT_f)^2
+  \qquad(N\to\infty).
+  \label{eq:Galerkin-convergence}
+\end{equation}
+Consequently P\'olya for \(f(\D)\) is equivalent to the family of finite
+inequalities
+\begin{equation}
+  j\,\mu_j^{(N)}
+  \leq\frac1\pi\int_\D|f'|^2\dd A,
+  \qquad 1\leq j\leq d_N,
+  \qquad N\geq1.
+  \label{eq:finite-Polya}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The two matrices are respectively the input and output Gram matrices of
+\(\cT_f|_{E_N}\), so \eqref{eq:generalized-matrix} is exactly the
+singular-value problem in a nonorthonormal basis.  If \(P_N\) is the orthogonal
+projection of \(\cR_\D\) onto \(E_N\), then \(P_N\to I\) strongly.  Since
+\(\cT_f\) is compact, \(\cT_fP_N\to\cT_f\) in operator norm.  Continuity of
+singular values gives \eqref{eq:Galerkin-convergence}.  The equivalence with
+\eqref{eq:finite-Polya} follows from Theorem~\ref{thm:Grunsky-reduction}.
+\end{proof}
+
+\begin{remark}[Exact algebraic certification]
+If the coefficients of the polynomial \(f\) are algebraic, then every entry of
+\eqref{eq:G-Galerkin}--\eqref{eq:H-Galerkin} is an algebraic multiple of
+\(\pi\), since it is a finite sum of disk monomial integrals.  Thus any strict
+violation of \eqref{eq:finite-Polya} can in principle be certified by exact
+algebraic arithmetic.  Conversely, proving \eqref{eq:finite-Polya} uniformly in
+\(N\) for all univalent polynomials is an exact finite-matrix route to the
+simply connected conjecture, not merely a numerical discretization.  For a
+candidate polynomial, however, the matrix certificate must be accompanied by a
+separate rigorous certificate that the polynomial is univalent on a neighborhood
+of \(\overline\D\).  Exact algebraic matrix entries alone certify the spectral
+inequality, not this admissibility requirement.
+\end{remark}
+
+\section{Five possible closing mechanisms}
+\label{sec:closing-mechanisms}
+
+The preceding reductions isolate several distinct ways the argument might close.
+They are listed in order of how directly they use the exact new identities.
+
+\subsection{Grunsky-assisted shadow-to-body majorization}
+
+This is the selected main route.  In the commutator gauge, the full operator is
+\eqref{eq:T-Q-beta}; in the unitarily equivalent defect gauge, its Bergman
+shadow has squared Hilbert--Schmidt norm exactly the right-hand side of
+\eqref{eq:Grunsky-weakS2}.  The target is therefore:
+
+\begin{gap}[Grunsky shadow-to-body theorem]
+\label{gap:Grunsky-shadow-body}
+For every bounded-admissible pair \((Q,\beta)\), prove
+\begin{equation}
+  \|\cT_{Q,\beta}\|_{S_{2,\infty}}^2
+  \leq
+  \left\|P_-^\D
+  M_{\overline{f_{Q,\beta}'}}
+  \cC_\D\right\|_{S_2}^2.
+  \label{eq:Grunsky-shadow-target}
+\end{equation}
+The right side equals
+\[
+  \frac1\pi\int_\D
+  |a_{Q,\beta}|^4e^{2\operatorname{Re}q}\dd A.
+\]
+The proof must use \eqref{eq:nonlinear-wave} before any scalar majorization of
+\(e^Q\).
+\end{gap}
+
+A plausible architecture is a nonlinear Bellman function on the finite jet
+system of \(Q\).  The wave equation expresses each mixed derivative in terms of
+lower jets, while the diagonal Riccati equation supplies the area density.  One
+would seek a monotone functional \(\mathcal B_j(Q,\beta)\) satisfying
+\[
+  j\,s_j(\cT_{Q,\beta})^2
+  \leq \mathcal B_j(Q,\beta)
+  \leq \frac1\pi\int_\D|a_{Q,\beta}|^4e^{2\operatorname{Re}q}\dd A.
+\]
+The first inequality is operator-valued and the second is nonlinear analytic.
+No such Bellman functional is constructed here.  The point of
+Theorem~\ref{thm:Grunsky-reduction} is that all of its arguments and constraints
+are now explicit.
+
+\subsection{A sharp critical commutator theorem on the exact range}
+
+General endpoint theory gives
+\([\,\mathfrak B,M_f\,]\in S_{2,\infty}\) when
+\(f\in W^{1,2}\), with norm equivalence controlled by \(\|\nabla f\|_2\)
+\cite{Hytonen2026}.  To settle the conjecture one needs the sharp, restricted,
+nonasymptotic version
+\begin{equation}
+  \sup_{j\geq1}j\,
+  s_j\!\bigl([\,\mathfrak B_\D,M_f\,]|_{\cR_\D}\bigr)^2
+  \leq\frac1\pi\int_\D|f'|^2\dd A
+  \label{eq:sharp-critical-commutator}
+\end{equation}
+for univalent holomorphic \(f\).  Three features absent from the general theory
+must improve the constant simultaneously: holomorphicity, univalence, and the
+exact range \(\cR_\D\).  The Taylor calculation in
+Section~\ref{sec:taylor-failure} shows that a standard dyadic proof followed by
+Cauchy--Schwarz is too coarse even to preserve compactness.  A viable proof
+would need a conformally covariant paraproduct decomposition in which the
+Grunsky cancellation is retained block by block.
+
+\subsection{Hyponormal lifting and principal-function theory}
+
+The domain-free formulation may be preferable for multiply connected domains.
+Relative to
+\[
+  L^2(\Omega)=\cR_\Omega\oplus\overline{A^2(\Omega)},
+\]
+write
+\begin{equation}
+  M_z=
+  \begin{pmatrix}
+    T_\Omega&B_\Omega\\
+    0&S_\Omega
+  \end{pmatrix},
+  \qquad
+  \cC_\Omega=
+  \begin{pmatrix}
+    A_\Omega\\-H_\Omega
+  \end{pmatrix}.
+  \label{eq:block-lifting}
+\end{equation}
+Then \(H_\Omega=B_\Omega^*\), and the identities already proved become
+\begin{align}
+  [T_\Omega^*,T_\Omega]&=H_\Omega^*H_\Omega,
+  \label{eq:block-selfcomm}\\
+  H_\Omega T_\Omega&=S_\Omega H_\Omega,
+  \label{eq:block-H-intertwine}\\
+  A_\Omega T_\Omega-T_\Omega A_\Omega&=-B_\Omega H_\Omega.
+  \label{eq:block-Sylvester}
+\end{align}
+Thus \(\cC_\Omega\) is not an arbitrary lifting of its shadow: its internal
+component solves the forced commutator equation
+\eqref{eq:block-Sylvester}.  The desired abstract theorem would say that the
+canonical compact solution of this normal-extension system obeys
+\begin{equation}
+  \left\|
+  \begin{pmatrix}A_\Omega\\-H_\Omega\end{pmatrix}
+  \right\|_{S_{2,\infty}}^2
+  \leq\|H_\Omega\|_{S_2}^2.
+  \label{eq:abstract-lifting-target}
+\end{equation}
+Hyponormal trace and principal-function formulas explain the area trace, but do
+not by themselves control the compact lifting \(A_\Omega\).  The unresolved
+point is to derive a Lorentz ideal estimate from the coupled system
+\eqref{eq:block-selfcomm}--\eqref{eq:block-Sylvester}, without a spectral gap
+between \(T_\Omega\) and \(S_\Omega\).
+
+\subsection{Scale-adapted observability from the full shadow hierarchy}
+
+The polarized identity \eqref{eq:polarized-shadow} gives an isometric copy of
+the holomorphic Dirichlet space in the Hilbert--Schmidt operators generated by
+\(\cC_\Omega\).  One might try to choose a family of holomorphic multipliers
+\(p\), depending on a spectral threshold \(t\), such that the corresponding
+shadows observe the spectral subspace
+\[
+  E_t=\mathbf 1_{(t,\infty)}(|\cC_\Omega|)\cR_\Omega.
+\]
+The exact desired inequality is
+\[
+  t^2\dim E_t\leq\frac{|\Omega|}{\pi}.
+\]
+A sufficient mechanism would be a scale-dependent frame of shadows whose total
+Hilbert--Schmidt budget is \(|\Omega|/\pi\) and whose restriction to \(E_t\)
+has lower frame bound \(t^2\).  A fixed Dirichlet-orthonormal frame cannot work:
+Proposition~\ref{prop:monomial-action} turns its sum into the noncompact
+hyperbolic embedding.  Any successful frame must depend on scale and use
+univalence or the module structure to avoid that critical divergence.
+
+\subsection{Finite Galerkin induction}
+
+For a univalent polynomial, \eqref{eq:finite-Polya} asks for a uniform bound on
+all generalized eigenvalues of explicit moment matrices.  One could attempt an
+induction in the polynomial degree using the Loewner coefficient flow, or an
+induction in \(N\) using Schur complements.  The obstacle can now be stated
+precisely: a rank-one enlargement of \(V_N\) interlaces the generalized
+eigenvalues, but the right side of \eqref{eq:finite-Polya} is fixed, so ordinary
+interlacing does not supply the factor \(1/j\).  The missing input would be a
+trace decrement for each new eigenvalue tied to the Hankel shadow.  This finite
+matrix question is a concrete test bed for any proposed majorization principle.
+
+\section{Multiply connected domains}
+\label{sec:multiply-connected}
+
+The conformal Grunsky coordinates treat only simply connected domains.  The
+Beurling and Hankel identities do not have this limitation:
+\begin{equation}
+  \cC_\Omega
+  =[\mathfrak B_\Omega,M_z]|_{\cR_\Omega},
+  \qquad
+  \|P_-\cC_\Omega\|_{S_2}^2=\frac{|\Omega|}{\pi}
+  \label{eq:multiply-universal}
+\end{equation}
+hold for every smooth bounded planar domain, with any number of boundary
+components.  Therefore a proof of the intrinsic lifting estimate
+\eqref{eq:shadow-body} or \eqref{eq:abstract-lifting-target} would settle the
+full conjecture directly.
+
+A conformal-coordinate proof would require a circular-domain analogue: a
+matrix-valued Faber--Grunsky symbol together with period data for the harmonic
+one-forms created by the holes.  Those finite-dimensional periods are not
+visible in the simply connected nonlinear wave equation.  There is presently no
+argument reducing the multiply connected case to the simply connected one, so
+this is a genuine second stage rather than a routine approximation.
+
+\section{Claim ledger and conclusion}
+\label{sec:conclusion}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.46\textwidth}}
+\toprule
+\textbf{Statement} & \textbf{Status} & \textbf{Content}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Statement} & \textbf{Status} & \textbf{Content}\\
+\midrule
+\endhead
+Restricted Cauchy singular values
+& \StatusSource
+& \(s_j(\cC_\Omega)=2/\sqrt{\lambda_j(\Omega)}\).\\
+\addlinespace
+Beurling commutator identity
+& \StatusProved
+& \(\cC_\Omega=[\mathfrak B_\Omega,M_z]|_{\cR_\Omega}\).\\
+\addlinespace
+Hankel shadow hierarchy
+& \StatusProved
+& \(P_-M_{\overline{p'}}\cC_\Omega=-P_-M_{\bar p}|_{\cR_\Omega}\).\\
+\addlinespace
+Exact area trace
+& \StatusProved
+& \(\|P_-\cC_\Omega\|_{S_2}^2=|\Omega|/\pi\), using the planar
+Bergman--Hankel trace formula.\\
+\addlinespace
+Hyponormal and module structure
+& \StatusProved
+& The squared modulus of the shadow is the self-commutator, and
+\(\cC_\Omega M_p=M_p\cC_\Omega\).\\
+\addlinespace
+Two fixed-disk gauges
+& \StatusProved
+& The commutator gauge exposes \([\mathfrak B_\D,M_f]\); the defect gauge has
+the exact area shadow.\\
+\addlinespace
+Taylor coefficient route
+& \StatusProved\ obstruction
+& It factors through the noncompact critical hyperbolic Hardy embedding and
+loses all singular-value decay.\\
+\addlinespace
+Grunsky--Riccati coordinates
+& \StatusProved\ reduction
+& The exact data are \((Q,\beta)\), not \(Q\) alone; the nonlinear wave equation,
+explicit Riccati reconstruction, kernel, and area are all written in these
+coordinates.\\
+\addlinespace
+Polynomial and Galerkin core
+& \StatusProved\ reduction
+& The simply connected conjecture reduces to univalent polynomials and then to
+uniform finite generalized-eigenvalue inequalities.\\
+\addlinespace
+Shadow-to-body majorization
+& \StatusGap
+& Prove \(\|\cC_\Omega\|_{S_{2,\infty}}^2\leq
+\|P_-\cC_\Omega\|_{S_2}^2\), using the full coupled structure.\\
+\addlinespace
+Full planar P\'olya conjecture
+& \StatusGap
+& No complete proof is obtained.\\
+\bottomrule
+\end{longtable}
+
+The strongest outcome of this attempt is the exact finite area trace
+\[
+  \|P_-\cC_\Omega\|_{S_2}^2=\frac{|\Omega|}{\pi}
+\]
+on a canonical compact shadow of the full spectral inverse.  This turns P\'olya
+into one sharp Lorentz majorization rather than another asymptotic remainder
+problem.  In the simply connected case, the Beurling commutator kernel is
+completely encoded by a nonlinear Grunsky symbol and one M\"obius jet, with
+univalence enforced by the nonlinear wave equation.  The first naive
+implementation---coefficientwise Cauchy--Schwarz---fails for a precise reason:
+it replaces those nonlinear cancellations by a noncompact hyperbolic row.
+
+The remaining gap is equally precise.  One must show that the canonical
+\(\bar\partial\)-inverse lifting cannot place more weak-
+\(S_2\) mass outside its Bergman defect than the total Hilbert--Schmidt mass of
+the defect.  Neither generic operator theory, hyponormal trace alone, nor linear
+Grunsky contractivity supplies this.  The most plausible next move is to prove a
+finite Galerkin version of the Grunsky shadow-to-body inequality and identify a
+monotone quantity governed by the nonlinear wave equation.  Until that
+majorization is proved, the argument is an exact reduction and a new proof
+architecture, not a proof of P\'olya's conjecture.
+
+\begin{thebibliography}{99}
+
+\bibitem{AFJP1990}
+J.~Arazy, S.~Fisher, S.~Janson, and J.~Peetre,
+\emph{An identity for reproducing kernels in a planar domain and
+Hilbert--Schmidt Hankel operators},
+J. Reine Angew. Math. \textbf{406} (1990), 179--199.
+
+\bibitem{DebnathHedenmalm2026}
+R.~Debnath and H.~Hedenmalm,
+\emph{Dirichlet symbols and the nonlinear wave equation},
+arXiv:2608.04666 (2026).
+
+\bibitem{Duren1983}
+P.~L. Duren,
+\emph{Univalent Functions},
+Grundlehren der mathematischen Wissenschaften, vol.~259,
+Springer, New York, 1983.
+
+\bibitem{HedenmalmShimorin2020}
+H.~Hedenmalm and S.~Shimorin,
+\emph{Gaussian analytic functions and operator symbols of Dirichlet type},
+Adv. Math. \textbf{372} (2020), 107301, 38 pp.
+
+\bibitem{Hytonen2026}
+T.~Hyt\"onen,
+\emph{Schatten properties of commutators on metric spaces},
+arXiv:2411.02613v3, 7 May 2026, accepted manuscript to appear in
+J. Funct. Anal.
+
+\bibitem{Kalaj2026}
+D.~Kalaj,
+\emph{The \(L^2\)-norm of the interior Cauchy transform: beyond the first
+Dirichlet eigenvalue},
+arXiv:2602.13740 (2026).
+
+\bibitem{Polya1961}
+G.~P\'olya,
+\emph{On the eigenvalues of vibrating membranes},
+Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433.
+
+\end{thebibliography}
+
+\end{document}

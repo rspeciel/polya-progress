@@ -1,0 +1,210 @@
+% Created: 2026-10-15
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\hypertarget{eccentric-annuli-global-finite-rank-certificate-and-the-common-phase-gap}{%
+\section{Eccentric annuli: global finite-rank certificate and the common-phase gap}\label{eccentric-annuli-global-finite-rank-certificate-and-the-common-phase-gap}}
+
+Prepared 15 October 2026.
+
+\textbf{Result.} Every eccentric annulus satisfies strict Dirichlet Pólya at ranks \texttt{4≤j≤64}, for every hole radius and every admissible displacement. Combined with the existing ranks 1--3, this proves the first 64 inequalities throughout the family. The new assertion is a computer-assisted theorem using the existing analytic phase comparison and radial exclusion; all of its finite Bessel/root computations were executed afresh. It does \textbf{not} prove the all-rank conjecture or Criterion 5.2 for all \texttt{j≥4}.
+
+A separate ordinary floating-point search found no failure in 255,783 samples at ranks 4--256. An exact finite interval calculation also shows that uniformly averaging the common phase cannot establish the desired criterion: its mean already exceeds the area term at rank 4 and radius \texttt{3/4}.
+
+\hypertarget{exact-theorem-and-analytic-inputs}{%
+\subsection{Exact theorem and analytic inputs}\label{exact-theorem-and-analytic-inputs}}
+
+Let \[
+ \Omega_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},\qquad
+ 0<r<1,\quad 0\le d<1-r.
+\] Eigenvalues are Friedrichs Dirichlet eigenvalues, with multiplicities. The new theorem is \[
+ \boxed{(1-r^2)\lambda_j(\Omega_{r,d})>4j
+        \quad(4\le j\le64).}
+\] The radius and displacement are not sampled in this statement. Scaling replaces \texttt{1−r²} by the difference of the squared outer and inner radii.
+
+The complete source \href{2026-10-15-eccentric-phase-comparison.tex}{the common-phase note} and \href{2026-10-15-eccentric-phase-comparison.tex}{its integration report} were read, as were the \href{2026-10-14-eccentric-spectral-investigation.tex}{spectral investigation}, \href{2026-10-14-eccentric-geometric-investigation.tex\#f-phase-comparison-audit-md}{its independent comparison audit}, and \href{2026-10-14-eccentric-creative-synthesis.tex}{the creative synthesis}. The comparison is imported from those owners, not claimed as a new result. Its finite-support form-domain argument, multiplicities and endpoint transfer were checked in this investigation. The old large phase certificates are not inputs to the new finite-rank computation.
+
+Write \[
+ D(t)=\#\{\lambda_\ell(B(0,1))\le t^2\},\quad
+ q_m(t)=Y_m(t)/J_m(t),\quad
+ M_t(c)=\#\{m\in\mathbb Z:q_m(t)>c\}.
+\] For the inclusive zero count \[
+ C_c(t)=\sum_{m\in\mathbb Z}
+ \#\{x\in(0,t]:Y_m(x)-cJ_m(x)=0\},
+\] the comparison theorem gives, with every endpoint included, \[
+ N_{\Omega_{r,d}}(k^2)\le C_c(k)-C_c(rk).
+ \tag{1}
+\] At frequencies avoiding all relevant \texttt{J} poles and \texttt{Y−cJ} zeros, \[
+ C_c(t)=D(t)+M_t(c).
+ \tag{2}
+\] Positive angular orders have multiplicity two and order zero multiplicity one. Large positive \texttt{c} recovers disk subtraction, also at endpoints: \[
+ N_{\Omega_{r,d}}(k^2)\le D(k)-D(rk).
+ \tag{3}
+\] The second analytic input is the elementary radial bound \[
+ (1-r^2)\lambda_1(\Omega_{r,d})
+ \ge \frac{\pi^2(1+r)}{4(1-r)}-\frac{1-r^2}{4r^2}.
+ \tag{4}
+\] It follows by using polar coordinates about the hole center, bounding every radial interval length by \texttt{2(1−r)}, conjugating by the square root of the radial coordinate, and discarding the angular energy. Its right side is strictly increasing. Consequently \[
+ r\ge \frac j{j+1}\quad\Longrightarrow\quad
+ (1-r^2)\lambda_1(\Omega_{r,d})>4j.
+ \tag{5}
+\] Indeed, at the displayed radius the bound is \texttt{(2j+1)(π²−1/j²)/4\textgreater{}4j}, already using \texttt{π²\textgreater{}9}.
+
+\hypertarget{continuum-radius-proof}{%
+\subsection{Continuum-radius proof}\label{continuum-radius-proof}}
+
+For each rank \texttt{j}, define \[
+ k_j(r)=\sqrt{\frac{4j}{1-r^2}},\qquad
+ \mu_j(r)=r\sqrt{\frac{4j}{1-r^2}}.
+\] Both functions increase with \texttt{r}. On a closed rational radius cell \texttt{{[}a,b{]}}, put \[
+ E=\frac{4j}{1-b^2},\qquad
+ F=\frac{4ja^2}{1-a^2}.
+\] Either of the following sufficient tests proves the desired strict rank inequality on the entire cell, for every displacement:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{a≥j/(j+1)}, by (5).
+\item
+  \texttt{D(√E)−D(√F)≤j−1}, by monotonicity and (3).
+\item
+  For some common rational \texttt{c}, \[
+    D(\sqrt E)-D(\sqrt F)+M_{\sqrt E}(c)-M_{\sqrt F}(c)
+    \le j-1,
+    \tag{6}
+   \] with both endpoint frequencies strictly separated from all relevant \texttt{J} poles and \texttt{Y−cJ} zeros. By (2), monotonicity of \texttt{C\_c}, and (1), this gives \texttt{N\_Ω(4j/(1−r²))≤j−1} for every \texttt{r∈{[}a,b{]}}.
+\end{enumerate}
+
+The checker certifies the regularity required in test 3. Intermediate radii may hit a disk eigenfrequency or a shifted Bessel zero; this causes no problem because the inclusive comparison (1) and monotonicity of the inclusive \texttt{C\_c} already include such points. There is no interpolation of eccentric eigenvalues and no monotonicity assumption in displacement. At the artificial endpoint \texttt{a=0}, only disk subtraction is used, with \texttt{D(0)=0}; the theorem itself concerns positive radii.
+
+The exact \href{2026-10-15-eccentric-phase-global/computations/global_ranks_certificate.json.gz}{completed receipt} (stored gzip-compressed; run \texttt{gunzip -k} before replaying the audit, which reads the uncompressed file) contains 593 contiguous closed rational cells from \texttt{0} to \texttt{64/65}. Every rank 4--64 passes one of the three tests on every cell. Its \texttt{complete} flag is true, its pending-cell list is empty, and exact endpoint comparisons verify all joins. For \texttt{r≥64/65}, (5) applies to every \texttt{j≤64}. This proves the theorem.
+
+The first two ranks follow from Faber--Krahn and Krahn--Szegő. Rank three is supplied by Theorem 1.2 of the common-phase note, with its previously replayed rational Bessel input. Those three arguments were not replaced or freshly reexecuted here. Thus the assembled first-64 statement has these explicitly identified low-rank dependencies.
+
+\hypertarget{fresh-numerical-certification-and-completeness}{%
+\subsection{Fresh numerical certification and completeness}\label{fresh-numerical-certification-and-completeness}}
+
+The new \href{2026-10-15-eccentric-phase-global/computations/certify_global_ranks.py}{checker} ran at 192-bit Arb precision. Floating-point calculations only propose subdivisions and rational phase thresholds. Every accepted phase count and every disk inequality is validated afterward. An undecided sign is an error, never an accepted comparison.
+
+Executed totals:
+
+\begin{longtable}{@{}lr@{}}
+\toprule
+Check & Number\tabularnewline
+\midrule
+\endhead
+Contiguous radius cells & 593\tabularnewline
+Rank/cell tests, ranks 4--64 & 36,173\tabularnewline
+Radial exclusions among those tests & 13,568\tabularnewline
+Validated common-phase cases & 13,312\tabularnewline
+Arb Bessel \texttt{J,Y} pairs in phase cases & 1,195,637\tabularnewline
+Fresh signed root/mesh evaluations & 4,585\tabularnewline
+Fresh root brackets below frequency 94 & 1,095\tabularnewline
+\bottomrule
+\end{longtable}
+
+The root brackets were imported as proposed intervals from \href{2026-10-14-eccentric-annuli-baseline/computations/certified_disk_screen_wide.json}{the baseline root catalog}. They were not accepted merely because a prior receipt called them certified. The script freshly checks all bracket endpoint signs, root indices, multiplicities and ordering, and reconstructs every width-two Sturm mesh below frequency 94. The largest frequency needed by the cover is below 94. The source catalog and script hashes are retained in the receipt.
+
+Here is the complete analytic reason that this finite validation gives complete disk counts. Positive zeros are simple. For \texttt{m≥1}, the function \texttt{v(x)=√x\ J\_m(x)} solves \[
+ v''+\left(1-\frac{m^2-1/4}{x^2}\right)v=0.
+\] Between successive zeros, integration and interval Poincaré give a gap strictly larger than \texttt{π}. Also \texttt{j\_(m,1)\textgreater{}m}, so the meshes start before the first zero. For \texttt{m=0}, \texttt{J\_0(x)\textgreater{}0} on \texttt{{[}0,2{]}}, as follows from its alternating power series (at \texttt{x=2}, the first canceled pair is followed by a positive alternating tail). Between any two zeros beyond 2, the ODE coefficient is at most \texttt{17/16}, so their separation is at least \texttt{4π/√17\textgreater{}3}. A mesh of width at most two therefore contains at most one zero in each cell, and simplicity makes it visible by a sign change. Every such sign change matches exactly one checked bracket. Orders \texttt{m≥94} have no root below 94. This proves completeness, including angular multiplicities. The underlying zero facts are recorded in \href{https://dlmf.nist.gov/10.21}{DLMF §10.21(i), particularly (10.21.3)}.
+
+For the phase tails, the checker evaluates all orders through an integer \texttt{M\textgreater{}√E} and extends \texttt{M} as needed until it proves \texttt{q\_M(√E)\textless{}c}. For all subsequent orders, \texttt{J\_m(√E)\textgreater{}0}, and the adjacent-order Wronskian identity \[
+ q_m(x)-q_{m+1}(x)=\frac{2}{\pi xJ_m(x)J_{m+1}(x)}>0
+\] excludes every omitted mode. The same check is made at the inner frequency. The Wronskian identities are in \href{https://dlmf.nist.gov/10.5}{DLMF §10.5}. The dynamic extension is essential for some negative thresholds; a fixed small angular guard band alone is not a proof. The final completed run uses the dynamic rule throughout.
+
+For each energy \texttt{E}, disk upper counts compare \texttt{E} with squared lower bracket endpoints; disk lower counts compare it with squared upper endpoints. Both directions are conservative, including equality. The phase receipts retain all positive and negative orders, cutoff, threshold and strictly negative final tail enclosure. No omitted-mode numerical guess enters the theorem.
+
+Run with Python, NumPy, SciPy and python-flint available:
+
+\begin{verbatim}
+python3 -B research/eccentric-annuli/2026-10-15-eccentric-phase-global/computations/certify_global_ranks.py --cap 64
+\end{verbatim}
+
+The executed interpreter was \texttt{python3}. Runtime was about 188 seconds. This is validated special-function computation with the analytic inputs stated above, not a Lean proof or an independent foundational verification of Arb.
+
+\hypertarget{what-the-all-rank-exploration-found}{%
+\subsection{What the all-rank exploration found}\label{what-the-all-rank-exploration-found}}
+
+The \href{2026-10-15-eccentric-phase-global/computations/search_criterion.py}{diagnostic search} and \href{2026-10-15-eccentric-phase-global/computations/search_criterion.json}{its receipt} test the exact rank-threshold relation \[
+ k^2-\mu^2=4j,\qquad
+ 2\sqrt j<k<2(j+1)\sqrt{\frac j{2j+1}}.
+\] Ranks 4--256 were sampled at a uniform frequency grid together with points exponentially close to both endpoints: 255,783 tests in total. Ordinary floating-point disk subtraction was tried first; for residual cases, the best threshold among finite ratio breakpoints was found. Every sample admits the tested upper count at most \texttt{j−1}; the smallest sampled integer slack was one. The retained \texttt{common\_phase\_bound} is the disk bound when that already suffices, and the optimized sampled phase bound otherwise. It is not asserted to be the exact optimizer in the disk-only cases.
+
+This diagnostic does not cover the continuum, prove angular completeness, or say anything about ranks above 256. Neither a failure of Criterion 5.2 nor a proof of it for arbitrary rank was found.
+
+There is a precise obstruction to a tempting averaging shortcut. With the phase convention of the common-phase note, set \[
+ b_m(t)=D_m(t)+\frac12+\frac1\pi\arctan q_m(t).
+\] For \texttt{η∈(0,1)}, the integer shell count is \[
+ H(\eta)=\sum_{m\in\mathbb Z}
+ \bigl(\lfloor b_m(k)+\eta\rfloor
+       -\lfloor b_m(\mu)+\eta\rfloor\bigr).
+\] Each summand is nonnegative. Tonelli and the elementary floor integral therefore give \[
+ \int_0^1H(\eta)\,d\eta
+   =\sum_{m\in\mathbb Z}(b_m(k)-b_m(\mu)).
+\] At the admissible rank-threshold point \[
+ j=4,\quad r=\frac34,\quad k^2=\frac{256}{7},
+ \quad\mu^2=\frac{144}{7},
+\] the new \href{2026-10-15-eccentric-phase-global/computations/certify_uniform_phase_obstruction.py}{Arb checker} and \href{2026-10-15-eccentric-phase-global/computations/uniform_phase_obstruction.json}{receipt} prove \[
+ \sum_{|m|\le10}(b_m(k)-b_m(\mu))
+ >\frac{1189}{250}=4.756>4.
+\] Every omitted increment is positive by the phase Wronskian derivative. Thus the uniform-phase mean exceeds the target area count already at rank 4. This refutes the proposed intermediate bound \texttt{∫H≤j}; it does not refute \texttt{inf\ H≤j−1}. The successful finite certificate indeed shows that an appropriate common phase exists at this point. A nonuniform averaging argument or another structural estimate would need additional input.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: prove or refute Criterion 5.2 at every rank \texttt{j≥4}, thereby seeking all-rank strict Dirichlet Pólya for eccentric annuli.
+\item
+  Status: \textbf{proved by the stated analytic inputs and fresh finite interval computation:} strict Pólya at ranks 4--64 for every radius and displacement; \textbf{open:} arbitrary-rank criterion and full eccentric-annulus conjecture; \textbf{refuted:} uniform-phase mean bound \texttt{∫H≤j}.
+\item
+  Hypotheses, conventions, and domain or data regime: one strictly interior circular hole in the unit disk; \texttt{0\textless{}r\textless{}1}, \texttt{0≤d\textless{}1−r}; Friedrichs Dirichlet spectrum; inclusive physical and cylinder-zero counts; strict phase inequalities; all angular multiplicities.
+\item
+  Inputs read and canonical dependencies: complete common-phase note and report, prior spectral report and comparison audit, creative synthesis, baseline proposed root catalog; current primary DLMF zero, Wronskian and Bessel-equation pages.
+\item
+  Established result or first unresolved implication: 593 exact closed cells plus the radial exclusion cover all radii for ranks 4--64. No estimate is proved uniformly in the unbounded rank parameter.
+\item
+  Attempts ruled out, with the precise obstruction: the uniform common-phase mean exceeds 4 at an actual rank-four threshold. Separate angular minimization remains unavailable for the comparison, as explained in the original note.
+\item
+  Files created or changed: only this new directory: this report; three check/search scripts and their three receipts under \texttt{research/eccentric-annuli/2026-10-15-eccentric-phase-global/computations/}. No existing project or canonical status file was changed.
+\item
+  Numerical evidence and unavailable material: fresh 192-bit Arb cover and complete root-prefix validation; separate 255,783-point floating search; no missing input, eccentric eigenvalue approximation, full-rank certificate or domain counterexample.
+\item
+  Checks actually completed and their limits: complete source/dependency reading for the comparison, fresh root signs/mesh completeness, phase signs and angular tails, exact disk bounds and cell joins, finite averaging obstruction. The old rank-three arithmetic and the foundational external/Arb libraries were not independently reexecuted or formalized here.
+\item
+  Next decisive calculation or lemma: obtain a bound for the optimized common-phase shell count uniform in large rank and in \texttt{μ/k→1}; unweighted phase averaging is excluded by the displayed exact obstruction. Increasing the finite cap alone cannot settle that implication.
+\end{itemize}
+
+\end{document}

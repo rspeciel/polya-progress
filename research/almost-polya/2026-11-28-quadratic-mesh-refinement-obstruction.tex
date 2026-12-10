@@ -1,0 +1,668 @@
+% Created: 2026-11-28
+% Edited: 2026-11-28
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\title{Failure of quadratic refinement for the optimal conforming counting score}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove the quadratic refinement conjecture for the maximum of the
+conforming finite element counting ratio in a fixed square. The error
+relative to its continuum limit, divided by the square of the mesh size,
+tends to infinity. Replacing affine trials on separated mesh corners
+recovers area proportional to the corner count times the mesh area.
+Boundedly many corners would produce a polygon attaining the limiting
+score, contrary to the boundary variation at a free corner.
+\end{abstract}
+
+\section{Statement}
+
+Let $Q$ be the interior of the physical square of side $10{,}000$.
+On the square lattice of mesh $h$, split every square along its
+southwest--northeast diagonal. For a nonempty finite set $J$ of vertices,
+let $V_J$ be the span of the full continuous piecewise affine nodal hats
+at $J$, and let $D_J$ be the interior of the union of their incident
+closed triangles. Require this union to lie in $\overline Q$. Write
+$|D_J|=h^2a_J$, and let $K_J,M_J$ be the unit-mesh stiffness and
+consistent mass matrices, respectively. Thus the physical stiffness
+and mass matrices are $K_J$ and $h^2M_J$. Set
+\[
+ k_J=n_{\le0}(K_J-h^2M_J),\qquad
+ S(h)=\max_J\frac{4\pi k_J}{h^2a_J}.
+\]
+For an open set $D\subseteq Q$, let $N_D(1)$ and $N_D^-(1)$ count the
+Dirichlet eigenvalues, with multiplicity, through and strictly below
+one, respectively. Define
+\[
+ S_*:=\sup_{\substack{D\subseteq Q\\ D\text{ nonempty open}}}
+ \frac{4\pi N_D^-(1)}{|D|}.
+\]
+The strict threshold in this auxiliary definition avoids any need to
+dilate a domain beyond the host. The square has a mode below one.
+Any domain contributing a positive count has area at least
+$\pi j_{0,1}^2$ by Faber--Krahn and count at most $N_Q(1)$ by
+domain monotonicity. Thus $0<S_*<\infty$. The maximum defining
+$S(h)$ exists since the host contains finitely many lattice vertices.
+
+\begin{theorem}\label{thm:main}
+For $h_j=2^{-j}/5$, one has $S(h_j)\to S_*$ and
+\[
+ \lim_{j\to\infty}\frac{S_*-S(h_j)}{h_j^2}=+\infty.
+\]
+Consequently,
+\[
+ \limsup_{j\to\infty}
+ \frac{S(h_j/2)-S(h_j)}{h_j^2}=+\infty.
+\]
+In particular, the inequality $S(h/2)-S(h)\le 0.09h^2$ fails at
+infinitely many of the prescribed mesh sizes, and replacing $0.09$ by
+any finite constant does not repair it.
+\end{theorem}
+
+The conjecture under examination was the third question of the assignment
+\emph{Three conjectures for a feasible planar $99\%$ P\'olya calculation}.
+The mesh,
+host, support area, inclusive matrix threshold and maximization at each
+level are exactly as there. The same proof applies if every closed
+triangle must lie strictly inside $Q$. The recovery sequence below uses
+compactly supported trials inside $Q$, while the upper bound permits
+stars touching $\partial Q$.
+
+\section{The continuum limit}
+
+Write
+\[
+ q_D(u)=\int_D (|\nabla u|^2-|u|^2)\,dx,
+ \qquad u\in H^1_0(D).
+\]
+By inertia, $k_J$ is the maximal dimension of a subspace of $V_J$ on
+which $q_{D_J}$ is nonpositive. We claim that
+\begin{equation}\label{eq:strict}
+ N_{D_J}^-(1)\ge k_J.
+\end{equation}
+Indeed, otherwise a $k_J$-dimensional nonpositive subspace would
+contain a nonzero function orthogonal in $L^2(D_J)$ to the spectral
+subspace strictly below one. By the spectral theorem, this function
+would have $q_{D_J}(u)=0$ and would be an eigenfunction at one. But a
+piecewise affine function satisfying $-\Delta u=u$ must vanish on the
+interior of every triangle, and hence identically. This proves
+\eqref{eq:strict}, and in particular $S(h)\le S_*$.
+
+Conversely, let $D\subseteq Q$ be open with $N_D^-(1)>0$. The form $q_D$
+is negative definite on the spectral subspace strictly below one.
+Approximate a basis of this subspace in $H^1_0(D)$ by compactly supported
+smooth functions, and then approximate these functions by their nodal
+interpolants. Negative definiteness is preserved for all sufficiently
+small $h$. The full incident triangles of the nonzero nodal coefficients
+lie in $D$ once $h$ is sufficiently small, by compactness of the supports.
+Taking $J$ to be the union of the active vertices of the interpolants
+therefore gives $k_J\ge N_D^-(1)$ and $|D_J|\le |D|$. It follows that
+\[
+ \liminf_{j\to\infty}S(h_j)\ge\frac{4\pi N_D^-(1)}{|D|}.
+\]
+Taking the supremum over $D$ proves $S(h_j)\to S_*$.
+
+\section{Removing area at mesh corners}
+
+At a mesh vertex on $\partial D_J$, a material sector is a maximal
+consecutive fan of incident triangles belonging to the mask. Call the
+vertex nonstraight if at least one such sector has opening angle
+different from $\pi$. Let $B_J$ be the number of nonstraight boundary
+vertices. This counts convex and reentrant corners, including vertices
+at which several material sectors meet.
+
+\begin{lemma}[Local surgery]\label{lem:surgery}
+There exist $c,h_0>0$, depending only on the reference triangulation,
+such that for every admissible mask with $h<h_0$ and $k_J>0$ there is an
+open set $D'\subseteq D_J$ satisfying
+\[
+ |D'|\le |D_J|-ch^2 B_J,
+ \qquad N_{D'}^-(1)\ge k_J.
+\]
+\end{lemma}
+
+\begin{proof}
+First work at unit mesh size. Choose a material sector $P$ at a
+nonstraight boundary vertex $v$, of opening angle different from $\pi$;
+we take the interior of its fan of triangles. Let $W$ be the
+finite-dimensional space of continuous piecewise affine functions on the fan
+which vanish on its two radial boundary edges. Restrictions of the
+original trial functions, after rescaling, belong to $W$. In fact an
+active vertex brings its full star, so neither endpoint of an exposed
+edge is active. The affine trace therefore vanishes on each exposed edge.
+
+Let $Hu$ be the harmonic replacement of $u\in W$ in $P$, with the same
+boundary trace. By the Dirichlet principle,
+\[
+ \int_P|\nabla u|^2-\int_P|\nabla Hu|^2
+ =\int_P|\nabla(u-Hu)|^2.
+\]
+Equality forces $u$ to be harmonic and piecewise affine, hence affine
+throughout $P$ (for example, by interior smoothness and the vanishing
+of its Hessian on the triangle interiors). The two noncollinear radial
+edges on which $u$ vanishes then force $u=0$. By finite dimensionality,
+there exists $\eta_P>0$ such that
+\begin{equation}\label{eq:harmonic}
+ \int_P|\nabla Hu|^2\le\int_P|\nabla u|^2
+ -\eta_P\|u\|_{H^1(P)}^2.
+\end{equation}
+If $W=\{0\}$, the following construction is trivial.
+
+Approximate the map $u\mapsto Hu-u$ from $W$ into $H^1_0(P)$ by a
+linear map into $C_c^\infty(P)$, by approximating its values on a basis.
+Uniform approximation on the unit sphere of $W$ and \eqref{eq:harmonic}
+give a linear map $T_0$ with $T_0u-u\in C_c^\infty(P)$ and
+\[
+ \int_P|\nabla T_0u|^2\le\int_P|\nabla u|^2
+ -\tfrac12\eta_P\|u\|_{H^1(P)}^2.
+\]
+The supports of the corrections are contained in a common compact
+subset of $P$. In particular, $T_0u=u$ near $v$. Since $u(v)=0$, the
+piecewise affine functions in $W$ vanish at least linearly at $v$.
+
+Choose a smooth radial cutoff $\chi_\delta$ about $v$, zero for
+$r\le2\delta$, one for $r\ge3\delta$, with gradient bounded by
+$C/\delta$. Set $Tu=\chi_\delta T_0u$. For sufficiently small $\delta$,
+this map preserves the boundary trace: only the radial edges, on which
+the trace is zero, meet the support of $1-\chi_\delta$. Moreover,
+$T\to T_0$ in operator norm from $W$ to $H^1(P)$ as $\delta\to0$.
+Indeed, in the region of the cutoff the function is piecewise affine
+and bounded by $Cr\|u\|_{H^1(P)}$, and its gradient is bounded by
+$C\|u\|_{H^1(P)}$. Integration over a set of area $O(\delta^2)$ gives
+the assertion. Fix $\delta>0$ so small that
+\[
+ \int_P|\nabla Tu|^2\le\int_P|\nabla u|^2
+ -\tfrac14\eta_P\|u\|_{H^1(P)}^2.
+\]
+There are only finitely many reference sectors, up to translation, so
+$\delta$ and the positive energy improvement constant can be chosen
+uniformly over all of them.
+
+In dimension two the Dirichlet energy is invariant under rescaling,
+whereas the mass form acquires a factor $h^2$. Since the maps $T$ are
+bounded on the finitely many local spaces, for all sufficiently small
+$h$ the preceding inequality implies
+\begin{equation}\label{eq:localq}
+ \int_P(|\nabla Tu|^2-h^2|Tu|^2)
+ \le \int_P(|\nabla u|^2-h^2|u|^2)-\eta\|u\|_{H^1(P)}^2
+\end{equation}
+with $\eta>0$ independent of the sector. In physical coordinates the
+modified function vanishes on the sector within distance $2\delta h$
+of its vertex, so that we can remove the closed sector neighborhood of
+radius $\delta h$, of area at least $c_0h^2$ for some $c_0>0$.
+
+Color the integer coordinates of the vertices by their two residues
+modulo four. Some color class contains at least $B_J/C_0$ nonstraight
+vertices with $C_0=16$. Their mutual distances are at least $4h$ and
+their closed incident stars lie in balls of radius $\sqrt 2h$, so the
+stars are disjoint. At each selected
+vertex perform the modification on one nonstraight sector, leaving
+the rest of the function unchanged. Preservation of the traces gives
+a linear map $u\mapsto\widetilde u$ on $V_J$. Remove the specified closed
+sector neighborhoods to obtain an open set $D'\subseteq D_J$ with
+\[
+ |D'|\le |D_J|-(c_0/C_0)h^2B_J.
+\]
+The modified functions belong to $H^1_0(D')$. In fact their zero
+extensions are Lipschitz: locally the construction consists of smooth
+corrections and cutoffs of continuous piecewise affine functions, and
+all traces match. A Lipschitz function vanishing outside a bounded open
+set belongs to its $H^1_0$ space, as is seen by cutting it off within
+distance $\varepsilon$ of the complement and then mollifying; its
+linear vanishing controls the gradient of the cutoff.
+
+By summing \eqref{eq:localq},
+\begin{equation}\label{eq:globalq}
+ q_{D'}(\widetilde u)\le q_{D_J}(u),
+\end{equation}
+with strict inequality unless $u$ vanishes on all modified sectors,
+in which case $\widetilde u=u$ (as zero-extended functions).
+
+Let $V\subseteq V_J$ be a $k_J$-dimensional nonpositive subspace. The
+modification is injective on $V$: if $\widetilde u=0$, both inequalities
+in $0=q_{D'}(\widetilde u)\le q_{D_J}(u)\le0$ are equalities, so
+$u=\widetilde u=0$. Its image is thus a $k_J$-dimensional nonpositive
+subspace. If $N_{D'}^-(1)<k_J$, this image contains a nonzero function
+$\widetilde u$ orthogonal to the strict spectral subspace below one.
+As before, $q_{D'}(\widetilde u)=0$ and $\widetilde u$ is an eigenfunction
+at one. Equality in \eqref{eq:globalq} forces $\widetilde u=u$; in
+particular it is piecewise affine. The eigenfunction equation on the
+triangle interiors away from the removed neighborhoods forces it to
+vanish there, and it vanishes on the modified sectors as well. This is
+a contradiction, and proves the lemma.
+\end{proof}
+
+\section{Compactness under a quadratic error bound}
+
+Suppose that along an infinite subsequence of the prescribed meshes,
+$S_*-S(h)\le Ch^2$ for a fixed $C<\infty$. For each such mesh choose a
+maximizing mask $J_h$, and write $D_h=D_{J_h}$, $k_h=k_{J_h}$,
+$B_h=B_{J_h}$ and $A_h=|D_h|$. Since $S(h)\to S_*>0$, we may assume
+$k_h>0$.
+
+Lemma~\ref{lem:surgery} gives
+\[
+ S_*\ge\frac{4\pi k_h}{A_h-ch^2B_h},
+\]
+where the denominator is positive by the lemma and the positive count.
+Using $S(h)=4\pi k_h/A_h$ and $A_h\le |Q|$, we obtain
+\begin{equation}\label{eq:corners}
+ S_*-S(h)\ge S(h)\frac{ch^2B_h}{A_h-ch^2B_h}
+ \ge\frac{cS(h)}{|Q|}h^2B_h.
+\end{equation}
+Consequently $B_h$ is uniformly bounded along the subsequence.
+
+At every other boundary vertex there is exactly one material sector,
+of angle $\pi$, so the boundary continues along a straight line.
+Indeed, at least one of the six incident triangles is missing,
+and two angle-$\pi$ sectors would already occupy the full $2\pi$.
+Concatenating consecutive collinear boundary edges, we see that
+$\partial D_h$ consists of at most a fixed multiple of $B_h$ straight
+segments (the number of incident edges at a vertex is uniformly
+bounded). Every such chain terminates at a nonstraight vertex, since
+an entire straight boundary chain cannot close in a bounded set.
+
+After taking a subsequence, the number of segments is fixed and their
+endpoints converge in $\overline Q$. Let $\Sigma$ be the union of the
+limiting segments, including degenerate ones, together with $\partial Q$.
+On each of the finitely many components of $Q\setminus\Sigma$, the
+membership of a chosen point in $D_h$ is eventually constant after
+passing to a further subsequence. Every other point of that component
+can be joined to the chosen point by a path at positive distance from
+$\Sigma$. Since $\partial D_h$ eventually avoids this path, membership
+is eventually the same at both points.
+
+Let $D$ be the interior of the closure of the union of the components
+with eventual membership in $D_h$. This regular open set is contained
+in $Q$ and is polygonal; it may be disconnected or have components
+meeting at vertices. The regularization fills slits, changing the set
+only on $\Sigma$. Thus
+\begin{equation}\label{eq:area-limit}
+ \mathbf 1_{D_h}\longrightarrow\mathbf 1_D\quad\text{a.e.},
+ \qquad |D_h|\longrightarrow |D|.
+\end{equation}
+
+Domain monotonicity gives $1\le k_h\le N_Q(1)$. Passing to a further
+subsequence, write $k_h=k$. Since $S(h)\to S_*$,
+\begin{equation}\label{eq:area-exact}
+ |D|=\frac{4\pi k}{S_*}>0.
+\end{equation}
+Take an $L^2$-orthonormal basis of a $k$-dimensional nonpositive trial
+subspace on each $D_h$, and extend it by zero to $Q$. The basis
+functions are bounded in $H^1_0(Q)$ and hence, along a common
+subsequence, converge weakly in $H^1$ and strongly in $L^2$ to an
+orthonormal family of $k$ functions. By \eqref{eq:area-limit}, the
+limiting functions vanish a.e. outside $D$. In detail, for any basis
+limit $u_i$ and extension $u_{i,h}$,
+$\|{\bf1}_{Q\setminus D_h}u_i\|_2\le\|u_i-u_{i,h}\|_2\to0$.
+Dominated convergence applied to $|u_i|^2$ gives the assertion.
+
+These functions belong to $H^1_0(D)$. To justify this even at
+non-Lipschitz vertices, extend them by zero to $\R^2$ and first truncate
+them to bounded functions, with convergence in $H^1$. Cut the truncated
+functions off near the finitely many polygonal vertices using
+logarithmic cutoffs of arbitrarily small Dirichlet energy. The resulting
+functions converge in $H^1$ as the cutoff neighborhoods shrink. Away
+from the vertices, $D$ is locally a half-plane at each boundary point:
+there are no slits because $D=\operatorname{int}\overline D$. The
+usual local zero-trace characterization of $H^1_0$ on Lipschitz domains,
+with a partition of unity, now gives the assertion.
+
+Weak lower semicontinuity of the Dirichlet energy, applied to each
+linear combination of the convergent basis functions, shows that their
+span is nonpositive for $q_D$. Hence $N_D(1)\ge k$, and by
+\eqref{eq:area-exact},
+\begin{equation}\label{eq:optimizer}
+ \frac{4\pi N_D(1)}{|D|}\ge S_*.
+\end{equation}
+Thus a bounded quadratic error along any subsequence would produce a
+polygonal domain with inclusive score at least $S_*$.
+
+\section{Polygonal domains cannot optimize the continuum score}
+
+\begin{proposition}\label{prop:polygon}
+No nonempty polygonal open set $D\subseteq Q$ satisfying
+$D=\operatorname{int}\overline D$ has $4\pi N_D(1)/|D|\ge S_*$.
+\end{proposition}
+
+\begin{proof}
+The case $D=Q$ is excluded immediately. Indeed, the eigenvalues of $Q$
+are $\pi^2(m^2+n^2)/10^8$, $m,n\ge1$, and none equals one since
+$10\,132\,118<10^8/\pi^2<10\,132\,119$. This enclosure follows
+from Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$
+and the successive 12- and 13-term alternating sums for each arctangent.
+A sufficiently
+small homothetic contraction therefore retains the entire count
+strictly below one, while decreasing the area.
+
+Suppose henceforth that $D\ne Q$. Call a boundary edge free if its
+relative interior lies in $Q$. Each connected component of $D$ has
+a free edge. Otherwise its relative boundary in $Q$ would be contained
+in a finite set of vertices. Since deleting finitely many points does
+not disconnect $Q$, that component would be dense in $Q$ and regularity
+$D=\operatorname{int}\overline D$ would imply $D=Q$.
+
+Put $N=N_D(1)$ and $F=\ker(-\Delta_D-1)$. If $F\ne\{0\}$, choose a real
+orthonormal basis $u_1,\ldots,u_m$ of $F$. Consider smooth normal
+velocities $\rho$ compactly supported in the interiors of free edges,
+realized by smooth ambient vector fields supported in $Q$ and away
+from the vertices. The first variation of area and the first variation
+of the energy-minus-mass form restricted to $F$ are, respectively,
+\begin{equation}\label{eq:variation}
+ A(\rho)=\int_{\partial D}\rho\,ds,
+ \qquad B(\rho)_{ij}=-\int_{\partial D}
+ \rho\,\partial_\nu u_i\,\partial_\nu u_j\,ds.
+\end{equation}
+Here and below all integrals involving $\rho$ are supported on the free
+edges. For clarity, if $X$ generates the deformation, differentiation
+of the pulled-back form at zero gives, on $F$,
+\[
+ \int_D\Big[(\operatorname{div}X)
+ (\nabla u_i\cdot\nabla u_j-u_i u_j)
+ -\nabla u_i\cdot(DX+DX^{\mathsf T})\nabla u_j\Big]dx.
+\]
+Using $\Delta u_i=-u_i$ and $\Delta u_j=-u_j$, the integrand is the
+divergence of
+\[
+ X(\nabla u_i\cdot\nabla u_j-u_i u_j)
+ -(X\cdot\nabla u_i)\nabla u_j
+ -(X\cdot\nabla u_j)\nabla u_i.
+\]
+Since $X$ vanishes near all vertices, integration by parts uses only
+the smooth portions of the boundary. There $u_i=u_j=0$ and their
+gradients are normal, giving \eqref{eq:variation}.
+
+Choose a nonnegative velocity $\rho$ positive on an interval of at
+least one free edge in each connected component of $D$. Then
+$B(\rho)\prec0$. In fact, a nonzero $u\in F$ cannot have both Dirichlet
+and Neumann data zero on such an interval in a component on which it
+is nonzero. This follows by local extension by zero across the edge
+and unique continuation for $\Delta+1$. Consequently
+$\int_{\partial D}\rho|\partial_\nu u|^2\,ds>0$.
+
+For any velocity with $B(\rho)\prec0$, the perturbed domain $D_t$
+satisfies $N_{D_t}^-(1)\ge N$ for all sufficiently small $t>0$. Indeed,
+pull the form $q_{D_t}$ back to $H^1_0(D)$ by the deformation and
+restrict it to the spectral subspace through one. With respect to the
+orthogonal decomposition into the strict subspace below one and $F$,
+the first diagonal block is negative definite at $t=0$ and remains so,
+the off-diagonal block is $O(t)$, and the second diagonal block is
+$tB(\rho)+o(t)$. The Schur complement (or Young's inequality) gives
+negative definiteness on the whole subspace for small positive $t$.
+
+In particular, using the nonnegative velocity and letting $t\downarrow0$
+gives $4\pi N/|D|\le S_*$. If $F=\{0\}$ this inequality already follows
+from the definition of $S_*$. Thus the hypothesis of the proposition
+would imply
+\[
+ \frac{4\pi N}{|D|}=S_*.
+\]
+In this case $F$ must be nonzero: otherwise a sufficiently small
+homothetic contraction about the center of $Q$ would preserve the
+strict count while reducing the area.
+
+\medskip
+\noindent\emph{The optimality condition.}
+There cannot be a smooth signed velocity $\rho$, supported as above,
+with both $A(\rho)<0$ and $B(\rho)\prec0$. Such a deformation would
+produce a domain of smaller area with at least $N$ eigenvalues
+strictly below one, contradicting the definition of $S_*$. Accordingly,
+the linear subspace
+\[
+ \mathcal L=\{(A(\rho),B(\rho)):\rho\text{ admissible}\}
+ \subseteq \R\times\operatorname{Sym}_m
+\]
+is disjoint from the open convex cone
+$\{(a,B):a<0,\ B\prec0\}$. Finite-dimensional convex separation
+provides $\mu\ge0$ and a positive semidefinite matrix $P$, not both
+zero, such that
+\[
+ \mu A(\rho)+\operatorname{tr}(PB(\rho))=0
+ \qquad\text{for every admissible }\rho.
+\]
+Indeed the separating functional vanishes on the linear subspace
+and can be chosen nonpositive on the cone; these signs give
+$\mu\ge0$ and $P\succeq0$ by testing negative scalars and negative
+definite matrices. The nonnegative outward velocity for which
+$B(\rho)\prec0$ shows that $\mu>0$, since otherwise
+$\operatorname{tr}(PB(\rho))<0$ for $P\ne0$.
+
+Normalize $\mu=1$. By \eqref{eq:variation} and the arbitrariness of
+$\rho$ on the free edges,
+\[
+ \sum_{i,j=1}^m P_{ij}\partial_\nu u_i\partial_\nu u_j=1
+ \qquad\text{on every free edge}.
+\]
+Factoring $P$ gives finitely many real eigenfunctions
+$w_1,\ldots,w_r\in F$ such that
+\begin{equation}\label{eq:overdetermined}
+ \sum_{\ell=1}^r|\partial_\nu w_\ell|^2=1
+ \qquad\text{on the interiors of all free edges}.
+\end{equation}
+This condition handles arbitrary multiplicity at the threshold.
+
+\medskip
+\noindent\emph{The corner obstruction.}
+Choose a free edge and follow it towards an endpoint, continuing
+along the boundary of the same material sector whenever its opening
+angle is $\pi$. Since the polygon is bounded and has finitely many
+edges, this process must reach a sector of opening angle
+$\alpha\ne\pi$. The approaching edge is still free: its line contains
+an interior point of the convex host and so cannot coincide with a
+supporting line of the host. The vertex itself may lie on $\partial Q$.
+The regular-open condition excludes a sector of angle $2\pi$, since
+such a sector would have a slit as boundary. Thus $0<\alpha<2\pi$.
+
+In polar coordinates centered at this vertex the chosen material
+sector is, locally, $0<r<R$, $0<\theta<\alpha$. Each $w_\ell$ solves
+$(\Delta+1)w_\ell=0$ with Dirichlet data on the radial edges. Put
+$\beta_n=n\pi/\alpha$. Separation in the angular sine basis gives
+\begin{equation}\label{eq:bessel}
+ w_\ell(r,\theta)=\sum_{n\ge1} a_{\ell,n}
+ \frac{J_{\beta_n}(r)}{J_{\beta_n}(R)}\sin(\beta_n\theta),
+\end{equation}
+where $J_\beta$ denotes the Bessel function of the first kind and the
+$a_{\ell,n}$ are the sine coefficients of $w_\ell(R,\cdot)$. Take $R$
+sufficiently small, with square-integrable circular traces. To see
+\eqref{eq:bessel}, project the equation onto each angular mode; its
+radial coefficient solves the Bessel equation of order $\beta_n>0$.
+The singular solution is excluded by finite Dirichlet energy at the
+vertex. The regular solution is a multiple of $J_{\beta_n}$.
+
+For $0<r\le R/2$ the power series of $J_\beta$ gives the uniform estimate
+\[
+ \left|\frac{J_\beta(r)}{J_\beta(R)}\right|
+ \le C(r/R)^\beta,\qquad \beta\ge\pi/\alpha.
+\]
+Indeed, after factoring $(r/2)^\beta/\Gamma(\beta+1)$, the remaining
+series equals $1+O(R^2)$ uniformly in $\beta\ge\pi/\alpha$ and
+$0\le r\le R$, by bounding its $p$th term in absolute value by
+$(R^2/4)^p/p!$. In particular the denominator does not vanish for
+small $R$. Since $(a_{\ell,n})_n\in\ell^2$, the geometric decay in
+$n$ justifies termwise angular differentiation in \eqref{eq:bessel}
+up to the radial edges. For any fixed $n_0\ge1$, the contribution
+of modes $n\ge n_0$ to the normal derivative on either edge is
+$O(r^{\beta_{n_0}-1})$ as $r\downarrow0$: by Cauchy--Schwarz it is
+bounded by a constant times
+\[
+ r^{-1}\left(\sum_{n\ge n_0}\beta_n^2(r/R)^{2\beta_n}\right)^{1/2}.
+\]
+
+If $\alpha<\pi$, then $\beta_1>1$, so every $\partial_\nu w_\ell$
+tends to zero along the approaching edge. This contradicts
+\eqref{eq:overdetermined}.
+
+If $\pi<\alpha<2\pi$, then $\beta_1<1<\beta_2$. The first mode is the
+only one whose normal derivative can be unbounded. The preceding
+estimate and the Bessel power series give
+\[
+ \partial_\nu w_\ell=d_\ell r^{\beta_1-1}+o(1)
+ \qquad(r\downarrow0)
+\]
+for a real coefficient $d_\ell$. By \eqref{eq:overdetermined}, every
+individual normal derivative is bounded, so all $d_\ell$ vanish.
+The remaining terms tend to zero, again contradicting
+\eqref{eq:overdetermined}.
+
+This rules out the polygonal domain and proves the proposition.
+\end{proof}
+
+\section{Conclusion}
+
+If $(S_*-S(h_j))/h_j^2$ did not tend to infinity, it would be bounded
+along an infinite subsequence. The compactness argument would then
+yield a polygonal domain satisfying \eqref{eq:optimizer}, contrary
+to Proposition~\ref{prop:polygon}. Therefore
+\[
+ \lim_{j\to\infty}\frac{S_*-S(h_j)}{h_j^2}=+\infty.
+\]
+If, for some finite constant $C$, one had
+$S(h_{j+1})-S(h_j)\le Ch_j^2$ for all sufficiently large $j$, then
+convergence to $S_*$ and telescoping would give
+\[
+ S_*-S(h_j)
+ =\lim_{M\to\infty}\sum_{i=j}^{M-1}(S(h_{i+1})-S(h_i))
+ \le C\sum_{i=j}^{\infty}h_i^2=\frac{4C}{3}h_j^2,
+\]
+a contradiction. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Scope.}
+The proof is independent of the validity of P\'olya's conjecture and
+of the existence or regularity of a general continuum optimizer. In
+fact $B_{J_{h_j}}\to\infty$ for every choice of maximizing masks.
+A subsequence of bounded corner counts would give the same polygonal
+limit and contradiction directly, using convergence of $S(h_j)$.
+The filled infinite triangulation has the bulk dispersion calibration
+$5/64$ in the handoff. Maximizing over finite masks in a fixed square
+also incurs the area error in \eqref{eq:corners}.
+
+\section{The remaining single-mesh route}
+
+Write $\Gamma=\sup_{D,E>0}4\pi N_D(E)/(|D|E)$ over nonempty bounded
+planar open sets. Let $S_R$ be the corresponding supremum of
+$4\pi N_V(1+s)/((1+s)|V|)$ over nonempty open subsets $V$ of a square
+of side $R$. The
+\href{../all-domains/2026-11-20-localization-of-counting-excess.tex}
+{square localization estimate} gives
+\[
+ (1-d)\Gamma\le (1+s)S_R,\qquad
+ d=\frac{4(1+s+b)w}{R},\qquad
+ w=\int_0^{\pi/2}(s+b\sin^2 u)^{-1/2}\,du .
+\]
+At energy one, the square partition charges tile counts at $1+s$ and
+the count in a transition layer at $1+s+b$. Translation averaging
+bounds the layer area by $4w|D|/R$, and its count is bounded using
+$\Gamma$. Take $R=9{,}000$, $s=1/2000$ and $b=16/25$. The
+\href{2026-11-24-regular-witness-lattice-test.tex}{width estimate}
+$w<25/4$ gives $d<3281/720000$.
+
+Dilate a tile subset by $\rho\sqrt{1+s}$ with $\rho>1$ arbitrarily
+close to one. Its dilate fits inside $Q$, since
+$R\sqrt{1+s}<10{,}000$, and its eigenvalues through $1+s$ become
+strictly less than one. The definition of $S_*$ gives
+$4\pi N_V(1+s)/((1+s)|V|)\le\rho^2S_*$. Letting $\rho\downarrow1$
+and taking the supremum gives $S_R\le S_*$. Consequently the two
+open estimates
+\[
+ S_*-S(1/5)\le 3/625,\qquad S(1/5)\le 1
+\]
+would imply
+\[
+ \Gamma\le\frac{(1+s)(1+3/625)}{1-d}
+ <\frac{452386080}{447949375}<1.009905<\frac{100}{99}.
+\]
+The coarse calculation would use $50{,}000$ mesh intervals per side,
+compared with $2{,}880{,}000$ in the existing conforming test. The
+theorem rules out a uniform quadratic increment bound along the full
+dyadic sequence. The two single-mesh estimates above remain open.
+
+\section{Source and checks}
+
+The supplied report \emph{Failure of quadratic refinement for the
+optimal conforming counting score}, 28 November 2026, was received as
+\texttt{quadratic-mesh-refinement-counterexample.tex}, SHA-256
+\texttt{576791ec692dcd252fb60ef0cc1b28fe}\allowbreak
+\texttt{61eba25c7f2ad39e7c30ed099d825599}. The preceding sections
+preserve its complete mathematical argument. A separate reading
+checked it against the original conjecture, including the two threshold
+conventions, the selected sectors at a multiple-contact vertex,
+compactness across disappearing components or slits, the host-contact
+case and the separation argument for a multiple threshold eigenvalue.
+No gap was found.
+
+For comparison with the literature, the project
+\href{../overview/literature.tex}{primary-source register} records
+Mazzoleni--Pratelli, \emph{Existence of minimizers for spectral
+problems}, Theorem A, on bounded fixed-volume minimizers, and
+Kriventsov--Lin, \emph{Regularity for Shape Optimizers: The
+Nondegenerate Case}, Theorems 1.1 and 9.4, on the corresponding
+nondegenerate shape optimization problem. The return assumes neither
+fixed-volume existence in the plane nor smoothness of a maximizer.
+Its use of polygonal corners in a fixed host is proved above for every
+threshold multiplicity. The comparison used the existing source register.
+The intake included no new external literature search or priority check.
+
+The adjacent \href{2026-11-28-quadratic-mesh-refinement-obstruction/check_constants.py}
+{exact checker} verifies the integer enclosure used for $Q$, enumerates
+all $2^6-2=62$ proper nonempty stars (six straight stars), and checks
+the conjectured budget
+\[
+  \frac{9}{100}\sum_{j=0}^{\infty}\big(2^{-j}/5\big)^2
+  =\frac{9}{100}\frac4{75}=\frac3{625}=0.0048 .
+\]
+Its \href{2026-11-28-quadratic-mesh-refinement-obstruction/receipt.txt}
+{replay receipt} contains all three outputs. The counterexample theorem
+is analytic and supplies no explicit failing index.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.]
+Determine whether $S(h_j/2)-S(h_j)\le0.09h_j^2$ for every
+$h_j=2^{-j}/5$ in the square of side $10{,}000$.
+\item[Status.] Refuted. The limsup of the normalized increment is
+$+\infty$, and the normalized gap to the limit tends to $+\infty$.
+\item[Hypotheses, conventions, and domain or data regime.]
+Full incident triangles, common diagonal, consistent mass, inclusive
+inertia at physical energy one, and independent maximization over all
+masks at each level. The limiting supremum uses a strict continuum count.
+\item[Inputs read and canonical dependencies.]
+The supplied report and the original third conjecture are identified
+above. The proof uses the Dirichlet form, compactness on the fixed host,
+elementary shape differentiation, and angular separation on a sector.
+\item[Established result or first unresolved implication.]
+A uniform upper bound on the normalized refinement increments along a
+full tail would imply a quadratic continuum gap by telescoping. The
+corner surgery and polygon exclusion contradict that gap.
+\item[Attempts ruled out, with the precise obstruction.]
+Any fixed finite coefficient for all sufficiently fine dyadic increments
+fails. The number of nonstraight boundary vertices of maximizing masks
+diverges, and their removable area is at least $ch^2 B_J$.
+\item[Files created or changed.]
+This dated run, its adjacent exact checker and replay receipt.
+\item[Numerical evidence and unavailable material.]
+The arithmetic and star checks are exact. A violating mesh index, a
+quantitative slower rate, a coarse-mask upper certificate, and the
+one-percent global P\'olya bound remain undetermined here.
+\item[Checks actually completed and their limits.]
+The full analytic proof and its quantifiers were checked at intake.
+The three finite checks were run independently of the proof.
+They include no maximization over masks.
+\item[Next decisive calculation or lemma.]
+Decide the aggregate estimate $S_*-S(1/5)\le3/625$ directly by
+controlling the area and energy cost of approximation at this single
+physical mesh. If established, it could replace the refuted telescoping
+step, with the coarse certificate $S(1/5)\le1$ still required.
+\end{description}
+
+\end{document}

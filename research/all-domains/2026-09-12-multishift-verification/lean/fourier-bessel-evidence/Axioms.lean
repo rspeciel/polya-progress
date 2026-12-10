@@ -1,0 +1,19 @@
+import MultishiftAudit.FourierBessel
+
+#print axioms Polya.MultishiftFourierBessel.norm_phaseTest
+#print axioms Polya.MultishiftFourierBessel.memLp_phaseTest
+#print axioms Polya.MultishiftFourierBessel.norm_toLp_sq
+#print axioms Polya.MultishiftFourierBessel.norm_phaseTest_toLp_sq
+#print axioms Polya.MultishiftFourierBessel.inner_phaseTest
+#print axioms Polya.MultishiftFourierBessel.integral_coefficient_bessel
+#print axioms Polya.MultishiftFourierBessel.integrable_evaluation_integrand
+#print axioms Polya.MultishiftFourierBessel.inner_evaluation
+#print axioms Polya.MultishiftFourierBessel.rank_one_integral_bessel
+#print axioms Polya.MultishiftFourierBessel.continuous_planePhase
+#print axioms Polya.MultishiftFourierBessel.norm_planePhase
+#print axioms Polya.MultishiftFourierBessel.conj_planePhase
+#print axioms Polya.MultishiftFourierBessel.evaluation_planePhase
+#print axioms Polya.MultishiftFourierBessel.planar_rank_one_bessel
+#print axioms Polya.MultishiftFourierBessel.planar_scalar_bessel
+#print axioms Polya.MultishiftFourierBessel.normalized_coefficient_sq
+#print axioms Polya.MultishiftFourierBessel.planar_normalized_rank_one_cap

@@ -1,0 +1,802 @@
+% Created: 2026-11-24
+% Edited: 2026-11-24, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\setlength{\emergencystretch}{2em}
+\lstset{language=Python,basicstyle=\ttfamily\small,columns=fullflexible,
+  keepspaces=true,breaklines=true,showstringspaces=false,frame=single}
+\title{Dirichlet P\'olya inequalities and\ free-resolvent compression}
+\author{}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We reformulate the planar Dirichlet P\'olya conjecture as an inequality
+for the averaged negative index of a compression of the free Bloch
+resolvent. A rank-one version yields a computer-assisted exclusion of
+ the fixed periodic triangular-hole candidate over the
+entire energy window $0<E\leq120$, without computing any perforated-domain
+ eigenvalues. We also prove that sufficiently small holes with bounded
+area-to-inradius-squared ratio cannot violate the periodic inequality
+in a fixed bounded energy window. The general averaged compression
+inequality remains open. A self-contained integer-arithmetic certificate
+for the fixed geometry is included.
+\end{abstract}
+
+\section{Spectral loss under Dirichlet perforation}
+
+Let $B$ be an invertible real $2\times2$ matrix, $T=\RR^2/B\ZZ^2$ the
+associated flat torus of area $A_0=|\det B|$, and $H\subset T$ a closed
+polygonal hole (possibly disconnected), with positive area and Lipschitz
+material region. Write $a=A_0-|H|$. In the periodic gauge, the free
+Bloch operator and its perforated Dirichlet realization are
+\[
+ A_q=(-i\nabla+q)^2,\qquad A_q^H,
+ \qquad q=B^{-T}\theta,\quad\theta\in[0,2\pi)^2.
+\]
+Here the form domain of $A_q^H$, extended by zero through $H$, is
+$\mathcal M=\{u\in H^1(T):u|_H=0\}$. We use the strict counting
+function $N_{<}(E,A)$ throughout, with multiplicities. The free eigenvalues
+are
+\[
+ \Lambda_m(q)=|2\pi B^{-T}m+q|^2,\qquad m\in\ZZ^2.
+\]
+Define the loss and discrepancy by
+\[
+ L(E,q)=N_{<}(E,A_q)-N_{<}(E,A_q^H),\qquad
+ D(E)=\overline{N_{<}(E,A_q^H)}-\frac{aE}{4\pi},
+\]
+where the bar denotes averaging against normalized Brillouin-zone
+measure $d\widehat q=d\theta/(2\pi)^2$. Extension by zero gives $L\geq0$.
+Unfolding the free momenta gives
+$\overline{N_{<}(E,A_q)}=A_0E/(4\pi)$, and consequently
+\begin{equation}\label{eq:loss}
+ D(E)=\frac{|H|E}{4\pi}-\overline L(E).
+\end{equation}
+The periodic P\'olya inequality thus asks whether
+$\overline L(E)\geq |H|E/(4\pi)$.
+
+\begin{lemma}[Rank-one loss]\label{lem:rankone}
+Suppose $E\notin\sigma(A_q)$. If some $g\in L^2(T)$ supported in $H$
+satisfies
+\[
+ \langle g,(A_q-E)^{-1}g\rangle<0,
+\]
+then $L(E,q)\geq1$. More generally, a $d$-dimensional subspace of
+such sources on which this quadratic form is negative definite gives
+$L(E,q)\geq d$.
+\end{lemma}
+\begin{proof}
+Put $w=(A_q-E)^{-1}g$ and denote by $Q_E$ the Hermitian form
+associated with
+\[
+ Q_E[u]=\|(-i\nabla+q)u\|^2-E\|u\|^2.
+\]
+For $u\in\mathcal M$, $Q_E(w,u)=\langle g,u\rangle=0$ (with the
+inner product taken linear in its first argument). On the other hand,
+$Q_E[w]=\langle g,(A_q-E)^{-1}g\rangle<0$. If $V$ is the spectral
+subspace of $A_q^H$ below $E$, then $V\oplus\CC w$ is strictly
+negative for $Q_E$. The min--max principle gives the assertion.
+The same argument with the image of a negative source subspace gives
+the higher-rank statement.
+\end{proof}
+
+\section{The triangular-hole candidate}\label{sec:triangle}
+
+The geometry in \cite{handoff} is
+\[
+ B=\begin{pmatrix}2&1\\0&7/4\end{pmatrix},\qquad
+ H=\operatorname{conv}\left\{
+ (1,301/600),(107/100,749/1200),(93/100,749/1200)\right\}.
+\]
+The areas are $A_0=7/2$, $b=|H|=343/40000$, and
+$a=139657/40000$. At $E\leq120$ the area budget $bE/(4\pi)$ is less
+than $0.08189$. Hence destroying just one free state on a sufficiently
+large fraction of the Brillouin zone can settle the sign of $D$.
+
+\begin{theorem}[Computer-assisted exclusion]\label{thm:triangle}
+For this geometry, $D(E)<0$ for every $0<E\leq120$. More precisely,
+\[
+ D(E)<-0.017\qquad (3/8\leq E\leq120),
+\]
+and $N_{<}(E,A_q^H)=0$ for every $q$ and $0<E\leq3/8$.
+\end{theorem}
+
+The proof below reduces the claim to finite integer comparisons, with
+an explicit bound on the infinite Fourier tail. The code in
+Appendix~\ref{sec:code} reproduces these comparisons.
+
+\subsection{A disk-supported test function}
+The triangle contains the disk $\mathcal B$ of radius $1/25$ centered at
+$(1,701/1200)$. The distances of this center from the horizontal side
+and the two oblique sides are, respectively, $1/25$ and
+$33/(100\sqrt{65})>1/25$. Take
+\[
+ g_q(x)=\frac{\mathbf1_{\mathcal B}(x)}{\sqrt{|\mathcal B|}}
+ e^{-iq\cdot x}
+\]
+in the cell containing the disk, extended periodically. The Fourier
+transform of the disk gives
+\begin{equation}\label{eq:disk-res}
+ \langle g_q,(A_q-E)^{-1}g_q\rangle
+ =\frac{|\mathcal B|}{A_0}\mathcal R(E,q),\qquad
+ \mathcal R(E,q)=\sum_{m\in\ZZ^2}
+ \frac{F(\Lambda_m(q)/2500)^2}{\Lambda_m(q)-E},
+\end{equation}
+where
+\[
+ F(t)=\frac{J_1(2\sqrt t)}{\sqrt t}
+ =\sum_{j=0}^{\infty}\frac{(-1)^jt^j}{j!(j+1)!},\qquad F(0)=1.
+\]
+For $0\leq t\leq1$ the alternating series gives
+\begin{equation}\label{eq:bessel}
+ 1-\frac t2\leq F(t)\leq1-\frac t2+\frac{t^2}{12}.
+\end{equation}
+Also $|F(t)|\leq1$ for every $t\geq0$, since $F$ is the normalized
+Fourier transform of a disk. By Lemma~\ref{lem:rankone}, negativity
+of $\mathcal R$ certifies the loss of at least one state.
+
+\subsection{An explicit Fourier tail bound}
+Write $q=2\pi B^{-T}u$, $u\in[-1/2,1/2]^2$. The free eigenvalues are
+\[
+ \Lambda_m(q)=\frac{\pi^2}{49}\left[49(m_1+u_1)^2+
+ (8(m_2+u_2)-4(m_1+u_1))^2\right].
+\]
+With $K(m)=49m_1^2+(8m_2-4m_1)^2$, define
+\[
+ M=\{m:K(m)\leq10000\},\qquad M_0=\{m:K(m)<1600\}.
+\]
+There are $563$ and $85$ indices, respectively; both sets are contained
+in $[-20,20]^2$. For $m\notin M$, the reciprocal-lattice vector has
+length greater than $100\pi/7$, whereas $|q|<3.2$. Thus
+$\Lambda_m(q)>1700$. Parseval gives
+\begin{equation}\label{eq:parseval}
+ \sum_{m\in\ZZ^2}F(\Lambda_m(q)/2500)^2
+ =\frac{A_0}{|\mathcal B|}<700.
+\end{equation}
+Let $\ell_m,h_m$ be the enclosures for $\Lambda_m$ on the entire
+phase cell constructed below with grid parameter $g=1$. For $m\in M$
+we verify $h_m<2500$, and for $m\in M\setminus M_0$ we verify
+$\ell_m>120$. From \eqref{eq:bessel}, and the monotonicity of its
+upper polynomial on $[0,1]$, we obtain
+\begin{align*}
+ C_1&=\sum_{m\in M\setminus M_0}
+ \frac{(1-\ell_m/5000+\ell_m^2/75000000)^2}{\ell_m-120},\\
+ C_2&=\frac{700-\sum_{m\in M}(1-h_m/5000)^2}{1580}.
+\end{align*}
+These bound respectively the contributions of $M\setminus M_0$ and
+$\ZZ^2\setminus M$ in \eqref{eq:disk-res}, uniformly for $E\leq120$.
+Exact rational evaluation gives $C_1+C_2<0.91$ (the respective
+values are approximately $0.676727$ and $0.229523$). We use the
+weaker bound $1$:
+\begin{equation}\label{eq:tail}
+ \mathcal R(E,q)\leq1+\sum_{m\in M_0}
+ \frac{F(\Lambda_m(q)/2500)^2}{\Lambda_m(q)-E}.
+\end{equation}
+
+\subsection{Uniform phase and energy enclosures}
+Divide the phase square into $g^2$ squares, $g=512$, and the energy
+window into intervals $[E_-,E_+]$ of length $1/16$.
+Use the rational bounds $9.8696<\pi^2<9.8697$. On phase box $(r,s)$,
+$0\leq r,s<g$, put
+\[
+ a_m=2gm_1+2r-g,\qquad c_m=2gm_2+2s-g,
+ \qquad x=7a_m,\quad y=8c_m-4a_m.
+\]
+The quantities $14g(m_1+u_1)$ and
+$2g(8(m_2+u_2)-4(m_1+u_1))$ range in $[x,x+14]$ and
+$[y-8,y+16]$, respectively. Hence, writing $S=1024$ and
+$d=196g^2\cdot10000$, integer enclosures are
+\begin{align*}
+ U&=\max(x,-x-14,0)^2+\max(y-8,-y-16,0)^2,\\
+ V&=\max(|x|,|x+14|)^2+\max(|y-8|,|y+16|)^2,\\
+ S\ell_m&=\left\lfloor\frac{98696SU}{d}\right\rfloor,
+ &Sh_m&=\left\lceil\frac{98697SV}{d}\right\rceil.
+\end{align*}
+In particular $\ell_m\leq\Lambda_m(q)\leq h_m$ on the entire box.
+Discard a phase box if any retained eigenvalue enclosure meets
+$[E_-,E_+]$. Otherwise \eqref{eq:tail} implies
+\begin{equation}\label{eq:box}
+ \mathcal R(E,q)\leq 1+
+ \sum_{\ell_m>E_+}\frac1{\ell_m-E_+}
+ -\sum_{h_m<E_-}\frac{1-h_m/2500}{E_+-\ell_m}.
+\end{equation}
+For the positive terms use $|F|\leq1$; for the negative terms use
+$F(t)^2\geq(1-t/2)^2\geq1-t$ and the largest possible denominator
+$E_+-\ell_m$. Each positive summand is rounded upwards and each
+subtracted summand downwards to a multiple of $2^{-20}$. A negative
+integer upper bound certifies the whole phase box for the whole
+energy interval.
+
+For efficiency, the code merges the free spectral enclosures and
+examines the intervening gaps. For an endpoint $E_j=j/16$, the
+interval $[E_{j-1},E_j]$ fits strictly between two such enclosures
+if $E_{j-1}$ is above the preceding upper endpoint and $E_j$ is below
+ the next lower endpoint. Within each gap the upper bound in
+\eqref{eq:box} is increasing with $E_j$, also after directed rounding.
+A binary search therefore finds a consecutive set of certified
+intervals. Inversion symmetry halves the phase-box enumeration.
+
+\subsection{Results and the bottom of the spectrum}
+Let $C_j$ be the number of certified phase squares for the entire
+interval $[(j-1)/16,j/16]$. Table~\ref{tab:results} gives selected
+values. Each contributes one state, so $\overline L(E)\geq C_j/g^2$
+throughout that interval.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$E_j$ & $C_j$ & $C_j/g^2$ \\
+\midrule
+1&26768&0.1021118\\
+5&22270&0.0849533\\
+10&13614&0.0519333\\
+20&29836&0.1138153\\
+40&25094&0.0957260\\
+60&32358&0.1234360\\
+80&33900&0.1293182\\
+97&31368&0.1196594\\
+110&31020&0.1183319\\
+120&27922&0.1065140\\
+\bottomrule
+\end{tabular}
+\caption{Certified phase coverage for selected right endpoints of
+energy intervals. The displayed decimals are for orientation only.}
+\label{tab:results}
+\end{table}
+The integer computation gives
+\[
+ \min_{7\leq j\leq1920}
+ \left(40000\cdot16\cdot12\,C_j-343jg^2\right)
+ =34284224512.
+\]
+Since $4\pi>12$, the resulting uniform strict margin over the hole
+area budget is greater than
+\[
+ \frac{34284224512}{40000\cdot16\cdot12\cdot512^2}
+ >0.017029.
+\]
+This proves the desired bound for $3/8\leq E\leq120$, including
+energy endpoints. At $E=120$, for example, the certified loss is
+$27922/262144>0.1065$, compared to the budget $120b/(4\pi)<0.08189$.
+
+For $q=0$ and $E=3/8$, use the exact phase and the same tail bound.
+The integer upper bound in units of $2^{-20}$ is $-531484$.
+The free fiber has exactly one eigenvalue below $3/8$; hence
+Lemma~\ref{lem:rankone} implies $\lambda_1(A_0^H)\geq3/8$ (here
+$A_0^H$ denotes the zero-phase operator). The diamagnetic inequality
+on the torus, applied to the periodic modulus of an admissible
+function, gives
+\[
+ \lambda_1(A_q^H)\geq\lambda_1(A_{q=0}^H)\geq3/8.
+\]
+For $0<E\leq3/8$ we thus have $D(E)=-aE/(4\pi)<0$.
+This completes the proof of Theorem~\ref{thm:triangle}.
+
+\section{An exact free-resolvent formulation}\label{sec:index}
+
+Denote restriction to $H$ by $\chi_H$, with adjoint given by extension
+by zero. Consider the compact self-adjoint operator on $L^2(H)$
+\[
+ R_H(E,q)=\chi_H(A_q-E)^{-1}\chi_H^*.
+\]
+Write $n_-(R)$ for the negative index of a Hermitian operator or form.
+
+\begin{proposition}[Exact loss identity]\label{prop:index}
+If $E$ lies outside the spectra of both $A_q$ and $A_q^H$, then
+\begin{equation}\label{eq:index}
+ L(E,q)=n_-(R_H(E,q)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The form $Q_E$ on $H^1(T)$ and its restriction to $\mathcal M$ are
+nondegenerate in the strong sense: each defines an isomorphism to the
+corresponding dual space. Indeed, each is a coercive form shifted by
+a compact perturbation, with trivial kernel under the spectral
+hypothesis. It follows that
+\[
+ H^1(T)=\mathcal M\oplus\mathcal M^{\perp_{Q_E}}.
+\]
+To see this directly, solve $Q_E(v,z)=Q_E(u,z)$ for $v\in\mathcal M$
+and every $z\in\mathcal M$; then $u-v\in\mathcal M^{\perp_{Q_E}}$.
+Additivity of the negative index yields
+\[
+ N_{<}(E,A_q)=N_{<}(E,A_q^H)+
+ n_-(Q_E|_{\mathcal M^{\perp_{Q_E}}}).
+\]
+Moreover,
+\[
+ \mathcal M^{\perp_{Q_E}}=
+ \overline{(A_q-E)^{-1}\chi_H^*L^2(H)}^{\,H^1(T)}.
+\]
+This follows from the identity between the annihilator of the kernel
+of the bounded restriction map $H^1(T)\to L^2(H)$ and the closure
+of the range of its adjoint in $H^1(T)^*$. Apply the inverse of the
+isomorphism associated with $Q_E$. On the indicated dense subspace,
+\[
+ Q_E[(A_q-E)^{-1}\chi_H^*g]=\langle g,R_H(E,q)g\rangle.
+\]
+Strict negativity on a finite-dimensional subspace persists under
+sufficiently small perturbations. Hence taking the closure does not
+change the negative index, and \eqref{eq:index} follows.
+\end{proof}
+
+Let $P_E(q)=\mathbf1_{(-\infty,E)}(A_q)$. Since the normalized free
+plane waves have constant modulus,
+\[
+ \Tr(\chi_HP_E(q)\chi_H^*)=\frac{|H|}{A_0}N_{<}(E,A_q).
+\]
+Unfolding once again gives
+\begin{equation}\label{eq:trace}
+ \int \Tr(\chi_HP_E(q)\chi_H^*)\,d\widehat q=\frac{|H|E}{4\pi}.
+\end{equation}
+Thus the following statement is equivalent to the planar Dirichlet
+P\'olya conjecture.
+
+\begin{conjecture}[Averaged free-resolvent index]\label{conj:index}
+For every planar lattice and polygonal hole as above, for almost every
+$E>0$,
+\begin{equation}\label{eq:conj}
+ \int n_-\!\left(\chi_H(A_q-E)^{-1}\chi_H^*\right)\,d\widehat q
+ \geq\frac{|H|E}{4\pi}.
+\end{equation}
+The integrand need only be defined away from the free spectrum.
+\end{conjecture}
+
+\begin{proof}[Proof of equivalence]
+For almost every energy and almost every phase, both spectral
+exceptions in Proposition~\ref{prop:index} are absent, by Fubini
+and discreteness of the fiber spectra. The strict counting functions
+and their averages are left-continuous in energy; hence the inequality
+for almost every energy implies $D(E)\leq0$ for every $E>0$.
+
+Suppose first that \eqref{eq:conj} holds. Place a bounded polygonal
+Lipschitz domain $\Omega$ strictly inside a sufficiently large
+fundamental cell and take $H=T\setminus\Omega$. The material spectrum
+is then independent of phase, and is precisely the Dirichlet spectrum
+of $\Omega$ (multiplication by the gauge factor is unitary on its
+Dirichlet form domain). By \eqref{eq:loss}, $N_{<}(E,\Omega)\leq
+|\Omega|E/(4\pi)$. The same inequality extends to arbitrary bounded
+open sets by polygonal Lipschitz inner approximation: every finite
+collection of compactly supported smooth trial functions lies in a
+polygonal Lipschitz subdomain, and such functions are form-dense in
+$H^1_0(\Omega)$. For any $k$ with $\lambda_k(\Omega)<E$, use a
+$k$-dimensional smooth trial space strictly below $E$ to obtain
+$k\leq |\Omega|E/(4\pi)$. Taking $E\downarrow\lambda_k(\Omega)$
+gives the conjecture.
+
+Conversely, a strict positive discrepancy for a periodic polygonal
+material promotes to a bounded counterexample as in \cite{handoff}.
+For completeness, take nested period-matched conforming finite-element
+spaces on a polygonal triangulation, with zero trace at the hole.
+Their strict Ritz counts increase to the continuum counts by form
+density and min--max. Monotone convergence gives a fixed mesh with
+strict mean surplus. Its finite-dimensional strict count is lower
+semicontinuous in phase, so uniform $L\times L$ phase grids have
+lower limit of their averages at least this mean. On the corresponding
+$L\times L$ periodic array, the direct sum of the occupied discrete
+fibers is a strictly negative trial space for the shifted form, by
+finite Fourier transform. Imposing zero nodal values along the outer
+seams costs only $O(L)$ dimensions on this fixed mesh, whereas the
+strict surplus grows like $L^2$. The resulting bounded material
+array has area $L^2a$ and a trial space of dimension greater than
+$L^2aE/(4\pi)$. This violates bounded-domain P\'olya by min--max.
+Thus bounded-domain P\'olya implies $D(E)\leq0$, and
+Proposition~\ref{prop:index} gives \eqref{eq:conj} almost everywhere.
+\end{proof}
+
+\section{Small periodic holes in bounded energy windows}
+
+The success of the rank-one test has a structural explanation in
+two dimensions: the logarithmic effect of a small hole can dominate
+its quadratic area budget.
+
+\begin{proposition}\label{prop:small}
+Fix a lattice and $E_{\max}<\infty$. Suppose that the holes $H_r$
+contain disks of radius $r$ and satisfy $|H_r|\leq Cr^2$ with $C$
+independent of $r$. For all sufficiently small $r>0$, the periodic
+P\'olya inequality holds strictly throughout $0<E\leq E_{\max}$.
+\end{proposition}
+\begin{proof}
+Use the normalized disk indicator, with the gauge correction of
+Section~\ref{sec:triangle}. Up to a positive normalization factor,
+its resolvent quadratic form is
+\begin{equation}\label{eq:small}
+ \sum_m\frac{F(r^2\Lambda_m(q)/4)^2}{\Lambda_m(q)-E}.
+\end{equation}
+Fix first an energy $E_0>0$. On the free momentum circle
+$|p|^2=E_0$, choose an arc avoiding all intersections with the
+translated circles $|p+G|^2=E_0$ for nonzero reciprocal vectors $G$.
+Only finitely many intersections occur. A smaller arc and a
+sufficiently thin annular neighborhood project injectively to the
+Brillouin torus; one free eigenvalue there is close to $E_0$ while
+all the others stay uniformly separated from it. These properties
+persist for energies in a neighborhood of $E_0$.
+
+The positive part of the contribution of the other modes in
+\eqref{eq:small} is bounded uniformly by $C_1(1+|\log r|)$. For
+$\Lambda_m\leq r^{-2}$ this follows from $|F|\leq1$, the uniform
+separation of the finitely many low modes from the energy, and the
+lattice estimate $\sum_{1\leq|m|\leq R}|m|^{-2}=O(\log R)$.
+For $\Lambda_m>r^{-2}$, the denominators are at least $r^{-2}/2$
+for small $r$, and Parseval bounds the sum of the numerators by
+$A_0/(\pi r^2)$. The distinguished mode has residue bounded below
+by a positive constant, since $F(0)=1$. It follows that
+\eqref{eq:small} is negative in a one-sided momentum strip
+\[
+ 0<E-\Lambda_m(q)<\frac{c}{1+|\log r|}.
+\]
+In dimension two the measure of this strip, restricted to the chosen
+arc, is bounded below by a constant times $(1+|\log r|)^{-1}$.
+A finite subcover of energy neighborhoods makes these estimates
+uniform for $E$ in any compact subinterval of $(0,E_{\max}]$.
+
+For small energies use the disk about $p=0$, with radius less than
+half the length of the shortest nonzero reciprocal vector. The
+lowest free eigenvalue is isolated there, and the same positive-tail
+estimate is uniform. The strip is now the annulus (or disk) with
+$\max(0,E-c/(1+|\log r|))<|p|^2<E$, of area proportional to
+$\min\{E,(1+|\log r|)^{-1}\}$. Combining the two regimes and
+Lemma~\ref{lem:rankone} yields, for a constant $c_2>0$,
+\[
+ \overline L(E)\geq c_2\min\left\{E,\frac1{1+|\log r|}\right\},
+ \qquad 0<E\leq E_{\max}.
+\]
+This dominates $|H_r|E/(4\pi)\leq Cr^2 E/(4\pi)$ strictly for small
+$r$, uniformly over the stated energy window. Now use \eqref{eq:loss}.
+\end{proof}
+
+This is a bounded-energy statement for a fixed lattice. It gives no
+uniform conclusion as $E_{\max}\to\infty$, or for many holes whose total
+area is not controlled by the square of a single inscribed radius.
+
+\section{The simply connected argument and the role of topology}
+
+Tang and Wang \cite{TW} report a strict Dirichlet P\'olya inequality
+for simply connected planar domains. Their construction uses an ODE
+on $\ell^2$ with a positive trace-class generator, an area identity
+for the holonomy variation, and a link between eigenphase crossings
+and Dirichlet resonances. A density statement for Herglotz traces
+(Lemma~4.2 of their preprint) is essential to this link.
+
+There is a concrete obstruction to using the same space of entire
+Helmholtz solutions on a multiply connected domain. Let $\Omega$ be a
+smooth multiply connected domain, $G$ its simply connected filling,
+and $H_j$ the bounded complementary components. If
+$E\notin\sigma(-\Delta_G^D)$, then an entire Helmholtz solution $u$
+satisfies
+\[
+ \|u\|_{H^1(G)}\leq C_E\|u|_{\partial G}\|_{H^{1/2}(\partial G)}.
+\]
+For $E\notin\sigma(-\Delta_\Omega^D)$ and $h=u|_{\partial\Omega}$,
+the Dirichlet-to-Neumann quadratic form is
+\begin{align*}
+ \langle h,\Lambda_\Omega(E)h\rangle
+ &=\int_\Omega(|\nabla u|^2-E|u|^2)\\
+ &=\int_G(|\nabla u|^2-E|u|^2)
+ -\sum_j\int_{H_j}(|\nabla u|^2-E|u|^2).
+\end{align*}
+The first expression remains uniformly bounded on such traces of
+bounded outer boundary norm as $E$ approaches a Dirichlet resonance
+of $\Omega$ that is not a resonance of $G$. In particular, the
+restriction to entire solutions need not detect the pole in the
+full Dirichlet-to-Neumann operator. A direct extension by density
+of these traces therefore fails; additional solution spaces, for
+example involving sources or singularities in the holes, would be
+needed. It is not established that such an enlargement retains the
+positive generator and exact area identity of the simply connected
+argument. The free-resolvent formulation instead treats sources in
+the holes as its basic variables from the outset.
+
+\section{The remaining obstruction}\label{sec:pointwise}
+
+An immediate route to Conjecture~\ref{conj:index} would be a pointwise
+inequality
+\begin{equation}\label{eq:pointwise}
+ n_-(R_H(E,q))\ \stackrel{?}{\geq}\
+ \Tr(\chi_HP_E(q)\chi_H^*).
+\end{equation}
+Such an inequality is false as a general compression principle.
+For example, let
+\[
+ A=\begin{pmatrix}0&0\\0&2\end{pmatrix},\qquad E=1,\qquad
+ g=\begin{pmatrix}1/2\\\sqrt3/2\end{pmatrix}.
+\]
+The compression of $(A-E)^{-1}$ to $\CC g$ is positive, since
+$\langle g,(A-E)^{-1}g\rangle=1/2$, whereas the corresponding
+compressed spectral projector has trace $1/4$. Thus an abstract
+compression or min--max argument cannot by itself prove
+\eqref{eq:pointwise}. This example does not settle whether the
+pointwise inequality holds for any special class of Euclidean
+compressions.
+
+There are two further difficulties. First, multiple disk-supported
+test functions with negative diagonal resolvent matrix entries do
+not necessarily span a negative subspace. One must control the
+interactions between sources. Second, the spectral loss is monotone
+under enlargement of the hole, but the discrepancy need not be:
+in a stable common Bloch gap, a small enlargement can leave all
+counts unchanged while increasing the area budget.
+
+The precise unresolved problem is \eqref{eq:conj}. Any proof must
+exploit the special features of restriction in physical space,
+the Euclidean dispersion relation, and/or the Bloch averaging.
+The exact identity \eqref{eq:index} preserves the scalar topology
+of the original domain; it does not amount to a proof of the
+conjecture.
+
+\section*{Status and reproducibility}
+
+The fixed candidate is excluded in the stated energy
+window by Theorem~\ref{thm:triangle}; its proposed graded
+finite-element refinement is not needed for that conclusion and was
+not performed. No historical eigenvalue archive is used or regenerated.
+The certificate below was rerun successfully when preparing this
+note, reproducing the exact minimum integer margin, the endpoint
+coverage counts, and the zero-phase bound. The main certificate
+uses directed integer rounding and exact rational arithmetic; it
+has not undergone external independent review. No claim is made
+about the same hole at $E>120$, or about unrestricted planar P\'olya.
+
+
+\section{Intake and evidence}
+This calculation addresses the fixed triangular-cell search. Its provenance is
+\path{polya-resolvent-compression.tex}, SHA-256
+\begin{center}\small
+\texttt{9649e59d313e9a8ab81dc3b37b03ae13}%
+\texttt{d06c701eef8fdc71bf3a15a0d6620b56}.
+\end{center}
+The related return \path{polya-resolvent-compression2.tex} is recorded
+separately in \href{2026-11-24-dyadic-resolvent-inertia.tex}{the dyadic
+resolvent run}: it tests the same geometry using a square source on a
+different phase grid and supplies a different general reduction.
+
+The intake replay ran the complete disk verifier exactly as submitted
+under CPython 3.14.2, NumPy 2.5.5 and Numba 0.68.1. Every assertion
+passed; the full displayed selection of coverages, the minimum margin
+$34284224512$ and the zero-twist integer bound $-531484$ were reproduced.
+The signed index argument, disk containment, Fourier weights, Parseval
+tail, all signs in directed rounding and the strict count at the
+ground-state endpoint were checked. The enclosure
+$9.8696<\pi^2<9.8697$ follows, for example, by inserting alternating
+Taylor bounds into $\pi/4=4\arctan(1/5)-\arctan(1/239)$ (six terms
+at $1/5$ and two at $1/239$, bracketing with the first omitted terms).
+This establishes the fixed periodic-window exclusion with the stated
+certificate. No corner-graded Ritz computation and no fresh-context
+milestone audit were performed.
+
+The one-pole rank test and the small-hole mechanism overlap the prior
+\href{2026-11-17-signed-frequency-tests.tex}{signed-frequency work},
+which gives a stronger dilute estimate for arbitrary closed obstacles
+on a square torus. The same project source already treats the signed
+inverse form on the form annihilator. The present compression is a
+convenient $L^2(H)$ realization for positive-area polygonal obstacles
+with the stated form-domain identification. For capacity-positive
+null-area sets one must work with form-annihilating functionals; the
+$L^2(H)$ compression alone sees none. The primary source
+\cite[\S4.2, Lemma 4.2]{TW} was checked for the smooth Jordan and
+nonresonance hypotheses needed for density. The graph obstruction in
+the return concerns an extension using the same entire-wave traces.
+No literature priority is claimed for the compression formula.
+
+\paragraph{A geometric pointwise obstruction.}
+The stronger pointwise inequality in Section~\ref{sec:pointwise}
+also fails on the unit square torus with a disk of positive area.
+Fix $E=1$, a disk of radius $r$ and a concentric disk of fixed radius
+$R<1/4$. At zero twist take a trial function zero on $|x|\le r$,
+equal to $\log(|x|/r)/\log(R/r)$ on $r<|x|<R$, and one outside.
+Its energy is $2\pi/\log(R/r)$ and its squared norm is at least
+$1-\pi R^2$. Hence the first perforated eigenvalue is below $1$ for
+small $r$. The second free eigenvalue is $4\pi^2$ and the perforated
+second eigenvalue is no smaller. Thus both strict counts are one and
+$n_-(R_H)=0$, whereas the compressed free projector has trace
+$|H|>0$. The strict gaps persist on an open neighborhood of twists by
+continuity of the ordered eigenvalues. This example leaves the
+averaged inequality open.
+\appendix
+
+\paragraph{Inclusive endpoint check.}
+The replay also excludes an inclusive-count surplus at every
+$0<E\le120$. At a free nonresonant phase, adjoin the negative resolvent
+direction to the full hard nonpositive spectral subspace. Their direct
+sum is nonpositive by shifted-form orthogonality and has one additional
+dimension; the ambient nonpositive dimension equals its strict count.
+The same argument gives loss $\ge0$ on uncertified nonresonant phases.
+For each fixed energy the free resonant phases lie on a finite union of
+curves and have measure zero. The certified phase coverages therefore
+bound inclusive loss on the whole window $[3/8,120]$, including the
+upper endpoint, without assuming that the hard spectrum avoids $E$.
+At zero twist $E=3/8$ is free nonresonant, so the exact negative
+pairing forces $\lambda_1(A_{q=0}^H)>3/8$, and diamagnetism
+then gives zero inclusive count at all phases for $E\le3/8$.
+
+\section{Reproducible integer-arithmetic certificate}\label{sec:code}
+The following standalone Python program requires NumPy and Numba.
+The latter accelerates the integer loops. The tail estimates use
+arbitrary-precision rational arithmetic. In the compiled portion,
+all integers fit in signed 64-bit arithmetic: for example, the
+squared norms in the phase-box calculation are below
+$3\cdot10^9$ for $m\in M_0$, and multiplication by $98697S$ remains
+below $3.1\cdot10^{17}$; the numerator in the negative summand is
+at most $2^{20}S(2500S)<3\cdot10^{15}$. The interval search uses
+strict comparisons at the free spectral enclosures. The printed
+floating-point tail and coverage ratios are diagnostic only.
+\begin{lstlisting}
+import numpy as np
+from numba import njit
+from fractions import Fraction as Q
+S=1024
+T=2**20
+g=512
+step=64
+
+def lattice_norm(i,j):
+    return 49*i*i+(8*j-4*i)**2
+M=[(i,j) for i in range(-20,21) for j in range(-20,21)
+   if lattice_norm(i,j)<=10000]
+M0=[(i,j) for i,j in M if lattice_norm(i,j)<1600]
+modes=np.array(M0,dtype=np.int64)
+assert len(M)==563 and len(M0)==85
+
+@njit
+def bounds(i,j,g,r,s):
+    a=2*g*i+2*r-g
+    c=2*g*j+2*s-g
+    x=7*a
+    y=8*c-4*a
+    lo=max(x,-x-14,0)**2+max(y-8,-y-16,0)**2
+    hi=max(abs(x),abs(x+14))**2+max(abs(y-8),abs(y+16))**2
+    den=196*g*g*10000
+    return (lo*98696*S//den,(hi*98697*S+den-1)//den)
+
+far=Q(0)
+mass=Q(0)
+for i,j in M:
+    lo,hi=bounds.py_func(i,j,1,0,0)
+    l,h=Q(lo,S),Q(hi,S)
+    assert h<2500
+    mass+=(1-h/5000)**2
+    if lattice_norm(i,j)>=1600:
+        assert l>120
+        far+=(1-l/5000+l*l/75000000)**2/(l-120)
+tail=(700-mass)/1580
+assert far+tail<Q(91,100)
+print('tail bounds',float(far),float(tail),flush=True)
+
+@njit
+def upper_R(lo,hi,E):
+    value=T
+    for k in range(len(lo)):
+        if lo[k]>E:
+            d=lo[k]-E
+            value+=(T*S+d-1)//d
+        elif hi[k]<E:
+            d=2500*S*(E-lo[k])
+            value-=(T*S*(2500*S-hi[k]))//d
+        else:
+            return T
+    return value
+
+@njit
+def coverage(g,step):
+    nb=120*S//step
+    diff=np.zeros(nb+2,dtype=np.int64)
+    for r in range(g//2):
+        for s in range(g):
+            lo=np.empty(len(modes),dtype=np.int64)
+            hi=np.empty(len(modes),dtype=np.int64)
+            for k in range(len(modes)):
+                lo[k],hi[k]=bounds(modes[k,0],modes[k,1],g,r,s)
+            order=np.argsort(lo)
+            end=hi[order[0]]
+            for k in range(1,len(order)+1):
+                start=lo[order[k]] if k<len(order) else 120*S+1
+                if start>end:
+                    first=end//step+2
+                    last=min((start-1)//step,nb)
+                    if first<=last and upper_R(lo,hi,first*step)<0:
+                        a,b=first,last+1
+                        while b-a>1:
+                            mid=(a+b)//2
+                            if upper_R(lo,hi,mid*step)<0:
+                                a=mid
+                            else:
+                                b=mid
+                        diff[first]+=2
+                        diff[a+1]-=2
+                if k<len(order):
+                    end=max(end,hi[order[k]])
+                if end>=120*S:
+                    break
+    return np.cumsum(diff)[:nb+1]
+
+counts=coverage(g,step)
+margin=[int(counts[j])*40000*16*12-343*j*g*g for j in range(7,1921)]
+assert min(margin)==34284224512
+assert min(margin)>0
+print('Minimum integer margin:',min(margin))
+print('Certified phase squares at E=120:',counts[1920])
+lo0,hi0=[],[]
+den=49*10000
+for i,j in M0:
+    k=lattice_norm(i,j)
+    lo0.append(k*98696*S//den)
+    hi0.append((k*98697*S+den-1)//den)
+assert upper_R(np.array(lo0,dtype=np.int64),np.array(hi0,dtype=np.int64),384)==-531484
+print('Zero phase bound:',upper_R(np.array(lo0,dtype=np.int64),np.array(hi0,dtype=np.int64),384))
+for E in (1,5,10,20,40,60,80,97,110,120):
+    print(E,counts[E*16],counts[E*16]/g**2)
+\end{lstlisting}
+The key output is
+\begin{verbatim}
+Minimum integer margin: 34284224512
+Certified phase squares at E=120: 27922
+Zero phase bound: -531484
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{handoff}
+\emph{A bounded search for a scalar P\'olya counterexample},
+research note, 24 November 2026.
+\bibitem{TW}
+Q.~Tang and Z.~Wang, \emph{Strict Dirichlet P\'olya inequality for
+simply connected planar domains}, preprint,
+\href{https://arxiv.org/abs/2610.13139}{arXiv:2610.13139}, 2026.
+\end{thebibliography}
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Resolve the fixed triangular
+obstacle through $E=120$ by a free-resolvent loss bound and identify
+the general averaged negative-index question.
+\item[Status.] Fixed periodic-window exclusion proved by the analytic
+argument and replayed integer certificate. Exact off-resonance
+identity and fixed-lattice small-hole lemma checked at intake.
+The collective bound is open.
+\item[Hypotheses, conventions, and domain or data regime.]
+Closed polygonal obstacle with Lipschitz material and strict scalar
+Dirichlet counts, normalized twists. The small-hole lemma fixes the
+lattice and energy ceiling and assumes $|H_r|\le Cr^2$ with an
+inscribed disk of radius $r$.
+\item[Inputs read and canonical dependencies.] Full returned TeX and
+its verifier, the triangular-cell search note, the earlier signed-frequency and
+one-charge resolvent arguments, and Tang--Wang \cite[\S4.2]{TW}.
+\item[Established result or first unresolved implication.]
+$D(E)<0$ for the prescribed triangle throughout $0<E\le120$.
+General $L(E,q)=n_-(R_H(E,q))$ is exact off the two spectra.
+Estimating the averaged negative index by the full obstacle-area
+budget is unresolved.
+\item[Attempts ruled out, with the precise obstruction.]
+Independent negative diagonal tests can share the same simple free
+pole; the pointwise compressed-projector comparison fails even for
+small round holes. Entire-wave traces on the hole and outer boundary
+are coupled by the filled-domain Dirichlet solution.
+\item[Files created or changed.] This dated run and the extracted
+\path{disk_verifier.py} in its data folder.
+\item[Numerical evidence and unavailable material.]
+No perforated eigenvalues, archived per-twist spectra or floating
+point spectral counts enter the proof.
+\item[Checks actually completed and their limits.]
+Complete verifier replay, mathematical intake checks and literature
+check as described above. No fresh-context milestone audit.
+\item[Next decisive calculation or lemma.]
+At unit period, hole area $1/4$ and $E=17\pi$, bound a joint
+source-space negative index on a set of twists large enough to
+pay the mean area charge $17/16$.
+\end{description}
+\end{document}

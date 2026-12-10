@@ -1,0 +1,2077 @@
+% Created: 2026-09-13
+% Edited: 2026-09-14, 2026-10-05, 2026-11-19, 2026-12-08, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt}
+\allowdisplaybreaks[1]
+\newcommand{\RZzb}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\TrZzb}{\operatorname{Tr}}\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\ddZzb}{\,\mathrm d}\newcommand{\one}{\mathbf1}
+\numberwithin{equation}{section}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+}\makeatother
+\begin{document}
+\title{Density profiles: three successive research reports}
+\author{}\date{}
+\maketitle
+% ==== Part 1: research_note.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Density defect and planar Dirichlet P\'olya}\addcontentsline{toc}{section}{Density defect and planar Dirichlet P\'olya}
+\section{Result and status}
+
+This attempt does not prove the full planar Dirichlet P\'olya conjecture and does not produce a certified counterexample to it. The main positive result is a universal area estimate in terms of the energy of the square root of a spectral density. It yields a mean-flat error of order $\delta^{1/6}$, rather than the $\delta^{1/12}$ supplied by the preceding localization argument. The proof uses a planar metric partition theorem, but does not assume the desired counting inequality. Two plausible global interpolations are refuted below, one by four modes of a square and the other by an explicit asymptotic family of actual planar domains.
+
+The exact target remains
+\[
+ |\Omega|\lambda_k(\Omega)\ge4\pi k \qquad(k\ge1),
+\]
+for every nonempty bounded open $\Omega\subset\R^2$, with the Friedrichs Dirichlet realization and multiplicities. No regularity, connectedness, or topology restriction is introduced.
+
+The supplied unrestricted coefficient $3.006782984972953\ldots\pi$ is not improved here. Its analytic discussion and the later corrections were read, but its separate certificate checker and Lean verification were not replayed. The corrected scalar ceilings are not treated as domain spectra; the supplied mean-flat theorem is not treated as a reduction of arbitrary spectral profiles.\footnote{Supplied assignment \texttt{START\_HERE.md}, sections ``Current mathematical position'' and ``Obstacles''; correction \texttt{03\_flat\_shifted\_cap.tex}; and \texttt{04\_mean\_flat\_localization.md}, sections 4--5.}
+
+\subsection{Notation and the external constant}
+
+Let $u_1,\ldots,u_m$ be real orthonormal Dirichlet eigenfunctions on $\Omega$, with eigenvalues $\lambda_1',\ldots,\lambda_m'$. In the main theorem they need not be an initial family. Write
+\begin{equation}\label{eq:notation}
+ A=|\Omega|,\quad S=\sum_{j=1}^m\lambda_j',\quad
+ \rho=\sum_{j=1}^m u_j^2,\quad \phi=\sqrt\rho,\quad
+ Q=\int_\Omega|\nabla\phi|^2,\quad J=S-Q,\quad \varepsilon=J/S.
+\end{equation}
+Sobolev composition gives $\phi\in H_0^1(\Omega)$, $\norm\phi_2^2=m$, and $0\le J\le S$. Put
+\[
+ c_{\rm FK}=\pi j_{0,1}^2,\qquad \gamma=j_{0,1}^2/4.
+\]
+
+Fix a universal $\beta\ge1$ with the following precise property: for every finite planar graph with positive edge lengths, every $\Delta>0$, and $0<p<1$, its shortest-path metric admits a random partition $\mathcal P$ such that
+\begin{equation}\label{eq:padding}
+ \operatorname{diam}(C)\le\Delta\quad(C\in\mathcal P),\qquad
+ \Prob\{B(x,\Delta p/\beta)\subset\mathcal P(x)\}\ge1-p.
+\end{equation}
+Different components can be partitioned separately. Existence of such a $\beta$ is the planar specialization of Lee--Oveis Gharan--Trevisan, Theorem 2.5.\footnote{J.~R.~Lee, S.~Oveis Gharan and L.~Trevisan, \emph{Multi-way spectral partitioning and higher-order Cheeger inequalities}, arXiv:1111.1055v6, section 2.3 and Theorem 2.5, printed pp.~12--13. The definition of padding and the theorem were checked in the primary manuscript. \url{https://arxiv.org/pdf/1111.1055}.} This is an external input, not a theorem reproved here. No numerical value of $\beta$ is claimed. Every subsequent constant is explicit in this specified constant. Set
+\begin{equation}\label{eq:C}
+ C=4\beta^2.
+\end{equation}
+
+\begin{theorem}[Area versus density defect]\label{thm:main}
+For every domain and eigenfamily in \eqref{eq:notation}, and every $0<d,p<1$,
+\begin{equation}\label{eq:main}
+ \boxed{\quad
+ \frac{AS}{c_{\rm FK}m^2}\ge
+ \frac{(1-d)(1-p)^2}
+ {1+\left(\dfrac C{pd}-1+p\right)\varepsilon}.
+ \quad}
+\end{equation}
+The constants are independent of the domain, the rank, the eigenvalue multiplicities, and the choice of the eigenfunctions within an eigenspace.
+\end{theorem}
+
+The argument below proves this claim, including the passage to arbitrary open sets. Its main changes from the supplied density-localization bridge are to use metric partitions directly, retain their expected energy, and avoid converting the total defect to an intermediate eigenvalue. Zero-mass edge subdivision removes a spurious large-edge cost.
+
+\section{A finite geometric localization estimate}
+
+Let $V$ be the original vertices of a finite planar graph, with positive masses $\mu_x$, positive edge conductances $c_{xy}$, and unit vectors $F_x\in\R^m$ satisfying
+\begin{equation}\label{eq:isotropy}
+ \sum_{x\in V}\mu_x F_xF_x^T=I_m.
+\end{equation}
+In particular, $\sum_x\mu_x=m$. Define
+\[
+ \mathcal J=\sum_{\{x,y\}}c_{xy}|F_x-F_y|^2.
+\]
+All edges are unoriented and counted once. For a scalar $\theta$ on $V$, let
+\[
+ \mathcal Q_c(\theta)=\sum_{\{x,y\}}c_{xy}(\theta_x-\theta_y)^2.
+\]
+
+\begin{lemma}\label{lem:partition}
+For $0<d,p<1$, there is a random family of nonnegative, vertex-disjoint cutoffs $\theta_C$, bounded by one, such that
+\begin{align}
+ &\E\sum_C\theta_C(x)^2\ge1-p \quad(x\in V),\label{eq:pointmass}\\
+ &M_C:=\sum_x\mu_x\theta_C(x)^2\le b:=\frac1{1-d}\quad\hbox{for every }C,\label{eq:cellmass}\\
+ &\E\sum_C\mathcal Q_c(\theta_C)\le\frac C{pd}\mathcal J.\label{eq:expenergy}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put $\Delta=\sqrt d$ and $s=\Delta p/\beta$. An edge $\{x,y\}$ is replaced by a series of $n$ edges, each of conductance $n c_{xy}$, where $n$ is large enough that $|F_x-F_y|/n\le s/2$. Assign its new vertices the \emph{linear} interpolates of $F_x,F_y$, and mass zero. The new vectors need not be unit vectors: only the original, positive-mass vertices will enter the isotropy argument. Give each new edge its Euclidean vector difference as length. Then
+\[
+ \sum_{\text{subedges of }\{x,y\}} c'\ell^2
+ =c_{xy}|F_x-F_y|^2.
+\]
+Zero-length edges can be contracted. Their endpoints have the same vector, so this preserves isotropy after adding their masses. Parallel edges may be combined. These operations preserve planarity. Moreover, series Cauchy--Schwarz gives
+\begin{equation}\label{eq:series}
+ c_{xy}(\theta_x-\theta_y)^2
+ \le\sum_{\text{subedges of }\{x,y\}}c'(\theta_v-\theta_w)^2.
+\end{equation}
+
+Apply \eqref{eq:padding} to the subdivided shortest-path metric. On a partition cell $C$, define
+\[
+ \theta_C(x)=\min\{1,\dist(x,V'\setminus C)/s\},
+\]
+and set it to zero outside $C$, where $V'$ includes the subdivision vertices. For a cell equal to an entire component the value is one. Restrict these cutoffs to the original vertices. They are disjoint and have pointwise squared sum at most one. On the padding event at $x$, this sum equals one; hence \eqref{eq:pointmass}.
+
+The vector map is 1-Lipschitz from the shortest-path metric into Euclidean space. Therefore any two original vertices in a cell have vector distance at most $\Delta$. Choose one such vertex with vector $a$. Since the original vectors have norm one,
+\[
+ \ip a{F_x}=1-\tfrac12|a-F_x|^2\ge1-\tfrac d2.
+\]
+By isotropy,
+\[
+ 1=\sum_x\mu_x\ip a{F_x}^2
+ \ge (1-d)\sum_{x\in C\cap V}\mu_x.
+\]
+This proves \eqref{eq:cellmass}. Cells of zero original mass can be discarded.
+
+On a subdivided edge of length $\ell\le s/2$, the Lipschitz cutoff construction gives
+\[
+ \sum_C(\theta_C(x)-\theta_C(y))^2\le 2\ell^2/s^2.
+\]
+If both endpoints satisfy the padding event, they are in the same cell and both cutoff values are one. Thus the left side is zero unless at least one endpoint fails padding, an event of probability at most $2p$. Consequently
+\[
+ \E\sum_C(\theta_C(x)-\theta_C(y))^2\le4p\ell^2/s^2.
+\]
+Summing, using the exact preservation of vector energy under subdivision, and then \eqref{eq:series}, yields
+\[
+ \E\sum_C\mathcal Q_c(\theta_C)
+ \le\frac{4p}{s^2}\mathcal J=\frac{4\beta^2}{pd}\mathcal J.
+\]
+This is \eqref{eq:expenergy}. Only padding at the single specified radius $s$ was used; no simultaneous all-scale padding property was assumed.
+\end{proof}
+
+\section{Keeping the signed spectral-density term}
+
+First work with a finite real positive semidefinite matrix $H$, with nonpositive off-diagonal entries and planar off-diagonal graph, using Euclidean mass. Let $u_1,\ldots,u_m$ be orthonormal eigenvectors with nonnegative eigenvalues. Write $P=\sum_j u_ju_j^T$, $\phi_x=\sqrt{P_{xx}}$, and omit vertices with zero density. Set
+\[
+ w_{xy}=-H_{xy},\quad \mu_x=\phi_x^2,\quad c_{xy}=w_{xy}\phi_x\phi_y,
+ \quad F_x=(u_1(x),\ldots,u_m(x))/\phi_x.
+\]
+These vectors satisfy \eqref{eq:isotropy}. Direct expansion gives
+\begin{align}
+ B_x&=\sum_yw_{xy}(\phi_x\phi_y-P_{xy})\ge0,\label{eq:B}\\
+ \sum_xB_x&=S-\ip\phi{H\phi}=J,
+ \qquad \sum_{\{x,y\}}c_{xy}|F_x-F_y|^2=J,\label{eq:Jidentity}\\
+ \phi_x(H\phi)_x&=e_x-B_x,
+ \qquad e_x=\sum_j\lambda_j'u_j(x)^2\ge0,\quad\sum_xe_x=S.\label{eq:potential}
+\end{align}
+The first inequality uses $P_{xy}\le\phi_x\phi_y$. There is no positivity assumption on the projection kernel.
+
+For every scalar cutoff,
+\begin{equation}\label{eq:transform}
+ \ip{\phi\theta}{H(\phi\theta)}
+ =\mathcal Q_c(\theta)+\sum_x(e_x-B_x)\theta_x^2.
+\end{equation}
+This identity remains meaningful without dividing by $\phi_x$ at an inactive vertex. Apply Lemma~\ref{lem:partition}, and denote the total mass and original energy of its outputs by $M$ and $\mathcal E$. Since $0\le\sum_C\theta_C(x)^2\le1$, equations \eqref{eq:pointmass}--\eqref{eq:potential} imply
+\begin{equation}\label{eq:expectations}
+ \E M\ge b_0:=(1-p)m,
+ \qquad
+ \E\mathcal E\le D:=S+\left(\frac C{pd}-1+p\right)J.
+\end{equation}
+In particular, the term $-(1-p)J$ has not been thrown away. It follows from the pointwise nonnegativity of $B_x$ and the retained probability of mass at each vertex.
+
+\subsection{A ratio selection without a loss of a fixed factor}
+
+Because $H\ge0$, $\mathcal E\ge0$. From \eqref{eq:expectations},
+\[
+ \E\left[\mathcal E-\frac{2D}{b_0}M+D\right]\le0.
+\]
+There is therefore a partition for which
+\begin{equation}\label{eq:selection}
+ M\ge b_0/2,
+ \qquad
+ \mathcal E\le D(2M/b_0-1)\le D M^2/b_0^2.
+\end{equation}
+The last step is $2t-1\le t^2$. It avoids independently applying two probability estimates and losing a fixed factor in the final area inequality.
+
+The number of cells may be large. Group the cells as follows. Keep every cell of mass at least $1/4$ as a separate group. Combine the remaining cells until a group has mass at least $1/4$, and retain any final remainder. Each grouped mass is at most $b=(1-d)^{-1}$: groups of small cells have mass less than $1/2$. All but at most one group have mass at least $1/4$, so there are at most $4m+1$ groups. Since the original matrix has nonpositive off-diagonal entries, summing nonnegative vertex-disjoint vectors does not increase their total energy. Thus grouping preserves \eqref{eq:selection} and the mass bound $b$.
+
+\section{Passage to arbitrary open sets}
+
+This section supplies the analytic passage needed for Theorem~\ref{thm:main}. It also avoids an unnecessary eigenvector-selection assumption at a threshold multiplicity.
+
+\subsection{The exact grid approximation}
+
+Use the square grid of spacing $h$, subdivided along a common diagonal, and the vertices whose full closed nodal stars lie inside $\Omega$. Extend vectors by zero to the other grid vertices. Write
+\[
+ m_h(v,w)=h^2\sum_xv_xw_x,\qquad
+ q_h(v,w)=\sum_{\{x,y\}\text{ nearest neighbours}}(v_x-v_y)(w_x-w_y),
+\]
+including edges to zero exterior vertices. Its interpolant $I_hv$ belongs to $H_0^1(\Omega)$ and satisfies
+\begin{align}
+ q_\Omega(I_hv)&=q_h(v),\label{eq:gridstiff}\\
+ 0\le m_h(v)-\norm{I_hv}_2^2&\le C_*h^2q_h(v),\label{eq:gridmass}\\
+ |m_h(v,w)-\ip{I_hv}{I_hw}|&\le C_*h^2\sqrt{q_h(v)q_h(w)}.\label{eq:gridbilinear}
+\end{align}
+Here $C_*$ is an absolute interpolation constant, not the partition constant $C$. These identities follow by integration on the right triangles and Cauchy--Schwarz for the positive lumped-mass discrepancy; their complete derivation is in the supplied interpolation module.\footnote{\texttt{06\_planar\_disjointization.md}, sections 3--5, especially equations (14)--(19). This module is used only for its exact stiffness, mass, and compactness statements, not for its historically superseded status of the mean-flat lemma.}
+
+For the \emph{given} eigenfunctions $u_j$, smooth-core approximation, sampling on sufficiently fine grids, and orthonormalization of the finite mass Gram matrix produce vectors $u_{j,h}$ such that
+\begin{equation}\label{eq:strongapprox}
+ m_h(u_{j,h},u_{k,h})=\delta_{jk},\qquad
+ I_hu_{j,h}\longrightarrow u_j\quad\hbox{strongly in }H_0^1(\Omega).
+\end{equation}
+It suffices to use a sequence of meshes. These vectors need not be exact discrete eigenvectors. If
+\[
+ r_{j,h}(v)=q_h(u_{j,h},v)-\lambda_j'm_h(u_{j,h},v),
+\]
+then the weak eigenfunction equation, \eqref{eq:gridstiff}--\eqref{eq:gridbilinear}, and Poincare in a fixed containing ball give
+\begin{equation}\label{eq:residual}
+ |r_{j,h}(v)|\le e_{j,h}\sqrt{q_h(v)},\qquad e_{j,h}\longrightarrow0.
+\end{equation}
+No uniform rate in $m$ or $\Omega$ is asserted or needed.
+
+\subsection{Density convergence}
+
+Put $U_h=(u_{1,h},\ldots,u_{m,h})$, $\phi_h(x)=|U_h(x)|$ at the vertices,
+\[
+ S_h=\sum_jq_h(u_{j,h})\longrightarrow S,
+ \qquad J_h=S_h-q_h(\phi_h)\ge0.
+\]
+The discrete norm contraction bounds $q_h(\phi_h)\le S_h$. On a triangle, with barycentric weights $a_i$ and vector values $U_i$,
+\[
+ 0\le I_h\phi_h-|I_hU_h|,
+\]
+\[
+ (I_h\phi_h-|I_hU_h|)^2
+ \le\sum_i a_i|U_i|^2-\left|\sum_i a_iU_i\right|^2
+ =\sum_{i<j}a_ia_j|U_i-U_j|^2.
+\]
+Integrating gives $\norm{I_h\phi_h-|I_hU_h|}_2^2\le C_*h^2S_h$. Therefore $I_h\phi_h\to\phi$ strongly in $L^2$, and weak lower semicontinuity yields
+\begin{equation}\label{eq:Jlim}
+ \limsup_{h\to0}J_h\le J.
+\end{equation}
+Strong convergence of the density energy is not required.
+
+\subsection{Controlling the summed eigenfunction residual}
+
+Apply the finite metric construction with masses $h^2\phi_h^2$ and conductances $\phi_h(x)\phi_h(y)$ on the active nearest-neighbour graph. Its covariance is exactly the identity. The discrete density identities hold with an additional residual in \eqref{eq:transform}. For a partition, set
+\[
+ f_h=\sum_C\theta_C^2,\qquad 0\le f_h\le1.
+\]
+The sum of all residual terms is
+\begin{equation}\label{eq:residualsum}
+ \sum_j r_{j,h}(f_hu_{j,h}),
+\end{equation}
+not a sum of separately estimated cell residuals. Estimating cells separately would introduce an uncontrolled factor depending on their number.
+
+The following uniform product bound is sufficient:
+\begin{equation}\label{eq:product}
+ \sum_jq_h(f_hu_{j,h})
+ \le10S_h+8\sum_C\mathcal Q_{c,h}(\theta_C).
+\end{equation}
+Indeed, on an edge set $D_{xy}=\sum_C(\theta_C(x)-\theta_C(y))^2$. Disjointness and $0\le\theta_C\le1$ give $D_{xy}\le2$ and $|f_h(x)-f_h(y)|^2\le4D_{xy}$. Symmetrizing the elementary product estimate gives
+\[
+ |f_xU_x-f_yU_y|^2
+ \le2|U_x-U_y|^2+(\phi_x^2+\phi_y^2)|f_x-f_y|^2.
+\]
+Use $\phi_x^2+\phi_y^2=2\phi_x\phi_y+(\phi_x-\phi_y)^2$ and sum, including killed edges. This proves \eqref{eq:product}.
+
+By \eqref{eq:residual}, Cauchy--Schwarz, Jensen, and \eqref{eq:expenergy}, the expected absolute value of \eqref{eq:residualsum} is at most
+\[
+ \left(\sum_je_{j,h}^2\right)^{1/2}
+ \left(10S_h+\frac{8C}{pd}J_h\right)^{1/2}=o(1).
+\]
+Consequently the discrete total original energy satisfies
+\begin{equation}\label{eq:Dh}
+ \E\mathcal E_h\le
+ D_h:=S+\left(\frac C{pd}-1+p\right)J_h+o(1),
+ \qquad \limsup D_h\le D.
+\end{equation}
+The coefficient of $J_h$ is positive. The fixed eigenvalues in this calculation are $\lambda_j'$, so their mass-weighted sum is exactly $S$, not $S_h$.
+
+\subsection{Compactness, disjointness, and area}
+
+Use \eqref{eq:selection} with $D_h$, group into at most $4m+1$ outputs, and append zero vectors if necessary. Their total mass is between $b_0/2$ and $m$, each mass is at most $b$, and their total energy is bounded. Interpolate and extend by zero into a fixed containing ball. Rellich compactness provides simultaneous strong $L^2$ and weak $H_0^1$ limits $v_1,\ldots,v_{4m+1}$.
+
+The limits are nonnegative. Although their interpolants may overlap on grid triangles, vertex disjointness and \eqref{eq:gridbilinear} imply
+\[
+ 0\le\ip{I_hv_{i,h}}{I_hv_{j,h}}
+ \le C_*h^2\sqrt{q_h(v_{i,h})q_h(v_{j,h})}\longrightarrow0\quad(i\ne j).
+\]
+Thus the limiting functions have pairwise disjoint measurable nonzero sets. Let
+\[
+ M_i=\norm{v_i}_2^2,\quad q_i=q_\Omega(v_i),\quad M=\sum_iM_i.
+\]
+After omitting zero functions, every $q_i>0$, and
+\begin{equation}\label{eq:limitoutputs}
+ M_i\le b,\qquad M\ge b_0/2,\qquad \sum_iq_i\le D M^2/b_0^2.
+\end{equation}
+
+Functional Faber--Krahn applies to these Sobolev functions, regardless of the regularity of their nonzero sets: Schwarz rearrangement gives
+\[
+ |\{v_i\ne0\}|\,q_i\ge c_{\rm FK}M_i.
+\]
+Disjointness, Cauchy--Schwarz, and $\sqrt{M_i}\ge M_i/\sqrt b$ now give
+\[
+ A\ge c_{\rm FK}\sum_i\frac{M_i}{q_i}
+ \ge c_{\rm FK}\frac{(\sum_i\sqrt{M_i})^2}{\sum_iq_i}
+ \ge c_{\rm FK}\frac{M^2}{b\sum_iq_i}
+ \ge c_{\rm FK}\frac{b_0^2}{bD}.
+\]
+Substituting $b,b_0,D$ proves Theorem~\ref{thm:main}. All mesh passages were at a fixed domain, family, and pair of parameters. This is why no rank-uniform mesh-convergence rate or boundary hypothesis is hidden in the theorem.
+
+\section{Consequences and their limits}
+
+\begin{corollary}\label{cor:epsilon}
+If $0<z=(C\varepsilon)^{1/3}<1$, then
+\begin{equation}\label{eq:epsilon}
+ \frac{AS}{c_{\rm FK}m^2}\ge\frac{(1-z)^3}{1+z}.
+\end{equation}
+At $\varepsilon=0$, the left side is at least one.
+\end{corollary}
+\begin{proof}
+Take $p=d=z$ in \eqref{eq:main}. Its denominator is
+$1+z-(1-z)\varepsilon\le1+z$. At zero defect let $p,d$ decrease to zero.
+\end{proof}
+
+In particular,
+\[
+ \lim_{t\downarrow0}\inf_{\Omega,\{u_j\}:\,J/S\le t}\frac{AS}{m^2}=c_{\rm FK}.
+\]
+The lower bound follows from \eqref{eq:epsilon}; disjoint unions of equal disks, with their ground states selected, give equality at zero defect. This is an infimum statement, not convergence of every family.
+
+For an initial rank $m$, set $E=\lambda_m$, $\tau=mE-S$, and $\delta=\tau/(mE)$. The supplied continuum density estimate gives
+\begin{equation}\label{eq:oldAVP}
+ (J+\tau)^2\le2e\,mE\tau,
+ \qquad
+ \varepsilon\le b(\delta):=\frac{\sqrt{2e\delta}-\delta}{1-\delta}.
+\end{equation}
+Its proof is the averaged variational principle with the density as test amplitude, followed by heat-kernel domination.\footnote{\texttt{04\_mean\_flat\_localization.md}, section 2, equations (6)--(11). The underlying averaged inequality is also in Harrell--Provenzano--Stubbe, Theorem 2.1, equation (2.2), \url{https://arxiv.org/pdf/1806.10366}.}
+If $z_\delta=(C b(\delta))^{1/3}<1$, monotonicity of $(1-z)^3/(1+z)$ and \eqref{eq:epsilon} imply
+\begin{equation}\label{eq:delta}
+ \boxed{\quad
+ \frac{AE}{4\pi m}\ge
+ \frac\gamma{1-\delta}\frac{(1-z_\delta)^3}{1+z_\delta}.
+ \quad}
+\end{equation}
+This has an error $O(\delta^{1/6})$ as $\delta\downarrow0$, uniformly in rank and geometry. This is an area conclusion; no improved number of individually low-energy localized functions is asserted here.
+
+For an explicit positive sufficient neighbourhood in terms of the external constant, put
+\[
+ z_0=\frac{\gamma-1}{2(3\gamma+1)},\qquad
+ \delta_* =\min\left\{\frac12,\frac{z_0^6}{8eC^2}\right\}.
+\]
+For $0<\delta\le\delta_*$, $b(\delta)\le2\sqrt{2e\delta}$, hence $z_\delta\le z_0$. Moreover,
+\[
+ \gamma(1-z)^3-(1+z)\ge\gamma-1-(3\gamma+1)z>0
+ \quad(0\le z\le z_0).
+\]
+Thus $AE>4\pi m$ throughout this neighbourhood, including $\delta=0$. There is no evaluated numerical $\delta_*$, and no claim that it is numerically larger than the supplied neighbourhood with its differently normalized external constant.
+
+\subsection{An additional area-sensitive density bound}
+
+Let $\sigma=\sum_{j\le m}(E-\lambda_j)u_j^2$, so $\int\sigma=\tau$, and set
+\[
+ a=\frac{AE}{4\pi m},\qquad j=\frac J{mE}.
+\]
+For every $t>0$, the scalar inequality $e^{t(E-\lambda)}\ge1+t(E-\lambda)$ and domination of the Dirichlet heat kernel imply
+\[
+ \rho+t\sigma\le \frac{e^{tE}}{4\pi t}.
+\]
+The modulation proof of the averaged variational principle gives
+\[
+ \frac{(J+\tau)^2}{8\pi m}\le\int\rho\sigma.
+\]
+Multiplying the heat bound by $\sigma$ and using $\int\sigma^2\ge\tau^2/A$ therefore proves
+\begin{equation}\label{eq:areaAVP}
+ \boxed{\quad
+ (j+\delta)^2\le\frac{2\delta e^x}{x}-\frac{2x\delta^2}{a}
+ \qquad(x>0).
+ \quad}
+\end{equation}
+This improves the displayed density information by retaining a negative area-dependent term. It does not close the counting inequality.
+
+For example, the numerical parameters
+\[
+ a=99/100,\qquad \delta=1/4,\qquad S/(mE)=3/4,\qquad j=3/8
+\]
+are not excluded by \eqref{eq:main}, \eqref{eq:areaAVP}, or the Li--Yau inequality $aS/(mE)\ge1/2$. These are an algebraic diagnostic, not a domain spectrum. To check \eqref{eq:areaAVP} for every $x$, use $e^x\ge1+x+x^2/2$; its right side is greater than $1/2$, whereas $(j+\delta)^2=25/64$. Here $\varepsilon=1/2$. For any $C\ge4$, the right side of \eqref{eq:main} is at most
+\[
+ \frac{2pd(1-d)(1-p)^2}{C}\le\frac{2}{27C}\le\frac1{54},
+\]
+well below the left side. Thus the derived inequalities have a genuine intermediate-profile gap, even when their free parameters are optimized.
+
+\section{Failed global interpolations}
+
+\subsection{A linear interpolation fails on four square modes}
+
+One tempting extension of the flat result is
+\begin{equation}\label{eq:falseLinear}
+ \frac{AS}{m^2}\overset{?}{\ge}
+ 2\pi+(c_{\rm FK}-2\pi)\frac QS.
+\end{equation}
+It interpolates between the semiclassical sum constant and Faber--Krahn. It is false on an actual domain.
+
+Take $\Omega=(0,1)^2$ and its first four eigenfunctions, the complete tensor family with coordinate indices in $\{1,2\}$. Its eigenvalues are $2\pi^2,5\pi^2,5\pi^2,8\pi^2$, so $m=4$, $S=20\pi^2$. Put $g(x)=\sin^2\pi x+\sin^22\pi x$. Then $\phi=2\sqrt{g(x)g(y)}$ and
+\begin{equation}\label{eq:squareQ}
+ Q=2\int_0^1\frac{g'(x)^2}{g(x)}\dd x
+   =(34-10\sqrt5)\pi^2,
+ \qquad \frac QS=\frac{17-5\sqrt5}{10}.
+\end{equation}
+For completeness, with $u=\cos^2 t$,
+\[
+ \frac{4u(8u-3)^2}{1+4u}
+ =64u^2-64u+25-\frac{25}{1+4u}.
+\]
+Integrating over $0\le t\le\pi$, using the averages $1/2,3/8$, and $\pi^{-1}\int_0^\pi(1+4\cos^2t)^{-1}\dd t=1/\sqrt5$, proves \eqref{eq:squareQ}.
+
+The right side of \eqref{eq:falseLinear} is strictly larger than its left side. A completely elementary bound suffices: $j_{0,1}>12/5$, $\sqrt5<9/4$, and $\pi<22/7$ give, after dividing by $\pi$,
+\[
+ 2+(j_{0,1}^2-2)\frac{17-5\sqrt5}{10}
+ >2+\frac{94}{25}\frac{23}{40}=\frac{2081}{500}
+ >\frac{55}{14}>\frac{5\pi}{4}.
+\]
+To verify the Bessel lower bound without a decimal enclosure, $J_1(t)\ge t/2-t^3/16>0$ on $(0,12/5]$, by its alternating series; and the degree-ten odd truncation of the $J_0$ series at $12/5$ is $608149/244140625>0$. Hence $J_0$ remains positive to $12/5$.
+
+This is a counterexample to \eqref{eq:falseLinear}, not to P\'olya: the square has $A\lambda_4/(4\pi\cdot4)=\pi/2$.
+
+\subsection{A quadratic bulk--flat bridge fails on mixed domains}
+
+A less stringent candidate is
+\begin{equation}\label{eq:falseQuad}
+ A\left[J+\sqrt{J^2+Q^2}\right]\overset{?}{\ge}4\pi m^2.
+\end{equation}
+It has an appealing relation to a proposed sharp density inequality:
+\[
+ (mE-Q)^2\le2mE(mE-S)
+ \quad\Longleftrightarrow\quad
+ mE\ge J+\sqrt{J^2+Q^2}.
+\]
+Were both bounds valid, they would imply P\'olya. The area half \eqref{eq:falseQuad} is false. No assertion is made here that the proposed sharp density half is true or false.
+
+\begin{proposition}\label{prop:mixed}
+There are nonempty bounded open planar sets, with complete initial spectral cuts, for which the left side of \eqref{eq:falseQuad} is strictly smaller than $4\pi m^2$.
+\end{proposition}
+\begin{proof}
+Let $B_R=(0,\pi R)^2$ and cut its spectrum at $E=1$. Write
+\[
+ M_R=\#\{(n,l)\in\mathbb N^2:n^2+l^2\le R^2\}.
+\]
+Elementary Riemann sums give
+\begin{equation}\label{eq:bulkasym}
+ M_R\sim\frac\pi4R^2,\qquad
+ S_R=R^{-2}\sum_{n^2+l^2\le R^2}(n^2+l^2)\sim\frac12M_R,
+ \qquad\frac{|B_R|}{4\pi M_R}\longrightarrow1.
+\end{equation}
+We also need $Q_R=o(M_R)$; this must not be inferred from the eigenvalue asymptotic alone. Here is a direct bound.
+
+On the unit square let $\rho_R=4\sum_{n^2+l^2\le R^2}\sin^2(n\pi x)\sin^2(l\pi y)$. For $R\ge8$ and $x,y\in[2/R,1-2/R]$, the inscribed rectangular subfamily $1\le n,l\le\lfloor R/\sqrt2\rfloor$ and
+\[
+ \sum_{n=1}^N\sin^2(n\pi x)\ge N/2-\frac1{2\sin\pi x}
+\]
+give $\rho_R\ge R^2/16$. If $a_n=\#\{l:n^2+l^2\le R^2\}$, the cosine expansion of $\rho_R$ gives
+\[
+ \int|\nabla\rho_R|^2
+ =4\pi^2\sum_n n^2a_n^2
+  +\pi^2\sum_{n^2+l^2\le R^2}(n^2+l^2)
+ \le6\pi^2R^5.
+\]
+Thus the density energy on this interior is at most $24\pi^2R^3$. The boundary layer has area at most $8/R$, and
+\[
+ |\nabla\sqrt{\rho_R}|^2\le\sum|\nabla u_{nl}|^2\le4\pi^2R^4,
+\]
+so its contribution is at most $32\pi^2R^3$. Scaling to $B_R$ proves
+\begin{equation}\label{eq:bulkQ}
+ Q_R\le56R=o(M_R).
+\end{equation}
+
+Let $n_R=\lfloor M_R/4\rfloor$. Add $n_R$ mutually disjoint disks, also disjoint from $B_R$, each of radius $j_{0,1}$. Each disk has ground eigenvalue one, contributes exactly one mode to the closed cut at one, and has area $4\pi\gamma$. Put $\Omega_R$ equal to this finite disjoint union. Every $\Omega_R$ is bounded; a common bounding container is not required.
+
+At $m_R=M_R+n_R$, $\lambda_{m_R}(\Omega_R)=1$. Density, density energy and eigenvalue sums are additive over these components. Therefore
+\[
+ A_R\sim\pi M_R(4+\gamma),\quad
+ S_R^{\rm total}\sim\tfrac34M_R,\quad
+ Q_R^{\rm total}\sim\tfrac14M_R,\quad
+ J_R^{\rm total}\sim\tfrac12M_R,\quad
+ m_R\sim\tfrac54M_R.
+\]
+It follows that
+\begin{equation}\label{eq:mixedlimit}
+ \lim_{R\to\infty}
+ \frac{A_R\left[J_R^{\rm total}+\sqrt{(J_R^{\rm total})^2+(Q_R^{\rm total})^2}\right]}
+ {4\pi m_R^2}
+ =\frac{(4+\gamma)(2+\sqrt5)}{25}<1.
+\end{equation}
+A rational strict upper bound is $187/200$: $\gamma<3/2$ follows from the unit-disk trial function $(1-r^2)(1-r^2/3)$, whose Rayleigh quotient is $110/19<6$, while $\sqrt5<9/4$.
+
+Thus \eqref{eq:falseQuad} fails for every sufficiently large $R$. On the other hand,
+\[
+ \frac{A_R\lambda_{m_R}}{4\pi m_R}\longrightarrow\frac{4+\gamma}{5}>1.
+\]
+This family is not a P\'olya counterexample. Its limiting mean is $S/(mE)=3/5$, with $J/(mE)=2/5$ and $Q/(mE)=1/5$.
+\end{proof}
+
+The obstruction is structural: the nonlinear expression in \eqref{eq:falseQuad} does not retain the separate area allocations of the nearly semiclassical component and the flat components. It cannot be repaired merely by verifying its two pure limiting regimes.
+
+\subsection{Linear defect control is unavailable for general planar matrices}
+
+For an independent obstruction, let $L_N$ be the graph Laplacian of the star with $N\ge2$ leaves, and $H=aI+L_N$, $a>0$. Its spectrum is
+\[
+ a,\quad a+1\ (N-1\text{ times}),\quad a+N+1.
+\]
+Take its initial rank $m=N$ and cutoff $E=a+1$. Then $\tau=1$. The excluded top eigenvector has central entry $\sqrt{N/(N+1)}$ and leaf entries $-1/\sqrt{N(N+1)}$. Computing the density of its orthogonal complement gives
+\begin{equation}\label{eq:star}
+ J=\frac{2\left[\sqrt{N(N^2+N-1)}-N\right]}{N+1}\sim2\sqrt N.
+\end{equation}
+Thus no universal $J\le C'\tau$ follows just from planarity, positivity, and nonpositive off-diagonal entries. This does not refute such a bound for physical low-energy grids or continuum Dirichlet domains; no realization of this growing star family by such domains is claimed.
+
+\section{Conformal counterexample diagnostics}
+
+A separate numerical route tested the adjacent-frequency family
+\begin{equation}\label{eq:map}
+ f_{m,c}(z)=z+\frac c{m+1}z^{m+1}+\frac c{m+2}z^{m+2},\qquad c=9/20.
+\end{equation}
+Since $\operatorname{Re}f'\ge1/10$ on the disk, integration along chords proves injectivity. The exact area is $\pi\alpha$, with
+\[
+ \alpha=1+c^2/(m+1)+c^2/(m+2).
+\]
+The positive angular Fourier differences of $|f'|^2$ are $1,m,m+1$, with radial coefficients $c^2r^{2m+1},cr^m,cr^{m+1}$ respectively; the diagonal coefficient is $1+c^2r^{2m}+c^2r^{2m+2}$. All these couplings were retained.
+
+The complete polynomial trial basis is
+\[
+ u_{ln}(r,\theta)=
+ \frac{r^{|l|}(1-r^2)P_n^{(1,|l|)}(2r^2-1)e^{il\theta}}
+ {\sqrt{4\pi(n+1)^2/(2n+|l|+2)}},\qquad |l|+2n\le P.
+\]
+It has identity energy matrix and dimension $(P+1)(P+2)/2$. Conformal push-forward replaces its mass by $M_{ij}=\int\overline{u_i}u_j|f'|^2$. The sufficient strict counterexample test at index $k$ is
+\begin{equation}\label{eq:inertiatest}
+ n_+\left(\frac{4k}{\alpha}M-I\right)\ge k.
+\end{equation}
+This construction and the particular high-rank proposed map come from the supplied counterexample synthesis, sections 12 and 14. The computations described here are new runs, not replays of its unavailable data.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & proposed $k$ & $P$ & full dimension & observed positive count\\
+\midrule
+8 & 250 & 60 & 1891 & 232\\
+24 & 2500 & 140 & 10011 & 2443\\
+24 & 2500 & 180 & 16471 & 2445\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are floating diagnostics, not validated inertias. The $P=140$ count was unchanged when the radial quadrature order was increased from 188 to 280. Increasing the trial space to $P=180$ recovered two modes, illustrating why an unfavorable conforming calculation is not a continuum exclusion.
+
+The full complex-angular assembly and its exact even/odd reflection decomposition agreed at $P=60$ and $P=140$. Dense diagonalization also agreed with sparse inertia at $P=60$. Forward and reversed symmetric orderings gave the same displayed counts. Row and column permutations agreed in each reported sparse factorization. Solve residuals and pivot ranges are recorded, but do not provide interval error bounds.
+
+The $P=270,m=48,k=10000$ run was interrupted after 120 seconds without a complete full-space count. One channel printed a count, but its factor diagnostics were not retained, and no total is inferred from it. The specified $P=400,m=72,k=22500$ run was interrupted after 480 seconds before either channel returned a count. The latter exact area is
+\[
+ \alpha=\frac{2172707}{2160800}.
+\]
+It remains an uncompleted experiment, not a successful candidate awaiting certification.
+
+\subsection{Algebraic and diagnostic checks retained}
+
+The accompanying script checks 125 small Jacobi-basis energy entries and 132 algebraically forced zero mass entries exactly with rational polynomial arithmetic. It also checks the symbolic star identity and the high-rank rational area. Floating density identities were checked on 37 initial cuts of four small physical-grid shapes, including a disconnected graph and a singleton; the largest absolute residual was about $2.2\cdot10^{-14}$. These calculations test identities, not the universal graph partition theorem or the continuum proof.
+
+A separate floating diagnostic on the disk's first three modes gave
+\[
+ \int\rho u_1^2\simeq1.5816266189,
+ \qquad E/(4\pi)\simeq1.1683541010.
+\]
+This is unfavorable to the shortcut $\int\rho\sigma\le E\tau/(4\pi)$. It was not interval-certified and is not used as a proved obstruction. In particular, failure of this stronger weighted shortcut would not by itself refute $(J+\tau)^2\le2mE\tau$.
+
+A square-density scan is also retained. Its Fourier/trigonometric quadrature diagnostics are not certificates; the square obstruction in section 6.1 is instead proved by the exact integral \eqref{eq:squareQ}.
+
+\section{Audit boundary and remaining implication}
+
+\paragraph{Proved in this note.}
+Theorem~\ref{thm:main}, its $\varepsilon^{1/3}$ and $\delta^{1/6}$ consequences, the area-sensitive inequality \eqref{eq:areaAVP}, the four-mode square obstruction, the mixed-domain obstruction, and the planar-star obstruction have written analytic proofs. No literature-priority claim is made.
+
+\paragraph{Dependencies.}
+The principal non-elementary external input is the planar padded-partition theorem \eqref{eq:padding}. The continuum passage uses the supplied exact interpolation identities, Sobolev composition, Poincare and Rellich compactness. The area step uses functional Faber--Krahn. The mean-flat corollary uses the supplied continuum averaged-variational density bound, whose argument was checked. The original multishift certificate, the Bergman--Hankel theorem, scattering, and a discrete heat-kernel estimate are not inputs to Theorem~\ref{thm:main}.
+
+\paragraph{Scope of the checks.}
+The primary graph theorem and its normalization were inspected. No Lean theorem or formal proof of the new result was produced. No floating spectrum is represented as a rigorous spectral enclosure.
+
+\paragraph{Precise remaining gap.}
+For an initial cut with $S/(mE)>1/2$ and $J/S$ outside the small-defect range, none of the estimates proved here forces $AE\ge4\pi m$. The algebraic parameters after \eqref{eq:areaAVP} demonstrate this insufficiency for the displayed inequalities. Proposition~\ref{prop:mixed} shows that one particularly natural scalar interpolation is actually false on the domain class, not merely unproved. No reduction of a putative P\'olya failure to small $J/S$ or small $\delta$ has been obtained.
+
+\paragraph{One next discriminating experiment.}
+Complete the $m=72$, $k=22500$ adjacent-frequency inertia test in \eqref{eq:map}, retaining the entire trial space. A symmetry-preserving elimination may be used only with control of the sign of every eliminated block. A strict positive subspace of dimension 22500 would justify moving to exact rational moments; another unfavorable finite-space count would still not exclude the continuum domain. This is the outstanding concrete counterexample test, not a claimed favorable result.
+
+\paragraph{Setting.}
+The recorded diagnostics used NumPy 2.3.5, SciPy 1.17.0, and SymPy 1.14.0. Agreement of model-generated arguments or numerical routines is not a proof certificate.
+
+\begin{thebibliography}{9}
+\bibitem{LOG}
+J.~R.~Lee, S.~Oveis Gharan and L.~Trevisan,
+\emph{Multi-way spectral partitioning and higher-order Cheeger inequalities},
+J. ACM \textbf{61} (2014), Article 37.
+Primary version arXiv:1111.1055v6, section 2.3, Theorem 2.5, and Lemma 3.2.
+\url{https://arxiv.org/pdf/1111.1055}.
+\bibitem{HPS}
+E.~M.~Harrell II, L.~Provenzano and J.~Stubbe,
+\emph{Complementary asymptotically sharp estimates for eigenvalue means of Laplacians},
+Int. Math. Res. Not. \textbf{2021}, 8405--8450.
+Theorem 2.1, equation (2.2).
+\url{https://arxiv.org/pdf/1806.10366}; DOI 10.1093/imrn/rnz085.
+\bibitem{packet}
+Supplied research packet:
+\texttt{START\_HERE.md};
+\texttt{01\_proof\_synthesis.tex};
+\texttt{02\_counterexample\_synthesis.tex};
+\texttt{03\_flat\_shifted\_cap.tex};
+\texttt{04\_mean\_flat\_localization.md};
+\texttt{05\_density\_localization\_bridge.md};
+\texttt{06\_planar\_disjointization.md};
+\texttt{Statement.lean}.
+The principal mathematical dependencies are file 04, section 2, and file 06, sections 3--5. The numerical trial construction is file 02, sections 12 and 14. The packet's missing companion checkers and precursor reports were not available for replay.
+\end{thebibliography}
+
+% ==== Part 2: third_attempt.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Planar P\'olya: density refinement and a combined scalar obstruction}\addcontentsline{toc}{section}{Planar P\'olya: density refinement and a combined scalar obstruction}
+\section{Target and outcome}
+For a nonempty bounded open set $\Omega\subset\RZzb^2$, let $H=-\Delta^D_\Omega$
+be the Friedrichs operator with form domain $H_0^1(\Omega)$, and let its
+positive eigenvalues be repeated according to multiplicity. The target remains
+\begin{equation}\label{p2-target}
+ |\Omega|\lambda_k\ge4\pi k\qquad(k\ge1).
+\end{equation}
+No proof of \eqref{p2-target}, and no Dirichlet-domain counterexample, is obtained
+in this continuation. The new positive result is an all-domain refinement of
+the spectral-density deficit estimate. A second all-domain result forces an
+infinite third coordinate moment and identifies a concrete defect in the
+abstract countermodels below.
+
+Two other results change the viable proof strategies. A proposed spectral
+reverse-H\"older bound is refuted exactly on a rational rectangle, at a simple
+third eigenvalue. More substantially, an explicit infinite scalar model
+satisfies the first two coordinate moment identities, positive scalar trace
+sources, the assigned area trace, the correct Weyl coefficient, and sharp
+first-order Riesz and heat bounds. After taking a scaled direct sum, its
+violating cut also satisfies every nonnegative shifted directional Fourier
+cap and all the specified joint-frame convex comparisons. This is a
+\emph{counterexample to a collection of relaxed scalar conditions}, not to
+P\'olya. It has no common-support or coherent-phase realization.
+
+The supplied mean-flat theorem already covers a universal neighbourhood of
+flat initial spectra; its corrections explicitly leave intermediate profiles
+untreated.\footnote{Supplied \texttt{04\_mean\_flat\_localization.md},
+Sections 4--5; \texttt{START\_HERE.md}, ``Current mathematical position.''}
+The results here do not turn that neighbourhood into a reduction of the full
+problem. They neither use nor improve the supplied unrestricted coefficient
+$3.006782984972953\ldots\,\pi$.
+
+\section{An all-domain local-mean density refinement}
+Choose real orthonormal first $m$ eigenfunctions, permitting an arbitrary
+partial selection at a multiple threshold $E=\lambda_m$. Set
+\begin{align*}
+ \rho&=\sum_{j\le m}u_j^2,& \phi&=\sqrt\rho,&
+ S&=\sum_{j\le m}\lambda_j,& Q&=\int_\Omega|\nabla\phi|^2,\\
+ J&=S-Q,& \tau&=mE-S,& T&=mE-Q=J+\tau.
+\end{align*}
+On $\{\rho>0\}$ put
+\[
+ r(x)=\frac{\sum_{j\le m}\lambda_j u_j(x)^2}{\rho(x)},
+ \qquad W=\int_\Omega\rho\left(r-\frac Sm\right)^2.
+\]
+Weighted expressions are defined to be zero on $\{\rho=0\}$.
+
+\begin{theorem}\label{p2-density}
+For every such bounded open set and initial cut,
+\begin{equation}\label{p2-refined}
+ \boxed{T^2+2\mathrm e\,mW\le2\mathrm e\,S\tau.}
+\end{equation}
+In particular $T^2\le2\mathrm e(1-\delta)mE\tau$, where
+$\delta=\tau/(mE)$.
+\end{theorem}
+\begin{proof}
+Sobolev composition gives $\phi\in H_0^1(\Omega)$, $\int\rho=m$, and
+$Q\le S$. For every $t>0$, Jensen's inequality for the weights $u_j(x)^2/\rho(x)$
+and Dirichlet/free heat-kernel domination give
+\begin{equation}\label{p2-jensenheat}
+ \rho(x)e^{-tr(x)}
+ \le\sum_{j\le m}e^{-t\lambda_j}u_j(x)^2
+ \le K_\Omega(t;x,x)\le\frac1{4\pi t}.
+\end{equation}
+These inequalities can first be imposed for all positive rational $t$ on a
+common full-measure set, and then extended by continuity in $t$. Since
+$0<\lambda_1\le r\le E$, pointwise optimization at $t=1/r(x)$ yields
+\begin{equation}\label{p2-localmean}
+ \rho(x)\le\frac{\mathrm e}{4\pi}r(x).
+\end{equation}
+In particular $\rho\in L^\infty$. The heat domination used here is valid for
+the Friedrichs operator on arbitrary open sets: it follows by the maximum
+principle on interior smooth exhaustions and increasing form-domain
+approximation. No boundary trace is needed.
+
+For completeness, the modulation estimate is derived directly. With measure
+$\ddZzb p/(2\pi)^2$ and $f_p=\phi e^{ip\cdot x}$,
+\[
+ E\norm{f_p}_2^2-q(f_p)=T-m|p|^2
+ \le\sum_{\lambda_j<E}(E-\lambda_j)|\langle u_j,f_p\rangle|^2.
+\]
+Integrate over $|p|^2\le T/m$ and enlarge the nonnegative right-hand integrals
+to all frequencies. Plancherel gives
+\begin{equation}\label{p2-avp}
+ \frac{T^2}{8\pi m}\le\int_\Omega\rho\sigma,
+ \qquad \sigma=\sum_{j\le m}(E-\lambda_j)u_j^2=\rho(E-r).
+\end{equation}
+The case $T=0$ is immediate. Partial threshold multiplicities cause no loss:
+every omitted or selected threshold mode has zero deficit, and every
+strictly lower mode is selected. This is the density specialization of the
+averaged-variational argument in the supplied correction and in the
+Harrell--Provenzano--Stubbe framework.\footnote{Supplied
+\texttt{04\_mean\_flat\_localization.md}, Section 2, equations (8)--(11);
+Harrell--Provenzano--Stubbe \cite{p2-HPS}, Theorem 2.1. The needed specialization
+is proved here rather than imported without its hypotheses.}
+
+Since $E-r\ge0$, \eqref{p2-localmean} implies
+\begin{align*}
+ \int\rho\sigma
+ &\le\frac{\mathrm e}{4\pi}\int\rho r(E-r)\\
+ &=\frac{\mathrm e}{4\pi}
+ \left(ES-\frac{S^2}{m}-W\right)
+ =\frac{\mathrm e}{4\pi}\left(\frac{S\tau}{m}-W\right).
+\end{align*}
+Combining this with \eqref{p2-avp} proves \eqref{p2-refined}.
+\end{proof}
+
+The local bound \eqref{p2-localmean} applies to any finite eigenfamily; the use of
+an \emph{initial} cut is essential in \eqref{p2-avp}. The refinement improves the
+supplied $2\mathrm e\,mE\tau$ right-hand side and retains the spatial variance
+$W$. It does not prove the conjectured sharpening
+\begin{equation}\label{p2-sharp2}
+ T^2\le2mE\tau.
+\end{equation}
+For a nearly homogeneous bulk, $W$ need not provide the missing factor.
+Neither \eqref{p2-refined} nor \eqref{p2-sharp2}, even if the latter were proved,
+repairs the area interpolation refuted in the first continuation.
+
+\section{A sufficient reverse-H\"older route is false}
+Cauchy--Schwarz gives $(\int\sqrt\rho)^2\le |\Omega|m$. Therefore the estimate
+\begin{equation}\label{p2-falsePR}
+ \left(\int_\Omega\sqrt\rho\right)^2\ge\frac{4\pi m^2}{\lambda_m}
+\end{equation}
+would imply P\'olya directly. This is a proposed spectral-density analogue of
+a first-eigenfunction reverse-H\"older argument, not an established result.
+
+\begin{proposition}\label{p2-rectangle}
+The inequality \eqref{p2-falsePR} is false on the rational rectangle
+$\Omega_a=(0,a)\times(0,1)$ with $a=1001/1000$, at its simple third eigenvalue.
+\end{proposition}
+\begin{proof}
+On the unit square the first three modes are $(1,1),(2,1),(1,2)$ and
+\[
+ \phi(x,y)=2\sin(\pi x)\sin(\pi y)
+ \sqrt{1+4\cos^2(\pi x)+4\cos^2(\pi y)}.
+\]
+Put
+\[
+ L=12+7\log5-\arctan(4/3).
+\]
+Substituting $s=\cos\pi x$, $t=\cos\pi y$, using evenness, and rescaling gives
+\begin{equation}\label{p2-Zexact}
+ Z:=\int_{(0,1)^2}\phi
+ =\frac2{\pi^2}\int_0^2\int_0^2\sqrt{1+s^2+t^2}\ddZzb s\ddZzb t
+ =\frac{2L}{3\pi^2}.
+\end{equation}
+Here are direct evaluations of the integral. If $J_0$ denotes the double
+integral in \eqref{p2-Zexact} and
+$K_0=\int_0^2\int_0^2(1+s^2+t^2)^{-1/2}\ddZzb s\ddZzb t$, the divergence of
+$(s,t)\sqrt{1+s^2+t^2}$ gives
+\[
+ 3J_0=12+5\log5+K_0.
+\]
+Successive one-variable integration gives
+$K_0=2\log5-\arctan(4/3)$, proving \eqref{p2-Zexact}.
+
+For $a=1001/1000$ the first three modes, in strict order, are still
+$(1,1),(2,1),(1,2)$. Comparison with $(2,2),(3,1),(1,3)$ suffices to exclude
+all remaining modes. Thus
+\[
+ E=\pi^2(a^{-2}+4),\qquad \int_{\Omega_a}\phi=\sqrt a\,Z,
+\]
+and
+\begin{equation}\label{p2-PRratio}
+ \frac{E(\int_{\Omega_a}\phi)^2}{4\pi\,3^2}
+ =\frac{(a^{-1}+4a)L^2}{81\pi^3}<\frac{199}{200}<1.
+\end{equation}
+This strict inequality has a rational series certificate. Use
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239),\qquad
+ \arctan(4/3)=\pi/4+\arctan(1/7).
+\]
+Alternating arctangent partial sums bracket each arctangent. For $z>1$,
+$u=(z-1)/(z+1)$,
+\[
+ 2\sum_{j=0}^{N-1}\frac{u^{2j+1}}{2j+1}
+ <\log z<
+ 2\sum_{j=0}^{N-1}\frac{u^{2j+1}}{2j+1}
+ +\frac{2u^{2N+1}}{(2N+1)(1-u^2)}.
+\]
+Using respectively $24,8,12$ arctangent terms and $64$ logarithm terms proves
+\eqref{p2-PRratio} by exact rational arithmetic. The complete fractions and
+checker are retained in \texttt{exact\_reverse\_holder.py/json}.
+\end{proof}
+
+The ratios are $0.9934680100188216\ldots$ for the square and
+$0.9940642893199398\ldots$ for the stated rectangle. These are decimal
+annotations of the exact certificate, not its justification. Neither domain
+violates P\'olya: the rectangle eigenvalue lattice has the usual quarter-cell
+counting bound. Taking disjoint identical copies preserves the failed ratio,
+so an error in \eqref{p2-falsePR} cannot be made uniformly negligible merely by
+letting the rank tend to infinity over arbitrary domains.
+
+\section{An infinite scalar coordinate-flow model}
+This section constructs nonphysical scalar data. Its purpose is to test the
+implication from a specified collection of moment and trace constraints to
+sharp counting. No area-trace theorem for actual domains is used: the area
+trace is imposed as a constraint of the relaxation. In particular, the
+unavailable background AFJP input is not treated as a newly checked theorem.
+
+For comparison, actual coordinate coefficients
+$z_{ij}=\int_\Omega (x+iy)u_i u_j=z_{ji}$ satisfy
+\begin{equation}\label{p2-actualmoments}
+ \sum_j(\lambda_j-\lambda_i)|z_{ij}|^2=2,
+ \qquad
+ \sum_j(\lambda_j-\lambda_i)^2|z_{ij}|^2=4\lambda_i.
+\end{equation}
+Indeed, $(H-\lambda_i)(zu_i)=-2Du_i$, $D=\partial_x+i\partial_y$,
+$\norm{Du_i}^2=\lambda_i$, and weak integration by parts gives the first
+identity. The product rule proves $zu_i\in\Dom H$ on arbitrary bounded open
+sets. These are the scalar coordinate identities in the supplied synthesis;
+the general commutator framework is discussed in \cite{p2-LP,p2-HS}.
+
+\begin{theorem}\label{p2-flowthm}
+There exist a positive nondecreasing sequence $(\lambda_i)$, symmetric
+nonnegative coefficients $a_{ij}$, and $A_*>0$ such that:
+\begin{align}
+ \sum_j(\lambda_j-\lambda_i)a_{ij}&=2,&
+ \sum_j(\lambda_j-\lambda_i)^2a_{ij}&=4\lambda_i;\label{p2-flowmom}\\
+ r_i:=\sum_j\left(\frac{\lambda_j}{\lambda_i}
+                 -\frac{\lambda_i}{\lambda_j}\right)a_{ij}&>0,&
+ \sum_i r_i&=A_*/\pi;\label{p2-flowtrace}\\
+ \frac{N_*(E)}E&\longrightarrow\frac{A_*}{4\pi},&
+ \sum_{i\le k}\lambda_i&>\frac{2\pi}{A_*}k^2.\label{p2-flowweyl}
+\end{align}
+The corresponding sharp first-order Riesz and heat bounds also hold.
+Nevertheless $A_*\lambda_6/(4\pi\cdot6)<3/4$.
+All row sums in \eqref{p2-flowmom} are finite sums.
+\end{theorem}
+
+\subsection{Levels, multiplicities, and flows}
+Use levels $l\ge1$ with multiplicities and cumulative ranks
+\[
+ n_l=4l-3,\qquad M_l=2l^2-l.
+\]
+Assign every state at level $l$ the eigenvalue $\Lambda_l$, where
+\begin{equation}\label{p2-head}
+ \Lambda_1=\frac{93}{23},\quad \Lambda_2=9,\quad
+ \Lambda_3=\frac{549}{23},\quad \Lambda_4=\frac{5347}{115},
+\end{equation}
+and for $l\ge4$ define
+\begin{equation}\label{p2-recurrence}
+ M_l\Lambda_{l+1}=3n_l\Lambda_l+M_{l-1}\Lambda_{l-1}.
+\end{equation}
+Let $b_{lh}$ be the total upward flow from level $l$ to level $h>l$:
+\begin{equation}\label{p2-flows}
+ b_{12}=\frac{30}{19},\quad b_{13}=\frac8{19},\quad
+ b_{23}=\frac{220}{19},\qquad b_{l,l+1}=2M_l\quad(l\ge3).
+\end{equation}
+All other flows vanish. For individual states $i$ at $l$ and $j$ at $h>l$,
+put
+\begin{equation}\label{p2-aweights}
+ a_{ij}=a_{ji}=\frac{b_{lh}}{n_l n_h(\Lambda_h-\Lambda_l)},
+\end{equation}
+and set all remaining entries to zero.
+
+The net level flow is $2n_l$. Its gap-weighted sum is $4n_l\Lambda_l$.
+For the first three levels this is an exact check using \eqref{p2-head}--\eqref{p2-flows}.
+For $l\ge4$ the two statements follow respectively from
+$M_l-M_{l-1}=n_l$ and \eqref{p2-recurrence}. Dividing by $n_l$ proves
+\eqref{p2-flowmom}, once monotonicity of the levels has been established below.
+
+\subsection{An exact alternating representation of the tail}
+Put
+\[
+ f_l=4l^2-6l+5,\qquad u_l=\Lambda_l/f_l\quad(l\ge3),
+ \qquad D_0=-\frac{1632}{23}.
+\]
+The polynomial $f_l$ satisfies \eqref{p2-recurrence}. Subtracting its recurrence
+multiplied by $u_l$ from that for $\Lambda_l$ proves
+\begin{equation}\label{p2-alternating}
+ u_{l+1}-u_l=
+ \frac{(-1)^{l-3}D_0}{M_l f_l f_{l+1}}\qquad(l\ge3).
+\end{equation}
+The initial value follows directly from $\Lambda_3,\Lambda_4$; the recurrence
+propagates it. Hence
+\begin{equation}\label{p2-alpha}
+ \alpha:=\lim_l u_l
+ =\frac{549}{529}
+ +D_0\sum_{l=3}^\infty\frac{(-1)^{l-3}}{M_l f_l f_{l+1}},
+ \qquad
+ |u_l-\alpha|\le\frac{|D_0|}{M_l f_l f_{l+1}}.
+\end{equation}
+The alternating terms decrease strictly in magnitude. In particular
+\[
+ 1<\frac{5347}{5175}<\alpha<\frac{549}{529}<\frac{21}{20}.
+\]
+The sharper bound used later is already supplied by the third partial value:
+\[
+ \alpha<u_5=\frac{20809}{20125}<\frac{207}{200},\qquad
+ \frac{207}{200}-u_5=\frac{163}{161000}.
+\]
+With 120 alternating terms the retained rational certificate gives
+\begin{equation}\label{p2-alphadec}
+ 1.0338451980998561<\alpha<1.0338451981005044.
+\end{equation}
+
+The levels strictly increase. For $l\ge3$, the main term in
+$\Lambda_{l+1}-\Lambda_l$ is $\alpha(8l-2)>22$ and the total error from
+\eqref{p2-alpha} is at most
+$2|D_0|/(M_lf_{l+1})<142/(15\cdot45)<1$.
+The first two gaps are positive by \eqref{p2-head}. This justifies every positive
+denominator in \eqref{p2-aweights}.
+
+\subsection{Positivity and summability of the scalar trace sources}
+Let $R_l$ denote the sum of $r_i$ over level $l$. Direct rational computation
+at the first three levels gives
+\begin{equation}\label{p2-headsources}
+ R_1=\frac{11704}{17019},\qquad
+ R_2=\frac{2280}{1891},\qquad
+ R_3=\frac{786152}{91000593},
+\end{equation}
+all positive. For $l\ge3$ put
+\[
+ F_l=2M_l(\Lambda_l^{-1}+\Lambda_{l+1}^{-1}),\qquad
+ F_l^0=2M_l(f_l^{-1}+f_{l+1}^{-1})
+      =2-\frac{30}{f_lf_{l+1}}.
+\]
+Then $R_l=F_l-F_{l-1}$ for $l\ge4$. Since $u_l,\alpha>1$, \eqref{p2-alpha} gives
+\[
+ |F_l-F_l^0/\alpha|\le\frac{4|D_0|}{f_l^2f_{l+1}},
+ \qquad
+ F_l^0-F_{l-1}^0=\frac{120n_l}{f_{l-1}f_lf_{l+1}}.
+\]
+Consequently
+\begin{equation}\label{p2-sourcebound}
+ R_l\ge
+ \frac{120n_l/\alpha-4|D_0|(f_{l-1}/f_l+f_{l+1}/f_{l-1})}
+ {f_{l-1}f_lf_{l+1}}>0\qquad(l\ge4).
+\end{equation}
+For the final strict inequality use $n_l\ge13$, $\alpha<21/20$,
+$|D_0|<71$, $f_{l-1}/f_l<1$, and $f_{l+1}/f_{l-1}<10/3$.
+The latter follows from
+$10f_{l-1}-3f_{l+1}=28l^2-146l+141>0$ for $l\ge4$.
+The numerator in \eqref{p2-sourcebound} is therefore larger than
+\[
+ \frac{800}{7}\,13-4\cdot71\cdot\frac{13}{3}
+ =\frac{5356}{21}>0.
+\]
+This proves positivity for the entire infinite tail, not just sampled rows.
+Every individual state has $r_i=R_l/n_l>0$.
+
+Telescoping and $F_l\to2/\alpha$ give
+\[
+ \sum_i r_i=\frac2\alpha.
+\]
+Set $A_*=2\pi/\alpha$. The trace constraint \eqref{p2-flowtrace} follows.
+Also $M_l\sim2l^2$, $\Lambda_l\sim4\alpha l^2$, and
+$\Lambda_{l+1}/\Lambda_l\to1$, so the full step counting function obeys
+\eqref{p2-flowweyl}'s Weyl limit.
+
+\subsection{Sharp smoothing bounds and the violating index}
+Let $S_k=\sum_{i\le k}\lambda_i$. For $l\ge3$, summing the first and second
+row identities through the complete level $l$ yields
+\begin{equation}\label{p2-shellsum}
+ S_{M_l}=\frac{M_l}{4}(\Lambda_l+\Lambda_{l+1}).
+\end{equation}
+One can also verify \eqref{p2-shellsum} at $l=3$ and propagate it by
+\eqref{p2-recurrence}. Since $(f_l+f_{l+1})/4=M_l+2$, \eqref{p2-alpha} gives
+\[
+ |S_{M_l}-\alpha(M_l^2+2M_l)|
+ \le\frac{|D_0|}{2f_{l+1}}<1.
+\]
+Thus $S_{M_l}>\alpha M_l^2$. For the first two complete levels this follows
+from $S_1=93/23$ and $S_6=1128/23$. Between consecutive complete levels,
+$S_k-\alpha k^2$ is a concave quadratic in $k$, so its endpoint lower bounds
+imply $S_k>\alpha k^2$ at every positive integer $k$.
+
+The Legendre formula for the first Riesz mean now gives
+\begin{equation}\label{p2-modelriesz}
+ \sum_i(E-\lambda_i)_+
+ =\sup_{k\ge0}(kE-S_k)
+ \le\sup_{x\ge0}(xE-\alpha x^2)
+ =\frac{E^2}{4\alpha}=\frac{A_*E^2}{8\pi}.
+\end{equation}
+Multiplying by $t^2e^{-tE}$ and integrating over $E>0$ gives
+\begin{equation}\label{p2-modelheat}
+ \sum_i e^{-t\lambda_i}\le\frac1{2\alpha t}
+ =\frac{A_*}{4\pi t}.
+\end{equation}
+For every $\gamma>1$, positive fractional integration of
+\eqref{p2-modelriesz} also gives
+$\sum_i(E-\lambda_i)_+^\gamma\le A_*E^{\gamma+1}/[4\pi(\gamma+1)]$.
+No order-zero conclusion follows.
+
+At $k=6$, $\lambda_6=9$, whereas
+\[
+ \frac{A_*\lambda_6}{4\pi\cdot6}
+ =\frac3{4\alpha}<\frac34.
+\]
+This completes the proof of Theorem~\ref{p2-flowthm}. The model is not presented
+as satisfying the supplied multishift inequalities at this value of its
+formal area. The next section changes the formal spectrum and area so that
+those additional scalar inequalities hold at a violating cut.
+
+\section{Adding every shifted cap and the convex joint-frame comparisons}
+Take the disjoint union of the abstract model of Theorem~\ref{p2-flowthm} and a
+copy with eigenvalues multiplied by $3$ and coefficients $a_{ij}$ divided by
+$3$. Entries between copies are zero. Both coordinate moment identities are
+preserved; scalar trace sources and the Weyl coefficient of the second copy
+are divided by $3$. Thus the new formal area is
+\begin{equation}\label{p2-newarea}
+ A=\frac43 A_* =\frac{8\pi}{3\alpha}.
+\end{equation}
+The sharp Riesz and heat bounds add, and the corresponding eigenvalue-sum
+bound follows by Legendre duality or by optimizing the ranks allocated to
+the two copies.
+
+Because $3\Lambda_1=279/23>9$, the first six eigenvalues are unchanged. At the
+complete cut $m=6$, $E=9$,
+\begin{equation}\label{p2-badcut}
+ \mathcal Q:=\frac{AE}{4\pi}=\frac6\alpha,
+ \qquad \frac{AE}{4\pi m}=\frac1\alpha
+ =0.967262798954\ldots<1,
+ \qquad \delta=\frac{19}{207}.
+\end{equation}
+This cut has one spectral ratio $\sigma_1=31/69$ and five ratios
+$\sigma_j=1$. The new counting cost $m/\mathcal Q=\alpha$ is strictly smaller
+than the supplied multishift cost. There is no conflict with that proved
+weaker counting theorem.
+
+\subsection{The corrected flat profile as a building block}
+Let $y\in(5/2,3)$ be the nonzero solution of $y=2\log(1+y)$ and put
+\[
+ b=\frac y2,\qquad f_0(q)=\frac{\one_{[0,\sqrt y]}(q)}{1+q^2}.
+\]
+Then
+\begin{equation}\label{p2-baseint}
+ \int_0^\infty2qf_0(q)\ddZzb q
+ =\int_0^\infty2q^3f_0(q)\ddZzb q=b.
+\end{equation}
+This is the supplied \emph{joint-frame} flat witness, not the different
+optimizer of the original shifted-cap-only problem.\footnote{Supplied
+\texttt{03\_flat\_shifted\_cap.tex}, Sections 3 and 5. The distinction between
+its constants $B$ and $y/2$ is preserved here. The feasibility argument needed
+for the new mixture is repeated below.}
+The bound $y>5/2$ follows from $\log(7/2)>5/4$; the positive logarithm series
+with $u=5/9$ already gives, after four terms,
+\[
+ 2\sum_{j=0}^3\frac{(5/9)^{2j+1}}{2j+1}-\frac54
+ =\frac{168565}{133923132}>0.
+\] The upper bound $y<3$
+follows from $\log2<3/4$, and uniqueness follows from strict decrease of
+$2\log(1+y)-y$ for $y>1$.
+
+The profile $f_0$ satisfies every directional shifted cap
+\begin{equation}\label{p2-basecap}
+ \frac{r^2+a^2-1}{2a^2}
+ \left[f_0(|r\omega-a\theta|)+f_0(|r\omega+a\theta|)\right]\le1
+ \quad(a\ge1,\ r\ge0,\ \omega,\theta\in S^1).
+\end{equation}
+If only one argument $q$ is active, $r\le a+q$ and the assertion follows from
+$(2a^2-1)q^2-2aq+1\ge0$, whose discriminant is $4(1-a^2)\le0$.
+If both arguments are active, set $u=r^2$, $v=a^2$, $R=1+u+v$.
+Their sum of squares is $2(u+v)\le2y$, and the largest untruncated sum is
+attained at aligned directions. The required numerator factors as
+\[
+ v(R^2-4uv)-(u+v-1)R
+ =(v+1-u)\bigl(v^2+1-(v-1)u\bigr)\ge0.
+\]
+The first factor is at least $3-y>0$; the second is at least $2$, by
+$u\le y-v$ and monotonicity in $v\ge1$. The zero-active case is immediate.
+
+\subsection{One non-flat cut satisfying all the radial caps}
+For each of the six individual states put
+\begin{equation}\label{p2-profiles}
+ t_j=\frac1{\mathcal Q b\sigma_j},\qquad
+ f_j(q)=t_j f_0(q/\sqrt{\sigma_j}).
+\end{equation}
+The total mixture weight obeys the exact strict bound
+\begin{equation}\label{p2-weight}
+ \sum_{j=1}^6t_j=\frac{112\alpha}{93b}
+ <\frac{112}{93}\frac{207/200}{5/4}
+ =\frac{3864}{3875}<1.
+\end{equation}
+It follows from \eqref{p2-baseint} that
+\[
+ \int2q f_j(q)\ddZzb q=\mathcal Q^{-1},\qquad
+ \int2q^3 f_j(q)\ddZzb q=\sigma_j\mathcal Q^{-1},\qquad
+ \sum_jf_j(q)\le1.
+\]
+For every $\tau\ge0$ and all directions, scaling \eqref{p2-basecap} by
+$\sqrt{\sigma_j}$ gives
+\begin{equation}\label{p2-mixedcaps}
+ \frac{r^2+\tau}{2}\sum_{j=1}^6
+ \frac{ f_j(|r\omega-\sqrt{\sigma_j+\tau}\theta|)
+       +f_j(|r\omega+\sqrt{\sigma_j+\tau}\theta|)}{\sigma_j+\tau}
+ \le\sum_jt_j<1.
+\end{equation}
+Thus all shifts and all directions hold with one common strict slack,
+not merely at a finite grid of sampled parameters.
+
+\subsection{One compatible finite Gram matrix and every convex statistic}
+Let $\Sigma=\operatorname{diag}(31/69,1,1,1,1,1)$. The internal coordinate
+weights of the model satisfy $a_{1j}=23/361$ for $2\le j\le6$. Choose real
+symmetric coordinate entries with those squared moduli. The coordinate
+formula $|C_{ij}|^2=(\lambda_i-\lambda_j)^2a_{ij}/(4E)$ then gives the real
+skew-symmetric star matrix
+\[
+ C_{1j}=-1/\sqrt{23},\qquad C_{j1}=1/\sqrt{23}\quad(2\le j\le6),
+\]
+with all other entries zero. These signs are consistent with the skew
+transpose relation from the coordinate product rule. For $a>0$ define
+\begin{equation}\label{p2-gram}
+ G_a=\begin{pmatrix}I&\sqrt a\,C\\ \sqrt a\,C^*&a\Sigma\end{pmatrix}.
+\end{equation}
+This is positive definite: the Schur complement at $a=1$ is
+$\Sigma-C^*C$, with eigenvalues $16/69$, $18/23$, and $1$ four times;
+other $a>0$ follow by congruence. Also
+$\norm C_{\mathrm{HS}}^2=10/23<6\delta=38/69$.
+
+\begin{proposition}\label{p2-convex}
+For every $a>0$ and every finite convex $h:\RZzb\to\RZzb$ with $h(0)=0$, the
+same profiles \eqref{p2-profiles} and the same Gram family \eqref{p2-gram} satisfy
+\begin{equation}\label{p2-allconvex}
+ \mathcal Q\int_0^\infty
+ h\left((1+ax)\sum_{j=1}^6f_j(\sqrt x)\right)\ddZzb x
+ \le\TrZzb h(G_a).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $0\le x\le\sigma_jy$, put $\theta_j=(1+x/\sigma_j)^{-1}$. Then
+\[
+ \frac{1+ax}{1+x/\sigma_j}
+ =\theta_j+(1-\theta_j)a\sigma_j.
+\]
+At each $x$, the active weights $t_j$ sum to at most one. Apply convexity
+first to these weights, filling the missing weight with the value zero, and
+then to the displayed chord. Since
+\[
+ \int_0^{\sigma_jy}\theta_j\ddZzb x
+ =\int_0^{\sigma_jy}(1-\theta_j)\ddZzb x=\sigma_j b,
+ \qquad \mathcal Q t_j\sigma_j b=1,
+\]
+the left side of \eqref{p2-allconvex} is at most
+$6h(1)+\sum_jh(a\sigma_j)=\TrZzb h(\operatorname{diag}(I,a\Sigma))$.
+This is at most $\TrZzb h(G_a)$ by scalar spectral Jensen applied to an
+orthonormal eigenbasis of the two diagonal blocks. Equivalently, this is
+convex trace monotonicity under block pinching; operator convexity of $h$ is
+not required.
+\end{proof}
+
+The construction therefore joins global scalar sum rules and sharp positive
+smoothing bounds with all the listed one-cut shifted and convex-frame tests.
+It does \emph{not} specify Fourier profiles simultaneously for every cut,
+coherent Fourier phases realizing these profiles and the coordinate matrix,
+a bounded normal coordinate operator, or a common bounded spatial support.
+In particular it is not a counterexample to a theorem that adds any of those
+missing requirements. The next section proves a specific requirement that
+this model fails.
+
+\section{An unavoidable infinite coordinate tail}
+\begin{theorem}\label{p2-thirdmoment}
+Let $\Omega\subset\RZzb^2$ be nonempty, bounded and open, and let $(u_j)$ be a
+real orthonormal Dirichlet eigenbasis. For every $i$,
+\begin{equation}\label{p2-infinite}
+ \boxed{
+ \sum_j\lambda_j(\lambda_j-\lambda_i)^2
+ \left|\int_\Omega(x+iy)u_i u_j\right|^2=+\infty.
+ }
+\end{equation}
+In particular $\sum_j\lambda_j^3|z_{ij}|^2=+\infty$, and $zu_i$ cannot be a
+finite linear combination of Dirichlet eigenfunctions.
+\end{theorem}
+\begin{proof}
+The form product rule gives $zu_i\in\Dom H$ and
+$(H-\lambda_i)(zu_i)=-2Du_i$. If the sum in \eqref{p2-infinite} were finite,
+spectral expansion would imply
+\[
+ Du_i\in\Dom H^{1/2}=H_0^1(\Omega).
+\]
+Since $u_i$ is real, both $\partial_xu_i$ and $\partial_yu_i$ would belong to
+$H_0^1(\Omega)$. Let $\widetilde u_i$ be the zero extension. Zero extension
+of $u_i$ and of both its first derivatives then commutes with weak
+differentiation, so $\widetilde u_i\in H^2(\RZzb^2)$ and
+\[
+ -\Delta\widetilde u_i=\lambda_i\widetilde u_i\quad\hbox{on }\RZzb^2.
+\]
+Taking Fourier transforms gives
+$(|\xi|^2-\lambda_i)\widehat{\widetilde u_i}=0$. An $L^2$ function supported
+on a circle is zero. This contradicts $\norm{u_i}_2=1$.
+For large $j$, $\lambda_j(\lambda_j-\lambda_i)^2$ is comparable to
+$\lambda_j^3$, proving the final assertion. No boundary regularity or
+boundary unique continuation is used.
+\end{proof}
+
+Every row of the model in Sections 4--5 has finite support, so
+Theorem~\ref{p2-thirdmoment} excludes it from the Dirichlet class regardless of
+how the phases of its coordinate entries are chosen. Independently, the
+compact radial supports in \eqref{p2-profiles} could not be the exact Fourier
+profiles of nonzero functions with bounded spatial support. These are
+precise incompatibilities, not just an absence of a proposed realization.
+
+The divergence in \eqref{p2-infinite} is not yet a useful numerical tail budget.
+For example, with $\lambda_j=j$ and $a_j=\varepsilon j^{-4}$,
+\[
+ \sum_j\lambda_j a_j=\varepsilon\sum_jj^{-3},\qquad
+ \sum_j\lambda_j^2a_j=\varepsilon\sum_jj^{-2},\qquad
+ \sum_j\lambda_j^3a_j=+\infty.
+\]
+The first two tail moments can therefore be arbitrarily small while the
+third diverges. This example is a statement about one scalar tail only;
+it is not a repair preserving all the global identities of the preceding
+countermodel. A rank-uniform quantitative estimate is still needed.
+
+\section{Completed computations and their limits}
+All proof assertions involving rounded constants above have independent exact
+rational versions in the retained scripts. The continuum arguments themselves
+are mathematical proofs, not numerical certificates or Lean formalizations.
+
+\subsection{Exact checks}
+The files \texttt{exact\_reverse\_holder.py/json} retain the rational
+logarithm/arctangent certificate and the ordering of the rectangle's first
+modes. The files \texttt{exact\_infinite\_flow.py/json} check the head equations,
+24 levels of rational moment identities, the alternating representation,
+120-term rational bounds on $\alpha$, and the positive tail margin
+$5356/21$. Finite row checks do not replace the infinite proof in Section 4.
+The files \texttt{check\_combined\_model.py/json} verify the scaled-copy cut,
+$\alpha<207/200$, $b>5/4$, the coefficient bound $3864/3875$, and the Schur
+complement used in Section 5. The proofs of every shift and every convex
+comparison are analytic, not sampled.
+
+\subsection{Continuum and killed-grid diagnostics}
+Gauss--Legendre integration was applied to 80 initial cuts on each of five
+rectangles, of aspect ratios $1,1.001,2,5,10$. All 400 continuum records are
+retained in \texttt{check\_refined\_density.json}. The largest tested value of
+\[
+ \frac{T^2+2\mathrm e\,mW}{2\mathrm e\,S\tau}
+\]
+was $0.6435877804249404$, at rank 80 on the square. Increasing the quadrature
+order from 256 to 512 changed it to $0.6435877804249371$.
+Rank-one zero-deficit records are not assigned a quotient. The maximum
+sampled mass error was about $2.56\cdot10^{-13}$.
+
+Twenty killed-grid runs used meshes $60$ and $100$ on ten shapes (square,
+L, ring, dumbbell, cross, comb, perforated square, triangle, rooms, star),
+with 80 initial cuts each. The largest sampled $T^2/(mE\tau)$ was
+$1.841581321165579$. A second set evaluated the failed reverse-H\"older
+functional and led to the exact rectangle calculation. Grid energies and
+grid masses are not conforming continuum eigenvalue certificates.
+
+\subsection{Periodic tests and a corrected mass error}
+Eight exploratory Bloch-grid runs used a $28\times28$ cell, a shifted
+$6\times6$ phase grid, 32 retained eigenvalues per phase and 180 energies.
+Shapes included disk and square holes, cross channels, and a room network.
+The maximum sampled density quotient was $1.9648085377185358$.
+Some raw normalized counts exceeded one. Those values used the grid vertex
+area and lumped mass, so they were not continuum counterexample evidence.
+
+A conforming check used piecewise affine functions on the full periodic
+square triangulation, with the domain equal to the union of the closed
+nodal stars of active vertices. The exact consistent mass has diagonal
+$h^2/2$ and six off-diagonal neighbours of weight $h^2/12$.
+An initial implementation used the incorrect diagonal $2h^2/3$ and produced
+false positive counts. That run is explicitly invalidated and retained only
+as \texttt{INVALID\_periodic\_mass\_2over3.json}. After correction, the local
+triangle rule and constant-function mass were checked before rerunning.
+
+The corrected largest sampled normalized counts
+$4\pi\overline N(E)/(A_{\rm cell}E)$ were:
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Grid & Hole & Exact cell area & Largest sampled ratio\\\midrule
+$28$ & disk radius $0.1$ & $1542/1568$ & $0.9414930423$\\
+$42$ & disk radius $0.1$ & $3442/3528$ & $0.9490981784$\\
+$28$ & square half-width $0.4$ & $600/1568$ & $0.6887930999$\\
+$42$ & square half-width $0.4$ & $1480/3528$ & $0.7615373873$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact numerators count retained triangles; these are the areas of the
+nodal-star domains, not idealized circular or square-hole areas. The largest
+relative eigenpair residual was below $7\cdot10^{-10}$. Finite phase sampling,
+floating diagonalization, and periodic boundary conditions remain: no
+bounded-domain counterexample certificate or continuum exclusion follows.
+
+\subsection{Scalar searches}
+Finite linear-programming flow tests preceded the infinite construction.
+Some trials were infeasible, some unresolved at their time limits, and some
+finite relaxations had favourable objective values. None is used as a proof.
+The exact construction in Sections 4--5 replaces that evidence. The source
+and saved records distinguish completed runs from interrupted ones. The
+large conformal inertia test proposed in the original packet was not
+completed in this continuation.
+
+\section{Precise endpoint and dependencies}
+The strongest new inequality valid on the full domain class is
+Theorem~\ref{p2-density}. Theorem~\ref{p2-thirdmoment} supplies an additional exact
+common-support constraint. Neither increases the supplied unrestricted
+coefficient to $4\pi$, and the sharp constant $2$ in \eqref{p2-sharp2} remains
+unproved here. No numerical computation above certifies a violation of
+\eqref{p2-target}.
+
+The combined scalar obstruction is stronger than separately observing a flat
+Fourier countermodel or a positive-smoothing countermodel. At one non-flat
+violating cut, one construction satisfies all the explicitly listed scalar
+conditions, including a single coordinate-derived positive Gram family.
+It therefore invalidates a closure using only those conditions at that cut.
+It does not rule out a full-spectrum, phase-sensitive, or spatial argument.
+
+The immediate missing step is \emph{quantitative}: the forced high-frequency
+coordinate tail and common spatial support must pay a definite amount of
+the unsmoothed counting deficit. Infinite third-moment divergence and positive
+trace sources do not by themselves provide that amount. A concrete next test
+is whether the two-copy model can be perturbed to have divergent third moments
+in every row while preserving the two exact lower moments, positive summable
+trace sources, and its strict one-cut frame feasibility. An exact such
+perturbation would exclude qualitative tail divergence as a closure mechanism;
+a quantitative obstruction to it would identify a genuinely new constraint.
+This test is not claimed completed and is not substituted for a P\'olya proof.
+
+The analytic inputs used here are Sobolev composition and zero extension,
+the spectral theorem, Dirichlet heat domination, Plancherel, and elementary
+convexity. The new results do not invoke the external planar partition theorem,
+the unprovided AFJP background argument, scattering input, or a replay of the
+multishift certificate. The relevant supplied corrections and the full proofs
+used from them were read before these applications. Bibliographic web checks
+confirmed the primary sources below; no claim of exhaustive literature
+priority is made. 
+
+\begin{thebibliography}{9}
+\bibitem{p2-packet}
+Supplied research packet: \texttt{START\_HERE.md};
+\texttt{01\_proof\_synthesis.tex}; \texttt{02\_counterexample\_synthesis.tex};
+\texttt{03\_flat\_shifted\_cap.tex};
+\texttt{04\_mean\_flat\_localization.md};
+\texttt{05\_density\_localization\_bridge.md};
+\texttt{06\_planar\_disjointization.md}; \texttt{Statement.lean}.
+Specific inputs: file 03, the joint-frame flat witness and convex chord
+argument; file 04, Section 2's continuum density argument; file 01, the
+coordinate product rule and scalar moment identities. Earlier historical
+status statements in files 05--06 are superseded by file 04.
+\bibitem{p2-prior}
+Previous continuation reports in this series:
+\texttt{research\_note.tex} and \texttt{continuation.tex}.
+Their global area interpolation counterexamples and the exact modulation
+remainder motivate the present changes. Their localization theorems are not
+inputs to the proofs in this note.
+\bibitem{p2-HPS}
+E. M. Harrell II, L. Provenzano and J. Stubbe,
+\emph{Complementary asymptotically sharp estimates for eigenvalue means of
+Laplacians}, IMRN \textbf{2021} (11), 8405--8450.
+Theorem 2.1 and its averaged-variational proof.
+\url{https://arxiv.org/abs/1806.10366}.
+\bibitem{p2-LP}
+M. Levitin and L. Parnovski,
+\emph{Commutators, spectral trace identities, and universal estimates for
+eigenvalues}, J. Funct. Anal. \textbf{192} (2002), 425--445.
+\url{https://arxiv.org/abs/math/0102144}.
+General commutator context; the identities needed here are derived above.
+\bibitem{p2-HS}
+E. M. Harrell II and J. Stubbe,
+\emph{Trace identities for commutators, with applications to the distribution
+of eigenvalues}, Trans. Amer. Math. Soc. \textbf{363} (2011), 6385--6405.
+\url{https://arxiv.org/abs/0903.0563}.
+No periodic specialization from this paper is imported into the domain claim.
+\bibitem{p2-FL}
+R. L. Frank and S. Larson,
+\emph{Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz
+domains}, Invent. Math. \textbf{241} (2025), 999--1079.
+\url{https://doi.org/10.1007/s00222-025-01352-x}.
+Context only: positive-order Riesz asymptotics are not an unsmoothed
+all-domain estimate at order zero. No theorem from this paper is needed above.
+\end{thebibliography}
+
+% ==== Part 3: continuation.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Spatial spectral variance and band localization}\addcontentsline{toc}{section}{Spatial spectral variance and band localization}
+\section{Scope and status}
+
+The target is the full planar Dirichlet P\'olya inequality
+\[
+ |\Omega|\lambda_k(\Omega)\ge4\pi k
+\]
+for every nonempty bounded open $\Omega\subset\R^2$ and every $k\ge1$, with the Friedrichs form domain $H_0^1(\Omega)$ and eigenvalues counted with multiplicity. This continuation does not prove that inequality or construct a counterexample to it.
+
+The positive results are an exact spatial spectral-variance identity, a quantitative two-band localization theorem with explicit constants, a low-mode leakage bound, and a planar boundary-rigidity theorem. The first three are proved directly in the continuum, without a graph partition theorem. Their proofs do not depend on dimension two. The boundary-rigidity theorem below is stated for smooth connected planar domains. An expanding-square construction proves that small inter-band mixing energy does not imply small spatial overlap. A separate exact square calculation refutes an attempted shortcut to a sharper density estimate.
+
+The earlier area--density-defect estimate and its $O(\delta^{1/6})$ mean-flat consequence are not new results of this continuation. Nor is the supplied unrestricted coefficient improved here. The supplied correction proves a mean-flat neighbourhood but explicitly leaves intermediate profiles untreated.\footnote{Supplied \texttt{04\_mean\_flat\_localization.md}, Theorems 2--3 and section 5; \texttt{START\_HERE.md}, sections ``Current mathematical position'' and ``Obstacles a new argument must respect.'' The previous generated \texttt{research\_note.tex}, Theorem 1.1 and its consequences, contains the earlier area--density-defect estimate. See the source inventory at the end.} Throughout, ``proved here'' describes the complete arguments in this note, not a claim of literature priority or formal verification.
+
+For an initial cut, including an arbitrary partial selection at a threshold multiplicity, use
+\begin{equation}\label{p3-eq:initial}
+ E=\lambda_m,\quad S=\sum_{j\le m}\lambda_j,\quad
+ \rho=\sum_{j\le m}u_j^2,\quad \phi=\sqrt\rho,\quad
+ Q=\int|\nabla\phi|^2,\quad J=S-Q,\quad \tau=mE-S.
+\end{equation}
+The supplied continuum theorem is
+\begin{equation}\label{p3-eq:supplied}
+ (J+\tau)^2\le2\mathrm e\,mE\tau.
+\end{equation}
+It is used as background, not as an unproved premise of the new identities.
+
+\section{A spatial spectral-variance identity}
+
+Let $u_1,\ldots,u_m$ be any finite real orthonormal family of Dirichlet eigenfunctions on a bounded open set. In this section the family need not be an initial cut. Relabel its eigenvalues as $\lambda'_j\in[a,E]$, where $0<a\le E$, and put
+\[
+ U=(u_1,\ldots,u_m),\quad \rho=|U|^2,\quad\phi=\sqrt\rho,
+ \quad F=U/\phi\quad(\rho>0),\quad
+ \Lambda=\diag(\lambda'_1,\ldots,\lambda'_m).
+\]
+Define
+\begin{align}
+ r&=F^T\Lambda F,\qquad S=\sum_j\lambda'_j,\label{p3-eq:localr}\\
+ \mathcal J&=\rho\sum_{\alpha=1}^2|\partial_\alpha F|^2
+ =\sum_j|\nabla u_j|^2-|\nabla\phi|^2,\qquad J=\int\mathcal J,\label{p3-eq:localJ}\\
+ V&=\int\rho\bigl(F^T\Lambda^2F-r^2\bigr)
+ =\sum_j(\lambda'_j)^2-\int\frac{(\sum_j\lambda'_ju_j^2)^2}{\rho}.
+ \label{p3-eq:V}
+\end{align}
+Weighted expressions are set to zero where $\rho=0$. Sobolev composition gives $\phi\in H_0^1(\Omega)$, $\norm\phi_2^2=m$, and $0\le J\le S$. Derivatives of $F$ are understood on $\{\rho>0\}$ with the displayed weights; they need not be unweighted square integrable.
+
+\begin{theorem}[Spatial variance identity]\label{p3-thm:variance}
+For every such family,
+\begin{equation}\label{p3-eq:varianceidentity}
+ \boxed{V=\int\rho\sum_{\alpha=1}^2
+ \ip{\partial_\alpha F}{(\Lambda-rI)\partial_\alpha F}.}
+\end{equation}
+Consequently,
+\begin{equation}\label{p3-eq:variancebound}
+ 0\le V\le\int(E-r)\mathcal J\le(E-a)J.
+\end{equation}
+The integrand on the right of \eqref{p3-eq:varianceidentity} is not claimed to be nonnegative pointwise.
+\end{theorem}
+
+\begin{proof}
+The map
+\[
+ z\longmapsto \frac{z^T\Lambda z}{|z|^2}z\quad(z\ne0),\qquad 0\longmapsto0,
+\]
+is globally Lipschitz: it is homogeneous of degree one and has bounded derivative on the unit sphere. Thus each $r u_j$ is an admissible $H_0^1$ test function. With $e=\sum_j\lambda'_ju_j^2=\rho r$, summing the weak eigenfunction equations tested against $r u_j$ gives
+\begin{equation}\label{p3-eq:varianceweak}
+ \int\frac{e^2}{\rho}
+ =\int r\sum_j|\nabla u_j|^2+\frac12\nabla\rho\cdot\nabla r.
+\end{equation}
+All products are integrable. For example $\phi|\nabla r|$ is bounded by a constant depending on $\Lambda$ times $|\nabla U|$. Gradients of $U$ vanish almost everywhere on its zero set.
+
+Since $u_j=\phi F_j$ and $\sum_jF_j\nabla F_j=0$,
+\[
+ \sum_j|\nabla u_j|^2=|\nabla\phi|^2+
+ \rho\sum_j|\nabla F_j|^2.
+\]
+The weighted expansion is
+\[
+ \sum_j\lambda'_j|\nabla u_j|^2
+ =r|\nabla\phi|^2+\phi\nabla\phi\cdot\nabla r+
+ \rho\sum_j\lambda'_j|\nabla F_j|^2.
+\]
+Its integral is $\sum_j(\lambda'_j)^2$. Subtract \eqref{p3-eq:varianceweak}. The mixed terms cancel because $\frac12\nabla\rho=\phi\nabla\phi$, proving \eqref{p3-eq:varianceidentity}. Pointwise variance gives $V\ge0$; $\Lambda-rI\preceq(E-r)I$ proves the upper bounds.
+\end{proof}
+
+The identity separates spectral variation from variation of local mean energy:
+\begin{equation}\label{p3-eq:totalvariance}
+ \sum_j\left(\lambda'_j-\frac Sm\right)^2
+ =V+\int\rho\left(r-\frac Sm\right)^2.
+\end{equation}
+Thus a small $J$ prevents a widely separated spectrum from being mixed at most spatial points; it does not force the spectrum itself to be flat.
+
+For two groups of eigenfunctions with densities $\rho_1,\rho_2$ and $\rho=\rho_1+\rho_2$, define their overlap
+\begin{equation}\label{p3-eq:O}
+ O=\int\frac{\rho_1\rho_2}{\rho}.
+\end{equation}
+If every eigenvalue in the second group exceeds every eigenvalue in the first by at least $g>0$, then
+\begin{equation}\label{p3-eq:gapoverlap}
+ \boxed{g^2 O\le V\le(E-a)J.}
+\end{equation}
+Indeed,
+\[
+ V=\int\frac1\rho\sum_{i<j}(\lambda'_i-\lambda'_j)^2u_i^2u_j^2,
+\]
+and retaining the cross-group pairs proves the claim. All selected modes and their multiplicities are retained in this identity.
+
+\section{Two-band spatial localization with full subspace control}
+
+Let the two groups have sizes $m_s\ge1$, eigenvalues in intervals $[a_s,b_s]\subset(0,E]$, and widths $w_s=b_s-a_s$, for $s=1,2$. They may be adjacent bands; a positive gap is not required in this section. Put $m=m_1+m_2$, $\phi_s=\sqrt{\rho_s}$, and define
+\begin{equation}\label{p3-eq:mix}
+ J_{\rm mix}=\int|\nabla\phi_1|^2+\int|\nabla\phi_2|^2-\int|\nabla\phi|^2.
+\end{equation}
+One has $0\le J_{\rm mix}\le J$. The difference $J-J_{\rm mix}$ is the sum of the nonnegative within-band defects.
+
+\begin{theorem}[Two-band extraction]\label{p3-thm:extraction}
+For every $0<\eta<1$ and every $\alpha>0$, there are subspaces
+$\mathcal V_s\subset H_0^1(\Omega)$ whose functions vanish outside
+\[
+ D_1=\{\rho_1>\rho_2\},\qquad D_2=\{\rho_2>\rho_1\},
+\]
+respectively, such that, with $q_s=\dim\mathcal V_s$,
+\begin{equation}\label{p3-eq:rank}
+ \boxed{q_1+q_2\ge m-\frac{5O}{\eta}
+                     -\frac{64J_{\rm mix}}{27\alpha},}
+\end{equation}
+and every nonzero $v\in\mathcal V_s$ satisfies
+\begin{equation}\label{p3-eq:rayleigh}
+ \boxed{\frac{\int|\nabla v|^2}{\int|v|^2}
+ \le b_s+\frac{\alpha+w_s\eta^2/4}{1-\eta}.}
+\end{equation}
+The integer dimensions automatically satisfy the ceiling of the real lower bound in \eqref{p3-eq:rank}; a negative lower bound is vacuous. No boundary regularity, spectral gap, or simplicity hypothesis is imposed.
+\end{theorem}
+
+\subsection{Cutoffs, mass loss, and mixing cost}
+On $\{\rho>0\}$ set $p=\rho_1/\rho$ and
+\[
+ \chi_1=(2p-1)_+,\qquad\chi_2=(1-2p)_+.
+\]
+Then $\chi_1\chi_2=0$ and
+\begin{equation}\label{p3-eq:mixidentity}
+ J_{\rm mix}=\frac14\int\rho\frac{|\nabla p|^2}{p(1-p)}.
+\end{equation}
+At $p=0,1$ the formula is interpreted through the nonnegative energy difference, or by regularization. The identity follows by expanding $\phi_1=\phi\sqrt p$ and $\phi_2=\phi\sqrt{1-p}$; the mixed terms cancel.
+
+For a coefficient vector $c$ in band $s$, the function
+$\chi_s\sum_{j\in s}c_ju_j$ belongs to $H_0^1(\Omega)$. The corresponding map of $U$ is homogeneous of degree one, Lipschitz on the unit sphere, and zero at the origin. This also justifies the products $\chi_s^2u_j$ used in the weak eigenfunction equations below. The eigenfunctions are smooth in the interior, so $D_s$ is open. The usual quasi-continuous characterization of $H_0^1(D_s)$ shows, more precisely, that these localized functions lie in $H_0^1(D_s)$: their zero extensions vanish quasi-everywhere off $\Omega$, and their continuous interior representatives vanish on $\Omega\setminus D_s$. This use of the characterization introduces no regularity condition on $D_s$.
+
+The total lost mass is
+\[
+ L_s=\sum_{j\in s}\bigl(1-\norm{\chi_su_j}_2^2\bigr).
+\]
+On $p\ge1/2$, the combined lost density equals
+\[
+ \rho\{1-p(2p-1)^2\}=\rho(1-p)(1+4p^2)
+ \le5\rho p(1-p),
+\]
+because $5p-1-4p^2=(1-p)(4p-1)\ge0$. The other half is symmetric. Hence
+\begin{equation}\label{p3-eq:massbound}
+ L_1+L_2\le5O.
+\end{equation}
+
+The cutoff energy matrices
+\[
+ R_s=\left(\int u_i u_j|\nabla\chi_s|^2\right)_{i,j\in s}
+\]
+are positive semidefinite. On $p\ge1/2$, their combined trace density is
+$4\rho p|\nabla p|^2$. Its ratio to the density in \eqref{p3-eq:mixidentity} is
+$16p^2(1-p)\le64/27$. By symmetry,
+\begin{equation}\label{p3-eq:costbound}
+ \Tr R_1+\Tr R_2\le\frac{64}{27}J_{\rm mix}.
+\end{equation}
+
+\subsection{The noncommuting mass matrix}
+Let $G_s=(\ip{\chi_su_i}{\chi_su_j})_{i,j\in s}$ and $D_s^{\rm mat}=I-G_s$; to avoid confusing this matrix with the open set $D_s$, write $D=D_s^{\rm mat}$ temporarily. Then $0\preceq G_s\preceq I$, $\Tr D=L_s$. The exact stiffness matrix is
+\begin{equation}\label{p3-eq:stiffness}
+ K_s=\tfrac12(\Lambda_sG_s+G_s\Lambda_s)+R_s.
+\end{equation}
+To verify it, test the equations for $u_i,u_j$ against $\chi_s^2u_j,\chi_s^2u_i$, add and divide by two. The remaining product-rule term is exactly $R_s$.
+
+It is incorrect to conclude from $\Lambda_s\preceq b_sI$ that
+$\tfrac12(\Lambda_sG_s+G_s\Lambda_s)\preceq b_sG_s$. For example,
+\[
+ \Lambda=\begin{pmatrix}1&0\\0&2\end{pmatrix},\qquad
+ G=\begin{pmatrix}1/2&2/5\\2/5&1/2\end{pmatrix}
+\]
+has $0\prec G\prec I$, but the determinant of
+$2G-\tfrac12(\Lambda G+G\Lambda)$ is $-1/25$.
+
+There is, however, an exact quadratic repair. Put $A_s=b_sI-\Lambda_s$, so $0\preceq A_s\preceq w_sI$. Direct noncommutative expansion gives
+\begin{align}
+ \tfrac12(\Lambda_sG_s+G_s\Lambda_s)
+ &=b_sG_s+\tfrac14DA_sD
+       -(I-D/2)A_s(I-D/2),\label{p3-eq:completion}\\
+ K_s&\preceq b_sG_s+\tfrac{w_s}{4}D^2+R_s.\label{p3-eq:repair}
+\end{align}
+The error is quadratic in the mass defect, rather than a falsely omitted commutator.
+
+Retain the intersection of the spectral subspace of $D$ for eigenvalues at most $\eta$ with that of $R_s$ for eigenvalues at most $\alpha$. Its codimension is at most
+\[
+ \frac{L_s}{\eta}+\frac{\Tr R_s}{\alpha}.
+\]
+On this intersection, $c^TG_sc\ge(1-\eta)|c|^2$, $c^TD^2c\le\eta^2|c|^2$, and $c^TR_sc\le\alpha|c|^2$. Neither matrix is assumed to preserve the intersection. These are quadratic-form bounds, which suffice. Equation \eqref{p3-eq:repair} proves \eqref{p3-eq:rayleigh}. The positive mass bound makes localization injective on the retained coefficient space. Summing codimension losses and using \eqref{p3-eq:massbound}--\eqref{p3-eq:costbound} proves \eqref{p3-eq:rank}.
+
+\begin{corollary}\label{p3-cor:epsilon}
+If
+\[
+ 0<\epsilon=\frac{5O+(64/27)J_{\rm mix}/E}{m}<1,
+\]
+there are disjointly supported band subspaces of total dimension at least
+$(1-\sqrt\epsilon)m$, and their sum has Rayleigh quotient at most
+\[
+ E\frac{1+\epsilon/4}{1-\sqrt\epsilon}.
+\]
+\end{corollary}
+\begin{proof}
+Take $\eta=\sqrt\epsilon$, $\alpha=E\sqrt\epsilon$, and $w_s\le E$. Functions in the two subspaces have disjoint supports, so both mass and energy add. If $\epsilon=0$, the original band densities are disjoint and no cutoff is needed.
+\end{proof}
+
+The theorem supplies spatially disjoint \emph{subspaces}, not only individual trial functions. It does not supply many disjoint ground-state-like functions inside each band. A high spectral shell is not automatically an initial spectral cut of its new support domain; the next section quantifies that issue.
+
+\section{Low-mode leakage into a localization domain}
+
+\begin{lemma}[Leakage count]\label{p3-lem:leakage}
+Let $P_c$ be a finite-rank orthogonal projection containing every Dirichlet eigenspace of $\Omega$ below $c>0$, containing no eigenspace above $c$, and possibly selecting only part of the eigenspace at $c$. Let $\rho_c$ be its diagonal density. For every open $D\subset\Omega$ and every $0\le b<c$,
+\begin{equation}\label{p3-eq:leakage}
+ \boxed{N_{\le,D}(b)\le\frac{c}{c-b}\int_D\rho_c.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $v_1,\ldots,v_n$ be orthonormal first eigenfunctions of $D$ through energy $b$, extended by zero to $\Omega$. Spectral expansion in $\Omega$ gives
+\[
+ b\ge q_\Omega(v_i)\ge c\norm{(I-P_c)v_i}_2^2,
+ \qquad \norm{P_cv_i}_2^2\ge1-b/c.
+\]
+If $u_j$ is an orthonormal basis of $\operatorname{ran}P_c$, Bessel's inequality in $L^2(D)$ yields
+\[
+ n(1-b/c)\le\sum_i\sum_j|\ip{u_j}{v_i}|^2
+ \le\sum_j\norm{u_j}_{L^2(D)}^2=\int_D\rho_c.
+\]
+The same argument handles partial multiplicities at $c$ because all unselected eigenvalues are at least $c$.
+\end{proof}
+
+If the low band in Theorem~\ref{p3-thm:extraction} is this entire initial cut and $D_H=\{\rho_H>\rho_c\}$, then
+\[
+ \int_{D_H}\rho_c\le2O,\qquad
+ N_{\le,D_H}(b)\le\ell:=\frac{2cO}{c-b}.
+\]
+Suppose the localized high subspace has dimension $q>\ell$ and Rayleigh quotient at most $E'$. Then $\lambda_q(D_H)\le E'$, and at least $q-\ell$ of the first $q$ eigenvalues are at least $b$. Their mean deficit at their \emph{actual} threshold is therefore at most
+\begin{equation}\label{p3-eq:localflat}
+ 1-\left(1-\frac\ell q\right)\frac b{E'}.
+\end{equation}
+If this number is within the supplied mean-flat neighbourhood $\delta_0$, that theorem implies
+\[
+ |D_H|E'\ge |D_H|\lambda_q(D_H)>4\pi q.
+\]
+This is a conditional application of the supplied result, with its external graph-theoretic dependency; the leakage lemma itself has no such dependency. It requires both $b/E'$ close to one and $\ell/q$ small. Discarding exceptional low modes without this accounting would not justify an initial-cut argument.\footnote{The supplied \texttt{04\_mean\_flat\_localization.md}, section 5, proves the existence of a universal $\delta_0>0$. Its graph input is Lee--Oveis Gharan--Trevisan, with the normalization and continuum passage in supplied files 05 and 06. No numerical value of that external constant is imported here.}
+
+\section{An actual-domain obstruction to spatial segregation}
+
+Small $J_{\rm mix}$ is insufficient to make $O$ small. This is not only a finite-matrix or relaxed-spectrum obstruction.
+
+\begin{proposition}[Overlapping bulk bands]\label{p3-prop:bulk}
+There are squares $B_R=(0,\pi R)^2$ and initial cuts at $E=1$, split into the complete bands $(0,1/4]$ and $(1/4,1]$, for which
+\begin{equation}\label{p3-eq:bulk}
+ \frac{O_R}{m_R}\longrightarrow\frac3{16},\qquad
+ \frac{J_{{\rm mix},R}}{m_RE}\longrightarrow0.
+\end{equation}
+One may take $R=2\sqrt2\,N\to\infty$. For $R\ge42$,
+\begin{equation}\label{p3-eq:bulkconstant}
+ J_{{\rm mix},R}\le714R.
+\end{equation}
+These squares satisfy P\'olya, and $|B_R|E/(4\pi m_R)\to1$ from above.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+ I_R=\{(n,l)\in\mathbb N^2:n^2+l^2\le R^2\},\qquad M_R=|I_R|.
+\]
+The physical eigenvalues are $(n^2+l^2)/R^2$, and $m_R=M_R$. With $R=2\sqrt2N$, both $1$ and $1/4$ are eigenvalues, so the bands are exact complete cuts including their threshold multiplicities.
+
+First work on the unit square with normalized modes
+$u_{nl}(x,y)=2\sin(\pi nx)\sin(\pi ly)$. For any subset $I\subset I_R$, its density has the finite Fourier expansion
+\begin{equation}\label{p3-eq:fourierdensity}
+ \rho_I=|I|-\sum_na_n\cos(2\pi nx)-\sum_lb_l\cos(2\pi ly)
+       +\sum_{(n,l)\in I}\cos(2\pi nx)\cos(2\pi ly),
+\end{equation}
+where $a_n,b_l$ are row and column counts. Orthogonality gives
+\[
+ \norm{\rho_{I_R}-M_R}_2^2
+ =\frac12\sum_na_n^2+\frac12\sum_lb_l^2+\frac14M_R
+ \le R^3+R^2/4.
+\]
+The unit cells with upper-right corners in $I_R$ lie in the quarter disk of radius $R$ and cover the quarter disk of radius $(R-\sqrt2)_+$. Thus $M_R\sim\pi R^2/4$ and $M_{R/2}/M_R\to1/4$. Hence the low and high densities, divided by $M_R$, converge in $L^2$ to $1/4$ and $3/4$, respectively. The function
+$(x,y)\mapsto xy/(x+y)$, extended by zero at $(0,0)$, has each partial derivative bounded by one on the nonnegative quadrant. Its Lipschitz continuity and $L^2\to L^1$ convergence prove
+$O_R/M_R\to3/16$. The overlap is invariant under the physical rescaling.
+
+We next prove the energy estimate, rather than infer it from a Weyl asymptotic. On
+\[
+ K_R=[7/R,1-7/R]^2
+\]
+both the low and high unit-square densities are at least $R^2/196$. For the low band use the rectangular set of indices
+$1\le n,l\le\lfloor R/3\rfloor$. For the high band use
+$\lceil R/2\rceil\le n,l\le\lfloor2R/3\rfloor$.
+These lie strictly within the requisite energy ranges. Their respective index lengths are at least $R/4$ and $R/7$ when $R\ge42$. A consecutive trigonometric sum satisfies
+\[
+ \sum_{n=A}^{A+L-1}\sin^2(\pi nx)
+ \ge L/2-\frac1{2\sin(\pi x)}.
+\]
+On $K_R$, $\sin(\pi x)\ge14/R$. Each required sum is therefore at least $R/28$, proving the density lower bound by taking the product and multiplying by four.
+
+Differentiating \eqref{p3-eq:fourierdensity} and using orthogonality gives, for either band,
+\begin{align*}
+ \int|\nabla\rho_I|^2
+ &=2\pi^2\left(\sum_n n^2a_n^2+\sum_l l^2b_l^2\right)
+   +\pi^2\sum_{(n,l)\in I}(n^2+l^2)\\
+ &\le5\pi^2R^5.
+\end{align*}
+Consequently
+\[
+ \int_{K_R}|\nabla\sqrt{\rho_I}|^2\le245\pi^2R^3.
+\]
+The complementary boundary strip has area at most $28/R$, while pointwise
+\[
+ |\nabla\sqrt{\rho_I}|^2\le\sum_{I}|\nabla u_{nl}|^2\le4\pi^2R^4.
+\]
+This contributes at most $112\pi^2R^3$. Thus each band has unit-square Fisher energy at most $357\pi^2R^3$. Scaling the square by $\pi R$ divides this energy by $\pi^2R^2$, yielding $Q_{\rm low},Q_{\rm high}\le357R$. Since $J_{\rm mix}\le Q_{\rm low}+Q_{\rm high}$, \eqref{p3-eq:bulkconstant} follows.
+
+Finally the disjoint unit cells $[n-1,n]\times[l-1,l]$ for $(n,l)\in I_R$ lie in the quarter disk of radius $R$. Their union does not exhaust its curved boundary region, so $M_R<\pi R^2/4$. Thus the P\'olya ratio is strictly greater than one and tends to one by the same Riemann sum.
+\end{proof}
+
+In particular, no universal function $\omega(t)\to0$ can satisfy
+\[
+ O/m\le\omega\bigl(J_{\rm mix}/(mE)\bigr)
+\]
+for all actual planar initial cuts. This does not exclude an estimate under the additional hypothesis $|\Omega|E<4\pi m$. It does show why an unconditional localization-only treatment of all intermediate spectral profiles cannot follow from small mixing energy. In the example, both bands genuinely occupy the same bulk region.
+
+\section{A sharper density estimate: the failed shortcut and exact remainder}
+
+The candidate strengthening tested in this continuation is
+\begin{equation}\label{p3-eq:candidate}
+ \boxed{(mE-Q)^2\le2mE(mE-S).}
+\end{equation}
+It remains unproved here. The supplied theorem has $2\mathrm e$ in place of $2$. Its averaged-variational step gives
+\begin{equation}\label{p3-eq:avp}
+ \frac{(mE-Q)^2}{8\pi m}\le\int\rho\sigma,
+ \qquad \sigma=\sum_{j\le m}(E-\lambda_j)u_j^2.
+\end{equation}
+The argument is the spectral expansion of $\phi e^{ip\cdot x}$ followed by Plancherel; the supplied proof identifies it with Harrell--Provenzano--Stubbe's averaged-variational theorem.\footnote{E.~M.~Harrell II, L.~Provenzano and J.~Stubbe, \emph{Complementary asymptotically sharp estimates for eigenvalue means of Laplacians}, IMRN 2021(11), 8405--8450, Theorem 2.1, equation (2.2). Primary manuscript: \url{https://arxiv.org/abs/1806.10366}. The precise application and its full derivation are supplied in file 04, section 2; that derivation was used here. The paper's bibliographic record was checked, not its entire proof re-audited in this continuation.}
+
+The tempting replacement
+\begin{equation}\label{p3-eq:falseoverlap}
+ \int\rho\sigma\le\frac{E\tau}{4\pi}
+\end{equation}
+is false on an exact elementary example. On the unit square, take the first three eigenfunctions $u_{11},u_{12},u_{21}$. Then
+\[
+ E=5\pi^2,\quad S=12\pi^2,\quad\tau=3\pi^2,
+ \quad\sigma=\tau u_{11}^2.
+\]
+Separated sine integrals give
+\[
+ \int\rho u_{11}^2=\frac94+\frac32+\frac32=\frac{21}4
+ >\frac{5\pi}4=\frac E{4\pi}.
+\]
+Thus \eqref{p3-eq:falseoverlap} fails for a complete threshold eigenspace, not only for a partial selection. It does not refute \eqref{p3-eq:candidate}.
+
+There is an exact expression for what the averaged-variational inequality discarded. Put $T=mE-Q$, $B=\{p:|p|^2\le T/m\}$ and
+\[
+ a_j(p)=\ip{u_j}{\phi e^{ip\cdot x}},\qquad \dd\nu(p)=\frac{\dd p}{(2\pi)^2}.
+\]
+Here $u_j$ ranges over the complete Dirichlet basis when it occurs below. Define
+\begin{align}
+ \mathcal D={}&\sum_{\lambda_j<E}(E-\lambda_j)
+                  \int_{\R^2\setminus B}|a_j(p)|^2\dd\nu(p)\notag\\
+ &+\sum_{\lambda_j>E}(\lambda_j-E)
+                  \int_B|a_j(p)|^2\dd\nu(p).\label{p3-eq:D}
+\end{align}
+Both terms are nonnegative. Spectral expansion on $B$ and Plancherel on all frequencies prove
+\begin{equation}\label{p3-eq:exactavp}
+ \boxed{\frac{T^2}{8\pi m}=\int\rho\sigma-\mathcal D.}
+\end{equation}
+The high-energy sum is justified by the form-domain spectral expansion and integration of its nonnegative terms. It is finite because $B$ is bounded and $q(\phi e^{ip\cdot x})=Q+m|p|^2$. The low-energy term is finite by the boundedness of the finite-cut density, supplied by heat domination. If $T=0$, the formulas have their measure-zero-disk interpretation.
+
+Accordingly \eqref{p3-eq:candidate} is equivalent to the precise remainder budget
+\begin{equation}\label{p3-eq:budget}
+ \boxed{\mathcal D\ge\int\rho\sigma-\frac{E\tau}{4\pi}.}
+\end{equation}
+Positivity of $\mathcal D$ is not enough. The square calculation shows that the right side can be strictly positive. This is a concrete place where common spatial support and spectral leakage, rather than a scalar heat cap, must enter.
+
+Even a proof of \eqref{p3-eq:candidate} would not by itself complete P\'olya through the quadratic area bridge attempted previously. The preceding research note proves that
+\[
+ |\Omega|\bigl[J+\sqrt{J^2+Q^2}\bigr]\ge4\pi m^2
+\]
+is false on mixed actual domains. That failure is not revoked by a sharper density estimate.
+
+\section{Distinct eigenspaces cannot have proportional densities}
+
+A different attempt was to forbid a perfectly homogeneous spatial mixture of two energy levels. Exact rigidity can be proved, without requiring that either level be the ground energy.
+
+\begin{theorem}[No proportional two-level density]\label{p3-thm:rigidity}
+Let $\Omega\subset\R^2$ be bounded, connected, with $C^\infty$ boundary. Let $U=(u_1,\ldots,u_p)$ and $W=(v_1,\ldots,v_q)$ be finite nonzero real families satisfying
+\[
+ -\Delta u_j=\mu u_j,\qquad -\Delta v_l=\nu v_l,
+ \qquad u_j,v_l\in H_0^1(\Omega),\qquad \mu\ne\nu.
+\]
+There is no constant $C>0$ such that
+\[
+ \sum_{l=1}^qv_l^2=C\sum_{j=1}^p u_j^2\quad\hbox{throughout }\Omega.
+\]
+Orthogonality within either family is unnecessary.
+\end{theorem}
+\begin{proof}
+Suppose the relation holds. A closed regular planar boundary component cannot have curvature identically zero, so it contains an open arc on which $\kappa\ne0$. At some point of this arc, a nonzero $u_j$ has nonzero normal derivative. Otherwise this eigenfunction would have zero Dirichlet and Neumann data on the arc and would vanish identically. For completeness, zero extension across the arc would then solve $(-\Delta-\mu)u=0$ distributionally in a neighbourhood; the two zero boundary traces eliminate the boundary terms. Interior analyticity and continuation into connected $\Omega$ give the contradiction.
+
+Near such a point use arc length $s$ and inward normal distance $t$, with metric
+$\dd t^2+(1-\kappa(s)t)^2\dd s^2$. Each $u_j=t a_j(s,t)$ smoothly, and $\sum_j a_j(s,0)^2>0$ on a smaller arc. Therefore
+\[
+ \phi=|U|=t\bigl(\sum_j a_j^2\bigr)^{1/2}
+\]
+is smooth and positive for $t>0$ in this patch. Set
+\[
+ F_1=U/\phi,\qquad F_2=W/(\sqrt C\phi),\qquad |F_1|=|F_2|=1.
+\]
+These maps extend smoothly to the boundary. Dotting the respective eigenfunction equations with $F_i$ gives
+\[
+ -\frac{\Delta\phi}{\phi}+g_1=\mu,\qquad
+ -\frac{\Delta\phi}{\phi}+g_2=\nu,
+ \qquad g_i=|\nabla F_i|^2.
+\]
+Hence
+\begin{equation}\label{p3-eq:constantg}
+ g_2-g_1=\nu-\mu\ne0
+\end{equation}
+throughout the patch.
+
+For any Dirichlet eigenfunction $u$, the boundary equation gives
+\[
+ u_{tt}(s,0)=\kappa(s)u_t(s,0),
+\]
+since $u(s,0)=u_s(s,0)=u_{ss}(s,0)=0$. This identity is independent of its eigenvalue. Taking the norm in $U$ shows likewise that $\phi_{tt}(s,0)=\kappa(s)\phi_t(s,0)$. Taylor expansion of each quotient therefore gives
+$(F_i)_t(s,0)=0$, and hence $(F_i)_{st}(s,0)=0$.
+
+In these coordinates,
+\[
+ g_i=|(F_i)_t|^2+(1-\kappa t)^{-2}|(F_i)_s|^2,
+ \qquad \partial_tg_i(s,0)=2\kappa(s)g_i(s,0).
+\]
+Differentiating \eqref{p3-eq:constantg} at the boundary yields
+\[
+ 0=2\kappa(s)(\nu-\mu),
+\]
+contradicting the chosen arc. This proves the theorem.
+\end{proof}
+
+For these two densities, $J_{\rm mix}=0$ would make $p$ constant on any interior open patch where both densities are positive, by \eqref{p3-eq:mixidentity}. Such a patch exists because nonzero eigenfunctions are analytic in connected $\Omega$. The resulting positive proportionality relation extends to all of $\Omega$ by analyticity. The theorem therefore implies $J_{\rm mix}>0$ for two distinct energy levels. In particular a higher eigenspace density cannot be proportional to the square of a positive ground state.
+
+No rank-uniform, geometry-uniform, or area-sensitive lower bound follows from this argument. Strict positivity is not the quantitative budget required for P\'olya. The full target also permits nonsmooth boundaries and arbitrary degenerations. The curvature argument is used only for this explicitly smooth auxiliary rigidity result.
+
+\section{Checks, dependencies, and the remaining implication}
+
+\subsection{Exact and floating checks}
+The retained file \texttt{check\_exact.py} verifies by exact symbolic arithmetic the two-by-two generic square completion, the polynomial cutoff constants $5$ and $64/27$, the sine integrals in the square counterexample, and the negative determinant in the false matrix ordering. The written matrix proof is dimension-independent; testing a two-by-two symbolic instance is not its substitute.
+
+The file \texttt{check\_spatial\_identities.py} evaluates the variance identity and the two cutoff bounds on unit-square initial cuts of ranks $2,3,4,6,10,15$, using a $420\times420$ Gauss rule. The largest absolute variance-identity residual was about $6.3\cdot10^{-8}$ at a variance of about $6.3\cdot10^4$. All tested mass and energy cutoff inequalities held. These are floating consistency checks, not rigorous error enclosures.
+
+The density search retained 155 complete angular-multiplet cuts of the disk with ranks at most 300 (last retained rank 299) and 120 cuts on each of the rectangles of aspect ratios $1,1.3,2,5,10,30$: 875 records in total. Seven rank-one records have $\tau=0$ and store a ratio placeholder of zero, rather than a defined quotient. The tested quantity on the other records was
+\[
+ \mathcal R=\frac{(mE-Q)^2}{mE\tau}.
+\]
+The largest sampled value was $1.926516609198\ldots$ on the disk at rank 248. It remained $1.926516609197\ldots$ after doubling radial quadrature from 1600 to 3200 nodes and enlarging the mode enumeration. The largest square value was $1.866148879812\ldots$ at rank 108; doubling each quadrature direction from 350 to 700 changed it by about $1.3\cdot10^{-14}$. The square rank-three value was approximately $1.305518093797$. No sampled value refuted \eqref{p3-eq:candidate}; the search neither proves it nor excludes other domains or ranks.
+
+The finite rectangle mode enumerations were checked to contain every mode below each reported cutoff. Partial threshold multiplicities are selected in the ordering retained by the scripts. The disk calculations use complete sine--cosine pairs. No interval eigenvalue enclosure, positive-definite rational trial certificate, or Lean formalization was produced. No additional high-rank conformal inertia computation was completed in this continuation.
+
+\subsection{Dependencies and scope}
+The variance identity, band extraction, and leakage count use only the weak eigenfunction equations, Sobolev composition, the standard $H_0^1$ quasi-continuity characterization where support domains are invoked, the spectral theorem, and finite-dimensional matrix inequalities. They do not import the planar graph theorem or the previous area--density theorem. The square obstruction is an explicit lattice and Fourier calculation. The smooth rigidity result additionally uses boundary elliptic regularity and boundary unique continuation, whose local zero-extension argument is given in the proof. Only the mean-flat application following \eqref{p3-eq:localflat} imports the supplied planar localization result and its published graph dependency.
+
+The exact remaining failure is quantitative, not a missing assertion that an error is positive. The extraction theorem is useful when $O/m$ and $J_{\rm mix}/(mE)$ are small. The expanding squares show that a large common bulk can have the latter small and the former bounded away from zero. No proved argument here treats that overlapping bulk with the sharp area cost while also preserving the rank lost in the separated part. In particular there is no deduction from the new identities to
+\[
+ |\Omega|E\ge4\pi m
+\]
+for every intermediate profile. The unrestricted coefficient from the supplied project and the previous mean-flat improvement are unchanged.
+
+One concrete next lemma is the remainder bound \eqref{p3-eq:budget}, with all its frequencies and higher modes retained. Its proof would establish the sharp candidate density constant $2$; a rigorous violation would terminate that proposed sharpening. It would still leave the separate area-sensitive mixed-profile problem, because the previously refuted quadratic area bridge cannot be reused.
+
+\paragraph{Audit record.}
+The accompanying source, diagnostic scripts, and JSON records distinguish analytic proofs, exact symbolic checks, and floating computations. No claim of literature priority, contemporary best-known status, or formal proof of P\'olya is made.
+
+\section*{Sources}
+\begingroup\small
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item Supplied \texttt{START\_HERE.md}, upload edition of 12 September 2026. Exact target, current project results, and recorded obstructions.
+\item Supplied \texttt{04\_mean\_flat\_localization.md}, mathematical text of 11 September 2026. Theorem 2 and section 2 for the continuum density estimate; Theorem 3 and section 5 for the mean-flat neighbourhood.
+\item Supplied \texttt{05\_density\_localization\_bridge.md} and \texttt{06\_planar\_disjointization.md}. Dependencies of the supplied mean-flat theorem, not inputs to the direct continuum extraction theorem proved here.
+\item Previous generated \texttt{research\_note.tex}, \emph{Density defect and planar Dirichlet P\'olya}. Earlier area--density estimate and actual-domain counterexamples to proposed global interpolations.
+\item E.~M.~Harrell II, L.~Provenzano, J.~Stubbe. \emph{Complementary asymptotically sharp estimates for eigenvalue means of Laplacians}. International Mathematics Research Notices 2021(11), 8405--8450. DOI: \href{https://doi.org/10.1093/imrn/rnz085}{10.1093/imrn/rnz085}. Primary manuscript: \url{https://arxiv.org/abs/1806.10366}. The application is independently derived in supplied file 04.
+\item J.~R.~Lee, S.~Oveis Gharan, L.~Trevisan. \emph{Multi-way spectral partitioning and higher-order Cheeger inequalities}. arXiv:1111.1055v6, 2014. Primary manuscript: \url{https://arxiv.org/abs/1111.1055}. External input to the supplied mean-flat theorem only; not a theorem reproved or newly used in the principal extraction proof here.
+\end{enumerate}
+\endgroup
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\hypertarget{density-profiles-three-successive-research-reports}{%
+\section{Density profiles: three successive research reports}\label{density-profiles-three-successive-research-reports}}
+
+Integrated on \textbf{13 September 2026} from \texttt{research\_note.tex}, \texttt{continuation.tex}, and \texttt{third\_attempt.tex} at the project root. The directory date records incorporation, not a verified date of discovery. Read the reports in that order. All three TeX sources are preserved byte for byte, including qualifications, failed arguments, citations and their accounts of computations. Their original root paths and contents are saved in local checkpoint \texttt{82d6a7f680b805da15ff9299152da02e67385ddd}.
+
+\textbf{Status:} supplied written arguments, not independently audited by this cleanup. Each report states that full planar Dirichlet Pólya remains unresolved and the recorded unrestricted coefficient is unchanged. Their named companion scripts and data were not supplied in this folder and were not found elsewhere in the project. Computational claims below are therefore source-reported, not locally replayed or certified.
+
+\hypertarget{reading-order-and-content-ownership}{%
+\subsection{Reading order and content ownership}\label{reading-order-and-content-ownership}}
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Source\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Content retained\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Scope and relation to earlier work\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+I --- Density defect and planar Dirichlet Pólya, §§1--4\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Area--density-defect estimate; padded planar partitions, zero-mass subdivision, signed density correction, ratio selection and grouping; complete grid, residual, compactness and functional Faber--Krahn passage.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+The main claim permits arbitrary finite orthonormal Dirichlet eigenfamilies on arbitrary bounded open planar sets. It uses an external planar partition theorem with an unspecified universal constant.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Report I, §5\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Area error of order \texttt{(J/S)\^{}(1/3)}, mean-flat area error \texttt{O(δ\^{}(1/6))}, a sufficient neighborhood in the external constant, and an area-sensitive averaged-variational refinement.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Here \texttt{δ=(mλ\_m−S)/(mλ\_m)} for an initial cut. The exponent concerns an area conclusion, not an improved number of individually low-energy localized functions. No numerical neighborhood size or improved unrestricted coefficient is claimed.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Report I, §§6--8\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Four-square-mode failure of linear interpolation; square-plus-disks failure of a quadratic area bridge; star-matrix obstruction to linear defect control; conformal trial construction, negative counts and interrupted runs.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+The first two obstructions are on actual domains. The star example and intermediate-profile numerical parameters are abstract diagnostics. The conformal trials use \texttt{c=9/20} and do not replace the older \texttt{c=1/2} records or complete the proposed rank-22500 test.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+II --- Spatial spectral variance and band localization, §§1--4\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Spatial variance identity, separated-band overlap estimate, extraction of full disjoint band subspaces, cutoff/mass constants, noncommuting-mass correction, and low-mode leakage accounting.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+The direct identities and extraction argument are distinct from Report I's partition theorem. The mean-flat application separately imports the supplied localization result.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Report II, §§5--8\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Expanding-square obstruction to spatial segregation; three-square-mode failure of a weighted density shortcut; exact modulation remainder and its missing budget; nonproportional eigenspace densities; reported exact/floating diagnostics.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+The eigenspace rigidity claim assumes a smooth connected planar domain. Small mixing energy alone does not imply small spatial overlap. The sharp density constant \texttt{2} and intermediate-profile area/rank control remain open.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+III --- Density refinement and a combined scalar obstruction, §§1--3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Local-mean density bound and refined initial-cut inequality \texttt{T²+2emW≤2eSτ}; rational-rectangle obstruction to a proposed reverse-Hölder bound.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+With the report's notation, \texttt{T=mE−Q}, \texttt{τ=mE−S} and \texttt{W} is the density-weighted variance of the local spectral mean. The rectangle has aspect ratio \texttt{1001/1000} and a simple third eigenvalue. The refined inequality does not supply the sharp constant \texttt{2}.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Report III, §§4--6\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Infinite scalar model with integral multiplicities, rational head and controlled tail, two coordinate moments, positive trace sources, Weyl/Riesz/heat constraints; scaled direct sum with one violating cut satisfying all listed directional caps and convex joint-frame tests; third-moment obstruction to realization.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+The caps and Gram comparisons are established in the report at the specified cut, not asserted at every cut of a common spatial realization. This is a relaxed-model obstruction, not a Dirichlet counterexample. Third-coordinate-moment divergence is already owned by Note 24; see below.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Report III, §§7--8\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact-check recipes; continuum, killed-grid, periodic and scalar-search accounts; explicit invalidation of an incorrect periodic mass diagonal; quantitative-tail next test.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+The corrected periodic counts remain unfavorable diagnostics. Their scripts, complete spectra and saved JSON are missing here; neither those reported counts nor the abstract model constitute a counterexample certificate.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The reports remain separate because later arguments depend on, qualify or change the method of earlier ones; they do not reproduce all earlier derivations. Shared setup and bibliographic context serve their independent reading and provenance roles.
+
+\hypertarget{dependencies-and-existing-owners}{%
+\subsection{Dependencies and existing owners}\label{dependencies-and-existing-owners}}
+
+The mathematical dependencies are listed below.
+
+\begin{itemize}
+\tightlist
+\item
+  The \href{2026-09-11-gap-closure.tex\#f-grid-result-md}{September 11 mean-flat report} owns the preceding density estimate and localization theorem. Its dependencies are the \href{2026-09-11-endpoint-continuation.tex\#f-mean-deficit-density-localization-md}{arbitrary-mass density bridge} and \href{2026-09-10-creative-endpoint.tex\#f-planar-disjointization-md}{planar continuum passage}. Report I records its subsequent area refinement; Reports II--III retain their different dependency scopes.
+\item
+  The \href{../all-domains/2026-09-10-shifted-cap-obstruction.tex}{flat-cap correction} and \href{../all-domains/2026-09-11-proof-synthesis.tex}{proof synthesis} supply the earlier scalar/frame constructions. Report III's integral-multiplicity infinite model and combined one-cut construction are distinct from \href{../general-routes/2026-09-08-note-15-spin-two-scalar-obstructions.tex}{Note 15's real-mass scalar ladder}, section label \texttt{sec:ladder}.
+\item
+  \href{../all-domains/2026-09-11-note-24-coordinate-tails-and-local-model-obstruction.tex}{Note 24}, §4, theorem label \texttt{thm:third}, already owns third-coordinate-moment divergence on arbitrary bounded open sets. Report III §6 independently rederives and applies that result. In project navigation this is a rederivation/application, not a new theorem or priority claim. Qualitative divergence alone does not supply a lower bound of the size needed for counting.
+\item
+  The \href{../counterexample-searches/2026-09-11-counterexample-synthesis.tex}{counterexample synthesis} retains the earlier full-count searches and the unperformed high-rank conformal criterion. Report I's smaller reported trials and Report III's periodic tests have distinct parameters and evidence limits.
+\end{itemize}
+
+External-source checks and original computational checks mentioned inside the reports retain their original attribution. No new literature search or proof audit was performed during incorporation.
+
+\hypertarget{missing-companion-evidence}{%
+\subsection{Missing companion evidence}\label{missing-companion-evidence}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Report\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Referenced material absent from this project\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+I\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Accompanying algebra, density, conformal and square-scan scripts and saved data, not individually named in the report.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+II\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+The report-specific \texttt{check\_exact.py}, \texttt{check\_spatial\_identities.py}, and the reported density-search records. Unrelated files named \texttt{check\_exact.py} elsewhere in the project are not these companions.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+III\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{exact\_reverse\_holder.py} / \texttt{.json}, \texttt{exact\_infinite\_flow.py} / \texttt{.json}, \texttt{check\_combined\_model.py} / \texttt{.json}, \texttt{check\_refined\_density.json}, \texttt{INVALID\_periodic\_mass\_2over3.json}, and unnamed grid/Bloch/scalar-search sources and data.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The textual formulas, rational-series recipes, numerical summaries and the periodic mass correction are retained in full. They do not replace the missing executable checks or raw records. In particular, the third report invalidates an initial consistent-mass diagonal \texttt{2h²/3} and gives the corrected value \texttt{h²/2}; its stated invalid-run JSON is not present. If recovered, preserve that failure evidence with the corrected run and verify the scripts against these sources before treating the computations as replayable.
+
+\hypertarget{build-and-verification}{%
+\subsection{Build and verification}\label{build-and-verification}}
+
+All three documents are standalone pdfLaTeX roots with embedded references and no local TeX, figure or bibliography-file dependencies. Use the \href{../../README.md}{project build instructions}, substituting a source path from this directory and keeping output in temporary storage.
+
+During incorporation, all three sources compiled in three passes with fresh PDFs and no unresolved references/citations, missing glyphs or overfull boxes. Reports I and III have underfull bibliography paragraphs; all builds report the expected disabled-shell-escape package warning. The temporary PDFs and build products were removed after checking. No detailed visual inspection, Lean compilation, companion computation replay or mathematical audit is claimed.
+
+The \href{../overview/failed-approaches.tex}{failed-approach register} indexes these reports as \texttt{F-DEN-01}--\texttt{F-DEN-10} and the subsequent account's additional obstructions as \texttt{F-DEN-11}--\texttt{F-DEN-12}. The general missing step remains a quantitative estimate that pays the intermediate-profile counting deficit.
+
+\textbf{Subsequent work incorporated 14 September:} the \href{../README.md}{infinite-tail account} reports an analytic completion of Report III's perturbation test with controlled eigenvalue movement, retaining both exact lower moments, positive summable sources and strict one-cut frame feasibility. The fixed-spectrum two-copy variant remains open. This is a supplied proof, not a new audit of these reports. Its finite square-plus-106-disks example simplifies Report I's area obstruction, and its scripts are new evidence rather than recovered companions of Reports I--III. The current next test is the account's full-tail polarized phase-completion problem at the doubled rank-12 cut.
+
+\end{document}

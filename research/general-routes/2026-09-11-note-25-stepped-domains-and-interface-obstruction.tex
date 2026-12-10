@@ -1,0 +1,303 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+\title{P\'olya for a Class of Stepped Domains\\
+\large A quantitative interface budget and a weak-bulge obstruction}
+\author{Working research notes}
+\date{5 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mixed-boundary rectangle counts yield the sharp Dirichlet P\'olya
+inequality for a concrete class of connected stepped polygons. A pooled
+width condition is sufficient at every energy. The proof is elementary
+and makes no claim of novelty or of covering all polygons. We also prove
+that a proposed sharp one-dimensional counting estimate fails for the
+effective potential of an arbitrarily weak local widening. The missing
+general step is a quantitative estimate for the spectral contribution of
+interfaces, retaining their longitudinal phase.
+\end{abstract}
+
+\section{A class for which the interface cost can be paid}
+
+Let $x_0<\cdots<x_J$, $\ell_j=x_j-x_{j-1}>0$, $w_j>0$, and $b_j\in\R$.
+Set
+\[
+ Q_j=[x_{j-1},x_j]\times[b_j,b_j+w_j],\qquad
+ \Omega=\operatorname{int}\bigcup_{j=1}^J Q_j.
+\]
+Assume consecutive vertical intervals overlap in positive length. This
+makes $\Omega$ a bounded connected Lipschitz polygon. Its area is
+$A=\sum_j\ell_jw_j$. The horizontal edges carry the original Dirichlet
+condition. Replacing every vertical edge, including exposed parts, by a
+Neumann condition enlarges the quadratic-form domain after separation.
+
+\begin{theorem}[Pooled width condition]\label{thm:step}
+If
+\begin{equation}\label{eq:pooled}
+ \sum_{j:w_j\geq t}\ell_j\geq3\sum_{j:w_j\geq t}w_j
+ \qquad\text{for every }t>0,
+\end{equation}
+then for every $E\geq0$,
+\[
+ N_{\leq,\Omega}(E)\leq\frac{AE}{4\pi},
+ \qquad\text{equivalently}\qquad
+ \lambda_k(\Omega)\geq\frac{4\pi k}{A}\quad(k\geq1).
+\]
+In particular the individual conditions $\ell_j\geq3w_j$ suffice.
+Condition \eqref{eq:pooled} needs checking only at the finitely many
+distinct widths.
+\end{theorem}
+
+\section{The explicit quarter-circle deficit}
+
+\begin{lemma}\label{lem:circle}
+For every real $a\geq1$,
+\begin{equation}\label{eq:circle}
+ D(a):=\frac{\pi a^2}{4}-\sum_{q=1}^{\lfloor a\rfloor}\sqrt{a^2-q^2}
+ \geq\frac a3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $f(t)=\sqrt{a^2-t^2}$, $g(t)=-f'(t)=t/\sqrt{a^2-t^2}$,
+$n=\lfloor a\rfloor$ and $\theta=a-n$. Summation by parts gives
+$D(a)=\int_0^a\{t\}g(t)\dd t$. Since $g$ is increasing, on each complete
+unit interval the integral of its product with the increasing fractional
+part is at least half its integral. On the last interval, integration by
+parts gives $\int_n^a(t-n)g(t)\dd t=\int_n^a f(t)\dd t$. Thus
+\[
+ D(a)\geq\frac{a-f(n)}2+\int_n^a f(t)\dd t.
+\]
+For $n\leq t\leq a$,
+$f(t)\geq f(n)\sqrt{(a-t)/\theta}$ when $\theta>0$, so the last integral
+is at least $2\theta f(n)/3$. If $\theta=0$, it vanishes. Since
+$f(n)\leq\sqrt{2a\theta}$ and
+\[
+ \max_{\theta\in[0,1]}\sqrt\theta(1/2-2\theta/3)_+=1/6,
+\]
+we obtain $D(a)\geq a/2-\sqrt{2a}/6\geq a/3$ for $a\geq2$.
+
+For $1\leq a\leq2$, write
+$D(a)/a=d(a)=\pi a/4-\sqrt{1-a^{-2}}$; the endpoint $a=2$ has a
+zero additional summand. On $1<a\leq5/4$,
+\[
+ d'(a)=\frac\pi4-\frac1{a^3\sqrt{1-a^{-2}}}
+ \leq\frac\pi4-\frac{64}{75}<0.
+\]
+Hence $d(a)\geq5\pi/16-3/5>27/80>1/3$ there. On $5/4\leq a\leq2$,
+the elementary inequality $\sqrt{1-a^{-2}}\leq a/2$ gives
+$d(a)\geq5(\pi-2)/16>1/3$ (use $\pi>31/10$). This covers all $a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:step}]
+The separated rectangle with Dirichlet conditions on its horizontal edges
+and Neumann conditions on its vertical edges has spectrum
+\[
+ \pi^2(p^2/\ell^2+q^2/w^2),\qquad p=0,1,\ldots,\quad q=1,2,\ldots.
+\]
+Put $a=w\sqrt E/\pi$. The count is zero for $a<1$. For $a\geq1$,
+including eigenvalues at the endpoint,
+\begin{align*}
+ N_{\rm mix}(E)
+ &=\sum_{q=1}^{\lfloor a\rfloor}
+ \left[1+\left\lfloor\frac\ell w\sqrt{a^2-q^2}\right\rfloor\right]\\
+ &\leq\frac{\ell wE}{4\pi}
+       +\frac{\sqrt E}{\pi}\left(w-\frac\ell3\right)
+\end{align*}
+by Lemma~\ref{lem:circle}. Restriction embeds $H^1_0(\Omega)$ isometrically
+for both mass and energy into the direct sum of mixed rectangle form
+domains. The min--max principle therefore gives
+$N_{\leq,\Omega}\leq\sum_jN_{{\rm mix},j}$.
+Only indices $w_j\geq\pi/\sqrt E$ are active. Condition \eqref{eq:pooled}
+makes their total correction nonpositive, and their total area is at most
+$A$. The case $E=0$ is immediate.
+\end{proof}
+
+For example a $7\times2$ room joined at its end to a $2\times1$ passage
+satisfies \eqref{eq:pooled}: above width one the condition is $7\geq6$;
+at and below width one it is $9\geq9$. The area is sixteen. This example
+illustrates the pooled improvement over individual aspect ratios. No
+non-tiling or novelty assertion is made about it.
+
+\section{Limits of this bound}
+
+The constant three is a proved sufficient threshold, not an optimal one.
+The mixed $2w\times w$ rectangle already fails its own sharp area bound:
+at $E=5\pi^2/(4w^2)$ its count is two, while its Weyl term is $5\pi/8<2$.
+More generally, at the second mixed mode of a rectangle with aspect
+$\gamma=\ell/w\geq1$, the necessary inequality is
+\[
+ 2\leq\frac\pi4(\gamma+\gamma^{-1}).
+\]
+Thus any sufficient uniform aspect threshold must be at least
+\[
+ \frac4\pi+\sqrt{\frac{16}{\pi^2}-1}=2.061363226829\ldots.
+\]
+This is a counterexample to the mixed comparison, not to Dirichlet P\'olya.
+
+An exploratory minimization of $D(a)/a$ gave values near $.3810079$
+around $a=1.272$; it is not a global or certified minimum and is not used.
+Improving the circle-deficit constant is a concrete possible sharpening
+of the sufficient threshold, but cannot remove the interface obstruction
+for arbitrary decompositions. Finer decompositions add artificial seams;
+their costs need not be paid by the physical boundary.
+
+\section{Why a sharp one-dimensional replacement fails}
+
+Take nonzero $h\in C_c^\infty(-1,1)$, $h\geq0$, and
+$w_\eps(x)=1+\eps h(x)$, $\eps>0$. On a sufficiently long finite interval
+$I$, consider the bounded smooth-sided Dirichlet strip
+$\Omega_{\eps,I}=\{(x,y):x\in I,\ 0<y<w_\eps(x)\}$; its end corners
+are harmless Lipschitz corners. For $\phi\in H^1_0(I)$ use
+\[
+ u(x,y)=\phi(x)\sqrt{\frac2{w_\eps(x)}}
+                   \sin\frac{\pi y}{w_\eps(x)}.
+\]
+Normalization of the transverse factor makes the cross term in
+$\int|\partial_xu|^2$ zero. Direct differentiation and integration give
+the exact identity
+\begin{equation}\label{eq:effective}
+ \int_{\Omega_{\eps,I}}|\nabla u|^2-\pi^2\int_{\Omega_{\eps,I}}|u|^2
+ =\int_I(|\phi'|^2+V_\eps|\phi|^2),
+\end{equation}
+where
+\begin{equation}\label{eq:potential}
+ V_\eps=\frac{\pi^2}{w_\eps^2}-\pi^2
+ +\left(\frac{\pi^2}3+\frac14\right)
+                  \left(\frac{w_\eps'}{w_\eps}\right)^2.
+\end{equation}
+For example the last constant is
+$2\int_0^1[\tfrac12\sin(\pi t)+\pi t\cos(\pi t)]^2\dd t$.
+For sufficiently small $\eps$,
+\[
+ \int_\R V_\eps=-2\pi^2\eps\int h+O(\eps^2)<0,
+ \qquad \frac1\pi\int_\R\sqrt{(-V_\eps)_+}=O(\sqrt\eps)<1.
+\]
+Choose $\phi=1$ on $[-1,1]$ and linear tapers of length $T$ to zero.
+The right side of \eqref{eq:effective} is $2/T+\int V_\eps<0$ for a
+sufficiently large finite $T$. Hence both the effective one-dimensional
+operator has a negative eigenvalue and $\lambda_1(\Omega_{\eps,I})<\pi^2$.
+In particular the proposed inequality
+\[
+ N_-(-\partial_x^2+V_\eps)
+ \leq\frac1\pi\int\sqrt{(-V_\eps)_+}
+\]
+is false, including for these geometrically generated potentials on long
+finite Dirichlet intervals. This is a proof, not numerical evidence.
+The weak-deformation mechanism has established primary literature
+\cite{BEGK}; no external theorem from that paper is required above.
+There is no contradiction to planar P\'olya: the long interval has a large
+area. The failed step discarded longitudinal quantization information.
+
+\section{The surviving interface target}
+
+Let $\Omega$ be bounded Lipschitz and let $\Omega_1,\ldots,\Omega_J$ be
+a finite Lipschitz partition with disjoint interiors and union covering
+$\Omega$ up to the interfaces and a measure-zero set. Let $E$ avoid the
+Dirichlet spectra of all pieces. Define
+$V=H^1_0(\Omega)$ and the closed subspace
+$V_0=\bigoplus_jH^1_0(\Omega_j)$, with zero extensions understood.
+The interface space is precisely the quotient $\mathcal X=V/V_0$.
+For each class $[u]\in\mathcal X$, there is a unique representative $h$
+such that $q_E(h,v)=0$ for every $v\in V_0$, where
+$q_E(u,v)=\int(\nabla u\cdot\overline{\nabla v}-Eu\bar v)$.
+Indeed $h=u-w$, where the form equation
+$q_E(w,v)=q_E(u,v)$ on $V_0$ has a unique solution by nonresonance of
+the finite direct sum of piece Dirichlet operators.
+
+Define $\mathcal D(E)$ as the Hermitian form
+$\mathcal D(E)([u],[u])=q_E(h,h)$ on $\mathcal X$.
+The decomposition $V=V_0\mathbin{\dotplus}V_0^{\perp_{q_E}}$ is
+$q_E$-orthogonal, and its finite negative indices add. Consequently
+\begin{equation}\label{eq:inertia}
+ N_{<,\Omega}(E)=\sum_jN_{<,\Omega_j}(E)+n_-(\mathcal D(E)),
+\end{equation}
+The representatives $h$ solve $(-\Delta-E)h=0$ on each piece. In the usual
+interface trace realization, integration by parts identifies $\mathcal D(E)$
+with the sum of the outward Dirichlet-to-Neumann forms, with the inherited
+exterior Dirichlet condition. Its negative index is finite because that
+of $q_E$ on $V$ is finite. The quotient definition includes all endpoint
+compatibility conditions and must not be replaced by an unrestricted
+direct sum of $H^{1/2}$ spaces.
+At excluded energies one uses one-sided limits, not a Dirichlet-to-Neumann
+map at a pole. Related seam and impedance formulas are already owned by
+Notes 05, 08 and 18; \eqref{eq:inertia} only specifies this continuation.
+
+\status{\StatusGap}
+The first missing estimate for a general partition is
+\[
+ n_-(\mathcal D(E))\ \stackrel{?}{\leq}\
+ \sum_j\left(\frac{|\Omega_j|E}{4\pi}-N_{<,\Omega_j}(E)\right)
+\]
+with a justified choice of pieces and all endpoint limits. Combined with
+\eqref{eq:inertia}, it would prove the desired count, so restating it is
+not progress on its truth. Theorem~\ref{thm:step} is a proved special case
+of paying the interface cost by an explicit transverse deficit. The most
+informative next test is the two-rectangle junction through the first two
+transverse thresholds, comparing its exact interface negative index with
+the two Dirichlet counting deficits. The weak-bulge example requires this
+test to retain longitudinal phase. No general interface bound, exhaustion
+argument satisfying \eqref{eq:pooled}, or reduction of arbitrary bounded
+open sets to this stepped class is proved.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BEGK} D. Borisov, P. Exner, R. Gadylshin, and D. Krej\v ci\v r\'ik,
+Bound states in weakly deformed strips and layers,
+\emph{Ann. Henri Poincar\'e} \textbf{2} (2001), 553--572,
+\href{https://arxiv.org/abs/math-ph/0011052}{arXiv:math-ph/0011052},
+\href{https://doi.org/10.1007/PL00001045}{doi:10.1007/PL00001045}.
+\end{thebibliography}
+\end{document}

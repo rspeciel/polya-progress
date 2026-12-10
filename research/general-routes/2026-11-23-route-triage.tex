@@ -1,0 +1,263 @@
+% Created: 2026-11-23
+% Edited: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\ev}{\mathrm{ev}}
+\setlength{\emergencystretch}{2em}
+\title{Route triage for a proof of planar Dirichlet P\'olya: first steps on nine routes}
+\author{}\date{23 November 2026}
+\begin{document}\maketitle
+
+\noindent\textbf{Question.} Which routes to the full conjecture have a working
+engine and a precise next lemma? For each route, the first few steps were
+carried out and the result is recorded. Notation: $A=|\Omega|$,
+$N(z)$ is the inclusive Dirichlet count, $W(z)=Az/(4\pi)-N(z)$, $Z(t)$ is
+the heat trace, $D(t)=A/(4\pi t)-Z(t)$, $L(t)=A-4\pi tZ(t)=4\pi tD(t)$
+(the integrated bridge exit probability), and $J(t)$ is the heat content
+loss. Status labels: \emph{derived} means a short complete argument given
+here; \emph{numerical} means floating point, not certified; \emph{heuristic}
+means neither of these.
+
+\section{Smoothing ladder (gamma averages)}
+\textbf{Equivalences (derived).} Rung $s$ of the gamma ladder says
+$\int_0^\infty z^{s-2}e^{-tz}W(z)\,dz\ge0$ for all $t>0$. Since
+$D(t)/t=\int e^{-tz}W\,dz$, the integer rungs are the signs of
+$(-1)^n(D/t)^{(n)}$, and all rungs together say that $D(t)/t$ is
+completely monotone. By Bernstein's theorem this is equivalent to $W\ge0$,
+which is P\'olya. Rung $3$ is equivalent to $tL'\le2L$, i.e.\ to $L(t)/t^2$
+being nonincreasing. Two stronger statements also imply rung $3$:
+\[
+ \text{(H)}\ \ D'\le0\iff L(t)/t\ \downarrow\iff -Z'(t)\le\frac{A}{4\pi t^2},
+ \qquad
+ \text{(H$'$)}\ \ L''\le0\iff t^2\operatorname{Tr}(He^{-tH})\ \downarrow .
+\]
+(H$'$) implies (H), and (H) implies rung $3$. Neither (H) nor (H$'$) is
+implied by P\'olya, because their kernels change sign. (H$'$) is the
+second-order analogue of the known monotonicity of $t^{d/2}Z(t)$, which is
+equivalent to $L$ being nondecreasing.
+
+\textbf{Numerical tests} (\texttt{heat\_tests.py}, \texttt{annulus\_check.py},
+unit area, $t\in[2\cdot10^{-3},2]$; for annuli $t\ge10^{-2}$):
+\begin{itemize}
+\item Domains tested: rectangles of aspect $1,1/2,1/5,1/20,1/100$, the
+disk, and concentric annuli with $a/b=0.02,0.2,0.5,0.8,0.95$.
+\item On every one, (H), (H$'$) and rung $3$ hold. The maximum of
+$tD'/D$ is between $-1.0$ and $-0.50$, against the required bound $1$.
+\item The minimum of $L/J$ is $0.789$ or more on rectangles and the disk,
+compared with the $e/4\approx0.680$ criterion of the shape-$19/7$ file.
+\end{itemize}
+The low rungs therefore have large slack on every computable domain.
+
+\textbf{Abstract countermodel (numerical, \texttt{abstract\_cluster.py}).}
+Take a $400$-fold level at $1$ with $A=800\pi$, then a gap to $2$, then the
+exact Weyl density. This spectrum:
+\begin{itemize}
+\item satisfies Li--Yau with equality at the cluster;
+\item satisfies Yang's first inequality at every index;
+\item satisfies the Kac bound $D>0$;
+\item but has $\max tD'/D=1.55$, and negative relative margins
+$-0.0021,-0.0049,-0.0098$ at shapes $5/2$, $19/7$ and $3$.
+\end{itemize}
+So rungs above $2$ do not follow from Li--Yau, commutator (Yang-type) and
+Kac inequalities alone. The project's Brownian proofs of shapes $5/2$ and
+$19/7$ use genuinely more information. This spectrum is excluded by
+Faber--Krahn applied componentwise. A more robust countermodel would place
+the cluster above the ground state.
+
+\textbf{Heuristic for (H$'$).} Use the half-plane model
+$P_x(\text{bridge exits})\approx e^{-d(x)^2/t}$, where $d$ is the boundary
+distance. Then $L''\propto\int\sqrt u\,(u-2)e^{-u}\ell(\sqrt{tu})\,du$,
+where $\ell(\sigma)$ is the length of $\{d=\sigma\}$.
+\begin{itemize}
+\item A constant term in $\ell$ gives $-\sqrt\pi/4<0$.
+\item A linear term gives exactly $0$, since $\Gamma(3)-2\Gamma(2)=0$.
+\item A quadratic term would give $+3\sqrt\pi/8$.
+\end{itemize}
+Planar Gauss--Bonnet makes $\ell$ grow at most linearly, so in this model
+concavity holds in the plane, including with holes. The linear (Euler
+characteristic) term cancels exactly, matching the $\chi t$ term of the
+heat expansion. This is a heuristic, not a proof.
+
+\textbf{Distance to the top (derived, \texttt{ladder\_extraction.py}).}
+Consider the best bound $\lambda_k\ge c\cdot4\pi k/A$ that one sharp rung
+implies by itself, in the worst case where all lower levels equal
+$\lambda_k$. For gamma shape $s$ this is
+$c=\max_x xQ(s-1,x)/(s-1)$: $c=0.368$ at $s=2$ (the classical heat-trace
+bound) and $0.407$ at $s=19/7$. Beating the current unrestricted
+$3.0674\pi k/A$ needs $s\approx66.7$, and $99\%$ needs $s\approx1.2\cdot10^5$.
+
+\textbf{Verdict.} The engine is real. The next lemma is (H$'$), or (H),
+which gives rung $3$. Nothing in hand reaches all rungs uniformly. A
+candidate whole-ladder statement is a complete-monotonicity-order version
+of the Gaussian return inequality $L\le J$: $J$ is a Bernstein function
+(its derivative $\sum\lambda_jc_j^2e^{-t\lambda_j}$ is completely
+monotone), so $J/t^2$ is automatically completely monotone, while P\'olya
+says $L/t^2$ is.
+
+\section{Power-sum ladder}
+Rung $p$: $\sum_{j\le k}\lambda_j^p\ge(4\pi/A)^pk^{p+1}/(p+1)$.
+\begin{itemize}
+\item \emph{Equivalent form and endpoints (derived).} By Legendre duality
+it is $\int_0^Ez^{p-1}W\,dz\ge0$ for all $E$. Rung $p=1$ is Li--Yau; as
+$p\to\infty$ it becomes P\'olya.
+\item \emph{It implies the gamma ladder (derived).} Mixing the rung over
+$E$ with weight $te^{-tE}$ gives gamma rung $s=p+1$. Gamma rungs never
+imply power-sum rungs with $p>1$, because mixtures of $z^ae^{-tz}$ cannot
+have compact support.
+\item \emph{Extraction (derived).} Rung $p$ gives
+$c=(p+1)^{-1/p}$, which beats the record at $p\approx8.47$ and reaches
+$99\%$ at $p\approx644$.
+\item \emph{Obstruction (derived).} Li--Yau plus convexity falls short by
+the factor $2^p/(p+1)>1$. The Fourier-Jensen relaxation is saturated by
+eigenfunctions that share one momentum law, and the cluster countermodel
+above violates rung $2$. So the first rung needs new input, and no tool
+produces hard spectral cutoffs.
+\end{itemize}
+\textbf{Verdict:} a yardstick for rungs, not a route.
+
+\section{Riesz means of order below one}
+\begin{itemize}
+\item \emph{Extraction (derived).} Order $\gamma$ gives
+$c=(\gamma/(1+\gamma))^\gamma$. It beats the record at $\gamma\approx0.118$
+and reaches $99\%$ at $\gamma\approx0.0016$.
+\item \emph{Not comparable with the gamma ladder (derived).} Mixtures of
+Riesz kernels are positive at $z=0$, while gamma kernels with $s>2$
+vanish there. So neither ladder implies the other.
+\item \emph{Standard route (heuristic reading of the literature
+register).} Below order one, the available results extrapolate from a
+uniform negative two-term correction to Berezin--Li--Yau, as in the convex
+case of Frank--Larson (see the register's Riesz extrapolation review). Such
+a correction is not uniform over perforated and thin domains, whose
+spectral boundary effect is capacitary rather than perimetric.
+\end{itemize}
+\textbf{Verdict:} no engine for general domains.
+
+\section{Boundary transport with holes}
+\textbf{Slit reformulation (derived).} Cut slits $\Sigma$ so that
+$S=\Omega\setminus\Sigma$ is simply connected. Write $K=N_\Omega-N_S$ for
+the kill count and $T=E|\Omega|/(4\pi)-N_S$ for the slack, which is
+positive by Tang--Wang. Then P\'olya for $\Omega$ is exactly $K\le T$.
+
+\textbf{Asymptotic accounting (heuristic).} A slit of length $\ell$ kills
+about $\ell\sqrt E/(2\pi)$ states. This equals its own contribution to
+$T$, so the net slack is the original boundary term $P\sqrt E/(4\pi)$.
+
+\textbf{The project's annulus example} ($E=1$, $b=j_{2,1}+a^3$, $a$ small):
+$N=5$, the cut count is $4$, $T\approx6.59-4=2.59$, and $K=1$. The slit's
+own share is $2\ell/(4\pi)\approx0.82<K$, so slit-local accounting fails
+at low energy. The outer boundary's slack ($\approx2.57$) covers it. The
+total phase budget, $E|A|/(4\pi)\approx6.59$ turns, is not the obstruction;
+representing the hole data is.
+
+\textbf{Proposed modification.} Replace conformal growth by dilation,
+$r\Omega$ for $0<r\le1$. Along this path the topology is fixed, every
+eigenvalue $\lambda_j/r^2$ crosses $E$ exactly once, and the area trace
+$E|r\Omega|/2$ includes the holes through Green's formula on every
+boundary circle. The generator becomes signed, because inner circles move
+into the domain. Counting with a signed generator is what the Tang--Wang
+Neumann proof handles, using an exact boundary kernel and a bound on phase
+escape. The multipole sequences at the hole centres must be renormalized
+by the hole radius.
+
+\textbf{First test:} build the dilation transport for concentric annuli
+mode by mode, check that each crossing costs a full turn, and reproduce
+$N=5$ in the example.
+
+\textbf{Verdict:} the only sharp mechanism. The obstruction is structural
+(a representation problem), not a missing budget.
+
+\section{Induction on holes via first-jump optimizers}
+At the first violating topology let $D$ be the optimizer, normalized so
+that $\lambda_k(D)=1$, and let $\Gamma_h=4\pi k/A$. Fill a hole of relative
+area $\alpha$. P\'olya for the filled domain $D'$ gives
+$\lambda_k(D')\ge\Gamma_h/(1+\alpha)$.
+\begin{itemize}
+\item \emph{Hole areas (derived).} A filling drop $\lambda_k(D')\le1-\delta$
+forces $\alpha\ge\Gamma_h/(1-\delta)-1$. With $\delta=0$ this is the
+project's bound $\alpha\ge g/(1-g)$. The project's strict drop therefore
+excludes holes of exactly minimal area.
+\item \emph{What a contradiction needs.} Either some hole with $\alpha$
+below this bound, which requires an upper bound on hole areas, or a
+filling gain for large holes.
+\item \emph{Available bounds.} Perimeter below $A$ gives total hole area
+below $A(k-1)$. With $k\le Cg^{-3}$ and $h\le C\log(2/g)/g$, the
+available bounds are off by powers of $g$. The proved drop rests on an
+observation constant $e^{-p}\theta^p$ with $p=\exp(Cg^{-15})$.
+\item \emph{Shared core.} Both this route and the transport route reduce
+to bounding the count change across a Dirichlet interface by its Weyl
+boundary share, uniformly in energy.
+\end{itemize}
+\textbf{Verdict:} the architecture is complete, but the quantitative gap
+is large.
+
+\section{Rejected after first steps}
+\begin{enumerate}
+\item \textbf{Rank by rank via a bisecting cut (numerical,
+\texttt{disk\_rank\_brackets.py}).} On the unit-area disk, every area
+bisector passes through the centre, and the free-cut bracket gives
+$\lambda_4\ge46.12<16\pi$. So the method of Song's preprint cannot give
+rank four. In any case, P\'olya through rank $n$ gives only
+$\Gamma\le1+C\log n/\sqrt n$, by the localization theorem.
+\item \textbf{Equal sharing at an extremal domain.} Localization forces
+near-extremal pieces at every scale above rank $n$, but the error
+$O(\log n/\sqrt n)$ makes this exactly the localization theorem. Nothing
+new follows.
+\item \textbf{Packing by dilated copies} (Vitali; P\'olya's tiling argument
+generalized). This gives $g\le1/\delta_{\mathrm{pack}}$ and averages over
+packing scale laws. It cannot reach the pointwise statement, because
+smaller copies have no lower count bound.
+\item \textbf{Power sums} and \textbf{Riesz means below order one}: see
+above.
+\item \textbf{Counterexample search.} Ritz values are upper bounds, so a
+found surplus would be certifiable. There is no evidence of a surplus,
+and this is not a proof route.
+\end{enumerate}
+
+\section{Ranking for a proof of the full conjecture}
+\begin{enumerate}
+\item \textbf{Transport for circular domains} along the dilation path with
+a signed generator: the only exact-constant mechanism, with a structural
+obstruction.
+\item \textbf{The gamma ladder with Brownian tools.} It is the most likely
+to give new sharp theorems soon: rung $3$ via (H$'$). It reaches the full
+conjecture only with a uniform-in-$s$ mechanism, which does not exist yet.
+\item \textbf{Induction on holes}: complete architecture, large
+quantitative gap; it shares the interface core with route~1.
+\end{enumerate}
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Compare nine routes by carrying out
+their first steps. No claim about P\'olya itself.
+\item[Status.] The equivalences, implications, extraction constants, slit
+reformulation, filling criterion and disk bracket are derived. The test
+domains and the countermodel are numerical. The concavity heuristic and
+the slit accounting are heuristic.
+\item[Hypotheses, conventions, and domain or data regime.] Friedrichs
+Dirichlet, inclusive counts, generator $\Delta$, unit area in the
+numerics.
+\item[Inputs read and canonical dependencies.] Shape-$19/7$, dilation,
+localization, balanced-gap, optimizer and Tang--Wang notes; the literature
+register; the Song review.
+\item[Established result or first unresolved implication.] Routes 1--3
+above, with their next lemmas: the dilation transport on annuli; (H$'$),
+i.e.\ planar concavity of $L$; a filling gain for large holes.
+\item[Attempts ruled out, with the precise obstruction.] Section 6.
+Universal (Yang, Li--Yau, Kac) inequalities cannot give gamma rungs above
+$2$ or power-sum rungs above $1$.
+\item[Files created or changed.] This file and its data folder; an index
+line in \texttt{research/README.md}; a strategy pointer.
+\item[Numerical evidence and unavailable material.] Floating-point heat
+traces from exact spectra (truncated sums). No certification. Domains with
+two or more holes were not computed.
+\item[Checks actually completed and their limits.] All scripts were rerun
+from the project root. The derivations were checked by hand. No
+literature search beyond the register and one search on heat-trace
+monotonicity.
+\item[Next decisive calculation or lemma.] Test (H$'$) on a disk with two
+round holes ($\chi=-1$) by finite elements with error control. Separately,
+write the dilation transport mode by mode on concentric annuli.
+\end{description}
+\end{document}

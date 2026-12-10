@@ -1,0 +1,1040 @@
+% Created: 2026-11-24
+% Edited: 2026-11-24, 2026-12-10
+% A separate research note; the supplied handoff is not modified.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Hole filling in the planar Dirichlet Polya problem},
+  pdfauthor={},
+  pdfsubject={Variational filling bounds and obstructions; the full conjecture remains open in this note}
+}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Berg}{\mathcal B}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{Hole filling in the planar Dirichlet P\'olya problem}
+\author{}
+\date{24 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We examine a proposed proof of planar Dirichlet P\'olya by induction on
+the number of holes. We prove that the complete weighted boundary-stress
+condition does not imply descent of the area--eigenvalue product under
+hole filling: a smooth concentric annulus satisfies this condition at its
+fifth eigenvalue, but filling its sole hole raises the product. We also
+derive a stronger filling test using the inverse Laplacian compressed to
+the occupied child space, and evaluate this compression by an exact
+finite matrix on an annulus. The calculation distinguishes the loss in a
+spectral-spread estimate from the more substantial loss caused by changes
+in eigenvalue ordering. Finally, we identify obstructions to two direct
+extensions of a simply connected argument, including a Bergman-space
+holonomy with the correct area trace that nevertheless misses the first
+Dirichlet resonance of the disk. These results do not prove the full
+P\'olya conjecture. The unresolved step is a global comparison for a
+hypothetical first-topology optimizer.
+\end{abstract}
+
+\section{The problem and the conditional optimizer framework}
+\label{sec:framework}
+
+For a nonempty bounded open set $\Omega\subset\R^2$, let $H_\Omega$
+be the Friedrichs Dirichlet Laplacian, with form domain $H_0^1(\Omega)$.
+Its eigenvalues are repeated with multiplicity, and
+\[
+  N_\Omega(E)=\#\{j:\lambda_j(\Omega)\le E\}
+\]
+is the inclusive counting function. The target inequality is
+\begin{equation}\label{eq:polya}
+  |\Omega|\lambda_j(\Omega)\ge4\pi j
+  \qquad(j\ge1),
+\end{equation}
+equivalently $N_\Omega(E)\le |\Omega|E/(4\pi)$ for all $E>0$.
+
+The supplied handoff~\cite{Handoff} proposes induction on the number
+$H(D)$ of bounded connected components of the actual closed complement
+$\R^2\setminus D$. It defines
+\[
+ \Gamma_h=
+ \sup_{\substack{D\text{ nonempty, bounded, open}\\H(D)\le h,\ E>0}}
+ \frac{4\pi N_D(E)}{|D|E}.
+\]
+The competitors may be disconnected and irregular. Tang--Wang
+\cite[Theorem~1.2]{TW} assert the strict inequality for bounded simply
+connected planar domains. Taking this result as an input gives
+$\Gamma_0=1$. The handoff also supplies a reduction of any strict
+violation to finite topology and an attainment construction at a strict
+jump. Those constructions, and their additional regularity conclusions,
+are not proved here.
+
+Whenever the optimizer framework is used below, the assumptions are
+explicitly the following: there is a first jump
+\[
+ \Gamma_{h-1}=1<\Gamma_h,
+ \qquad g=1-\Gamma_h^{-1}>0,
+\]
+and a connected optimizer $D$ with exactly $h$ holes and
+\begin{equation}\label{eq:optimizer}
+ \lambda_k(D)=1,\qquad N_D(1)=k,\qquad
+ A=|D|=4\pi k(1-g).
+\end{equation}
+It minimizes $|V|\lambda_k(V)$ over $H(V)\le h$.
+Set $S=k-A/(4\pi)=gk$.
+
+For a nonempty collection $T$ of holes, use the handoff notation
+\[
+ K_T=\bigcup_{i\in T}K_i,\qquad
+ D_T=D\cup K_T,\qquad
+ \beta_T=\frac{|K_T|}{|D_T|},\qquad
+ \delta_T=1-\lambda_k(D_T).
+\]
+The hypotheses of the framework ensure that $D_T$ is open and connected,
+has fewer holes, and satisfies
+\begin{equation}\label{eq:area-parent}
+ |D_T|=\frac{A}{1-\beta_T}.
+\end{equation}
+The exact rank threshold is
+\begin{equation}\label{eq:rank-threshold}
+ |D_T|\lambda_k(D_T)<4\pi k
+ \quad\Longleftrightarrow\quad
+ \delta_T>\frac{\beta_T-g}{1-g}.
+\end{equation}
+
+The independent propositions below do not assume the existence of this
+optimizer. In particular, neither the stationary-annulus construction nor
+the inverse comparison depends on the attainment or regularity arguments
+in~\cite{Handoff}.
+
+\section{Weighted stationarity does not imply filling descent}
+\label{sec:stationary-annulus}
+
+Let $B_1=\{x:|x|<1\}$ and $A_q=\{x:q<|x|<1\}$.
+
+\begin{theorem}\label{thm:stationary-annulus}
+There is a $q_*\in(0,1)$ such that $\lambda_5(A_{q_*})$ has multiplicity
+two and
+\begin{equation}\label{eq:annulus-product}
+ |A_{q_*}|\lambda_5(A_{q_*})
+ <|B_1|\lambda_5(B_1).
+\end{equation}
+There are real orthonormal eigenfunctions $u_1,u_2$ at this level for which
+\begin{equation}\label{eq:annulus-flux}
+ \frac12\big((\partial_\nu u_1)^2+(\partial_\nu u_2)^2\big)
+ =\frac{\lambda_5(A_{q_*})}{|A_{q_*}|}
+ \quad\text{on both boundary components}.
+\end{equation}
+Thus the sole nonempty hole filling raises the area--eigenvalue product,
+although the weighted stress condition holds.
+\end{theorem}
+
+The rank identification needed for the proof is uniform in $q$.
+Let $\mu_{n,\ell}(q)$ be the $\ell$th eigenvalue of
+\[
+ L_n=-\frac{d^2}{dr^2}-\frac1r\frac{d}{dr}+\frac{n^2}{r^2}
+\]
+in $L^2((q,1),r\,dr)$, with Dirichlet conditions at both endpoints.
+Angular order zero has multiplicity one; positive angular orders have
+multiplicity two.
+
+\begin{lemma}\label{lem:rank-five}
+For every $q\in(0,1)$,
+\[
+ \mu_{2,1}(q)<\mu_{0,2}(q),\qquad
+ \lambda_4(A_q)=\lambda_5(A_q)=\mu_{2,1}(q),
+\]
+and this cluster has multiplicity exactly two.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a second eigenfunction of $L_0$, at eigenvalue
+$\mu=\mu_{0,2}(q)$, with $f'(q)>0$. It has one interior zero $c$, and
+\[
+ f'(q)>0,\qquad f'(c)<0,\qquad f'(1)>0.
+\]
+Direct differentiation shows that
+\[
+ h=f''-\frac{f'}r=-\mu f-\frac{2f'}r
+ \qquad\text{satisfies}\qquad L_2h=\mu h.
+\]
+At the three zeros of $f$ we have
+\[
+ h(q)<0,\qquad h(c)>0,\qquad h(1)<0.
+\]
+The positive nodal interval of $h$ containing $c$ is therefore compactly
+contained in $(q,1)$. On that interval $h$ is the positive first
+eigenfunction of $L_2$. Strict interval monotonicity gives
+$\mu_{2,1}(q)<\mu$.
+
+Angular monotonicity gives
+\[
+ \mu_{0,1}(q)<\mu_{1,1}(q)<\mu_{2,1}(q)<\mu_{n,1}(q)
+ \qquad(n\ge3).
+\]
+Every level with radial index at least two is at least $\mu_{0,2}(q)$.
+There are consequently exactly three eigenvalues below $\mu_{2,1}(q)$,
+counting multiplicity. The asserted rank and multiplicity follow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stationary-annulus}]
+Put
+\[
+ \mu(q)=\mu_{2,1}(q),\qquad F(q)=(1-q^2)\mu(q).
+\]
+Then $|A_q|\lambda_5(A_q)=\pi F(q)$.
+
+First, $F$ takes values strictly below its disk limit. Let $u$ be a
+normalized disk eigenfunction in angular order two, at eigenvalue
+$j_{2,1}^2$. Choose a radial Lipschitz cutoff $\chi_q$ that is zero on
+$B_q$, one outside $B_{2q}$, and has $|\nabla\chi_q|\le C/q$.
+The exact cutoff identity is
+\begin{equation}\label{eq:cutoff-identity}
+ \int_{B_1}\left(|\nabla(\chi_qu)|^2-j_{2,1}^2|\chi_qu|^2\right)
+ =\int_{B_1}|\nabla\chi_q|^2|u|^2.
+\end{equation}
+Since $u$ vanishes to order two at the origin, the right side is bounded
+by $Cq^4$ and $1-\|\chi_qu\|_2^2\le Cq^6$. The trial function stays in
+angular order two. Radial min--max and domain monotonicity therefore give
+\begin{equation}\label{eq:small-hole-cost}
+ j_{2,1}^2\le\mu(q)\le j_{2,1}^2+Cq^4
+\end{equation}
+for all sufficiently small $q>0$. Hence $F(q)<j_{2,1}^2$ there.
+
+The disk level $j_{2,1}^2$ also occupies exactly ranks four and five.
+For completeness, the only comparison not immediate from angular
+monotonicity is $j_{2,1}<j_{0,2}$. Apply the same raising construction
+to $f(r)=J_0(j_{0,2}r)$. Then
+$h=j_{0,2}^2J_2(j_{0,2}r)$ is positive for small $r>0$ and negative at
+$r=1$, so its first positive zero occurs before one.
+
+At the other endpoint, $v=r^{1/2}f$ transforms $L_2$ into
+\[
+ -\frac{d^2}{dr^2}+\frac{15}{4r^2}.
+\]
+Thus
+\[
+ \mu(q)\ge\frac{\pi^2}{(1-q)^2},\qquad
+ F(q)\ge\pi^2\frac{1+q}{1-q}\longrightarrow+\infty
+ \quad(q\uparrow1).
+\]
+The simple radial eigenvalue depends smoothly on $q\in(0,1)$, and
+\eqref{eq:small-hole-cost} gives continuity at zero. It follows that $F$
+attains a minimum at some $q_*\in(0,1)$, with
+\[
+ F'(q_*)=0,\qquad F(q_*)<j_{2,1}^2.
+\]
+This proves \eqref{eq:annulus-product}.
+
+Normalize the positive radial eigenfunction by
+$\int_q^1f(r)^2r\,dr=1$. Differentiating its eigenvalue equation and
+the endpoint condition at $q$, and then applying Green's identity, gives
+\begin{equation}\label{eq:radial-hadamard}
+ \mu'(q)=qf'(q)^2.
+\end{equation}
+Indeed, $\dot f(q)=-f'(q)$ and $\dot f(1)=0$, so the Lagrange boundary
+form in $\ip{f}{(L_2-\mu)\dot f}$ equals $qf'(q)^2$.
+The Rellich identity, or multiplication of the radial equation by
+$r^2f'(r)$ followed by integration with respect to $dr$, gives
+\begin{equation}\label{eq:radial-rellich}
+ f'(1)^2-q^2f'(q)^2=2\mu(q).
+\end{equation}
+Consequently,
+\[
+ F'(q)=q\big(f'(q)^2-f'(1)^2\big).
+\]
+At $q=q_*$, the squared endpoint derivatives coincide and equal
+$2\mu(q_*)/(1-q_*^2)$.
+
+The functions
+\[
+ u_1=\frac{f(r)\cos2\theta}{\sqrt\pi},\qquad
+ u_2=\frac{f(r)\sin2\theta}{\sqrt\pi}
+\]
+are real and orthonormal. Their equally weighted squared normal
+derivatives equal $\mu(q_*)/[\pi(1-q_*^2)]$ on both boundary circles.
+This is \eqref{eq:annulus-flux}.
+\end{proof}
+
+\begin{remark}[The full stress, and the scope of stationarity]
+For $U=(u_1,u_2)/\sqrt2$, $\mu=\lambda_5(A_{q_*})$, and
+$\Lambda=\mu/|A_{q_*}|$, the zero extension of $U$ is Lipschitz. The tensor
+\[
+ \big(|\nabla U|^2-\mu|U|^2+\Lambda\one_{A_{q_*}}\big)I
+ -2\sum_{i=1}^2\nabla U_i\otimes\nabla U_i
+\]
+is divergence free in the interior. Its boundary traction is
+$(\Lambda-|\partial_\nu U|^2)\nu=0$, so it is divergence free
+distributionally after extension.
+
+This is weighted stationarity. The ordered eigenvalue $\lambda_5$ is the
+maximum of the two local branches and need not be differentiable under
+arbitrary deformations. No local or global minimizing property among
+general domains is asserted.
+\end{remark}
+
+\begin{remark}[No positive surplus in this example]
+The example does not contradict P\'olya. An angular-order-two ground
+eigenfunction has four nodal sectors, each of area $|A_q|/4$, and is a first
+Dirichlet eigenfunction on each sector. Faber--Krahn therefore gives
+\[
+ |A_q|\lambda_5(A_q)>4\pi j_{0,1}^2>20\pi.
+\]
+The first inequality is strict because a sector is not a disk; the
+elementary bound $j_{0,1}^2>5$ gives the second. Thus the corresponding
+surplus is negative. More generally, the full Dirichlet P\'olya inequality
+for concentric planar annuli is established in~\cite{FLPS}.
+\end{remark}
+
+\section{A compressed-inverse filling test}
+\label{sec:inverse}
+
+The following comparison is independent of topology and boundary
+regularity. Inner products are conjugate-linear in the first variable.
+
+\begin{proposition}\label{prop:inverse}
+Let $D\subset P$ be nonempty bounded open sets, assume $P$ is connected
+and $|P\setminus D|>0$, and normalize $\lambda_k(D)=1$. Choose
+orthonormal child eigenfunctions $u_1,\ldots,u_k$ with eigenvalues
+$\alpha_i=\lambda_i(D)\le1$, and extend them by zero to $P$.
+Let $V=\operatorname{span}\{u_1,\ldots,u_k\}$ and $H=H_P$. Define
+\begin{equation}\label{eq:R-definition}
+ R=\big(\ip{u_i}{H^{-1}u_j}\big)_{i,j=1}^k,
+ \qquad r=\lambda_{\min}(R).
+\end{equation}
+Then
+\begin{equation}\label{eq:inverse-bound}
+ R\ge\diag(\alpha_i^{-1}),\qquad
+ r>1,\qquad
+ \lambda_k(P)\le r^{-1}.
+\end{equation}
+The result allows a choice of occupied subspace at a tie.
+\end{proposition}
+
+\begin{proof}
+For $v\in L^2(P)$, the inverse has the variational characterization
+\begin{equation}\label{eq:inverse-variational}
+ \ip{v}{H^{-1}v}
+ =\sup_{w\in H_0^1(P)}
+ \left(2\operatorname{Re}\ip{v}{w}-\int_P|\nabla w|^2\right).
+\end{equation}
+Zero extension embeds $H_0^1(D)$ into $H_0^1(P)$. Restricting the supremum
+to the smaller form domain gives the matrix inequality in
+\eqref{eq:inverse-bound}. Thus $r\ge1$.
+
+If $r=1$, choose a unit minimizing $v\in V$. Equality in
+\[
+ 1=\ip{v}{H^{-1}v}
+ \ge\ip{v}{H_D^{-1}v}\ge1
+\]
+forces $v$ to belong to the child eigenspace at one. The child maximizer
+in \eqref{eq:inverse-variational} is therefore $v$ itself. Equality of the
+two suprema and uniqueness of the maximizer imply $H^{-1}v=v$ on $P$.
+This makes the zero extension a parent eigenfunction at one. It vanishes
+almost everywhere on the positive-measure set $P\setminus D$, contrary
+to interior analyticity on the connected set $P$. Hence $r>1$.
+
+The eigenvalues of the compact positive operator $H^{-1}$, in decreasing
+order, are $\lambda_j(P)^{-1}$. Its max--min principle on the
+$k$-dimensional trial space $V$ gives $\lambda_k(P)^{-1}\ge r$.
+\end{proof}
+
+\begin{corollary}[A sufficient first-jump exclusion]\label{cor:inverse-threshold}
+Under the conditional framework of Section~\ref{sec:framework}, form
+$R_T$ and $r_T$ using $P=D_T$. If
+\begin{equation}\label{eq:inverse-threshold}
+ r_T>\frac{1-g}{1-\beta_T},
+ \qquad\text{equivalently}\qquad
+ r_T-1>\frac{\beta_T-g}{1-\beta_T},
+\end{equation}
+then $|D_T|\lambda_k(D_T)<4\pi k$, contradicting $\Gamma_{h-1}=1$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:area-parent} and Proposition~\ref{prop:inverse},
+\[
+ |D_T|\lambda_k(D_T)
+ \le \frac{4\pi k(1-g)}{(1-\beta_T)r_T}.
+\]
+The stated condition makes the right side strictly smaller than $4\pi k$.
+\end{proof}
+
+\subsection{A stronger spectral-spread estimate}
+
+Keep the hypotheses and notation of Proposition~\ref{prop:inverse}, and
+put $\delta=1-\lambda_k(P)\in(0,1)$. For $s\ge0$, set
+\begin{equation}\label{eq:spread}
+ m_s=\min_{\substack{v\in V\\\|v\|_2=1}}
+ \|(H+s)^{-1/2}(H-1)v\|_2^2.
+\end{equation}
+Here $H-1$ acts from the form domain into its dual. Equivalently, the
+squared norm in \eqref{eq:spread} is the spectral integral
+$\int(\lambda-1)^2/(\lambda+s)\,d\mu_v(\lambda)$. It is finite because
+$v$ belongs to the form domain and $H$ is strictly positive. In
+particular, $s=0$ is legitimate.
+
+\begin{proposition}\label{prop:spread}
+For every $s\ge0$,
+\begin{equation}\label{eq:spread-bound}
+ \delta\ge\frac{(1+s)m_s}{1+s+m_s}.
+\end{equation}
+In particular,
+\[
+ \delta\ge\frac{2m_1}{2+m_1},\qquad
+ \delta\ge\frac{m_0}{1+m_0}.
+\]
+The inverse estimate $\delta\ge1-r^{-1}$ dominates the latter bound.
+\end{proposition}
+
+\begin{proof}
+Let $\phi_j$ be an ordered orthonormal parent eigenbasis. There is a unit
+vector $v\in V$ orthogonal to $\phi_1,\ldots,\phi_{k-1}$. Its spectral
+measure is supported in $[1-\delta,\infty)$ and has first moment at most
+one. Using
+\[
+ \frac{(\lambda-1)^2}{\lambda+s}
+ =\lambda-(2+s)+\frac{(1+s)^2}{\lambda+s},
+\]
+we obtain
+\[
+ m_s\le-(1+s)+\frac{(1+s)^2}{1+s-\delta}
+ =\frac{(1+s)\delta}{1+s-\delta}.
+\]
+Rearrangement proves \eqref{eq:spread-bound}.
+
+For the last assertion, write
+$R=\diag(\alpha_i^{-1})+C$ with $C\ge0$. The zero-shift residual matrix is
+\[
+ \diag\left(\frac{(1-\alpha_i)^2}{\alpha_i}\right)+C.
+\]
+On the other hand,
+\[
+ r-1=\lambda_{\min}\left[
+ \diag\left(\frac{1-\alpha_i}{\alpha_i}\right)+C\right].
+\]
+Since $0<\alpha_i\le1$, we have $r-1\ge m_0$, whence
+$1-r^{-1}\ge m_0/(1+m_0)$.
+\end{proof}
+
+\begin{remark}
+The handoff uses $m_T=m_1$ and the weaker estimate $\delta\ge m_1/2$.
+In its first-jump notation, \eqref{eq:spread-bound} gives the sufficient
+conditions
+\[
+ m_1>\frac{2(\beta_T-g)}{2-\beta_T-g},\qquad
+ m_0>\frac{\beta_T-g}{1-\beta_T}.
+\]
+These are quantitative sufficient tests, not universal lower bounds on
+the residuals. If the actual constrained space
+$W=V\cap\operatorname{span}\{\phi_1,\ldots,\phi_{k-1}\}^\perp$ is
+known, the proof bounds the residual of every unit vector in $W$ from
+above. Accordingly, $m_s$ may even be replaced by the maximum residual
+on $W$. Determining $W$ already requires parent spectral information.
+\end{remark}
+
+\section{Exact finite matrices for a circular filling}
+\label{sec:annulus-matrix}
+
+Take $D=A_q$, $P=B_1$, and let $E=\lambda_k(A_q)$ before normalization.
+The normalized parent is $H=H_{B_1}/E$. Fix an angular order $n$, choose
+an angular factor of norm one in $L^2(S^1)$, and let $\varphi_i$ be the
+occupied radial child eigenfunctions in that channel, with
+\[
+ \int_q^1|\varphi_i(r)|^2r\,dr=1,\qquad
+ L_n\varphi_i=\mu_i\varphi_i,\qquad
+ \alpha_i=\frac{\mu_i}{E}\le1,\qquad
+ f_i=q\varphi_i'(q).
+\]
+The radial eigenfunctions are taken real.
+
+For $s\ge0$, let $t_{n,s}$ have value one at $r=q$, vanish at $r=1$,
+be regular at zero, and solve
+\[
+ (L_n+Es)t_{n,s}=0
+\]
+separately in $(0,q)$ and $(q,1)$. Define its energy
+\begin{equation}\label{eq:kappa}
+ \kappa_{n,s}=
+ \int_0^1\left(|t_{n,s}'|^2+
+ \left(\frac{n^2}{r^2}+Es\right)|t_{n,s}|^2\right)r\,dr.
+\end{equation}
+This number is positive, including when $n=s=0$.
+
+\begin{proposition}\label{prop:annulus-matrix}
+The compression of $(H+s)^{-1}$ to the occupied child modes in angular
+order $n$ is
+\begin{equation}\label{eq:annulus-resolvent}
+ R_{s,n}=
+ \diag\left(\frac1{\alpha_i+s}\right)
+ +\frac1{\kappa_{n,s}}z_sz_s^*,
+ \qquad (z_s)_i=\frac{f_i}{\sqrt E(\alpha_i+s)}.
+\end{equation}
+The corresponding residual matrix for \eqref{eq:spread} is
+\begin{equation}\label{eq:annulus-spread}
+ \diag\left(\frac{(\alpha_i-1)^2}{\alpha_i+s}\right)
+ +\frac{(1+s)^2}{\kappa_{n,s}}z_sz_s^*.
+\end{equation}
+These are exact finite matrices.
+\end{proposition}
+
+\begin{proof}
+Within one angular channel, the form domain on the disk is the energy
+orthogonal sum of the zero-trace form domains on the hole and annulus,
+and the one-dimensional space generated by $t_{n,s}$. Orthogonality
+follows by the weak equation for $t_{n,s}$ on each piece. For a source
+supported in the annulus, the inverse therefore differs from the annular
+Dirichlet inverse by $t_{n,s}\otimes t_{n,s}/\kappa_{n,s}$.
+
+Green's identity, with the zero endpoint values of $\varphi_i$, gives
+\begin{equation}\label{eq:annulus-overlap}
+ (\mu_i+Es)\int_q^1\varphi_i(r)t_{n,s}(r)r\,dr=f_i.
+\end{equation}
+Finally,
+$(H+s)^{-1}=E(H_{B_1}+Es)^{-1}$, which yields
+\eqref{eq:annulus-resolvent}. The scalar identity used in the proof of
+Proposition~\ref{prop:spread} yields \eqref{eq:annulus-spread}.
+\end{proof}
+
+At zero shift the interface extension and its energy are elementary:
+\begin{align}
+ t_{0,0}(r)&=
+ \begin{cases}1,&0<r<q,\\ \log r/\log q,&q<r<1,\end{cases}
+ &\kappa_{0,0}&=\frac1{\log(1/q)},\label{eq:zero-channel}\\
+ t_{n,0}(r)&=
+ \begin{cases}
+ (r/q)^n,&0<r<q,\\
+ (r^{-n}-r^n)/(q^{-n}-q^n),&q<r<1,
+ \end{cases}
+ &\kappa_{n,0}&=\frac{2n}{1-q^{2n}}\quad(n\ge1).
+ \label{eq:positive-channel}
+\end{align}
+In particular, the unshifted block can also be written
+\begin{equation}\label{eq:annulus-inverse-physical}
+ R_{0,n}=\diag\left(\frac E{\mu_i}\right)
+ +\frac E{\kappa_{n,0}}
+ \left(\frac{f_i}{\mu_i}\right)_i
+ \left(\frac{f_j}{\mu_j}\right)_j^*.
+\end{equation}
+For $s>0$, $t_{n,s}$ is expressed using the modified Bessel functions
+$I_n$ and $K_n$. The cosine and sine blocks agree.
+
+\subsection{Diagnostic values and changes of rank}
+
+The child frequencies are the positive roots of
+\[
+ J_n(qz)Y_n(z)-Y_n(qz)J_n(z)=0,
+\]
+and the parent frequencies are $j_{n,\ell}$. The numbers in
+Table~\ref{tab:diagnostic} were obtained by floating-point root finding,
+radial normalization by quadrature, and diagonalization of
+\eqref{eq:annulus-resolvent}--\eqref{eq:annulus-spread}. They are
+\emph{diagnostics, not certified enclosures}. In particular, this
+calculation is not a certificate of root completeness or endpoint
+decisions. No theorem in this note depends on these numbers.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rccrrr}
+\toprule
+$k$ & Child order & Parent order & $\delta$ & $m_1/2$ & $1-r^{-1}$\\
+\midrule
+$5$  & $2$ & $2$ & $0.032722775$ & $0.012556141$ & $0.027883224$\\
+$20$ & $6$ & $6$ & $5.96022\cdot10^{-6}$ & $2.65997\cdot10^{-6}$ & $5.61019\cdot10^{-6}$\\
+$22$ & $7$ & $1$ & $0.157908925$ & $2.64707\cdot10^{-7}$ & $5.55755\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\caption{Floating-point diagnostics for $q=1/5$, where
+$\delta=1-\lambda_k(B_1)/\lambda_k(A_q)$ and $r$ is the least eigenvalue
+of the normalized compressed inverse. The listed ranks end child
+clusters. The angular orders refer to the tested child and parent
+levels. Here $\beta=q^2=1/25$.}
+\label{tab:diagnostic}
+\end{table}
+
+The rank-$22$ diagnostic illustrates a loss that survives exact
+evaluation of the inverse. The occupied child space contains a seventh
+angular mode whose eigenvalue is almost unchanged by central filling,
+whereas the parent's twenty-second level lies in angular order one.
+The fixed child space retains the weakly affected seventh angular mode,
+so its compressed inverse has a least eigenvalue close to one. That
+angular doublet is also orthogonal to the first twenty-one parent
+states in this diagnostic; restricting to that orthogonal complement
+does not remove it.
+
+Thus there are two separate issues. The spread functional discards
+information about lower child energies, which the inverse compression
+retains. More substantially, a fixed occupied child space need not
+contain the appropriate distribution of parent modes after filling.
+An estimate for the least coupling of every occupied child vector can
+be much stronger than what the actual rank comparison requires.
+
+\section{Further consequences of the conditional optimizer assumptions}
+\label{sec:optimizer-consequences}
+
+\begin{proposition}\label{prop:all-rank-profile}
+Under the all-rank assumptions \eqref{eq:optimizer},
+\begin{equation}\label{eq:all-rank-profile}
+ \lambda_j(D)\ge\frac jk\quad(j\ge1),
+ \qquad\text{and hence}\qquad
+ \lambda_{k+1}(D)\ge1+\frac1k.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The definition of $\Gamma_h$ and the inclusive count give
+\[
+ \Gamma_h\ge
+ \frac{4\pi N_D(\lambda_j(D))}{A\lambda_j(D)}
+ \ge\frac{4\pi j}{A\lambda_j(D)}.
+\]
+Use $A\Gamma_h=4\pi k$.
+\end{proof}
+
+This gives a gap above the occupied cluster, but no gap below it and no
+corresponding assertion on a filled parent. The rank-truncated selection
+in~\cite{Handoff} does not give \eqref{eq:all-rank-profile} above its
+selected rank; its parameter $g_j$ must remain distinct from $g$.
+
+\begin{proposition}\label{prop:bochner}
+Assume additionally that $D$ has smooth boundary, is connected, and has
+$h$ holes. Suppose $U$ is a real weighted vector of eigenfunctions with
+\[
+ -\Delta U=U,\qquad U|_{\partial D}=0,\qquad
+ \int_D|U|^2=1,\qquad |\partial_\nu U|^2=\frac1A.
+\]
+Then
+\begin{equation}\label{eq:bochner}
+ \int_D|D^2U|^2=1+\frac{2\pi(h-1)}A.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a smooth real function $u$ vanishing on the boundary, the planar
+Reilly identity is
+\[
+ \int_D|D^2u|^2
+ =\int_D(\Delta u)^2
+ -\int_{\partial D}\kappa(\partial_\nu u)^2,
+\]
+where $\kappa$ is positive on the outer circle of a disk. Sum over the
+components of $U$ and use
+$\int_{\partial D}\kappa\,ds=2\pi(1-h)$.
+\end{proof}
+
+For one hole, \eqref{eq:bochner} is identically one and contains no hole
+size or filling information. In general it is a weighted trace identity.
+It does not bound the least eigenvalue of a boundary-flux Gram matrix,
+even when every multiplier weight is positive. Neither
+Proposition~\ref{prop:all-rank-profile} nor
+Proposition~\ref{prop:bochner} currently yields
+\eqref{eq:inverse-threshold}.
+
+\section{Why cutting and entire plane waves do not remove the holes}
+\label{sec:runge}
+
+Tang--Wang's simply connected argument uses the density of Herglotz
+traces on a smooth Jordan boundary~\cite[Lemma~4.2]{TW} to relate
+Dirichlet resonances to unitary eigenphases. The following calculation
+isolates the obstruction in an annulus.
+
+\begin{proposition}\label{prop:runge-defect}
+Let $A=\{a<|x|<b\}$, $0<a<b$, and suppose $E=\zeta^2>0$ is outside
+the annular Dirichlet spectrum. The closure of the space of boundary traces of the entire
+Herglotz waves
+\[
+ u(x)=\int_{S^1}c(\omega)e^{i\zeta x\cdot\omega}\,d\omega,
+ \qquad c\in L^2(S^1),
+\]
+have infinite codimension in $H^{1/2}(\partial A)$.
+\end{proposition}
+
+\begin{proof}
+In angular order $n\ge0$, an entire Herglotz wave has radial part
+proportional to $J_n(\zeta r)$. If $h_n(a),h_n(b)$ are the corresponding
+Fourier coefficients of its two traces, then
+\begin{equation}\label{eq:runge-functional}
+ J_n(\zeta b)h_n(a)-J_n(\zeta a)h_n(b)=0.
+\end{equation}
+Nonresonance implies that the two displayed Bessel values are not both
+zero. Thus \eqref{eq:runge-functional} is a nonzero continuous linear
+functional on the boundary space. The functionals for distinct angular
+orders are independent.
+
+The missing direction is supplied by the radial solution $Y_n(\zeta r)$.
+Its value under \eqref{eq:runge-functional} is nonzero, because its
+vanishing would be exactly the annular Dirichlet characteristic equation
+at $E$. There is therefore a missing direction in every angular order.
+\end{proof}
+
+In particular, a correction consisting of only finitely many coordinates
+attached to the holes cannot restore this density statement.
+
+\begin{proposition}\label{prop:slit}
+Let
+\[
+ A_\varepsilon=\{a<r<b,\ \varepsilon<\theta<2\pi-\varepsilon\},
+ \qquad 0<\varepsilon<\pi.
+\]
+These domains are simply connected and $|A_\varepsilon|\to|A|$, but
+\begin{equation}\label{eq:slit-gap}
+ \liminf_{\varepsilon\downarrow0}\lambda_1(A_\varepsilon)
+ \ge\lambda_1(A)+\frac1{4b^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first angular Dirichlet frequency on the sector is
+$\nu_\varepsilon=\pi/(2\pi-2\varepsilon)$. The first annular eigenvalue
+has angular order zero. The radial Rayleigh quotients differ by the
+nonnegative term $\nu_\varepsilon^2/r^2\ge\nu_\varepsilon^2/b^2$.
+Min--max gives
+$\lambda_1(A_\varepsilon)\ge\lambda_1(A)+\nu_\varepsilon^2/b^2$,
+and $\nu_\varepsilon\to1/2$.
+\end{proof}
+
+Thus convergence in area after making a narrow cut does not provide the
+spectral approximation needed to transfer the simply connected theorem.
+
+\section{An exact Bergman area trace and a failed spectral correspondence}
+\label{sec:bergman}
+
+There is a different operator model in which the positive area trace
+survives arbitrary finite connectivity. We give its identities and then
+show that its natural holonomy does not count Dirichlet resonances.
+
+\subsection{The canonical solution operator}
+
+Let $\Omega\subset\C$ be a smooth bounded connected domain with finitely
+many boundary components, let $H=H_\Omega$, and use
+$\partial=(\partial_x-i\partial_y)/2$ and
+$\bar\partial=(\partial_x+i\partial_y)/2$. Put
+\[
+ A=\bar\partial,\qquad
+ \Dom A=\{u\in L^2(\Omega):\bar\partial u\in L^2(\Omega)\},
+ \qquad \Berg=\ker A,
+\]
+and let $P$ be the orthogonal projection onto the Bergman space $\Berg$.
+
+\begin{proposition}\label{prop:bergman-area}
+The canonical solution operator
+\[
+ C=A^*(AA^*)^{-1}=-4\partial H^{-1}
+\]
+satisfies
+\begin{equation}\label{eq:canonical-solution}
+ C^*C=4H^{-1},\qquad s_j(C)^2=\frac4{\lambda_j(\Omega)}.
+\end{equation}
+For $T=M_z|_{\Berg}$,
+\begin{equation}\label{eq:bergman-commutator}
+ [T^*,T]=4PH^{-1}P\big|_{\Berg},\qquad
+ \tr[T^*,T]=\frac{|\Omega|}{\pi}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:bergman-inverse-trace}
+ \tr\big(PH^{-1}P\big|_{\Berg}\big)=\frac{|\Omega|}{4\pi}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The adjoint of the maximal $\bar\partial$ is the minimal $-\partial$.
+Its domain is $H_0^1(\Omega)$, since on compactly supported smooth
+functions
+$4\|\partial u\|_2^2=\|\nabla u\|_2^2$.
+Thus $AA^*=H/4$ as self-adjoint operators. The canonical solution has
+$AC=I$ and range in $\Berg^\perp$, and
+$C^*C=(AA^*)^{-1}=4H^{-1}$.
+
+For $f\in\Berg$, the canonical solution of $\bar\partial u=f$ is
+$(I-P)(\bar zf)$. Hence $C|_{\Berg}$ is the Hankel operator
+$H_{\bar z}=(I-P)M_{\bar z}|_{\Berg}$. Multiplication and compression give
+\[
+ [T^*,T]=H_{\bar z}^*H_{\bar z}=4PH^{-1}P\big|_{\Berg}.
+\]
+The Bergman Toeplitz trace formula
+\[
+ \tr[T_\varphi^*,T_\varphi]
+ =\frac1\pi\int_\Omega|\varphi'(z)|^2\,dA(z)
+\]
+with $\varphi(z)=z$ gives the trace assertion; see
+\cite[equation~(1.1)]{Pessoa}. The remaining identity follows.
+\end{proof}
+
+In particular $Q=[T^*,T]$ is positive, injective, and trace class. On an
+annulus, the trace can also be seen directly: normalized Laurent
+monomials give a bilateral weighted shift with increasing squared
+weights tending to $a^2$ and $b^2$ at the two ends. The trace of the
+self-commutator telescopes to $b^2-a^2=|\Omega|/\pi$.
+
+\subsection{The projection connection and the necessary basepoint gauge}
+
+For $a\in\C$, define $\Berg_a=\ker(\bar\partial-a)$. Multiplication by
+\[
+ (M_af)(z)=e^{a\bar z-\bar a z}f(z)
+\]
+is unitary and identifies $\Berg$ with $\Berg_a$. In this fixed frame,
+the orthogonal-projection connection has form
+\begin{equation}\label{eq:berry-connection}
+ \omega=PM_a^*dM_aP=T^*\,da-T\,d\bar a.
+\end{equation}
+Its curvature is
+\begin{equation}\label{eq:berry-curvature}
+ d\omega+\omega\wedge\omega
+ =-[T^*,T]\,da\wedge d\bar a
+ =2iQ\,d(\operatorname{Re}a)\wedge d(\operatorname{Im}a).
+\end{equation}
+
+For the circle $a=\rho e^{i\theta}$, let $W_\rho(0)=I$ and
+\begin{equation}\label{eq:berry-ode}
+ \frac{d}{d\theta}W_\rho(\theta)
+ =-i\rho\big(e^{i\theta}T^*+e^{-i\theta}T\big)W_\rho(\theta).
+\end{equation}
+Its monodromy is $V_\rho=W_\rho(2\pi)$. To compare the circles at the
+fixed basepoint $a=0$, put
+\[
+ B=T^*-T,\qquad R_\rho=e^{-\rho B},\qquad
+ \widetilde V_\rho=R_\rho^*V_\rho R_\rho,
+ \qquad \mathcal U_\rho=\widetilde V_\rho^*.
+\]
+This conjugation is needed: positivity of the radial logarithmic
+derivative is not asserted for the unbased monodromy.
+
+\begin{proposition}\label{prop:berry-area}
+The right generator $-i\mathcal U_\rho^*\partial_\rho\mathcal U_\rho$
+is positive and trace class, and
+\begin{equation}\label{eq:berry-area}
+ \int_0^{\sqrt E/2}
+ \tr\big(-i\mathcal U_\rho^*\partial_\rho\mathcal U_\rho\big)\,d\rho
+ =\frac{E|\Omega|}{2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Differentiating the bounded-operator ODE \eqref{eq:berry-ode}, or applying
+the variation formula for the curvature \eqref{eq:berry-curvature}, gives
+\[
+ \partial_\rho V_\rho+BV_\rho-V_\rho B
+ =-2i\rho V_\rho
+ \int_0^{2\pi}W_\rho(\theta)^*QW_\rho(\theta)\,d\theta.
+\]
+Since $R_\rho'=-BR_\rho$, it follows that
+\[
+ \partial_\rho\mathcal U_\rho=iK_\rho\mathcal U_\rho,
+ \qquad
+ K_\rho=2\rho R_\rho^*
+ \left(\int_0^{2\pi}W_\rho(\theta)^*QW_\rho(\theta)\,d\theta\right)R_\rho.
+\]
+The operator $K_\rho$ is positive and trace class. The right generator is
+$\mathcal U_\rho^*K_\rho\mathcal U_\rho$, and its trace is
+$4\pi\rho\tr Q=4\rho|\Omega|$. Integration proves
+\eqref{eq:berry-area}.
+\end{proof}
+
+\subsection{The first disk resonance is missed}
+
+Despite \eqref{eq:berry-area}, this holonomy does not have the spectral
+correspondence required for a P\'olya argument.
+
+\begin{theorem}\label{thm:berry-obstruction}
+For $\Omega=B_1$ and $E=j_{0,1}^2$, no continuous eigenphase lift of
+$\mathcal U_{\sqrt E/2}$, starting at zero, completes one turn. The phase
+lifts are uniformly separated from $2\pi$ at this energy, although
+$N_{B_1}(E)=1$.
+\end{theorem}
+
+\begin{proof}
+The Bergman orthonormal basis is
+\[
+ e_n(z)=\sqrt{\frac{n+1}{\pi}}\,z^n,\qquad n\ge0.
+\]
+In this basis,
+\begin{equation}\label{eq:bergman-shift}
+ Te_n=\sqrt{\frac{n+1}{n+2}}e_{n+1},\qquad
+ Ne_n=ne_n,\qquad
+ Qe_n=\frac1{(n+1)(n+2)}e_n.
+\end{equation}
+Put $k=2\rho$. Conjugating \eqref{eq:berry-ode} by $e^{-i\theta N}$
+reduces the evolution to the constant operator
+$N-(k/2)(T+T^*)$. Since $e^{-2\pi iN}=I$, the monodromy is unitarily
+equivalent to
+\begin{equation}\label{eq:jacobi-holonomy}
+ \exp(2\pi iA_k),\qquad
+ A_k=N+\frac k2(T+T^*).
+\end{equation}
+The change of sign uses the diagonal unitary $e_n\mapsto(-1)^ne_n$.
+The evolution identity is first checked strongly on $\Dom N$; both
+self-adjoint generators have this domain, and their unitary groups
+preserve it. Uniqueness for the bounded-coefficient ODE then gives the
+identity on the whole Hilbert space. The basepoint conjugation does not
+change the spectrum.
+
+The self-adjoint operator $A_k$ has domain $\Dom N$ and compact
+resolvent. For $k>0$ it is an irreducible Jacobi operator, so its
+eigenvalues are simple. Write them in increasing order as $a_n(k)$.
+They are analytic locally in $k$, with $a_n(0)=n$, and simplicity
+patches these branches globally.
+
+We first prove $a_n(k)<n$ for $k>0$. The bounded shift $T$ preserves
+$\Dom N$, and
+\[
+ [A_k,T]=T+\frac k2Q.
+\]
+The expectation of this commutator in a normalized eigenvector
+$\psi_n(k)$ vanishes. Hellmann--Feynman therefore gives
+\begin{equation}\label{eq:jacobi-derivative}
+ a_n'(k)
+ =\frac12\ip{\psi_n}{(T+T^*)\psi_n}
+ =-\frac k2\ip{\psi_n}{Q\psi_n}<0.
+\end{equation}
+Injectivity of $Q$ gives strictness.
+
+Next put $j=j_{0,1}$ and let $S$ be the unilateral shift. The operator
+\[
+ J=N+\frac j2(S+S^*)
+\]
+has ground eigenvalue $-1$. Indeed,
+$v_m=(-1)^mJ_{m+1}(j)$ satisfies $Jv=-v$ by the Bessel recurrence and
+$J_0(j)=0$. Factorial decay in the index gives $v\in\Dom N$, and after the alternating-sign
+conjugation all its entries are positive. This identifies the ground
+state: for the conjugated Jacobi operator the ground vector can be taken
+nonnegative by the quadratic form, and irreducibility makes it strictly
+positive. Orthogonality excludes a second strictly positive eigenvector.
+
+Compress $A_j$ to the coordinate tail beginning at $n$. After subtracting
+$nI$, its diagonal is $0,1,2,\ldots$ and its off-diagonal magnitudes are
+\[
+ \frac j2\sqrt{\frac{n+m+1}{n+m+2}}<\frac j2
+ \qquad(m\ge0).
+\]
+Its ground energy is strictly greater than $-1$. To see strictness,
+use the alternating-sign conjugation and take its normalized positive
+ground vector. Replacing these smaller magnitudes by $j/2$ strictly
+lowers its quadratic form, while the resulting operator has ground
+energy $-1$. The max--min principle consequently gives
+\begin{equation}\label{eq:jacobi-strip}
+ n-1<a_n(j)<n\qquad(n\ge0).
+\end{equation}
+
+For the adjoint holonomy, the continuous phase lifts are
+\[
+ \theta_n(k)=2\pi\big(n-a_n(k)\big).
+\]
+They begin at zero and increase by \eqref{eq:jacobi-derivative}. Equation
+\eqref{eq:jacobi-strip} gives $0<\theta_n(j)<2\pi$ for every $n$.
+There cannot be phases accumulating at $2\pi$: Tonelli's theorem,
+\eqref{eq:jacobi-derivative}, and completeness of the eigenbasis imply
+\begin{align*}
+ \sum_{n\ge0}(n-a_n(k))
+ &=\int_0^k\frac s2
+   \sum_{n\ge0}\ip{\psi_n(s)}{Q\psi_n(s)}\,ds\\
+ &=\int_0^k\frac s2\tr Q\,ds
+ =\frac{k^2}{4}.
+\end{align*}
+Thus $n-a_n(j)\to0$. Finitely many low phases are each strictly below
+$2\pi$, and all sufficiently high phases are close to zero. This proves
+the uniform separation claimed in the theorem.
+\end{proof}
+
+\begin{remark}
+The uniform gap is from $2\pi$ in the chosen phase lifts. The holonomy
+does not have a spectral gap around $1$: this remains an essential
+spectral point, approached from the phase-zero side.
+
+The failure is in the spectral correspondence, not in the area trace.
+At the first disk resonance the trace records total phase motion
+$j_{0,1}^2/4>1$ in units of $2\pi$, distributed among phases none of which
+has completed a turn. The operator identities
+\eqref{eq:canonical-solution}--\eqref{eq:bergman-inverse-trace} remain
+valid. The sharp singular-value estimate
+\[
+ j\,s_j(C)^2\le\tr[T^*,T]
+\]
+would be precisely \eqref{eq:polya}; ordinary compression inequalities
+and the circle holonomy above do not prove it.
+\end{remark}
+
+\section{The comparison still required for the full conjecture}
+\label{sec:remaining}
+
+For a domain or closed hole $V$, write
+$d_V(E)=|V|E/(4\pi)-N_{\intr V}(E)$, and set
+\[
+ G_T(E)=N_{D_T}(E)-N_D(E)-N_{\intr K_T}(E).
+\]
+Disjoint Dirichlet trial spaces give $G_T(E)\ge0$, including at inclusive
+endpoints. The exact bookkeeping identity is
+\[
+ d_D(E)=d_{D_T}(E)-d_{K_T}(E)+G_T(E).
+\]
+In the first-jump normalization, a contradiction follows if some
+nonempty $T$ satisfies either
+\begin{equation}\label{eq:remaining-count}
+ G_T(1)>d_{K_T}(1)-gk
+\end{equation}
+or the rank threshold \eqref{eq:rank-threshold}.
+Corollary~\ref{cor:inverse-threshold} gives a stronger sufficient
+condition for the latter, but it can ask for more than the actual parent
+rank comparison needs.
+
+The stationary annulus proves that the complete first-order weighted
+stress condition cannot by itself provide product descent. The exact
+resolvent calculation shows why controlling the least coupling in the
+fixed child space can miss gains due to changes of spectral ordering.
+The plane-wave and Bergman calculations identify separate obstructions
+to direct extensions of the simply connected spectral correspondence.
+
+What remains unproved is a global comparison using positive surplus or
+the full minimizing property, allowing the occupied states to change
+under filling and retaining the joint interface response. No argument
+here establishes \eqref{eq:remaining-count} or \eqref{eq:rank-threshold}
+for every hypothetical first-jump optimizer. Consequently, the full
+planar Dirichlet P\'olya conjecture remains unresolved by this note.
+
+\begin{thebibliography}{9}
+
+\bibitem{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+Journal of the London Mathematical Society \textbf{113} (2026), no.~2,
+e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+
+\bibitem{Handoff}
+\emph{Planar Dirichlet P\'olya by induction on the number of holes},
+unpublished research handoff, 24 November 2026.
+
+\bibitem{Pessoa}
+L.~V.~Pessoa,
+\emph{The Hilbert--Schmidt norm of Hankel operators on poly-Bergman spaces},
+Integral Equations and Operator Theory \textbf{82} (2015), 249--265.
+\href{https://doi.org/10.1007/s00020-015-2225-6}{doi:10.1007/s00020-015-2225-6}.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+preprint, 2026.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+
+\end{thebibliography}
+\end{document}

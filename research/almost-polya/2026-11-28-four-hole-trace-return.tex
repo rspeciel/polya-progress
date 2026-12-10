@@ -1,0 +1,666 @@
+% Created: 2026-11-28
+% Edited: 2026-11-28, 2026-12-10
+% Supplied source: four-hole-polya-trace-reductions.tex
+% SHA-256: 693f248bb66372758b22dc423ea5c28550fc99d0a5bebf8aeb9c9aa063475ba9
+% Assignment: 2026-11-28-side-128-four-hole-polya-handoff.tex, Conjecture 3.
+% 
+% Continuation of the third conjecture in the side-128 handoff.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{n_-}
+\setlength{\emergencystretch}{2em}
+\title{The finite angular trace certificate for four round holes\\
+\large Exact reductions, uniform estimates and a numerical test}
+\author{}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the third conjecture in the side-$128$ reduction of the
+planar one-percent P\'olya bound. The compressed Green matrix admits an
+exact variational interpretation, including at its zero eigenvalues.
+Eliminating the disk interiors gives an exterior quadratic form with a
+positive boundary contribution on the high angular frequencies. A radial
+comparison yields a uniform approximation by a Dirichlet problem with
+slightly smaller holes, and a spectral-tail estimate gives a one-sided
+certificate for numerical computation of the negative index. Neither
+estimate requires a uniform lower bound on the distances between the
+circles or from the circles to the square boundary. A floating-point
+calculation for four nearly tangent disks near a square resolvent pole
+supports the conjecture. The required uniform counting inequality remains
+open.
+\end{abstract}
+
+\paragraph{Integration and evidence.}
+This return addresses the finite trace certificate from the original
+side-$128$ assignment. The trace upper
+comparison was established in the original assignment.
+The exact compressed inertia, disk elimination, smaller-hole
+comparison and spectral-tail estimates below are supplied analytic
+arguments with a bounded intake review. The decisive uniform
+count remains open. The numerical table is retained as a supplied
+floating-point observation.
+
+
+\section{The conjecture}
+
+For a bounded open set $D\subset\R^2$, let $H_D$ be the Friedrichs
+Dirichlet Laplacian and let $N_D(E)$ count its eigenvalues at or below
+$E$, with multiplicity. Write $n_{\le0}$ for the nonpositive index of
+a quadratic form and $\ind$ for its strictly negative index.
+
+Let $\mathcal C$ consist of the sets
+\[
+ V=Q\setminus\bigcup_{i=1}^m B_i,
+ \qquad Q=(0,\ell)^2,\quad 0<\ell\le128,\quad 0\le m\le4,
+\]
+where the $B_i=\overline{B(c_i,r_i)}$ are pairwise disjoint closed
+disks of positive radius strictly inside $Q$. In particular, $r_i<64$.
+There is no uniform positive lower bound on the gaps in this family.
+We retain the notation and inclusive counting convention of the
+original handoff.
+
+Set
+\[
+ \mathcal H_\partial=\bigoplus_{i=1}^m L^2(\partial B_i,ds),
+ \qquad \gamma:H^1_0(Q)\longrightarrow\mathcal H_\partial,
+\]
+where $\gamma$ is the joint trace, and let $\Pi$ be the orthogonal
+projection onto the angular Fourier modes $|n|\le128$ on each circle
+separately. For $E\notin\sigma(H_Q)$ set
+\[
+ G_\Pi(E)=\Pi\gamma(H_Q-E)^{-1}\gamma^*\Pi
+ \quad\text{on }\operatorname{ran}\Pi.
+\]
+Here the resolvent is interpreted as the inverse of the shifted form
+from the form dual to $H^1_0(Q)$. The matrix has order $257m\le1028$.
+For $m=0$ it is empty and its index is zero.
+
+\begin{conjecture}[Finite angular trace certificate: Conjecture 3 of the handoff]
+\label{c:trace}
+For every $V\in\mathcal C$ and every $1.002<E<1.0021$ with
+$E\notin\sigma(H_Q)$,
+\begin{equation}\label{eq:trace}
+ N_Q(E)-\sum_{i=1}^m N_{\operatorname{int}B_i}(E)
+ -\ind(G_\Pi(E))\le\frac{1.001\,E|V|}{4\pi}.
+\end{equation}
+\end{conjecture}
+
+The left-hand side of \eqref{eq:trace} bounds $N_V(E)$ from above.
+Indeed, extension by zero embeds the exterior and disk occupied spaces
+in the form space with $\Pi\gamma u=0$. Their squared norms and shifted
+forms add because they are supported in disjoint open sets. The
+inclusive inertia identity below then gives the upper comparison by
+min--max. Thus Conjecture~\ref{c:trace} would imply
+$4\pi N_V(1.002)\le1.001\cdot1.002|V|$, by taking regular energies
+approaching $1.002$ from above. This is the third step of the proposed
+reduction of the unrestricted planar one-percent P\'olya bound.
+
+\section{An exact inertia identity}
+
+The Green matrix and its poles can be removed entirely from the
+variational formulation. Set
+\[
+ \mathcal K_\Pi=\{u\in H^1_0(Q):\Pi\gamma u=0\},
+\]
+and let $H_\Pi$ be the self-adjoint operator on $L^2(Q)$ associated
+with the Dirichlet form restricted to $\mathcal K_\Pi$. This form
+is closed, densely defined (it contains the smooth functions supported
+away from the circles), and has compact resolvent. Write $N_\Pi(E)$
+for its inclusive counting function.
+
+\begin{proposition}\label{p:inertia}
+For every $E\notin\sigma(H_Q)$,
+\begin{equation}\label{eq:inertia}
+ N_\Pi(E)=N_Q(E)-\ind(G_\Pi(E)).
+\end{equation}
+In particular, the identity holds when $G_\Pi(E)$ is singular.
+\end{proposition}
+
+\begin{proof}
+Write $A=\Pi\gamma$ and
+\[
+ q_E(u,v)=\int_Q(\nabla u\cdot\nabla\overline v-Eu\overline v).
+\]
+This is a nondegenerate Hermitian form on $H^1_0(Q)$, with boundedly
+invertible associated map to the form dual. The map $A$ is surjective
+onto $\operatorname{ran}\Pi$: prescribed finite Fourier data can be
+extended in disjoint tubular neighborhoods of the circles.
+
+Let $W=(H_Q-E)^{-1}A^*(\operatorname{ran}\Pi)$. Then the lift
+$f\mapsto (H_Q-E)^{-1}A^*f$ identifies the restriction of $q_E$ to
+$W$ with the Hermitian form of $G_\Pi(E)$, and
+\[
+ \mathcal K_\Pi=W^{\perp_{q_E}}.
+\]
+Decompose $W=W_1\oplus W_0$, where $W_0$ is the radical of
+$q_E|_W$, and $q_E|_{W_1}$ is nondegenerate. Put $d=\dim W_0$.
+Inside $W_1^{\perp_{q_E}}$, the isotropic space $W_0$ can be
+completed to a nondegenerate space $\mathcal P$ of signature $(d,d)$
+in which $W_0$ is maximal isotropic. Indeed, nondegeneracy supplies
+vectors dual to a basis of $W_0$ for the form $q_E$; subtracting
+suitable linear combinations of that basis makes the dual vectors
+mutually isotropic. Taking the orthogonal complement of
+$W_1\oplus\mathcal P$ gives a $q_E$-orthogonal decomposition
+\[
+ H^1_0(Q)=W_1\oplus\mathcal P\oplus Z,
+ \qquad \mathcal K_\Pi=W_0\oplus Z.
+\]
+The form on $Z$ is nondegenerate, so its nonpositive index equals
+its negative index. Consequently,
+\begin{align*}
+ \ind(q_E)&=\ind(G_\Pi(E))+d+\ind(q_E|_Z),\\
+ n_{\le0}(q_E|_{\mathcal K_\Pi})&=d+\ind(q_E|_Z).
+\end{align*}
+The min--max principle and the assumption that $E$ is regular for
+$H_Q$ identify these indices with $N_Q(E)$ and $N_\Pi(E)$,
+respectively, giving \eqref{eq:inertia}.
+\end{proof}
+
+Thus Conjecture~\ref{c:trace} is equivalent to
+\begin{equation}\label{eq:constrained}
+ N_\Pi(E)-\sum_iN_{\operatorname{int}B_i}(E)
+ \le\frac{1.001\,E|V|}{4\pi}.
+\end{equation}
+Proximity to square eigenvalues is an issue for the numerical resolvent
+representation, not for the underlying constrained form.
+
+\section{Exact elimination of the disk interiors}
+
+Let
+\[
+ \mathcal X_\Pi=\{v\in H^1(V):v|_{\partial Q}=0,\ \Pi\gamma v=0\},
+\]
+where on $V$ the symbol $\gamma$ denotes the traces on the circles
+from the exterior. We write $g_{i,n}$ for the Fourier coefficients of
+$v|_{\partial B_i}$ in the orthonormal basis
+$(2\pi r_i)^{-1/2}e^{in\vartheta}$ of $L^2(\partial B_i,ds)$.
+For $|n|\ge129$ set
+\[
+ d_{i,n}(E)=\sqrt E\,\frac{J'_{|n|}(\sqrt E\,r_i)}
+                                  {J_{|n|}(\sqrt E\,r_i)}.
+\]
+These coefficients are well-defined: the angular modes in question
+have Dirichlet spectrum strictly above $E$, since
+$n^2/r_i^2\ge129^2/64^2>1.0021$.
+
+\begin{proposition}\label{p:exterior}
+Define the form on $\mathcal X_\Pi$
+\begin{equation}\label{eq:b}
+ b_E(v)=\int_V(|\nabla v|^2-E|v|^2)
+ +\sum_{i=1}^m\sum_{|n|\ge129}d_{i,n}(E)|g_{i,n}|^2.
+\end{equation}
+For every energy in Conjecture~\ref{c:trace},
+\begin{equation}\label{eq:exterior}
+ N_Q(E)-\sum_iN_{\operatorname{int}B_i}(E)-\ind(G_\Pi(E))
+ =n_{\le0}(b_E).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:dtn}
+ d_{i,n}(E)\ge\sqrt{n^2/r_i^2-E}>1.749.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Every admissible trace $g_i$ contains only angular frequencies
+$|n|\ge129$. On this angular subspace the shifted disk form is
+coercive. The trace has a unique Helmholtz extension $P_i(E)g_i$
+in that subspace. Its normal derivative is given by the above
+Bessel quotient, by separation of variables. The extension is
+well-defined for $H^{1/2}$ traces by coercivity; its energy is the
+boundary pairing in \eqref{eq:b}.
+
+Every $u\in\mathcal K_\Pi$ is uniquely specified by its exterior
+restriction $v\in\mathcal X_\Pi$ and its disk restrictions
+\[
+ u|_{B_i}=P_i(E)g_i+w_i,\qquad w_i\in H^1_0(\operatorname{int}B_i).
+\]
+Conversely, these data give a function in $\mathcal K_\Pi$ by
+matching the traces. The Helmholtz equation gives the orthogonal
+splitting
+\[
+ q_E(u,u)=b_E(v)+\sum_i q_{E,\operatorname{int}B_i}(w_i,w_i),
+\]
+where $q_{E,D}$ denotes the shifted Dirichlet energy integral over
+$D$. Taking nonpositive indices and using Proposition~\ref{p:inertia}
+gives \eqref{eq:exterior}. Disk eigenvalues at energy $E$ cause no
+problem: any resonant angular modes are among those whose prescribed
+traces vanish.
+
+For \eqref{eq:dtn}, consider the radial coefficient $a(s)$ of an
+angular mode $n$ in a disk of radius $r$, and put
+$\alpha=\sqrt{n^2-Er^2}$. The shifted energy satisfies
+\begin{align*}
+ \int_0^r\left(|a'|^2+\left(\frac{n^2}{s^2}-E\right)|a|^2\right)s\,ds
+ &\ge\int_0^r\left(s|a'|^2+\frac{\alpha^2}{s}|a|^2\right)ds\\
+ &\ge\alpha |a(r)|^2.
+\end{align*}
+The second inequality follows by completing the square with
+$a'-\alpha a/s$ and integrating the derivative of $|a|^2$;
+it extends to the finite-energy space by density. The boundary
+norm has radial factor $r$, so minimizing the shifted energy
+for prescribed boundary data gives $d_{i,n}(E)\ge\alpha/r$.
+Finally,
+\[
+ \sqrt{129^2/64^2-1.0021}=1.749469\ldots>1.749.
+\]
+\end{proof}
+
+The conjecture is therefore a P\'olya-type inequality for an exterior
+problem with Dirichlet conditions in the first $257$ angular modes
+and a positive, energy-dependent Dirichlet-to-Neumann boundary form
+in the remaining modes. The coercivity of that boundary contribution
+is independent of the gaps between the disks.
+
+\section{A uniform comparison with smaller Dirichlet holes}
+
+For $0<\rho<1$, write
+\[
+ V_\rho=Q\setminus\bigcup_i\overline{B(c_i,\rho r_i)},
+ \qquad
+ \alpha_*=\sqrt{129^2-64^2(1.0021)},\qquad
+ \delta_\rho=\frac{2}{\rho^{-2\alpha_*}-1}.
+\]
+
+\begin{theorem}\label{t:shrink}
+Throughout the parameter range of Conjecture~\ref{c:trace},
+\begin{multline}\label{eq:shrink}
+ N_V(E)\le N_Q(E)-\sum_iN_{\operatorname{int}B_i}(E)
+ -\ind(G_\Pi(E))\\
+ \le N_{V_\rho}((1+\delta_\rho)E).
+\end{multline}
+The comparison is uniform up to arbitrarily small positive gaps
+between the disks and from the disks to the square boundary.
+\end{theorem}
+
+\begin{proof}
+Fix a disk of radius $r$ and an angular frequency $|n|\ge129$.
+Let $w$ denote the regular radial Helmholtz solution with $w(r)=1$,
+and put $\alpha=\sqrt{n^2-Er^2}$. Its radial equation is
+\[
+ -(sw')'+\left(\frac{n^2}{s}-Es\right)w=0.
+\]
+The zeroth-order coefficient is positive on $(0,r]$. The function
+$(s/r)^\alpha$ is a supersolution: applying the radial operator
+multiplies it by $E(r^2/s-s)\ge0$. The maximum principle, with
+regularity at the origin, gives
+\begin{equation}\label{eq:decay}
+ 0<w(s)\le(s/r)^\alpha,\qquad 0<s\le r.
+\end{equation}
+
+We replace $w$ by a radial extension $w\chi$ on $[\rho r,r]$,
+with $\chi(\rho r)=0$, $\chi(r)=1$, and extend it by zero below
+$\rho r$. The ground-state transform gives the exact additional
+shifted energy, relative to $w$ on the full disk,
+\[
+ \int_{\rho r}^r sw(s)^2|\chi'(s)|^2\,ds.
+\]
+Indeed, the boundary term at $r$ is $rw'(r)$ in both energies,
+and the inner boundary term vanishes. Minimizing the additional
+energy over $\chi$ gives
+\[
+ \left(\int_{\rho r}^r\frac{ds}{sw(s)^2}\right)^{-1}
+ \le\frac{2\alpha}{\rho^{-2\alpha}-1},
+\]
+where the inequality follows from \eqref{eq:decay}. The original
+shifted radial energy is at least $\alpha$ by the proof of
+Proposition~\ref{p:exterior}. Hence introducing the inner Dirichlet
+condition increases that energy by a relative factor at most
+\[
+ \frac{2}{\rho^{-2\alpha}-1}\le\delta_\rho.
+\]
+
+Apply this construction to all unconstrained angular modes on all
+disks, leaving $v$ unchanged on $V$. This defines a linear injective
+extension $J_\rho:\mathcal X_\Pi\to H^1_0(V_\rho)$. To justify
+convergence in the Sobolev space, the preceding energy estimate
+bounds the shifted energy of the annular extension by
+$(1+\delta_\rho)$ times that of the full disk extension; on the
+high angular subspace the shifted energy uniformly controls the
+ordinary Dirichlet energy. The traces match at the original circles.
+Summing the mode estimates yields
+\[
+ q_{E,V_\rho}(J_\rho v,J_\rho v)
+ \le b_E(v)+\delta_\rho\sum_i
+ q_{E,\operatorname{int}B_i}(P_i(E)g_i,P_i(E)g_i).
+\]
+If $b_E(v)\le0$, positivity of the disk contributions implies
+\[
+ \sum_i q_{E,\operatorname{int}B_i}(P_i(E)g_i,P_i(E)g_i)
+ \le E\|v\|_{L^2(V)}^2.
+\]
+It follows that
+\begin{align*}
+ q_{(1+\delta_\rho)E,V_\rho}(J_\rho v,J_\rho v)
+ &\le\delta_\rho E
+ \left(\|v\|_{L^2(V)}^2-\|J_\rho v\|_{L^2(V_\rho)}^2\right)\\
+ &\le0.
+\end{align*}
+The upper bound in \eqref{eq:shrink} now follows from injectivity,
+min--max and \eqref{eq:exterior}. For the lower bound, restrict
+$b_E$ to $H^1_0(V)$, where the boundary contributions vanish.
+\end{proof}
+
+For reference, $\alpha_*=111.966059\ldots$, and the numerical values
+of $\delta_\rho$ are as follows (rounded):
+\[
+\begin{array}{c|r}
+ \rho & \delta_\rho\\ \hline
+ 0.99 & 0.235478\\
+ 0.98 & 0.0219282\\
+ 0.97 & 0.00218409\\
+ 0.96 & 0.000214307\\
+ 0.95 & 0.0000205416
+\end{array}
+\]
+For instance, choosing $\rho=0.96$ gives the uniform comparison
+\[
+ N_Q(E)-\sum_iN_{\operatorname{int}B_i}(E)-\ind(G_\Pi(E))
+ \le N_{V_{0.96}}(1.000215 E).
+\]
+This controls the energy error from the angular truncation, but the
+shrinking of the holes increases the material area. Even if sharp
+P\'olya were available for $V_\rho$, the resulting upper bound would
+be
+\[
+ \frac{(1+\delta_\rho)E}{4\pi}
+ \left(|V|+(1-\rho^2)\sum_i|B_i|\right),
+\]
+which can considerably exceed the right-hand side of
+\eqref{eq:trace}. Thus Theorem~\ref{t:shrink} does not close the
+conjecture.
+
+\section{A one-sided bound for the spectral tail}
+
+A direct computation of the negative index requires a rigorous bound
+on the omitted positive part of the square resolvent. Let
+$(\lambda_j,\phi_j)$ be the normalized Dirichlet eigensystem of $Q$.
+For $T>E$ set
+\[
+ G_{\Pi,T}(E)=\sum_{\lambda_j\le T}
+ \frac{(\Pi\gamma\phi_j)\otimes(\Pi\gamma\phi_j)^*}{\lambda_j-E},
+\]
+where $a\otimes a^*$ denotes the rank-one operator with matrix $aa^*$.
+
+\begin{proposition}\label{p:tail}
+If $m\ge1$ and $r_{\min}=\min_i r_i$, then
+\begin{equation}\label{eq:tail}
+ 0\le G_\Pi(E)-G_{\Pi,T}(E)
+ \le\frac{2\sqrt T+2/r_{\min}}{T-E}\,I.
+\end{equation}
+In particular, with $c_T=(2\sqrt T+2/r_{\min})/(T-E)$,
+\begin{equation}\label{eq:cert}
+ \ind(G_\Pi(E))\ge\ind(G_{\Pi,T}(E)+c_TI).
+\end{equation}
+The estimates require no separation assumptions and hold for any
+orthogonal compression of the joint trace, not just the specified
+angular projection.
+\end{proposition}
+
+\begin{proof}
+Apply the divergence theorem on a disk to the vector field
+$(x-c_i)|u(x)|^2/r_i$. By density, for every $u\in H^1(Q)$,
+\[
+ \int_{\partial B_i}|u|^2\,ds
+ \le\frac{2}{r_i}\|u\|_{L^2(B_i)}^2
+ +2\|u\|_{L^2(B_i)}\|\nabla u\|_{L^2(B_i)}.
+\]
+Since the disks are disjoint, summing and applying Cauchy--Schwarz
+shows that
+\[
+ \|\gamma u\|^2_{\mathcal H_\partial}
+ \le\frac{2}{r_{\min}}\|u\|^2_{L^2(Q)}
+ +2\|u\|_{L^2(Q)}\|\nabla u\|_{L^2(Q)}.
+\]
+On the square spectral subspace corresponding to $\lambda_j>T$,
+\[
+ \|u\|_{L^2(Q)}^2\le\frac{q_E(u,u)}{T-E},\qquad
+ \|\nabla u\|_{L^2(Q)}^2\le\frac{Tq_E(u,u)}{T-E}.
+\]
+The trace estimate thus gives
+$\|\Pi\gamma u\|^2\le c_T q_E(u,u)$ on that positive spectral
+subspace. The omitted resolvent contribution is the Gram operator
+of this trace map with respect to the shifted energy inner product,
+so it is positive and bounded by $c_TI$. This proves
+\eqref{eq:tail}. The min--max principle for Hermitian matrices
+then gives \eqref{eq:cert}.
+\end{proof}
+
+In particular, a strictly negative subspace of
+$G_{\Pi,T}(E)+c_TI$ yields at least as many strictly negative
+directions for $G_\Pi(E)$. This has the correct sign for proving
+Conjecture~\ref{c:trace}, unlike a bare truncation of the spectral
+sum. One can also use fewer angular modes, since the negative index
+of a compression cannot exceed the negative index of the full matrix.
+The dependence on $r_{\min}$ remains a difficulty if this bound is
+to be used uniformly as disks shrink to points.
+
+\section{A numerical test near tangencies and a square pole}
+
+To stress-test the joint trace calculation, consider four equal disks
+in a nearly maximally packed symmetric configuration. Take
+\[
+ E=1.00205,\qquad \ell=\pi\sqrt{\frac{1658}{E+\varepsilon}},
+ \qquad r=\frac{\ell}{4}-0.01,
+\]
+with centers
+\[
+ (\ell/4,\ell/4),\quad (\ell/4,3\ell/4),\quad
+ (3\ell/4,\ell/4),\quad (3\ell/4,3\ell/4).
+\]
+Here $\ell\simeq127.79017$ and $r\simeq31.93754$. The adjacent
+circle-circle gaps are $0.02$, and the smallest circle-square gaps
+are $0.01$. Since $1658=17^2+37^2$ (with no other positive unordered
+representation as a sum of two squares), $E+\varepsilon$ is a double
+square eigenvalue. Both signs of $\varepsilon$ are tested.
+
+For this calculation use only the frequencies $|n|\le40$ on each
+circle, so that the compressed matrix has order $324$, and truncate
+the square spectrum at $T=9$. The bound in \eqref{eq:tail} is
+$c_T\simeq0.758022$. The required negative index for
+\eqref{eq:trace} is
+\[
+ \max\left(0,\left\lceil N_Q(E)-4N_{\operatorname{int}B_1}(E)
+ -\frac{1.001E|V|}{4\pi}\right\rceil\right).
+\]
+
+The following formulas specify the numerical construction. Write
+$k_x=\pi a/\ell$, $k_y=\pi b/\ell$, $k=(k_x^2+k_y^2)^{1/2}$
+for positive integers $a,b$. The normalized square eigenfunctions
+are $\phi_{a,b}(x,y)=(2/\ell)\sin(k_x x)\sin(k_y y)$.
+For a center $c=(c_x,c_y)$, the coefficient of the normalized
+angular mode $(2\pi r)^{-1/2}e^{in\vartheta}$ in the trace of
+$\phi_{a,b}$ is
+\[
+ -\frac{\sqrt{2\pi r}}{2\ell}\,i^nJ_n(kr)
+ \sum_{s,t\in\{-1,1\}} st\,
+ e^{i(sk_x c_x+tk_y c_y)}
+ e^{-in\arg(sk_x+i tk_y)}.
+\]
+This follows from the plane-wave expansion of the product of sines
+and the Jacobi--Anger formula. Assemble these coefficients as the
+columns of the matrix $F$ for the square modes with $\lambda_j\le T$.
+The truncated Green matrix is then
+$F\,\operatorname{diag}((\lambda_j-E)^{-1})F^*$.
+The square count is obtained by integer lattice enumeration and the
+disk count by comparing the positive Bessel zeros with $r\sqrt E$,
+with multiplicity two for positive angular frequencies and one for
+frequency zero.
+
+\begin{center}
+\begin{tabular}{lrr}
+ \hline
+ Quantity & $\varepsilon=10^{-8}$ & $\varepsilon=-10^{-8}$\\
+ \hline
+ Square count & 1260 & 1262\\
+ Individual disk count & 240 & 240\\
+ Target upper bound & 280.373 & 280.373\\
+ Required negative index & 20 & 22\\
+ Eigenvalues below $-c_T$ & 49 & 51\\
+ Eigenvalue at the required index & $-2.245$ & $-2.245$\\
+ \hline
+\end{tabular}
+\end{center}
+Here the eigenvalues are arranged in nondecreasing order. These
+floating-point results were reproduced using SciPy's Bessel functions,
+Bessel zeros and Hermitian eigensolver. The observed margin is
+substantial even with an angular cutoff of $40$ rather than $128$.
+The tail estimate is rigorous, but the Bessel evaluations, counts
+and matrix eigenvalues were not enclosed by interval arithmetic.
+Thus the table supplies numerical evidence, not a certified
+verification of even these two parameter configurations.
+
+\section{The remaining obstruction and possible approaches}
+
+Introduce the Weyl deficits of the square and the disks,
+\[
+ D_Q(E)=\frac{E|Q|}{4\pi}-N_Q(E),\qquad
+ D_i(E)=\frac{Er_i^2}{4}-N_{\operatorname{int}B_i}(E).
+\]
+Then Conjecture~\ref{c:trace} is equivalent to
+\begin{equation}\label{eq:deficit}
+ \ind(G_\Pi(E))\ge\sum_iD_i(E)-D_Q(E)
+ -\frac{0.001E|V|}{4\pi}.
+\end{equation}
+The heuristic two-term Weyl expressions, in the regime of large
+scaled radii and square side, are
+\[
+ D_Q(E)\sim\frac{\ell\sqrt E}{\pi},\qquad
+ D_i(E)\sim\frac{r_i\sqrt E}{2}.
+\]
+These are not uniform error estimates for the present parameter range.
+They explain why subtracting the disk counts alone can be insufficient
+for several large disks, and suggest that only a relatively small
+fraction of the propagating angular modes may be needed to recover
+the deficit.
+
+Several approaches have been considered:
+\begin{itemize}
+\item \emph{Independent disk estimates.} Lower bounds on the negative
+indices of the individual diagonal Green blocks cannot simply be
+added. The off-diagonal interactions can reduce the joint negative
+index, so a quantitative or structural control of the simultaneous
+negative directions is needed.
+\item \emph{Dirichlet--Neumann bracketing.} Artificial Neumann
+interfaces can introduce boundary contributions of the same order
+as the deficit one seeks to recover. The resulting elementary
+bracketing estimates do not supply \eqref{eq:deficit}.
+\item \emph{Radial comparison.} Theorem~\ref{t:shrink} supplies a
+uniform estimate for angular truncation, but the increase in material
+area prevents it from closing \eqref{eq:trace}.
+\item \emph{Annular spectral estimates.} The Dirichlet P\'olya theorem
+for annuli of Filonov, Levitin, Polterovich and Sher~\cite{FLPS}
+uses angular separation of variables and related lattice counting
+estimates. These are not directly available for a square with
+arbitrarily positioned disks.
+\item \emph{Validated computation.} Proposition~\ref{p:tail} gives
+a one-sided sufficient negative-index certificate. A complete
+computer-assisted argument would still need a finite covering of the
+parameter space, rigorous eigenvalue and Bessel enclosures, control
+near count discontinuities and square poles, and treatment of the
+degenerate limits, including vanishing radii and gaps. No such
+covering or termination argument has been established.
+\end{itemize}
+
+The central unresolved step is a uniform lower bound on the joint
+negative index in \eqref{eq:deficit}, or equivalently an upper bound
+on the nonpositive index of the exterior form \eqref{eq:b}.
+The exact inertia identity, the elimination of the disk interiors,
+the smaller-hole comparison and the spectral-tail estimate are
+proved above; the numerical tests are encouraging but not exhaustive
+or certified. Conjecture~\ref{c:trace} remains open.
+
+
+\begin{thebibliography}{9}
+\bibitem{FLPS}
+N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. Lond. Math. Soc.} \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\end{thebibliography}
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.]
+Certify the bound \eqref{eq:trace} for the full four-hole family and
+each $1.002<E<1.0021$ regular for the enclosing square.
+
+\item[Status.]
+Conjecture~\ref{c:trace} is open. The supplied proofs of
+Propositions~\ref{p:inertia}, \ref{p:exterior}, and \ref{p:tail} and
+Theorem~\ref{t:shrink} received a bounded intake review. The reported
+test uses floating-point arithmetic.
+
+\item[Hypotheses, conventions, and domain or data regime.]
+Dirichlet counts are inclusive. The negative index of the compressed
+Green matrix is strict, including when the matrix has a kernel. The square
+has side at most $128$ and contains at most four disjoint closed interior
+disks. Arbitrarily small positive clearances between boundaries are
+allowed. For the numerical test use the four radii, near-pole energies,
+and cutoffs specified above.
+
+\item[Inputs read and canonical dependencies.]
+The source document \texttt{four-hole-polya-trace-reductions.tex} is the
+return to Conjecture~3 of the side-128 assignment. The provenance header
+records the digest of the source. The shifted-form lift was compared
+with the upper bound in the assignment and with the regular,
+full-trace identity in the earlier circle Green analysis.
+
+\item[Established result or first unresolved implication.]
+The previous trace upper bound is an accepted input. The supplied
+identity reduces the certificate to the nonpositive index of the
+exterior form \eqref{eq:b}. A uniform estimate of that index, or of
+the joint Green index in \eqref{eq:deficit}, still needs proof.
+
+\item[Attempts ruled out, with the precise obstruction.]
+Separate disk indices do not control the joint index. The
+shrinking-hole comparison pays an extra material area
+$(1-\rho^2)\sum_i|B_i|$, which can exceed the available budget.
+Omitting the positive square spectral tail can overstate the
+negative index. The one-sided correction in \eqref{eq:cert} controls
+that tail with a constant depending on the smallest radius.
+
+\item[Files created or changed.]
+This dated return preserves the source mathematics and adds integration
+context, provenance and the intake checks.
+
+\item[Numerical evidence and unavailable material.]
+The source gives a formula-level specification of the floating-point
+diagnostic for the two signs of $\varepsilon$. It reports $49$ and $51$
+negative directions after the tail correction, against targets $20$ and
+$22$. No original script, raw matrix, or interval certificate was
+supplied.
+
+\item[Checks actually completed and their limits.]
+The intake read the full return and compared the trace construction
+with the earlier shifted-form arguments. It inspected the singular
+inertia decomposition, the sign in the high-mode disk elimination,
+the area charge in the shrink comparison, the direction of the spectral
+tail and the hypotheses of these reductions. Exact square-mode
+enumeration gave $1260$ and $1262$. Specifically the integer
+pairs satisfy $a^2+b^2\le1658 E/(E+\varepsilon)$, and the sole positive
+unordered pair at $1658$ is $(17,37)$. Arithmetic checks also reproduced
+the displayed shrink factors, area budget and trace-tail correction.
+The disk counts and matrix eigenvalues in the floating-point table
+were not replayed. The document was built in scratch space. These
+checks do not constitute an independent proof audit or a certified
+parameter cover.
+
+\item[Next decisive calculation or lemma.]
+Produce one validated near-tangency test using the one-sided
+tail correction, with the double square pole treated separately.
+Extend to a neighborhood of parameters only with a verified
+margin. The full range additionally needs control at vanishing
+radii, vanishing clearances and count discontinuities.
+\end{description}
+
+\end{document}

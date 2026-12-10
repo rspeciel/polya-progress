@@ -1,0 +1,77 @@
+\subsection*{The compact interval $1\le t\le1728$}
+Here we specify the finite computation completing the phase-derivative
+lemma. After substituting $v=2t\sinh u$ in Nicholson's formula,
+\[
+ t(J_m(t)^2+Y_m(t)^2)=\frac4{\pi^2}\int_0^\infty K_0(v)
+ \frac{\cosh(2m\operatorname{arsinh}(v/(2t)))}
+      {\sqrt{1+(v/(2t))^2}}\,dv.
+\]
+For $m=0$ the integrand factor increases with $t$; for $m\ge1$ it
+decreases. Indeed, on writing $v/(2t)=\sinh u$, the logarithmic
+derivative of $\cosh(2mu)/\cosh u$ has sign
+$2m\tanh(2mu)-\tanh u\ge0$. Therefore $\omega_0(t)$ decreases and
+each $\omega_m(t)$, $m\ge1$, increases. For a closed cell $[a,b]$,
+\[
+ \B'(t)\le\frac{\omega_0(a)+2\sum_{m\ge1}\omega_m(b)}{2\pi}
+ \qquad(a\le t\le b).
+\tag{A.12}
+\]
+All cells have $a=n/8$, $b=(n+1)/8$, $8\le n<13824$.
+
+The verifier evaluates $J_0,J_1,Y_0,Y_1$ by directed MPFR operations,
+then uses the exact Bessel recurrence. The following energy estimate
+prevents artificial exponential widening in its oscillatory range.
+For a homogeneous recurrence $z_{n+1}=2nz_n/t-z_{n-1}$, define
+\[
+ H_n=z_n^2+z_{n-1}^2-\frac{2n}{t}z_nz_{n-1}.
+\]
+For $n<t$, the eigenvalues of this quadratic form are $1\pm n/t$.
+The recurrence preserves the form with coefficient $n/t$, and changing
+that coefficient to $(n+1)/t$ gives
+\[
+ H_{n+1}\le H_n\frac{t-n+1}{t-n}.
+\]
+The product telescopes. Consequently every homogeneous propagator
+between indices at most $M=\lfloor t\rfloor-1$ has Euclidean norm at
+most $2t$, since $t-M\ge1$.
+
+At precision 512 bits the program verifies, for each step, that the
+computed central recurrence has residual at most
+$\varepsilon=2^{-470}$ for the \emph{exact} coefficient $2n/t$.
+It also checks both initial errors against $\varepsilon$. Each local
+residual is a one-component forcing of the error recurrence; hence
+every bulk component lies within
+\[
+ R=2t(M+2)\varepsilon
+\]
+of its computed center. After order $M$, the code restores these
+intervals for both preceding components and continues ordinary
+outward interval recurrence. The few points with $\lfloor t\rfloor<3$
+use interval recurrence from the outset.
+
+The angular cutoff is $N=\lceil t\rceil+100$. The code checks
+$Y_N,Y_{N-1}<0$ and, with $z_n=-Y_n$, verifies
+$z_N/z_{N-1}\ge N/t$. Since $N\ge t+1$, the recurrence proves
+\[
+ \frac{z_{n+1}}{z_n}\ge\frac{2n}{t}-\frac tn
+ \ge\frac{n+1}{t}\qquad(n\ge N).
+\]
+Thus, with $\rho=t^2/(N+1)^2<1$, the omitted positive-order velocity
+sum is at most
+\[
+ \frac{4}{\pi t z_N^2}\frac{\rho}{1-\rho}.
+\tag{A.13}
+\]
+Every denominator is bounded from below, and all final upper bounds
+are directed upward. The acceptance test is the exact MPFR comparison
+of the right side of (A.12), including (A.13), with $a/2+3/5$.
+No binary64 number is used to accept a cell.
+
+The program \texttt{root\_bprime\_stable.c}, together with its shared
+utilities \texttt{root\_bprime\_verify.c}, passed all 13,816 cells.
+Its largest upward enclosure for the excess over $a/2$ was less than
+$0.571111608$, attained on $[1,9/8]$. The recorded output is
+\texttt{root\_bprime\_stable\_certificate.txt}. Both the interval
+implementation and the energy estimate were independently checked.
+Combined with the analytic half-line proof, this establishes
+$\B'(t)\le t/2+3/5$ for every $t\ge1$.

@@ -1,0 +1,368 @@
+% Created: 2026-10-20
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\hypertarget{analytical-reductions-for-the-universal-one-percent-puxf3lya-bound}{%
+\section{Analytical reductions for the universal one percent Pólya bound}\label{analytical-reductions-for-the-universal-one-percent-puxf3lya-bound}}
+
+20 October 2026.
+
+The target is \[
+ |D|\lambda_k(D)\ge \frac{99}{100}4\pi k
+ \qquad(k\ge1)
+\] for every nonempty bounded open planar set. Eigenvalues are Friedrichs Dirichlet eigenvalues, counted with multiplicity, and counting functions include the endpoint. No connectedness, regularity, or topology bound is imposed.
+
+Three analytical reductions are established below. A compact piecewise linear filter replaces the order 4096 filter, removes energy inflation and both scalar exterior cutoffs, and leaves a cubic clipping problem. A logarithmic local coercivity estimate strengthens the screen for microscopic perforations. An area weighted localization theorem closes the normalization gap in the earlier buffered boundary argument. Its constants currently make it inferior to the existing localization at a one percent deficit.
+
+The universal bound remains open. In particular, a bounded common data relaxation proving the filter comparison has not been constructed. These reductions do not justify starting exhaustive geometry enumeration. Only read only inspection and hand derivations were performed; no computational runs, numerical searches, optimizations, certificate executions, or spectral calculations were launched.
+
+\hypertarget{1-compact-filter-and-an-explicit-error-budget}{%
+\subsection{1 Compact filter and an explicit error budget}\label{1-compact-filter-and-an-explicit-error-budget}}
+
+\hypertarget{11-fourier-data-and-the-baseline-estimate}{%
+\subsubsection{1.1 Fourier data and the baseline estimate}\label{11-fourier-data-and-the-baseline-estimate}}
+
+Let \(A=|D|\), \(E>0\), and \[
+ C=\frac{AE}{4\pi},\quad a_j=\frac{\lambda_j}{E},\quad
+ s=\frac{|p|^2}{E},\quad d\nu(p)=\frac{dp}{(2\pi)^2}.
+\] Choose a complete real orthonormal eigenbasis and set \[
+ b_j(p)=\int_D e^{ip\cdot x}u_j(x)\,dx,
+ \qquad d\mu_j(p)=|b_j(p)|^2d\nu(p).
+\] Completeness and zero extension give \[
+ \sum_j|b_j(p)|^2=A,\qquad
+ \int d\mu_j=1,\qquad \int s\,d\mu_j=a_j.
+ \tag{1}
+\] The orthonormal gradient frame gives \[
+ h(p)=A-s\sum_j\frac{|b_j(p)|^2}{a_j}\ge0,
+ \qquad h(p)\le A.
+ \tag{2}
+\] Indeed, the longitudinal vector plane wave has squared norm \(A\); its overlaps with \(\nabla u_j/\sqrt{\lambda_j}\) have squared modulus \(|p|^2|b_j|^2/\lambda_j\).
+
+For later use, the elementary Fourier bathtub argument gives \[
+ N_D(tE)\le2Ct. \tag{3}
+\] To check the constant directly, for the first \(n\) functions the Fourier density lies between zero and \(A\), has integral \(n\), and has kinetic integral \(\sum_{j\le n}\lambda_j\). Filling a momentum disk minimizes this integral and yields \(\sum_{j\le n}\lambda_j\ge2\pi n^2/A\). If all these eigenvalues are at most \(tE\), (3) follows.
+
+\hypertarget{12-a-compact-ramp-replaces-the-filter-order}{%
+\subsubsection{1.2 A compact ramp replaces the filter order}\label{12-a-compact-ramp-replaces-the-filter-order}}
+
+Fix \(\delta>0\), write \(\beta=1+\delta\), and define \[
+ f(a)=\begin{cases}
+ 1,&0\le a\le1,\\
+ (\beta-a)/\delta,&1<a<\beta,\\
+ 0,&a\ge\beta.
+ \end{cases}
+ \qquad w=f(1-f).
+ \tag{4}
+\] Define \[
+ F(a,s)=f(s)^2+\frac{s}{a}w(s),\qquad
+ R(a,s)=F(a,s)-f(a).
+\] Let \[
+ \mathcal H=\int w(s)h(p)d\nu,\quad
+ \mathcal P=\sum_j\int R_+(a_j,s)d\mu_j,\quad
+ \mathcal N=\sum_j\int R_-(a_j,s)d\mu_j.
+\] Then \[
+ \boxed{C(1+\delta/2)-\operatorname{Tr}f(H_D/E)
+ =\mathcal H+\mathcal P-\mathcal N.} \tag{5}
+\] Here \(R_-\) denotes \(\max\{-R,0\}\). To prove (5), use \(f^2+w=f\) and (1)--(2): \[
+ \sum_jF(a_j,s)|b_j(p)|^2=Af(s)-w(s)h(p).
+\] Radial momentum integration gives \(A\int f(s)d\nu=C\int_0^\infty f(s)ds=C(1+\delta/2)\). The sum involving \(F\) is nonnegative and bounded by \(Af(s)\). The trace of \(f\) is finite by (3), so both signed parts are integrable. No differentiability of \(f\) is used. Its corners cause no functional calculus or integration problem.
+
+Also \[
+ 0\le\mathcal H\le C\delta/6,
+ \qquad N_D(E)\le\operatorname{Tr}f(H_D/E). \tag{6}
+\] The last inequality holds at the same energy and includes the entire threshold eigenspace. There is no filter order or energy inflation to choose.
+
+\hypertarget{13-exact-support-and-exact-exterior-masses}{%
+\subsubsection{1.3 Exact support and exact exterior masses}\label{13-exact-support-and-exact-exterior-masses}}
+
+The negative remainder is zero when \(s\le1\) or \(a\ge\beta\). When \(s\ge\beta\), it equals \(f(a)\). For each row put \[
+ z_j=\int_{s\ge\beta}d\mu_j
+ =1-\int_{s<\beta}d\mu_j.
+ \tag{7}
+\] Thus the entire exterior contribution to the scalar negative objective is exactly \(f(a_j)z_j\). It has no truncation error. The exact first moment also gives \[
+ r_j=\int_{s\ge\beta}s\,d\mu_j
+ =a_j-\int_{s<\beta}s\,d\mu_j\ge\beta z_j.
+ \tag{8}
+\] For actual data, \(z_j=0\) implies \(r_j=0\). If a relaxation retains only the inequality in (8), it is an outer relaxation, potentially allowing an escaped first moment. More fundamentally, (7) compresses this scalar objective only: it does not compress all mixed momentum or current Gram data into independent atoms.
+
+Discarding the rows \(a_j<\eta<1\) costs at most \[
+ \mathcal N_{\rm low}
+ \le\sum_{a_j<\eta}\mu_j(s>1)
+ \le\sum_{a_j<\eta}a_j
+ \le\eta N_D(\eta E)\le2C\eta^2.
+ \tag{9}
+\] The first moment in \(s\), equivalently the second Fourier momentum moment in (1), makes this error quadratic rather than linear. Define \(\mathcal N_{\rm ret}\) by retaining \(\eta\le a_j<\beta\) in the negative objective, including their exact masses (7).
+
+The positive objective remains the full \(\mathcal P\). It has momentum support \(s<\beta\), but it includes spectral rows \(a_j\ge\beta\). Their contribution can be written using two aggregate functions, \[
+ M_0(p)=\sum_{a_j\ge\beta}|b_j(p)|^2,
+ \qquad M_{-1}(p)=\sum_{a_j\ge\beta}\frac{|b_j(p)|^2}{a_j},
+\] as \[
+ \mathcal P_{\rm high}
+ =\int_{s<\beta}\left(f(s)^2M_0(p)+s w(s)M_{-1}(p)\right)d\nu.
+ \tag{10}
+\] This is an exact aggregation of the objective, not a license to choose these functions independently of the remaining data. Dropping a nonnegative portion of \(\mathcal P\) is allowed only by asking for the correspondingly stronger sufficient comparison.
+
+\hypertarget{14-eliminating-high-spectral-rows-from-the-scalar-comparison}{%
+\subsubsection{1.4 Eliminating high spectral rows from the scalar comparison}\label{14-eliminating-high-spectral-rows-from-the-scalar-comparison}}
+
+There is a further exact recombination. Let \(I=\{j:a_j<\beta\}\), let \(\mathcal P_I\) be the positive remainder summed only over \(I\), and define \[
+ \mathcal Q=\int\left[Af(s)-\sum_{j\in I}F(a_j,s)|b_j(p)|^2\right]d\nu.
+ \tag{10a}
+\] Its integrand is nonnegative: write it as \[
+ f(s)^2\left[A-\sum_{j\in I}|b_j(p)|^2\right]
+ +w(s)\left[A-s\sum_{j\in I}\frac{|b_j(p)|^2}{a_j}\right]
+\] and use the two Bessel inequalities. It vanishes when \(s\ge\beta\). Equations (2) and (10) give \[
+ \mathcal Q=\mathcal H+\mathcal P_{\rm high},\qquad
+ \mathcal H+\mathcal P=\mathcal Q+\mathcal P_I.
+ \tag{10b}
+\] Thus all high spectral rows can be removed from this scalar comparison exactly, by retaining \(\mathcal Q\). This avoids a separate high spectral positive measure in the objective. It does not truncate high partners of any auxiliary current or mixed momentum constraints.
+
+The reserve \(\mathcal Q\) must retain every row \(a_j<\beta\), including \(a_j<\eta\). The quadratic error (9) pays only for omitted negative contributions. Removing low rows from \(\mathcal Q\) would change it upward by their whole \(F\) contribution and would not be covered by (9).
+
+\hypertarget{15-one-concrete-sufficient-inequality}{%
+\subsubsection{1.5 One concrete sufficient inequality}\label{15-one-concrete-sufficient-inequality}}
+
+Choose \[
+ \delta=\frac1{250},\qquad \eta=\frac1{64}.
+\] It suffices to prove, uniformly in \(D,E\), \[
+ \boxed{\mathcal N_{\rm ret}\le\mathcal Q+\mathcal P_I+\frac3{400}C.}
+ \tag{11}
+\] This inequality is \textbf{open}. It is slightly weaker than the sufficient comparison using \(\mathcal P\) alone, because it retains the nonnegative harmonic reserve. Its payoff, using (5), (6), (9), and (10b), is \[
+ \begin{aligned}
+ N_D(E)&\le\operatorname{Tr}f(H_D/E)\\
+ &\le C\left(1+\frac1{500}+\frac3{400}+\frac1{2048}\right)
+ =\frac{258557}{256000}C<\frac{100}{99}C.
+ \end{aligned} \tag{12}
+\] The strict rational comparison is \(99\cdot258557=25597143<25600000\). At \(E=\lambda_k(D)\), (12) proves the requested bound, in fact strictly. The error accounting is entirely analytical; no arithmetic script was executed.
+
+The only nonconstant momentum interval in the negative objective is \[
+ a\in[1/64,251/250],\qquad s\in[1,251/250],
+ \tag{13}
+\] together with (7). On \(1<s<\beta\), put \(L=a\delta^2(f(a)-F(a,s))\). Explicitly, \[
+ L(a,s)=\begin{cases}
+ a\delta^2-a(\beta-s)^2-s(\beta-s)(s-1),&a\le1,\\
+ a\delta(\beta-a)-a(\beta-s)^2-s(\beta-s)(s-1),&1\le a\le\beta.
+ \end{cases} \tag{14}
+\] Both pieces have degree at most three and \(R_-=L_+/(a\delta^2)\). Weighting the measure by \(1/a\) makes the objective polynomial on the two sign regions. This removes high degree scalar approximation and suggests exact polynomial moment constraints on compact semialgebraic sets. The positive part itself is not a polynomial; its sign regions must be retained.
+
+The absent step is a valid common data inequality proving (11). Scalar moment matrices and independently positive rows alone discard the correlations that earlier countermodels exploit. The scalar objective now uses only the finite spectral interval \((0,\beta)\), compact momentum \(s<\beta\), and the exterior masses (7); its nonconstant negative kernel is confined to (13). The number of retained eigenfunctions is still unbounded across all domains. Auxiliary current partner tails require their own estimates; (9) does not pay for them. No bounded matrix program proving (11) is claimed here.
+
+\hypertarget{2-logarithmic-coercivity-for-small-zero-sets}{%
+\subsection{2 Logarithmic coercivity for small zero sets}\label{2-logarithmic-coercivity-for-small-zero-sets}}
+
+\hypertarget{21-a-local-estimate-with-a-complete-proof}{%
+\subsubsection{2.1 A local estimate with a complete proof}\label{21-a-local-estimate-with-a-complete-proof}}
+
+Let \(Q\) be a square of side \(\ell\), let \(Z\subset Q\) be measurable with \(|Z|\ge\theta\ell^2\), \(0<\theta\le1\), and let \(u\in H^1(Q)\) vanish almost everywhere on \(Z\). Then \[
+ \boxed{\|u\|_2^2\le\ell^2
+ \min\left\{\frac1{\pi^2\theta},\,
+ 2+\frac1\pi\log\frac1\theta\right\}\|\nabla u\|_2^2.}
+ \tag{15}
+\] The first bound is the existing mean zero Poincaré argument. For the logarithmic bound, scale to the unit square and, if necessary, take a subset of \(Z\) of measure exactly \(\theta\). Write \[
+ m=\int_Q u,\quad v=u-m,\quad
+ g=\theta^{-1}\mathbf1_Z,\quad f_0=g-1.
+\] Then \(\int v=\int f_0=0\) and the zero condition gives \(|\langle v,f_0\rangle|=|m|\), with the same conclusion for complex functions. Neumann energy duality gives \[
+ |m|^2\le\|\nabla u\|_2^2\,G,\qquad
+ G=\langle f_0,(-\Delta_N)^{-1}f_0\rangle
+ =\int_0^\infty c(t)dt,
+\] where \[
+ c(t)=\langle g,e^{t\Delta_N}g\rangle-1\ge0.
+\] The explicit cosine expansion gives \[
+ \sup_x K_N(t;x,x)\le(1+(\pi t)^{-1/2})^2.
+\] For one interval, bound each nonconstant cosine square by one and use \(2\sum_{n\ge1}e^{-\pi^2n^2t}\le(\pi t)^{-1/2}\). The square kernel is the product. Off diagonal values are bounded by the supremum of the diagonal through the semigroup Cauchy--Schwarz inequality. Since \(g\) is a probability density and \(\|f_0\|_2^2=\theta^{-1}-1\), \[
+ c(t)\le\min\left\{\theta^{-1},\,
+ \frac2{\sqrt{\pi t}}+\frac1{\pi t}\right\}.
+ \tag{16}
+\] The Neumann gap also yields \[
+ c(t)\le e^{-\pi^2(t-a)}c(a)\qquad(t\ge a).
+\] If \(\theta\le1/\pi\), split the integral at \(t_0=\theta/\pi\) and \(a=\pi^{-2}\). Integration of (16) and the gap tail gives \[
+ G\le\frac2\pi+\frac6{\pi^{3/2}}
+ +\frac1\pi\log\frac1\theta
+ -\frac{4\sqrt\theta}{\pi}-\frac{\log\pi}{\pi}.
+\] Since \(\|v\|_2^2\le\pi^{-2}\|\nabla u\|_2^2\) and \[
+ \frac2\pi+\frac6{\pi^{3/2}}+\frac1{\pi^2}
+ <\frac23+\frac65+\frac19=\frac{89}{45}<2,
+\] we obtain the second bound in (15). For \(\theta>1/\pi\), the first bound is already less than \(1/\pi<2\), so the logarithmic bound follows there too. Rescaling proves (15).
+
+\hypertarget{22-strengthening-the-existing-density-screen}{%
+\subsubsection{2.2 Strengthening the existing density screen}\label{22-strengthening-the-existing-density-screen}}
+
+Let \(\kappa_\ell=\ell^{-2}\mathbf1_{[-\ell/2,\ell/2]^2}\), and define \[
+ q_\ell=\kappa_\ell*\mathbf1_{D^c},\quad
+ b(\theta)=\max\left\{\pi^2\theta,
+ \left(2+\frac1\pi\log\frac1\theta\right)^{-1}\right\},
+ \quad b(0)=0.
+\] Apply (15) to the zero extension on each translated square, multiply by the local coefficient \(b(q_\ell)\), and average the resulting inequalities. Fubini gives \[
+ \boxed{H_D\ge W_\ell,
+ \qquad W_\ell=\ell^{-2}\kappa_\ell*(b\circ q_\ell).}
+ \tag{17}
+\] This is a quadratic form inequality. The convolution is essential. The potential is bounded between zero and \(\pi^2/\ell^2\), and it dominates the earlier potential \(\pi^2\kappa_\ell*q_\ell/\ell^2\).
+
+Consequently the earlier density dependent heat comparison strengthens to \[
+ \frac{4\pi N_D(E)}{AE}
+ \le\frac{e^s}{\tau s}\frac1A\int_D
+ \exp\left[-(1-\tau)s\frac{W_\ell(x)}E\right]dx,
+ \qquad0<\tau<1,\ s>0. \tag{18}
+\] For completeness, (17) implies \(H_D\ge\tau H_D+(1-\tau)W_\ell\). Eigenvalue monotonicity, the bounded potential Golden--Thompson heat comparison, free heat kernel domination, and \(N_D(E)\le e^{tE}\operatorname{Tr}e^{-tH_D}\), with \(s=tE\), give (18). The positive kernel proof of that heat comparison is in the prior density note cited below.
+
+For a square periodic perforation of period \(\ell\) and missing fraction \(\theta\), every bounded open truncation has \(q_\ell\ge\theta\) everywhere. Since \(b\) is increasing, (17) gives \[
+ \lambda_1(D)\ge b(\theta)/\ell^2.
+\] In particular, \[
+ \ell^2E<\left(2+\frac1\pi\log\frac1\theta\right)^{-1}
+ \quad\Longrightarrow\quad N_D(E)=0. \tag{19}
+\] This eliminates arbitrarily many sufficiently fine periodic holes by a geometric inequality. For small circular holes the dependence is logarithmic in the inverse radius, rather than quadratic. General dense regions can instead use a certified histogram in (18). Neither statement forces an arbitrary potential counterexample to have the needed density distribution, and neither removes unrestricted wavelength scale topology.
+
+\hypertarget{3-area-weighted-localization-without-copied-area}{%
+\subsection{3 Area weighted localization without copied area}\label{3-area-weighted-localization-without-copied-area}}
+
+This section closes the occupied area normalization gap in the prior buffered boundary argument. Its explicit one percent cutoff is larger than the existing IMS cutoff, so it is retained as an analytical improvement rather than used to enlarge the computation.
+
+\hypertarget{31-mixed-forms-and-compressed-rectangle-modes}{%
+\subsubsection{3.1 Mixed forms and compressed rectangle modes}\label{31-mixed-forms-and-compressed-rectangle-modes}}
+
+Partition the plane into squares of side \(L\). On a square \(Q\), define \(V_Q\subset H^1(Q)\) as the closure of restrictions of \(C_c^\infty(D)\), with the functions extended by zero outside \(D\). Equip it with \(h_Q[u]=\int_Q|\nabla u|^2\), on its closed \(L^2\) support. This gives physical Dirichlet boundary conditions and free square sides. Its embedding in \(L^2\) is compact. Multiplication by Lipschitz functions preserves \(V_Q\).
+
+Moreover, \[
+ V_Q\cap H_0^1(Q)=H_0^1(D\cap Q). \tag{20}
+\] For the nontrivial inclusion, multiply by distance cutoffs inside \(Q\). The square Hardy inequality makes these converge in \(H^1\) for a function of \(H_0^1(Q)\). Approximate each cutoff function by restricted \(C_c^\infty(D)\) functions while keeping its positive distance from the square sides. The reverse inclusion follows from the form core. This argument allows arbitrary open \(D\).
+
+Fix \(E>0\), \(0<K<\pi^2\), and \(0<\kappa<1\). Put \[
+ \alpha=K(1-\kappa)>1,\qquad
+ a=E^{-1/2},\quad
+ R=1+\left\lfloor\frac{L\sqrt{KE}}\pi\right\rfloor.
+\] Take an integer \(r\ge1\) with \((r+1)a<L\). Along a specified side use the strips \(J_\ell=(0,L)\times((\ell-1)a,\ell a)\), \(1\le\ell\le r+1\), after choosing side coordinates. Let \(\Pi_\ell\) be the full rectangle Neumann projector onto eigenvalues below \(KE\). Only the constant transverse mode occurs because \(K<\pi^2\). There are at most \(R\) tangential modes.
+
+Let \(M_\ell=D\cap J_\ell\), up to null sets, and compress this projector: \[
+ T_\ell=\mathbf1_{M_\ell}\Pi_\ell\mathbf1_{M_\ell}
+ \quad\hbox{on }L^2(M_\ell).
+\] It is a positive finite rank contraction. If \(n_\ell\) is the number of its eigenvalues greater than \(\kappa\), then \[
+ n_\ell\le\kappa^{-1}\operatorname{Tr}T_\ell. \tag{21}
+\] For \(u\in H^1(J_\ell)\) vanishing almost everywhere off \(M_\ell\) and orthogonal to these eigenspaces, \(\|\Pi_\ell u\|^2\le\kappa\|u\|^2\). The rectangle spectral inequality therefore gives \[
+ \int_{J_\ell}|\nabla u|^2\ge\alpha E\|u\|^2. \tag{22}
+\] This uses a fixed compression threshold, independent of the small final energy error. A small trace is used only after explicitly thresholding a positive operator; it is not equated with small rank.
+
+\hypertarget{32-power-constraints-and-the-improved-recurrence}{%
+\subsubsection{3.2 Power constraints and the improved recurrence}\label{32-power-constraints-and-the-improved-recurrence}}
+
+Let \(X\) be the mixed spectral space for eigenvalues at most \(E\). For \(v\in X\), put \(v_j=E^{-j}H_Q^jv\), \(0\le j\le r+1\). Then \(H_Qv_j=Ev_{j+1}\) and \(\|v_j\|\le\|v\|\).
+
+For each side, strip, and \(0\le j\le r\), require both \(v_j|_{J_\ell}\) and \(b_\ell v_j|_{J_\ell}\) to be orthogonal to the high eigenspace in (21), where \(b_\ell(y)=(\ell a-y)/a\). The codimension for this side is at most \(2(r+1)\sum_\ell n_\ell\). Constraints are imposed on the powers directly; no invariance of the constrained subspace is asserted.
+
+Let \(\chi_i\) equal one up to height \(ia\), taper linearly across the next strip, and vanish above it. Put \(S_i=(0,L)\times(0,ia)\), \(x_{i,j}=\|v_j\|_{L^2(S_i)}^2\). Summing (22) stripwise and using the exact cutoff identity yields \[
+ \begin{aligned}
+ \alpha E\|\chi_i v_j\|^2
+ &\le E\operatorname{Re}\langle v_{j+1},\chi_i^2v_j\rangle
+       +E(x_{i+1,j}-x_{i,j})\\
+ &\le\frac E2\|\chi_i v_j\|^2+\frac E2x_{i+1,j+1}
+       +E(x_{i+1,j}-x_{i,j}).
+ \end{aligned}
+\] Since \(\|\chi_i v_j\|^2\ge x_{i,j}\), \[
+ (\alpha+1/2)x_{i,j}\le x_{i+1,j}+\tfrac12x_{i+1,j+1}.
+ \tag{23}
+\] Retaining the support of the gradient in the shell improves the earlier recurrence. With \[
+ \rho=\frac3{2\alpha+1}<1,\qquad \eta=\rho^r,
+\] iteration gives \(\|v\|_{L^2(S_1)}^2\le\eta\|v\|^2\) and \(\|E^{-1}H_Qv\|_{L^2(S_1)}^2\le\eta\|v\|^2\). The latter uses powers through \(r+1\), which were included above.
+
+Impose the constraints for all four sides. Let \(\psi\) be the product of their linear cutoffs of width \(a\), and assume \(L>2a\). Opposite gradient supports are disjoint, so \(|\nabla\psi|^2\le E\sum_{\rm sides}\mathbf1_{S_1}\). The union of the side strips carries at most \(4\eta\) of the squared norm of both \(v\) and \(E^{-1}H_Qv\). Hence \[
+ \|\psi v\|^2\ge(1-4\eta)\|v\|^2,\qquad
+ h_Q[\psi v]\le E(1+8\eta)\|v\|^2.
+\] If \(4\eta<1\), multiplication is injective and maps into the form in (20). Min--max gives a local comparison with inflation \[
+ F_r=\frac{1+8\eta}{1-4\eta}. \tag{24}
+\]
+
+\hypertarget{33-translation-averaging-pays-the-complete-rank-loss}{%
+\subsubsection{3.3 Translation averaging pays the complete rank loss}\label{33-translation-averaging-pays-the-complete-rank-loss}}
+
+For one side, average the compressed traces over the two grid shifts. The tangential cosine diagonal has average equal to the number of retained modes divided by \(L\), and the normalized constant transverse mode has square \(1/a\). The selected collar occupies a fraction \((r+1)a/L\) in the normal variable. Fubini therefore gives \[
+ \mathbb E_{\rm shift}\sum_{Q,\ell\text{ on one side}}
+ \operatorname{Tr}T_{Q,\ell}
+ \le\frac{(r+1)R}{L^2}|D|.
+\] Four sides, (21), and the power constraints give a shift with total lost dimension at most \[
+ B_r=\frac{8(r+1)^2R}{\kappa L^2}|D|.
+ \tag{25}
+\] Restriction of the original spectral space into the direct sum of the mixed square forms is isometric for mass and energy. Consequently Neumann bracketing and the local comparison prove \[
+ \boxed{N_D(E)\le\sum_QN_{D\cap Q}(F_rE)
+       +\frac{8(r+1)^2R}{\kappa L^2}|D|.}
+ \tag{26}
+\] This is the formerly missing occupied area normalization. It uses neither the number of nonempty squares nor the area of their enclosing boxes.
+
+For fixed admissible \(K,\kappa\), choose \(r=O(\log(1/d))\) so that \(F_r=1+O(d)\), and then \(L\sqrt E=O(d^{-1}\log^2(1/d))\) so that the lost fraction of a violating spectral space is \(O(d)\). Selecting a square by count and area yields a unit square detector with energy \[
+ E_{\rm box}=O(d^{-2}\log^4(1/d)). \tag{27}
+\] The constants and the reserved deficit must be specified before using (27); it is not a numerical replacement by itself.
+
+For an explicit one percent instance, take \[
+ K=9,\quad\kappa=1/3,\quad r=6,\quad
+ L\sqrt E=2000000.
+\] Then \(\alpha=6\), \(\rho=3/13\), and \(\eta=729/4826809<1/4804\), so \(F_r<401/400\). If \(k=N_D(E)\) and \(AE/(4\pi k)\le99/100\), (25), \(\pi<22/7\), and \(R\le1+3L\sqrt E/\pi\) give \[
+ \frac{B_r}{k}<\frac{14112}{2000000}
+     +\frac{14784}{2000000^2}<\frac{71}{10000}.
+\] Thus the localized Dirichlet counts at \((401/400)E\) sum to more than \((9929/10000)k\). Some nonempty patch satisfies \[
+ \frac{|D\cap Q|(401E/400)}{4\pi N_{D\cap Q}(401E/400)}
+ <\frac{39699}{39716}<1.
+\] After rescaling, the common unit square energy is \[
+ E_{\rm box}=4010000000000.
+\] This is much larger than the previous one percent detector energy, approximately \(6.1\times10^8\). The earlier cutoff therefore remains preferable for this task. The gain of (26) is a closed analytical gap and improved asymptotic dependence, not a practical one percent rank reduction.
+
+\hypertarget{4-what-should-precede-any-computation}{%
+\subsection{4 What should precede any computation}\label{4-what-should-precede-any-computation}}
+
+The compact ramp comparison (11) is the preferred replacement target. Its nonconstant negative kernel lies in a compact rectangle with cubic sign regions, and the exterior is represented by exact masses. The error budget is paid explicitly. The first useful object would be a dimension independent comparison kernel, or a fully specified finite relaxation whose feasibility is induced by every domain, which preserves enough multiplication, current, and mixed momentum information to address (11). Scalar positivity alone does not provide this object.
+
+Any proposed relaxation should explicitly retain the exterior row masses and first moments, the positive reserves \(\mathcal Q\) and \(\mathcal P_I\) or justified lower replacements, and the common data identities used to link rows. In particular \(\mathcal Q\) retains the low rows that are absent from the negative objective. Additional approximation and partner tails must fit inside the allowance in (11). Only after this interpretation is proved would a small primal and dual feasibility calculation be informative. No such calculation was started here.
+
+For any later geometric branch, apply (17)--(19), existing simply connected and one circular hole screens, and inner and outer family comparisons before spectral work. The logarithmic estimate improves a genuine geometric test, but the surviving wavelength scale arrangements still have no proved manageable universal cover. The new localization theorem does not change that conclusion at the requested tolerance.
+
+\hypertarget{5-inputs-and-checks}{%
+\subsection{5 Inputs and checks}\label{5-inputs-and-checks}}
+
+The main current inputs were the project README and strategy, source and failure routing, and the complete relevant arguments in \href{2026-10-20-polya-099-reduction.tex}{the current feasibility handoff}, \href{2026-10-20-polya-099-reduction.tex\#f-filter-md}{fixed filter note}, \href{2026-10-20-polya-099-reduction.tex\#f-density-heat-md}{density heat note}, \href{2026-10-20-polya-099-reduction.tex\#f-localization-barrier-md}{localization note}, \href{2026-10-20-polya-099-reduction.tex\#f-feasibility-md}{geometric feasibility note}, and geometric reduction and pruning reports in that directory. The localization input in the \href{2026-10-19-finite-epsilon-check.tex}{ordinary torsion finite reduction} and the \href{../circular-holes/2026-10-19-uniform-hole-cap.tex}{hole cap obstruction} distinguish the exact scope of the preceding alternatives.
+
+Targeted primary source checks confirmed that \href{https://arxiv.org/abs/2610.13139}{Tang and Wang} state strict Dirichlet Pólya for bounded simply connected planar domains, whereas \href{https://arxiv.org/html/2507.04307}{Jiang and Lin, Theorem 1.3}, give a high energy epsilon loss theorem with a threshold depending on the Lipschitz geometry. The latter supplies no uniform all domain cutoff. Neither external proof is needed for the three new derivations above. No novelty claim follows from these targeted checks.
+
+Independent bounded reviews checked the ramp identity, convergence, clipping, exact scalar exterior aggregation, quadratic low row error, and rational payoff; the logarithmic zero set proof and double convolution; and the compressed projector, shell recurrence, simultaneous cutoff, and translation average. These are analytical checks of model authored arguments, not formal verification or an external mathematical audit. No prior certificate was regenerated. No temporary or auxiliary research files were created.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: simplify the path to \(|D|\lambda_k\ge(99/100)4\pi k\) for every nonempty bounded open planar \(D\) and every rank, before computations.
+\item
+  Status: \textbf{proved analytical reductions; universal claim and computational feasibility open}. Equation (11) is a sufficient open target, not an achieved coefficient.
+\item
+  Hypotheses, conventions, and domain or data regime: arbitrary bounded open domains; inclusive Friedrichs Dirichlet counts and multiplicities. The zero set lemma allows arbitrary measurable zero sets; the localization mixed form is explicitly defined in Section 3.
+\item
+  Inputs read and canonical dependencies: current feasibility, Fourier filter, density, localization and geometric notes listed in Section 5; new proofs are given here. Optional simply connected and one hole screens retain their previous evidence boundaries.
+\item
+  Established result or first unresolved implication: compact ramp and cubic sign kernel with exact exterior scalar aggregation and elimination of high spectral rows from the scalar objective; logarithmic zero set coercivity and its density potential; area weighted global localization. No valid bounded common data certificate proving (11) is supplied.
+\item
+  Attempts ruled out, with the precise obstruction: scalar positivity loses shared eigenfunction data; an exterior scalar mass does not compress mixed momentum Grams; eliminating high spectral positive rows requires the complete reserve (10a), including low rows; improved asymptotic localization constants currently worsen the one percent cutoff.
+\item
+  Files created or changed: only this new \texttt{research/finite-tests/2026-10-20-099-analytic-compression.tex}. No canonical sources or prior investigation files edited.
+\item
+  Numerical evidence and unavailable material: none generated; no computational runs, optimization, or certificate execution launched. A bounded common data relaxation and a universal affordable geometric cover remain unavailable.
+\item
+  Checks actually completed and their limits: direct derivations and bounded independent mathematical reviews, with targeted primary statement checks; no formal proof build, external referee audit, or computer assisted certificate.
+\item
+  Next decisive calculation or lemma: specify and prove the interpretation of a finite common data relaxation or dimension independent comparison kernel for (11), including its own auxiliary tails. Its first feasibility computation should remain deferred until that mathematical specification exists.
+\end{itemize}
+
+\end{document}

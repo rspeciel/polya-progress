@@ -1,0 +1,1456 @@
+% Created: 2026-10-06
+% Edited: 2026-10-09, 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; full_spectrum_doppler.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Full-spectrum Doppler certificates for planar Dirichlet Polya},pdfauthor={}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cost}{\mathcal C}
+\title{Full-spectrum Doppler certificates for\newline planar Dirichlet \Polya:\newline identities, obstructions, and three proof attempts}
+\author{}
+\date{Research record, 6 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+This document records the mathematical progress made in three attempts to prove
+\Polya's conjecture for the Dirichlet Laplacian on arbitrary bounded planar
+open sets. No proof, domain counterexample, or improved unrestricted eigenvalue
+coefficient was obtained. The proved results are a full-spectrum dual with
+integrable singular auxiliary functions; an exact diagonal conservation law;
+quantitative obstructions to sharp finite certificates; a class of signed
+weights with an exactly nonnegative exterior kernel; and a global completion
+of a certified compact-region inequality. The third attempt strengthens
+nonattainment to a positive, explicit cost gap for each fixed Lipschitz collection of
+kernels, even when the nonnegative cap functions are allowed to concentrate
+without a uniform bound. It also introduces synchronized nonnegative mass
+shifts, which reduce a multi-shift certificate to piecewise polynomial
+inequalities in two variables. All sampled optimizations remain diagnostics.
+Two earlier candidates have exact rejection arguments, which are preserved
+alongside the unsuccessful new searches.
+\end{abstract}
+
+\paragraph{Evidence.} The companion scripts, arrays, audit data and receipts described in Section~\ref{sec:computations} and Appendix~\ref{app:record} were unavailable. The numerical checks are reported results and have not been independently rerun here.
+
+
+\section{Problem, scope, and evidence boundaries}
+\label{sec:scope}
+Let $\Omega\subset\R^2$ be a nonempty bounded open set, let $A=|\Omega|$,
+and let $H=-\Delta^D_\Omega$ be the Friedrichs Dirichlet Laplacian, with form
+domain $H_0^1(\Omega)$. Its eigenvalues are written
+$0<\lambda_1\le\lambda_2\le\cdots$, with multiplicity. The target is
+\begin{equation}\label{eq:polya}
+ \lambda_k(\Omega)\ge \frac{4\pi k}{A}\qquad(k\in\N).
+\end{equation}
+There is no connectedness, boundary regularity, convexity, or topological
+assumption. Define
+\[
+ N_<(E)=\#\{i:\lambda_i<E\},\qquad
+ N_\le(E)=\#\{i:\lambda_i\le E\}.
+\]
+The estimate $N_\le(E)\le AE/(4\pi)$ for all $E>0$ is equivalent to
+\eqref{eq:polya}. In particular, all threshold multiplicities must be retained.
+
+The starting material was the supplied file \texttt{MODEL\_HANDOFF.md}
+\cite{handoff}. Its strongest recorded unrestricted coefficient is
+\begin{equation}\label{eq:supplied-coefficient}
+ c_D=\frac{2198486384640}{716879970431}=3.066742656\ldots,
+ \qquad \lambda_k\ge c_D\frac{\pi k}{A}.
+\end{equation}
+This is a \emph{supplied project result}. Its original witness arrays and
+continuum certificates were not embedded in the handoff and have not been
+reproduced here. No best-known, priority, human-refereeing, or complete
+formal-verification claim is made for it.
+
+The handoff also supplies an exact limitation of the finite-cut scalar
+Doppler caps. If $y>0$ solves $y=2\log(1+y)$, the relaxed flat profile
+\[
+ f_0(q)=\frac{\ind_{[0,\sqrt y]}(q)}{1+q^2}
+\]
+has mass $y/2>1$, zero centered moment, and satisfies all those caps. Their
+coefficient ceiling is $8/y\simeq3.18362$. This is not a Dirichlet realization.
+It explains the move to the full-spectrum signed dual, but it does not itself
+bound the enlarged dual considered below.
+
+\paragraph{What is new in this record.}
+The first attempt established diagonal conservation and a regular-certificate
+cost gap. The second established the singular admissibility extension, the
+signed exterior construction, the compact-region completion theorem, and an
+explicit obstruction to a proposed matrix unsmoothing step. The third proves
+the fixed-kernel separation theorem in Section~\ref{sec:fixed-kernel} and the
+synchronized mass-shift construction in Section~\ref{sec:synchronization}.
+For a coherent presentation, the full-spectrum identities and diagonal
+conservation are proved immediately with an optional nonnegative mass shift;
+setting that shift to zero recovers the first two attempts exactly.
+
+All statements called theorems, propositions, or lemmas below have proofs in
+this document. They are mathematical derivations, not claims of independent
+human or proof-assistant verification. Computational observations are separated
+from them in Section~\ref{sec:computations}. Neither an infeasible auxiliary
+certificate nor a matrix counterexample is a counterexample to
+\eqref{eq:polya}. The supplied source and the two earlier archives were not
+modified.
+
+\section{Full-spectrum identities and the dual}
+\label{sec:dual}
+\subsection{Completeness of the Doppler family}
+Take real $L^2$-orthonormal eigenfunctions $u_i$. Inner products are linear in
+the first variable. Zero extensions have Fourier transform
+\[
+ \widehat u(\xi)=(2\pi)^{-1}\int_\Omega e^{-ix\cdot\xi}u(x)\dd x.
+\]
+Let $p_\theta=-i\theta\cdot\nabla$ on $H_0^1(\Omega)$, where $\theta\in S^1$.
+The parameter $T\ge0$ below has the dimensions of energy; later its
+normalization is $\tau=T/E$.
+
+\begin{proposition}[Complete energy-orthogonal family]\label{prop:complete}
+For every $T\ge0$ and $\kappa\in\R$, set
+\[
+ b_i^\pm=\kappa\pm\sqrt{\kappa^2+\lambda_i+T},
+ \qquad w_i^\pm=e^{ib_i^\pm\theta\cdot x}u_i.
+\]
+The functions $w_i^\pm$ form a complete orthogonal family in $H_0^1(\Omega)$
+for the inner product
+\[
+ a_T(u,v)=\ip{\nabla u}{\nabla v}+T\ip uv.
+\]
+Their squared norms are $\lambda_i+T+(b_i^\pm)^2$.
+\end{proposition}
+\begin{proof}
+The bounded operator
+\[
+ A_{\kappa,T}=(H+T)^{-1/2}(p_\theta-\kappa)(H+T)^{-1/2}
+\]
+is self-adjoint, since $p_\theta$ is symmetric on $H_0^1(\Omega)$.
+It is compact: $(p_\theta-\kappa)(H+T)^{-1/2}$ is bounded and the left factor
+is compact. If $A_{\kappa,T}f=0$, then
+$v=(H+T)^{-1/2}f\in H_0^1(\Omega)$ solves
+$(p_\theta-\kappa)v=0$. The zero extension solves the same distributional
+equation on $\R^2$. Its Fourier transform is supported on a line, and an
+$L^2$ function with this property vanishes. Thus the kernel is zero.
+
+The compact self-adjoint spectral theorem therefore supplies a complete
+orthonormal eigenbasis with nonzero eigenvalues. Transferring an eigenvector
+with eigenvalue $1/(2b)$ back to the energy space gives
+\[
+ (H+T)w=2b(p_\theta-\kappa)w.
+\]
+The gauge substitution $w=e^{ib\theta\cdot x}u$ gives
+\[
+ Hu=(b^2-2\kappa b-T)u.
+\]
+Conversely every $u_i$ gives the two roots displayed in the proposition.
+This establishes completeness and orthogonality at distinct $b$.
+
+There is no hidden multiplicity issue. Multiplication by $\theta\cdot x$
+maps $\Dom H$ into itself, by the weak product rule, and
+\[
+ [H,\theta\cdot x]u=-2\theta\cdot\nabla u.
+\]
+Pairing this with two eigenfunctions in the same eigenspace shows that the
+momentum matrix within that eigenspace vanishes. It follows that the energy
+inner product between the corresponding gauged functions is
+$(\lambda_i+T+b^2)\delta_{ij}$. These product identities use only
+$H_0^1$ zero extension, not boundary regularity.
+\end{proof}
+
+\subsection{Profiles and Parseval identities}
+Fix an arbitrary $E>0$ and write
+\begin{equation}\label{eq:normalization}
+ M=\frac{A}{4\pi^2},\qquad Q=\frac{AE}{4\pi},\qquad
+ s_i=\sqrt{\lambda_i/E},\qquad
+ f_i(q)=\frac1{2\pi M}\int_0^{2\pi}
+ |\widehat u_i(\sqrt E q(\cos\alpha,\sin\alpha))|^2\dd\alpha.
+\end{equation}
+The dimensionless Doppler parameter is again denoted $\kappa$.
+Ordinary Parseval and Plancherel give
+\begin{align}
+ &\sum_i f_i(q)=1,\label{eq:profile-completeness}\\
+ &\int_0^\infty2q f_i(q)\dd q=Q^{-1},\qquad
+ \int_0^\infty2q^3 f_i(q)\dd q=s_i^2Q^{-1}.
+ \label{eq:profile-moments}
+\end{align}
+For every $\tau\ge0$, the energy Bessel inequality gives
+\begin{equation}\label{eq:mass-cap}
+ T_\tau(q):=(q^2+\tau)\sum_i\frac{f_i(q)}{s_i^2+\tau}\le1.
+\end{equation}
+To see the constant directly, put $D=\partial_x-i\partial_y$. The map
+\[
+ J_Tu=(Du,\sqrt T\,u)
+\]
+is an isometry from the energy space with norm $a_T(u,u)^{1/2}$ into
+$L^2(\Omega)\oplus L^2(\Omega)$. Test its orthonormal image against the
+normalized two-component plane wave aligned with the Fourier symbol of
+$(D,\sqrt T)$. Bessel gives
+\[
+ (|\xi|^2+T)\sum_i\frac{|\widehat u_i(\xi)|^2}{\lambda_i+T}\le M.
+\]
+This proves \eqref{eq:mass-cap}. Applying Parseval to the two complete energy
+bases in Proposition~\ref{prop:complete} gives, before this upper bound is used,
+\begin{equation}\label{eq:mass-frame}
+ \sum_{i,\pm}\frac{(v^2+\tau)f_i(|v-\beta_i^\pm|)}
+ {s_i^2+\tau+(\beta_i^\pm)^2}
+ =(v^2+\tau)\sum_i\frac{f_i(v)}{s_i^2+\tau},
+ \quad
+ \beta_i^\pm=\kappa\pm\sqrt{\kappa^2+s_i^2+\tau}.
+\end{equation}
+Here the direction of modulation is the direction of the tested frequency,
+and then that direction is averaged. Equation~\eqref{eq:mass-frame} is an
+identity for the full spectrum, not a finite-cut Bessel inequality.
+
+\subsection{The signed kernel}
+For $\kappa\in\R$, $\tau\ge0$, and a bounded compactly supported signed
+Borel weight $W$, put
+\begin{equation}\label{eq:kernel-definitions}
+ a=\sqrt{\kappa^2+s^2+\tau},\quad B=a+\kappa,\quad B'=a-\kappa,
+ \qquad g(v)=v(v^2+\tau)W(v)\quad(v\ge0),
+\end{equation}
+and extend $g$ by zero to $v<0$. Thus $BB'=s^2+\tau$ and $B+B'=2a$.
+Define
+\begin{align}
+ K_{\kappa,\tau,W}(q,s)
+ &=\frac{g(q+B)+g(B-q)}{2qaB}
+   +\frac{g(q-B')}{2qaB'},\label{eq:K}\\
+ D_{\kappa,\tau,W}(q,s)
+ &=K_{\kappa,\tau,W}(q,s)
+   -\frac{q^2+\tau}{s^2+\tau}W(q).\label{eq:D}
+\end{align}
+When $\tau=0$, we omit the mass index, as in the handoff. The exact
+cancellation identity is
+\begin{equation}\label{eq:divided-difference}
+ D_{\kappa,\tau,W}(q,s)=\frac1{2qa}
+ \left\{\frac{g(q+B)-g(q)}B+
+ \frac{g(q-B')-g(q)}{B'}+\frac{g(B-q)}B\right\}.
+\end{equation}
+It is often essential to cancel the two linear Taylor terms before making
+an estimate.
+
+Multiplying \eqref{eq:mass-frame} by $2vW(v)$ and folding the shifted
+half-lines proves
+\begin{equation}\label{eq:D-cancellation}
+ \sum_i\int_0^\infty 2qD_{\kappa,\tau,W}(q,s_i)f_i(q)\dd q=0.
+\end{equation}
+This series of integrals is absolutely convergent. Indeed,
+$|K_{\kappa,\tau,W}|\le K_{\kappa,\tau,|W|}$; both its summed integral and
+that of the subtracted term are bounded by
+$\int_0^\infty2q|W(q)|\dd q$, using \eqref{eq:mass-cap}.
+
+\subsection{Singular but integrable cap functions}
+Let $\mathcal J$ be a finite collection of triples $(\kappa,\tau,W)$ and set
+\[
+ d(q,s)=\sum_{\mathcal J}D_{\kappa,\tau,W}(q,s).
+\]
+The original dual is $\tau=0$ for every triple.
+
+\begin{theorem}[Full-spectrum dual]\label{thm:dual}
+Let $V,G\ge0$ be measurable, finite-valued functions with
+\[
+ C=\int_0^\infty2q\bigl(V(q)+G(q)\bigr)\dd q<\infty.
+\]
+Let $\mu(s)$ be finite for every $s>0$ and zero for all sufficiently large
+$s$. Suppose, for some $\rho>0$, that
+\begin{equation}\label{eq:dual-inequality}
+ F(q,s):=V(q)+\frac{q^2}{s^2}G(q)+d(q,s)
+       +\mu(s)(q^2-s^2)\ge\rho\ind_{s\le1}
+ \qquad(q,s>0).
+\end{equation}
+Then, for every bounded open planar $\Omega$,
+\begin{equation}\label{eq:dual-payoff}
+ N_\le(E)\le\frac C\rho\frac{AE}{4\pi},\qquad
+ \lambda_k(\Omega)\ge\frac{4\rho}{C}\frac{\pi k}{A}.
+\end{equation}
+Neither $V,G$ nor $\mu$ needs to be bounded near zero.
+\end{theorem}
+\begin{proof}
+Integrate \eqref{eq:dual-inequality} against $2qf_i(q)\dd q$ and sum over
+all $i$. Equations~\eqref{eq:profile-completeness} and \eqref{eq:mass-cap}
+with $\tau=0$ bound the $V,G$ terms by $C$. Equation~\eqref{eq:D-cancellation}
+cancels the signed kernels absolutely. For this fixed domain and fixed $E$,
+only finitely many $s_i$ lie in the support of $\mu$. Each is strictly
+positive, and its centered moment cancels by \eqref{eq:profile-moments}.
+Thus the multiplier cancellation is a finite, absolutely convergent sum,
+even if $\mu$ is unbounded as $s\downarrow0$. The right side integrates to
+$\rho N_\le(E)/Q$. This proves the count bound. At $E=\lambda_k$ one has
+$k\le N_\le(E)$, proving the eigenvalue bound, including a partial index in a
+multiple eigenvalue.
+\end{proof}
+
+\begin{lemma}[The sign and interior boundedness of the multiplier]
+\label{lem:mu}
+Under the hypotheses of Theorem~\ref{thm:dual}, feasibility forces
+$\mu(s)\ge0$ for every $s>0$. If the weights are continuous, $\mu$ is bounded
+on every compact subinterval of $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+For fixed $s$, all kernel terms vanish when $q$ is sufficiently large.
+If $\mu(s)<0$, the dual inequality then forces
+$V(q)+q^2G(q)/s^2\ge c q^2$ for all sufficiently large $q$, for some $c>0$.
+After division by $q^2$, finite $\int2q(V+G)$ makes this impossible.
+
+Given $0<a_0<a_1$, choose $0<q_0<a_0$ with $V(q_0),G(q_0)$ finite.
+For $s\in[a_0,a_1]$, feasibility gives
+\[
+ \mu(s)(s^2-q_0^2)
+ \le V(q_0)+\frac{q_0^2}{s^2}G(q_0)+d(q_0,s)-\rho\ind_{s\le1}.
+\]
+The right side is bounded above and the factor on the left is bounded below
+by $a_0^2-q_0^2>0$. Together with nonnegativity, this proves the assertion.
+\end{proof}
+In particular, a pole of $\mu$ at $s=1$ cannot repair a fixed feasible
+certificate. Singular behavior at $s=0$ is different and is used below.
+
+\section{Diagonal conservation and the first cost obstruction}
+\label{sec:diagonal}
+\begin{lemma}[Diagonal conservation]\label{lem:diagonal}
+For every bounded compactly supported signed $W$, every $\kappa\in\R$, and
+every $\tau\ge0$,
+\begin{equation}\label{eq:diagonal-conservation}
+ \int_0^\infty2sD_{\kappa,\tau,W}(s,s)\dd s=0.
+\end{equation}
+The integral is absolutely convergent.
+\end{lemma}
+\begin{proof}
+On the diagonal the three possible positive arguments of $g$ are
+\[
+ v_1=s+a+\kappa,\qquad v_2=a+\kappa-s,\qquad v_3=s-a+\kappa,
+ \qquad a=\sqrt{s^2+\kappa^2+\tau}.
+\]
+Put $k_0=\sqrt{\kappa^2+\tau}$. The first branch covers
+$(k_0+\kappa,\infty)$. If $\kappa>0$, the positive portions of the second
+and third branches cover $(\kappa,k_0+\kappa)$ and $(0,\kappa)$,
+respectively. If $\kappa\le0$, only the positive part of the second branch
+can contribute further; it covers $(0,k_0+\kappa)$ when this interval is
+nonempty. Degenerate empty branches are omitted. In all cases the branches
+partition $v>0$, up to endpoints.
+
+For the first branch $dv/ds=(a+s)/a$ and
+$v^2+\tau=2B(a+s)$. For the reflected second branch,
+$|dv/ds|=(a-s)/a$ and $v^2+\tau=2B(a-s)$. For the third branch the same
+formulas hold with $B'$ in place of $B$. Thus the relevant absolute Jacobian
+in every nondegenerate branch is
+\[
+ \frac{|\dd s|}{aB}=\frac{2\dd v}{v^2+\tau}
+ \quad\hbox{or}\quad
+ \frac{|\dd s|}{aB'}=\frac{2\dd v}{v^2+\tau}.
+\]
+For $\kappa=\tau=0$ the first branch alone gives this formula directly.
+Consequently
+\[
+ \int_0^\infty2sK_{\kappa,\tau,W}(s,s)\dd s
+ =\int_0^\infty\frac{2g(v)}{v^2+\tau}\dd v
+ =\int_0^\infty2vW(v)\dd v.
+\]
+The subtracted term on the diagonal is just $W(s)$. Repeating the computation
+with $|W|$ proves absolute convergence and the result.
+\end{proof}
+
+Define
+\begin{equation}\label{eq:h-delta}
+ h(q)=V(q)+G(q)+d(q,q),\qquad
+ \Delta(q)=h(q)-\rho\ind_{q\le1}.
+\end{equation}
+Diagonal feasibility and Lemma~\ref{lem:diagonal} give the exact budget
+\begin{equation}\label{eq:diagonal-budget}
+ \Delta\ge0,\qquad
+ \int_0^\infty2q\Delta(q)\dd q=C-\rho.
+\end{equation}
+In particular $C\ge\rho$; the dual cannot prove a coefficient larger than $4$.
+
+\begin{proposition}[The first, locally bounded-cap obstruction]
+\label{prop:regular-gap}
+Suppose $G$ is bounded on $[1,2]$, $\mu(1)$ is finite, and
+\[
+ |d(q,s)-d(q,t)|\le M_d|s-t|\qquad(q,s,t\in[1,2]).
+\]
+Set
+\[
+ L=3\bigl(\sup_{[1,2]}G+|\mu(1)|\bigr)+M_d,
+ \qquad \ell=\max\{\rho,L\}.
+\]
+Every feasible certificate satisfies
+\begin{equation}\label{eq:regular-gap}
+ \frac C\rho\ge1+\frac\rho\ell+\frac{\rho^2}{3\ell^2}>1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+At $s=1$, subtracting the diagonal expression gives
+\[
+ h(q)+(q^2-1)(G(q)+\mu(1))+d(q,1)-d(q,q)\ge\rho.
+\]
+For $1\le q\le2$, use $q^2-1\le3(q-1)$ to obtain
+$h(q)\ge\rho-\ell(q-1)$. On $q>1$, $\Delta(q)=h(q)\ge0$. Hence
+\[
+ C-\rho\ge
+ \int_1^{1+\rho/\ell}2q\bigl(\rho-\ell(q-1)\bigr)\dd q
+ =\frac{\rho^2}{\ell}+\frac{\rho^3}{3\ell^2}.
+\]
+\end{proof}
+Bounded Lipschitz weights give the required local Lipschitz constant for
+$d$. If $C/\rho\le1+\varepsilon$, \eqref{eq:regular-gap} forces
+\begin{equation}\label{eq:regular-growth}
+ \frac\ell\rho\ge
+ \frac{1+\sqrt{1+4\varepsilon/3}}{2\varepsilon}.
+\end{equation}
+The first attempt therefore excluded a single regular sharp-cost certificate,
+but did not exclude a sequence approaching cost $\rho$. In particular, this
+argument alone left open the possibility that concentrating $G$ might suffice.
+The next section removes that possibility for fixed kernels.
+
+\section{A positive cost gap for fixed kernels}
+\label{sec:fixed-kernel}
+This section is the principal analytic result of the third attempt. It uses
+the full integral budget of $G$ instead of its supremum near the threshold.
+
+\begin{lemma}[A two-budget inequality]\label{lem:two-budget}
+Let $a,b>0$ and let $u,v\ge0$ be measurable on $(0,b)$. If
+\[
+ u(x)+xv(x)\ge a\quad\hbox{a.e.},\qquad
+ U=\int_0^b u(x)\dd x<\infty,\quad
+ V_0=\int_0^b v(x)\dd x<\infty,
+\]
+then
+\begin{equation}\label{eq:two-budget}
+ U\ge ab\exp(-V_0/a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<t<b$,
+\[
+ u(x)+t v(x)\ge a\min\{1,t/x\}.
+\]
+Indeed, for $x\le t$ this follows directly, and for $x\ge t$ write the left
+side as $(t/x)(u+xv)+(1-t/x)u$. Integrating gives
+\[
+ U+tV_0\ge at\bigl(1+\log(b/t)\bigr).
+\]
+The case $U=0$ is impossible by letting $t\downarrow0$. If $0<U<ab$, take
+$t=U/a$ to obtain $V_0\ge a\log(ab/U)$. If $U\ge ab$, the asserted bound
+is immediate. The bound is sharp: take $u=a$ on $(0,t)$ and zero afterwards,
+and $v=a/x$ on $(t,b)$ and zero before $t$.
+\end{proof}
+
+\begin{theorem}[Fixed-kernel separation]\label{thm:fixed-kernel}
+Let $d$ be a fixed finite sum of the kernels in \eqref{eq:D}, with bounded
+compactly supported Lipschitz weights. Suppose
+\[
+ |d(q,s)-d(q,t)|\le M_d|s-t|\qquad(q,s,t\in[1,2]),
+\]
+and set
+\begin{equation}\label{eq:Jm}
+ J_d=\int_0^1 2q[d(q,1)]_+\dd q,\qquad
+ j=J_d/\rho,\qquad m=M_d/\rho.
+\end{equation}
+For every feasible certificate in Theorem~\ref{thm:dual}, with no local
+boundedness assumption on $V$ or $G$,
+\begin{equation}\label{eq:fixed-kernel-gap}
+ \boxed{\displaystyle
+ \frac C\rho\ge1+\frac{e^{-4}}{8+8j+2m}.}
+\end{equation}
+Consequently, for fixed $d$ and fixed $\rho$, the infimum of $C/\rho$ over
+all admissible $V,G,\mu$ is strictly larger than $1$, whenever the feasible
+class is nonempty.
+\end{theorem}
+\begin{proof}
+Divide the certificate by $\rho$, so it suffices to work with $\rho=1$.
+Put $\varepsilon=C-1\ge0$. First, integrate feasibility at $s=1$ over
+$0<q<1$ against $2q\dd q$. Since $q^2G(q)\le G(q)$ in this interval,
+\[
+ \frac{\mu(1)}2
+ \le \int_0^1 2q\{V(q)+q^2G(q)+d(q,1)-1\}\dd q
+ \le\varepsilon+J_d.
+\]
+Thus
+\begin{equation}\label{eq:mu-budget}
+ 0\le\mu(1)\le2(\varepsilon+J_d).
+\end{equation}
+The integral defining $J_d$ is finite: for fixed $s=1$, each kernel is
+$O(q^{-1})$ as $q\downarrow0$ and is bounded on compact intervals away from
+zero.
+
+Put $x=q^2-1$ for $1<q<2$, and let
+$u(x)=h(\sqrt{1+x})$, $v(x)=G(\sqrt{1+x})$.
+The threshold inequality and the local Lipschitz bound give
+\begin{align*}
+ u(x)+xv(x)
+ &\ge1-\mu(1)x-M_d(\sqrt{1+x}-1)\\
+ &\ge1-\bigl(2\varepsilon+2J_d+M_d/2\bigr)x.
+\end{align*}
+Let
+\[
+ K_\varepsilon=2\varepsilon+2J_d+M_d/2,\qquad
+ b_\varepsilon=\min\{3,(2K_\varepsilon)^{-1}\},
+\]
+with the reciprocal interpreted as $+\infty$ when $K_\varepsilon=0$.
+Then $u+xv\ge1/2$ on $(0,b_\varepsilon)$.
+Since $\dd x=2q\dd q$, the two budgets satisfy
+\[
+ \int_0^{b_\varepsilon}u\dd x\le\varepsilon,
+ \qquad \int_0^{b_\varepsilon}v\dd x\le C=1+\varepsilon,
+\]
+by \eqref{eq:diagonal-budget}. Lemma~\ref{lem:two-budget} therefore yields the
+more precise implicit bound
+\begin{equation}\label{eq:implicit-fixed-gap}
+ \varepsilon\ge\frac{b_\varepsilon}{2}
+                 e^{-2(1+\varepsilon)}.
+\end{equation}
+If $\varepsilon\le1$, put $K=2+2J_d+M_d/2\ge2$. Then
+$b_\varepsilon\ge(2K)^{-1}$ and $e^{-2(1+\varepsilon)}\ge e^{-4}$, so
+\[
+ \varepsilon\ge\frac{e^{-4}}{4K}
+ =\frac{e^{-4}}{8+8J_d+2M_d}.
+\]
+If $\varepsilon>1$, this last inequality is automatic. Restoring $\rho$
+proves the theorem.
+\end{proof}
+
+\begin{corollary}[Necessary kernel degeneration]\label{cor:degeneration}
+For a sequence of feasible certificates with
+$C_n/\rho_n=1+\varepsilon_n\to1$, the normalized kernels must satisfy
+\begin{equation}\label{eq:kernel-growth}
+ \frac{J_{d_n}}{\rho_n}+\frac{M_{d_n}}{4\rho_n}
+ \ge\frac{e^{-4}}{8\varepsilon_n}-1\longrightarrow\infty.
+\end{equation}
+Here $M_{d_n}$ may be taken to be the least Lipschitz constant in the theorem.
+In particular, concentrating only the cap functions or changing only the
+multiplier cannot make a fixed kernel collection sharp.
+\end{corollary}
+The estimate is not asserted to be numerically optimal. Its new content is
+uniform separation for fixed kernels, rather than nonattainment for each
+individual bounded-cap certificate. It does not provide a uniform gap over
+all possible kernels, and therefore does not exclude the full-spectrum method.
+
+\subsection{Fixed jumps in the weights do not remove the obstruction}
+The quantitative estimate above uses a Lipschitz constant on a square.
+There is also a qualitative fixed-kernel separation under the much weaker
+assumption of one-sided limits. In particular it covers fixed piecewise
+polynomial weights with jumps.
+
+\begin{proposition}[One-sided trace cancellation]\label{prop:regulated}
+Let $d$ be a fixed finite sum of kernels with bounded compactly supported
+weights. Suppose every $g$ in \eqref{eq:kernel-definitions} has finite
+one-sided limits at every positive argument. Then
+\begin{equation}\label{eq:threshold-trace}
+ d(q,1)-d(q,q)\longrightarrow0\qquad(q\downarrow1).
+\end{equation}
+For fixed $d$ and $\rho>0$, the infimum of $C/\rho$ over feasible certificates
+with integrable $V,G$ is strictly greater than $1$.
+\end{proposition}
+\begin{proof}
+Consider one kernel and write $a(s)=\sqrt{s^2+\kappa^2+\tau}$.
+For $q>1$, both $q+a(1)+\kappa$ and $q+a(q)+\kappa$ approach
+$1+a(1)+\kappa$ from above. Both reflected arguments
+$a(1)+\kappa-q$ and $a(q)+\kappa-q$ approach $a(1)+\kappa-1$ from below,
+because $0\le a(q)-a(1)\le q-1$. Both remaining arguments
+$q-a(1)+\kappa$ and $q-a(q)+\kappa$ approach $1-a(1)+\kappa$ from above.
+The inequalities are strict unless $\kappa=\tau=0$; in that case the constant
+arguments equal zero. A bounded weight gives $g(v)\to0$ as $v\downarrow0$,
+so those constant arguments cause no problem. Negative arguments remain in
+the zero extension. Thus each pair of evaluations of $g$ has the same limit.
+The kernel coefficients are continuous near $(q,s)=(1,1)$, and the difference
+of the subtracted terms is
+$(q^2-1)W(q)/(1+\tau)$, which tends to zero. Summing proves
+\eqref{eq:threshold-trace}.
+
+Normalize $\rho=1$ and put $J_d=\int_0^1 2q[d(q,1)]_+\dd q$.
+Choose $0<b\le[8(1+J_d)]^{-1}$ small enough that
+\[
+ |d(\sqrt{1+x},1)-d(\sqrt{1+x},\sqrt{1+x})|\le\tfrac14
+ \qquad(0<x<b).
+\]
+If $C=1+\varepsilon\le2$, inequality~\eqref{eq:mu-budget} still holds and
+gives $\mu(1)x\le1/4$ on this interval. Consequently the same functions
+$u,v$ as before satisfy $u+xv\ge1/2$, with budgets at most $\varepsilon$ and
+$1+\varepsilon$. Lemma~\ref{lem:two-budget} yields
+\[
+ \varepsilon\ge\frac b2 e^{-2(1+\varepsilon)}
+ \ge\frac b2e^{-4}>0.
+\]
+For $C>2$ the last fixed lower bound is automatic. The choice of $b$ depends
+only on the normalized kernel and not on $V,G,\mu$, proving separation.
+\end{proof}
+The key point is that the off-diagonal and diagonal arguments approach every
+possible jump from the \emph{same side}. Arbitrary bounded oscillatory weights
+without these one-sided limits are not covered by this proposition.
+
+\section{Signed weights with a nonnegative exterior kernel}
+\label{sec:signed}
+In this section all mass shifts are zero, as in the second attempt.
+
+\begin{proposition}[An exactly exterior-positive signed pair]
+\label{prop:signed-pair}
+Fix $\kappa>0$, $R>2\kappa$, and $S_0>\max\{R,1\}$. Let
+$\phi\ge0$ be $C^2$ on $\R$, supported in $[\delta,R-2\kappa]$ for some
+$\delta>0$. Choose $0\le c<1$ such that
+\begin{equation}\label{eq:pair-condition}
+ S_0^2(1-c)^2\ge4\kappa^2c.
+\end{equation}
+Set
+\[
+ g_+(v)=\phi(v-2\kappa),\quad g_-(v)=-c\phi(v),\qquad
+ W_\pm(v)=g_\pm(v)/v^3\quad(v>0).
+\]
+Then $W_\pm$ are bounded compactly supported $C^2$ weights, zero near the
+origin, and
+\begin{equation}\label{eq:pair-tail}
+ K_{\kappa,W_+}(q,s)+K_{-\kappa,W_-}(q,s)\ge0
+ \qquad\hbox{if }\max\{q,s\}\ge S_0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Writing $a=\sqrt{\kappa^2+s^2}$, define
+\[
+ \alpha(s)=\frac{(1-c)a-(1+c)\kappa}{s^2},\qquad
+ \beta(s)=\frac{(1-c)a+(1+c)\kappa}{s^2}.
+\]
+Direct substitution gives the identity
+\begin{align}\label{eq:pair-identity}
+ &K_{\kappa,W_+}(q,s)+K_{-\kappa,W_-}(q,s)\notag\\
+ &\quad=\frac{\alpha(s)}{2qa}
+  \{\phi(q+a-\kappa)+\phi(a-q-\kappa)\}
+  +\frac{\beta(s)}{2qa}\phi(q-a-\kappa).
+\end{align}
+The coefficient $\beta$ is positive. If $s\ge S_0$,
+\eqref{eq:pair-condition} implies $\alpha\ge0$: squaring the positive sides
+of $(1-c)a\ge(1+c)\kappa$ gives precisely
+$(1-c)^2s^2\ge4c\kappa^2$.
+
+If $q\ge S_0$ and $s\le S_0$, the two arguments multiplying $\alpha$ do not
+meet the support of $\phi$, since
+\[
+ q+a-\kappa\ge S_0>R-2\kappa,
+\]
+\[
+ a-q-\kappa\le\sqrt{\kappa^2+S_0^2}-S_0-\kappa<0.
+\]
+The last term in \eqref{eq:pair-identity} is nonnegative.
+\end{proof}
+Ordinary nonnegative weights have nonnegative $K$ everywhere. Finite sums of
+such weights and the signed pairs therefore satisfy
+\begin{equation}\label{eq:exterior-K}
+ \mathcal K(q,s):=\sum_\kappa K_{\kappa,W_\kappa}(q,s)\ge0
+ \qquad(\max\{q,s\}\ge S_0).
+\end{equation}
+This includes the entire unbounded diagonal strip $q\sim s\to\infty$.
+It is stronger than checking only the leading diagonal-tail asymptotic.
+
+For the numerical family $R=5$, $S_0=12$, the rational pairs
+\[
+ (\kappa,c)=(1/4,19/20),(1/2,23/25),(1,21/25),
+ (3/2,77/100),(2,71/100)
+\]
+have positive squared gaps in \eqref{eq:pair-condition}, respectively,
+\[
+ \frac{49}{400},\quad\frac1{625},\quad\frac{204}{625},\quad
+ \frac{1719}{2500},\quad\frac{469}{625}.
+\]
+These parameter checks are exact. They do not certify the other inequalities
+for any numerical candidate using the pairs.
+
+\section{A global completion of a compact-region certificate}
+\label{sec:completion}
+\subsection{A uniform lower bound after cancellation}
+\begin{lemma}\label{lem:kernel-lower}
+For a bounded compactly supported $C^2$ weight $W$, let $g(v)=v^3W(v)$ for
+$v\ge0$, extended by zero to $v<0$. Assume this extension is $C^2$. Put
+\[
+ m_W=\norm{(-g'')_+}_\infty,\qquad b_W=\norm{W_-}_\infty.
+\]
+For every $q>0$ and $0<s\le S_0$,
+\begin{equation}\label{eq:individual-lower}
+ D_{\kappa,W}(q,s)\ge
+ -\frac{m_W/2+2\sqrt{\kappa^2+S_0^2}\,b_W}{q}.
+\end{equation}
+Consequently, if
+\begin{equation}\label{eq:completion-L}
+ L=\sum_\kappa\{m_{W_\kappa}/2+
+              2\sqrt{\kappa^2+S_0^2}\,b_{W_\kappa}\},
+\end{equation}
+then $d(q,s)\ge-L/q$ on this range.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:divided-difference}, the first two divided differences have
+lower bounds $g'(q)-m_WB/2$ and $-g'(q)-m_WB'/2$. Their linear terms cancel,
+and their total contribution after multiplication by $(2qa)^{-1}$ is at
+least $-m_W/(2q)$.
+The reflected term satisfies
+\[
+ \frac{g(B-q)}{2qaB}\ge-\frac{b_WB^2}{2qa}
+ \ge-\frac{2ab_W}{q},
+\]
+since it vanishes when $B-q\le0$, and otherwise $0<B-q\le B\le2a$.
+Use $a\le\sqrt{\kappa^2+S_0^2}$ and sum.
+\end{proof}
+
+\subsection{Explicit corner repairs}
+\begin{theorem}[Compact-region completion]\label{thm:completion}
+Let $R<S_0$, $S_0>1$. Suppose $V,G\ge0$ are bounded and supported in
+$[0,R]$, and all zero-mass weights vanish for $q\ge R$. Assume
+\eqref{eq:exterior-K} and the lower bound $d(q,s)\ge-L/q$ for $s\le S_0$.
+Let the baseline multiplier satisfy
+\begin{equation}\label{eq:base-mu}
+ 0\le\mu\le M_\mu,\qquad \mu(s)=0\ (s\ge S_0),\qquad
+ \mu(s)\ge\frac\rho{S_0^2-1}\ (0<s\le1).
+\end{equation}
+Require also the one-variable inequality
+\begin{equation}\label{eq:bounded-q-tail}
+ V(q)+\frac{q^2}{S_0^2}
+       \left(G(q)-\sum_\kappa W_\kappa(q)\right)\ge0
+ \qquad(q>0).
+\end{equation}
+Fix $0<2\epsilon\le\eta<\min\{1,R\}$. Suppose the dual inequality has been
+\emph{certified on the entire rectangle}
+\begin{equation}\label{eq:rectangle}
+ [\eta,S_0]\times[\epsilon,S_0],
+\end{equation}
+with the stated convention at $s=1$.
+Define
+\begin{align*}
+ A_\eta(q)&=\ind_{q<\eta}\left(\rho+M_\mu S_0^2+\frac Lq\right),\\
+ B_\epsilon(q)&=\ind_{q<\epsilon}
+                  \left(\frac\rho3+\frac{L}{6q}\right),\\
+ \nu_\epsilon(s)&=\ind_{s<\epsilon}
+                  \left(\frac{\rho}{3s^2}+\frac{L}{6s^3}\right).
+\end{align*}
+Then $\widetilde V=V+A_\eta+B_\epsilon$, $\widetilde G=G$, and
+$\widetilde\mu=\mu+\nu_\epsilon$ satisfy the full-quadrant dual inequality.
+The added cost is exactly
+\begin{equation}\label{eq:completion-cost}
+ \Delta_C=2L\eta+(\rho+M_\mu S_0^2)\eta^2
+             +\frac{L\epsilon+\rho\epsilon^2}{3}.
+\end{equation}
+Thus the certificate gives coefficient $4\rho/(C+\Delta_C)$.
+\end{theorem}
+\begin{proof}
+For $q<\eta$, $s\le S_0$, the baseline left side is at least
+$-L/q-M_\mu S_0^2$. Adding $A_\eta$ raises it to at least $\rho$.
+The new multiplier is negative only when $q<s<\epsilon$, where
+\[
+ \nu_\epsilon(s)(q^2-s^2)
+ \ge-\frac\rho3-\frac{L}{6s}
+ \ge-\frac\rho3-\frac{L}{6q}.
+\]
+This is paid for by $B_\epsilon$.
+
+If $q\ge\eta$ and $s<\epsilon$, set $x=q/s\ge2$. Then
+\[
+ \nu_\epsilon(s)(q^2-s^2)
+ =\frac\rho3(x^2-1)+\frac{L}{6q}(x^3-x)
+ \ge\rho+\frac Lq,
+\]
+because $x^2-1\ge3$ and
+$x^3-x-6=(x-2)(x^2+2x+3)\ge0$. The original multiplier is nonnegative in
+this region, so the lower bound on $d$ proves feasibility.
+
+On \eqref{eq:rectangle} the assumed certificate applies and the additions
+vanish. For $s\ge S_0$, both multipliers vanish, $\mathcal K\ge0$, and the
+remaining expression is
+\[
+ V(q)+\frac{q^2}{s^2}
+       \left(G(q)-\sum_\kappa W_\kappa(q)\right).
+\]
+If the parenthesis is negative, its worst value occurs at $s=S_0$ and is
+controlled by \eqref{eq:bounded-q-tail}; otherwise the expression is
+nonnegative. Finally, for $q\ge S_0$ and $s\le S_0$, the weights vanish at
+$q$, $\mathcal K\ge0$, and the lower bound in \eqref{eq:base-mu} handles
+$s\le1$. For $s>1$, the right side is zero and the multiplier term is
+nonnegative.
+
+The corrections are admissible by Theorem~\ref{thm:dual}.
+Direct integration of $2q(A_\eta+B_\epsilon)$ gives
+\eqref{eq:completion-cost}.
+\end{proof}
+
+Shrinking $\eta,\epsilon$ changes the rectangle that must be certified.
+Moreover $L$ and $M_\mu$ may grow in a sequence of candidates. The formula
+cannot be used while silently holding those quantities fixed or overlooking
+an interior sign failure. These repairs concern the origins and infinity;
+they do not supply the required degeneration at $s=1$.
+
+\section{The release-inspired matrix route and its obstruction}
+\label{sec:matrix}
+The relevant primary sources from the October 6 release were consulted as
+sources of constructions, not independently validated black boxes. The
+matrix Lieb--Thirring manuscript \cite{matrix-release}, in its section
+\emph{An integrated matrix trace inequality}, retains noncommutativity through
+half-line Riccati equations and a nonnegative resolvent correction. The
+atomic interpolation manuscript \cite{atomic-release} separates finite
+interpolation, a summable infinite correction, and global sign bounds.
+The latter suggested cancelling prescribed Taylor terms before estimating
+remainders, as in \eqref{eq:divided-difference}. Neither external theorem is
+an input to a proof in this document.
+
+A proposed unsmoothed replacement for the matrix comparison was
+\begin{equation}\label{eq:false-matrix}
+ \int_\R n_-\bigl((\xi I-\mathsf B)^2+\mathsf V-EI\bigr)\dd\xi
+ \stackrel{?}{\le}2\tr(EI-\mathsf V)_+^{1/2}.
+\end{equation}
+For commuting Hermitian matrices it is an equality, by translating each
+scalar momentum variable. It fails in the noncommuting case.
+
+\begin{proposition}\label{prop:matrix-counterexample}
+Inequality~\eqref{eq:false-matrix} is false, even when
+$(\xi I-\mathsf B)^2+\mathsf V$ is uniformly positive for all real $\xi$.
+\end{proposition}
+\begin{proof}
+Take
+\[
+ \mathsf B=\begin{pmatrix}-2&0\\0&2\end{pmatrix},\qquad
+ \mathsf V=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad E=2.
+\]
+The symbol has eigenvalues
+\[
+ x_\pm(\xi)=\xi^2+5\pm\sqrt{16\xi^2+1}.
+\]
+They are bounded below by $15/16$, since
+\[
+ \left(\xi^2+\frac{65}{16}\right)^2-(16\xi^2+1)
+ =\left(\xi^2-\frac{63}{16}\right)^2\ge0.
+\]
+Only $x_-$ can be below $2$. The inequality $x_-(\xi)<2$ is equivalent to
+\[
+ 5-\sqrt{17}<\xi^2<5+\sqrt{17}.
+\]
+Thus the left side of \eqref{eq:false-matrix} equals
+\[
+ 2\left(\sqrt{5+\sqrt{17}}-\sqrt{5-\sqrt{17}}\right)>4.
+\]
+The eigenvalues of $\mathsf V$ are $0$ and $2$, so the right side is
+$2\sqrt2$.
+\end{proof}
+This refutes our proposed unsmoothing step, not the released positive-moment
+theorem. It is not a Dirichlet-domain counterexample.
+
+\section{Synchronized mass shifts and exact polynomial certificates}
+\label{sec:synchronization}
+This is the constructive direction introduced in the third attempt. It
+changes the algebra of the search rather than merely refining a sampling mesh.
+
+\subsection{Intermediate mass caps are redundant}
+\begin{lemma}[Cost-neutral domination of mass caps]\label{lem:mass-domination}
+For $q,s>0$ and $\tau\ge0$,
+\begin{equation}\label{eq:mass-domination}
+ \frac{q^2+\tau}{s^2+\tau}
+ \le \frac{\tau}{q^2+\tau}
+     +\frac{q^2}{q^2+\tau}\frac{q^2}{s^2}.
+\end{equation}
+Consequently, allowing nonnegative cap terms
+$G_\tau(q)(q^2+\tau)/(s^2+\tau)$ cannot improve the optimal cost beyond the
+class with only $V$ and the zero-mass cap $q^2G/s^2$, when these cap functions
+are otherwise unrestricted.
+\end{lemma}
+\begin{proof}
+The difference between the right and left sides is
+\[
+ \frac{\tau(q^2-s^2)^2}{s^2(s^2+\tau)(q^2+\tau)}\ge0.
+\]
+Replace the cap by the larger expression obtained from
+\[
+ V_\tau(q)=\frac{\tau}{q^2+\tau}G_\tau(q),\qquad
+ G_{0,\tau}(q)=\frac{q^2}{q^2+\tau}G_\tau(q).
+\]
+These are nonnegative and $V_\tau+G_{0,\tau}=G_\tau$, so their cost is
+unchanged. Sum over the finitely many cap masses.
+\end{proof}
+The statement concerns the cap functions only. It does not eliminate the
+mass-shifted kernels, whose possible additional strength remains open.
+
+\subsection{One common square root}
+Fix $K_*>0$ and choose finitely many $|\kappa_j|\le K_*$. Set
+\begin{equation}\label{eq:synchronization}
+ \tau_j=K_*^2-\kappa_j^2\ge0,\qquad a=\sqrt{K_*^2+s^2}.
+\end{equation}
+Then every kernel in the collection has the same square root $a$, although
+the Doppler shifts $\kappa_j$ differ. With
+$g_j(v)=v(v^2+\tau_j)W_j(v)$, define
+\begin{align}\label{eq:polynomial-N}
+ \mathcal N_j(q,a)={}&(a-\kappa_j)
+  \{g_j(q+a+\kappa_j)+g_j(a+\kappa_j-q)\}\notag\\
+ &+(a+\kappa_j)g_j(q-a+\kappa_j)-2a g_j(q).
+\end{align}
+The exact kernel is
+\begin{equation}\label{eq:polynomial-kernel}
+ D_{\kappa_j,\tau_j,W_j}(q,s)
+ =\frac{\mathcal N_j(q,a)}{2qa(a^2-\kappa_j^2)}.
+\end{equation}
+This follows by multiplying \eqref{eq:K}--\eqref{eq:D} by
+$2qa(a^2-\kappa_j^2)$; no approximation of a square root is involved.
+
+\begin{proposition}[Rational polynomial reduction]\label{prop:polynomial}
+Suppose $K_*,\kappa_j$ are rational, $V,G,W_j$ are rational piecewise
+polynomials in $q$ with rational knots, and $\mu(s)=\widetilde\mu(a)$ with
+$\widetilde\mu$ rational piecewise polynomial in $a$ with rational knots.
+Assume $\rho>0$ and $a_1=\sqrt{1+K_*^2}$ are rational. On any rational compact rectangle
+$q\in[q_0,q_1]$, $a\in[a_0,a_2]$ with $q_0>0$ and $a_0>K_*$, the dual
+inequality is equivalent to finitely many rational polynomial inequalities
+on rational polyhedral cells, including boundary faces.
+\end{proposition}
+\begin{proof}
+The threshold $s=1$ is the rational line $a=a_1$. The knots of $V,G$ give
+vertical lines; those of $\widetilde\mu$ give horizontal lines. Every change
+of polynomial formula in a shifted $g_j$ occurs on an affine line
+$q\pm a=\text{rational constant}$, including its zero-extension boundary.
+These finitely many lines partition the rectangle into rational polygons
+and their lower-dimensional faces. At a knot with a jump, the prescribed
+value must be checked on the face itself, not inferred from an interior trace.
+
+Let $\mathcal Z$ be the set of distinct numbers among $K_*^2$ and all
+$\kappa_j^2$, and put $p(a)=\prod_{z\in\mathcal Z}(a^2-z)$.
+The factor $2qa p(a)$ is strictly positive on the rectangle. Multiplying
+$F-\rho\ind_{s\le1}$ by this factor gives, on each polygon,
+\begin{align}\label{eq:cleared-polynomial}
+ &2qa p(a)\{V(q)+\widetilde\mu(a)(q^2-a^2+K_*^2)
+                       -\rho\ind_{a\le a_1}\}\notag\\
+ &\quad+2q^3aG(q)\frac{p(a)}{a^2-K_*^2}
+       +\sum_j\mathcal N_j(q,a)\frac{p(a)}{a^2-\kappa_j^2}.
+\end{align}
+Every quotient displayed is a polynomial and all coefficients are rational.
+In a rational search one may fix $\rho=1$ at the outset. The correct
+one-sided polynomial is used on the threshold itself.
+\end{proof}
+A particularly simple choice is $K_*=3/4$, $a_1=5/4$. More generally,
+$K_*=(r-r^{-1})/2$ and $a_1=(r+r^{-1})/2$ work for any rational $r>1$.
+
+\begin{proposition}[Finite exact certificates on the compact region]
+\label{prop:bernstein}
+For the rational polynomial inequalities in Proposition~\ref{prop:polynomial},
+nonnegative Bernstein coefficients for each cell formula on a rational
+triangulation, together with the prescribed formulas on boundary faces,
+are a finite exact sufficient certificate. If each required polynomial is strictly positive
+on its closed cell, sufficiently fine rational subdivision produces such
+a certificate.
+\end{proposition}
+\begin{proof}
+On a triangle, the Bernstein basis of a fixed degree consists of nonnegative
+functions summing to $1$. Nonnegative coefficients therefore imply
+nonnegativity of the polynomial. The affine change to a triangle with rational
+vertices and the conversion from power coefficients to Bernstein coefficients
+use rational arithmetic. The same argument on segments, and direct evaluation
+at vertices, verifies the lower-dimensional cells.
+
+For completeness under strict positivity, subdivide each polygon into
+triangles of diameter tending to zero. On a small triangle, translate to one
+vertex and scale to a reference triangle. Its polynomial is the value at the
+vertex plus terms whose coefficients are $O(h)$, where $h$ is the diameter;
+the constant is uniform because the degree is fixed and the derivatives are
+bounded on the finitely many original polygons. The fixed-degree linear
+conversion to Bernstein coefficients preserves this $O(h)$ bound. A positive
+minimum on the closed polygons therefore makes every coefficient positive
+once $h$ is sufficiently small.
+\end{proof}
+This is a proof-synthesis mechanism, not an executed global certificate.
+If the cleared polynomial has prescribed boundary zeros, strict-positivity
+completeness does not apply until those zeros are factored or otherwise
+handled. Small-parameter corners and the exterior also remain to be checked.
+The exact completion theorem in Section~\ref{sec:completion} was proved for
+zero-mass kernels; it has not been silently asserted for a different mass
+family. The new sampled tests below were preliminary screens, not an
+implementation of the Bernstein synthesis.
+
+\subsection{A discarded negative-potential test}
+A different third-attempt idea was to test a disk with a negative constant
+potential as a countermodel to the scalar relaxation. It already fails the
+centered-energy requirement. If $H-v>0$ with $v>0$, keep the disk's
+zero-extended eigenfunctions and define $s_i^2=(\lambda_i-v)/E$. Their
+Fourier profiles still satisfy
+\[
+ \int_0^\infty 2q(q^2-s_i^2)f_i(q)\dd q=\frac{v}{EQ}>0,
+\]
+not zero. The extra multiplier contribution has the wrong sign for a
+relaxation obstruction, since feasible multipliers are nonnegative. Thus
+this does not supply a countermodel, regardless of whether additional
+pointwise cap inequalities could be proved for the shifted operator.
+
+\section{Computational attempts and exact rejections}
+\label{sec:computations}
+Every cost in this section has normalization $\rho=1$. A formal number $4/C$
+is not an eigenvalue coefficient unless the full continuum inequality and all
+auxiliary hypotheses have been proved.
+
+\subsection{First attempt: piecewise-linear weights}
+The first archive \cite{record-one} contains two sampled linear programs:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Shifts & Constraints & Variables & Sampled cost\\
+\midrule
+$\{0\}$ & 10,981 & 202 & 1.3789056913\\
+$\{-2,-1,-1/2,0,1/2,1,2\}$ & 17,820 & 468 & 1.2616640075\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their formal coefficients were $2.9008510337$ and $3.1704161934$.
+The seven-shift weights used knots of spacing $1/8$ on $[0,5]$.
+Its independent floating-point audit used 300,000 points, seed 1937, and
+found a residual near $-334.758$ at approximately
+$(q,s)=(0.12500239,1.03153\cdot10^{-5})$.
+
+There is an exact analytic rejection. At $q_0=1/8$, $G(q_0)=0$, and the
+zero-shift weight has a downward slope jump. For sufficiently small $s$,
+\[
+ D_{0,W}(q_0,s)=
+ \frac{g(q_0+s)+g(q_0-s)-2g(q_0)}{2q_0s^2},\qquad g(q)=q^3W(q).
+\]
+If $g'_+(q_0)-g'_-(q_0)<0$, then
+\begin{equation}\label{eq:kink}
+ D_{0,W}(q_0,s)=
+ \frac{g'_+(q_0)-g'_-(q_0)}{2q_0s}+O(1)\longrightarrow-\infty.
+\end{equation}
+For every fixed nonzero shift, the divided-difference formula shows that
+its term stays bounded as $s\downarrow0$ when $g$ is Lipschitz near $q_0$.
+The archived multiplier is bounded there as well.
+
+The dyadic rounding of the three adjacent zero-shift coefficients is
+\[
+ \bigl(W_0(0),W_0(1/8),W_0(1/4)\bigr)
+ =2^{-30}(0,50489285,23618119).
+\]
+Its second-difference numerator is $-77360451$, so the full residual satisfies
+\begin{equation}\label{eq:dyadic-rejection}
+ \mathcal F(1/8,s)=
+ -\frac{77360451}{17179869184}\frac1s+O(1)\longrightarrow-\infty,
+ \qquad \mathcal F=F-\ind_{s\le1}.
+\end{equation}
+Interpreting the original stored binary64 coefficients as exact binary
+rationals gives instead the strictly negative leading coefficient
+\[
+ -\frac{20766287954758693}{4611686018427387904}.
+\]
+Both calculations reject the candidate itself, not only a sampled evaluation.
+The exact integer and rational calculations were checked again in the third
+attempt without rerunning the first optimization.
+
+\subsection{Second attempt: smooth weights and signed pairs}
+The second archive \cite{record-two} retains the successive diagnostics.
+The smooth initial test had sampled cost $1.3251654231$ and a 360,000-point
+audit minimum about $-0.009886$. The coarse paired tests had costs
+$1.2967370089$ and $1.3045956566$, with audit minima about $-0.388967$ and
+$-0.034482$. The finer initial paired test had cost $1.2618021536$ and audit
+minimum about $-0.708335$. These are floating-point observations.
+
+The final completed refinement had 552 variables, 22,962 sampled constraints,
+and 1,848,444 nonzero matrix entries. It used seven nonnegative cubic-spline
+weights and the five signed pairs in Section~\ref{sec:signed}, with $R=5$
+and $S_0=12$. Its sampled cost was
+\begin{equation}\label{eq:second-cost}
+ C=1.2652965321599716,
+ \qquad 4/C=3.1613142835155417\quad\text{(formal only)}.
+\end{equation}
+The sampled target on $s\le1$ was $1.008$, but the actual residual for
+$\rho=1$ is negative at a rational point. With binary64 candidate entries
+interpreted as exact rationals, the integer interval verifier proves
+\begin{equation}\label{eq:second-rejection}
+ -1.244450360<\mathcal F(125/64,3/20)<-1.244450359.
+\end{equation}
+Every arithmetic operation in this point evaluation is rounded outwards on
+the grid $10^{-70}$; square roots are enclosed by integer square roots, and
+all intersected spline spans are enclosed. This is an exact rejection of the
+stored candidate, not a feasibility certificate or a domain counterexample.
+
+The separate completion-budget calculation gives conservative bounds
+\[
+ L<549804,\qquad M_\mu<1616.
+\]
+For $\eta=10^{-10}$, $\epsilon=\eta/2$, formula~\eqref{eq:completion-cost}
+would add less than $0.00012$; its archived exact rational upper bound is
+approximately $0.00011912398750871052$. This does not repair
+\eqref{eq:second-rejection}: the required compact-region hypothesis is false.
+The completed candidate, its complete constraint matrix and right-hand side,
+and the rejection and budget verifiers are preserved. The last denser
+refinement did not produce a completed solver result; no outcome is assigned
+to it. Both portable verifiers were executed again in this third attempt.
+
+\subsection{Third attempt: two-shift screens}
+A new exploratory program used only the pair of shifts $\{-\kappa,\kappa\}$,
+nonnegative cubic-spline weights supported in $[0,5]$, and nonnegative
+piecewise-linear cap functions. The upper sampling cutoff was $8$, the base
+spline knot spacing was $1/5$, and extra cap knots were placed near zero and
+one. Each problem had 13,538 sampled constraints and 223 variables.
+A sampled one-variable tail condition was included, but no continuum
+certificate was attempted for these outputs.
+\begin{center}
+\begin{tabular}{@{}cr@{}}
+\toprule
+$\kappa$ & Sampled cost\\
+\midrule
+$1/4$ & 1.3996760556\\
+$1/2$ & 1.3988636743\\
+$3/4$ & 1.4255691302\\
+$1$   & 1.4340293918\\
+$3/2$ & 1.4865519287\\
+\bottomrule
+\end{tabular}
+\end{center}
+These diagnostic costs do not suggest an improvement over
+\eqref{eq:supplied-coefficient} within the tested discretization. They do not
+constitute exact lower bounds on that discretization or exclusions of the
+continuum two-shift class. The candidate vectors, matrices, right-hand sides,
+knots, and construction script are included in the new record.
+
+\subsection{Third attempt: synchronized-mass screens}
+For each $K_*=3/4,3/2,2$, the new mass-shift program used
+\[
+ \kappa_j=-K_*+jK_*/4\quad(0\le j\le8),\qquad
+ \tau_j=K_*^2-\kappa_j^2.
+\]
+It allowed cap functions at all five distinct masses, although
+Lemma~\ref{lem:mass-domination} shows that this does not enlarge the
+unrestricted cap class. The finite basis need not represent the cost-neutral
+rational replacement exactly, so the extra caps were retained for this
+screen. The support and knot conventions were as above. Each problem had
+13,287 sampled constraints and 547 variables.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$K_*$ & Sampled cost & Formal $4/C$ & Audit minimum\\
+\midrule
+$3/4$ & 1.3790738766 & 2.9004972597 & $-0.0319186820$\\
+$3/2$ & 1.4347598516 & 2.7879230072 & $-0.0296065546$\\
+$2$   & 1.4809200550 & 2.7010235877 & $-0.0232569356$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each independent audit used 20,000 points with seed 20261006, half sampled
+uniformly and half logarithmically in each variable. The respective worst
+sampled points were approximately
+\[
+ \begin{aligned}
+ K_*={}&3/4:& (q,s)&=(0.0738770064,0.0059751813),\\
+ K_*={}&3/2:& (q,s)&=(0.0781180138,0.6047325888),\\
+ K_*={}&2:& (q,s)&=(0.0784291698,0.7544439390).
+ \end{aligned}
+\]
+The audit used a specified piecewise-linear multiplier interpolation in $s$,
+with separate traces at $s=1$. The optimizations themselves used sampled
+multiplier values; they did not impose the rational polynomial-in-$a$ ansatz
+of Proposition~\ref{prop:polynomial}. No full-quadrant tail inequality was
+imposed or certified in these screens. Their negative audit values are
+floating-point diagnostics, not interval-certified rejections. The matrices,
+right-hand sides, exact stored binary64 vectors, and audit points are saved.
+
+These new experiments therefore provide no numerical evidence of a stronger
+coefficient in the tested synchronized families. They do not refute the
+synchronization identity or rule out signed, higher-degree, or larger families.
+The exact Bernstein construction remains unexecuted.
+
+\section{What has and has not been established}
+\label{sec:status}
+The full-spectrum identities and the dual implication have been proved here
+on arbitrary bounded open planar sets. The signed exterior construction and
+the compact-region completion theorem remove specified tail and corner
+obstructions, subject to their explicit hypotheses. The fixed-kernel
+separation theorem proves that a near-sharp sequence must change the kernels
+in a quantitatively unbounded way; singular cap concentration alone cannot
+suffice. Synchronizing the mass shifts gives a finite rational polynomial
+verification problem on any fixed compact region.
+
+None of this proves that a near-sharp kernel family exists. In the zero-mass
+completion framework, a sufficient remaining construction is a sequence of
+\emph{certified} compact-region and tail inequalities such that
+\begin{equation}\label{eq:remaining-target}
+ \frac{C_n+\Delta_{C,n}}{\rho_n}\longrightarrow1.
+\end{equation}
+Then Theorem~\ref{thm:dual} would give \eqref{eq:polya} by taking the limit
+for each fixed domain and each fixed rank. Theorem~\ref{thm:fixed-kernel}
+forces the normalized kernel quantities in \eqref{eq:kernel-growth} to
+ diverge for any such family. The repairs at $q,s=0$ do not create this
+threshold behavior.
+
+No sequence satisfying \eqref{eq:remaining-target} has been constructed.
+The best-looking candidates from the first two attempts are rigorously
+infeasible, and the third-attempt screens are also uncertified and
+unfavorable. Accordingly, no new unrestricted coefficient is claimed, and
+the supplied coefficient \eqref{eq:supplied-coefficient} is unchanged.
+
+\appendix
+\section{Computational provenance and reproducibility}
+\label{app:record}
+The companion archive \texttt{polya\_complete\_research\_record.zip} contains
+this self-contained TeX source, a compiled PDF, the two earlier archives
+unchanged, and a \texttt{third\_attempt/} directory containing the new scripts,
+sampled matrices, candidate vectors, audit data, and algebra checks. The
+original handoff is included as an input record, not as a newly verified
+result.
+
+The first archive is \texttt{polya\_proof\_attempt\_record.zip}. It contains
+\texttt{experiment.py}, \texttt{sampled\_candidates.npz}, the two constraint
+matrices, \texttt{summary.json}, and a README. Its optimization script also
+reruns the old optimizations; the new archive therefore includes a separate
+short check of the archived kink that does not depend on reproducing the
+optimizer output.
+
+The second archive is \texttt{polya\_release\_followup\_record.zip}. Its
+\texttt{latest\_candidate/} directory contains the final completed candidate,
+full sampled constraint matrix and right-hand side, audit points, and exact
+rejection output. Its portable checks are \texttt{verify\_rejection.py} and
+\texttt{compute\_completion\_budget.py}. Earlier exploratory scripts retain
+historical working-directory paths and are not advertised as portable proof
+verifiers. The two portable checks were rerun on extracted copies; the
+original archive was left untouched.
+
+The new scripts \texttt{probe\_two\_shift.py} and
+\texttt{probe\_synchronized.py} generate diagnostic linear programs only.
+They use SciPy/HiGHS. Their saved matrices use the convention
+$A_{\rm ub}x\le b_{\rm ub}$, with the variable bounds defined explicitly in
+the scripts. Solver tolerance and wall-clock settings are computational
+parameters, not proof error bounds. Different solver versions need not return
+the same optimizer, which is why the actual vectors and matrices are saved.
+
+The handoff's SHA-256, unchanged throughout these attempts, is
+\begin{center}\small\ttfamily
+f982cc38bf702217a5dd0ff9972d597adfb23b6179eb7c37e7b2aa963a0de39c
+\end{center}
+The companion manifest records SHA-256 hashes of the remaining preserved
+inputs and output artifacts. Temporary compilation and extraction files are
+not part of the delivered record.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{handoff}
+\emph{Planar Dirichlet \Polya: self-contained research handoff}.
+Earlier \texttt{MODEL\_HANDOFF.md}, prepared 6 October 2026.
+In particular, Sections 1, 4, and 6. The original unrestricted-coefficient
+witness arrays are not included in that file.
+
+\bibitem{record-one}
+\emph{Computational record: planar Dirichlet \Polya\ proof attempt}.
+Archive \texttt{polya\_proof\_attempt\_record.zip}, generated in the first
+attempt in this discussion, 6 October 2026. Exploratory computations and an
+exact rejection, not a successful continuum certificate.
+
+\bibitem{record-two}
+\emph{Planar Dirichlet \Polya: release-inspired follow-up}.
+Archive \texttt{polya\_release\_followup\_record.zip}, generated in the second
+attempt in this discussion, 6 October 2026. Includes analytic notes and a
+portable outward-rounded integer interval rejection verifier.
+
+\bibitem{matrix-release}
+OpenAI, \emph{Sharp one-dimensional Lieb--Thirring inequalities for matrix
+potentials}, manuscript dated 5 October 2026.
+Source section \emph{An integrated matrix trace inequality},
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Sharp-one-dimensional-Lieb-Thirring-inequalities-for-matrix-potentials-October-5-2026/build/sections/trace.tex}{\texttt{build/sections/trace.tex}},
+OpenAI mathematics repository, release snapshot
+\texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}.
+Used for methodological comparison; its complete main theorem is not
+independently validated here.
+
+\bibitem{atomic-release}
+OpenAI, \emph{An atomic certificate for triangular-lattice universal optimality},
+manuscript dated 26 September 2026.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/build/main.tex}{\texttt{build/main.tex}},
+particularly the interpolation construction and separation of finite and
+infinite corrections. Same pinned release snapshot as above.
+Used as constructional motivation, not as an input theorem.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{full-spectrum-doppler-certificates-three-supplied-attempts}{%
+\section{Full-spectrum Doppler certificates: three supplied attempts}\label{full-spectrum-doppler-certificates-three-supplied-attempts}}
+
+Source dated 6 October 2026; integrated 8 October 2026.
+
+The complete report (PDF) supplies full-spectrum Doppler identities, obstructions to sharp certificates with fixed kernels, signed exterior constructions, and a synchronized mass-shift reduction to rational polynomial inequalities. \textbf{No new unrestricted coefficient, proof of Pólya, or domain counterexample is claimed.} The recorded coefficient remains
+
+\[
+c_D=\frac{2198486384640}{716879970431}=3.066742656\ldots,
+\qquad \lambda_k\ge c_D\frac{\pi k}{|\Omega|}.
+\]
+
+The analytic claims have proofs in the supplied source, but this integration is a content and provenance review, \textbf{not an independent proof audit}. Numerical observations and reported exact computational rejections retain their original attribution. Their companion data and verifiers were not delivered here.
+
+\hypertarget{mathematical-content-and-scope}{%
+\subsection{Mathematical content and scope}\label{mathematical-content-and-scope}}
+
+The target remains every nonempty bounded open planar set, with Friedrichs Dirichlet eigenvalues and multiplicities. The source uses profiles normalized by \(Q=|\Omega|E/(4\pi)\), spectral parameters \(s_i=\sqrt{\lambda_i/E}\), and the full-spectrum dual
+
+\[
+V(q)+\frac{q^2}{s^2}G(q)+d(q,s)+\mu(s)(q^2-s^2)
+\ge\rho\mathbf1_{s\le1},\qquad
+C=\int_0^\infty2q(V+G)\,dq.
+\]
+
+Here \(d\) is a finite sum of Doppler kernels formed from bounded compactly supported signed weights, with nonnegative mass shifts. The report extends admissibility to finite-valued, nonnegative, integrable \(V,G\), and a finite-valued multiplier on \(s>0\) with bounded support, allowing singularities at zero. A feasible full-quadrant certificate would give coefficient \(4\rho/C\).
+
+The central new obstruction is diagonal conservation and its fixed-kernel strengthening. With
+
+\[
+J_d=\int_0^1 2q[d(q,1)]_+\,dq,
+\qquad |d(q,s)-d(q,t)|\le M_d|s-t|\quad(q,s,t\in[1,2]),
+\]
+
+the supplied theorem asserts
+
+\[
+\frac C\rho\ge1+\frac{e^{-4}}{8+8J_d/\rho+2M_d/\rho}>1.
+\]
+
+For fixed \(d\) and \(\rho>0\) (equivalently fixed \(d/\rho\)), concentrating only the cap functions cannot make Lipschitz kernels sharp. A separate one-sided-limit argument covers fixed piecewise polynomial weights with jumps. Neither result supplies a uniform gap over changing kernel families.
+
+The constructive results have distinct scopes. Exact signed pairs control the complete exterior, and explicit singular corrections complete an already certified compact rectangle \textbf{for zero-mass kernels}. Setting \(\tau_j=K_*^2-\kappa_j^2\ge0\) synchronizes the mass kernels to \(a=\sqrt{K_*^2+s^2}\); under §8's rational piecewise-polynomial ansatz for \(V,G,W_j\) in \(q\) and \(\widetilde\mu\) in \(a\), with rational knots, parameters and threshold \(\sqrt{1+K_*^2}\), rational compact rectangles bounded away from \(q=0\) and \(a=K_*\) give finite polynomial conditions with Bernstein sufficient certificates. This synthesis has not been executed, and the zero-mass completion theorem is not asserted for that mass family.
+
+\hypertarget{complete-section-accounting}{%
+\subsection{Complete section accounting}\label{complete-section-accounting}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Section\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Retained contribution and evidence boundary\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+1. Problem and evidence\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact target; supplied coefficient; earlier finite-cut scalar ceiling. The ceiling does not automatically constrain the enlarged dual.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+2. Identities and dual\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Mass-indexed completeness, profile identities, signed-kernel cancellation, singular admissibility, and multiplier restrictions. Includes complete supplied proofs.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+3. Diagonal conservation\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact diagonal budget \(C-\rho\ge0\) and the earlier bounded-cap cost gap.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+4. Fixed-kernel separation\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Two-budget lemma; explicit positive gap; necessary kernel degeneration; qualitative separation for fixed weights with one-sided limits.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+5. Signed exterior\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Explicit signed pairs and rational parameters making the kernel nonnegative throughout the exterior, including the unbounded diagonal strip.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+6. Compact-region completion\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Uniform kernel lower bound, explicit corner repairs, and their cost; requires a certified rectangle and the specified tail hypotheses.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+7. Matrix route\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Explicit positive \(2\times2\) symbol rejects the proposed unsmoothed matrix comparison. It refutes neither Pólya nor the cited positive-moment theorem.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+8. Synchronized masses\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Cost-neutral domination of intermediate mass caps, common-square-root polynomial reduction, Bernstein certificates, and rejection of a negative-potential test because its centered moment is nonzero.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+9. Computations\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+All historical sampled costs, parameters and failures; first-candidate kink rejection; reported exact second-candidate interval rejection and conditional completion budget; unsuccessful third-attempt screens.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+10. Remaining construction\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+A certified changing family with total cost ratio tending to one is sufficient but unconstructed. Fixed-kernel separation constrains such a family.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Appendix and bibliography\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Original computational provenance, input hash, named absent companions, and pinned methodological references. Historical execution claims are not new project receipts.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{relationship-to-existing-owners}{%
+\subsection{Relationship to existing owners}\label{relationship-to-existing-owners}}
+
+\begin{itemize}
+\tightlist
+\item
+  The \href{2026-10-02-doppler-frames.tex}{October 2 Doppler manuscript}, particularly its frame Remark 3, already records nonnegative mass shifts and completeness. It and its certificate package remain the owners of the unrestricted coefficient.
+\item
+  The \href{2026-10-04-shadow-perforation-convex.tex\#f-polya-completeness-2026-10-04-result-md}{October 4 completeness report, §6} owns the earlier bounded-cap, zero-mass full-spectrum dual and its failed sampled optimizations.
+\item
+  The \href{2026-10-06-openai-release.tex}{October 6 release report} remains the owner of its endpoint/Taylor limits, diagonal-tail jet conditions and Littlewood-family remarks. These are not all repeated here. Its bounded-cap small-\(q\) conditions must retain those hypotheses when using the enlarged singular-cap dual.
+\item
+  The \href{2026-10-04-shadow-perforation-convex.tex\#f-polya-operator-continuation-research-md}{operator continuation} owns the separate positive mass-shift trace and Bergman decomposition, not the synchronized Doppler construction.
+\end{itemize}
+
+\hypertarget{available-evidence-and-provenance}{%
+\subsection{Available evidence and provenance}\label{available-evidence-and-provenance}}
+
+The intake supplied only \texttt{polya\_research\_record\_2.tex} for these attempts. The three named archives---\texttt{polya\_complete\_research\_record.zip}, \texttt{polya\_proof\_attempt\_record.zip}, and \texttt{polya\_release\_followup\_record.zip}---were absent. So were their candidate arrays, matrices, audit points, manifest and receipts, including \texttt{sampled\_candidates.npz}, \texttt{verify\_rejection.py}, \texttt{compute\_completion\_budget.py}, \texttt{probe\_two\_shift.py}, and \texttt{probe\_synchronized.py}.
+
+In particular, the reported interval
+
+\[
+-1.244450360<\mathcal F(125/64,3/20)<-1.244450359
+\]
+
+cannot be replayed from this intake. The displayed first-candidate kink calculation is retained in the source, but its original candidate vector is likewise absent. The third-attempt audits are floating-point diagnostics, not rigorous rejections. Statements in the source that artifacts were saved and verifiers rerun describe its originating attempts.
+
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} integrate the supplied full-spectrum Doppler record, preserving every substantive section and the distinction between analytic derivations, reported exact rejection, diagnostics and open targets.
+\item
+  \textbf{Status:} supplied analytic claims with proofs, not independently audited at intake; existence of an improving certificate and full Pólya remain \textbf{open}.
+\item
+  \textbf{Hypotheses, conventions, and domain or data regime:} arbitrary nonempty bounded open planar domains; Friedrichs eigenvalues with multiplicities; finitely many signed kernels; hypotheses vary between the singular dual, fixed-kernel gap, zero-mass completion and rational compact-cell synthesis as stated above.
+\item
+  \textbf{Inputs read and canonical dependencies:} complete incoming source; October 2 Doppler frame and mass/completeness arguments; October 4 full-spectrum dual; October 6 endpoint/tail report; relevant operator mass identities; source map and exact supplied handoff.
+\item
+  \textbf{Established result or first unresolved implication:} the report supplies the displayed derivations, but no full-quadrant improving certificate or sharp changing family. Cleanup does not independently certify those derivations.
+\item
+  \textbf{Attempts ruled out, with the precise obstruction:} fixed kernels at fixed normalization retain a positive cost gap under the stated regularity; first candidate has a negative kink singularity; second candidate has a reported interior sign failure; proposed matrix unsmoothing fails explicitly; the negative-potential disk violates centered moments. These are not domain counterexamples.
+\item
+  \textbf{Files created or changed:} this \texttt{RESULT.md} and \texttt{full\_spectrum\_doppler.tex}; predecessor reports and computational packages are unchanged by this integration component.
+\item
+  \textbf{Numerical evidence and unavailable material:} source tables and parameters are retained; all named companion archives, raw arrays and verification scripts are absent. No solver or verifier was rerun.
+\item
+  \textbf{Checks actually completed and their limits:} complete source/content accounting, predecessor comparison, local companion inventory, matching handoff hash, and comparison of the copied source allowing only the marked integration note and presentation substitutions; no new proof audit or external-source verification.
+\item
+  \textbf{Next decisive calculation or lemma:} construct and certify a changing signed-kernel family on the entire quadrant with a proved improved cost, accounting for corners and the unbounded exterior; synchronized compact polynomial synthesis alone does not supply these missing global bounds.
+\end{itemize}
+
+\end{document}

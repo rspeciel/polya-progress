@@ -1,0 +1,447 @@
+% Created: 2026-10-20
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; AUDIT.md; PROOF.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{{}^{\prime\prime}}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^{\mathrm{4}}}}
+\DeclareUnicodeCharacter{207F}{\ensuremath{^{\mathrm{n}}}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\hypertarget{continuing-collective-holes-certified-counts-and-mixed-annulus-asymptotics}{%
+\section{Continuing collective holes: certified counts and mixed-annulus asymptotics}\label{continuing-collective-holes-certified-counts-and-mixed-annulus-asymptotics}}
+
+Prepared 20 October 2026.
+
+\textbf{New result.} The growing-necklace investigation's proposed first finite certificate has now been executed with rational arithmetic. For the unit disk with 64 circular holes of radius \(7/256\), whose centers lie on the circle of radius \(13/20\), \[
+ N_\Omega(6400)\le646+854=1500
+ <\frac{|\Omega|6400}{4\pi}=\frac{24375}{16}.
+\] All eigenvalue counts are inclusive, with multiplicities. This holds for equally spaced holes, and for every cyclic gap configuration satisfying \[
+ 2\arcsin\!\left(\frac{35}{832}\right)<\Delta_j
+ \le\frac{101}{100}\frac{2\pi}{64},
+ \qquad\sum_{j=1}^{64}\Delta_j=2\pi.
+\] The lower gap condition ensures disjoint holes. No detuning from outer-disk eigenvalues is assumed.
+
+This certifies a continuum family at a specified spectral scale. It does not prove all-rank Pólya for these necklaces, a new unrestricted coefficient, or the full planar conjecture.
+
+\hypertarget{exact-consequences}{%
+\subsection{Exact consequences}\label{exact-consequences}}
+
+The common area is \(|\Omega|=975\pi/1024\). Monotonicity of the count gives \[
+ N_\Omega(E)<\frac{|\Omega|E}{4\pi},
+ \qquad\frac{81920}{13}<E\le6400.
+\] At the lower endpoint the argument gives a weak inequality. It also gives \[
+ |\Omega|\lambda_j(\Omega)>4\pi j,
+ \qquad1501\le j\le1523.
+\] These 23 rank inequalities follow from \(\lambda_{1501}>6400\); they do not include all lower ranks.
+
+The estimate is robust under further removal: every bounded open \(D\subset\Omega\) with \(|D|>15\pi/16\) satisfies the strict counting inequality at energy 6400. In particular, arbitrary additional holes or irregular removals are allowed with total removed area less than \(15\pi/1024\). This extension retains only the single-energy conclusion.
+
+\hypertarget{why-this-is-a-certificate}{%
+\subsection{Why this is a certificate}\label{why-this-is-a-certificate}}
+
+The read \href{2026-10-19-scattering-growing-rings.tex\#f-analysis-necklace-bracketing-md}{geometric band proof} excludes the entire perforated band from a Neumann-decoupled count and leaves two separated radial problems. The new \protect\hyperlink{f-proof-md}{complete proof specification} and \href{2026-10-20-necklace-certificate/computations/radial_certificate.py}{standard-library checker} certify:
+
+\begin{itemize}
+\tightlist
+\item
+  The inner Neumann disk count is exactly 646. Rational Bessel series give endpoint signs. A zero-spacing argument proves that no roots are missed; function/derivative interlacing includes the zero Neumann state correctly.
+\item
+  The outer annulus, with inner Neumann and outer Dirichlet conditions, has exactly 854 states. Rational interval Taylor propagation solves each radial initial-value problem, using a proved complex-disc remainder. Sturm oscillation and zero separation give a complete inclusive count.
+\item
+  Angular form estimates exclude every omitted angular order. All evaluated outer-endpoint intervals exclude zero, so equality is not lost.
+\end{itemize}
+
+The \href{2026-10-20-necklace-certificate/computations/radial_certificate.json}{full receipt} retains all 131 angular-channel counts, root-completeness sign sequences, rational endpoint enclosures, and error bounds. The default run took approximately 103 seconds. Its maximum state-enclosure width was below \(9\times10^{-52}\), whereas the smallest annulus endpoint absolute value exceeded \(0.009\). These decimals describe the exact stored enclosures; they are not inputs to any sign decision.
+
+Every radial channel agrees with the prior floating diagnostic. That agreement is a diagnostic cross-check; the new continuum certificate relies on the series, propagated rational enclosures and completeness arguments.
+
+The \protect\hyperlink{f-audit-md}{independent audit} read the complete new proof, code and inherited band argument and found no error. A fresh exact run with 160 steps, Taylor order 56 and 224-bit outward rounding reproduced every radial channel count; the author's parameters were 128/64/256. Its \href{2026-10-20-necklace-certificate/computations/independent_radial_certificate.json}{complete receipt} is retained. This is a parameter-varied replay of the same implementation, with independent mathematical review; it is not a second implementation or formal proof-assistant verification.
+
+\hypertarget{reproduction}{%
+\subsection{Reproduction}\label{reproduction}}
+
+From this investigation directory:
+
+\begin{verbatim}
+python3 computations/radial_certificate.py --output /tmp/necklace-certificate.json
+\end{verbatim}
+
+Python's standard library is sufficient. Expected output is disk 646, annulus 854, total 1500 and integer slack 23. The script accepts \texttt{-\/-steps}, \texttt{-\/-order} and \texttt{-\/-bits} for independent parameter changes; insufficient precision stops with an unresolved-sign assertion rather than passing silently.
+
+The \href{https://dlmf.nist.gov/10.2.E2}{DLMF defining series} and \href{https://dlmf.nist.gov/10.21.i}{zero conventions} were checked as primary references. The required analytic error bound is derived in PROOF.md. This is a computer-assisted result with exact arithmetic, not a Lean theorem or a human-refereed publication.
+
+\hypertarget{analytic-continuation-an-entire-growing-energy-window}{%
+\subsection{Analytic continuation: an entire growing energy window}\label{analytic-continuation-an-entire-growing-energy-window}}
+
+The finite target from the previous necklace investigation is discharged. The separate \href{2026-10-20-moving-mixed-annulus.tex}{complete analytic proof} also supplies the formerly missing mixed-annulus estimate: \[
+ N_a^{ND}(k^2)=\frac{1-a^2}{4}k^2+\frac{a-1}{2}k+o(k),
+\] uniformly for inner radii in every compact subset of \((0,1)\). Inner Neumann/outer Dirichlet conditions and inclusive floors are essential. The proof uses the classical uniform Bessel/Airy expansions with their envelope remainder theorem, then proves the necessary phase lifting and uniform angular averaging. It does not substitute a moving radius into a fixed-domain law.
+
+Together with the band gap and the unit Neumann disk law, this yields \[
+ \frac{|\Omega_m|(\alpha m)^2}{4\pi}-N_{\Omega_m}((\alpha m)^2)
+ \ge m\left(\frac{119}{320}\alpha^2-\frac3{20}\alpha\right)+o(m).
+\] The \href{2026-10-20-moving-mixed-annulus.tex\#f-window-md}{window derivation} proves uniformity in \(\alpha\in[1/2,5/4]\) and in every allowed angular-gap configuration. The coefficient is increasing on this interval and its minimum is \(23/1280>0\). Consequently, for every sufficiently large \(m\), strict Pólya counting holds throughout \[
+ \boxed{\quad m^2/4\le E\le25m^2/16.\quad}
+\] At the upper endpoint the reserve is \(403m/1024+o(m)\), as proposed in the earlier conditional investigation. There is no effective onset and no claim covering every energy of these necklaces. The finite \(m=64\) certificate and the asymptotic theorem do not by themselves bridge all intermediate hole counts.
+
+The \href{2026-10-20-moving-mixed-annulus.tex\#f-audit-md}{independent analytic audit} read the full proof, window derivation and band dependency, checked the primary phase/asymptotic sources, and found no remaining qualitative uniformity or endpoint gap. A separate bounded check of the turning-point passage agreed. The classical uniform envelope-remainder theorem remains an imported analytic input; its underlying error theory was not reconstructed here. Root also read the complete proof and window and checked their primary-source mappings.
+
+\hypertarget{two-further-bounded-results}{%
+\subsection{Two further bounded results}\label{two-further-bounded-results}}
+
+The \href{2026-10-20-two-hole-screen.tex}{two-hole investigation} proves the original sufficient comparison \(\max_i(d_{F_i}(E)-d_{B_i}(E))>0\) for every strictly separated two-hole circular geometry at \(0<E\le\lambda_2(\mathbb D)=j_{1,1}^2\), endpoint included. Its new estimate \[
+ (1-r^2-s^2)\lambda_1(\mathbb D\setminus\overline{B(c,r)})
+ >50301/12500>4\qquad(r\ge s)
+\] uses a hard-hole constraint and an exact 18-dimensional positivity certificate in the only radius range where a direct Faber--Krahn bound falls short. Root read the complete proof/code and independently reran all exact matrix checks; the \href{2026-10-20-two-hole-screen.tex\#f-review-md}{review} and full replay receipt are retained. The all-energy comparison remains open.
+
+The \href{../finite-tests/2026-10-20-filter-relaxation.tex}{fixed-filter investigation} solves a three-variable common-measure relaxation exactly. Its feasible point has compensation gap greater than 0.639 against the allowed 0.0015. A scaled version respects the current unrestricted coefficient on retained ranks and still has gap greater than 0.099. This refutes that scalar relaxation, whose exterior spectral outcome is free; it does not refute the complete Dirichlet common-data target. The exterior row moments and cross-momentum/current relations remain missing from the tested relaxation. The rational primal/dual proof and checker are supplied, with their abstract-model scope explicit.
+
+\hypertarget{remaining-question}{%
+\subsection{Remaining question}\label{remaining-question}}
+
+The conceptual advance is a local collective barrier whose full geometric spectral cost can be paid after decoupling. The circular bulk regions make that payment computable here. An arbitrary collection of holes need not admit such a band decomposition; the estimates still do not address hole count comparable to witnessing rank.
+
+One concrete next test is the two-hole estimate \((1-r^2-s^2)\lambda_2(A_r)>8\), with the larger hole retained, or a weaker simultaneous-filling substitute. It would control the next occupied filling window. The proved ground estimate cannot simply be multiplied by the count; the all-energy two-hole comparison retains a real additional-mode obstruction.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: execute the previous growing-necklace report's finite target \(N_{\mathrm N,B_{797/1280}}(6400)+N_{\mathrm{ND},867/1280}(6400)\le1523\), as one concrete continuation toward collective-hole estimates.
+\item
+  Status: \textbf{proved with a rational computer-assisted certificate}, subject to the explicit analytic/implementation verification boundary in PROOF.md; the full conjecture remains \textbf{open}. The parallel analytic argument supplies the parameter-uniform mixed-annulus law and growing energy window, using the explicitly identified classical uniform asymptotic input.
+\item
+  Hypotheses, conventions, and domain or data regime: 64 equal interior circular holes, fixed radii/center circle, the displayed angular gap bounds; inclusive counting, both angular multiplicities, constant Neumann disk state.
+\item
+  Inputs read and canonical dependencies: project README, strategy, source map, recent research/failure records; complete growing-necklace band argument and proposed radial certificate; earlier diagnostic code/data; primary DLMF series and zero statements. Prior collective scattering is not needed for the finite geometric theorem.
+\item
+  Established result or first unresolved implication: exact radial counts 646 and 854 imply the displayed energy interval, 23 rank inequalities and a one-energy small-removal extension. The uniform asymptotic supplies a full macroscopic window for sufficiently large necklaces. All-rank necklaces, an effective onset, and arbitrary collective geometries remain unresolved. The separate two-hole low-energy comparison is proved.
+\item
+  Attempts ruled out, with the precise obstruction: the parallel filter branch rejects a precisely stated scalar/free-exterior relaxation; its failure is not a domain counterexample. Mesh signs alone were replaced by complete enclosures and zero separation in the necklace calculation.
+\item
+  Files created or changed: this new investigation directory and the three linked parallel directories \texttt{2026-10-20-moving-mixed-annulus}, \texttt{2026-10-20-two-hole-screen}, and \texttt{2026-10-20-filter-relaxation}. No older report, canonical guide, manuscript or unrelated file modified.
+\item
+  Numerical evidence and unavailable material: all rational data, source, parameters and reconstruction instructions are present. No finite-element or floating special-function library is required.
+\item
+  Checks actually completed and their limits: complete new analytic derivation, exact arithmetic run, all-channel comparison with the older diagnostic; complete independent proof/code/band review and parameter-varied replay; root's separate two-hole proof/code review and exact matrix replay. No formal proof-assistant verification or full-Pólya claim. Complete independent analytic successor review and an additional bounded turning-point check also passed, relative to its explicit classical asymptotic inputs.
+\item
+  Next decisive calculation or lemma: control two occupied filling modes, beginning with the stated second-eigenvalue estimate or a weaker coupled substitute, without extending the ground estimate by an invalid rank factor.
+\end{itemize}
+
+\protect\hypertarget{f-audit-md}{}{}
+
+\emph{Originally \texttt{AUDIT.md} in the run folder.}
+
+\hypertarget{independent-mathematical-and-computational-audit}{%
+\subsection{Independent mathematical and computational audit}\label{independent-mathematical-and-computational-audit}}
+
+20 October 2026. Reviewer: the fixed-filter branch review, independently of the radial certificate's author.
+
+\textbf{Outcome: the stated continuum certificate passes this audit.} The disk count is \texttt{646}, the inner-Neumann/outer-Dirichlet annulus count is \texttt{854}, and their sum is \texttt{1500}. The analytic band bracketing consequently proves the asserted strict counting inequality at energy \texttt{6400} for the stated 64-hole family, with exact reserve \texttt{375/16}. This is a finite-energy result, not full Pólya or an all-rank theorem for these domains.
+
+\hypertarget{material-read-and-exact-claim}{%
+\subsubsection{Material read and exact claim}\label{material-read-and-exact-claim}}
+
+Read the complete \protect\hyperlink{f-proof-md}{proof specification}, the complete \href{2026-10-20-necklace-certificate/computations/radial_certificate.py}{rational certificate program}, and the complete \href{2026-10-19-scattering-growing-rings.tex\#f-analysis-necklace-bracketing-md}{inherited band argument}, including its uneven-spacing extension, asymptotic qualifications and handoff. The older \href{2026-10-19-scattering-growing-rings.tex\#f-analysis-review-md}{review} was also read, but its conclusions were not substituted for the new checks below. The scattering-index and conditional moving-annulus arguments are unnecessary for this fixed-energy certificate.
+
+The audited geometry has outer radius one, \texttt{R=13/20}, 64 hole radii \texttt{r=7/256}, and cyclic angular gaps
+
+\[
+ 2\arcsin(r/R)<\Delta_j\le\frac{101}{100}\frac{2\pi}{64},
+ \qquad\sum_j\Delta_j=2\pi.
+\]
+
+All holes are disjoint and strictly interior. Equal spacing is included. Counts retain equality and angular multiplicity; the inner Neumann disk includes its zero mode.
+
+\hypertarget{analytic-and-implementation-checks}{%
+\subsubsection{Analytic and implementation checks}\label{analytic-and-implementation-checks}}
+
+\hypertarget{disk}{%
+\paragraph{Disk}\label{disk}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Differentiating the defining Bessel series gives exactly the implemented normalized derivative coefficients \texttt{n+2j}. The common positive factor \texttt{xⁿ/(2ⁿn!)} has no effect on either sign.
+\item
+  At all samples \texttt{0\textless{}x≤797/16\textless{}50}, both omitted series are alternating with decreasing unsigned terms after index 160. Their ratios decrease with the index; the derivative factor \texttt{(n+2j+2)/(n+2j)} also decreases. Thus the exact sum and sum plus the first omitted term enclose the true value. The program uses these intervals for every sign decision.
+\item
+  The radial angular energy excludes every positive Dirichlet or Neumann state at energy at most \texttt{n²} for positive \texttt{n}. The starting signs at \texttt{x=n} are consequently positive for \texttt{J\_n}; order zero starts at one, where the first alternating-series pair proves positivity.
+\item
+  For \texttt{v=√x\ J\_n(x)}, integrating its scalar equation between zeros and applying interval Poincaré gives separation at least \texttt{π} for \texttt{n≥1}. For \texttt{n=0}, on \texttt{x≥1} the coefficient is at most \texttt{5/4}, giving separation greater than two. Every step of length at most two therefore has at most one simple zero. Sign changes count all roots; this is not an assumption based on a sample mesh.
+\item
+  The implemented \texttt{d\_n+1\_(S\_n\ D\_n\textless{}0)} interlacing formula is correct. For positive order the first derivative zero precedes the first function zero. For order zero the extra count is the constant Neumann eigenfunction; the formula gives one before the first positive Dirichlet zero. Nonzero derivative endpoint intervals exclude equality at \texttt{797/16}.
+\item
+  Orders \texttt{n≥50} are excluded by the angular form bound, since \texttt{797/16\textless{}50}. Multiplicity one at zero order and two thereafter is correct.
+\end{enumerate}
+
+The defining series and zero convention were checked directly against \href{https://dlmf.nist.gov/10.2.E2}{DLMF 10.2.2} and \href{https://dlmf.nist.gov/10.21.i}{DLMF 10.21(i)}. The mathematical derivations above also verify the particular normalization and endpoint mapping used by the code.
+
+\hypertarget{mixed-annulus}{%
+\paragraph{Mixed annulus}\label{mixed-annulus}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Substituting \texttt{u(c+hz)=Σb\_jz\^{}j} into \texttt{r²u″+ru′+(Er²−n²)u=0} gives exactly recurrence (11), including the \texttt{j²}, \texttt{2Ech³}, and \texttt{Eh⁴} terms and their signs. The loop constructs through \texttt{b\_(order+1)}.
+\item
+  The sums for \texttt{u} use coefficients through degree \texttt{order}. The sums for \texttt{u′/80} use \texttt{(j+1)b\_(j+1)/(80h)} for \texttt{0≤j≤order}. Thus they are both degree-\texttt{order} Taylor approximations to their own state coordinate. Keeping one extra coefficient for the derivative is necessary and is implemented.
+\item
+  On the complex disc of radius \texttt{1/40}, the infinity matrix norm is bounded by (12): the second row uses \texttt{(n²/(c−d)²+6400)/80+1/(c−d)}. Analyticity holds since the disc is separated from zero. The segment integral equation gives the bound \texttt{e\^{}(Md)}, and \texttt{3\^{}ceil(Md)} is a strict upper bound. Cauchy's coefficient estimate then gives the stated geometric tail for \textbf{each state coordinate}. The proof does not differentiate a remainder bound for \texttt{u} to estimate \texttt{u′}.
+\item
+  The incoming maximum norm includes every value in the incoming interval box. Outward rounding is floor at the lower endpoint and ceiling at the upper endpoint. Sign-aware scalar multiplication and interval addition are correct for negative coefficients as well. Rounding each Taylor coefficient enlarges its interval; dependence between incoming coordinates or coefficients only enlarges these bounds. The exact solution remains enclosed inductively.
+\item
+  Regular separated Sturm oscillation for \texttt{−(ru′)′+(n²/r)u=Eru}, Neumann at the inner endpoint and Dirichlet at the outer endpoint, identifies interior zeros with eigenvalues strictly below the test energy. The zero-energy solution is positive for every retained order. Proved nonzero outer endpoint values make this the inclusive count as well.
+\item
+  For \texttt{v=√r\ u}, its oscillation coefficient is at most \texttt{6400+1/(4a²)}. The program checks \texttt{Q\_*h²\textless{}9\textless{}π²}, so every propagation interval has at most one simple zero. No zero at a mesh point is hidden: an unresolved or zero interval would fail the sign assertion. The endpoint convention is therefore complete.
+\item
+  The form bound \texttt{λ\textgreater{}n²} excludes every order at least 81, and retaining order 80 is conservative. The boundary conditions, initial data and angular weights are correct.
+\end{enumerate}
+
+\hypertarget{band-geometry-cusp-forms-and-consequences}{%
+\paragraph{Band geometry, cusp forms and consequences}\label{band-geometry-cusp-forms-and-consequences}}
+
+The annular sector is ray-star-shaped about its hole center under \texttt{r≥R(1−cos\ φ)}: an outward crossing of the inner disk would have positive radial derivative, whereas the displayed inner-circle normal product is nonpositive throughout the sector. The hole lies wholly between the sector sides by the separate lower gap assumption. Maximum distance to the center occurs at an outer sector corner.
+
+The weighted ray Dirichlet--Neumann Poincaré estimate gives the required strict band gap after its nonnegative angular energy is discarded. Sobolev slicing away from the finitely many tangencies, followed by exhaustion, justifies this for restrictions of global Dirichlet functions. A Lipschitz assertion at a cusp is not required. Neither Neumann domain monotonicity nor homogenization is invoked.
+
+Independent exact rational arithmetic checked the nonuniform-spacing constants
+
+\[
+ \widetilde L^2\le\frac{23516031991}{3136000000}<\frac{121}{16},
+ \qquad
+ \frac{R(1-\cos\phi_{\max})}{r}
+ <\frac{16046173}{548800000}<1.
+\]
+
+The bound \texttt{7π²/44\textgreater{}172543/110000\textgreater{}25/16} then places the whole band strictly above \texttt{6400}. Enlarging the form domain by dropping interface matching conditions gives the upper counting direction in (2). Alternatively, project a hypothetical oversized low-energy subspace onto the finite-dimensional low-energy subspaces of the two bulk pieces: a nonzero vector in the kernel would have bulk and band energy strictly above \texttt{6400} times its mass, a contradiction. This argument needs no compact-resolvent claim for the cusp cells.
+
+The independent area arithmetic gives
+
+\[
+ |\Omega|/\pi=975/1024,\quad
+ |\Omega|6400/(4\pi)=24375/16,\quad
+ 24375/16-1500=375/16.
+\]
+
+Thus the strict fixed-energy inequality and the rank consequences \texttt{1501≤j≤1523} follow. The energy threshold \texttt{81920/13} is exactly \texttt{1500·4π/\textbar{}Ω\textbar{}}. The extension to arbitrary open subdomains with area greater than \texttt{15π/16} follows from Dirichlet domain monotonicity, and the additional removal budget is exactly \texttt{15π/1024}. These consequences do not establish the missing all-energy or large-necklace claims.
+
+\hypertarget{fresh-independent-execution}{%
+\subsubsection{Fresh independent execution}\label{fresh-independent-execution}}
+
+After reading and checking the algorithm, the reviewer ran
+
+\begin{verbatim}
+python3 computations/radial_certificate.py --steps 160 --order 56 --bits 224 --output computations/independent_radial_certificate.json
+\end{verbatim}
+
+from this investigation directory. This differs from the author's \texttt{128/64/256} radial parameters. The fresh run completed successfully in about 112 seconds and gave
+
+\begin{longtable}{@{}lrr@{}}
+\toprule
+Quantity & Author run & Independent run\tabularnewline
+\midrule
+\endhead
+Inner Neumann disk & 646 & 646\tabularnewline
+Outer mixed annulus & 854 & 854\tabularnewline
+Upper total & 1500 & 1500\tabularnewline
+Integer budget slack & 23 & 23\tabularnewline
+\bottomrule
+\end{longtable}
+
+Every individual angular-order count agrees, not merely the totals. The complete independent receipt, including all endpoint intervals, signs and local/propagated bounds, is \href{2026-10-20-necklace-certificate/computations/independent_radial_certificate.json}{independent\_radial\_certificate.json}. Both receipts have script SHA-256 \texttt{376b74a09cc8eefda0861f831c14a0018590e10937fdb3279710db043d80210d}.
+
+The disk portion was regenerated by the same exact series algorithm, with its fixed 160 terms and step two. The annulus used different step, order and rounding precision. This is an independent audit and parameter-varied replay of the same implementation, \textbf{not} a separately implemented checker or formal verification of Python. The analytic completeness and error checks above are essential; agreement of counts alone would be insufficient.
+
+\hypertarget{handoff-1}{%
+\subsubsection{Handoff}\label{handoff-1}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} independently audit the complete finite radial certificate and inherited geometric comparison for the specified 64-hole family at energy 6400.
+\item
+  \textbf{Status:} the stated finite-energy computer-assisted theorem passes the audit. Full planar Pólya, all-rank necklace Pólya and the moving-annulus asymptotic remain outside this result.
+\item
+  \textbf{Hypotheses, conventions and regime:} the exact radii and two-sided angular gap conditions above; inclusive counts, all angular multiplicities, Neumann disk zero state included; arbitrary open subdomains only for the stated area-qualified fixed-energy extension.
+\item
+  \textbf{Inputs and dependencies:} complete proof specification, program, band proof and older review; primary DLMF definitions/zero convention. The two regular radial problems use ordinary separated Sturm oscillation, with the endpoint and zero-energy mappings checked above. No scattering or unverified mixed-annulus Weyl law is needed.
+\item
+  \textbf{Established result or first unresolved implication:} exact radial counts \texttt{646} and \texttt{854}, hence global count at most \texttt{1500} against area budget \texttt{24375/16}. Extension to all energies or growing hole counts requires further arguments.
+\item
+  \textbf{Attempts ruled out, precise obstruction:} no failed proof step found. Mesh-only root counts, a derivative estimated by differentiating an uncontrolled remainder, or Neumann domain monotonicity would not suffice; the audited program/proof instead supply the explicit bounds above.
+\item
+  \textbf{Files created or changed:} this new audit and the independent receipt only; the author program/proof and all earlier research sources were not changed by this reviewer.
+\item
+  \textbf{Numerical evidence and unavailable material:} complete new rational receipt supplied; no floating spectral decision, external special-function library or absent companion used.
+\item
+  \textbf{Checks actually completed and limits:} direct analytic/code review, primary definition/convention checks, independent exact constant arithmetic and parameter-varied complete rational replay with agreement in every channel. No independently coded checker, Lean proof, human referee or interpreter verification.
+\item
+  \textbf{Next decisive calculation or lemma:} establish the moving mixed-annulus upper remainder for the growing-family extension, or extend the certified fixed-energy region while retaining the full bracketing and endpoint accounting.
+\end{itemize}
+
+\protect\hypertarget{f-proof-md}{}{}
+
+\emph{Originally \texttt{PROOF.md} in the run folder.}
+
+\hypertarget{a-rational-radial-certificate-for-the-64-hole-necklace}{%
+\subsection{A rational radial certificate for the 64-hole necklace}\label{a-rational-radial-certificate-for-the-64-hole-necklace}}
+
+Prepared 20 October 2026. This document supplies the mathematical specification for \texttt{research/circular-holes/2026-10-20-necklace-certificate/computations/radial\_certificate.py}. Every sign decision uses rational arithmetic. The certified count, when the program completes successfully, is a continuum statement, rather than a finite-element or finite angular-cutoff approximation. It is not formal proof-assistant verification.
+
+\hypertarget{1-claim-and-inherited-geometric-input}{%
+\subsubsection{1. Claim and inherited geometric input}\label{1-claim-and-inherited-geometric-input}}
+
+Put \[
+ R=13/20,\qquad r=7/256,\qquad E=6400,\qquad m=64.
+\] Remove 64 disjoint closed disks of radius \(r\), with centers on \(|x|=R\), from the open unit disk. This defines \(\Omega\). Equal angular spacing is allowed. More generally, write the cyclic angular gaps as \(\Delta_j\) and assume \[
+ 2\arcsin(r/R)<\Delta_j\le(101/100)\,2\pi/64,
+ \qquad \sum_j\Delta_j=2\pi.
+ \tag{1}
+\] All counts include equality and angular multiplicities. Neumann disk counting includes its constant eigenfunction.
+
+The complete radial-ray form argument in \texttt{../2026-10-19-scattering-growing-rings/analysis/necklace\_bracketing.md}, Sections 1--4, proves that the intervening perforated band has a strict form gap above \(E\), even with Neumann conditions on every artificial side. Inserting Neumann interfaces at \(a_-=797/1280\) and \(a_+=867/1280\) therefore gives \[
+ N_\Omega(6400)\le
+ N_{\mathrm N,B_{797/1280}}(6400)+
+ N_{\mathrm{ND},\{867/1280<|x|<1\}}(6400).
+ \tag{2}
+\] ND means inner Neumann, outer Dirichlet. This argument uses form enlargement, not Neumann domain monotonicity. The old proof was read completely here; its ray geometry, cusp slicing, rational constants and inclusive comparison were checked. No prior scattering-index theorem is required for (2).
+
+The two exact radial counts established by a successful execution are \[
+ N_{\mathrm N,B_{797/1280}}(6400)=646,
+ \qquad N_{\mathrm{ND},\{867/1280<|x|<1\}}(6400)=854.
+ \tag{3}
+\] The default rational run on 20 October completed successfully and established (3). Consequently \(N_\Omega(6400)\le1500\). Since \[
+ \frac{|\Omega|6400}{4\pi}
+ =\frac{6400}{4}(1-64r^2)=\frac{24375}{16}=1523+7/16,
+ \tag{4}
+\] this proves the strict Pólya counting inequality at this energy, with reserve at least \(375/16\). It also proves \[
+ |\Omega|\lambda_j(\Omega)>4\pi j,
+ \qquad 1501\le j\le1523,
+ \tag{5}
+\] because \(\lambda_{1501}>6400\) and the right side of (4) exceeds 1523. No assertion about all other energies or all other ranks follows from this single count. All shapes in (1) have the same area, so (2)--(5) apply uniformly over that family.
+
+Monotonicity in energy also yields the strict counting inequality throughout \[
+ 81920/13<E\le6400,
+ \qquad N_\Omega(E)\le1500<|\Omega|E/(4\pi).
+ \tag{5a}
+\] The lower endpoint gives a weak inequality. Domain monotonicity gives another useful extension: every nonempty bounded open \(D\subset\Omega\) with \(|D|>15\pi/16\) satisfies the strict counting inequality at energy 6400. Thus arbitrary additional holes or irregular removals are permitted with total removed area less than \(15\pi/1024\). This statement concerns this energy only; no boundary regularity of \(D\) is required.
+
+\hypertarget{2-disk-rational-series-completeness-and-endpoint-convention}{%
+\subsubsection{2. Disk: rational series, completeness and endpoint convention}\label{2-disk-rational-series-completeness-and-endpoint-convention}}
+
+Scaling the inner disk leaves frequency \(q=797/16\) on the unit disk. For angular order \(n\ge0\), define \[
+ S_n(x)=\sum_{j\ge0}
+ \frac{(-x^2/4)^j n!}{j!(n+j)!},\qquad
+ D_n(x)=\sum_{j\ge0}(n+2j)
+ \frac{(-x^2/4)^j n!}{j!(n+j)!}.
+ \tag{6}
+\] Then \(J_n(x)=x^nS_n(x)/(2^n n!)\) and \(xJ_n'(x)=x^nD_n(x)/(2^n n!)\). These are the defining convergent Bessel series; see \href{https://dlmf.nist.gov/10.2.E2}{DLMF 10.2.2}.
+
+For each rational sample \(x\le q<50\), sum the first 160 terms exactly. The remaining unsigned terms decrease, as do those of the derivative series: for \(j\ge160\), their successive ratios are respectively \[
+ \frac{x^2/4}{(j+1)(n+j+1)},\qquad
+ \frac{n+2j+2}{n+2j}
+ \frac{x^2/4}{(j+1)(n+j+1)}<1.
+ \tag{7}
+\] Both ratios decrease with \(j\). The sum and the sum plus its first omitted term enclose the infinite series. Thus all reported signs are rigorous.
+
+There is no positive Dirichlet or Neumann radial eigenfrequency at or below \(n\), for \(n\ge1\). The disk radial form has angular energy \(n^2\int_0^1 |u|^2/r\,dr\ge n^2\int_0^1r|u|^2\,dr\), with strict inequality for every nonzero form function. For \(n=0\), \(J_0(x)>0\) on \(0<x\le1\) by the first two alternating series terms. We may therefore count Dirichlet zeros starting at \(x=\max(n,1)\), where the certified sign is positive.
+
+To guarantee completeness of this zero count, set \(v=\sqrt{x}J_n(x)\). Between any two of its positive zeros, \[
+ v''+\left(1-\frac{n^2-1/4}{x^2}\right)v=0.
+ \tag{8}
+\] Integration by parts and the interval Dirichlet Poincaré inequality show that successive zeros are separated by at least \(\pi\) when \(n\ge1\). For \(n=0\) on \(x\ge1\) the separation is at least \(\pi/\sqrt{5/4}>2\), using \(\pi>3\). Hence every sampling interval of length at most 2 contains at most one zero. Zeros are simple by uniqueness of the ODE. Nonzero endpoint signs detect every zero and its multiplicity without root sampling assumptions.
+
+Let \(d_n\) be the resulting number of zeros of \(J_n\) below \(q\). The Bessel function/derivative interlacing gives \[
+ \nu_n=d_n+\mathbf1_{S_n(q)D_n(q)<0}.
+ \tag{9}
+\] Here \(\nu_0\) includes the constant Neumann state; positive orders have no zero state. The signs of both endpoint series are proved nonzero. Formula (9) also follows directly because \((xu')'=(n^2/x-x)u\) makes \(xu'\) strictly monotone with the opposite sign to \(u\) in every nodal interval above \(n\). Together with the positive small-\(x\) derivative for \(n>0\), and the negative one for \(n=0\), this gives the stated ordering and endpoint test. The conventions agree with \href{https://dlmf.nist.gov/10.21.i}{DLMF 10.21(i)}, which counts zero as the first zero of \(J_0'\).
+
+Only \(0\le n\le49\) can contribute, by the same angular form bound since \(q<50\). Weight \(\nu_0\) once and all other \(\nu_n\) twice. The retained receipt contains every sample and endpoint sign, and the resulting channel counts.
+
+\hypertarget{3-annulus-validated-initial-value-solutions}{%
+\subsubsection{3. Annulus: validated initial-value solutions}\label{3-annulus-validated-initial-value-solutions}}
+
+Put \(a=867/1280\). For each \(0\le n\le80\), solve \[
+ r^2u''+ru'+(6400r^2-n^2)u=0,
+ \qquad u(a)=1,\quad u'(a)=0.
+ \tag{10}
+\] The number of its zeros on \((a,1)\) is the number of inner-Neumann, outer-Dirichlet eigenvalues strictly below 6400. This is the separated Sturm oscillation count. The proof of nonzero \(u(1)\) excludes equality, so this also gives the inclusive count. One may derive the convention from Prüfer angle: its value at a fixed endpoint increases strictly with the spectral parameter, and it crosses each outer Dirichlet value once; at energy zero the solution is positive and there are no such eigenvalues. For \(n>0\) the energy-zero solution is \(((r/a)^n+(a/r)^n)/2>0\); for \(n=0\) it is 1.
+
+All higher angular orders are excluded by the radial form bound \(\lambda>n^2\), since \(r<1\). In particular \(n\ge81\) gives no state below or at 6400. Order 80 is retained explicitly.
+
+Use 128 equal radial steps \(h=(1-a)/128\). At each center \(c\) propagate \(y=(u,u'/80)\) with interval Taylor coefficients. Write \(u(c+hz)=\sum b_j z^j\). The exact recurrence is \[
+\begin{aligned}
+ c^2(j+2)(j+1)b_{j+2}={}&
+ -ch(j+1)(2j+1)b_{j+1}
+ -h^2(j^2+6400c^2-n^2)b_j\\
+ &-12800ch^3b_{j-1}-6400h^4b_{j-2},
+\end{aligned}
+ \tag{11}
+\] with negative-index coefficients zero, \(b_0=u(c)\) and \(b_1=80h y_2(c)\). All constants are rational. Every coefficient interval is rounded outward to the grid \(2^{-256}\mathbb Z\); no rounding shrinks an interval. The final sums for \(u\) and \(u'/80\) use coefficients through orders 64 and 65, respectively.
+
+Here is an explicit analytic remainder for both state coordinates, rather than an empirical truncation check. On the complex disc \(|r-c|\le d=1/40\), the first-order system is \[
+ y'=A(r)y,\qquad
+ A(r)=\begin{pmatrix}0&80\\(n^2/r^2-6400)/80&-1/r\end{pmatrix}.
+\] Since \(c>d\), it is holomorphic there, and \[
+ \|A(r)\|_\infty\le M:=
+ \max\left(80,
+ \frac{n^2/(c-d)^2+6400}{80}+\frac1{c-d}\right).
+ \tag{12}
+\] Along each segment from \(c\) to a point in the disc, the integral equation and Gronwall give \[
+ \sup_{|r-c|\le d}\|y(r)\|_\infty
+ \le \|y(c)\|_\infty e^{Md}
+ < \|y(c)\|_\infty 3^{\lceil Md\rceil}=:H.
+\] Cauchy's coefficient bound, applied separately to each state coordinate, therefore bounds the omitted terms after degree 64 by \[
+ H\frac{(h/d)^{65}}{1-h/d}.
+ \tag{13}
+\] This rational number is added in both directions to each endpoint interval. The same formula covers every initial value inside the incoming intervals; induction proves enclosure of the true solution at every grid point.
+
+All endpoint \(u\)-intervals are strictly positive or strictly negative in a successful execution. These signs give a complete nodal count: after the transformation \(v=\sqrt r u\), \[
+ v''+Q(r)v=0,\qquad
+ Q(r)=6400-(n^2-1/4)/r^2
+ \le6400+1/(4a^2)=:Q_*.
+\] The integration/Poincaré argument used for (8) bounds zero separation below by \(\pi/\sqrt{Q_*}\). The program checks the stronger rational condition \(Q_*h^2<9<\pi^2\). Thus every step has at most one simple zero, every zero changes sign, and every sign change has a zero. A zero at a grid point or at the outer endpoint would prevent a successful strict-sign certificate; none is silently discarded.
+
+Weight order zero once and positive orders twice. The output retains all signs, endpoint solution intervals, maximum propagated enclosure widths, and maximum local remainder bounds by angular order. Re-running the script reconstructs these from the rational data, without trusting stored signs.
+
+\hypertarget{4-verification-boundary}{%
+\subsubsection{4. Verification boundary}\label{4-verification-boundary}}
+
+The Bessel defining series and zero conventions were checked against the primary DLMF pages linked above. The interval propagation and rational tail bound are derived here and require no numerical special-function library. The continuum interpretation uses the ordinary separated Sturm oscillation theorem and the read geometric form argument behind (2).
+
+The implementation is a small exact-arithmetic proof computation, not a machine-checked proof of the Python interpreter or the analytic lemmas. An independent audit must inspect the recurrence, complex-disc norm, outward rounding, angular tail, zero completeness, endpoint conventions, and inherited bracketing. Floating-point agreement alone is insufficient.
+
+\end{document}

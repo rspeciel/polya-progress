@@ -1,0 +1,3232 @@
+% Created: 2026-10-12
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; fredholm_resonance.tex; polya_consolidated.tex; polya_exact_resonance.tex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Needspace}[1]{\par\medskip} % Optional package unavailable; spacing only.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\D}{\mathbb D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Polya's inequality beyond simple connectivity: extensions, reductions, and obstructions}}
+\newtheorem{theoremZzb}{Theorem}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\operatorname{ind}_{-}}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\title{Holonomy extensions, obstacle certificates, and geometric exclusions}
+\author{}\date{}
+\maketitle
+% ==== Part 1: polya_consolidated.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{P\'olya's inequality beyond simple connectivity:\\
+proved extensions, exact reductions, and obstructions}\addcontentsline{toc}{section}{P\'olya's inequality beyond simple connectivity:\\
+proved extensions, exact reductions, and obstructions}
+\begin{abstract}
+We consolidate the arguments arising from an ODE proof of the simply
+connected planar Dirichlet P\'olya inequality. The proved extensions include
+zero-area removals, sufficiently small positive-area holes, thin rectangular
+networks, and arbitrary finite orthogonal polygons after an explicitly
+bounded directional stretch. We develop an endpoint-exact obstacle-index
+formula with eventually exact finite-matrix certificates, and a positive
+relative holonomy for multiply connected domains. An analytic annular
+counterexample shows that its completed turns need not dominate the physical
+Dirichlet spectrum. Exact gluing and unitary-feedback identities identify
+what remains unresolved. In particular, the unrestricted planar P\'olya
+inequality is not proved: the remaining transmission-index bound is an
+equivalent formulation, not an independently established estimate.
+\end{abstract}
+
+\paragraph{Incorporation note (12 October 2026).}
+This supplied manuscript is retained as the complete owner of its extensions
+and reductions. The accompanying project report records bounded source
+checks, antecedents, and verification limits; incorporation and compilation
+are not a full independent proof audit. The clockwise convention below is
+retained and differs from the counterclockwise convention in the separately
+maintained simply connected exposition. No unrestricted proof or new
+numerical certificate is claimed.
+
+\tableofcontents
+
+\section{Scope, conventions, and the cited input}\label{sec-scope}
+
+For a nonempty bounded open set $G\subset\mathbb R^2$, let $L_G$ be the
+Dirichlet Laplacian defined by its form on $H^1_0(G)$. Its eigenvalues are
+repeated with multiplicity. We use the \emph{closed} counting convention
+\begin{equation}\label{count-convention}
+ N_G(E)=\#\{j:\lambda_j(G)\leq E\},\qquad
+ d_G(E)=\frac{|G|E}{4\pi}-N_G(E),\qquad E>0.
+\end{equation}
+No sign for $d_G$ is assumed unless proved. The desired inequality is
+\begin{equation}\label{polya-target}
+ |G|\lambda_j(G)\geq4\pi j\quad(j\geq1),
+ \qquad\text{equivalently}\qquad d_G(E)\geq0\quad(E>0).
+\end{equation}
+The strict versions are equivalent as well. The negative index of the
+Dirichlet energy at $E$ counts eigenvalues \emph{strictly below} $E$;
+we use it as $N_G(E)$ only at nonresonant energies, except where an
+endpoint argument is explicitly supplied. For a self-adjoint operator or
+Hermitian form, $n_-$ and $n_+$ denote the strictly negative and strictly
+positive indices. Inner products are linear in the first argument.
+
+The construction uses the unilateral shift on $\ell^2(\mathbb N)$ and its
+rank-one commutator. In the circle calculation we explicitly reindex by
+$\mathbb N_0$. Positive unitary generators mean $iU^*U'\geq0$, so eigenangles
+move \emph{clockwise}. A continuous logarithm of a Fredholm determinant is
+always given its specified lift; it is not the principal scalar logarithm.
+The completed-turn count includes a turn at its terminal crossing of $1$
+and excludes the initial identity.
+
+\begin{theorem}[Tang--Wang, cited input \cite{TW}]\label{TW-input}
+Every nonempty bounded simply connected planar domain $D$ satisfies
+\[
+ |D|\lambda_j(D)>4\pi j\qquad(j\geq1).
+\]
+No boundary regularity is required.
+\end{theorem}
+
+Section~\ref{sec-simply-connected} retains the supplied ODE proof of the
+\emph{non-strict} assertion. The strict statement above is a separate cited
+input, used later to obtain a uniform square-root remainder on a smooth
+simply connected starting domain. The geometric bracketing theorems in
+Sections~\ref{sec-networks} and~\ref{sec-directional} do not depend on this
+input. The counterexamples concern proposed intermediate comparisons,
+not \eqref{polya-target}. Circular annuli themselves satisfy P\'olya by
+\cite{FLPS}; that theorem is not used to prove our holonomy counterexample.
+
+The record has three logically different parts: proved spectral bounds;
+exact identities and approximation results that do not imply the sharp
+bound; and disproved implications. Their distinction is essential. In
+particular, the index estimates displayed at the end are not additional
+lemmas that have already been proved.
+
+\section{The simply connected ODE argument}\label{sec-simply-connected}
+
+The Dirichlet Laplacian is defined by its form on $H^1_0(\Omega)$;
+no boundary regularity is assumed. Work at energy $1$, fix a conformal
+map $F:\D\to\Omega$, and put
+\[
+ \Omega_r=F(r\D),\qquad \gamma_r(t)=F(re^{it}),
+ \qquad 0<r<1,\quad 0\leq t\leq2\pi.
+\]
+These domains have analytic boundary and exhaust $\Omega$.
+
+\subsection{The ODE and its Green identity}
+
+For $(\Delta+1)u=0$, set $u_n=(2/i)^n\partial^n u$, $n\geq0$, where
+$\partial=\tfrac12(\partial_x-i\partial_y)$, and write
+$\mathbf u=(u_1,u_2,\ldots)$. Let $S$ be the unilateral shift on
+$\ell^2=\ell^2(\mathbb N)$ and set
+\[
+ A(X)=\frac i2(XS^*+\overline X S).
+\]
+The identities $\partial u_n=iu_{n+1}/2$ and
+$\bar\partial u_n=iu_{n-1}/2$, for $n\geq1$, give
+\begin{equation}\label{sc-jet}
+ \frac{d}{dt}\mathbf u(c(t))
+ =A(c'(t))\mathbf u(c(t))
+       +\frac i2\overline{c'(t)}u(c(t))e_1.
+\end{equation}
+This is initially a componentwise identity. Its homogeneous part is
+a bounded skew-adjoint ODE on $\ell^2$, with fundamental solution and
+unitary holonomy
+\begin{equation}\label{sc-ode}
+ \partial_t\Psi_r=A(\gamma_r')\Psi_r,\qquad
+ \Psi_r(0)=I,\qquad V_r=\Psi_r(2\pi).
+\end{equation}
+Here $V_0=I$. A Dirichlet condition removes the forcing, so a
+square-summable Dirichlet jet gives a fixed vector of $V_r$.
+One Green identity will let us use this observation by approximation.
+
+Write $h=u\circ\gamma_r$ and suppress $r$. Let $\xi$ solve the same
+forced equation \eqref{sc-jet} along $\gamma$, with scalar forcing $h$
+and initial value $\xi(0)=0$. For a smooth $\ell^2$-valued jet, set
+$v=\mathbf u(\gamma(0))$.
+Then $\mathbf u\circ\gamma=\Psi v+\xi$, and
+\begin{equation}\label{sc-green}
+ \boxed{\displaystyle
+ 2i\langle(V_r-I)v,v\rangle
+ =\int_0^{2\pi}\gamma_r'
+       (u_1\circ\gamma_r-\xi_1)\overline h\,dt.}
+\end{equation}
+Indeed, skew-adjointness gives
+\[
+ \frac{d}{dt}\langle\Psi v,\mathbf u\circ\gamma\rangle
+       =-\frac i2\gamma'(\Psi v)_1\overline h.
+\]
+Integrate and use the periodicity of the actual jet. This proves
+\eqref{sc-green}.
+
+The right side of \eqref{sc-green} is defined for every smooth solution,
+uses only its first derivatives, and is continuous in
+$C^1(\overline{\Omega_r})$. It is smooth in $r$ for a fixed smooth
+solution. The sole correction, $\xi_1\overline h$, is quadratic in
+$h$. At a Dirichlet boundary it therefore has zero first variation.
+
+\subsection{The logarithmic determinant counts turns}
+
+Since $[S^*,S]v=v_1e_1$ and $\gamma_r'=ir\partial_r\gamma_r$,
+differentiation of \eqref{sc-ode} gives
+\begin{equation}\label{sc-variation}
+ V_r'=[A(F'(r)),V_r]
+ -\frac{ir}{2}V_r\int_0^{2\pi}|F'(re^{it})|^2
+                  \Psi_r^*[S^*,S]\Psi_r\,dt.
+\end{equation}
+This is a linear ODE for $V_r-I$ in the trace class, continuous at
+$r=0$, so $V_r-I$ is trace-norm $C^1$. Compression to an eigenspace
+kills the commutator in $iV_r^*V_r'$ and leaves a nonnegative operator.
+Local eigenangles away from $1$ therefore move clockwise, including
+at multiplicities. The commutator contributes zero to
+$\Tr(V_r^*V_r')$ as well.
+
+Write $\log\det V_r$ for the continuous logarithm equal to zero at
+$r=0$. Taking the trace in \eqref{sc-variation} and using
+$(\log\det V_r)'=\Tr(V_r^*V_r')$ \cite[Theorem~3.5.1]{Ko} gives
+\begin{equation}\label{sc-determinant}
+                   \boxed{\displaystyle
+                   i\log\det V_r=\frac{|\Omega_r|}{2}.}
+\end{equation}
+
+For $0<\alpha<\pi/2$ with $e^{2i\alpha}\notin\sigma(V_r)$, choose
+$\log_\alpha(e^{i\theta})=i\theta$ for
+$2\alpha-2\pi<\theta<2\alpha$. This branch vanishes at $1$, so
+$\log_\alpha V_r$ is trace class. Since
+$\det V_r=\exp(\Tr\log_\alpha V_r)$, the equation
+\begin{equation}\label{sc-cutcount}
+             2\pi i\,k_\alpha(r)
+             =\Tr\log_\alpha V_r-\log\det V_r
+\end{equation}
+defines an integer, initially zero and locally constant off the cut.
+Each clockwise passage adds $2\pi i$ to the trace per eigenvalue.
+Thus $k_\alpha$ is nonnegative and nondecreasing wherever defined;
+this local finite-dimensional calculation includes multiple and
+nontransverse passages.
+
+At a fixed radius, moving the cut gives
+\begin{equation}\label{sc-cutdifference}
+ k_\alpha(r)-k_\beta(r)
+ =\rank\mathbf1_{\{e^{i\theta}:\,2\beta<\theta<2\alpha\}}(V_r),
+ \qquad 0<\beta<\alpha,
+\end{equation}
+for admissible cuts. As $\alpha\downarrow0$, the nonnegative integers
+$k_\alpha(r)$ decrease and hence stabilize; call the limit $k(r)$.
+By \eqref{sc-cutdifference}, $V_r$ has a spectral gap immediately above
+$1$. A common small cut at two radii makes $k$ nondecreasing, with
+$k(0)=0$. For such a cut $i\log_\alpha V_r\geq0$, so
+\begin{equation}\label{sc-count}
+ 2\pi k(r)=i\log\det V_r-i\Tr\log_\alpha V_r
+                         \leq\frac{|\Omega_r|}{2}.
+\end{equation}
+The discrepancy counts completed turns; the subtracted term contains
+the remaining clockwise angles.
+
+\subsection{Dirichlet crossings}
+
+Suppose $1$ is a Dirichlet eigenvalue of $\Omega_\rho$, with eigenspace
+$\cE$ of dimension $m$. Restrict $\varphi\in\cE$ to $\Omega_r$, and
+let $h=\varphi\circ\gamma_r$ and $\xi$ be its zero-data solution.
+At $r=\rho$ both $h$ and $\xi$ vanish. The boundary chain rule is
+\[
+ \gamma_r'(\varphi_1\circ\gamma_r)
+                  =r\partial_rh-i\partial_th.
+\]
+Consequently, the integral in \eqref{sc-green} vanishes at $\rho$ and
+\begin{equation}\label{sc-crossing}
+ \left.\frac{d}{dr}\int_0^{2\pi}\gamma_r'
+       (\varphi_1\circ\gamma_r-\xi_1)\overline h\,dt
+       \right|_{r=\rho}
+       =\rho\|\partial_rh(\rho,\cdot)\|_{L^2}^2.
+\end{equation}
+Uniqueness for vanishing Cauchy data makes this derivative positive
+definite on $\cE$.
+
+Choose $e^{2i\alpha}$ in the upper gap of $V_\rho$, with
+$0<\alpha<\pi/2$. Multiplying the integral in \eqref{sc-green} by
+$e^{-i\alpha}/(2i)$ and taking its real part gives a quadratic
+expression on $\cE$ which vanishes at $\rho$ and has negative definite
+derivative there, by \eqref{sc-crossing}. It is therefore positive
+definite for $r<\rho$ sufficiently close.
+
+Approximate a basis of this restricted eigenspace in
+$C^1(\overline{\Omega_r})$ by solutions with square-summable jets,
+as justified below. Continuity preserves strict positivity, and
+\eqref{sc-green} gives, on the resulting $m$-dimensional space,
+\[
+             \re\bigl(e^{-i\alpha}\langle(V_r-I)v,v\rangle\bigr)>0
+                       \qquad(u\ne0).
+\]
+Thus the initial-vector map is injective. For $0\leq\theta<2\pi$,
+\[
+ \re\bigl(e^{-i\alpha}(e^{i\theta}-1)\bigr)>0
+                 \quad\Longleftrightarrow\quad 0<\theta<2\alpha.
+\]
+The spectral projection onto this arc is therefore injective on the
+image of the initial-vector map, so its rank is at least $m$.
+Since $k_\alpha$ is constant near $\rho$ and equals $k(\rho)$,
+\eqref{sc-cutdifference} now gives
+\[
+ k(\rho)-k(r)
+ =\rank\mathbf1_{\{e^{i\theta}:\,0<\theta<2\alpha\}}(V_r)
+ \geq m\qquad(r<\rho\text{ sufficiently close}).
+\]
+Each Dirichlet crossing thus contributes its multiplicity to $k$.
+
+\begin{proof}[Completion of the non-strict simply connected bound]
+By min--max and conformal pullback, $\lambda_\ell(\Omega_r)$ varies
+continuously from $+\infty$ to $\lambda_\ell(\Omega)$; the limit at
+$1$ follows from $C_c^\infty$-density in $H^1_0(\Omega)$.
+If $\lambda_j(\Omega)<1$, choose one crossing of $1$ for each of the
+first $j$ eigenvalues, group coincident radii, and take $b<1$ beyond
+them all. The preceding count gives
+\[
+                  2\pi j\leq2\pi k(b)\leq\frac{|\Omega_b|}{2}
+                  \leq\frac{|\Omega|}{2}.
+\]
+Apply this to $\sqrt E\,\Omega$ for $E>\lambda_j(\Omega)$ and let
+$E\downarrow\lambda_j(\Omega)$.
+\end{proof}
+
+\subsection*{The approximation used above}
+
+Fix $r<s<\rho$ and a disk $B$ containing $\overline{\Omega_\rho}$,
+with $1$ outside its Dirichlet spectrum. Solutions on $B$ approximate
+solutions on $\Omega_\rho$ in $L^2(\Omega_s)$ by the following Runge
+argument \cite{Lax}. If $f\in L^2(\Omega_s)$ annihilates their
+restrictions, solve
+\[
+ (-\Delta-1)w=f\mathbf1_{\Omega_s}\quad\text{in }B,
+ \qquad w|_{\partial B}=0.
+\]
+Testing against solutions with arbitrary smooth boundary data gives
+$\partial_\nu w=0$ on $\partial B$. Unique continuation in the connected
+set $B\setminus\overline{\Omega_s}$ implies
+$\operatorname{supp}w\subset\overline{\Omega_s}$. Integration by parts
+against any solution on $\Omega_\rho$ then gives
+$\langle f,u\rangle=0$. Duality proves the claimed density; interior
+elliptic regularity upgrades it to $C^1(\overline{\Omega_r})$ density.
+
+On the disk $B$, angular Fourier truncations retaining $|m|\leq N$
+of a smooth solution converge in $C^1$ on compact subsets and preserve the Helmholtz equation.
+They are finite Fourier--Bessel sums, hence Herglotz waves. Explicitly,
+write $\omega(\theta)=(\cos\theta,\sin\theta)$ and
+\begin{equation}\label{sc-herglotz}
+ u(x)=\int_{S^1}e^{ix\cdot\omega}g(\omega)\,d\sigma(\omega),
+ \qquad g\in L^2(S^1).
+\end{equation}
+Translations of the centre are absorbed into $g$. Then
+\[
+ u_n(x)=\int_0^{2\pi}e^{ix\cdot\omega(\theta)}
+              e^{-in\theta}g(\omega(\theta))\,d\theta.
+\]
+Parseval's identity gives square summability of the entire Fourier
+sequence, hence of its positive part. Differentiation in $x$ multiplies
+the density by bounded smooth functions, so the positive jet is smooth
+as an $\ell^2$-valued function. Applying the Runge approximation and then
+this Fourier truncation to a finite basis proves the assertion used in
+the crossing argument. This also avoids needing an analytic-continuation
+argument for the infinite jet itself.
+
+\begin{corollary}[Endpoint count for a smooth Jordan domain]
+\label{sc-endpoint-count}
+Let $D$ be a smooth bounded Jordan domain, and let $V_D(E)$ be its boundary
+holonomy at energy $E$, with the determinant lift supplied by contraction
+through the interior. Then
+\[
+ N_D(E)\leq k(V_D(E))\leq\frac{|D|E}{4\pi}.
+\]
+\end{corollary}
+\begin{proof}
+The conformal exhaustion and the preceding crossing argument count every
+eigenvalue strictly below $E$. Holonomy and determinant lifts extend in
+trace norm to the terminal boundary; this follows either from the smooth
+boundary extension of the conformal parametrization or from the
+area-continuity estimate \eqref{rel-area-continuity} below. Thus the strict
+count is bounded by the terminal $k$.
+To include an eigenvalue at $E$, choose a fixed admissible cut in the upper
+gap at $E$. Trace-norm continuity in energy makes $k_\alpha(V_D(E'))$
+constant for $E'$ close to $E$, while
+$k(V_D(E'))\leq k_\alpha(V_D(E'))=k(V_D(E))$.
+For $E'>E$, the strict count at $E'$ includes the closed count at $E$.
+The area bound follows from \eqref{sc-count} after scaling.
+\end{proof}
+
+\section{Why the direct extensions fail}\label{sec-first-obstructions}
+
+\subsection{Runge approximation cannot cross a positive-area hole}
+Choose $a>0$ with $J_0(a)\ne0$, and let $b>a$ be the first subsequent zero
+of
+\[
+ \varphi(r)=Y_0(a)J_0(r)-J_0(a)Y_0(r).
+\]
+Then $\varphi$ is a nonzero radial Dirichlet eigenfunction at energy $1$
+on $\{a<|z|<b\}$. A Helmholtz solution regular on a disk containing this
+annulus has rotational average $cJ_0(r)$. Rotational averaging is continuous
+on $L^2$ of any smaller concentric annulus. Consequently such solutions
+cannot approximate $\varphi$ there, even in $L^2$: the one-dimensional
+space spanned by $J_0$ is closed, whereas $\varphi$ has a nonzero $Y_0$
+component.
+
+The obstruction persists if one allows all solutions with smooth
+$\ell^2$-valued positive jets. For a radial solution
+$q(r)=CJ_0(r)+DY_0(r)$, the Bessel recurrences give
+\begin{equation}\label{radial-jet}
+ \left(\frac2i\right)^n\partial^nq(re^{it})
+ =i^ne^{-int}\bigl(CJ_n(r)+DY_n(r)\bigr).
+\end{equation}
+At fixed $r>0$,
+\[
+ J_n(r)\sim\frac{(r/2)^n}{n!},\qquad
+ Y_n(r)\sim-\frac{(n-1)!}{\pi}\left(\frac2r\right)^n.
+\]
+Thus \eqref{radial-jet} belongs to $\ell^2$ only if $D=0$; see
+\cite[Sections~10.6 and~10.19]{DLMF} for the identities and asymptotics.
+If $Mu$ denotes the rotational average, then
+\[
+ (Mu)_n(r)=\frac1{2\pi}\int_0^{2\pi}e^{int}u_n(re^{it})\,dt,
+ \quad
+ \|((Mu)_n(r))_{n\geq1}\|_{\ell^2}
+ \leq\frac1{2\pi}\int_0^{2\pi}
+                \|(u_n(re^{it}))_{n\geq1}\|_{\ell^2}\,dt.
+\]
+Therefore averaging preserves the jet condition, and every admissible
+approximant again has mean proportional to $J_0$. This proves the failure
+of the approximation step on the annulus, not merely a failure of one
+particular Runge proof.
+
+\subsection{Signed area survives a direct sum; a finite turn count does not}
+Let
+$\Omega=D\setminus\bigcup_{\ell=1}^g\overline{H_\ell}$
+have smooth Jordan boundary components. Orient all components as physical
+boundary and form the direct sum of their holonomies. Contracting each
+curve separately to normalize its determinant, the curvature identity
+\eqref{rel-variation} gives
+\begin{equation}\label{signed-area}
+ i\log\det(V_0\oplus\cdots\oplus V_g)
+ =\frac E2\left(|D|-\sum_{\ell=1}^g|H_\ell|\right)
+ =\frac E2|\Omega|.
+\end{equation}
+Under separate expansion of each filled-in component from a point, the
+generator has the opposite sign for a clockwise inner component.
+For a sufficiently small counterclockwise circle, the nontrivial spectrum
+is an infinite sequence $e^{-i\beta_n}$ with $\beta_n>0$ and
+$\beta_n\to0$; this also follows from the explicit circle calculation in
+Section~\ref{sec-circle-counterexample}. The clockwise circle has inverse
+holonomy and eigenvalues $e^{i\beta_n}$ accumulating at $1$ from above.
+The direct sum therefore has no upper gap. For a sufficiently small
+concentric annulus at energy $1$, the fixed-cut discrepancies are
+\[
+ k_\alpha=-\#\{n:\beta_n>2\alpha\}\longrightarrow-\infty
+ \quad(\alpha\downarrow0).
+\]
+Thus the difficulty is not a finite correction by the number of holes.
+The ordered relative product in the next section repairs this operator
+problem, but not the Runge obstruction.
+
+\subsection{Introducing a cut leaves a zeroth-order forcing term}
+For an annulus, let $C$ run from the outer to the inner boundary, and
+traverse the outer boundary, $C$, the inner boundary with its physical
+orientation, and $C$ in reverse. Let $P_C$ be the homogeneous ODE solution
+along $C$. The full holonomy is
+\[
+ W=P_C^{-1}V_{\mathrm{in}}P_CV_{\mathrm{out}}.
+\]
+For a physical Dirichlet eigenfunction $\varphi$, the scalar forcing
+$h=\varphi\circ\gamma$ vanishes on the physical boundaries, but not
+necessarily on $C$. Let $\eta$ be the terminal zero-data forced solution
+along $C$. The zero-data forced solution around the entire walk satisfies
+\begin{equation}\label{cut-terminal-forcing}
+ \xi(T)=P_C^{-1}(V_{\mathrm{in}}-I)\eta.
+\end{equation}
+The inhomogeneous contribution on the reverse traversal is
+$-P_C^{-1}\eta$, which proves this identity.
+
+The two cut traversals cancel in the first-derivative integral, so
+$\int\gamma'\varphi_1\overline h\,dt=0$. On the other hand,
+\[
+ \frac d{dt}\|\xi(t)\|^2
+      =\im\bigl(\gamma'(t)\xi_1(t)\overline{h(t)}\bigr).
+\]
+Consequently
+\begin{equation}\label{cut-green-defect}
+ \boxed{\re\left[\frac1{2i}\int\gamma'
+                   (\varphi_1-\xi_1)\overline h\,dt\right]
+       =-\frac12\|\xi(T)\|^2.}
+\end{equation}
+This right-hand side is defined without assigning an $\ell^2$ jet to
+$\varphi$. It need not be forced to zero by the physical Dirichlet
+condition. When it is nonzero, the rotated expression remains negative
+for sufficiently small positive cut angle. Hence the vanishing and
+first-variation argument in Section~\ref{sec-simply-connected} cannot
+simply be applied to the cut boundary walk.
+
+\section{Positive relative holonomy}\label{sec-relative}
+
+Let $S$ be the unilateral shift on $\ell^2(\mathbb N)$, let
+$P=[S^*,S]=\langle\,\cdot\,,e_1\rangle e_1$, and put
+\[
+ A_E(X)=\frac{i\sqrt E}{2}(XS^*+\overline X S),\qquad E>0.
+\]
+For a parametrized curve $\gamma$, its fundamental solution is defined
+by $\partial_t\Psi=A_E(\partial_t\gamma)\Psi$, $\Psi(0)=I$.
+This is a bounded skew-adjoint ODE.
+
+Suppose $\gamma:[a,b]\times\mathbb R/(2\pi\mathbb Z)\to\overline\Omega$
+is a smooth orientation-preserving parametrization of a smooth planar
+annulus. Thus $\gamma_s=\gamma(s,\cdot)$ is counterclockwise, and
+\[
+ J_s(t)=\im\bigl(\overline{\partial_s\gamma(s,t)}
+                              \partial_t\gamma(s,t)\bigr)>0.
+\]
+Let $\Psi_s$ be the fundamental solution along $\gamma_s$,
+$V_s=\Psi_s(2\pi)$, and let $Q_s$ solve the ODE along the basepoint path:
+\[
+ Q_s'=A_E(\partial_s\gamma(s,0))Q_s,\qquad Q_a=I.
+\]
+Both boundary curves here are counterclockwise; the inner boundary
+will be reversed in the relative product.
+More generally, the variation identity below holds for every smooth family
+of closed curves, without the sign assumption on $J_s$. If a curve is
+oriented as physical boundary and has outward normal velocity $q_s$, then
+$J_s=q_s|\partial_t\gamma|$. Thus positivity corresponds to outward domain
+growth, including an inner boundary moving into a hole.
+
+\Needspace{14\baselineskip}
+\begin{theorem}[Relative product]\label{rel-relative}
+Define
+\begin{equation}\label{rel-relative-product}
+ U_s=V_a^*Q_s^*V_sQ_s.
+\end{equation}
+Then $U_a=I$ and
+\begin{equation}\label{rel-positive-relative}
+ U_s'=-iU_sK_s,\qquad
+ K_s=\frac E2 Q_s^*\left(\int_0^{2\pi}
+ J_s(t)\Psi_s(t)^*P\Psi_s(t)\,dt\right)Q_s\geq0.
+\end{equation}
+The operators $K_s$ are trace class. If $\Omega_s$ is the region between
+$\gamma_a$ and $\gamma_s$, then
+\begin{equation}\label{rel-relative-area}
+ i\log\det U_s=\frac E2|\Omega_s|,\qquad
+ \|U_s-I\|_{\cS_1}\leq\frac E2|\Omega_s|,
+\end{equation}
+where the continuous logarithm is zero at $s=a$.
+\end{theorem}
+
+\begin{proof}
+The curvature calculation is
+\[
+ [A_E(\partial_t\gamma),A_E(\partial_s\gamma)]
+                         =-\frac{iE}{2}J_sP.
+\]
+Differentiating the fundamental solution and integrating in $t$ gives
+\begin{equation}\label{rel-variation}
+ V_s'=[A_E(\partial_s\gamma(s,0)),V_s]
+ -\frac{iE}{2}V_s\int_0^{2\pi}J_s\Psi_s^*P\Psi_s\,dt.
+\end{equation}
+Conjugation by $Q_s$ removes the commutator. Left multiplication by
+$V_a^*$ then proves \eqref{rel-positive-relative}. Since $\Tr P=1$,
+\[
+ \Tr K_s=\frac E2\int_0^{2\pi}J_s(t)\,dt.
+\]
+Integrating $(\log\det U_s)'=\Tr(U_s^*U_s')=-i\Tr K_s$
+proves the determinant formula. Integrating the trace norm of $U_s'$
+proves the norm bound.
+\end{proof}
+
+The terminal unitary is the holonomy of the following closed walk:
+follow the basepoint path to the outer boundary, traverse that boundary
+counterclockwise, return along the path, and traverse the inner boundary
+clockwise. Thus the cancellation is made at the operator level, before
+choosing logarithms. Reversing the inner boundary in a separate direct
+summand does not have this property.
+
+\begin{lemma}[Completed turns]\label{rel-turns}
+For the positive relative path in \eqref{rel-positive-relative}, the terminal
+unitary has a spectral gap immediately above $1$. Its nonnegative completed-turn
+integer satisfies
+\begin{equation}\label{rel-turn-bound}
+ 0\leq k(U_s)\leq\frac{E|\Omega_s|}{4\pi}.
+\end{equation}
+For a logarithmic cut in the upper gap,
+\begin{equation}\label{rel-phase-balance}
+ \frac{E|\Omega_s|}{4\pi}
+ =k(U_s)+\frac1{2\pi}\Tr(i\log_\alpha U_s),\qquad
+ i\log_\alpha U_s\geq0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof of \eqref{sc-cutcount}--\eqref{sc-count} uses only a
+trace-norm continuous unitary path starting at $I$ with nonnegative
+compressed generator. It therefore applies to
+\eqref{rel-positive-relative}. At a fixed cut, all local spectral
+projections involved are finite-dimensional. Their clockwise crossings
+make $k_\alpha$ nonnegative; as $\alpha\downarrow0$ these integers
+decrease and stabilize. This gives the upper gap. Substitution of
+\eqref{rel-relative-area} into the cut-logarithm identity proves the formula.
+\end{proof}
+
+In particular, the absence of an upper gap for the direct sum of the
+boundary holonomies is not an intrinsic obstruction. The relative
+product has the required gap on every smooth annulus. No assertion
+about the Dirichlet counting function of that annulus has yet been
+used or proved.
+
+\section{Several holes and the exact gluing index}\label{sec-gluing}
+
+Let $\Omega$ be a smooth bounded connected planar domain of finite
+connectivity. Choose finitely many disjoint smooth crosscuts $\Sigma$
+joining its inner boundaries to its outer boundary so that
+$G=\Omega\setminus\Sigma$ is simply connected. The cuts meet the
+physical boundary transversely. Let $\Gamma_\Sigma$ be the positively
+oriented boundary walk of the cut domain: each physical boundary is
+traversed once, and each cut twice in opposite directions. Let
+$W_\Sigma(E)$ be its holonomy. A change of basepoint conjugates this
+operator and does not affect any assertion below.
+
+\begin{proposition}[The cut holonomy]\label{rel-cut-holonomy}
+One has
+\begin{equation}\label{rel-cut-area}
+ W_\Sigma(E)-I\in\cS_1,\qquad
+ i\log\det W_\Sigma(E)=\frac{E|\Omega|}{2},
+\end{equation}
+where the lift is normalized at $E=0$. The unitary has an upper gap
+at $1$, and its completed-turn integer satisfies
+\begin{equation}\label{rel-cut-count}
+             N_G(E)\leq k_\Sigma(E)\leq\frac{E|\Omega|}{4\pi}.
+\end{equation}
+The first inequality counts the \emph{cut domain}, with Dirichlet
+conditions also on the cuts.
+\end{proposition}
+
+\begin{proof}
+Open narrow tubes around the cuts, move the physical boundaries slightly
+inward, and round the resulting corners. These operations may be chosen
+to give nested smooth Jordan domains $G_n\Subset G_{n+1}$ exhausting
+$G$. The boundary walks, after reparametrization, converge to
+$\Gamma_\Sigma$ in $W^{1,1}$: the paired parallel copies of a cut
+converge to its two traversals, and the rounding arcs have length tending
+to zero. Thus their holonomies converge in operator norm to
+$W_\Sigma(E)$, up to a common basepoint conjugation.
+
+For trace-norm convergence, choose basepoints on a fixed short transverse
+arc near a portion of the physical boundary away from the cuts. Carry
+all holonomies back along that arc to a common basepoint, writing them
+as $\widehat V_n(E)$. For $m>n$, the region
+$G_m\setminus\overline{G_n}$ is an annulus. Theorem~\ref{rel-relative},
+with the chosen basepoint path, gives
+\begin{equation}\label{rel-area-continuity}
+ \|\widehat V_m(E)-\widehat V_n(E)\|_{\cS_1}
+               \leq\frac E2(|G_m|-|G_n|).
+\end{equation}
+For each $G_n$, contraction of its boundary through a conformal disk
+exhaustion gives $i\log\det\widehat V_n=E|G_n|/2$.
+Consequently the trace-norm limit has \eqref{rel-cut-area}.
+Convergence is uniform for $E$ in compact intervals.
+
+Fix a cut admissible for the limiting unitary. Trace-norm continuity of
+the corresponding logarithm shows that $k_\alpha(\widehat V_n(E))$
+eventually equals $k_\alpha(W_\Sigma(E))$. The former is nonnegative.
+The integer stabilization argument in Lemma~\ref{rel-turns} therefore
+applies to the limit and gives the upper gap and the second inequality
+in \eqref{rel-cut-count}.
+
+Corollary~\ref{sc-endpoint-count} gives
+$N_{G_n}(E)\leq k(\widehat V_n(E))$. With a cut in the upper gap of
+$W_\Sigma(E)$, for all large $n$,
+\[
+ k(\widehat V_n(E))\leq k_\alpha(\widehat V_n(E))
+                         =k_\Sigma(E).
+\]
+This first bounds the strict count of $G$ at $E$, by interior spectral
+convergence. To include equality at an eigenvalue, approach $E$ from
+above. Indeed, $W_\Sigma(E)$ is trace-norm continuous in $E$, and a
+fixed admissible small cut gives
+\[
+ k_\Sigma(E')\leq k_\alpha(W_\Sigma(E'))
+                   =k_\alpha(W_\Sigma(E))=k_\Sigma(E)
+\]
+for $E'$ sufficiently close to $E$. This proves the closed-count
+inequality.
+\end{proof}
+
+\subsection*{The exact effect of restoring transmission}
+The form domain $H^1_0(G)$ is a closed subspace of $H^1_0(\Omega)$.
+Use the quotient as the trace space on $\Sigma$; this automatically
+encodes matching values on the two faces and the correct endpoint
+conditions. If $E$ is outside the Dirichlet spectrum of $G$, let
+$\mathcal P_Eh$ be the unique function in $H^1_0(\Omega)$ with trace
+$h$ on the cuts satisfying $(\Delta+E)\mathcal P_Eh=0$ away from
+$\Sigma$. Define the transmission form by
+\begin{equation}\label{rel-transmission-form}
+ \langle\cT_\Sigma(E)h,h\rangle
+ =\int_G\bigl(|\nabla\mathcal P_Eh|^2
+                            -E|\mathcal P_Eh|^2\bigr).
+\end{equation}
+For smooth traces away from the cut endpoints, $\cT_\Sigma(E)$ is
+the sum of the two outward normal derivatives. Its negative index is
+the maximal dimension of a subspace on which the displayed form is
+negative definite.
+
+\begin{proposition}[Gluing index]\label{rel-gluing}
+For $E$ outside the Dirichlet spectra of both $G$ and $\Omega$,
+\begin{equation}\label{rel-gluing-index}
+             N_\Omega(E)=N_G(E)+n_-(\cT_\Sigma(E)).
+\end{equation}
+In particular, the transmission form has finite negative index.
+\end{proposition}
+
+\begin{proof}
+Every $u\in H^1_0(\Omega)$ has a unique decomposition
+$u=v+\mathcal P_Eh$, $v\in H^1_0(G)$, obtained by solving the
+nonresonant Dirichlet problem on $G$. Weak harmonicity makes the two
+summands orthogonal for the energy at $E$:
+\[
+ \int_\Omega (|\nabla u|^2-E|u|^2)
+ =\int_G(|\nabla v|^2-E|v|^2)
+       +\langle\cT_\Sigma(E)h,h\rangle.
+\]
+The negative indices add. The first two Dirichlet indices are the
+counting functions because the energy is nonresonant. Finiteness of
+the full Dirichlet index implies finiteness of the transmission index.
+\end{proof}
+
+This is the usual variational gluing formula; related decompositions
+are proved in \cite{CJM}. Combining it with \eqref{rel-phase-balance} gives
+the exact identity
+\begin{equation}\label{rel-three-term}
+ \boxed{\displaystyle
+ d_\Omega(E)=
+ \bigl(k_\Sigma(E)-N_G(E)\bigr)
+ +\frac1{2\pi}\Tr(i\log_\alpha W_\Sigma(E))
+ -n_-(\cT_\Sigma(E)),}
+\end{equation}
+where the cut lies in the upper gap. The first two terms are nonnegative.
+Thus the precise missing estimate in this formulation is
+\begin{equation}\label{rel-missing-exact}
+ n_-(\cT_\Sigma(E))\leq
+ k_\Sigma(E)-N_G(E)
+       +\frac1{2\pi}\Tr(i\log_\alpha W_\Sigma(E)).
+\end{equation}
+It is equivalent to the desired counting inequality at this energy.
+The stronger proposed comparison
+\begin{equation}\label{rel-missing-strong}
+             N_\Omega(E)\leq k_\Sigma(E)
+\end{equation}
+is false for a radial cut on suitable concentric annuli, as proved in
+Section~\ref{sec-circle-counterexample}. Neither positivity of the relative
+ODE nor the trace identity bounds the transmission index. The cuts carry nonzero traces of physical Dirichlet
+eigenfunctions; they cannot be treated as additional Dirichlet boundary
+without changing the spectrum.
+
+\begin{remark}[The proposed estimate is equivalent to P\'olya]
+The sum of the first two terms in \eqref{rel-three-term} is exactly
+$|\Omega|E/(4\pi)-N_G(E)$. Thus \eqref{rel-missing-exact} is simply
+\begin{equation}\label{transmission-target}
+ n_-(\cT_\Sigma(E))\leq\frac{|\Omega|E}{4\pi}-N_G(E).
+\end{equation}
+By \eqref{rel-gluing-index}, this is equivalent to P\'olya at the chosen
+energy. The decomposition identifies a possible place for a new estimate;
+it does not itself provide an independent estimate of that kind.
+\end{remark}
+
+\section{An endpoint-exact obstacle index}\label{sec-obstacle}
+
+We next return to arbitrary shapes. The following formulation allows
+the containing domain to be a rectangle, with explicitly known
+spectral data; it need not be the filled hull.
+
+Let $D$ be a bounded connected Lipschitz domain and let $\Omega$ be
+a nonempty bounded Lipschitz open subset of $D$.
+Set
+\[
+ H=D\setminus\overline\Omega,
+ \qquad L_D=-\Delta_D^D,
+ \qquad J:L^2(H)\longrightarrow L^2(D)
+\]
+with $J$ extension by zero. The boundaries have area zero, so
+$|D|=|\Omega|+|H|$. Lipschitz regularity identifies the zero extensions of
+$H^1_0(\Omega)$ with
+$\{u\in H^1_0(D):u=0\text{ a.e. on }H\}$.
+This includes perforated domains sharing the outer boundary of $D$, as
+well as arbitrary Lipschitz $\Omega\Subset D$.
+For $E>0$, $E\notin\sigma(L_D)$, write
+\begin{equation}\label{obs-compressed}
+ C_H(E)=J^*(L_D-E)^{-1}J,\qquad m=N_D(E).
+\end{equation}
+The compact self-adjoint operator $C_H(E)$ has finite negative index,
+at most $m$.
+
+\begin{theorem}[Obstacle index, including endpoint eigenvalues]
+\label{obs-obstacle}
+For every $E>0$ outside $\sigma(L_D)$,
+\begin{equation}\label{obs-index}
+                   \boxed{N_\Omega(E)=m-n_-(C_H(E)).}
+\end{equation}
+There is no exclusion of $E\in\sigma(-\Delta_\Omega^D)$ in this
+formula. The closed counting convention is essential at those
+energies.
+\end{theorem}
+
+\begin{proof}
+Consider $L_t=L_D+tJJ^*$, $t\geq0$. Directly from the resolvent equation,
+\[
+ E\in\sigma(L_t)\quad\Longleftrightarrow\quad
+ -t^{-1}\in\sigma(C_H(E))\qquad(t>0),
+\]
+with equal multiplicities. The maps between the eigenspaces are
+$u\mapsto J^*u$ and $f\mapsto-t(L_D-E)^{-1}Jf$.
+The crossing form is
+\[
+ \langle L_t'u,u\rangle=\|J^*u\|^2>0
+ \qquad(0\ne u\in\ker(L_t-E)).
+\]
+Indeed, $J^*u=0$ would make $u$ an $E$-eigenfunction of $L_D$.
+Thus each negative eigenvalue of $C_H(E)$ removes its multiplicity
+from the strict count $\#\{j:\lambda_j(L_t)<E\}$ as $t$ passes the
+corresponding value. For sufficiently large finite $t$, this count
+is $m-n_-(C_H(E))$. This is the positive-perturbation
+Birman--Schwinger argument; cf.~\cite{BEG}.
+
+The eigenvalues satisfy
+$\lambda_j(L_t)\uparrow\lambda_j(\Omega)$. Testing on zero extensions
+of $H^1_0(\Omega)$ gives the upper bound. Conversely, bounded-energy
+eigenfunctions are bounded in $H^1_0(D)$ and their $L^2(H)$ norms
+tend to zero. Rellich compactness, the Lipschitz trace theorem, and
+min--max give the reverse bound in the limit.
+
+We check the endpoint. Let $q=N_\Omega(E)$, and let $F$ be the space
+of zero extensions of the $\Omega$-eigenfunctions with eigenvalues
+at most $E$. For any finite $t$, its Rayleigh quotients for $L_t$
+are at most $E$. If $L_t$ had fewer than $q$ eigenvalues strictly
+below $E$, there would be a nonzero $u\in F$ orthogonal to that
+strict lower spectral subspace. The Rayleigh quotient would then
+be both at most and at least $E$, so $u\in\ker(L_t-E)$. Since
+$u=0$ on $H$, this contradicts $E\notin\sigma(L_D)$.
+The strict count for $L_t$ is therefore at least $q$ for every finite
+$t$. Since $\lambda_{q+1}(L_t)\to\lambda_{q+1}(\Omega)>E$, it is
+exactly $q$ for all sufficiently large $t$. This proves \eqref{obs-index}.
+\end{proof}
+
+Subtracting the areas gives
+\begin{equation}\label{obstacle-remainder}
+ \boxed{d_\Omega(E)=d_D(E)+n_-(C_H(E))-\frac{|H|E}{4\pi}.}
+\end{equation}
+Thus the remaining universal estimate in this language is
+\begin{equation}\label{obstacle-target}
+ n_-(C_H(E))\geq\frac{|H|E}{4\pi}-d_D(E)
+                =N_D(E)-\frac{|\Omega|E}{4\pi}.
+\end{equation}
+It is equivalent to the target inequality, not a consequence of the index
+identity. Dropping $d_D(E)$ is impossible: for $0<E<\lambda_1(D)$ the
+compressed resolvent is positive although $H$ may have positive area.
+
+\subsection{The first finite-dimensional bound and its limitation}
+Assume $m=N_D(E)>0$, let $\lambda_+=\lambda_{m+1}(D)$, and choose real
+orthonormal eigenfunctions $\phi_1,\ldots,\phi_m$. Put
+\[
+ G_H=\left(\int_H\phi_i\phi_j\right)_{i,j=1}^m,\qquad
+ W_m=\diag_{j\leq m}
+       \sqrt{\frac{\lambda_+-\lambda_j(D)}{E-\lambda_j(D)}}.
+\]
+Then
+\begin{equation}\label{weak-matrix-test}
+ n_-(C_H(E))\geq n_+(W_mG_HW_m-I),\qquad
+ N_\Omega(E)\leq m-n_+(W_mG_HW_m-I).
+\end{equation}
+Indeed, with $\delta=\lambda_+-E$, $P=\mathbf1_{(-\infty,E)}(L_D)$,
+and $\Phi c=\sum_{j\leq m}c_j\phi_j|_H$, one has
+\[
+ 0\leq(L_D-E)^{-1}(I-P)\leq\delta^{-1}(I-P),
+ \qquad
+ C_H(E)\leq\delta^{-1}(I-\Phi W_m^2\Phi^*).
+\]
+The nonzero eigenvalues of $\Phi W_m^2\Phi^*$ are those of
+$W_mG_HW_m$, proving the claim.
+
+This test is sufficient, not necessary. With $m$ fixed and
+$E\uparrow\lambda_+$, one has $W_m\to I$. Moreover $G_H<I$:
+a nonzero finite sum of eigenfunctions cannot vanish on the nonempty open
+set $\Omega$, since it is real analytic in the connected set $D$.
+Thus the lower index bound in \eqref{weak-matrix-test} eventually becomes
+zero, even for configurations where the right-hand side of
+\eqref{obstacle-target} remains positive. The next construction removes
+this loss by retaining positive resolvent modes instead of estimating
+all of them by a single norm.
+
+\section{Finite matrices recovering the full obstacle index}\label{sec-matrices}
+
+Retaining progressively more positive resolvent modes avoids the
+loss incurred by bounding the whole positive part by its operator
+norm. The resulting matrices recover the exact negative index.
+
+Choose a real orthonormal eigenbasis $\phi_j$ of $L_D$, with
+eigenvalues $\lambda_j$. For an integer $p\geq m$ with $p\geq1$, set
+\begin{align}
+ t_p&=(\lambda_{p+1}-E)^{-1},\notag\\
+ G_p&=\left(\int_H\phi_i\phi_j\right)_{i,j=1}^p,\notag\\
+ B_p(E)&=t_p I_p+
+ G_p^{1/2}\diag_{1\leq j\leq p}
+       \left(\frac1{\lambda_j-E}-t_p\right)G_p^{1/2}.
+ \label{obs-finite-matrix}
+\end{align}
+Only the containing-domain eigenpairs and integrals over the removed
+set occur here.
+
+\begin{theorem}[Complete finite-matrix certificates]\label{obs-complete}
+For every such $p$,
+\begin{equation}\label{obs-certificate}
+ N_\Omega(E)\leq m-n_-(B_p(E)).
+\end{equation}
+Moreover,
+\begin{equation}\label{obs-stabilization}
+ n_-(B_p(E))\ \uparrow\ n_-(C_H(E)),
+\end{equation}
+and equality holds for every sufficiently large $p$, at each fixed
+admissible $E$.
+\end{theorem}
+
+\begin{proof}
+Write $g_j=\phi_j|_H$ and define on $L^2(H)$
+\[
+ T_p=t_p I+\sum_{j=1}^p
+ \left(\frac1{\lambda_j-E}-t_p\right)
+ \langle\,\cdot\,,g_j\rangle g_j.
+\]
+With $P_p$ the projection onto $\Span\{\phi_1,\ldots,\phi_p\}$,
+\[
+ T_p-C_H(E)
+ =J^*\left[t_p I-(L_D-E)^{-1}\right](I-P_p)J.
+\]
+All the resolvent eigenvalues in this tail are positive and at most
+$t_p$. Consequently,
+\begin{equation}\label{obs-tail}
+ 0\leq T_p-C_H(E)\leq t_p I,\qquad t_p\longrightarrow0.
+\end{equation}
+The corresponding upper approximants on $L^2(D)$ decrease with $p$,
+so $T_{p+1}\leq T_p$.
+
+The map $\Phi_p:\mathbb C^p\to L^2(H)$ given by
+$\Phi_p c=\sum_{j=1}^p c_jg_j$ satisfies $\Phi_p^*\Phi_p=G_p$.
+Its polar decomposition identifies $T_p|_{\ran\Phi_p}$ with
+$B_p(E)|_{\ran G_p}$. The remaining parts of both operators are
+the positive scalar $t_p I$. Thus
+$n_-(T_p)=n_-(B_p(E))$.
+The order inequality in \eqref{obs-tail} gives
+$n_-(T_p)\leq n_-(C_H(E))$, proving \eqref{obs-certificate}.
+
+There are only finitely many negative eigenvalues of $C_H(E)$.
+If there are any, its form is bounded above by $-\eta I$ on its
+negative spectral subspace, for some $\eta>0$. Once $t_p<\eta$,
+\eqref{obs-tail} makes $T_p$ negative on that whole subspace. Its
+negative index then equals the full negative index. If the latter
+is zero, equality holds from the outset. Monotonicity gives
+\eqref{obs-stabilization}.
+\end{proof}
+
+\begin{corollary}[A certificate for one strict eigenvalue bound]
+\label{obs-one-eigenvalue}
+For a fixed $j$, the inequality $|\Omega|\lambda_j(\Omega)>4\pi j$
+is equivalent to the existence of an admissible energy
+$E>4\pi j/|\Omega|$ and a finite $p\geq\max\{1,N_D(E)\}$ such that
+\[
+                  n_-(B_p(E))\geq N_D(E)-j+1.
+\]
+\end{corollary}
+
+\begin{proof}
+The certificate gives $N_\Omega(E)\leq j-1$, hence
+$\lambda_j(\Omega)>E$. Conversely, under the strict eigenvalue
+inequality, choose $E$ strictly between $4\pi j/|\Omega|$ and
+$\lambda_j(\Omega)$, outside $\sigma(L_D)$. Apply the eventual
+exactness in Theorem~\ref{obs-complete}.
+\end{proof}
+
+The stabilization statement does not supply an a priori stopping
+index: observing a plateau does not certify that the full negative
+index has been reached. A successful lower-index certificate is
+conclusive; failure at a chosen cutoff is not evidence of failure of
+the desired eigenvalue inequality.
+
+\section{Remainder transfer, zero-area removals, and small holes}
+\label{sec-removal}
+
+\begin{proposition}[Remainder transfer]\label{rem-transfer}
+Let $G$ be a bounded open set. Let $H_\ell\subset G$ be pairwise disjoint
+open sets, with finitely or countably many indices. Suppose $Z\subset G$
+is relatively closed and
+\begin{equation}\label{rem-set-assumptions}
+ \bigcup_\ell H_\ell\subset Z,\qquad
+ |Z|=\sum_\ell|H_\ell|,\qquad \Omega=G\setminus Z\ne\varnothing.
+\end{equation}
+Then, for every $E>0$,
+\begin{equation}\label{rem-count}
+ N_\Omega(E)+\sum_\ell N_{H_\ell}(E)\leq N_G(E),\qquad
+ d_\Omega(E)\geq d_G(E)-\sum_\ell d_{H_\ell}(E).
+\end{equation}
+If, in addition, for some $E_0,c>0$,
+\[
+ N_G(E)=0\quad(0<E<E_0),\qquad
+ d_G(E)\geq c\sqrt E\quad(E\geq E_0),
+\]
+and
+\[
+ d_{H_\ell}(E)\leq b_\ell\sqrt E\quad(E\geq E_0),\qquad
+ b_\ell\geq0,\qquad B:=\sum_\ell b_\ell<\infty,
+\]
+then
+\begin{equation}\label{rem-budget}
+ N_\Omega(E)=0\quad(0<E<E_0),\qquad
+ d_\Omega(E)\geq(c-B)\sqrt E\quad(E\geq E_0).
+\end{equation}
+A strict initial remainder gives a strict final remainder at every
+$E\geq E_0$.
+\end{proposition}
+\begin{proof}
+Zero extensions of the spectral subspaces of $\Omega$ and of the holes
+are mutually orthogonal subspaces of $H^1_0(G)$, with energy at most
+$E$ times their squared norms. Min--max gives the first inequality for
+finite subfamilies. In a countable family the counting sum is still
+finite, since every partial sum is at most $N_G(E)$. The area sum
+converges by assumption, so the remainder sum is well defined. Passing
+to the limit and substituting $|G|=|\Omega|+\sum_\ell|H_\ell|$ gives
+the second inequality. The assertions with a remainder follow by
+substitution; below $E_0$ use domain monotonicity.
+\end{proof}
+
+The mechanism is the remainder comparison used in the removal arguments
+of Jiang--Lin \cite{JL}. Separate P\'olya upper bounds for $G$ and for
+the holes do not imply the required comparison between their remainders.
+The area condition in \eqref{rem-set-assumptions} excludes an additional
+positive-area accumulation set, but permits additional zero-area removals,
+including sets of positive capacity.
+
+\begin{corollary}[Zero-area removals]\label{rem-zero}
+If $D$ satisfies the non-strict, respectively strict, P\'olya inequality,
+and $\Omega\subset D$ is a nonempty open set with $|D\setminus\Omega|=0$,
+then the same version holds for $\Omega$.
+\end{corollary}
+\begin{proof}
+Use $\lambda_j(\Omega)\geq\lambda_j(D)$ and equality of areas.
+\end{proof}
+In particular, Theorem~\ref{TW-input} covers any connected bounded domain
+whose filled hull is simply connected and differs from it by a zero-area
+set. Here the filled hull is the complement of the unbounded component of
+$\mathbb R^2\setminus\Omega$. No Sobolev removability assumption is needed.
+For positive-area holes, filling alone gives only
+$|\Omega^\sharp|\lambda_j(\Omega)>4\pi j$, with the larger hull area;
+Section~\ref{sec-filling} shows why area normalization does not repair this.
+
+\begin{lemma}[Square holes]\label{rem-square}
+For a Dirichlet square $Q_a$ of side $a$,
+\begin{equation}\label{rem-square-bound}
+ N_{Q_a}(E)\geq\frac{a^2E}{4\pi}-\frac a{\sqrt2}\sqrt E
+ \qquad(E>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $R=a\sqrt E/\pi$. Unit squares with positive integer upper-right
+corners in the quarter disk of radius $R$ cover the open quarter disk
+of radius $(R-\sqrt2)_+$. Therefore
+\[
+ N_{Q_a}(E)\geq\frac\pi4(R-\sqrt2)_+^2
+             \geq\frac\pi4R^2-\frac\pi{\sqrt2}R.
+\]
+For $R<\sqrt2$ the final right-hand side is negative.
+\end{proof}
+
+\subsection{The smooth simply connected starting remainder}
+For a smooth bounded domain $D$, the unconditional one-sided estimate is
+\begin{equation}\label{one-sided-weyl}
+ N_D(E)\leq\frac{|D|E}{4\pi}
+            -\frac{|\partial D|}{8\pi}\sqrt E+o(\sqrt E).
+\end{equation}
+This follows from \cite[Theorem~1.4 and the estimate in the proof of
+Theorem~2.1]{SF}; it is stated with the closed counting convention in
+\cite[Remark~1.4]{TW}. No nonperiodicity hypothesis is used in this
+one-sided statement. We do not use an unproved two-term Weyl equality.
+
+If $D$ is also simply connected, Theorem~\ref{TW-input} implies
+\begin{equation}\label{rem-cD}
+ c_D:=\inf_{j\geq1}
+ \frac{|D|\lambda_j(D)/(4\pi)-j}{\sqrt{\lambda_j(D)}}>0,
+ \qquad d_D(E)\geq c_D\sqrt E\quad(E\geq\lambda_1(D)).
+\end{equation}
+Indeed, \eqref{one-sided-weyl} bounds the infimum away from zero at high
+energy, and strict P\'olya handles the remaining finite set. At an
+eigenvalue of multiplicity greater than one use its last index. Between
+successive eigenvalues, $|D|\sqrt E/(4\pi)-N_D(E)/\sqrt E$ is increasing.
+
+\begin{corollary}[Small positive-area holes]\label{rem-small}
+Let $D$ be smooth, bounded, and simply connected. Under
+\eqref{rem-set-assumptions} with $G=D$, suppose
+$d_{H_\ell}(E)\leq b_\ell\sqrt E$ for $E\geq\lambda_1(D)$ and
+$b_\ell\geq0$, $B=\sum_\ell b_\ell\leq c_D$. Then
+\begin{equation}\label{rem-small-eigen}
+ |\Omega|\lambda_j(\Omega)
+ \geq4\pi j+4\pi(c_D-B)\sqrt{\lambda_j(\Omega)}.
+\end{equation}
+The inequality is strict relative to $4\pi j$ if $B<c_D$.
+For square holes of sides $a_\ell$, it suffices that
+$\sum_\ell a_\ell\leq\sqrt2\,c_D$.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{rem-transfer} with $E_0=\lambda_1(D)$ and
+$c=c_D$, and evaluate at $E=\lambda_j(\Omega)\geq E_0$.
+Use Lemma~\ref{rem-square} for the last assertion.
+\end{proof}
+For a fixed smooth hole $H$,
+\[
+ b_H:=\sup_{E>0}\frac{(d_H(E))_+}{\sqrt E}<\infty,
+ \qquad b_{\varepsilon H}=\varepsilon b_H.
+\]
+Finiteness follows from the smooth-boundary $O(\sqrt E)$ Weyl remainder,
+from boundedness on compact energy intervals, and from $d_H(E)=|H|E/(4\pi)$
+below its first eigenvalue. Scaling proves the identity. Thus any finite
+collection of smooth hole shapes can be scaled down sufficiently to fit
+the criterion. The required smallness concerns spectral remainders, not
+merely the total removed area.
+
+\section{Thin rectangular networks}\label{sec-networks}
+
+The following geometry will be used. Let $G$ be a bounded Lipschitz
+open set partitioned, up to the interfaces, into $M$ squares $Q_v$
+of side $w>0$ and $K$ rectangles $R_e$ of dimensions $\ell_e\times w$.
+The interiors of the pieces are disjoint and their closed union is
+$\overline G$. Both sides of length $\ell_e$ of every $R_e$ lie on
+$\partial G$, and at least one complete side of every $Q_v$ lies on
+$\partial G$. The remaining sides may be interfaces or physical
+boundary. Set
+\begin{equation}\label{net-network-constants}
+ L=\sum_{e=1}^K\ell_e,\qquad
+ E_0=\frac{\pi^2}{4w^2},\qquad
+ \beta=\frac{L-4w(K+4M)}{4\pi}.
+\end{equation}
+In particular, $|G|=wL+Mw^2$. A rectangular neighbourhood of an
+embedded rectilinear graph of maximum degree three has this form.
+
+\begin{theorem}[Thin networks]\label{net-network}
+For a partition as above,
+\begin{equation}\label{net-network-count}
+ N_G(E)=0\quad(0<E<E_0),\qquad
+ N_G(E)\leq\frac{|G|E}{4\pi}-\beta\sqrt E\quad(E\geq E_0).
+\end{equation}
+Consequently, if $L\geq4w(K+4M)$, then
+\begin{equation}\label{net-network-eigen}
+ |G|\lambda_j(G)\geq4\pi j+4\pi\beta\sqrt{\lambda_j(G)}
+ \qquad(j\geq1).
+\end{equation}
+The P\'olya inequality is strict when $L>4w(K+4M)$.
+\end{theorem}
+
+The hypothesis is metric, not topological: the total length of the
+strips must dominate their width and the number of junctions. The
+holes enclosed by the network are not required to have small area.
+
+\Needspace{9\baselineskip}
+\begin{corollary}[Rectilinear graphs]\label{net-graph}
+Fix a finite embedded rectilinear graph of maximum degree three,
+with bends counted as vertices. Let it have $M$ vertices, $K$ edges,
+and total edge length $L_0>0$.
+Join squares of side $w$ at the vertices by strips of width $w$
+along the edges, with no unintended contacts and all strip lengths
+positive. This neighbourhood satisfies the strict Dirichlet P\'olya
+inequality for every eigenvalue whenever
+\begin{equation}\label{net-graph-width}
+                         w<\frac{L_0}{5K+16M}.
+\end{equation}
+\end{corollary}
+
+Indeed, $L=L_0-Kw$, so \eqref{net-graph-width} is precisely $\beta>0$.
+
+Connected graphs of this kind can have any prescribed finite number
+of independent cycles. Their sufficiently thin neighbourhoods
+therefore have any prescribed finite number of holes. For example,
+a square cycle with centre-line side length $a$ has $M=K=4$ and
+$L_0=4a$; its rectangular frame is covered whenever $w<a/21$.
+Its hole has side $a-w$, so the result applies even when the hole
+occupies most of the filled hull.
+
+\Needspace{17\baselineskip}
+\begin{theorem}[Further perforations]\label{net-perforated-network}
+Let $G$ be as in Theorem~\ref{net-network}, with $\beta>0$. Let
+$H_\ell\subset G$ be a finite or countable pairwise disjoint family
+of open sets. Suppose $Z\subset G$ is relatively closed and
+\[
+ \bigcup_\ell H_\ell\subset Z,\qquad
+ |Z|=\sum_\ell|H_\ell|,\qquad
+ \Omega=G\setminus Z\ne\varnothing.
+\]
+Assume that
+\begin{equation}\label{net-hole-budget}
+ d_{H_\ell}(E)\leq b_\ell\sqrt E\quad(E\geq E_0),\qquad
+ b_\ell\geq0,\qquad B:=\sum_\ell b_\ell\leq\beta.
+\end{equation}
+Then
+\begin{equation}\label{net-perforated-eigen}
+ |\Omega|\lambda_j(\Omega)
+ \geq4\pi j+4\pi(\beta-B)\sqrt{\lambda_j(\Omega)}
+ \qquad(j\geq1).
+\end{equation}
+In particular, for square holes of side lengths $a_\ell$, it suffices
+that
+\begin{equation}\label{net-square-budget}
+                       \sum_\ell a_\ell\leq\sqrt2\,\beta.
+\end{equation}
+Strict inequality in the budget gives a strict P\'olya inequality.
+No regularity or connectedness assumption is imposed on $\Omega$.
+\end{theorem}
+
+The condition on $|Z|$ prevents accumulation of the holes from removing
+an additional positive-area set not accounted for by the sum. It
+allows arbitrary additional zero-area removals, including sets of
+positive capacity. In particular, the theorem includes infinitely
+connected domains.
+
+\subsection{Proof of the network estimate}
+
+The argument is Neumann bracketing with a retained negative remainder
+on the long strips. It is useful to establish the elementary lattice
+estimate explicitly.
+
+\begin{lemma}\label{net-quarter-circle}
+For every $R\geq\tfrac12$,
+\begin{equation}\label{net-circle-sum}
+ \sum_{n\geq1}(R^2-n^2)_+^{1/2}
+                  <\frac{\pi R^2}{4}-\frac R4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\tfrac12\leq R<1$ the sum is zero and the right side is positive.
+Suppose $R\geq1$, write $m=\lfloor R\rfloor$ and $t=R-m$, and set
+$f(x)=\sqrt{R^2-x^2}$ on $[0,R]$. Concavity on each unit interval and
+on $[m,R]$ gives
+\[
+ \int_0^R f(x)\,dx-\sum_{n=1}^m f(n)
+ \geq\frac{R-f(m)}2+\frac{t f(m)}2
+ =\frac{R-(1-t)f(m)}2.
+\]
+Since $m\geq1$,
+\[
+ \frac{f(m)}R=\sqrt{1-\left(\frac{m}{m+t}\right)^2}
+ \leq\frac{\sqrt{t(2+t)}}{1+t},\qquad
+ \frac{(1-t)\sqrt{t(2+t)}}{1+t}<\frac12.
+\]
+The last inequality follows on squaring, because the difference of
+the two sides after clearing the denominator is
+$(1-3t)^2+4t^2(1-t^2)>0$ for $0\leq t<1$.
+The deficit is therefore strictly greater than $R/4$, as required.
+\end{proof}
+
+\begin{lemma}[The pieces]\label{net-pieces}
+Let $R_{\ell,w}$ be a rectangle with Dirichlet conditions on its two
+sides of length $\ell$ and Neumann conditions on the other two sides.
+For $E\geq\pi^2/(4w^2)$,
+\begin{equation}\label{net-mixed-rectangle}
+ N_{R_{\ell,w}}^{DN}(E)
+ \leq\frac{\ell w E}{4\pi}
+       +\left(\frac w\pi-\frac{\ell}{4\pi}\right)\sqrt E.
+\end{equation}
+For the Neumann square of side $w$ and every $E>0$,
+\begin{equation}\label{net-neumann-square}
+ N_{Q_w}^{N}(E)\leq\frac{w^2E}{4\pi}+\frac{2w}\pi\sqrt E+1.
+\end{equation}
+A square with a Dirichlet condition on at least one complete side
+and Neumann conditions elsewhere has first eigenvalue at least
+$\pi^2/(4w^2)$.
+\end{lemma}
+
+\begin{proof}
+The mixed rectangle has eigenvalues
+\[
+ \left(\frac{\pi p}{\ell}\right)^2+
+ \left(\frac{\pi n}{w}\right)^2,
+ \qquad p\geq0,\quad n\geq1.
+\]
+Put $R=w\sqrt E/\pi\geq1/2$. Counting $p$ first gives
+\[
+ N_{R_{\ell,w}}^{DN}(E)
+ \leq\frac{\ell}{w}\sum_{n\geq1}(R^2-n^2)_+^{1/2}+R.
+\]
+This includes the possible zero longitudinal mode when $n=R$ is an
+integer. Lemma~\ref{net-quarter-circle} proves
+\eqref{net-mixed-rectangle}.
+For the Neumann square, the points with both indices positive are
+at most the area of the quarter disk: their associated unit squares
+are disjoint and contained in that disk. The two axes and the origin
+contribute at most $2R+1$. This proves \eqref{net-neumann-square}.
+Finally, with a Dirichlet condition on one side, one-dimensional
+Dirichlet--Neumann separation in the normal direction gives the last
+assertion. Adding Dirichlet conditions can only increase eigenvalues.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{net-network}]
+Impose Neumann conditions at all interfaces of the partition, while
+retaining the original Dirichlet conditions on the exposed sides.
+The form domain is enlarged. Every strip has bottom eigenvalue
+$\pi^2/w^2$, and every square retains a complete Dirichlet side.
+Thus the decoupled operator, and hence the original operator, has
+no eigenvalue below $E_0$.
+
+At $E\geq E_0$, use \eqref{net-mixed-rectangle} on the strips and bound
+the mixed count on each square by its full Neumann count. Summing
+yields
+\[
+ N_G(E)\leq\frac{|G|E}{4\pi}
+ -\left(\frac{L}{4\pi}-\frac{(K+2M)w}\pi\right)\sqrt E+M.
+\]
+Since $\sqrt E\geq\pi/(2w)$, the last term is at most
+$2Mw\sqrt E/\pi$. This is exactly \eqref{net-network-count}.
+At $E=\lambda_j(G)$, use $j\leq N_G(E)$ to obtain
+\eqref{net-network-eigen}.
+\end{proof}
+
+The long Dirichlet sides provide the negative term. The short
+Neumann interfaces and junction squares are paid for by this term.
+This is why the argument tolerates arbitrary cycle rank but requires
+a quantitative thinness condition.
+
+\begin{proof}[Proof of Theorem~\ref{net-perforated-network}]
+Apply Proposition~\ref{rem-transfer} with $c=\beta$ and with the
+$E_0$ in \eqref{net-network-constants}. Evaluating at the eigenvalues
+proves \eqref{net-perforated-eigen}. Lemma~\ref{rem-square} permits
+$b_\ell=a_\ell/\sqrt2$ for square holes.
+\end{proof}
+
+\section{Directional rectangular decompositions and stretching}\label{sec-directional}
+
+A separate Neumann-bracketing argument gives a criterion for a more
+flexible directional decomposition. Let $\Omega$ be a bounded Lipschitz open set with
+a finite rectangular partition $R_i$, $1\leq i\leq M$. Write
+$\ell_i>0$ for the horizontal width and $h_i>0$ for the vertical height.
+Assume that both horizontal sides of every $R_i$ lie on the physical
+boundary $\partial\Omega$. Vertical sides may be interfaces or physical
+boundary. The partition has disjoint interiors and covers $\Omega$
+up to its interfaces.
+
+Put $h_{\max}=\max_i h_i$, $E_0=\pi^2/h_{\max}^2$, and define the
+finite geometric quantity
+\begin{equation}\label{dir-eta}
+ \eta=\min_{h\in\{h_1,\ldots,h_M\}}
+ \left\{
+ \sum_{h_i\geq h}(\ell_i-4h_i)
+       +\frac\pi h\sum_{h_i<h}\ell_i h_i
+ \right\}.
+\end{equation}
+
+\begin{theorem}[Directional rectangular criterion]\label{dir-rectangular}
+For every partition as above,
+\begin{equation}\label{dir-rect-count}
+ N_\Omega(E)=0\quad(0<E<E_0),\qquad
+ N_\Omega(E)<\frac{|\Omega|E}{4\pi}
+                       -\frac{\eta}{4\pi}\sqrt E\quad(E\geq E_0).
+\end{equation}
+In particular, if $\eta\geq0$, then
+\begin{equation}\label{dir-rect-eigen}
+ |\Omega|\lambda_j(\Omega)
+        >4\pi j+\eta\sqrt{\lambda_j(\Omega)}\qquad(j\geq1).
+\end{equation}
+The simpler condition $\ell_i\geq4h_i$ for every $i$ implies
+$\eta\geq0$.
+\end{theorem}
+
+The inactive rectangles, whose transverse Dirichlet thresholds exceed
+$E$, contribute their full Weyl term to the deficit. Keeping that
+contribution gives the finite condition \eqref{dir-eta}; it is stronger
+than requiring every rectangle separately to have aspect ratio at least
+four.
+
+\begin{corollary}[Every orthogonal polygon after stretching]
+\label{dir-stretch}
+Let $\Omega$ be any nonempty bounded Lipschitz open set whose boundary
+is a finite union of horizontal and vertical segments. Its vertical
+slab decomposition gives rectangles as above. Define
+\begin{equation}\label{dir-stretch-threshold}
+ \tau_*=
+ 4\max_{h\in\{h_1,\ldots,h_M\}}
+ \frac{\displaystyle\sum_{h_i\geq h}h_i}
+ {\displaystyle\sum_{h_i\geq h}\ell_i
+               +\frac\pi h\sum_{h_i<h}\ell_i h_i}.
+\end{equation}
+Then the stretched domain
+\[
+                    \Omega_\tau=\{(\tau x,y):(x,y)\in\Omega\}
+\]
+satisfies strict Dirichlet P\'olya for every $\tau\geq\tau_*$.
+For $\tau>\tau_*$, \eqref{dir-rect-eigen} has a strictly positive
+square-root remainder. A simpler sufficient condition is
+$\tau\geq4\max_i h_i/\ell_i$.
+\end{corollary}
+
+\begin{proof}
+Draw vertical lines through all vertices. Between two successive lines,
+each component of a vertical section is a fixed interval, giving a
+rectangle whose horizontal sides belong to the physical boundary. There
+are finitely many such rectangles. Stretching multiplies every
+$\ell_i$ by $\tau$ and leaves $h_i$ unchanged. Condition
+$\eta\geq0$ is exactly $\tau\geq\tau_*$.
+\end{proof}
+
+There is no restriction on the number, relative sizes, or arrangement
+of the holes. In contrast to a uniform thin-network hypothesis, the
+criterion permits different widths, different heights, and arbitrary
+finite orthogonal geometry. It does not assert that stretching can be
+removed.
+
+\subsection*{Proof of Theorem~\ref{dir-rectangular}}
+Use the strict lattice estimate \eqref{net-circle-sum}, already proved
+in Lemma~\ref{net-quarter-circle}.
+
+Impose Neumann conditions at the vertical interfaces of the partition,
+and also replace any physical Dirichlet conditions on vertical sides
+by Neumann conditions. This enlarges the form domain. The resulting
+operator is a direct sum of rectangles with Dirichlet conditions on
+the horizontal sides and Neumann conditions on the vertical sides.
+For $R_i=h_i\sqrt E/\pi$, its $i$th counting function vanishes when
+$R_i<1$. If $R_i\geq1$, separation of variables gives
+\begin{align*}
+ N_i^{DN}(E)
+ &\leq \frac{\ell_i}{h_i}
+       \sum_{n=1}^{\lfloor R_i\rfloor}\sqrt{R_i^2-n^2}
+                         +\lfloor R_i\rfloor\\
+ &<\frac{\ell_i h_i E}{4\pi}
+                   -\frac{\ell_i-4h_i}{4\pi}\sqrt E.
+\end{align*}
+The first line includes a possible zero longitudinal mode at a
+transverse threshold, so the estimate respects closed counting.
+
+Below $E_0$ all rectangles are inactive. For $E\geq E_0$, let
+$I(E)=\{i:h_i\sqrt E\geq\pi\}$. Summing the last estimate gives
+\begin{equation}\label{dir-active-estimate}
+ d_\Omega(E)>
+ \frac{\sqrt E}{4\pi}
+ \left(\sum_{i\in I(E)}(\ell_i-4h_i)
+                   +\sqrt E\sum_{i\notin I(E)}\ell_i h_i\right).
+\end{equation}
+The set $I(E)$ is nonempty. If $h$ is the smallest height in it, then
+$I(E)=\{i:h_i\geq h\}$ and $\sqrt E\geq\pi/h$. The parentheses
+in \eqref{dir-active-estimate} are therefore at least the corresponding
+entry in \eqref{dir-eta}, hence at least $\eta$. This proves
+\eqref{dir-rect-count}; evaluating at $E=\lambda_j(\Omega)\geq E_0$
+proves \eqref{dir-rect-eigen}. \qed
+
+\subsection*{Further perforations}
+The positive remainder also retains the removal mechanism used in
+\cite{JL}. Suppose a domain $G$ satisfies \eqref{dir-rect-count} with
+$\eta>0$. Let $H_\ell\subset G$ be pairwise disjoint open sets,
+finite or countable, and let $Z\subset G$ be relatively closed with
+\[
+ \bigcup_\ell H_\ell\subset Z,\qquad
+ |Z|=\sum_\ell|H_\ell|,\qquad G\setminus Z\ne\varnothing.
+\]
+If
+\[
+ d_{H_\ell}(E)\leq b_\ell\sqrt E\quad(E\geq E_0),\qquad
+ b_\ell\geq0,\qquad B=\sum_\ell b_\ell\leq\frac{\eta}{4\pi},
+\]
+then
+\[
+ |G\setminus Z|\lambda_j(G\setminus Z)
+ >4\pi j+(\eta-4\pi B)\sqrt{\lambda_j(G\setminus Z)}.
+\]
+Indeed, finite-subfamily Dirichlet bracketing and passage to the limit
+give $d_{G\setminus Z}\geq d_G-\sum_\ell d_{H_\ell}$; below $E_0$
+there is no spectrum. For square holes of side lengths $a_\ell$,
+one may take $b_\ell=a_\ell/\sqrt2$, so it suffices that
+$\sum_\ell a_\ell\leq\eta/(2\sqrt2\pi)$. The elementary bound used
+here is
+\[
+ N_{Q_a}(E)\geq\frac\pi4\left(\frac{a\sqrt E}{\pi}-\sqrt2\right)_+^2
+             \geq\frac{a^2E}{4\pi}-\frac a{\sqrt2}\sqrt E.
+\]
+No regularity or finite-connectivity assumption is needed for the
+resulting open set. The area hypothesis on $Z$ excludes an unaccounted
+positive-area accumulation set, but permits further zero-area removals
+of positive capacity.
+
+\begin{remark}[Stretching cannot be removed by min--max]
+The conclusion for large $\tau$ does not imply the conclusion for
+$\tau=1$. After area normalization, stretching replaces the Dirichlet
+energy by
+\[
+ \tau^{-1}\int_\Omega|\partial_xu|^2
+       +\tau\int_\Omega|\partial_yu|^2.
+\]
+These forms are not ordered as $\tau$ varies. No monotone comparison
+back to the unstretched domain has been established.
+\end{remark}
+
+\section{An analytic failure of completed-turn domination}
+\label{sec-circle-counterexample}
+We work at energy $1$. For an annulus $\{a<|z|<b\}$, cut along the
+positive real axis and let $W(a,b)$ be its boundary-walk holonomy, up to
+unitary conjugation. The determinant lift is
+\begin{equation}\label{circ-area}
+ i\log\det W(a,b)=\frac\pi2(b^2-a^2).
+\end{equation}
+For a fixed admissible cut, use the discrepancy in
+\eqref{sc-cutcount}; its limit as the cut approaches $1$ from above is
+$k(W)$. The following counterexample is analytic, not a numerical
+spectral truncation.
+
+Write $j_{m,s}$ for the $s$th positive zero of $J_m$.
+\begin{theorem}\label{circ-general-counterexample}
+Fix an integer $m\geq2$ and a positive zero $\rho=j_{m,s}$, and put
+$q=N_{\rho\D}(1)$. Let $\delta(a)>0$ satisfy
+\begin{equation}\label{circ-scales}
+ a^{2m}=o(\delta(a)),\qquad \delta(a)=o(a^2)
+ \qquad(a\downarrow0).
+\end{equation}
+Set $b(a)=\rho+\delta(a)$ and
+$\Omega_a=\{a<|z|<b(a)\}$. For every sufficiently small $a>0$,
+\begin{equation}\label{circ-failure}
+ \boxed{N_{\Omega_a}(1)=q,\qquad k(W(a,b(a)))\leq q-1.}
+\end{equation}
+All $q$ eigenvalues counted on the left are strictly below $1$, and the
+next eigenvalue is strictly above $1$.
+\end{theorem}
+
+A concrete case gives exact counts on all sides of the gluing identity.
+\begin{corollary}\label{circ-five-four}
+Let $\rho=j_{2,1}$, $b(a)=\rho+a^3$, and let $G_a$ be $\Omega_a$ cut
+along the positive real axis, with Dirichlet conditions on the cut.
+For all sufficiently small $a>0$,
+\begin{equation}\label{circ-exact-counts}
+ \boxed{N_{\Omega_a}(1)=5,\qquad N_{G_a}(1)=k(W(a,b(a)))=4.}
+\end{equation}
+Energy $1$ is outside both Dirichlet spectra. The transmission form
+across the cut has negative index one.
+\end{corollary}
+
+The theorem concerns this specified cut. In particular, it rules out a
+domination statement valid for arbitrary cuts, including the canonical
+radial cut. It does not rule out a comparison after a suitable
+optimization over cuts. The other proved geometric P\'olya bounds in the
+preceding notes do not use the failed comparison and are unaffected.
+
+\subsection{Circle holonomy and its completed turns}
+
+For the calculation, reindex the original $\ell^2(\mathbb N)$ as
+$\ell^2(\mathbb N_0)$, so that $Se_n=e_{n+1}$ and
+$P=[S^*,S]=\langle\,\cdot\,,e_0\rangle e_0$. Put
+\[
+ De_n=ne_n,\qquad Y=\frac12(S-S^*),\qquad
+ H_r=D-\frac r2(S+S^*),\qquad R_r=e^{rY}.
+\]
+Inner products are linear in the first argument. The operators $H_r$
+are self-adjoint on the domain of $D$, with compact resolvent.
+
+After the fixed diagonal unitary change of basis $e_n\mapsto i^n e_n$,
+the counterclockwise circle holonomy and the radial ODE solution are
+\begin{equation}\label{circ-circle}
+ C_r=e^{2\pi iH_r},\qquad R_r=e^{rY}.
+\end{equation}
+Indeed, conjugating the circle ODE first by $e^{-itD}$ makes its
+coefficient constant, namely $iD+\frac r2(S-S^*)$ before the fixed
+change of basis. Bring the circle holonomy back to the origin and write
+\begin{equation}\label{circ-M}
+ M_r=R_r^*C_rR_r=e^{2\pi i B_r},\qquad B_r=R_r^*H_rR_r.
+\end{equation}
+The annular boundary walk is unitarily conjugate to
+\begin{equation}\label{circ-relative}
+                         W(a,b)=M_a^*M_b.
+\end{equation}
+
+\begin{lemma}\label{circ-circle-variation}
+The following identities hold on the common domain of $D$:
+\begin{equation}\label{circ-B-derivative}
+ B_r'=-\frac r2R_r^*PR_r,\qquad
+ B_r=D-\int_0^r\frac t2R_t^*PR_t\,dt.
+\end{equation}
+Consequently $M_r-I$ is trace class and
+\begin{equation}\label{circ-small-circle}
+ M_a=I-\frac{i\pi}{2}a^2P+O_{\cS_1}(a^3).
+\end{equation}
+For fixed $a$, the relative path $b\mapsto W(a,b)$, $b\geq a$, has
+$iW^*\partial_bW\geq0$, with trace $\pi b$.
+\end{lemma}
+
+\begin{proof}
+A direct commutator calculation gives
+\[
+ H_r'+[H_r,Y]=-\frac r2P.
+\]
+All commutators in this identity are bounded; in particular $R_r$
+preserves the domain of $D$. This proves \eqref{circ-B-derivative}.
+Since $R_r^*PR_r=P+O_{\cS_1}(r)$,
+\[
+ B_a=D-\frac{a^2}{4}P+O_{\cS_1}(a^3).
+\]
+Duhamel's formula, together with $[D,P]=0$ and $e^{2\pi iD}=I$,
+proves \eqref{circ-small-circle}. The same formula gives
+\[
+ iM_r^*M_r'
+ =-2\pi\int_0^1e^{-2\pi itB_r}B_r'e^{2\pi itB_r}\,dt\geq0,
+ \qquad \Tr(iM_r^*M_r')=\pi r.
+\]
+Left multiplication by the constant $M_a^*$ does not change this
+generator. Integration proves \eqref{circ-area}.
+\end{proof}
+
+Lemma~\ref{rel-turns} gives the upper gap and the phase balance
+\begin{equation}\label{circ-phase-balance}
+ \frac{b^2-a^2}{4}=k(W)+\frac1{2\pi}\Tr(i\log_\alpha W),\qquad
+ i\log_\alpha W\geq0
+\end{equation}
+for a cut in that gap. For an arbitrary admissible small positive cut,
+\begin{equation}\label{circ-arc-count}
+ k_\alpha(W)-k(W)
+ =\rank\mathbf1_{\{e^{i\theta}:0<\theta<2\alpha\}}(W).
+\end{equation}
+At a fixed cut the discrepancy is locally constant under trace-norm
+continuous changes with continuously normalized determinant lift.
+
+\begin{lemma}[The disk count]\label{circ-disk-count}
+For every $r>0$,
+\begin{equation}\label{circ-disk-equality}
+                            k(M_r)=N_{r\D}(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\nu_n(r)$, $n\geq0$, be the increasing eigenvalues of $H_r$,
+continued from $\nu_n(0)=n$. They are simple: the Jacobi recurrence
+and the boundary condition $z_{-1}=0$ determine an eigenvector from
+its first coordinate, which cannot vanish. If $z_n(r)$ is a normalized
+eigenvector, \eqref{circ-B-derivative} and the first-variation formula give
+\begin{equation}\label{circ-nu-prime}
+ \nu_n'(r)=-\frac r2|\langle z_n(r),e_0\rangle|^2<0
+ \qquad(r>0).
+\end{equation}
+Completeness, Tonelli's theorem, and integration yield
+\begin{equation}\label{circ-total-shift}
+ \sum_{n\geq0}(n-\nu_n(r))
+ =\int_0^r\frac t2\sum_{n\geq0}
+       |\langle z_n(t),e_0\rangle|^2\,dt=\frac{r^2}{4}.
+\end{equation}
+The clockwise phase lifts of $M_r$ are $2\pi(n-\nu_n(r))$.
+Their summability and \eqref{sc-cutcount} imply
+\[
+ k(M_r)=\sum_{n\geq0}\lfloor n-\nu_n(r)\rfloor.
+\]
+In particular, an integer crossing is included at its endpoint.
+
+At an integer spectral value $p$, the unique square-summable solution
+of the recurrence is a multiple of
+\[
+                         z_n=J_{n-p}(r),\qquad n\geq0.
+\]
+The condition at the left endpoint is $J_{-1-p}(r)=0$. These assertions
+follow from the Bessel recurrence and the large-order decay of $J$;
+the other independent solution grows factorially. A zero of $J_0$
+therefore gives one integer crossing, at $p=-1$. A zero of $J_m$,
+$m\geq1$, gives two, at $p=m-1$ and $p=-m-1$. All crossings have the
+same direction by \eqref{circ-nu-prime}. Starting from $r=0$ and counting
+these crossings gives exactly the Dirichlet disk spectrum, by separation
+of variables. This proves \eqref{circ-disk-equality}. The Bessel identities
+used here are recorded in \cite[Sections~10.6, 10.19, and 10.21]{DLMF}.
+\end{proof}
+
+\subsection{A resonant vector detected by the small hole}
+
+Let $m\geq2$ and $J_m(\rho)=0$. Define
+\begin{equation}\label{circ-resonant-vector}
+ z_n=J_{n+1-m}(\rho),\qquad v=R_\rho^*z.
+\end{equation}
+The recurrence and $J_{-m}(\rho)=0$ give
+$H_\rho z=(m-1)z$, hence $M_\rho v=v$.
+The essential point is that homogeneous radial continuation does not
+put this vector in $\ker P$.
+
+\begin{lemma}\label{circ-overlap}
+The first coordinate of the vector in \eqref{circ-resonant-vector} is
+\begin{equation}\label{circ-overlap-value}
+ v_0=\frac{(-1)^m\rho}{m^2-1}
+                        J_1(\rho)J_{m-1}(\rho)\ne0.
+\end{equation}
+For $m=2$ this is $v_0=\rho J_1(\rho)^2/3$.
+\end{lemma}
+
+\begin{proof}
+The skew-shift ODE, or a direct use of the Bessel differentiation
+identities, gives
+\[
+                    (R_r e_0)_n=J_n(r)+J_{n+2}(r).
+\]
+Both sides have initial value $e_0$ and satisfy $w'=Yw$, including
+its first component, so this identity holds in $\ell^2$.
+For distinct integers $p,q$, the recurrence telescopes to
+\begin{equation}\label{circ-lommel}
+ \sum_{n\geq0}J_{n+p}(r)J_{n+q}(r)
+ =\frac{r}{2(p-q)}
+       \bigl(J_{p-1}(r)J_q(r)-J_p(r)J_{q-1}(r)\bigr).
+\end{equation}
+Indeed, if
+$F_n=J_{n+p-1}J_{n+q}-J_{n+p}J_{n+q-1}$, then
+$F_n-F_{n+1}=2(p-q)J_{n+p}J_{n+q}/r$, and $F_n\to0$.
+Apply \eqref{circ-lommel} with $(p,q)=(0,1-m)$ and $(2,1-m)$.
+Since $J_{-m}(\rho)=0$ and
+$J_{1-m}(\rho)=(-1)^{m-1}J_{m-1}(\rho)$, their sum is
+\eqref{circ-overlap-value}. Adjacent integer orders have no common positive
+zero; nor do $J_1$ and $J_m$ for $m\geq2$. The latter is the standard
+integer-order noncoincidence theorem; see \cite[Section~10.21(i)]{DLMF}.
+\end{proof}
+
+\begin{proposition}[A completed turn is lost]\label{circ-turn-lost}
+If $b(a)=\rho+\delta(a)$ with $\delta(a)=o(a^2)$, then
+\[
+                      k(W(a,b(a)))\leq N_{\rho\D}(1)-1
+\]
+for all sufficiently small $a>0$.
+\end{proposition}
+
+\begin{proof}
+Choose a fixed $\alpha\in(0,\pi/2)$ in the upper gap of $M_\rho$.
+By Lemma~\ref{circ-disk-count}, $k_\alpha(M_\rho)=q$, where
+$q=N_{\rho\D}(1)$. Lemma~\ref{circ-circle-variation} and Duhamel's formula
+also give
+\[
+ \|M_b-M_\rho\|_{\cS_1}
+ \leq\frac\pi2|b^2-\rho^2|=O(\delta(a)).
+\]
+Consequently
+\begin{equation}\label{circ-W-expansion}
+ W(a,b(a))
+ =M_\rho+\frac{i\pi}{2}a^2PM_\rho+o_{\cS_1}(a^2).
+\end{equation}
+The fixed-cut integer is unchanged: $k_\alpha(W(a,b(a)))=q$.
+On the vector from Lemma~\ref{circ-overlap}, \eqref{circ-W-expansion} gives
+\begin{equation}\label{circ-positive-test}
+ \re\bigl(e^{-i\alpha}\langle(W(a,b(a))-I)v,v\rangle\bigr)
+ =\frac\pi2a^2\sin\alpha\,|v_0|^2+o(a^2)>0.
+\end{equation}
+For a unitary spectral value,
+\[
+ \re\bigl(e^{-i\alpha}(e^{i\theta}-1)\bigr)>0
+ \quad\Longleftrightarrow\quad 0<\theta<2\alpha
+ \qquad(0\leq\theta<2\pi).
+\]
+Thus the spectral projection of $W(a,b(a))$ onto this upper arc is
+nonzero. Equation \eqref{circ-arc-count} proves $k(W)\leq q-1$.
+
+This argument does not use isolated-eigenvalue perturbation theory at
+$1$. Such an argument would be invalid here, since $1$ is an essential
+spectral accumulation point. The fixed-cut quadratic test is sufficient.
+\end{proof}
+
+\subsection{The physical eigenvalues do not undergo the same loss}
+
+\begin{proof}[Proof of Theorem~\ref{circ-general-counterexample}]
+Proposition~\ref{circ-turn-lost} proves the holonomy assertion. We prove the
+physical count by min--max. The eigenvalue $1$ of $\rho\D$ has angular
+order $m$ and multiplicity two. No other integer angular order has the
+same eigenvalue, by the noncoincidence theorem cited above. Thus, for
+$b=\rho+\delta(a)$ sufficiently close to $\rho$, the disk $b\D$ has
+exactly $q$ eigenvalues below $1$, and its next eigenvalue is above $1$.
+Domain monotonicity gives $N_{\Omega_a}(1)\leq q$.
+
+It remains to construct a $q$-dimensional negative subspace for the energy
+at $1$. Use the disk eigenfunctions in these first $q$ modes and radial
+cutoffs vanishing at $r=a$. Angular orthogonality is preserved. In every
+angular sector other than $m$, all the relevant eigenvalues have a fixed
+strict gap below $1$, so the usual cutoff convergence preserves strict
+negativity. For angular order zero, take a logarithmic cutoff between
+$a$ and $\sqrt a$; its energy is $O(1/|\log a|)$. For every positive
+order $n$, a cutoff between $a$ and $2a$, with derivative $O(a^{-1})$,
+has error $O(a^{2n})$, because the regular eigenfunctions are $O(r^n)$.
+
+Only angular order $m$ requires a rate. Use a common cutoff $\chi_a$
+in this sector, zero at $a$ and one beyond $2a$, with
+$|\chi_a'|\leq C/a$. For a disk eigenfunction $u$ of eigenvalue $\lambda$,
+integration by parts gives the exact identity
+\begin{equation}\label{circ-cutoff-identity}
+ \int\bigl(|\nabla(\chi_a u)|^2-|\chi_a u|^2\bigr)
+ =(\lambda-1)\int\chi_a^2|u|^2
+                  +\int|\nabla\chi_a|^2|u|^2.
+\end{equation}
+The error term is $O(a^{2m})$. The highest eigenvalue in this sector is
+\[
+ (\rho/b)^2=1-\frac{2}{\rho}\delta(a)+O(\delta(a)^2).
+\]
+The same estimate holds on its full finite-dimensional spectral space:
+for an orthonormal eigenbasis $u_i$ in that sector, polarization and
+integration by parts give
+\[
+ \int\bigl(\nabla(\chi_a u_i)\cdot\overline{\nabla(\chi_a u_j)}
+                      -\chi_a^2u_i\overline{u_j}\bigr)
+ =\left(\frac{\lambda_i+\lambda_j}{2}-1\right)
+        \int\chi_a^2u_i\overline{u_j}
+       +\int|\nabla\chi_a|^2u_i\overline{u_j}.
+\]
+Here the weighted Gram matrix differs from the identity by
+$O(a^{2m+2})$ and the last matrix is $O(a^{2m})$. Hence this energy
+matrix differs from $\operatorname{diag}(\lambda_i-1)$ by
+$O(a^{2m})$. Assumption $a^{2m}=o(\delta(a))$ makes it negative
+definite. The other angular sectors already have fixed negative gaps.
+The cut-off functions are independent for small $a$, since their Gram
+matrix tends to the identity. They therefore give $q$ eigenvalues
+strictly below $1$. This completes the proof.
+\end{proof}
+
+\subsection*{The first order-two doublet}
+For $\rho=j_{2,1}$, standard zero interlacing and the recurrence give
+\[
+ j_{0,1}<j_{1,1}<\rho<j_{0,2},
+ \qquad j_{n,1}>\rho\quad(n\geq3).
+\]
+For the inequality $\rho<j_{0,2}$, note that
+$J_2=(2/r)J_1-J_0$ is positive at $j_{1,1}$ and negative at $j_{0,2}$;
+its first zero is larger than $j_{1,1}$. Thus $q=5$.
+
+The slit disk $\{0<r<b,\ 0<\theta<2\pi\}$ has angular orders
+$\nu=n/2$, $n\geq1$, each with multiplicity one. For $b$ sufficiently
+close to $\rho$ from above, exactly its first radial modes with
+\[
+                         \nu=\tfrac12,\ 1,\ \tfrac32,\ 2
+\]
+lie below $1$. Indeed, the first zeros increase strictly with the
+order, and every second radial zero is at least
+$j_{1/2,2}=2\pi>\rho$. One may verify the last inequality without a
+numerical zero table: the trial function $r^2(1-r^2)$ in the angular
+order-two sector of the unit disk has Rayleigh quotient $30$, so
+$\rho^2\leq30<4\pi^2$. The required zero monotonicity and interlacing
+are in \cite[Sections~10.21(i), (iv)]{DLMF}.
+
+Domain monotonicity from the slit disk gives $N_{G_a}(1)\leq4$.
+Cutting off these four modes near $a$ proves the reverse strict count:
+for $\nu<2$ the cutoff error tends to zero while the gap is fixed; for
+$\nu=2$ it is $O(a^4)$, whereas the gap is of order $a^3$.
+Consequently $N_{G_a}(1)=4$, with no eigenvalue equal to $1$.
+
+For clarity, the comparison needed to obtain the exact value of $k$ is
+only the already proved \emph{cut-domain} comparison, not its failed
+physical-domain strengthening.
+\begin{lemma}\label{circ-cut-domain-bound}
+For a smooth annulus with a radial cut $G$, its boundary-walk holonomy
+satisfies $N_G(E)\leq k(W(E))$.
+\end{lemma}
+\begin{proof}
+This is Proposition~\ref{rel-cut-holonomy}. Only the cut-domain comparison
+is being used, not its false physical-domain strengthening.
+\end{proof}
+
+Combining $N_{G_a}(1)=4$, Lemma~\ref{circ-cut-domain-bound}, and
+Proposition~\ref{circ-turn-lost} gives $k(W(a,b(a)))=4$. The physical count
+is five by Theorem~\ref{circ-general-counterexample}. This proves the first
+assertions of Corollary~\ref{circ-five-four}; the transmission index follows
+from Proposition~\ref{rel-gluing}. Notice that the strict failure
+$N_{\Omega_a}(1)>k(W(a,b(a)))$ was proved without
+Lemma~\ref{circ-cut-domain-bound}; that lemma is used only for the exact value
+four.
+
+\subsection{The unfinished phases are indispensable}
+At the energy in Corollary~\ref{circ-five-four}, the exact gluing formula
+and phase balance give
+\begin{align*}
+ k_\Sigma(1)-N_{G_a}(1)&=0,\\
+ n_-(\cT_\Sigma(1))&=1,\\
+ \frac1{2\pi}\Tr(i\log_\alpha W_\Sigma(1))
+                       &=\frac{b(a)^2-a^2}{4}-4.
+\end{align*}
+Thus the unfinished-phase term is the only term in
+\eqref{rel-three-term} that can account for transmission in this example.
+The cut in this nonnegative logarithm depends on $a$; the fixed cut used
+in \eqref{circ-positive-test} lies above a newly created upper-arc
+eigenvalue. No continuity of the logarithm is asserted as these moving
+cuts approach $1$.
+
+For orientation only, $\rho=j_{2,1}=5.135622\ldots$ and
+$\rho^2/4=6.593654\ldots$. The physical P\'olya remainder at the displayed
+energy tends to $\rho^2/4-5>0$. The proof of completed-turn failure does
+not use these decimal values. In particular, it does not contradict the
+annular P\'olya theorem of \cite{FLPS}.
+
+\section{Filling a hole need not decrease area-normalized eigenvalues}
+\label{sec-filling}
+
+A possible shortcut would fill the holes and then rescale to the original
+area without increasing the relevant eigenvalue. The assertion is false
+already for the fifth eigenvalue.
+
+\begin{proposition}\label{filling-failure}
+Let $D=\D$, $A_a=\{a<|z|<1\}$, and $\rho=j_{2,1}$. For all sufficiently
+small $a>0$,
+\begin{equation}\label{filling-inequality}
+ |A_a|\lambda_5(A_a)<|D|\lambda_5(D).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The disk eigenvalue $\lambda_4(D)=\lambda_5(D)=\rho^2$ has eigenfunctions
+\[
+ u_c(r,\theta)=J_2(\rho r)\cos(2\theta),\qquad
+ u_s(r,\theta)=J_2(\rho r)\sin(2\theta).
+\]
+Let $\chi_a$ vanish for $r\leq a$, equal one for $r\geq2a$, and satisfy
+$|\chi_a'|\leq C/a$. The exact cutoff identity gives
+\begin{equation}\label{fill-cutoff}
+ \int_D|\nabla(\chi_a u)|^2
+ =\rho^2\int_D\chi_a^2|u|^2
+   +\int_D|\nabla\chi_a|^2|u|^2.
+\end{equation}
+Since $u=O(r^2)$, the last term is $O(a^4)$ and the denominator of the
+Rayleigh quotient stays bounded below. Each cut-off order-two mode has
+Rayleigh quotient at most $\rho^2+Ca^4$.
+
+The preceding three modes have a fixed gap below $\rho^2$. A logarithmic
+cutoff for the order-zero mode and radial cutoffs for the two order-one
+modes preserve this gap for small $a$, as in the proof of
+Theorem~\ref{circ-general-counterexample}. Angular orthogonality is
+preserved, including between sine and cosine modes. The five functions
+therefore span a space on which the Rayleigh quotient is at most
+$\rho^2+Ca^4$. Min--max and domain monotonicity give
+\[
+ \rho^2\leq\lambda_5(A_a)\leq\rho^2+Ca^4.
+\]
+Consequently
+\[
+ |A_a|\lambda_5(A_a)
+ \leq\pi(1-a^2)(\rho^2+Ca^4)<\pi\rho^2
+ =|D|\lambda_5(D)
+\]
+for small $a$.
+\end{proof}
+
+Equivalently, the filled disk scaled down to area $|A_a|$ has fifth
+eigenvalue $\rho^2/(1-a^2)>\lambda_5(A_a)$. The area changes at order
+$a^2$, whereas an order-two eigenfunction pays only $O(a^4)$ for the
+perforation. This obstructs the proposed monotone reduction to a simply
+connected domain; it is not a counterexample to P\'olya.
+
+\section{Unitary feedback: local amplification and a global phase identity}
+\label{sec-feedback}
+
+The finite-dimensional calculation below distinguishes a total-phase
+bound from a bound on instantaneous phase velocity or on the number of
+new completed turns. None is a substitute for a realization of the
+physical Helmholtz transmission problem.
+
+\subsection{The matching identity}
+Let a differentiable finite-dimensional unitary path be written
+\[
+ U=\begin{pmatrix}A&B\\ C&D\end{pmatrix},\qquad I-D\text{ invertible},
+ \qquad F=A+B(I-D)^{-1}C.
+\]
+Here $D$ denotes an operator block, not a planar domain. Set
+\[
+ Lx=\binom{x}{(I-D)^{-1}Cx}.
+\]
+Then
+\[
+ ULx=\binom{Fx}{(I-D)^{-1}Cx}.
+\]
+Norm preservation makes $F$ unitary. Differentiating this identity and
+cancelling the matched internal terms gives
+\begin{equation}\label{feedback-local}
+ \boxed{iF^*F'=L^*(iU^*U')L.}
+\end{equation}
+Thus positivity survives elimination, but the trace need not decrease:
+$L$ is generally not a contraction.
+
+For example, let $0<r<1$ and
+\[
+ U(t)=e^{-it}\begin{pmatrix}r&\sqrt{1-r^2}\\
+                         -\sqrt{1-r^2}&r\end{pmatrix}.
+\]
+Its generator is $iU^*U'=I_2$, of trace two, whereas with $z=e^{-it}$,
+\[
+ F(t)=\frac{z(r-z)}{1-rz},\qquad
+ i\overline F F'=1+\frac{1-r^2}{|1-re^{-it}|^2}.
+\]
+At $t=0$ the latter equals $2/(1-r)$ and has no uniform bound. This path
+is not identity-normalized. The example refutes a pointwise trace
+inference from positivity, not the normalized total-phase theorem below.
+
+\subsection{Identity normalization controls the integrated phase}
+\begin{proposition}[Normalized regular feedback]\label{feedback-global}
+Let $p,r\geq1$, let $U:[0,T]\to U(p+r)$ be $C^2$, and assume
+\[
+ U(0)=I,\qquad K(t):=iU(t)^*U'(t)>0\quad(0\leq t\leq T).
+\]
+Use a fixed splitting $\mathbb C^{p+r}=\mathbb C^p\oplus\mathbb C^r$ and
+the block notation above. Suppose $I-D(t)$ is invertible for every
+$0<t\leq T$. Then $F$ extends to a $C^1$ unitary path with $F(0)=I$ and
+positive generator. Let
+\[
+ \Theta_U=i\log\det U,\qquad \Theta_F=i\log\det F
+\]
+be the continuous real lifts vanishing at zero. For $0<t\leq T$,
+\begin{align}
+ \Theta_F(t)
+ &=\Theta_U(t)-r\pi
+       +2\im\Tr\log(I-D(t)),\label{feedback-exact}\\
+ 0\leq\Theta_F(t)
+ &\leq\Theta_U(t)=\int_0^t\Tr K(s)\,ds.\label{feedback-budget}
+\end{align}
+The logarithm on the right of \eqref{feedback-exact} is the principal
+matrix logarithm.
+\end{proposition}
+\begin{proof}
+Write the blocks of $K(0)$ as $K_{ee},K_{ei},K_{ie},K_{ii}$. Positivity
+implies $K_{ii}>0$. The expansion $U(t)=I-itK(0)+O(t^2)$ gives
+\[
+ F(t)=I-it\bigl(K_{ee}-K_{ei}K_{ii}^{-1}K_{ie}\bigr)+O(t^2),
+ \qquad
+ L(t)\longrightarrow\binom{I}{-K_{ii}^{-1}K_{ie}}.
+\]
+The Schur complement is positive definite. The expansion together with
+\eqref{feedback-local} gives the $C^1$ extension and its positive
+generator, including at zero.
+
+For the phase formula, set
+$M=\left(\begin{smallmatrix}A&B\\ C&D-I\end{smallmatrix}\right)$.
+Block elimination yields
+$\det M=(-1)^r\det(I-D)\det F$.
+On the other hand $M=U(I-U^*P_{\mathrm{int}})$, and the second factor
+has determinant $\det(I-D^*)$. Hence
+\begin{equation}\label{feedback-determinant}
+ \det F=(-1)^r\det U\,
+           \frac{\det(I-D^*)}{\det(I-D)}.
+\end{equation}
+Since $D$ is a contraction and $1\notin\sigma(D)$, every eigenvalue of
+$I-D$ has strictly positive real part. Consequently
+\[
+ -\frac{r\pi}{2}<\im\Tr\log(I-D)<\frac{r\pi}{2}.
+\]
+Also $I-D(t)=itK_{ii}+O(t^2)$, so the imaginary trace of this logarithm
+tends to $r\pi/2$ as $t\downarrow0$. This fixes the integer ambiguity
+in \eqref{feedback-determinant} and proves \eqref{feedback-exact}.
+Its upper bound follows from the displayed argument bound. The lower
+bound follows from positivity in \eqref{feedback-local} and the zero
+initial phase. Finally $\Theta_U'=\Tr K$.
+\end{proof}
+
+Thus a pointwise trace estimate is unnecessary in this normalized model:
+an exact determinant correction preserves the integrated phase bound.
+The assumption that $I-D$ remains invertible is essential to this
+particular continuous branch calculation.
+
+\subsection{Regular feedback preserves completed turns}
+\begin{proposition}\label{feedback-turns}
+Under the hypotheses of Proposition~\ref{feedback-global},
+\[
+ L(t):\ker(F(t)-I)\longrightarrow\ker(U(t)-I)
+\]
+is an isomorphism for every $t>0$, and
+\begin{equation}\label{feedback-equal-turns}
+ k(F(t))=k(U(t)).
+\end{equation}
+The completed-turn counts exclude the initial identity and include a
+crossing at the terminal time.
+\end{proposition}
+\begin{proof}
+The matching identity proves that $L$ maps the first kernel into the
+second. Conversely, a vector $(x,y)$ fixed by $U$ satisfies
+$y=(I-D)^{-1}Cx$. If $x=0$, invertibility forces $y=0$, so this is an
+isomorphism. Equation~\eqref{feedback-local} makes the crossing forms
+congruent on these kernels. They are positive definite.
+Both paths initially leave $1$ clockwise, by the expansion in the
+preceding proof. Every subsequent crossing of $1$ is transverse with
+this same orientation, and the kernel isomorphism gives identical
+multiplicities and crossing times. Counting these crossings proves
+\eqref{feedback-equal-turns}.
+\end{proof}
+
+Consequently regular finite-dimensional feedback does not produce the
+missing completed turn in Corollary~\ref{circ-five-four}, even though it
+preserves an integrated phase bound. Positivity, total phase, and physical
+spectral multiplicity are distinct requirements.
+
+\subsection{The infinite-dimensional obstruction}
+Suppose an ambient unitary is a trace-class perturbation of $I$ and the
+internal subspace $\mathcal H_{\mathrm{int}}$ is infinite-dimensional.
+Then its internal block satisfies
+\[
+ D-I=P_{\mathrm{int}}(U-I)|_{\mathcal H_{\mathrm{int}}}\in\cS_1.
+\]
+Thus $I-D$ is compact and cannot have a bounded inverse on the internal
+space. The physical trace space across a cut is infinite-dimensional,
+so the regular feedback hypotheses cannot simply be transplanted to it.
+A proposed singular realization must specify the inverse and its domain,
+recover Dirichlet resonances with multiplicity, and retain the phase bound
+under approximation. Neither \eqref{feedback-local} nor
+\eqref{feedback-exact} establishes those PDE assertions. This does not
+rule out a different realization or a justified singular limit.
+
+\section{General open sets and the precise remaining problem}
+\label{sec-general}
+
+\begin{proposition}[Smooth exhaustion]\label{general-exhaustion}
+If the non-strict P\'olya inequality holds for every smooth bounded
+connected planar domain of finite connectivity, it holds for every
+nonempty bounded open subset of $\mathbb R^2$.
+\end{proposition}
+\begin{proof}
+For a finite disjoint union, counting functions and areas add, so the
+hypothesis gives the bound without connectedness. Every bounded open
+set has an increasing smooth exhaustion
+\[
+ \Omega_n\Subset\Omega_{n+1}\Subset\Omega,\qquad
+ \bigcup_n\Omega_n=\Omega.
+\]
+One may construct it inductively from regular level sets of compactly
+supported smooth cutoff functions. Each boundary is a compact smooth
+one-dimensional manifold, hence has finitely many components; there are
+also only finitely many domain components. Thus every connected piece
+has finite connectivity.
+
+By min--max, the eigenvalues decrease. Conversely, approximate any fixed
+finite-dimensional subspace of $H^1_0(\Omega)$ by compactly supported
+smooth functions; all their supports eventually lie in $\Omega_n$.
+Min--max then gives
+\[
+ \lambda_j(\Omega_n)\downarrow\lambda_j(\Omega),\qquad
+ |\Omega_n|\uparrow|\Omega|.
+\]
+Pass to the limit in $|\Omega_n|\lambda_j(\Omega_n)\geq4\pi j$.
+\end{proof}
+
+The argument uses finitely connected exhaustion sets, not a simply
+connected exhaustion of a domain with holes. It transfers the non-strict
+inequality; strictness need not follow by this limiting argument. More
+generally, an increasing exhaustion by any of the proved P\'olya domains
+in this note gives the same non-strict conclusion in the limit.
+
+At an excluded energy in a nonresonant index formula, approach from above
+through admissible energies. The closed count at the limiting energy is
+included in those nearby counts, and the area term converges. Thus
+resonances and multiplicities create no additional limiting obstruction.
+
+\subsection{What an independent estimate must add}
+For smooth finite-connectivity domains, the obstacle formulation requires
+\eqref{obstacle-target}, while the cut formulation requires
+\eqref{transmission-target}. Both are equivalent to
+$N_\Omega(E)\leq|\Omega|E/(4\pi)$ after the corresponding exact index
+identity is substituted. Neither has been proved for arbitrary smooth
+shapes. Finite-matrix recovery of $n_-(C_H(E))$ does not force the needed
+area-based lower bound. Similarly, an exact positive relative holonomy
+does not identify its completed turns with the physical spectrum.
+
+A sufficient alternative would be a different unitary realization whose
+Dirichlet resonances contribute their full multiplicities and whose total
+clockwise phase is bounded by $E|\Omega|/2$. The normalized-feedback
+calculation explains one possible integrated-phase mechanism, but it does
+not construct that realization. Optimizing the cuts is another possible
+question: the annular counterexample excludes a comparison valid for
+\emph{arbitrary} cuts, not every possible optimized comparison. No such
+optimization theorem is established here.
+
+For each fixed smooth domain, \eqref{one-sided-weyl} already gives strict
+P\'olya above some energy $E_*$. If an independent rigorous value of
+$E_*$ is available, only finitely many low eigenvalues remain. For each
+strict inequality among those eigenvalues, Corollary~\ref{obs-one-eigenvalue}
+gives a finite certificate in principle. The asymptotic statement alone
+does not provide a numerical threshold, and an observed plateau of finite
+indices is not a stopping certificate. Thus this conditional finite
+verification scheme is not a proof for arbitrary shapes.
+
+\subsection{Status of the unsuccessful implications}
+The following distinctions summarize the conclusions without adding any
+new assumption. Runge approximation by smooth $\ell^2$ jets fails across
+a hole, even for a radial annular eigenfunction. A direct sum has the
+correct signed area but can have infinitely many phases above $1$.
+The ordered relative product fixes that gap problem; its completed turns
+still fail to dominate the physical spectrum on the explicit annuli of
+Section~\ref{sec-circle-counterexample}. Filling and area normalization
+are not spectrally monotone. Local feedback can amplify trace, whereas
+identity-normalized regular feedback controls total phase but preserves,
+rather than augments, the completed-turn count.
+
+Exploratory phase truncations discussed during the development were not
+validated spectral certificates. They are not evidence for a general
+comparison and are not used in any proof here; the analytic annular
+counterexample supersedes the earlier tentative comparison. The proved
+geometric extensions remain separate from these failed routes.
+
+\appendix
+\section{Consolidation conventions and dependencies}
+
+This manuscript replaces the overlapping exposition of the working notes
+by one reference system. The original sequence notation, holonomy
+convention, and principal constructions are retained. The following
+normalizations remove ambiguities in the earlier versions.
+
+All Dirichlet counting functions use \eqref{count-convention}. The obstacle
+formula includes endpoint eigenvalues by its own argument; the gluing
+formula is stated at nonresonant energies. The non-strict simply connected
+ODE proof is distinguished from the strict cited theorem. The square-summable
+approximation is justified by Fourier truncation and the exact plane-wave
+formula \eqref{sc-herglotz}. The elementary circle-sum lemma is written in
+its strict form and used in both geometric bracketing arguments. The
+finite-dimensional regular-feedback theorem is stated with strict
+positivity, identity normalization, and invertibility at every positive
+time; no infinite-dimensional extension is asserted.
+
+The all-spectrum starting remainders have different origins. The small-hole
+corollary over a smooth simply connected domain uses \cite{TW,SF}. The
+network and directional estimates use only the displayed lattice bounds,
+separation of variables, and min--max. Their further-perforation corollaries
+use the exact remainder-transfer inequality. The annular completed-turn
+counterexample uses the explicit Jacobi and Bessel calculations; only the
+exact value of the cut-domain turn count additionally uses the simply
+connected crossing comparison. The weaker inequality $k(W)\leq q-1$,
+already enough to refute physical domination, does not require that last
+comparison.
+
+No authorial priority or novelty claim is made for general tools such as
+Runge approximation, Birman--Schwinger reduction, Dirichlet bracketing, or
+Dirichlet-to-Neumann gluing. Their uses here are proved directly where
+needed and connected to the cited literature. The unrestricted planar
+P\'olya inequality remains unproved by this collection of arguments.
+
+\begin{thebibliography}{99}
+\bibitem{BEG}
+J.~Behrndt, A.~F.~M.~ter Elst, and F.~Gesztesy,
+\emph{The generalized Birman--Schwinger principle},
+Trans. Amer. Math. Soc. \textbf{375} (2022), 799--845.
+\href{https://arxiv.org/abs/2005.01195}{arXiv:2005.01195}.
+
+\bibitem{CJM}
+G.~Cox, C.~K.~R.~T.~Jones, and J.~L.~Marzuola,
+\emph{Manifold decompositions and indices of Schr\"odinger operators},
+Indiana Univ. Math. J. \textbf{66} (2017), 1573--1602.
+\href{https://arxiv.org/abs/1506.07431}{arXiv:1506.07431}.
+
+\bibitem{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. Lond. Math. Soc. (2) \textbf{113} (2026), no.~2, article e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+
+\bibitem{JL}
+R.~Jiang and F.~Lin,
+\emph{P\'olya's conjecture up to $\varepsilon$-loss and quantitative
+estimates for the remainder of Weyl's law},
+Comm. Pure Appl. Math. (2026), e70058.
+\href{https://doi.org/10.1002/cpa.70058}{doi:10.1002/cpa.70058};
+\href{https://arxiv.org/abs/2507.04307v4}{arXiv:2507.04307v4}.
+
+\bibitem{Ko}
+A.~Kostenko, \emph{Trace ideals with applications}, lecture notes,
+Sections~3.4--3.5.
+\href{https://users.fmf.uni-lj.si/kostenko/teach/IdealsNotes.pdf}{Author's lecture notes}.
+
+\bibitem{Lax}
+P.~D.~Lax, \emph{A stability theorem for solutions of abstract differential
+equations, and its application to the study of the local behavior of
+solutions of elliptic equations}, Comm. Pure Appl. Math. \textbf{9}
+(1956), 747--766.
+\href{https://doi.org/10.1002/cpa.3160090407}{doi:10.1002/cpa.3160090407}.
+
+\bibitem{DLMF}
+F.~W.~J.~Olver et al., eds., \emph{NIST Digital Library of Mathematical
+Functions}, Chapter~10, especially Sections~10.2, 10.6, 10.19, and 10.21.
+\href{https://dlmf.nist.gov/10}{dlmf.nist.gov/10}.
+
+\bibitem{SF}
+Yu.~G.~Safarov and N.~D.~Filonov,
+\emph{Asymptotic estimates of the difference between the Dirichlet and
+Neumann counting functions}, Funct. Anal. Appl. \textbf{44} (2010), 286--294.
+\href{https://doi.org/10.1007/s10688-010-0039-5}{doi:10.1007/s10688-010-0039-5}.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+preprint, 2026, version~1, 9 October 2026.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+\end{thebibliography}
+
+% ==== Part 2: polya_exact_resonance.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{The P\'olya inequality on simply connected planar domains}\addcontentsline{toc}{section}{The P\'olya inequality on simply connected planar domains}
+\begin{abstract}
+We explain the argument of Tang and Wang in three steps: unitary holonomy
+with monotone eigenphases and an area trace identity, Dirichlet resonance,
+and a count of completed turns. The resonance argument uses an exact
+boundary index identity and the positive Dirichlet crossing form;
+Herglotz waves enter only through qualitative density.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Incorporation note (12 October 2026).}
+This supplied alternate exposition is retained for its exact boundary
+index identity and Dirichlet crossing form. Those identities were checked
+during incorporation; the complete counting and strictness arguments
+were not independently reaudited. Its scope remains simply connected
+domains. See the adjacent \texttt{RESULT.md} for provenance and the
+separate all-domain research status.
+
+\begin{theoremZzb}[Tang--Wang \cite{p2-TW}]
+If $\Omega\subset\mathbb R^2$ is nonempty, bounded, and simply connected,
+then its Dirichlet eigenvalues, repeated with multiplicity, satisfy
+\[
+                     |\Omega|\lambda_j(\Omega)\geq4\pi j
+                     \qquad(j\geq1).
+\]
+\end{theoremZzb}
+
+No regularity of $\partial\Omega$ is assumed: the Dirichlet Laplacian is
+defined by the form on $H^1_0(\Omega)$.  Fix a conformal map
+$F:\D\to\Omega$, and put
+\[
+ \Omega_r=F(r\D),\qquad
+ \gamma_r(t)=F(re^{it}),\qquad 0<r<1,\quad 0\leq t\leq2\pi.
+\]
+Thus $\Omega_r$ has analytic boundary, $\gamma_r$ runs counterclockwise,
+and $\Omega_r\uparrow\Omega$.  Fix an energy $E>0$ throughout the first
+two sections.  Inner products are linear in the first argument.
+
+\section{A unitary family and its rotation}
+
+\emph{Why holonomy?}  Let $u$ solve $(\Delta+E)u=0$ near a curve, and form
+its positive-order jet
+\[
+ u_n=\left(\frac{2}{i\sqrt E}\right)^n\partial^n u,
+ \quad n\geq1,\qquad
+ \mathbf u=(u_1,u_2,\ldots),
+ \quad \partial=\frac12(\partial_x-i\partial_y).
+\]
+With $u_0=u$, the Helmholtz equation gives
+\[
+ \partial u_n=\frac{i\sqrt E}{2}u_{n+1},\qquad
+ \bar\partial u_n=\frac{i\sqrt E}{2}u_{n-1}.
+\]
+Consequently, along a curve $c(t)$,
+\[
+ \frac{d}{dt}u_n(c(t))
+  =\frac{i\sqrt E}{2}
+       \bigl(c'(t)u_{n+1}+\overline{c'(t)}u_{n-1}\bigr).
+\]
+The equations couple neighbouring entries.  On
+$\Hh=\ell^2(\mathbb N)$ let $S(v_1,v_2,\ldots)=(0,v_1,v_2,\ldots)$,
+and let $P$ project onto the first coordinate $e_1$.  Thus
+\[
+              [S^*,S]=P.
+\]
+For a tangent vector $X\in\mathbb C$ set
+\[
+             A(X)=\frac{i\sqrt E}{2}(XS^*+\bar X S).
+\]
+Whenever the jet belongs differentiably to $\Hh$, its equations become
+\begin{equation}\label{p2-jet}
+ \frac{d}{dt}\mathbf u(c(t))
+ =A(c'(t))\mathbf u(c(t))
+   +\frac{i\sqrt E}{2}\overline{c'(t)}u(c(t))e_1.
+\end{equation}
+If $u=0$ along $c$, the last term disappears.  This suggests using the
+homogeneous equation $g'=A(c')g$ to define transport for \emph{every}
+initial vector in $\Hh$, independently of $u$.
+
+The operator $A(X)$ is bounded and skew-adjoint.  Hence its transport
+exists uniquely, is invertible, and preserves norms: it is unitary.
+Transport around $\gamma_r$ gives a unitary holonomy.  We express it in
+a fixed frame, transported first along the radius $F([0,r])$, to simplify
+its variation.  Precisely, let $\Psi_r(t)$ solve
+\begin{equation}\label{p2-transport}
+ \begin{aligned}
+ \partial_r\Psi_r(0)&=A(F'(r))\Psi_r(0),
+        &\Psi_0(0)&=I,\\
+ \partial_t\Psi_r(t)&=A(\partial_t\gamma_r(t))\Psi_r(t).
+ \end{aligned}
+\end{equation}
+Both equations describe the same unitary transport, first radially and
+then along the loop.  Set
+\begin{equation}\label{p2-V}
+                 V_r=\Psi_r(0)^*\Psi_r(2\pi),\qquad V_0=I.
+\end{equation}
+Thus $V_r$ is the boundary holonomy in the radially transported basis.
+The point of the construction is already visible: if $u$ vanishes on
+$\partial\Omega_r$ and its jet is an $\Hh$-valued function there, then
+\eqref{p2-jet} shows that
+$\Psi_r(0)^*\mathbf u(\gamma_r(0))$ is fixed by $V_r$.
+We cannot assume this summability for arbitrary Dirichlet eigenfunctions;
+we return to it in Section~2.
+
+\medskip
+\emph{Why do the eigenvalues rotate?}  The failure of the shifts to
+commute gives the curvature identity
+\begin{equation}\label{p2-curvature}
+        [A(X),A(Y)]=\frac{iE}{2}\im(\bar XY)P.
+\end{equation}
+Write $A_t=A(\partial_t\gamma_r)$ and $A_r=A(\partial_r\gamma_r)$.
+Since $\partial_rA_t=\partial_tA_r$, differentiating
+\eqref{p2-transport} yields
+\[
+ \partial_t\bigl[\Psi_r^*(\partial_r\Psi_r-A_r\Psi_r)\bigr]
+       =\Psi_r^*[A_t,A_r]\Psi_r
+       =-\frac{iE}{2}r|F'(re^{it})|^2\Psi_r^*P\Psi_r.
+\]
+The bracket vanishes at $t=0$ and equals $V_r^*V_r'$ at $t=2\pi$.
+Therefore
+\begin{equation}\label{p2-generator}
+ iV_r^*V_r'=B_r,
+ \qquad
+ B_r=\frac E2\int_0^{2\pi}
+           r|F'(re^{it})|^2\Psi_r(t)^*P\Psi_r(t)\,dt.
+\end{equation}
+This is the central identity.  Each integrand is a positive rank-one
+operator.  In particular $B_r$ is positive and trace class.  It is
+injective for $r>0$: if $\langle B_rv,v\rangle=0$, then the first
+coordinate of $g(t)=\Psi_r(t)v$ vanishes for every $t$; the first-coordinate equation in the angular transport forces the
+second coordinate to vanish, and induction
+forces all the others to vanish, since $\gamma_r'(t)\ne0$.
+
+Moreover, $\Tr(\Psi_r(t)^*P\Psi_r(t))=\Tr P=1$.  The area formula
+$|\Omega_s|=\int_0^s\int_0^{2\pi}r|F'(re^{it})|^2\,dt\,dr$ gives
+\begin{equation}\label{p2-trace}
+ \boxed{\displaystyle
+ \Tr B_r=\frac E2\frac{d}{dr}|\Omega_r|,
+ \qquad \int_0^s\Tr B_r\,dr=\frac E2|\Omega_s|.}
+\end{equation}
+The family $B_r$ is norm-continuous, including at $r=0$ with $B_0=0$;
+its dependence on $E>0$ is continuous as well.  From
+$V_r'=-iV_rB_r$ and $V_0=I$ we get
+$V_r-I=-i\int_0^rV_tB_t\,dt$, which is compact.
+Thus every spectral point of $V_r$ away from $1$ is an isolated
+eigenvalue of finite multiplicity.
+
+Along a differentiable eigenvalue branch
+$V_rw(r)=e^{i\eta(r)}w(r)$, $\|w(r)\|=1$, equation~\eqref{p2-generator}
+gives
+\begin{equation}\label{p2-speed}
+              -\eta'(r)=\langle B_rw(r),w(r)\rangle>0.
+\end{equation}
+Eigenvalues therefore rotate strictly \emph{clockwise}.  Crossings can
+be handled by local Hermitian logarithms and orthonormal eigenbranches
+away from $1$; the counting argument below also gives a finite-dimensional
+justification.  For any $k$ simultaneous orthonormal eigenbranches,
+\begin{equation}\label{p2-budget}
+       \sum_{a=1}^k-\eta_a'(r)
+        =\sum_{a=1}^k\langle B_rw_a,w_a\rangle
+        \leq\Tr B_r.
+\end{equation}
+In words, the area controls the combined angular speed.
+
+\section{Dirichlet eigenvalues force almost-full turns}
+
+\begin{proposition}[Resonance]\label{p2-resonance}
+Suppose $E$ is a Dirichlet eigenvalue of $\Omega_\rho$ of multiplicity
+$m$, where $0<\rho<1$.  For every $\varepsilon>0$ and every $r<\rho$
+sufficiently close to $\rho$, $V_r$ has at least $m$ eigenvalues,
+counted with multiplicity, in
+\[
+                    \{e^{i\theta}:0<\theta<\varepsilon\}.
+\]
+\end{proposition}
+
+This is the arc just \emph{above} $1$.  We identify its multiplicity
+with the negative index of a boundary form, then use the fact that a
+Hermitian boundary correction does not change a Dirichlet crossing.
+
+\medskip
+\emph{An exact index comparison.}
+Put $\mathbb T=\mathbb R/(2\pi\mathbb Z)$, $X=H^{1/2}(\mathbb T)$,
+and $D=-i\partial_t$.  Boundary pairings use $dt$.
+Call $r$ \emph{nonresonant} if $E$ is not a Dirichlet eigenvalue of
+$\Omega_r$.  At such a radius define the Hermitian map
+$\Lambda_r:X\to H^{-1/2}(\mathbb T)$ by
+\[
+ \Lambda_rh=|\gamma_r'|\,\partial_\nu u\circ\gamma_r,
+ \qquad (\Delta+E)u=0,\quad u\circ\gamma_r=h,
+\]
+where $\nu$ is the outward unit normal.  This is the Dirichlet-to-Neumann
+map of the equation pulled back to the unit disk.
+For a continuous Hermitian form $a$, write $n_-(a)$ for the supremum
+of the dimensions of subspaces on which $a$ is negative definite.
+
+Fix $0<\varepsilon<\pi$, set $c=\cot(\varepsilon/2)$, and put
+\[
+ f_\varepsilon(z)=c|z-1|^2-2\im z.
+\]
+Since
+\[
+ f_\varepsilon(e^{i\theta})
+ =\frac{4\sin(\theta/2)\sin((\theta-\varepsilon)/2)}
+        {\sin(\varepsilon/2)},\qquad 0\leq\theta<2\pi,
+\]
+its negative set on the unit circle is precisely the required arc.
+
+Define the row operator $o_r(t):\Hh\to\mathbb C$ and the operators
+$\mathcal O_r:\Hh\to L^2(\mathbb T)$ and
+$\mathcal T_r:L^2(\mathbb T)\to L^2(\mathbb T)$ by
+\[
+ \begin{aligned}
+ o_r(t)v&=\frac{\sqrt E}{2}\gamma_r'(t)(\Psi_r(t)v)_1,
+ & (\mathcal O_rv)(t)&=o_r(t)v,\\
+ (\mathcal T_rh)(t)&=\int_0^t o_r(t)o_r(s)^*h(s)\,ds.
+ \end{aligned}
+\]
+The kernels give
+$\mathcal T_r+\mathcal T_r^*=\mathcal O_r\mathcal O_r^*$.
+Consequently
+\[
+ R_{r,\varepsilon}
+ =-i(\mathcal T_r-\mathcal T_r^*)+c\mathcal O_r\mathcal O_r^*
+\]
+is a Hermitian bounded operator on $L^2$, smoothly dependent on $r$,
+including at resonant radii.  Consider the continuous Hermitian form on
+$X$
+\[
+ \mathfrak a_{r,\varepsilon}(h)
+ =\langle(\Lambda_r+D+R_{r,\varepsilon})h,h\rangle.
+\]
+We claim that, at every nonresonant radius,
+\begin{equation}\label{p2-index}
+ \boxed{\displaystyle
+ n_-(\mathfrak a_{r,\varepsilon})
+ =n_-(f_\varepsilon(V_r))
+ =\operatorname{rank}\mathbf1_{\{0<\arg z<\varepsilon\}}(V_r).}
+\end{equation}
+
+To prove this, use the Herglotz waves
+\[
+ u_a(z)=\int_{S^1}a(\omega)e^{i\sqrt E\,z\cdot\omega}\,d\sigma(\omega),
+ \qquad a\in L^2(S^1,d\sigma),
+\]
+where $d\sigma$ is normalized arclength.  Their normalized derivatives
+are the positive Fourier coefficients
+\[
+ (u_a)_n(z)=\int_{S^1}a(\omega)\bar\omega^n
+                e^{i\sqrt E\,z\cdot\omega}\,d\sigma(\omega),\qquad n\geq1.
+\]
+Thus their jets are smooth $\Hh$-valued functions satisfying \eqref{p2-jet}.
+Suppress $r$, and write
+\[
+ h=u_a\circ\gamma,\qquad
+ z(t)=\Psi(t)^*\mathbf u_a(\gamma(t)),\qquad v=z(0).
+\]
+The jet equation and the conormal identity give
+\[
+ z'=io^*h,\qquad z(2\pi)=V^*v,\qquad
+ (\Lambda+D)h=-2i\gamma'\partial u_a=2oz.
+\]
+Integration yields
+\[
+ \mathcal O^*h=i(I-V^*)v,
+ \qquad (\Lambda+D)h=2\mathcal Ov+2i\mathcal Th.
+\]
+Using $\mathcal T+\mathcal T^*=\mathcal O\mathcal O^*$, we obtain
+\[
+ (\Lambda+D-i(\mathcal T-\mathcal T^*))h
+       =\mathcal O(I+V^*)v.
+\]
+Pairing with $h$ therefore gives the exact identity
+\begin{equation}\label{p2-congruence}
+ \begin{aligned}
+ \mathfrak a_{r,\varepsilon}(h)
+ &=\langle(I+V^*)v,i(I-V^*)v\rangle+c\|(I-V^*)v\|^2\\
+ &=\langle f_\varepsilon(V)v,v\rangle.
+ \end{aligned}
+\end{equation}
+
+As the amplitude $a$ varies, $h$ ranges over a dense subspace of $X$
+at nonresonant radii, whereas $v$ ranges over all of $\Hh$.
+The latter assertion follows from the Fourier formula: multiplication
+by the plane-wave phase is unitary, and positive Fourier projection
+is onto.  Pullback by a continuous linear map of dense range preserves
+negative index: finite-dimensional strict negativity survives
+approximation, and the map is injective on every negative subspace
+of the pullback.  Applying this observation to both sides of
+\eqref{p2-congruence}, as forms on the amplitude space, proves \eqref{p2-index}.
+
+For completeness, the trace density follows from the standard
+single-layer argument; see \cite{p2-CK} and \cite[Lemma~4.1]{p2-TW}.
+An annihilator in $H^{-1/2}(\mathbb T)$ defines an outgoing Helmholtz
+single-layer potential with zero far field.  Rellich's lemma and
+unique continuation make it vanish in the connected exterior of
+$\Omega_r$.  Continuity of its Dirichlet trace and nonresonance make
+the interior field vanish as well.  The jump in normal derivatives
+then makes the annihilator zero, proving density.
+
+\begin{proof}[Proof of Proposition~\ref{p2-resonance}]
+Let $\cE$ be the $E$-eigenspace of $\Omega_\rho$.  Restrict its elements
+to the smaller domains and write
+\[
+ h_{r,\varphi}=\varphi\circ\gamma_r,
+ \qquad g_{r,\varphi}=r\partial_rh_{r,\varphi},
+ \qquad p_\varphi=\left.\partial_rh_{r,\varphi}\right|_{r=\rho}.
+\]
+Here $g_{r,\varphi}$ is the conormal trace, and $\varphi$ is held fixed
+when differentiating.  The forms
+\[
+ b_r(\varphi,\psi)
+ =\langle g_{r,\varphi}+(D+R_{r,\varepsilon})h_{r,\varphi},
+                  h_{r,\psi}\rangle
+\]
+are Hermitian by Green's identity and smooth up to $r=\rho$.
+Since $h_{\rho,\varphi}=0$ and $g_{\rho,\varphi}=\rho p_\varphi$,
+\begin{equation}\label{p2-crossing}
+ b_\rho=0,\qquad
+ b_\rho'(\varphi,\psi)=\rho\langle p_\varphi,p_\psi\rangle.
+\end{equation}
+The map $\varphi\mapsto p_\varphi$ is injective by uniqueness for
+vanishing Dirichlet and Neumann data.  Hence $b_\rho'>0$ on $\cE$.
+Finite dimensionality gives $b_s'>0$ for $s$ sufficiently close to
+$\rho$ from below, and therefore
+\[
+                         b_r=-\int_r^\rho b_s'\,ds<0.
+\]
+
+Continuity and strict domain monotonicity of the Dirichlet eigenvalues
+ensure that all sufficiently close $r<\rho$ are nonresonant
+\cite[Lemma~5.1]{p2-TW}.  At these radii,
+\[
+ b_r(\varphi,\varphi)=\mathfrak a_{r,\varepsilon}(h_{r,\varphi}).
+\]
+Negativity makes $\varphi\mapsto h_{r,\varphi}$ injective, so its image
+is an $m$-dimensional negative subspace.  Equation~\eqref{p2-index} gives
+the required arc multiplicity.  Since $V_r-I$ is compact, the spectrum
+in the arc consists of eigenvalues of finite multiplicity.
+Larger $\varepsilon$ follow by inclusion.
+\end{proof}
+
+The geometric point is that the Hermitian boundary shear
+$(h,g)\mapsto(h,g+(D+R_{r,\varepsilon})h)$ fixes the Dirichlet plane.
+Its contribution has zero first variation when $h=0$, so it leaves
+\eqref{p2-crossing} unchanged.  The exact index identity transfers this
+crossing to the holonomy.
+
+\section{Counting turns}
+
+The remaining ingredient is an abstract counting statement.  It avoids
+tracking individual eigenvalue branches through $1$, where the spectrum
+may accumulate.
+
+\begin{lemma}[Counting rotations]\label{p2-count}
+Let $V:[0,b]\to\mathcal U(\Hh)$ be a norm-$C^1$ path, with
+$V(0)=I$ and $iV^*V'=B\geq0$, where $B$ is norm-continuous,
+trace class, and $\int_0^b\Tr B(t)\,dt<\infty$.
+Suppose $0<\rho_1<\cdots<\rho_q\leq b$ and positive integers
+$m_1,\ldots,m_q$ are such that, immediately before each $\rho_\ell$,
+$V(t)$ has at least $m_\ell$ eigenvalues in every prescribed arc
+$0<\arg z<\varepsilon$.  Then, writing $j=\sum_\ell m_\ell$,
+\[
+                       2\pi j\leq\int_0^b\Tr B(t)\,dt.
+\]
+\end{lemma}
+
+\begin{proof}
+We give the finite-dimensional reduction to make the counting at $1$
+precise.  Let $P_n\uparrow I$ be finite-rank orthogonal projections and
+solve
+\[
+ V_n'=-iV_nP_nBP_n,\qquad V_n(0)=I.
+\]
+On $[0,b]$, compactness and norm continuity of $B$ imply
+$\sup_t\|V_n(t)-V(t)\|\to0$.  On $\operatorname{ran}P_n$ the eigenvalues
+of $V_n$ admit continuous \emph{clockwise} phase lifts
+$e^{-i\theta_k(t)}$, with $\theta_k(0)=0$ and $\theta_k$ nondecreasing.
+Their derivatives are the diagonal entries of $P_nBP_n$ in suitable
+orthonormal eigenbases, almost everywhere.  Thus, for any selection of distinct lifts, the sum of their
+angular velocities is at most $\Tr B(t)$ almost everywhere.
+The same phases show that the number of eigenvalues of $V_n(a)$ in the
+upper arc $0<\arg z<\varepsilon$ is at most
+$(2\pi-\varepsilon)^{-1}\int_0^a\Tr B$.
+By uniform convergence and persistence of isolated spectral clusters,
+the same finite bound holds for $V(a)$.  In particular, for each fixed
+$a>0$ there is a small upper arc at $1$ containing no spectrum of
+$V(a)$ other than possibly $1$.
+
+Choose disjoint intervals $(a_\ell,b_\ell)$ with
+$0<a_\ell<b_\ell<\rho_\ell$ and $a_\ell>\rho_{\ell-1}$
+(where $\rho_0=0$).  By the preceding observation, choose
+$\alpha<2\pi$ arbitrarily close to $2\pi$ so that $V(a_\ell)$ has
+no eigenvalues with clockwise phase modulo $2\pi$ in
+$[\alpha,2\pi)$.  By hypothesis, the $b_\ell$ can be chosen close
+enough to $\rho_\ell$ that $V(b_\ell)$ has at least $m_\ell$
+eigenvalues with clockwise phase modulo $2\pi$ in
+$(\alpha,\beta)$, for some $\beta<2\pi$.  These statements persist for
+$V_n$ for all sufficiently large $n$, since the relevant closed arcs
+stay away from $1$.
+
+Select $m_\ell$ phase lifts at each $b_\ell$.  Each selection has crossed
+an angle $\alpha+2\pi N$, $N\geq0$, during $(a_\ell,b_\ell)$.
+If the same lift is selected $p$ times, the disjointness of the
+intervals and the absence of spectrum in $(\alpha,\beta)$ at their
+left endpoints force its final phase to be at least
+$\alpha+2\pi(p-1)\geq p\alpha$.  At most $j$ distinct lifts are
+selected.  Summing their total phase increases and using the trace
+bound gives
+\[
+                         j\alpha\leq\int_0^b\Tr B(t)\,dt.
+\]
+Let $\alpha\uparrow2\pi$.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+For each $k$, the eigenvalues $\lambda_k(\Omega_r)$ decrease
+continuously from $+\infty$ as $r\downarrow0$ to
+$\lambda_k(\Omega)$ as $r\uparrow1$.  Indeed, pulling back by
+$F(rz)$ gives the weight $r^2|F'(rz)|^2$ in the Rayleigh quotient;
+the limit at $1$ also follows by density of compactly supported test
+functions in $H^1_0(\Omega)$.
+
+Fix $j$ and $E>\lambda_j(\Omega)$.  Each of the first $j$ Dirichlet
+eigenvalues crosses $E$ at some radius $\rho\in(0,1)$.
+Group coincident radii; the numbers of indices in these groups sum to
+$j$ and do not exceed the multiplicities of $E$ there.
+Proposition~\ref{p2-resonance} and Lemma~\ref{p2-count}, on an interval
+containing all these radii, yield
+\[
+ 2\pi j\leq\int_0^1\Tr B_{r,E}\,dr=\frac E2|\Omega|.
+\]
+Let $E\downarrow\lambda_j(\Omega)$ to conclude
+\[
+                   |\Omega|\lambda_j(\Omega)\geq4\pi j.
+\]
+\end{proof}
+
+\medskip
+\noindent\textbf{Remark (strictness).}
+The argument also gives the strict inequality proved by Tang and Wang.
+In the counting step, one can bound the sum of the angular velocities
+of at most $j$ eigenvalues by the sum of the $j$ largest eigenvalues
+of $B_r$, rather than by $\Tr B_r$. This bound is strictly smaller
+than the trace because $B_r$ is injective and trace class on an
+infinite-dimensional space. Passing to $E=\lambda_j(\Omega)$ by
+continuity then gives $|\Omega|\lambda_j(\Omega)>4\pi j$.
+
+\begin{thebibliography}{9}
+\bibitem{p2-CK} D.~Colton and R.~Kress,
+\emph{On the denseness of Herglotz wave functions and electromagnetic
+Herglotz pairs in Sobolev spaces},
+Math. Methods Appl. Sci. \textbf{24} (2001), 1289--1303.
+\bibitem{p2-TW} Q.~Tang and Z.~Wang,
+\emph{The strict Dirichlet P\'olya inequality on simply connected planar
+domains}, version~7, 2026, Sections~2--6.
+\end{thebibliography}
+
+% ==== Part 3: fredholm_resonance.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{A Fredholm-index proof of the holonomy resonance lemma}\addcontentsline{toc}{section}{A Fredholm-index proof of the holonomy resonance lemma}
+\begin{abstract}
+We give a boundary-operator proof of the resonance lemma in the holonomy approach to the planar Dirichlet P\'olya inequality. A negative pole of the interior Dirichlet-to-Neumann map is compared with a bounded spectral test form of the holonomy. The proof uses density of Herglotz traces but does not approximate Dirichlet eigenfunctions in shrinking collars. All orientations are counterclockwise.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Incorporation note (12 October 2026).}
+This supplied alternate resonance argument is retained with two local
+corrections: the boundary form is treated as a continuous form on
+$H^{1/2}$, without the incorrect closed-form-domain assertion, and the
+pointwise complex-derivative identity has its correct sign. The pole
+and finite-dimensional index comparison were checked during incorporation;
+this is not a fresh audit of the complete P\'olya proof. See the adjacent
+\texttt{RESULT.md} for provenance and scope.
+
+\section{Setup and statement}
+Let $F:\D\to\Omega$ be conformal, with $\Omega$ bounded and simply connected, and set $\Omega_r=F(r\D)$, $0<r<1$. Fix $\lambda=k^2>0$. Let $\Hh=\ell^2(\mathbb N)$ and let $S$ be the unilateral shift. For the counterclockwise parametrization $\gamma_r(t)=F(re^{it})$, define $W_r(t)$ by
+\[
+\partial_tW_r(t)=\frac{ik}{2}\bigl(\gamma_r'(t)S^*+\overline{\gamma_r'(t)}S\bigr)W_r(t),\qquad W_r(0)=I,
+\]
+and put $V_r=W_r(2\pi)$. These operators are unitary. The holonomy construction and its rotation/trace identities are as in the accompanying manuscript, with the orientation reversed.
+
+\begin{theorem}[Resonance]\label{p3-thm:res}
+Suppose $\lambda$ is a Dirichlet eigenvalue of $\Omega_\rho$, $0<\rho<1$, of multiplicity $m$. For each $\varepsilon\in(0,\pi)$ there is $\delta>0$ such that, whenever $\rho-\delta<r<\rho$, the operator $V_r$ has at least $m$ eigenvalues (counted with multiplicity) in $\{e^{i\theta}:0<\theta<\varepsilon\}$.
+\end{theorem}
+
+The proof separates a pole calculation for the Dirichlet-to-Neumann map from an index comparison. We use inner products linear in the first variable.
+
+\section{The boundary quadratic form}
+Pull back to the fixed disk by $z\mapsto F(rz)$, and write
+\[
+q_r(z)=\lambda r^2|F'(rz)|^2,\qquad L_r=-\Delta-q_r.
+\]
+Let $\Lambda_r$ be the outward Dirichlet-to-Neumann map of $L_r$ whenever its Dirichlet realization is invertible. On $S^1$ put $D=-i\partial_t$. The real quadratic form
+\[
+\mathfrak a_r(h)=\langle(\Lambda_r+D)h,h\rangle_{L^2(S^1)},\qquad h\in H^1(S^1),
+\]
+extends continuously to a Hermitian form on $H^{1/2}(S^1)$ and is
+semibounded with respect to the $L^2$ norm: $\Lambda_r-|D|$ is of order
+$-1$, hence bounded on $L^2$, while $|D|+D$ is nonnegative. We use negative
+index in the sense of the largest dimension of a negative-definite
+subspace of $H^{1/2}$. No closed-form realization on that domain is
+asserted: $|D|+D$ vanishes on all nonpositive Fourier modes, so its form
+norm does not control the full $H^{1/2}$ norm. Here the boundary measure is $dt$, and $\Lambda_r$ is the normal derivative on the \emph{unit} circle, so no additional conformal Jacobian appears.
+
+For a Helmholtz solution $u$ on $\Omega_r$, set $w(z)=u(F(rz))$ and $h=w|_{S^1}$. Green's formula gives
+\begin{equation}\label{p3-eq:green}
+Q_r(u):=\int_{\Omega_r}(4|\partial u|^2-\lambda|u|^2)\,dA
+=\mathfrak a_r(h).
+\end{equation}
+Indeed, in disk coordinates $4|\partial w|^2=|\nabla w|^2-2\im(\partial_xw\,\overline{\partial_yw})$, and the latter term integrates to the tangential boundary contribution $\langle Dh,h\rangle$. Equivalently, integration by parts gives $Q_r(u)=\int_{S^1}\overline h(\partial_\nu w-i\partial_tw)\,dt$.
+
+\section{The negative Dirichlet-to-Neumann pole}
+\begin{lemma}\label{p3-lem:pole}
+Suppose $E=\ker L_\rho^D$ has dimension $m$, and let $\mathcal N=\{\partial_\nu\phi|_{S^1}:\phi\in E\}$. Then $\dim\mathcal N=m$. For $r<\rho$ sufficiently close to $\rho$ the Dirichlet-to-Neumann map exists and, on each fixed finite-dimensional subspace of smooth boundary data,
+\begin{equation}\label{p3-eq:pole}
+\Lambda_r=-\frac{\rho}{\rho-r}\Pi_{\mathcal N}+O(1),
+\end{equation}
+where $\Pi_{\mathcal N}$ is the $L^2(S^1)$ orthogonal projection. In particular, for every fixed $c>0$,
+\[
+\ind(\Lambda_r+D+cI)\ge m
+\]
+for $r<\rho$ sufficiently close to $\rho$.
+\end{lemma}
+\begin{proof}
+Cauchy uniqueness makes $\phi\mapsto\partial_\nu\phi$ injective on $E$. Let $q'_\rho=\partial_rq_r|_{r=\rho}$. Differentiating $q_r$ gives $q'_\rho=\rho^{-1}\operatorname{div}(zq_\rho)$. The Pohozaev identity on the unit disk, polarized on $E$, yields
+\begin{equation}\label{p3-eq:cross}
+\int_\D q'_\rho\phi\overline\psi\,dA
+=\frac1\rho\int_{S^1}\partial_\nu\phi\,\overline{\partial_\nu\psi}\,dt.
+\end{equation}
+Thus the form on the left is positive definite on $E$. Since $L_r^D=L_\rho^D+(\rho-r)q'_\rho+O((r-\rho)^2)$, analytic perturbation theory gives a first-order inverse pole on $E$, with coefficient the inverse of the form in \eqref{p3-eq:cross}. To calculate its contribution to $\Lambda_r$, extend boundary data $h$ smoothly to $Hh$ in $\D$ and use
+\[
+w_r=Hh-(L_r^D)^{-1}L_rHh.
+\]
+Green's identity identifies the component of $L_\rho Hh$ in $E$ with the boundary pairing of $h$ and $\partial_\nu\phi$ (with the sign dictated by $L=-\Delta-q$). Substituting the inverse pole and taking outward normal traces yields the negative residue $-\rho\Pi_{\mathcal N}$ in \eqref{p3-eq:pole}. The regular part is bounded between $H^{1/2}$ and $H^{-1/2}$ after subtraction of the pole, by the analytic Poisson-operator construction. Restricting to the fixed smooth space $\mathcal N$ gives
+\[
+\langle(\Lambda_r+D+cI)h,h\rangle
+=-\frac\rho{\rho-r}\|h\|^2+O(1)\|h\|^2,
+\quad h\in\mathcal N,
+\]
+uniformly there. This proves the index bound.
+\end{proof}
+
+\section{Comparison with the holonomy}
+For $\varepsilon\in(0,\pi)$ define
+\[
+T_{\varepsilon,r}=\cot(\varepsilon/2)(V_r-I)^*(V_r-I)-2\im V_r,
+\qquad \im V_r=\frac{V_r-V_r^*}{2i}.
+\]
+Functional calculus gives
+\begin{equation}\label{p3-eq:arc}
+\ind(T_{\varepsilon,r})=\operatorname{rank}\mathbf1_{\{e^{i\theta}:0<\theta<\varepsilon\}}(V_r),
+\end{equation}
+since, on $e^{i\theta}$, the scalar value is
+\[
+\cot(\varepsilon/2)|e^{i\theta}-1|^2-2\sin\theta
+=\frac{4\sin(\theta/2)\sin((\theta-\varepsilon)/2)}{\sin(\varepsilon/2)}.
+\]
+
+\begin{lemma}[Index comparison]\label{p3-lem:compare}
+Fix a compact interval $I\Subset(0,1)$ and $\varepsilon\in(0,\pi)$. There is $c=c(I,\varepsilon,\lambda,F)>0$ such that, for $r\in I$ at which $L_r^D$ is invertible,
+\begin{equation}\label{p3-eq:index}
+\ind(T_{\varepsilon,r})\ge\ind(\Lambda_r+D+cI).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $u$ be a Herglotz wave, $v$ its positive-order jet at $F(r)$, and $h(t)=u(F(re^{it}))$. The counterclockwise energy identity, obtained by reversing the orientation in the manuscript's energy lemma, is
+\[
+\|(V_r-I)v\|\le\frac k2\int_{\partial\Omega_r}|u|\,ds,
+\qquad
+\bigl|Q_r(u)+2\im\langle V_rv,v\rangle\bigr|
+\le\frac\lambda2\left(\int_{\partial\Omega_r}|u|\,ds\right)^2.
+\]
+Together with \eqref{p3-eq:green}, this gives
+\begin{equation}\label{p3-eq:form}
+\langle T_{\varepsilon,r}v,v\rangle
+\le\mathfrak a_r(h)+\frac\lambda4\bigl(2+\cot(\varepsilon/2)\bigr)
+\left(\int_{\partial\Omega_r}|u|\,ds\right)^2
+\le\langle(\Lambda_r+D+cI)h,h\rangle,
+\end{equation}
+where the last inequality follows from
+\[
+\left(\int_{\partial\Omega_r}|u|\,ds\right)^2
+\le \left(\sup_{r\in I,t}|\partial_t\gamma_r(t)|\right)^2(2\pi)\|h\|_{L^2(S^1)}^2.
+\]
+We recall why Herglotz boundary traces are dense in $H^{1/2}(S^1)$ when $L_r^D$ is invertible. Their annihilator in $H^{-1/2}$ gives a radiating Helmholtz single-layer potential with vanishing far field; Rellich's lemma makes the exterior field vanish. Continuity across the boundary gives zero Dirichlet data for the interior field; nonresonance makes that field vanish too, and the jump relation then forces the annihilating density to be zero. The standard mapping properties of the single-layer potential justify this duality in the stated Sobolev spaces.
+
+The negative index on the right of \eqref{p3-eq:index} is finite.
+Indeed $K=\Lambda_r-|D|$ is compact and self-adjoint on $L^2$ at each
+nonresonant radius. Choose a finite-rank self-adjoint $K_0$ with
+$\|K-K_0\|<c/2$. On $H^{1/2}\cap\ker K_0$ the form of
+$|D|+D+cI+K$ is at least $(c/2)\|h\|_{L^2}^2$, so every negative
+subspace has dimension at most $\operatorname{rank}K_0$. Choose any finite-dimensional negative subspace and approximate a basis in $H^{1/2}$ by Herglotz traces. Negativity persists on their span. Inequality \eqref{p3-eq:form} then shows that their jets span a negative subspace of $T_{\varepsilon,r}$ of the same dimension: a linear dependence among the jets would contradict strict negativity of the boundary form for the corresponding nonzero trace. Taking the maximal dimension proves \eqref{p3-eq:index}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p3-thm:res}]
+Fix $\varepsilon\in(0,\pi)$ and a compact interval $I$ containing $\rho$ in its interior. Choose $c$ as in Lemma~\ref{p3-lem:compare}. For $r<\rho$ sufficiently close to $\rho$, Lemma~\ref{p3-lem:pole} gives $\ind(\Lambda_r+D+cI)\ge m$. Lemma~\ref{p3-lem:compare} and \eqref{p3-eq:arc} then give the asserted arc multiplicity.
+\end{proof}
+
+\section{Consequence and scope}
+Theorem~\ref{p3-thm:res} supplies the resonance input to the existing holonomy rotation/counting proof. In particular, using the positive rotation operator $B_{r,\lambda}$ and its area trace identity,
+\[
+2\pi j\le\int_0^1\Tr B_{r,\lambda}\,dr
+=\frac\lambda2|\Omega|\qquad(\lambda>\lambda_j(\Omega)),
+\]
+and hence $|\Omega|\lambda_j(\Omega)\ge4\pi j$. The counting of distinct rotations, including crossings at the accumulation point $1$, is the same spectral-flow lemma as in the original holonomy proof and is not reproved here.
+
+This argument is an alternative proof of the \emph{resonance step}, not a proof avoiding Herglotz waves altogether: it uses density of their boundary traces. The Dirichlet-to-Neumann pole replaces the shrinking-collar energy estimates. The strict inequality additionally uses the Ky Fan refinement of the rotation estimate, as in the original proof.
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\hypertarget{holonomy-extensions-obstacle-certificates-and-geometric-exclusions}{%
+\section{Holonomy extensions, obstacle certificates, and geometric exclusions}\label{holonomy-extensions-obstacle-certificates-and-geometric-exclusions}}
+
+12 October 2026. Incorporation of the six supplied files from \texttt{to-fold-in}, with a bounded source review and a reassessment of their consequences for the existing project.
+
+\textbf{Planar Dirichlet Pólya remains open for arbitrary bounded open sets.} The supplied arguments add restricted all-spectrum results, an endpoint-exact obstacle formula and finite certificates, and sharpen several obstructions to extending the simply connected transport. They give no unrestricted coefficient improvement and no domain counterexample. Their analytic claims are recorded below with their hypotheses; this incorporation is not a full independent proof audit, certificate execution, or Lean verification.
+
+The main source is the consolidated manuscript, with its 27-page PDF. Its section titles and theorem labels are used below because its numbering is generated when compiled. The \href{2026-10-09-holes-boundary-transport.tex}{9 October holes investigation} remains the owner of its earlier analytic arguments, independent model-review receipts, numerical scripts, and saved diagnostics. This report does not replace those records or redate their checks.
+
+\hypertarget{1-source-disposition-and-conventions}{%
+\subsection{1. Source disposition and conventions}\label{1-source-disposition-and-conventions}}
+
+The preceding accounts use the following conventions.
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Incoming file\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Integration disposition\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_consolidated.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained here as the principal supplied extension manuscript, with this report routing its contributions and evidence limits.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_exact\_resonance.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained here as a companion exposition of the simply connected resonance argument. It does not replace the protected working proof.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{fredholm\_resonance.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained here with the narrowly identified form-domain and sign corrections recorded below.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{fredholm\_resonance.pdf}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Replaced by the PDF regenerated from the corrected retained source; the incoming PDF remains in the original files.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Removed from intake as an exact duplicate of the protected working source. Its SHA-256 is \texttt{3f3ccd44da1fcad3d483f61aff2404e4d752f2804338ddb870cfdc1dc20f7b82}; the protected source is retained untouched.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Supplementary observations\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Additional observations appear in Section 6 below.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The consolidated manuscript uses closed counts
+
+Its positive unitary generator is \(iU^*U'\geq0\), so phases move \textbf{clockwise}. \href{../simply-connected/2026-10-12-note-32-simply-connected-boundary-transport.tex}{Note 32} and the earlier annular report use the reversed/conjugate convention with counterclockwise phases. Both conventions are internally usable; formulas, argument branches, and products must be translated together. A completed turn includes its terminal crossing of \(1\), and excludes the initial identity. The determinant logarithm is a specified continuous lift, not a principal scalar logarithm.
+
+The consolidated non-strict simply connected proof is separate from its cited strict Tang--Wang input. The small-hole result over a smooth simply connected container needs the strict input and a one-sided Weyl remainder. The network and directional bracketing arguments do not use Tang--Wang. No formal-verification claim transfers from a cited theorem to these new arguments.
+
+\hypertarget{2-obstacle-index-and-eventually-exact-finite-matrices}{%
+\subsection{2. Obstacle index and eventually exact finite matrices}\label{2-obstacle-index-and-eventually-exact-finite-matrices}}
+
+The genuinely new finite-certificate formulation is in \texttt{obs-obstacle}, \texttt{obs-complete}, and \texttt{obs-one-eigenvalue} of the consolidated manuscript.
+
+Let \(D\) be a bounded connected Lipschitz domain, let \(\Omega\subset D\) be a nonempty bounded Lipschitz open set, and put \(H=D\setminus\overline\Omega\). Write \(J:L^2(H)\to L^2(D)\) for extension by zero. At \(E>0\) outside the Dirichlet spectrum of \(D\), set
+
+The supplied theorem is
+
+\[
+\boxed{N_\Omega(E)=m-n_-(C_H(E)).}
+\]
+
+This formula \textbf{includes \(E\in\sigma(L_\Omega)\)} with the closed convention. The endpoint proof matters: the positive-potential operators \(L_D+t\mathbf1_H\) approach \(L_\Omega\), and eigenfunctions at a limiting endpoint remain strictly below that energy for finite \(t\); otherwise they would yield an excluded \(D\)-eigenfunction. This is more precise than simply taking a limit of strict negative indices. The container can be a rectangle with explicitly known eigenpairs and need not be the filled hull.
+
+For a real orthonormal eigenbasis \((\lambda_j,\phi_j)\) of \(D\), \(p\geq\max\{1,m\}\), define
+
+\[
+\begin{aligned}
+t_p&=(\lambda_{p+1}-E)^{-1},\qquad
+G_p=\left(\int_H\phi_i\phi_j\right)_{i,j\leq p},\\
+B_p(E)&=t_pI+G_p^{1/2}\operatorname{diag}_{j\leq p}
+\left((\lambda_j-E)^{-1}-t_p\right)G_p^{1/2}.
+\end{aligned}
+\]
+
+Then
+
+\[
+N_\Omega(E)\leq m-n_-(B_p(E)),\qquad
+n_-(B_p(E))\uparrow n_-(C_H(E)),
+\]
+
+with equality of indices for all sufficiently large \(p\) at each fixed admissible energy. The source proves this using decreasing upper resolvent approximants \(T_p\) satisfying \(0\leq T_p-C_H(E)\leq t_pI\); the finite matrix has exactly the negative index of \(T_p\). Thus a successful strictly negative matrix subspace is a sufficient certificate. Eventual equality gives no a priori stopping index, and an observed plateau is not a stopping certificate.
+
+For fixed \(j\), strict Pólya at rank \(j\) is equivalent to the existence of admissible \(E>4\pi j/|\Omega|\) and finite \(p\) with \(n_-(B_p(E))\geq N_D(E)-j+1\). This is an in-principle completeness statement for \textbf{strict eigenvalue lower bounds}, not a proof that those bounds hold universally. Numerical matrix signs would still need rigorous enclosures; no such calculation or implementation accompanies this intake.
+
+The simpler matrix involving only the negative container modes is merely sufficient. As \(E\uparrow\lambda_{m+1}(D)\), its weight tends to the identity and its strict positive index eventually vanishes because \(G_H<I\). Retaining positive resolvent modes removes that specific loss.
+
+The exact remainder identity is
+
+Therefore the needed universal lower bound on the obstacle index is still equivalent to Pólya. Neither the identity nor finite-matrix recovery establishes that bound. A failed finite lower-index test is also not a counterexample: it provides no lower bound on the physical count.
+
+\hypertarget{3-restricted-all-spectrum-results-and-their-counterexample-implications}{%
+\subsection{3. Restricted all-spectrum results and their counterexample implications}\label{3-restricted-all-spectrum-results-and-their-counterexample-implications}}
+
+These are supplied analytic results with the following exact restrictions. They extend the earlier \href{2026-10-09-holes-boundary-transport.tex\#5-a-consequence-that-does-survive-arbitrary-holes}{finite-rank area-removal consequence}, but do not turn its area threshold into an all-rank area-only theorem.
+
+\hypertarget{remainder-transfer-and-small-holes}{%
+\subsubsection{Remainder transfer and small holes}\label{remainder-transfer-and-small-holes}}
+
+Let \(G\) be bounded open, let \(H_\ell\subset G\) be pairwise disjoint open sets, and let \(Z\subset G\) be relatively closed with \(\bigcup H_\ell\subset Z\), \(|Z|=\sum|H_\ell|\), and \(\Omega=G\setminus Z\ne\varnothing\). Finite or countable families are allowed. Dirichlet bracketing gives
+
+If the container has no spectrum below \(E_0\) and \(d_G(E)\geq c\sqrt E\) above it, while \(d_{H_\ell}(E)\leq b_\ell\sqrt E\), then \(d_\Omega(E)\geq(c-\sum b_\ell)\sqrt E\). The area identity excludes an unaccounted positive-area accumulation set; it permits additional zero-area removals, including positive-capacity sets. Zero-area removal itself preserves either strict or non-strict Pólya by domain monotonicity.
+
+For a smooth simply connected \(D\), the strict theorem plus the supplied one-sided Weyl estimate gives
+
+\[
+c_D=\inf_j\frac{|D|\lambda_j(D)/(4\pi)-j}{\sqrt{\lambda_j(D)}}>0.
+\]
+
+Thus \(\sum b_\ell\leq c_D\) suffices for all ranks, strictly if the budget is strict. For square holes of sides \(a_\ell\), one may take \(b_\ell=a_\ell/\sqrt2\). Fixed smooth hole shapes satisfy \(b_{\varepsilon H}=\varepsilon b_H\), so a finite collection can be scaled sufficiently small. \textbf{Smallness is in the summed spectral-remainder budget, not merely total removed area.} The source supplies no computed \(c_D\) or effective universal small-hole radius.
+
+\hypertarget{thin-rectangular-networks}{%
+\subsubsection{Thin rectangular networks}\label{thin-rectangular-networks}}
+
+The domain must admit a partition into \(M\) squares of side \(w\) and \(K\) strips of sizes \(\ell_e\times w\). Both long sides of every strip and at least one full side of every square must be physical boundary. With \(L=\sum\ell_e\),
+
+\[
+E_0=\pi^2/(4w^2),\qquad
+\beta=\frac{L-4w(K+4M)}{4\pi},
+\]
+
+the claimed count is \(N_G(E)=0\) below \(E_0\) and \(N_G(E)\leq |G|E/(4\pi)-\beta\sqrt E\) above it. In particular, \(\beta\geq0\) proves Pólya, strictly for \(\beta>0\).
+
+For a finite embedded rectilinear graph of maximum degree three, bends counted as vertices, total center-line length \(L_0\), and no unintended contacts, the sufficient strict width condition is \(w<L_0/(5K+16M)\). This allows any finite cycle rank and holes occupying most of the filled hull. It does not exclude arbitrary graph neighborhoods, degree-four junctions, or geometries outside the stated decomposition. Further perforation is allowed when its remainder budget is at most \(\beta\).
+
+\hypertarget{directional-decompositions-and-stretching}{%
+\subsubsection{Directional decompositions and stretching}\label{directional-decompositions-and-stretching}}
+
+For a finite rectangular partition with widths \(\ell_i\), heights \(h_i\), and \textbf{both horizontal sides of every rectangle on physical boundary}, define
+
+\[
+\eta=\min_{h\in\{h_i\}}
+\left[\sum_{h_i\geq h}(\ell_i-4h_i)
++\frac\pi h\sum_{h_i<h}\ell_i h_i\right].
+\]
+
+The supplied strict bound is \(N_\Omega(E)<|\Omega|E/(4\pi)-\eta\sqrt E/(4\pi)\) for \(E\geq\pi^2/\max_i h_i^2\), with no spectrum below. Thus \(\eta\geq0\) suffices for strict Pólya, including equality in the geometric criterion.
+
+Every bounded Lipschitz orthogonal polygon, with any finite number of holes or components, has such a vertical-slab decomposition. Its horizontal stretch by \(\tau\) satisfies the criterion for
+
+\[
+\tau\geq4\max_{h\in\{h_i\}}
+\frac{\sum_{h_i\geq h}h_i}
+{\sum_{h_i\geq h}\ell_i+(\pi/h)\sum_{h_i<h}\ell_i h_i}.
+\]
+
+This excludes only the stretched domains meeting the criterion; it does not prove Pólya for every unstretched orthogonal polygon. After area normalization the energy is \(\tau^{-1}\|u_x\|^2+\tau\|u_y\|^2\), which is not ordered as \(\tau\) varies. The finite rectangular statement must not be extended to point-contact, non-Lipschitz square unions without a separate argument. A positive remainder also admits the stated countable perforations.
+
+\hypertarget{4-relative-holonomy-cuts-and-the-annular-counterexample}{%
+\subsection{4. Relative holonomy, cuts, and the annular counterexample}\label{4-relative-holonomy-cuts-and-the-annular-counterexample}}
+
+The relative product for a smoothly foliated annulus has nonnegative trace-class generator and exact total clockwise phase \(E|\Omega|/2\). Unlike a direct sum of physical boundary holonomies, it has an upper spectral gap at \(1\) and a finite completed-turn count. A direct sum can have infinitely many phases approaching \(1\) from above despite having the correct signed-area determinant; this is not a finite correction per hole.
+
+For finitely many smooth holes, crosscuts producing a simply connected cut domain \(G\) give a boundary-walk holonomy \(W_\Sigma\) with
+
+\[
+N_G(E)\leq k_\Sigma(E)\leq |\Omega|E/(4\pi).
+\]
+
+This counts the \textbf{cut domain}, which has additional Dirichlet conditions. At energies outside the spectra of \(G\) and \(\Omega\), the exact quotient-trace decomposition gives
+
+\[
+N_\Omega(E)=N_G(E)+n_-(\mathcal T_\Sigma(E)).
+\]
+
+Consequently the missing inequality \(n_-(\mathcal T_\Sigma(E))\leq |\Omega|E/(4\pi)-N_G(E)\) is equivalent to Pólya at that energy. Keeping the unfinished phase produces an exact decomposition of this same remainder, not a new estimate.
+
+The \href{2026-10-09-holes-boundary-transport.tex\#f-annulus-result-md}{9 October annular report} already disproved completed-turn domination by a small-hole, order-two example and retained non-certified numerical diagnostics. The consolidated manuscript supplies a different fixed-cut proof and the broader family
+
+\[
+\rho=j_{m,s},\quad m\geq2,\qquad
+a^{2m}=o(\delta(a)),\quad\delta(a)=o(a^2),\qquad
+\Omega_a=\{a<|z|<\rho+\delta(a)\}.
+\]
+
+For sufficiently small \(a\), its physical count at energy one is \(q=N_{\rho\mathbb D}(1)\), all strictly below one, whereas the radial-cut holonomy has \(k\leq q-1\). The positive quadratic test uses a fixed spectral cut away from \(1\), avoiding invalid isolated-eigenspace perturbation at that essential accumulation point.
+
+At \(\rho=j_{2,1}\), \(\delta(a)=a^3\), the stronger exact conclusion is
+
+\[
+\boxed{N_{\Omega_a}(1)=5,\qquad N_{G_a}(1)=k(W)=4,
+\qquad n_-(\mathcal T_\Sigma(1))=1.}
+\]
+
+The physical mode cost is \(O(a^4)\), the outer enlargement is order \(a^3\), and the removed transport changes phase at order \(a^2\). The completed turns alone miss the transmission dimension; the unfinished phase is indispensable in the exact remainder identity. No explicit numerical threshold for sufficiently small \(a\) is supplied. This disproves domination for arbitrary cuts, including the radial cut, but not every conceivable comparison after optimization over cuts. It does not contradict Pólya for circular annuli.
+
+The source also proves \(|A_a|\lambda_5(A_a)<|\mathbb D|\lambda_5(\mathbb D)\) for a sufficiently small centered hole in the unit disk: the area loss is order \(a^2\), while the order-two doublet pays only \(O(a^4)\). Filling and rescaling therefore fails as a monotone reduction. A decrease of this normalized eigenvalue is not a Pólya violation.
+
+The older \href{2026-10-09-holes-boundary-transport.tex\#f-representation-result-md}{representation report} remains stronger than the consolidated radial Runge obstruction in an important respect: any locally exponentially bounded positive-energy holomorphic derivative ladder extends through the holes. Its scalar-weight obstruction, infinite primitive-moment tower, complete Herglotz-plus-multipole source family, and exact two-channel annular index remain relevant and are not superseded by the new exposition.
+
+\hypertarget{5-feedback-and-resonance-companions}{%
+\subsection{5. Feedback and resonance companions}\label{5-feedback-and-resonance-companions}}
+
+For finite-dimensional unitary blocks with \(I-D\) invertible, the feedback operator \(F=A+B(I-D)^{-1}C\) has generator \(iF^*F'=L^*(iU^*U')L\). Positivity survives, but \(L\) need not be contractive: local phase velocity can grow without a uniform trace bound.
+
+The supplied normalized theorem has additional essential hypotheses: \(U\in C^2\), \(U(0)=I\), \(iU^*U'>0\), a fixed finite-dimensional splitting, and \(I-D(t)\) invertible for every \(t>0\). Under them,
+
+\[
+0\leq\Theta_F(t)=\Theta_U(t)-r\pi
++2\operatorname{Im}\operatorname{Tr}\log(I-D(t))
+\leq\Theta_U(t).
+\]
+
+The matched kernels and crossing forms are isomorphic, so regular feedback also preserves the completed-turn count: \(k(F)=k(U)\). It cannot add the missing turn to that same ambient count. The local amplification example does not refute this normalized integrated-phase theorem.
+
+If \(U-I\) is trace class and the internal space is infinite dimensional, then \(I-D\) is compact and cannot have a bounded inverse. Hence the regular theorem does not directly apply to the physical cut trace space. A different or singular realization would need its own inverse domains, multiplicity statement, and phase control under limits. None is supplied.
+
+The exact-resonance companion supplies a Green-identity route to the finite-dimensional resonance crossing in the simply connected proof. Its mathematical body is unchanged; an incorporation note distinguishes the checked identity/crossing from the global counting and strictness arguments, which were not independently reaudited. The Fredholm companion develops a boundary-form alternative. These are complementary expositions, not new unrestricted results. The bounded review identified two narrow Fredholm corrections: its Hermitian form is continuous on \(H^{1/2}\), but the degeneracy of the principal part \(|D|+D\) prevents the asserted closed-form-domain conclusion; negative index is instead defined by finite-dimensional negative test spaces. The corrected source explicitly approximates the compact remainder \(K=\Lambda-|D|\) by a finite-rank operator to justify finite negative index in the displayed estimate. Also, the gradient expansion is \(4|\partial w|^2=|\nabla w|^2-2\operatorname{Im}(w_x\overline{w_y})\). The existing boundary identity and pole sign are consistent with this corrected expansion. These corrections do not change the protected proof.
+
+\hypertarget{6-supplementary-observations-and-corrections}{%
+\subsection{6. Supplementary observations and corrections}\label{6-supplementary-observations-and-corrections}}
+
+The following observations supplement the ODE, orientation, trace, Ky Fan, approximate spectral, Runge, keyhole and annular calculations above. Their scope is limited to the stated calculations and obstructions.
+
+\hypertarget{cauchy-data-the-crossing-form-and-the-essential-point}{%
+\subsubsection{Cauchy data, the crossing form, and the essential point}\label{cauchy-data-the-crossing-form-and-the-essential-point}}
+
+For the conformally pulled-back potential \(q_r(z)=Er^2|F'(rz)|^2\) on the unit disk, \(\partial_rq_r=r^{-1}\operatorname{div}(zq_r)\). At \(r=\rho\), polarized Pohozaev for Dirichlet solutions of \((-\Delta-q_\rho)w=0\) gives
+
+\[
+\int_{\mathbb D}(\partial_rq_\rho)w\overline v
+=\frac1\rho\int_{S^1}\partial_\nu w\,
+\overline{\partial_\nu v}.
+\]
+
+Unique continuation makes this crossing form positive definite. With outward normal \(\nu\) and counterclockwise tangent \(\tau\), the boundary expression \(\int_{\partial\Omega}\overline u(\partial_\nu u-i\partial_\tau u)\) has principal symbol \(|\xi|+\xi\). One frequency sector therefore has zero principal part; this structure supplies no all-domain estimate on its own.
+
+The attempted standard Maslov comparison of \(\operatorname{graph}(V_r)\) with \(\operatorname{graph}(I)\) is not a Fredholm-pair construction: \(V_r-I\) is compact on an infinite-dimensional space. Replacing \(I\) by \(e^{i\varepsilon}I\), with \(\varepsilon\notin2\pi\mathbb Z\), makes their difference Fredholm, but does not itself connect these shifted crossings to physical Cauchy data. The exact-resonance companion supplies an index bridge under its simply connected/density hypotheses. No extension across holes follows. This obstruction concerns a characteristic determinant of \(I-V_r\) at its essential point; it does not invalidate the Fredholm determinant \(\det V_r\) used by the consolidated manuscript.
+
+\hypertarget{no-bounded-map-from-natural-cauchy-data-to-the-positive-jet}{%
+\subsubsection{No bounded map from natural Cauchy data to the positive jet}\label{no-bounded-map-from-natural-cauchy-data-to-the-positive-jet}}
+
+Fix \(k,R>0\), write a unit direction as \(\omega=e^{i\theta}\), and normalize \(d\sigma\) to have mass one. The Herglotz waves
+
+\[
+u_N(z)=\int_{S^1}\omega^N e^{ikz\cdot\omega}\,d\sigma
+=i^NJ_N(k|z|)e^{iN\arg z}
+\]
+
+have Dirichlet and outward-normal traces on \(|z|=R\) tending to zero in \(H^{1/2}\oplus H^{-1/2}\). The fixed-argument estimate \(J_N(kR)\sim(kR/2)^N/N!\) absorbs every polynomial factor from these norms and the normal derivative. At basepoint \(R\), however, the normalized positive jet is the positive Fourier projection of \(\omega^Ne^{ikR\operatorname{Re}\omega}\), whose \(\ell^2\) norm tends to one by Parseval. Thus no bounded map from these natural Cauchy-data norms recovers that jet, even on Herglotz waves. This rules out a naive bounded symplectic identification; unbounded or rigged constructions require newly specified domains and remain separate possibilities.
+
+\hypertarget{reciprocal-starting-values-do-not-pay-a-completed-turn}{%
+\subsubsection{Reciprocal starting values do not pay a completed turn}\label{reciprocal-starting-values-do-not-pay-a-completed-turn}}
+
+For small \(\delta>0\) and \(0\leq t\leq1\), set
+
+\[
+\begin{aligned}
+U_+(t)&=\operatorname{diag}(e^{i\delta(1-t)},e^{-i\delta(1+t)}),\\
+U_-(t)&=\operatorname{diag}(e^{-i\delta(1+t)},e^{i\delta(1-t)}).
+\end{aligned}
+\]
+
+Then \(U_-(0)=U_+(0)^*\), both clockwise generators are \(\delta I>0\), and both operators have a fixed vector at \(t=1\), although their combined integrated trace is \(4\delta\). This is an abstract counterexample to a phase-budget inference, not a planar-domain example or a contradiction to the identity-normalized feedback theorem.
+
+On an actual circular annulus, Dirichlet bracketing gives \(N_{<,A_{a,b}}(E)\leq N_{<,D_b}(E)-N_{<,D_a}(E)\). The disk-count difference has no annular area bound: take \(a<j_{0,1}/\sqrt E<b\) with both radii tending to the same threshold. The difference is one while \(E(b^2-a^2)/4\to0\). This says that subtracting separate disk counts is too weak; it does not assert that the thin annulus has an eigenvalue below \(E\). The actual relative-holonomy undercount in Section 4 is the stronger obstruction.
+
+\hypertarget{a-relative-bessel-phase-that-retains-both-radial-channels}{%
+\subsubsection{A relative Bessel phase that retains both radial channels}\label{a-relative-bessel-phase-that-retains-both-radial-channels}}
+
+For angular order \(n\geq0\), a circular annular solution is \(AJ_n(kr)+BY_n(kr)\), and its Dirichlet resonance condition is
+
+\[
+J_n(ka)Y_n(kb)-Y_n(ka)J_n(kb)=0.
+\]
+
+For a continuous lift \(\theta_n(t)=\arg(J_n(t)+iY_n(t))\), the Wronskian gives
+
+\[
+\theta_n'(t)=\frac{2}{\pi t(J_n(t)^2+Y_n(t)^2)}>0.
+\]
+
+Resonance is equivalent to \(\theta_n(kb)-\theta_n(ka)\) being a positive integer multiple of \(\pi\), with angular multiplicity one for \(n=0\) and two otherwise. This matches the two boundary data in the same mode and gives a valid diagnostic. The earlier representation report already retains the two-channel determinant and a proved finite angular cutoff. Neither calculation supplies a trace-class operator realization with the rank-one area budget.
+
+\hypertarget{incorrect-or-superseded-claims}{%
+\subsubsection{Incorrect or superseded claims}\label{incorrect-or-superseded-claims}}
+
+An individual real-direction plane wave has a positive jet of constant coordinate modulus, hence is not in \(\ell^2\). The usable statement concerns Herglotz waves with \(L^2\) direction amplitude. Entire Helmholtz analyticity alone is also insufficient: for \(a>0\), \(u(x,y)=\exp(ik\cosh(a)x-k\sinh(a)y)\) has normalized holomorphic derivatives \(u_n=e^{an}u\). The finalized Fourier--Bessel/Herglotz approximation is the retained replacement for those claims.
+
+A diagonal positive reweighting preserves the unchanged unitary shift rows only when neighboring weights agree. The 9 October representation report supplies the stronger bounded-raising and hole-extension obstruction. The initial topological objection was retracted: the proposed loops approach a common noncontractible core with opposite orientations, so a product can start at identity. This does not identify their individual fixed vectors at different basepoints. Nor does positivity of separate loop eigenangle motion prove positivity of a product of unrebased moving-basepoint holonomies. The properly rebased relative product is the retained construction.
+
+Finally, cut forcing is a zeroth-order defect, not merely noncommutativity. The consolidated exact defect and annular undercount supersede speculative claims that keyholes or loop composition close the physical resonance argument. The analysis's approximate spectral scalar inequality is the same shifted-cut test used in the later companion, not an independent proof mechanism.
+
+\hypertarget{7-research-decisions-and-one-next-test}{%
+\subsection{7. Research decisions and one next test}\label{7-research-decisions-and-one-next-test}}
+
+The remaining domain class is still arbitrary smooth bounded connected planar domains of finite connectivity, with no uniform restriction on hole number, size, separation, or shape. Smooth exhaustion and count additivity reduce the full non-strict target to that class. Strictness need not survive the exhaustion limit. Simply connected searches and circular annuli remain excluded by their existing theorems; the new geometric criteria exclude their own additional restricted families.
+
+For counterexample work, retain genuine holes outside the applicable remainder and bracketing criteria, and retain complete occupation, mass, cross terms, and area costs. A shape failing a sufficient criterion is not evidence of a counterexample. Nor do unfavorable Ritz data exclude a continuum domain. The filling example shows that perforation can lower a normalized eigenvalue, but gives no margin crossing. The established reconstructed periodic one-hole candidate is not excluded merely by calling it a thin network or a small-hole geometry: the exact decomposition or remainder budget must first be checked.
+
+For proof work, the obstacle formula offers a concrete certificate tool; the coupled transmission estimate and the older full Dirichlet--Neumann phase budget remain unproved. The exact full phase identities and square-frame interaction obstructions in the 9 October report must be retained. A new transport must change the representation or count responsible for the annular failure, and regular finite-dimensional feedback alone cannot make that correction.
+
+\textbf{Next bounded test:} choose one explicit rational orthogonal domain with a positive-area hole and a rectangular container, fix one rank and a nonresonant energy above its Pólya threshold, and build the complete \(B_p(E)\) matrices from the container eigenpairs and exact or rigorously enclosed hole integrals. Certify enough negative directions to obtain \(N_\Omega(E)\leq j-1\), checking multiplicities and the tail constant \(t_p\). Compare the resulting certificate cost with the geometric criterion when that criterion is available. Report a failed cutoff only as inconclusive; do not stop because several indices agree. This test would establish whether the complete obstacle scheme yields usable certificates without claiming a universal area bound. No such experiment was run during incorporation.
+
+For each fixed smooth domain, the supplied one-sided Weyl estimate gives eventual strict Pólya. Without a rigorously effective threshold it does not reduce that domain to a numerically specified finite verification task. Even with such a threshold, finite matrix completeness only certifies strict low-energy inequalities that actually hold.
+
+\hypertarget{verification-boundary}{%
+\subsection{Verification boundary}\label{verification-boundary}}
+
+The consolidated source was read completely. Bounded checks covered the positive-potential endpoint argument, order and index of the finite resolvent approximants, the bracketing signs and geometric restrictions, the small-hole scale separation and fixed-cut argument, and the normalized feedback determinant and kernel identities. No additional mathematical gap was identified in those checks. This is not a full independent audit of every analytic, topological, or cited input.
+
+The resonance reviewer extracted the incoming Fredholm PDF's three pages and compared them with its source; it contained the same argument and the two corrected errors, with no separate mathematical material. Both corrected/annotated resonance companions compiled in two passes: the exact-resonance PDF has six pages and the Fredholm PDF three. There were no unresolved references or citations, missing glyphs, or box warnings. A harmless inherited AMS abstract-order warning and an expected shell-escape warning were distinguished from errors. Temporary build files were removed. This verifies compilation and source/PDF correspondence, not global proof validity.
+
+The consolidated manuscript compiled in three passes to 27 pages; Note 32 compiled in two final passes to ten pages after its successor guidance and links were updated. Both final logs had no errors, unresolved references/citations, missing glyphs or box warnings. Reversing the consolidated incorporation note and optional spacing substitution recovers its original source byte for byte; removing the exact-resonance incorporation note likewise recovers its original source. The \href{../overview/literature.tex\#targeted-extension-inputs--12-october-2026}{targeted literature check} inspected the stated one-sided Weyl input, without a full external proof audit.
+
+The existing 9 October results, exact phase supplements, and audit receipts keep their original evidence scope. The annular diagnostic scripts, continuum coefficient certificates, and Lean libraries were not rerun. No new numerical evidence is supplied. Final file/link checks and protected-folder fingerprint comparisons passed; all 12 existing manifests passed (453 entries). The incorporation history records these structural checks separately from mathematical review.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate the supplied ideas outside \texttt{simply-connected-proof/}, reconcile them with the existing holes investigation, and update proof and counterexample decisions without treating equivalent index bounds as proved estimates.
+\item
+  Status: supplied analytic restricted results and exact identities; several proposed implications refuted; full all-domain Pólya, the coupled transmission bound, and the sharp obstacle-index bound remain \textbf{open}. No new unrestricted coefficient or domain counterexample.
+\item
+  Hypotheses, conventions, and domain or data regime: closed counts in the consolidated source; clockwise phases and a lifted determinant; Lipschitz container/obstacle hypotheses; smooth finite-connectivity holonomy constructions; quantitative rectangular geometries; finite-dimensional strictly positive regular feedback. Endpoint and nonresonance restrictions are stated above.
+\item
+  Inputs read and canonical dependencies: the complete consolidated manuscript; relevant complete 9 October annular and representation arguments and gluing passages; Note 32's Dirichlet and annular mechanisms; the additional resonance calculations in the separately assigned bounded reviews; current project README and strategy. The retained sources own the detailed proofs.
+\item
+  Established result or first unresolved implication: finite matrices recover the exact obstacle negative index at each fixed admissible energy; proving its area lower bound remains equivalent to Pólya. Positive relative holonomy controls the cut-domain count, while physical transmission still requires an independent estimate.
+\item
+  Attempts ruled out, with the precise obstruction: unchanged relative completed-turn domination, area-normalized hole filling, direct-sum finite turn correction, local feedback trace monotonicity, and using regular finite-dimensional feedback to add missing turns. Bounded derivative repairs remain obstructed by the prior hole-extension theorem.
+\item
+  Files created or changed: this report and the retained extension/resonance sources and PDFs listed in the disposition table; shared project routing and strategy records are updated by the integrator. The protected folder is unchanged.
+\item
+  Numerical evidence and unavailable material: no new computations; earlier annular floating diagnostics remain at their existing owner, with arithmetic and quadrature uncertified. No executable obstacle-certificate implementation, effective all-energy cutoff, or explicit asymptotic small-hole threshold was supplied.
+\item
+  Checks actually completed and their limits: complete consolidated-source reading and bounded mathematical checks listed above; companion corrections are narrow, not a global reaudit. Compilation, source identity, protected-folder invariance, and local links are separate final incorporation checks.
+\item
+  Next decisive calculation or lemma: rigorously execute one finite obstacle-index certificate for a specified perforated domain and rank, or prove a genuinely independent bound on its interacting transmission form. A plateau or an equivalent reformulation alone is not progress on the universal conjecture.
+\end{itemize}
+
+\end{document}

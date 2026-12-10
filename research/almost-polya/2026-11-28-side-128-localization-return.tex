@@ -1,0 +1,797 @@
+% Created: 2026-11-28
+% Edited: none
+% Supplied return: 2026-11-28-localization-conjecture-attempts.tex
+% Original SHA-256: 1f2d763215f36938d52f2fb795a26bee75dba2dbbda07bf2d4f5abb43da31765
+% Assignment: 2026-11-28-side-128-four-hole-polya-handoff.tex, Conjecture 1 (legacy export, no ID).
+% Standalone continuation of 2026-11-28-side-128-four-hole-polya-handoff.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{\bigl[#1\bigr]_+}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\setlength{\emergencystretch}{2em}
+\title{On localization of the planar Dirichlet counting excess\\
+\large Exact trace balances and obstructions to separate interface estimates}
+\author{}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We record attempts to prove the first conjecture in the side-$128$
+localization program for the planar one-percent P\'olya bound. We
+establish a fixed-parameter obstruction to raw counting-function
+localization, a weaker two-energy IMS inequality, and a reduction to
+smooth connected domains. A decomposition of the reciprocal Dirichlet
+Laplacian using the Cauchy--Riemann operator yields an exact conservation
+law for the area trace under cutting. A finite-dimensional example
+shows that the trace balance alone is insufficient, while explicit
+piecewise-harmonic functions rule out a separate estimate of the
+interface contribution at the required constant. The conjecture itself
+remains open.
+\end{abstract}
+
+\paragraph{Integration and evidence.}
+This is the supplied return on Conjecture~1 of the side-$128$ handoff.
+The supplied arguments are preserved below. The rank count and the
+numerical constants in the large-square and harmonic-interface
+obstructions were recomputed during intake. The two-energy form
+comparison agrees with the previously recorded IMS argument with a
+separate collar energy. The smooth exhaustion argument retains the
+inclusive threshold by dilation. The area-trace identities use the
+planar trace formula in \cite[Proposition~2]{speciel}, an input already
+checked in earlier source review. The new analytic arguments have
+received a bounded intake reading. An independent full proof audit
+has not been performed. The annular trace obstruction already occurs
+in the project's boundary-transport route. It concerns a proposed
+extension to holes.
+
+\section{The localization problem}
+
+For a bounded open set $D\subset\R^2$, let $H_D$ be the Friedrichs
+Dirichlet Laplacian, with form domain $H_0^1(D)$, and let $N_D(E)$
+count its eigenvalues at or below $E$, with multiplicity. Set
+$N_\varnothing(E)=0$ and $x_+=\max(x,0)$. All counts below use this
+inclusive convention. We fix
+\[
+ L=128,\qquad e=1.001,\qquad \eta=\frac{96}{L^2}=0.005859375.
+\]
+Let $\mathcal Q(\tau)$ be the tiling by open axis-aligned squares of
+side $L$, translated by a uniform $\tau\in[0,L)^2$. Tile intersections
+have ordinary Dirichlet conditions, including on the artificial cuts.
+
+\begin{conjecture}[Localization at side 128]\label{c:localize}
+For every bounded open $D\subset\R^2$,
+\begin{equation}\label{eq:localize}
+ \pos{4\pi N_D(1)-e|D|}
+ \le \E_\tau\sum_{Q\in\mathcal Q(\tau)}
+       \pos{4\pi N_{D\cap Q}(e)-e|D\cap Q|}+\eta|D|.
+\end{equation}
+\end{conjecture}
+
+This is Conjecture 1 of the original handoff \cite{handoff}. The
+\href{2026-11-28-four-hole-trace-return.tex}{angular trace conjecture}
+would bound $4\pi N_V(1.002)/(1.002|V|)$ by $1.001$ on its four-disk
+family. The
+\href{2026-11-28-four-hole-geometry-return.tex}{replacement conjecture}
+would then give $4\pi N_U(e)\le1.003e|U|$ for each open subset $U$ of a
+side-$128$ square. With that local estimate, the tile excesses in
+\eqref{eq:localize} sum to at most $0.003e|D|$, by additivity of area
+away from the tile boundaries. Hence the three conjectures together
+would give
+\[
+ 4\pi N_D(1)\le (1.001\cdot1.003+\eta)|D|
+ =1.009862375|D|<\frac{100}{99}|D|.
+\]
+Dilation would then yield $|D|\lambda_k(D)\ge 0.99(4\pi k)$ for
+all bounded open planar sets and all $k\ge1$.
+
+Since the right-hand side of \eqref{eq:localize} is nonnegative,
+the positive part on the left may be omitted without changing the
+assertion. Using $x_+=x+(-x)_+$ and the additivity of area, we obtain
+the equivalent formulation
+\begin{equation}\label{eq:deficit}
+\begin{aligned}
+ 4\pi\left(N_D(1)-\E_\tau\sum_Q N_{D\cap Q}(e)\right)
+ &\le \E_\tau\sum_Q\pos{e|D\cap Q|-4\pi N_{D\cap Q}(e)}\\
+ &\quad+\eta|D|.
+\end{aligned}
+\end{equation}
+Thus the raw loss of count must be paid for by the local negative
+excesses, up to the stated remainder. Equivalently,
+\begin{equation}\label{eq:max}
+ N_D(1)\le \E_\tau\sum_Q
+ \max\left\{N_{D\cap Q}(e),\frac{e|D\cap Q|}{4\pi}\right\}
+ +\frac{\eta|D|}{4\pi}.
+\end{equation}
+In particular the global bound $4\pi N_D(1)\le(e+\eta)|D|$ would
+suffice, although it would be stronger than what the conjecture alone
+asserts.
+
+\section{Obstruction to localization of the raw count}
+
+The stronger inequality
+\begin{equation}\label{eq:raw}
+ 4\pi N_D(1)\le4\pi\E_\tau\sum_Q N_{D\cap Q}(e)+\eta|D|
+\end{equation}
+is false even with the prescribed positive energy shift.
+
+Indeed, take $D_T=(0,T)^2$. Weyl's law (or the elementary square
+lattice count) gives
+\[
+ \lim_{T\to\infty}\frac{4\pi N_{D_T}(1)}{T^2}=1.
+\]
+Uniformly in the translation, there are $T^2/L^2+O(T/L+1)$ full
+squares and $O(T/L+1)$ remaining nonempty intersections. All their
+counts are bounded by that of a full square. Consequently
+\[
+ \lim_{T\to\infty}\frac{4\pi}{T^2}\E_\tau
+ \sum_QN_{D_T\cap Q}(e)=\frac{4\pi N_{(0,L)^2}(e)}{L^2}.
+\]
+The square count is exactly
+\begin{align*}
+ N_{(0,128)^2}(1.001)
+ &=\#\{(a,b)\in\mathbb N_{\ge1}^2:a^2+b^2\le1661\}\\
+ &=\sum_{a=1}^{40}\left\lfloor\sqrt{1661-a^2}\right\rfloor
+ =1262,
+\end{align*}
+since $eL^2/\pi^2=1661.706319\ldots$. It follows that the
+normalized cutting loss converges to
+\[
+ 1-\frac{4\pi\cdot1262}{128^2}=0.0320581228\ldots,
+\]
+more than $5.47$ times the permitted error $\eta$. This contradicts
+\eqref{eq:raw}, but not \eqref{eq:localize}: squares satisfy P\'olya's
+inequality and have no positive excess.
+
+This calculation sharpens the original handoff's local rank bound
+from $1305$ to $1262$, by domain monotonicity. More importantly, it
+shows that the Weyl-deficit cancellation is indispensable at the
+fixed parameters, independently of the room-and-passage obstruction
+for a vanishing energy shift described in \cite{handoff}.
+
+\section{A two-energy IMS inequality}
+
+Rather than impose the small energy shift $e-1$ on the entire
+localization procedure, one can allow a larger auxiliary energy in
+a neighborhood of the grid lines. This gives an unconditional
+inequality of the same functional form as \eqref{eq:localize}.
+
+\begin{proposition}\label{p:ims}
+For $b>1$, set
+\[
+ w=\int_0^{\pi/2}\frac{dt}
+ {\sqrt{(e-1)\sin^2t+(b-1)\cos^2t}}.
+\]
+If $w<L/2$, then every bounded open $D\subset\R^2$ satisfies
+\begin{equation}\label{eq:ims}
+\begin{aligned}
+ \pos{4\pi N_D(1)-e|D|}
+ &\le\E_\tau\sum_Q\pos{4\pi N_{D\cap Q}(e)-e|D\cap Q|}\\
+ &\quad+2b\left(1-\left(1-\frac{2w}{L}\right)^2\right)|D|.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix a translation, let $d(x)$ be the distance to the grid lines, and
+put $G=\{x:d(x)<w\}$. Let $\theta$ solve
+\[
+ \theta'=\sqrt{(e-1)\sin^2\theta+(b-1)\cos^2\theta},\qquad
+ \theta(0)=0,
+\]
+on $[0,w]$ and extend it by $\pi/2$ beyond $w$. Set
+\[
+ \chi_Q=\mathbf1_Q\sin\theta(d),\qquad \psi=\cos\theta(d).
+\]
+These are Lipschitz functions and form a quadratic partition of unity:
+$\sum_Q\chi_Q^2+\psi^2=1$. Since $|\nabla d|\le1$ almost everywhere,
+\[
+ \sum_Q|\nabla\chi_Q|^2+|\nabla\psi|^2
+ \le(e-1)\sum_Q\chi_Q^2+(b-1)\psi^2.
+\]
+For $u\in H_0^1(D)$, the functions $\chi_Qu$ and $\psi u$ belong to
+$H_0^1(D\cap Q)$ and $H_0^1(D\cap G)$, respectively. For example,
+this follows by first approximating $u$ by compactly supported
+smooth functions in $D$ and then truncating the nonnegative
+Lipschitz multipliers away from zero.
+
+Write $q_E(v)=\int(|\nabla v|^2-E|v|^2)$, with the integral over the
+relevant domain. The IMS identity implies
+\[
+ \sum_Q q_e(\chi_Qu)+q_b(\psi u)\le q_1(u).
+\]
+The map $u\mapsto((\chi_Qu)_Q,\psi u)$ is an $L^2$ isometry into the
+direct sum. Applying min--max to the image of the occupied subspace
+of $H_D$ at energy one gives
+\begin{equation}\label{eq:ims-count}
+ N_D(1)\le\sum_QN_{D\cap Q}(e)+N_{D\cap G}(b).
+\end{equation}
+Subtracting $e|D|$ after multiplying by $4\pi$, taking positive parts,
+and averaging gives
+\[
+ \pos{4\pi N_D(1)-e|D|}
+ \le\E_\tau\sum_Q\pos{4\pi N_{D\cap Q}(e)-e|D\cap Q|}
+ +4\pi\E_\tau N_{D\cap G}(b).
+\]
+The Li--Yau inequality \cite{liyau} gives
+$4\pi N_{D\cap G}(b)\le2b|D\cap G|$. Finally, by translation
+invariance and Fubini,
+\[
+ \E_\tau |D\cap G|=\left(1-\left(1-\frac{2w}{L}\right)^2\right)|D|.
+\]
+This proves \eqref{eq:ims}.
+\end{proof}
+
+\paragraph{Numerical performance.}
+For $b=1.6$, numerical integration gives $w=5.92082868\ldots$ and
+\[
+ 2b\left(1-\left(1-\frac{2w}{L}\right)^2\right)
+ =0.56469520\ldots,
+\]
+about $96$ times the desired error. Optimization in $b$ cannot repair
+this discrepancy: for $b\ge e$, we have
+$w\ge\pi/(2\sqrt{b-1})$, and therefore, provided $w<L/2$,
+\begin{align*}
+ 2b\left(1-\left(1-\frac{2w}{L}\right)^2\right)
+ &\ge\frac{4bw}{L}\ge\frac{2\pi b}{L\sqrt{b-1}}
+ \ge\frac{4\pi}{L}.
+\end{align*}
+For $1<b<e$, the estimate $w\ge\pi/(2\sqrt{e-1})$ similarly gives a
+lower bound exceeding $4\pi/L$. At $L=128$, even $4\pi/L$ is
+$0.09817477\ldots$. This auxiliary-strip mechanism produces a
+first-order boundary error; the conjecture requires a second-order
+remainder. A bound on the strip count alone cannot realize the
+cancellation in \eqref{eq:deficit}.
+
+\section{Reduction to smooth connected domains}
+
+\begin{proposition}\label{p:smooth}
+Conjecture~\ref{c:localize} for all bounded open planar sets is
+ equivalent to the same conjecture for bounded connected domains
+with $C^\infty$ boundary.
+\end{proposition}
+
+\begin{proof}
+For a nonnegative functional $F$ vanishing on the empty set, unfolding
+ the average over grid translations gives
+\begin{equation}\label{eq:unfold}
+ \E_\tau\sum_Q F(D\cap Q)=\frac1{L^2}\int_{\R^2}
+ F(D\cap(x+(0,L)^2))\,dx,
+\end{equation}
+whenever the integrand is measurable. Here measurability of the area
+is immediate; the strict eigenvalue count is lower semicontinuous in
+the translation by compactly supported trial spaces, and the
+inclusive count is its right limit in energy.
+
+\paragraph{Smooth approximation.}
+Let $D_j\Subset D$ be an increasing smooth exhaustion of the nonempty
+set $D$. By min--max, $\lambda_k(D_j)\downarrow\lambda_k(D)$ for
+ each fixed $k$ (once the exhaustion is nonempty). Choose $a_j>1$ with
+$a_j\to1$ and $N_{a_jD_j}(1)\ge N_D(1)$, using the dilation law for
+ eigenvalues. This is necessary to retain any eigenvalues exactly at
+energy one. Then
+\begin{equation}\label{eq:smooth-left}
+ \liminf_j\pos{4\pi N_{a_jD_j}(1)-e|a_jD_j|}
+ \ge\pos{4\pi N_D(1)-e|D|}.
+\end{equation}
+In the right-hand side of \eqref{eq:unfold} for $a_jD_j$, change
+variables $x=a_jy$ and use dilation. The rescaled intersections are
+\[
+ U_j(y)=D_j\cap(y+(0,L/a_j)^2)\subset U(y)=D\cap(y+(0,L)^2).
+\]
+Their areas converge to $|U(y)|$ by dominated convergence. For fixed
+$y$, monotonicity and right continuity of the inclusive count give
+\[
+ \limsup_j N_{U_j(y)}(a_j^2e)\le N_{U(y)}(e).
+\]
+The transformed integrand is
+$\pos{4\pi N_{U_j(y)}(a_j^2e)-ea_j^2|U_j(y)|}$, with the prefactor
+$a_j^2/L^2$. Its count is uniformly bounded by the full side-$L$
+square count at $e$, and its support lies in a common bounded set.
+Reverse Fatou therefore yields
+\begin{equation}\label{eq:smooth-right}
+\begin{aligned}
+ &\limsup_j\E_\tau\sum_Q
+ \pos{4\pi N_{a_jD_j\cap Q}(e)-e|a_jD_j\cap Q|}\\
+ &\hspace{2em}\le\E_\tau\sum_Q\pos{4\pi N_{D\cap Q}(e)-e|D\cap Q|}.
+\end{aligned}
+\end{equation}
+Together with \eqref{eq:smooth-left} and $|a_jD_j|\to|D|$, this
+reduces the claim to smooth sets, possibly disconnected.
+
+\paragraph{Connectedness.}
+A bounded smooth set $D$ with compact smooth boundary has finitely
+many components. Join their closures by finitely many polygonal arcs
+$\Sigma$. Choose connected smooth domains $\Omega_j$ satisfying
+\[
+ D\subset\Omega_j\subset
+ \{x:\operatorname{dist}(x,\overline D\cup\Sigma)<1/j\}.
+\]
+Such domains can be obtained by smooth outer approximation of the
+connected compact set $\overline D\cup\Sigma$, taking the component
+containing that set. Since $\partial D$ and $\Sigma$ have area zero,
+$|\Omega_j|\to|D|$. Also $N_{\Omega_j}(1)\ge N_D(1)$.
+
+For each fixed open square $Q$, we claim that
+\begin{equation}\label{eq:connected-count}
+ N_{\Omega_j\cap Q}(e)\longrightarrow N_{D\cap Q}(e).
+\end{equation}
+Indeed, if the left-hand side is at least $k$ on a subsequence,
+choose $k$ orthonormal eigenfunctions on the intersections with
+eigenvalues at most $e$ and extend by zero to a fixed enclosing box.
+Passing to a subsequence, Rellich compactness yields $k$ orthonormal
+limits in $L^2$, with weak convergence in $H^1$. The limits vanish
+almost everywhere outside $\overline D\cap\overline Q$ (the arcs
+have measure zero). The zero-extension characterization of $H_0^1$
+for the smooth set $D$ and the Lipschitz square $Q$ places each limit
+in both spaces. The intersection identity
+\[
+ H_0^1(D)\cap H_0^1(Q)=H_0^1(D\cap Q)
+\]
+for zero-extended functions follows, for instance, from the
+quasi-everywhere zero characterization of $H_0^1$ by capacity; it does
+not require regularity of the intersection. For every linear
+combination of the $k$ limits, weak lower semicontinuity preserves the
+Rayleigh quotient bound $e$. Min--max gives $N_{D\cap Q}(e)\ge k$.
+The opposite inequality follows from inclusion, proving
+\eqref{eq:connected-count} with the inclusive convention.
+
+The intersection areas also converge for each $Q$. Dominated
+convergence in \eqref{eq:unfold}, with the same enclosing-square
+bound and bounded support, passes the right-hand side to the limit.
+The global count is bounded below by $N_D(1)$ throughout. Applying
+the conjecture to $\Omega_j$ and passing to the limit completes the
+proof.
+\end{proof}
+
+\section{An obstruction to the boundary holonomy approach}
+
+Tang and Wang \cite{tangwang} claim the strict Dirichlet P\'olya
+inequality on bounded simply connected planar domains. Their method
+relates Dirichlet resonances to eigenphase crossings of a unitary
+holonomy on $\ell^2$, with an exact area formula for the trace of its
+radial generator. An extension to arbitrary connectivity would imply
+a much stronger result than Conjecture~\ref{c:localize}. We do not
+independently verify the full proof here.
+
+There is a concrete obstruction to extending their argument verbatim:
+the density of Herglotz traces on the entire boundary, used in
+\cite[Section 4.2, Lemma 4.2]{tangwang}, fails on an annulus.
+Indeed, for $0<r_1<r_2$ and $k>0$, consider the Herglotz wave
+\[
+ u_a(x)=\int_{S^1} a(\omega)e^{ikx\cdot\omega}\,d\omega,
+ \qquad a\in L^2(S^1).
+\]
+The angular averages on the two circles satisfy
+\[
+ \frac1{2\pi}\int_0^{2\pi}u_a(r_j\cos\vartheta,r_j\sin\vartheta)
+ \,d\vartheta=J_0(kr_j)\int_{S^1}a(\omega)\,d\omega,
+ \qquad j=1,2.
+\]
+Thus their pair lies in the at most one-dimensional subspace
+$\operatorname{span}\{(J_0(kr_1),J_0(kr_2))\}\subsetneq\mathbb C^2$.
+The angular-averaging map from the joint boundary trace space onto
+$\mathbb C^2$ is continuous and surjective, so these Herglotz traces
+cannot be dense, even at nonresonant energies.
+
+Adding singular Helmholtz solutions with poles in the holes is a
+natural Runge approximation remedy. It does not, however, immediately
+preserve the $\ell^2$ property of the normalized derivative sequence
+on which the ODE and holonomy argument rely. No such extension is
+established here.
+
+\section{The area trace under cutting}\label{sec:area-trace}
+
+We now realize the Weyl allowance as the trace of a positive operator
+and identify its exact redistribution when the domain is cut.
+All spaces in this section are complex. Write
+$\mathcal H=H_0^1(D)$ with the energy inner product
+$\langle u,v\rangle_{\mathcal H}=\int_D\nabla u\cdot\overline{\nabla v}$,
+linear in the first argument. Identify $\R^2$ with $\mathbb C$ by
+$z=x+iy$. Let
+\[
+ T:\mathcal H\to L^2(D),\quad Tu=u,\qquad
+ U:\mathcal H\to L^2(D),\quad Uu=2\partial_{\bar z}u.
+\]
+The inclusion $T$ is compact, and integration by parts gives
+$\|Uu\|_{L^2}=\|u\|_{\mathcal H}$. Set
+\[
+ V=(U\mathcal H)^\perp=\{v\in L^2(D):\partial_zv=0\},\qquad
+ A=U^*T,\quad B=P_VT,\quad K=T^*T.
+\]
+The eigenvalues of $K$ are precisely the reciprocals of the Dirichlet
+eigenvalues. Orthogonal decomposition of $L^2(D)$ gives
+\begin{equation}\label{eq:K}
+ K=A^*A+B^*B.
+\end{equation}
+
+\subsection{The Weyl allowance}
+
+Let $M$ be multiplication by $z$ on $\mathcal H$. It intertwines
+under $U$ with multiplication by $z$ on the invariant subspace
+$U\mathcal H$ of $L^2(D)$. Normality of multiplication by $z$ on
+$L^2(D)$ gives
+\[
+ \langle[M^*,M]u,u\rangle_{\mathcal H}
+ =\|P_V(\bar z Uu)\|_{L^2}^2.
+\]
+The product rule $U(\bar z u)=\bar z Uu+2Tu$ implies
+$P_V(\bar z Uu)=-2Bu$, and hence
+\begin{equation}\label{eq:commutator}
+ [M^*,M]=4B^*B.
+\end{equation}
+The coordinate-multiplier trace formula \cite[Proposition 2]{speciel}
+states that $[M^*,M]$ is trace class and has trace $|D|/\pi$.
+Consequently
+\begin{equation}\label{eq:trace}
+ \boxed{\|B\|_{\HS}^2=\Tr(B^*B)=\frac{|D|}{4\pi}.}
+\end{equation}
+In particular, the Weyl allowance is an exact trace in the
+Cauchy--Riemann decomposition \eqref{eq:K}.
+
+\subsection{The conservation law}
+
+Fix a grid translation and decompose the energy space orthogonally:
+\[
+ \mathcal H=\mathcal H_0\oplus\mathcal H_1,\qquad
+ \mathcal H_0=\bigoplus_Q H_0^1(D\cap Q).
+\]
+All summands are extended by zero. The space $\mathcal H_1$ consists
+of functions in $\mathcal H$ that are weakly harmonic in every
+$D\cap Q$. Let $P_i$ denote the energy-orthogonal projections and write
+$A_{ij}=P_i A|_{\mathcal H_j}$ and $B_i=B|_{\mathcal H_i}$.
+The reciprocal cut Laplacian is the compression
+$K_0=P_0K|_{\mathcal H_0}$.
+
+The complement of the cut Cauchy--Riemann range in $L^2(D)$ is
+\[
+ V_{\rm cut}=(U\mathcal H_0)^\perp=V\oplus U\mathcal H_1.
+\]
+Since the grid lines have measure zero, this is also the direct sum
+of the antiholomorphic spaces of the individual tile intersections.
+Define $B_{\rm cut}=P_{V_{\rm cut}}T|_{\mathcal H_0}$. The preceding
+orthogonal decomposition gives
+\begin{equation}\label{eq:cut-defect}
+ \boxed{B_{\rm cut}^*B_{\rm cut}=B_0^*B_0+A_{10}^*A_{10}.}
+\end{equation}
+By applying \eqref{eq:trace} on each tile intersection and using
+additivity of area,
+\[
+ \|B_{\rm cut}\|_{\HS}^2=\frac{|D|}{4\pi}=\|B\|_{\HS}^2.
+\]
+Subtracting the common term $\|B_0\|_{\HS}^2$ yields
+\begin{equation}\label{eq:conservation}
+ \boxed{\|A_{10}\|_{\HS}^2=\|B_1\|_{\HS}^2.}
+\end{equation}
+This holds for each translation separately and requires no boundary
+regularity. The contribution to the global area trace carried by the
+piecewise-harmonic space is transferred exactly to the off-diagonal
+Cauchy--Riemann coupling when the domain is cut.
+
+\subsection{Additional operator identities}
+
+In any real energy-orthonormal basis of $\mathcal H$, the matrix of
+$A$ is skew-symmetric (transpose, not adjoint): this follows by
+integration by parts in $\langle Tu,Uv\rangle_{L^2}$ for real $u,v$.
+Also, $A$ is compact and quasinilpotent. Indeed,
+\[
+ A=-2H_D^{-1}\partial_z,
+\]
+where the inverse is understood between the form dual and the form
+domain. If $(I-tA)u=0$ for $t\in\mathbb C$, then
+$-\Delta u+2t\partial_zu=0$ weakly. Writing
+$u=e^{t\bar z/2}v$ reduces this to $-\Delta v=0$ with
+$v\in H_0^1(D)$, so $u=v=0$. Compactness then implies
+$\sigma(A)=\{0\}$.
+
+Let $\overline M$ denote multiplication by $\bar z$ on $\mathcal H$
+(not the entrywise conjugate of an arbitrary operator matrix).
+The product rule and projection onto $U\mathcal H$ give
+\[
+ \overline M=M^*+2A.
+\]
+The two coordinate multipliers commute, hence
+\begin{equation}\label{eq:AM}
+ [A,M]=-2B^*B.
+\end{equation}
+Both multipliers preserve $\mathcal H_0$. With
+$M_{ij}=P_iM|_{\mathcal H_j}$, the $(1,0)$ block of the preceding
+identity for $\overline M$ is $M_{01}^*=-2A_{10}$. In view of
+\eqref{eq:commutator} and \eqref{eq:conservation},
+\begin{equation}\label{eq:M-balance}
+ \|M_{01}\|_{\HS}^2=\Tr(P_1[M^*,M]P_1).
+\end{equation}
+
+\section{An algebraic obstruction}
+
+The identities \eqref{eq:K}, \eqref{eq:cut-defect}, and
+\eqref{eq:conservation}, even supplemented by skew-symmetry and
+quasinilpotence of $A$, do not imply the desired spectral index bound.
+To see this, consider on $\mathbb C^3$
+\[
+ A=\frac1{\sqrt2}\begin{pmatrix}0&1&i\\-1&0&0\\-i&0&0\end{pmatrix},
+ \qquad K=I_3,\qquad B=(I_3-A^*A)^{1/2}.
+\]
+Direct multiplication gives $A^\mathsf T=-A$, $A^3=0$, and
+\[
+ B^*B=\frac12\begin{pmatrix}0&0&0\\0&1&-i\\0&i&1\end{pmatrix},
+\]
+an orthogonal projection of rank one. Thus $K=A^*A+B^*B$ and
+$\|B\|_{\HS}^2=1$. Decompose
+$\mathcal H_0=\operatorname{span}(e_1)$ and
+$\mathcal H_1=\operatorname{span}(e_2,e_3)$, where $e_j$ are the
+standard basis vectors. Then $K_0=1$, $A_{00}=0$, $B_0=0$, and
+\[
+ \|A_{10}\|_{\HS}^2=\|B_1\|_{\HS}^2=1.
+\]
+In particular, defining $B_{\rm cut}^*B_{\rm cut}=A_{10}^*A_{10}$
+gives precisely the algebraic analogues of both cut identities.
+
+Write $n_{\ge s}(C)$ for the number of eigenvalues of a compact
+self-adjoint operator $C$ at least $s>0$, counted with multiplicity.
+Here $n_{\ge1}(K)=3$ but $n_{\ge1/e}(K_0)=1$. The analogue of
+\eqref{eq:max}, with one cut block and area trace equal to one,
+would require $3\le\max(1,e)+\eta$, which is false.
+
+This is not a geometric counterexample. In fact a finite-dimensional
+coordinate multiplier satisfying \eqref{eq:commutator} with this
+nonzero trace cannot exist, since a finite-dimensional commutator
+has zero trace. The example shows that the geometric content of the
+coordinate multiplier (including \eqref{eq:AM}) cannot simply be
+discarded in favor of the scalar trace balance and the stated
+properties of $A$.
+
+\section{Obstruction to separate interface estimates}
+
+Another natural strategy is to use the local Weyl allowance to
+impose additional constraints within the local Dirichlet spaces, and
+then estimate the remaining interface index independently. The
+following calculation rules out this strategy at the required
+constant, when the additional constraints are confined to
+$\mathcal H_0$.
+
+Consider two adjacent full grid squares with combined rectangle
+$R=(-L,L)\times(0,L)$, cut along $x=0$. For $n\ge1$, set
+\[
+ a_n=\frac{n\pi}{L},\qquad
+ h_n(x,y)=\sin(a_ny)\frac{\sinh(a_n(L-|x|))}{\sinh(a_nL)}.
+\]
+Each $h_n$ is in $H_0^1(R)$ and is harmonic on either side of the cut.
+If the two squares are full tiles in $D$, extension by zero places
+$h_n$ in $\mathcal H_1$. The functions are mutually orthogonal for
+both the energy and $L^2$ inner products. In fact, for $a=a_n$,
+Green's identity on the two half-rectangles and direct integration
+give
+\[
+ \int_R|\nabla h_n|^2=La\coth(aL),\qquad
+ \int_R|h_n|^2=\frac L{2\sinh^2(aL)}
+ \left(\frac{\sinh(2aL)}{2a}-L\right).
+\]
+Consequently
+\begin{equation}\label{eq:harmonic-rq}
+ \frac{\int_R|\nabla h_n|^2}{\int_R|h_n|^2}
+ =\frac{2a_n^2}{1-2a_nL/\sinh(2a_nL)}.
+\end{equation}
+For $L=128$ and $1\le n\le28$, the numerator is at most
+$2(28\pi/128)^2$ and the denominator is at least
+$1-2\pi/\sinh(2\pi)$, since $t/\sinh t$ decreases on $(0,\infty)$.
+The quotient of these bounds is strictly below one.
+
+\begin{proposition}\label{p:interface}
+For $D_T=(0,T)^2$, with the energy-orthogonal piecewise-harmonic
+space $\mathcal H_1$ associated with any grid translation,
+\[
+ \liminf_{T\to\infty}\frac{4\pi}{T^2}
+ n_{\ge1}(P_1K|_{\mathcal H_1})\ge\frac{56\pi}{L^2}>\eta,
+\]
+uniformly in the translation.
+\end{proposition}
+
+\begin{proof}
+Pair disjoint horizontally adjacent full squares, leaving at most
+$O(T/L+1)$ full squares unpaired. There are
+$T^2/(2L^2)+O(T/L+1)$ such pairs. The $28$ functions constructed on
+each rectangle have Rayleigh quotient less than one, as does their
+entire span, by the two orthogonalities. Different rectangles have
+disjoint interiors, so the same holds for the direct sum of the spans.
+Min--max on $\mathcal H_1$ proves the asserted lower bound. The
+comparison with $\eta$ is just $56\pi>96$.
+\end{proof}
+
+Numerically the lower bound is $0.0107378655\ldots$, whereas
+$\eta=0.005859375$. Any additional energy-orthogonality constraints
+belonging exclusively to $\mathcal H_0$ leave all of these interface
+modes intact. Thus the local Weyl allowance cannot simply be spent
+on additional interior constraints and the remaining interface
+contribution bounded by the desired error separately.
+
+\subsection{The Schur complement}
+
+To make this obstruction more explicit, set
+\[
+ m_Q=\max\left\{N_{D\cap Q}(e),
+ \left\lfloor\frac{e|D\cap Q|}{4\pi}\right\rfloor\right\}.
+\]
+For each nonempty intersection, remove the first $m_Q$ local
+Dirichlet eigenfunctions from $\mathcal H_0$, using energy
+orthogonality. Denote the remaining space by $\mathcal F$. Write
+$K_{XY}=P_X K|_Y$ for blocks associated with the indicated
+energy-orthogonal spaces, using $1$ for $\mathcal H_1$. Since all
+local eigenvalues on $\mathcal F$ exceed $e$,
+\[
+ I_{\mathcal F}-K_{\mathcal F\mathcal F}\ge(1-e^{-1})I_{\mathcal F}.
+\]
+Completing the square in the form of $I-K$ restricted to
+$\mathcal F\oplus\mathcal H_1$ gives the Schur complement
+\[
+ S=I_{\mathcal H_1}-K_{11}-K_{1\mathcal F}
+ (I_{\mathcal F}-K_{\mathcal F\mathcal F})^{-1}K_{\mathcal F1}.
+\]
+Let $n_{\le0}(S)$ count nonpositive eigenvalues including zero. This
+index is finite because $S$ is the identity minus a compact
+self-adjoint operator. The interior block is coercive, and completion
+of the square is a bounded invertible triangular change of variables.
+Thus the nonpositive index of the restricted form equals
+$n_{\le0}(S)$. By the codimension bound in min--max,
+\begin{equation}\label{eq:schur-bound}
+ N_D(1)\le\sum_Q m_Q+n_{\le0}(S).
+\end{equation}
+However, the last term in the expression for $S$ is nonpositive, so
+\[
+ S\le I_{\mathcal H_1}-K_{11},\qquad
+ n_{\le0}(S)\ge n_{\ge1}(K_{11}).
+\]
+Proposition~\ref{p:interface} now shows that the right-hand side of
+\eqref{eq:schur-bound} is too large to establish \eqref{eq:max}
+by this bound alone, even on large squares. Indeed the full tile
+budget is $eL^2/(4\pi)=1305.101091\ldots$, so $m_Q=1305$ on full
+tiles. The interface lower bound is asymptotically $14$ modes per
+full tile, whereas the error budget in count units is
+$96/(4\pi)=7.639437\ldots$ per tile. Restoring the discarded
+fractional parts cannot close this gap: their contribution is less
+than one per tile, and the boundary tiles contribute $O(T/L+1)$.
+The argument has paid for all removed interior directions at unit
+cost without tracking how many actually contribute to the global
+nonpositive index. It is this loss, rather than the Schur complement
+identity itself, that prevents the estimate from proving the
+conjecture.
+
+\section{The remaining spectral index problem}
+
+For each tile intersection let $K_Q$ and $B_Q$ be its reciprocal
+Dirichlet Laplacian on the energy space and its Cauchy--Riemann
+defect operator, respectively, defined as in Section~\ref{sec:area-trace}. By
+\eqref{eq:trace}, the conjecture is equivalent to
+\begin{equation}\label{eq:operator-conjecture}
+\begin{aligned}
+ n_{\ge1}(K)
+ &\le\E_\tau\sum_Q\max\bigl\{n_{\ge1/e}(K_Q),
+                 e\Tr(B_Q^*B_Q)\bigr\}\\
+ &\quad+\eta\Tr(B^*B).
+\end{aligned}
+\end{equation}
+This is a joint spectral index inequality: each tile contributes the
+larger of its spectral count and its geometric trace allowance. The
+identities
+\[
+ K=A^*A+B^*B,\qquad [A,M]=-2B^*B,\qquad
+ B_{\rm cut}^*B_{\rm cut}=B_0^*B_0+A_{10}^*A_{10}
+\]
+exhibit an exact transfer of the area trace. The algebraic example
+shows that retaining only the scalar trace balance and the spectral
+properties of $A$ loses essential information. The explicit harmonic
+interface modes show that a separate upper estimate for the
+interface index after removing all allowed local modes also loses
+too much.
+
+One possible continuation is to derive a relative
+Dirichlet-to-Neumann spectral index formula at the artificial cuts
+and compare its index directly with the negative local excesses in
+\eqref{eq:deficit}. A second is to exploit the coordinate multiplier
+and its spatially localized invariant subspaces to obtain a joint
+index comparison in \eqref{eq:operator-conjecture}, before discarding
+interior--interface correlations. Neither comparison has been
+established. Likewise, a direct free-space spectral projection
+comparison would have to control a difference of projections which
+is not sign-definite; estimating its trace norm separately does not
+supply the required cancellation. These are prospective approaches,
+not proofs.
+
+\paragraph{Status.}
+Conjecture~\ref{c:localize} remains unresolved. The results proved here
+are the weaker IMS estimate, the exact regularity reduction, the
+operator trace balances (using the cited area trace formula), and the
+explicit obstructions to the stronger raw counting bound and the
+separate interface strategy. The finite-dimensional model and the
+annular Herglotz calculation concern limitations of particular
+methods, not counterexamples to the conjecture. No numerical
+certificate or uniform spectral index comparison at the conjectured
+constant has been obtained.
+
+\begin{thebibliography}{9}
+\bibitem{handoff}
+\emph{Three reductions for the planar one-percent P\'olya bound:
+A fixed square, four round holes, and a finite trace matrix},
+research handoff, 28 November 2026.
+
+\bibitem{liyau}
+P.~Li and S.-T.~Yau,
+\emph{On the Schr\"odinger equation and the eigenvalue problem},
+Comm. Math. Phys. \textbf{88} (1983), 309--318.
+
+\bibitem{speciel}
+R.~Speciel,
+\emph{Planar Dirichlet eigenvalue bounds from a trace identity},
+\href{https://arxiv.org/abs/2610.05636v1}{arXiv:2610.05636v1}, 2026.
+
+\bibitem{tangwang}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}, 2026.
+\end{thebibliography}
+
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.]
+Localize the positive counting excess at $L=128$, tile energy $e=1.001$
+and relative allowance $96/L^2$ as in \eqref{eq:localize}.
+\item[Status.]
+The conjecture is open. The exact square count and constants in the
+two large-square obstructions were checked at intake. The additional
+analytic arguments are preserved as supplied results.
+\item[Hypotheses, conventions, and domain or data regime.]
+Bounded planar open sets, ordinary Friedrichs Dirichlet conditions
+including at the cuts, inclusive counts and uniformly translated
+axis-aligned squares. The supplied smooth reduction uses bounded
+connected domains with compact smooth boundary.
+\item[Inputs read and canonical dependencies.]
+The original side-$128$ assignment and the complete supplied return,
+together with the established two-energy IMS localization and
+room-and-passage obstruction. The geometric trace conservation
+depends on the exact planar coordinate-multiplier trace formula
+of \cite[Proposition~2]{speciel}.
+\item[Established result or first unresolved implication.]
+The exact rank ceiling for any tile is $1262$. The supplied
+Cauchy--Riemann decomposition transfers the area trace from the
+interface to the cut defect through
+$\|A_{10}\|_{\mathrm{HS}}^2=\|B_1\|_{\mathrm{HS}}^2$.
+What remains is to use geometry or additional operator relations
+to control the joint index in \eqref{eq:operator-conjecture}.
+\item[Attempts ruled out, with the precise obstruction.]
+The normalized raw loss on growing squares tends to
+$0.0320581\ldots$, above $96/128^2$.
+Interior-only constraints leave a piecewise-harmonic subspace with
+at least $56\pi/128^2$ asymptotic normalized occupied density.
+The three-dimensional model leaves the scalar trace conservation
+intact while violating its putative index conclusion. It is an
+algebraic obstruction, not a domain counterexample.
+\item[Files created or changed.]
+This standalone canonical return.
+\item[Numerical evidence and unavailable material.]
+The IMS numerical example in the supplied source is illustrative.
+No certificate, code, or extra data were supplied.
+\item[Checks actually completed and their limits.]
+Complete source reading and comparison with the assignment and
+related mechanisms. Checked the square lattice sum and the
+constants of the square and interface tests, and compiled the TeX.
+No independent audit, external proof replay or uniform localization
+certificate is claimed.
+\item[Next decisive calculation or lemma.]
+Obtain a signed joint index comparison at the artificial interfaces
+that charges the occupied change to the actual local negative
+excesses in \eqref{eq:deficit}. Retain the interior--interface
+correlations or the geometric multiplier identities that the two
+refuted relaxations discard.
+\end{description}
+
+\end{document}

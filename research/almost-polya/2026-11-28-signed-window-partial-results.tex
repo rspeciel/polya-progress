@@ -1,0 +1,942 @@
+% Created: 2026-11-28
+% Edited: 2026-12-10
+% Supplied return: signed-window-partial-results.tex
+% Original TeX SHA-256: 16398f138ddd9b8b72b38b5143a0e8d0453611793bef5db8a3241e075693728d
+% Embedded check_signed_window.py SHA-256: 26b97bbb2d34e80a5f5e74d4aa933ca9f7e08e2c48c014cfc47fe4f2da88829b
+% Standalone continuation of the second conjecture in the signed-resolvent handoff.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\setlength{\emergencystretch}{2em}
+\title{Partial results on the signed spectral window\\for five billion rectangular holes}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give two direct partial certificates for the signed-window conjecture
+in the handoff of 28 November 2026. The first controls the index by the
+Fourier energy of the common vacancy indicator. The second uses a
+finite-section spectral counting estimate for matrix-valued first-order
+Toeplitz operators. An application of the latter certifies a new family
+of admissible placements with arbitrary band-limited horizontal density
+profiles in an explicit range and independent vertical jitter. We also
+record a geometry-dependent soft-potential comparison, an exact bounded
+concentration formulation and its quantitative continuum transfer, and
+an obstruction to arguments using abstract Gram constraints alone.
+All lattice counts used in the new certificates are reproducible by the
+rational-arithmetic code in the appendix. The uniform conjecture remains
+open: none of the sufficient hypotheses proved here is known to hold,
+or to have an adequate substitute, for every admissible placement.
+\end{abstract}
+
+\section*{Intake status}
+The Fourier criterion, Toeplitz estimate, strip realization, and
+remaining comparisons received a bounded independent reading.
+The exact arithmetic appendix passed on replay. The new placement
+families certify the required signed index. The abstract Gram
+obstruction does not assert realization by holes. The uniform
+signed-window conjecture stays open.
+
+
+\section{Setting}
+
+Retain the parameters and conventions of the original handoff. Set
+\[
+ m=5{,}250{,}000,\qquad n=m+1,\qquad B=\{1,\ldots,m\}^2,
+ \qquad t=\frac{5336}{1469997999},\qquad w=\frac t{20}.
+\]
+An admissible deleted set $H$ is the union of $5\cdot10^9$ axis-aligned
+$7$-by-$8$ rectangles of vertices, possibly rotated, with no axial edge
+joining distinct holes and a retained layer separating the holes from
+the exterior. In particular,
+\[
+ \#H=280{,}000{,}000{,}000,\qquad
+ \rho=\frac{\#H}{n^2}=0.01015872628\ldots.
+\]
+For $J=B\setminus H$, write $K_J=4I-A_J$ for the killed graph
+Laplacian, with $A_J$ the axial adjacency matrix. Its form is the sum
+of squared differences over unoriented axial edges, after zero
+extension. The counting function $N_J(E)$ includes the endpoint.
+The free sine modes and eigenvalues are
+\[
+ \phi_{ab}(x,y)=\frac2n\sin\frac{\pi ax}{n}\sin\frac{\pi by}{n},
+ \qquad \lambda_{ab}=4-2\cos\frac{\pi a}{n}-2\cos\frac{\pi b}{n}.
+\]
+All indices are in $\{1,\ldots,m\}$. Define
+\[
+ \mathcal I_w=\{j:|\lambda_j-t|\le w\},\qquad s_j=\lambda_j-t,
+ \qquad u_j=\phi_j|_H,
+\]
+\[
+ C_H(w)=w^{-1}I_H+\sum_{j\in\mathcal I_w}
+                 (s_j^{-1}-w^{-1})u_ju_j^*,\qquad
+ M=(\langle u_j,u_k\rangle)_{j,k\in\mathcal I_w}.
+\]
+Thus $M$ is the compression of multiplication by $\ind_H$ to the
+free window. Write $n_-$ and $n_+$ for strict indices. The conjecture
+is
+\begin{equation}\label{eq:goal}
+ n_-(C_H(w))\ge1841\qquad\text{for every admissible }H.
+\end{equation}
+Indeed, $G_H=[(K_B-tI)^{-1}]_{H\times H}\preceq C_H(w)$, and the
+Schur complement identity gives
+$N_B(t)-N_J(t)=n_-(G_H)$. Here $t$ is a nonintegral rational, so is
+not an eigenvalue of any of the integer graph matrices. The target
+$1841$ is the difference between $N_B(t)=7{,}958{,}533$ and the budget
+$7{,}956{,}692$ in the handoff. Indeed, with $p=5\cdot10^9$ holes,
+$P(J)=4m+30p$ is the number of edges from $J$ to its complement in
+$\Z^2$, and $\#J+(7/4)P(J)=m^2+7m-(7/2)p$. The budget is the integer
+part of $t(m^2+7m-(7/2)p)/(4\pi)$. A certificate of \eqref{eq:goal}
+clears this branch of the graph test, not the other graph masks.
+
+For later use, put $D_w=\diag(w/s_j-1)$. There are no zero entries:
+the window endpoints are nonintegral rationals as well. The two
+Schur complements of the matrix with diagonal blocks $I_H,-D_w^{-1}$
+and off-diagonal blocks $U_w,U_w^*$ give the exact identity
+\begin{equation}\label{eq:inertia}
+ n_-(C_H(w))=n_+(M+D_w^{-1})-n_+(D_w),
+ \qquad (D_w^{-1})_{jj}=\frac{s_j}{w-s_j}.
+\end{equation}
+The counts at $t-w,t,t+w$ are respectively $7{,}560{,}576$,
+$7{,}958{,}533$, and $8{,}356{,}578$ (rechecked in the appendix).
+In particular the negative and positive parts of the window have
+$397957$ and $398045$ modes, respectively. All window indices are
+less than $3300$.
+
+\section{A Fourier-energy certificate}\label{sec:fourier}
+
+Define the real even-even Fourier coefficients of the vacancies by
+\[
+ \widehat h(q)=\frac1{n^2}\sum_{(x,y)\in H}
+ \cos\frac{\pi q_1x}{n}\cos\frac{\pi q_2y}{n},\qquad q\in\Z^2.
+\]
+These are the normalized Fourier coefficients of the even reflection
+of $\ind_H$ onto the discrete torus of side $2n$.
+
+\begin{theorem}\label{thm:fourier}
+If
+\begin{equation}\label{eq:energy}
+ \sum_{0<\|q\|_\infty\le6600}|\widehat h(q)|^2
+ \le1.6\cdot10^{-6},
+\end{equation}
+then $n_-(C_H(w))\ge1853$. No condition is imposed outside this
+frequency band.
+\end{theorem}
+\begin{proof}
+Retain all positive modes and the negative modes with
+$0<-s_j<3w/400$. Call this index set $F$, and let $d_0$ be its
+negative count. For $j\in F$ set
+\[
+ a_j=\rho+\frac{s_j}{w-s_j}>0,\qquad Q=\diag(a_j),\qquad
+ E=Q^{-1/2}(M_{F\times F}-\rho I)Q^{-1/2}.
+\]
+By congruence, interlacing and \eqref{eq:inertia},
+\begin{equation}\label{eq:hsindex}
+ n_-(C_H(w))\ge d_0-\lfloor\|E\|_{\HS}^2\rfloor.
+\end{equation}
+Indeed, every nonpositive eigenvalue of $I+E$ consumes at least one
+unit of $\Tr E^2$.
+
+Let $\widetilde F=\{(\pm a,\pm b):(a,b)\in F\}$ and extend the weights
+$a_j$ to this set by reflection. In the normalized exponential basis
+of the reflected torus, the vacancy Gram entries are
+$\widehat h(k-l)$. Its odd-odd block is the sine Gram matrix, and the
+weights preserve this block. Hence
+\begin{equation}\label{eq:exactweight}
+ \|E\|_{\HS}^2\le
+ \sum_{q\ne0}|\widehat h(q)|^2
+ \sum_{\substack{k\in\widetilde F\\k-q\in\widetilde F}}
+       \frac1{a_ka_{k-q}}.
+\end{equation}
+Cauchy--Schwarz bounds each inner sum by
+$4\sum_{j\in F}a_j^{-2}$. Only $\|q\|_\infty\le6600$ occurs. The
+rational bounds in the appendix give
+\[
+ 2947\le d_0\le2963,\qquad
+ \sum_{j\in F:s_j<0}a_j^{-2}<130{,}000{,}000,
+ \qquad \sum_{j\in F:s_j>0}a_j^{-2}<41{,}000{,}000.
+\]
+Together with \eqref{eq:energy} these imply
+$\|E\|_{\HS}^2<1094.4$. Equation \eqref{eq:hsindex} gives
+$2947-1094=1853$.
+\end{proof}
+
+The frequency-dependent weights in \eqref{eq:exactweight} can be used
+without the Cauchy--Schwarz relaxation if individual Fourier data are
+available. Neither estimate is a uniform certificate based solely
+on the vacancy fraction: large coherent low-frequency coefficients
+are allowed. In particular, the argument treats harmless
+positive-positive couplings as errors, as well as the couplings
+between the two sides of the shell.
+
+\section{A nonperturbative finite-section estimate}\label{sec:transport}
+
+The following theorem is independent of the graph problem. It
+uses the exact shift of the first-order dispersion and a relative
+trace identity to estimate the effect of the lower cutoff.
+
+\begin{theorem}\label{thm:toeplitz}
+Let $V$ be a smooth nonnegative Hermitian $r$-by-$r$ matrix-valued
+function on $\T=\R/(2\pi\Z)$, with normalized measure. Let
+$\Theta=\diag(\theta_1,\ldots,\theta_r)$, where $0\le\theta_j<1$.
+On $\ell^2(\{-L,-L+1,\ldots\};\mathbb C^r)$, for an integer $L\ge1$,
+let
+\[
+ A=D-\Theta+T_V,
+\]
+where $D$ is multiplication by the frequency index and $T_V$ is the
+Toeplitz compression of multiplication by $V$. Set
+$\xi=(L+1)r-n_{\le0}(A)$. Then
+\begin{equation}\label{eq:transport}
+ L\xi\ge (L+1)\left(\int_{\T}\tr V-\tr\Theta\right)
+ -\frac12\int_{\T}\tr\left(V-\Theta+\frac12I\right)^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The operator is bounded below with compact resolvent. For the
+unilateral shift $S$, the Toeplitz structure gives $S^*AS=A+I$.
+Interlacing, using that $\operatorname{ran}S$ has codimension $r$,
+gives
+\begin{equation}\label{eq:spacing}
+ \lambda_{j+r}(A)\ge\lambda_j(A)+1.
+\end{equation}
+Let $N=n_{\le0}(A)$, $N_0=(L+1)r$ and
+\[
+ \mathcal R=\Tr(D-\Theta)_--\Tr A_-,
+\]
+with negative parts taken as nonnegative operators on the half-line.
+Since $V\succeq0$, $N\le N_0$. Iterating \eqref{eq:spacing} backwards
+from $\lambda_N(A)\le0$ yields
+\[
+ \Tr A_-\ge\sum_{k=0}^{N-1}\left\lfloor\frac kr\right\rfloor.
+\]
+The empty sum is zero. The corresponding sum through $N_0-1$ is
+$rL(L+1)/2$, and the difference of these two sums is at most
+$L(N_0-N)$. Consequently,
+\begin{equation}\label{eq:rieszup}
+ \mathcal R\le L\xi+(L+1)\tr\Theta.
+\end{equation}
+
+We now obtain a lower bound using the full first-order operator.
+Put $W=V-\Theta$ and $P=\ind_{\{D\le0\}}$ on the full Fourier space.
+Extend the nonpositive spectral projection of $A$ by the identity
+on frequencies below $-L$, obtaining a projection $Q$. The difference
+$Q-P$ has finite rank, with range in the domain of $D$. Directly,
+\begin{equation}\label{eq:relative}
+ \Tr((D+W)(Q-P))=\mathcal R-(L+1)\int_{\T}\tr V.
+\end{equation}
+
+There exists a smooth periodic unitary matrix $U$ such that
+$U^*(D+W)U=D+B_0$ with $B_0$ constant Hermitian and
+$\sigma(B_0)\subset(-1,0]$. To see this, solve the unitary ODE
+for $D+W$ on the circle and choose the logarithm of its holonomy
+with the indicated branch. Thus $P'=UPU^*$ is the nonpositive
+spectral projection of $D+W$. The relative variational inequality is
+\begin{equation}\label{eq:varrel}
+ \Tr((D+W)(Q-P))\ge\Tr((D+W)(P'-P)).
+\end{equation}
+Indeed, in an eigenbasis of $D+W$ the diagonal contributions to
+$\Tr((D+W)(Q-P'))$ are nonnegative, separately on the positive
+and nonpositive spectral subspaces. The traces exist: the finite-rank
+term has range in the operator domain, and smoothness of $U$ gives
+absolute summability of the Fourier entries of $[U,P]$ even after
+multiplication by $D$. For example, for each Fourier difference $q$
+there are only $|q|$ nonzero cross-boundary entries, each rapidly
+decaying in $q$.
+
+Let $G=-iU'U^*$. The relative density and kinetic-energy identities are
+\begin{equation}\label{eq:reldensity}
+ (P'-P)(x,x)=G(x),\qquad
+ \Tr(D(P'-P))=\frac12\int_{\T}\tr(G^2+G).
+\end{equation}
+Here is a Fourier verification. Write $U_q$ for the coefficients of
+$U$. By unitarity the $(k,l)$ entry of $P'-P$ can be written as
+\[
+ \sum_q\big(\ind_{\{k\le q\}}-\ind_{\{k\le0\}}\big)
+ U_qU_{q+l-k}^*.
+\]
+Summation over $k$ at fixed $k-l$ uses the identity
+$\sum_k(\ind_{\{k\le q\}}-\ind_{\{k\le0\}})=q$ and gives the
+Fourier coefficients of $G$. For the kinetic trace, use
+\[
+ \sum_k k(\ind_{\{k\le q\}}-\ind_{\{k\le0\}})=\frac{q(q+1)}2
+\]
+and Parseval. These operations are justified by rapid decay.
+
+The ODE gives $G+W=UB_0U^*$. Equations \eqref{eq:varrel} and
+\eqref{eq:reldensity}, and cyclicity of the finite matrix trace, imply
+\begin{align*}
+ \Tr((D+W)(Q-P))
+ &\ge\frac12\int_{\T}\tr(G^2+G+2WG)\\
+ &=\frac12\tr(B_0+\tfrac12I)^2
+   -\frac12\int_{\T}\tr(W+\tfrac12I)^2\\
+ &\ge-\frac12\int_{\T}\tr(W+\tfrac12I)^2.
+\end{align*}
+Combine this with \eqref{eq:relative} and \eqref{eq:rieszup}.
+\end{proof}
+
+The discarded term $\tfrac12\tr(B_0+\tfrac12I)^2$ can be retained
+if holonomy information is available. The error in
+\eqref{eq:transport} is independent of derivatives of $V$.
+
+\section{A strip-density certificate and an admissible family}\label{sec:strips}
+
+We first apply Theorem~\ref{thm:toeplitz} to a lower bound on the
+window Gram. If $h$ is an even trigonometric polynomial on $\T$,
+write $\widehat h(j)=\int_{\T}h(x)e^{-ijx}\,dx$ with normalized
+measure. In this section $h$ is a one-dimensional lower density,
+not the two-dimensional vacancy coefficients of Section~\ref{sec:fourier}.
+
+\begin{theorem}\label{thm:strip}
+Suppose $h\ge0$ is even of degree at most $280$ and
+\begin{equation}\label{eq:gramstrip}
+ M\succeq\bigoplus_b
+ \left(\widehat h(a-a')-\widehat h(a+a')\right)_{a,a'\in\mathcal I_w(b)},
+ \qquad \mathcal I_w(b)=\{a:(a,b)\in\mathcal I_w\}.
+\end{equation}
+Then each of the following hypotheses suffices for the indicated
+strict signed index:
+\begin{center}
+\begin{tabular}{ccc}
+$\int h\ge\mu$ & $\int h^2\le\alpha\int h$ & $n_-(C_H(w))\ge$\\ \hline
+$99/10000$ & $\alpha=4/5$ & $2060$\\
+$8/1000$ & $\alpha=2/100$ & $2685$
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Scale $h$ down to have mean $\mu$; this preserves the quadratic
+moment bound and only lowers the right side of \eqref{eq:gramstrip}.
+On the window one has $s_j/(w-s_j)\ge s_j/w$. Each transverse block
+in the lower comparison has nonnegative index gain, since its
+Gram part is nonnegative and its diagonal is positive on every
+positive free mode.
+
+Use the rational constants
+\[
+ c=\frac{(31415926/10^7)^2}{n^2}\frac{999999}{1000000},
+ \qquad c_u=\frac{(31415927/10^7)^2}{n^2}.
+\]
+For all free modes of energy at most $t+w$,
+$c(a^2+b^2)\le\lambda_{ab}\le c_u(a^2+b^2)$, by elementary
+cosine bounds (the upper inequality also holds at larger energies).
+For each $1\le b\le3100$, set
+\begin{align*}
+ k_b&=\sqrt{t/c-b^2}, & K_b&=\lfloor k_b\rfloor,&
+ \theta_b&=k_b-K_b,\\
+ v_b&=2ck_b/w,& A_b&=\left\lceil\sqrt{(t-w)/c-b^2}\right\rceil,&
+ L_b&=K_b-A_b.
+\end{align*}
+The arithmetic in the appendix verifies $A_b\ge143$, $L_b\ge79$,
+and $A_b\le\lfloor\sqrt{t/c_u-b^2}\rfloor$ throughout this range.
+Thus the modes $a<A_b$ removed from a block, if in the window, are
+all negative free modes. No mode $a\ge A_b$ has energy below the
+window, by the lower dispersion bound. Since $a+a'>280$ on the
+retained block, the Hankel term in \eqref{eq:gramstrip} vanishes
+exactly. The diagonal has the lower bound
+\begin{equation}\label{eq:tangent}
+ \frac{\lambda_{ab}-t}{w}\ge v_b(a-k_b)
+\end{equation}
+by convexity of the quadratic dispersion.
+
+The finite block can be compared from below to this Toeplitz
+matrix plus the linear diagonal. Extending the latter matrix to
+all $a\ge A_b$ adds only frequencies beyond the upper edge of
+the window and can only increase its nonpositive count. After
+translating the index and dividing by $v_b$, this is the scalar
+operator in Theorem~\ref{thm:toeplitz} with $V=h/v_b$,
+$\Theta=\theta_b$, and $L=L_b$. Its loss is at least
+\begin{equation}\label{eq:gb}
+ g_b=\frac{L_b+1}{L_b}\left(\frac\mu{v_b}-\theta_b\right)
+ -\frac1{2L_b}\left(
+ \frac{\alpha\mu}{v_b^2}
+ +\frac{2\mu}{v_b}(\tfrac12-\theta_b)
+ +(\tfrac12-\theta_b)^2\right).
+\end{equation}
+The reference linear count may exceed the true free negative count
+on the retained block by at most
+\[
+ e_b=K_b-\left\lfloor\sqrt{t/c_u-b^2}\right\rfloor.
+\]
+Therefore \eqref{eq:inertia}, interlacing, and the nonnegative gains
+of all omitted transverse blocks give
+\begin{equation}\label{eq:stripcert}
+ n_-(C_H(w))\ge\sum_{b=1}^{3100}\max(0,\lceil g_b\rceil-e_b).
+\end{equation}
+The exact rational interval evaluation in the appendix gives the
+following histogram of the certified terms in \eqref{eq:stripcert}:
+\begin{center}
+\begin{tabular}{c|rrrr|r}
+ $(\mu,\alpha)$ & $0$ & $1$ & $2$ & $3$ & sum\\ \hline
+ $(0.0099,0.8)$ &1178&1792&122&8&2060\\
+ $(0.008,0.02)$ &705&2132&236&27&2685
+\end{tabular}
+\end{center}
+\end{proof}
+
+\subsection*{A concrete realization by deterministic rounding}
+
+The next result realizes the second line of Theorem~\ref{thm:strip}
+by actual admissible holes. It permits substantial, rather than
+perturbatively small, low Fourier coefficients.
+
+\begin{theorem}\label{thm:family}
+Let $d$ be any function on $[0,n]$ of the form
+\[
+ d(x)=\sum_{j=0}^{280}d_j\cos(\pi jx/n),\qquad
+ \frac1n\int_0^n d(x)\,dx=\frac{1{,}750{,}000}{n},
+ \qquad \frac7{125}\le d(x)\le\frac7{10}.
+\]
+There is an explicit placement with this horizontal density profile,
+consisting of $250{,}000$ runs of seven columns, each with $20{,}000$
+vertical holes of height eight. Every one of the $5\cdot10^9$ holes
+may be shifted vertically, independently, by any integer in $[-2,2]$.
+Every such placement is admissible and satisfies
+\[
+ n_-(C_H(t/20))\ge2685.
+\]
+\end{theorem}
+\begin{proof}
+Let $F(x)=\int_0^x d(s)\,ds$. Use the $656249$ cells
+$[8j,8j+8]$, $0\le j<656249$, and select the run
+$\{8j+2,\ldots,8j+8\}$ precisely when
+\[
+ \left\lceil F(8j+8)/7\right\rceil-
+ \left\lceil F(8j)/7\right\rceil=1.
+\]
+These differences are zero or one, since $d\le7/10$. The final
+endpoint is $m-8=n-9$; the remaining mass is at most $6.3<7$.
+As $F(n)=1{,}750{,}000$, the telescoping sum is exactly $250000$.
+The resulting set $X$ of columns has at least one separating
+column between runs and avoids both exterior columns.
+
+Write $F_X(x)=\#(X\cap[0,x])$. At cell endpoints, $0\le F_X-F<7$.
+Inside a cell the count changes by at most seven and the mass
+by at most $5.6$. On the final interval of length nine the
+count is constant. Hence $|F_X-F|\le14$ everywhere.
+For every sine polynomial $f$ on $(0,n)$ with indices at most $3300$,
+integration by parts and Cauchy--Schwarz give
+\begin{align*}
+ \left|\sum_{x\in X}|f(x)|^2-\int_0^n d(x)|f(x)|^2\,dx\right|
+ &\le14\int_0^n |(|f|^2)'|\\
+ &\le28\|f'\|_2\|f\|_2
+ \le\frac{28\pi\,3300}{n}\|f\|_2^2
+ <\frac7{125}\|f\|_2^2.
+\end{align*}
+In particular, horizontal sampling dominates multiplication by
+$d-7/125$ in quadratic form.
+
+For the vertical centers use $c_i=(m/20000)(i+1/2)$,
+$0\le i<20000$, rounded to the nearest half-integer, with offsets
+$-7/2,-5/2,\ldots,7/2$ and arbitrary integer shifts of the centers
+in $[-2,2]$ separately for each hole. The center spacing is $262.5$,
+so there is ample separation and a retained exterior layer. In the
+ideal coordinates $(c_i+\text{offset})/m$ the symmetric offsets and
+midpoint grid give exact product quadrature for sine and cosine
+polynomials of degrees at most $3300$. Indeed, odd cosine degrees
+cancel by reflection, and all positive even degrees at most $6600$
+cancel by the geometric sum over the centers. The actual coordinates
+normalized by $n$ differ from the ideal coordinates by at most
+$3.5/n$ (rounding, jitter, and change of denominator).
+
+For clarity, the quadrature error can be estimated in the sampling
+norm without any pointwise derivative bounds. Taylor expansion at
+the ideal coordinates, exact quadrature of the squared sine and
+cosine derivatives, and the triangle inequality show that the
+relative sampling-norm error is at most
+$\exp(3.5\pi\,3300/n)-1<1/100$. This applies also to arbitrary
+independent shifts, because each diagonal matrix of displacements
+has norm bounded by the same maximum displacement. Thus in each
+selected column, vertical sampling dominates the normalized free
+vertical sine norm by the factor
+\[
+ \beta=\frac{160000}{n}\left(\frac{99}{100}\right)^2.
+\]
+Apply this inequality column by column to a window function, then
+apply the horizontal sampling inequality to each of its transverse
+sine coefficients. The resulting Gram inequality is precisely
+\eqref{eq:gramstrip} for
+\[
+ h(\vartheta)=\beta\left(d(n\vartheta/\pi)-\frac7{125}\right),
+\]
+extended evenly and periodically. Its degree is at most $280$ and
+it is nonnegative. Direct rational inequalities give
+\[
+ \int_{\T}h=\beta\left(\frac{1{,}750{,}000}{n}-\frac7{125}\right)
+ >\frac8{1000},\qquad
+ \|h\|_\infty\le\beta\left(\frac7{10}-\frac7{125}\right)<\frac2{100}.
+\]
+The second line of Theorem~\ref{thm:strip} now applies. All placements
+have the required exact number of holes and meet the separation
+conditions, by the construction of the runs and centers.
+\end{proof}
+
+For example, $d(x)=(1{,}750{,}000/n)(1+0.8\cos(\pi x/n))$
+is allowed. For this choice $\widehat h(1,0)$ in the notation of
+Section~\ref{sec:fourier} is within $28\cdot160000/n^2$ of
+$0.4\rho$: use $|F_X-F|\le14$, integration by parts against
+$\cos(\pi x/n)$, and the fact that each selected column has exactly
+$160000$ deleted vertices. In particular this family need not satisfy
+\eqref{eq:energy}. It is also not necessary to impose any correlation
+between the vertical jitters in different runs.
+
+\section{Uniform comparisons and the limits of the present argument}
+
+\subsection{A geometry-dependent soft potential}
+
+\begin{proposition}\label{prop:soft}
+For every admissible $H$,
+\[
+ C_H(w)\preceq G_H+\frac9{5w}I_H,
+ \qquad
+ n_-(C_H(w))\ge N_B(t)-N_{K_B+(t/36)\ind_H}(t).
+\]
+Here the count for the soft-potential operator includes the endpoint.
+Without the separation or rectangular hypotheses, the analogous
+bounds hold with $2/w$ and $t/40$ instead.
+\end{proposition}
+\begin{proof}
+The scalar multiplier defining $C_H(w)$ is $1/s$ in the window
+and $1/w$ outside. By functional calculus and restriction $R_H$,
+\[
+ C_H(w)\preceq G_H+\frac1w I_H+
+ \frac1w R_H\ind_{\{K_B<t-w\}}R_H^*.
+\]
+The last projection can always be bounded by the identity.
+For the improvement, let $J=B\setminus H$. We claim that all
+functions on $B$ satisfy
+\begin{equation}\label{eq:path}
+ \|R_Hf\|\le\sqrt{56/15}\|R_Jf\|+
+                  \sqrt{20\langle K_Bf,f\rangle}.
+\end{equation}
+In a rectangular hole of horizontal and vertical dimensions $a,b$,
+from each vertex follow each axial direction to its first retained
+vertex. Give the horizontal paths weights $28/(15a)$ each and the
+vertical paths weights $28/(15b)$ each. They sum to one. Each edge
+leaving a hole carries total weight $28/15$. A retained vertex has
+at most two deleted axial neighbors: if it had three, two would
+be opposite, and the rectangle containing the third would have
+an axial edge to one of the other rectangles. The weighted squared
+norm of the retained endpoint values is thus at most
+$(56/15)\|R_Jf\|^2$. By Cauchy--Schwarz on the paths, the corresponding
+squared norm of the differences is at most $20\langle K_Bf,f\rangle$:
+each edge is used by at most eight paths in each direction, the sum
+of their lengths in either direction is at most $36$, and each
+weight is at most $4/15$. The bound $2\cdot36\cdot4/15<20$ and the
+triangle inequality prove \eqref{eq:path}.
+
+For a normalized vector in the range of $\ind_{\{K_B<t-w\}}$,
+put $q=\|R_Hf\|^2$. Equation \eqref{eq:path} implies
+$\sqrt q\le\sqrt{(56/15)(1-q)}+\sqrt{20t}$, which is impossible
+for $q\ge4/5$. Therefore the compressed projection above is at most
+$(4/5)I_H$.
+
+Finally, for $v>0$ the two Schur complements of the matrix with
+blocks $K_B-tI$, $-v^{-1}I_H$, and off-diagonal restriction maps give
+\[
+ n_-(v^{-1}I_H+G_H)=N_B(t)-N_{K_B+v\ind_H}(t).
+\]
+The inclusive endpoint on the right follows from the corresponding
+nullity identity. Apply this with $v=5w/9=t/36$ (or $v=w/2$).
+\end{proof}
+
+The desired uniform soft-potential bound would be
+$N_{K_B+(t/36)\ind_H}(t)\le7{,}956{,}692$. Its formal leading
+phase-space loss is $t\#H/(144\pi)=2246.6982\ldots$, but this is
+not a pointwise counting estimate at the prescribed energy.
+
+\subsection{Exact bounded formulation and continuum transfer}
+
+Let $P_w$ denote the free window projection, $S=\diag(s_j/w)$,
+and $L=I-S$ on its range. One has $0<L<2I$.
+\begin{proposition}\label{prop:bounded}
+For every $H$,
+\begin{equation}\label{eq:bounded}
+ n_-(C_H(w))=397957-n_{\ge1}(L^{1/2}(I-M)L^{1/2}).
+\end{equation}
+If $H$ is admissible, then also
+\begin{equation}\label{eq:nonlinear}
+ n_-(C_H(w))=397957-n_{\le0}(S+M(I-M)^{-1}).
+\end{equation}
+In particular $n_{\le0}(S+M+M^2)\le396116$ suffices for the conjecture.
+\end{proposition}
+\begin{proof}
+Use $D_w^{-1}=L^{-1}-I$ and congruence in \eqref{eq:inertia}.
+The first identity follows. For admissible $H$, $I-M$ is strictly
+positive: otherwise a nonzero window vector would be supported in
+$H$, but $K_H$ is a direct sum of rectangular killed Laplacians with
+first eigenvalue $4-2\cos(\pi/8)-2\cos(\pi/9)>0.2$, much larger
+than $t+w$. For positive definite $L$ and $I-M$, the matrices
+$L^{1/2}(I-M)L^{1/2}$ and $(I-M)^{1/2}L(I-M)^{1/2}$ have the same
+spectrum; congruence of the latter minus $I$ gives the second identity.
+Finally, $M(I-M)^{-1}\succeq M+M^2$.
+\end{proof}
+
+There is also a uniform continuum transfer with a small threshold
+shift. In $\Omega=(0,n)^2$, replace each vacancy by its unit square
+centered at the vertex, with union $H^\square$, and put
+$U=\Omega\setminus H^\square$. Denote the continuum sine modes by
+$\psi_{ab}$ (same formula as $\phi_{ab}$), their energies by
+$\mu_{ab}=\pi^2(a^2+b^2)/n^2$, and define on $L^2(U)$ the positive
+finite-rank operator
+\[
+ \mathcal A_U=\sum_{|\mu_j-t|<w}\frac{t+w-\mu_j}{w}
+ (\psi_j|_U)\otimes(\psi_j|_U).
+\]
+The tensor denotes the rank-one operator with the indicated vector.
+\begin{proposition}\label{prop:continuum}
+Uniformly over admissible placements,
+\[
+ n_-(C_H(w))\ge397957-n_{\ge1-9\cdot10^{-6}}(\mathcal A_U).
+\]
+\end{proposition}
+\begin{proof}
+On the discrete window let $\widetilde M_{ij}=\int_{H^\square}
+\psi_i\psi_j$ and $p^2=\max_{j\in\mathcal I_w}\mu_j$. The dispersion
+bound gives $p^2\le(t+w)/(1-(t+w)/4)<4\cdot10^{-6}$.
+For $z\in[-1/2,1/2]^2$ let $R_z$ be the sampling operator at $h+z$,
+$h\in H$. Then $\widetilde M=\int R_z^*R_z\,dz$ and $M=R_0^*R_0$.
+Symmetric averaging gives $\int R_z\,dz=R_0F$ with diagonal
+$F_{ab}=\sinc(\pi a/(2n))\sinc(\pi b/(2n))$. In particular
+$0\preceq I-F\preceq p^2I/24$ and $\|FMF-M\|\le p^2/12$.
+The variance identity gives
+\[
+ 0\preceq\widetilde M-FMF\preceq
+ \int (R_z-R_0)^*(R_z-R_0)\,dz.
+\]
+Discrete sine orthogonality and cosine orthogonality with half-weighted
+endpoints imply $\|R_0\partial_x^r\partial_y^s f\|\le p^{r+s}\|f\|$
+for window functions. The first-order Taylor term has norm in the
+averaged sampling space at most $p/\sqrt{12}$, using the sum of the
+squared derivative norms. The higher-order Taylor terms have total
+norm at most $p^2e^p/2$, since $|z_x|+|z_y|\le1$. Consequently
+\[
+ \|\widetilde M-M\|\le p^2/12+
+ (p/\sqrt{12}+p^2e^p/2)^2<7\cdot10^{-7}.
+\]
+Also $0\le\mu_j-\lambda_j\le\mu_j^2/12$. On the discrete window
+put $(L_c)_{jj}=(1-(\mu_j-t)/w)_+$. Then
+$\|L_c-L\|<7.5\cdot10^{-6}$. Replace $L$ by $L_c$ in
+$(I-M)^{1/2}L(I-M)^{1/2}$, at this norm cost. Return to the other
+factorization and replace $M$ by $\widetilde M$, at norm cost
+at most $2\|\widetilde M-M\|$. The total is less than $9\cdot10^{-6}$.
+Any discrete window mode with positive $L_c$ lies in the continuum
+window (since $\mu_j\ge\lambda_j>t-w$). The operator corresponding
+to $L_c^{1/2}(I-\widetilde M)L_c^{1/2}$ is therefore bounded by
+$\mathcal A_U$, after adding the missing continuum modes. Apply
+min--max to \eqref{eq:bounded}.
+\end{proof}
+
+The formal phase-space loss in this continuum problem is
+$w|H^\square|/(4\pi)=4044.0568\ldots$. This is a heuristic, not a
+uniform one-sided concentration count. The problem is to control
+the eigenvalue count at the interior threshold $1-9\cdot10^{-6}$,
+not merely a trace or a convex Riesz mean.
+
+\subsection{An obstruction to abstract Gram bounds}
+
+\begin{proposition}\label{prop:abstract}
+For the actual window spectrum there exists a positive definite
+matrix $M_0$ of order $796002$ with
+\[
+ (M_0)_{jj}=\rho,\qquad \frac\rho{100}I\preceq M_0\preceq
+ \frac{199\rho}{100}I,
+\]
+yet $n_+(M_0+D_w^{-1})-n_+(D_w)\le1621<1841$.
+No admissible realization of $M_0$ is asserted.
+\end{proposition}
+\begin{proof}
+For a negative mode write $r=-s_j/w$, and for a positive mode write
+$p=s_k/w$. Put $r_*=\rho/(1-\rho)$. If $M_0=\rho I$, the only
+negative modes contributing to the gain have $r<r_*$. Pair distinct
+negative and positive modes with
+\[
+ 0.004\le r<r_*,\qquad 0<p\le0.006,
+\]
+and replace each paired diagonal block by
+$\rho\left(\begin{smallmatrix}1&0.99\\0.99&1\end{smallmatrix}\right)$.
+The Gram constraints follow immediately. The determinant of each
+paired block of $M_0+D_w^{-1}$ is bounded above by
+\[
+ \left(\rho-\frac1{251}\right)
+ \left(\rho+\frac3{497}\right)-(0.99\rho)^2<0.
+\]
+Thus the block has exactly one positive eigenvalue and contributes
+no gain. The following rational count enclosures are verified in
+the appendix:
+\begin{center}
+\begin{tabular}{c|rr}
+ Energy & lower count & upper count\\ \hline
+ $t-r_*w$ &7954486&7954490\\
+ $t-0.004w$&7956989&7956991\\
+ $t+0.006w$&7960959&7960967
+\end{tabular}
+\end{center}
+There are at most $4047$ potential gains before pairing, at least
+$2499$ eligible negative modes and at least $2426$ eligible positive
+modes. Pairing $2426$ gives $4047-2426=1621$.
+\end{proof}
+
+\section{What remains unresolved}
+
+The new strip-density family and the Fourier-energy criterion are
+actual sufficient certificates for the target index. Neither is a
+necessary condition. In particular, an arbitrary placement need not
+have a positive one-dimensional Gram lower bound of the form
+\eqref{eq:gramstrip}. The common Fourier structure is essential, as
+Proposition~\ref{prop:abstract} shows.
+
+The matrix-valued estimate \eqref{eq:transport} allows coupled
+transverse channels, but the direct application to an arbitrary
+vacancy indicator runs into three distinct problems. First, the
+sine reflection terms are Hankel rather than Toeplitz, and cannot
+be removed by a uniform small-norm estimate. Second, the longitudinal
+slopes and available lower-cutoff lengths vary with the transverse
+index. Taking a common cutoff uses the smallest length (already
+$79$ in the range $b\le3100$), and the quadratic error can exceed
+the available loss margin. Third, the integer rounding in the
+scalar count is per channel; in a genuinely coupled matrix-valued
+problem \eqref{eq:transport} controls only the total index, and
+one cannot add the scalar rounded gains. These are not resolved
+by simply invoking the matrix theorem.
+
+Other attempted routes face related obstructions: ordinary spatial
+localization at the radial scale of the dispersed-placement loss
+has too large a boundary cost; treating all high-frequency couplings
+as Hilbert--Schmidt errors does not use their angular resonance
+geometry; energy-averaged estimates do not by themselves give the
+pointwise index. The most plausible continuation is a directional
+normal form with quantitative control of the reflection and
+inter-channel resonances, or a direct proof of the pointwise count
+in \eqref{eq:bounded}. No such uniform estimate is proved here,
+and no counterexample from an admissible placement is known here.
+
+\appendix
+\section{Reproducible rational computations}\label{app:counts}
+
+For every rational energy $E$ used below, with $E<4$, the lower and
+upper disk enclosures are
+\[
+ L(n^2E/\pi_u^2)\le N_B(E)\le
+ L(n^2E/(\pi_\ell^2(1-E/4))),\qquad
+ L(Q)=\sum_{a=1}^{\lfloor\sqrt Q\rfloor}
+             \left\lfloor\sqrt{Q-a^2}\right\rfloor.
+\]
+The lower bound follows from $\lambda\le\mu$. For the upper bound,
+if $\lambda\le E$ then each sine coordinate has magnitude at most
+$\sqrt E/2$, and integrating the derivative of $\arcsin$ gives
+$\mu\le E/(1-E/4)$. All radii here are much smaller than $m$.
+The enclosure of $\pi$ in the code can be obtained from Machin's
+identity and alternating arctangent sums; the code verifies it.
+To decide exact counts at $t-w,t,t+w$, enumerate the intervening
+integer annulus and use the alternating cosine Taylor bounds.
+
+For Theorem~\ref{thm:fourier}, the negative-side bins have width
+$10^{-4}$ in $-s/w$; the positive-side bins have widths $10^{-3}$,
+$0.005$ and $0.01$ on $[0,0.02]$, $[0.02,0.1]$ and $[0.1,1]$.
+In each bin bound the count by the upper endpoint's upper count
+minus the lower endpoint's lower count. Multiply by the maximal
+$a_j^{-2}$ in the bin. Use the exact count at $t$ when applicable.
+
+For Theorem~\ref{thm:strip}, enclose $k_b$ in rational intervals of
+width $10^{-6}$. The resulting interval must lie between consecutive
+integers, giving $K_b$ exactly. Obtain $A_b$ and $e_b$ by integer
+square roots. Evaluate the first term of \eqref{eq:gb} from below,
+and the three terms in parentheses from above, then take the ceiling
+of the lower bound. In particular no floating-point eigensolver or
+rounding assumption is required. The following Python 3 code uses
+only the standard library and was executed for the numerical
+certificates in this note.
+
+\begin{verbatim}
+from fractions import Fraction as F
+from math import isqrt
+from functools import lru_cache
+from collections import Counter
+
+n = 5250001
+t = F(5336,1469997999)
+w = t/20
+rho = F(280000000000,n*n)
+pil = F(314159265358979323846,10**20)
+piu = pil + F(1,10**20)
+
+def atan_sum(q,N):
+    return sum((F((-1)**j,(2*j+1)*q**(2*j+1))
+                for j in range(N)), F(0))
+assert pil < 16*atan_sum(5,20)-4*atan_sum(239,21)
+assert piu > 16*atan_sum(5,21)-4*atan_sum(239,20)
+
+def floor(x):
+    return x.numerator//x.denominator
+
+def ceil(x):
+    return -floor(-x)
+
+@lru_cache(None)
+def disk(Q):
+    q = floor(Q)
+    return sum(isqrt(q-a*a) for a in range(1,isqrt(q)+1))
+
+@lru_cache(None)
+def count(E):
+    return (disk(n*n*E/piu**2),
+            disk(n*n*E/(pil**2*(1-E/4))))
+
+def exact(E):
+    ql = floor(n*n*E/piu**2)
+    qu = floor(n*n*E/(pil**2*(1-E/4)))
+    N = disk(F(ql))
+    def term(k,pi,upper):
+        z = pi*k/n
+        return z*z-z**4/12+(z**6/360 if upper else 0)
+    for a in range(1,isqrt(qu)+1):
+        for b in range(1+isqrt(max(0,ql-a*a)),1+isqrt(qu-a*a)):
+            lo = term(a,pil,False)+term(b,pil,False)
+            hi = term(a,piu,True)+term(b,piu,True)
+            assert hi < E or lo > E
+            N += int(hi < E)
+    return N
+
+assert [exact(E) for E in (t-w,t,t+w)] == [7560576,7958533,8356578]
+m = n-1
+budget_numerator = t*(m*m+7*m-F(7,2)*5000000000)
+assert floor(budget_numerator/(4*piu)) == 7956692
+assert floor(budget_numerator/(4*pil)) == 7956692
+N0 = 7958533
+rstar = rho/(1-rho)
+assert count(t-rstar*w) == (7954486,7954490)
+assert count(t-F(4,1000)*w) == (7956989,7956991)
+assert count(t+F(6,1000)*w) == (7960959,7960967)
+assert (rho-F(1,251))*(rho+F(3,497)) < (F(99,100)*rho)**2
+
+assert count(t-F(3,400)*w) == (7955570,7955586)
+
+def weight_sum(bins,sign):
+    total = F(0)
+    for x,y in zip(bins,bins[1:]):
+        if sign < 0:
+            lo,hi = t-y*w,t-x*w
+            a = rho-y/(1+y)
+        else:
+            lo,hi = t+x*w,t+y*w
+            a = rho+x/(1-x)
+        assert a > 0
+        nbin = ((N0 if hi==t else count(hi)[1])
+                -(N0 if lo==t else count(lo)[0]))
+        total += F(nbin)/(a*a)
+    return total
+
+neg = [F(i,10000) for i in range(76)]
+pos = ([F(i,1000) for i in range(21)]
+       +[F(i,200) for i in range(5,21)]
+       +[F(i,100) for i in range(11,101)])
+assert weight_sum(neg,-1) < 130000000
+assert weight_sum(pos,1) < 41000000
+
+c = F(31415926,10**7)**2/n**2*F(999999,1000000)
+cu = F(31415927,10**7)**2/n**2
+
+def sqrtfloor(z):
+    assert z >= 0
+    return isqrt(floor(z))
+
+def scalar_certificate(mu,alpha):
+    hist = Counter()
+    for b in range(1,3101):
+        k0 = sqrtfloor((t/c-b*b)*10**12)
+        kl = F(k0,10**6)
+        ku = kl+F(1,10**6)
+        K = floor(kl)
+        assert K == floor(ku)
+        z = (t-w)/c-b*b
+        A = sqrtfloor(z)
+        if A*A < z:
+            A += 1
+        L = K-A
+        Ku = sqrtfloor(t/cu-b*b)
+        assert A >= 143 and L >= 79 and A <= Ku <= K
+        e = K-Ku
+        thl,thu = kl-K,ku-K
+        vl,vu = 2*c*kl/w,2*c*ku/w
+        first = F(L+1,L)*(mu/vu-thu)
+        cross = max(2*mu/v*(F(1,2)-th)
+                    for v in (vl,vu) for th in (thl,thu))
+        square = max((F(1,2)-th)**2 for th in (thl,thu))
+        gl = first-(alpha*mu/vl**2+cross+square)/(2*L)
+        hist[max(0,ceil(gl)-e)] += 1
+    return hist
+
+assert scalar_certificate(F(99,10000),F(4,5)) == {
+    0:1178,1:1792,2:122,3:8}
+assert scalar_certificate(F(8,1000),F(2,100)) == {
+    0:705,1:2132,2:236,3:27}
+
+beta = F(160000,n)*F(99,100)**2
+assert 28*piu*3300/n < F(7,125)
+assert beta*(F(1750000,n)-F(7,125)) > F(8,1000)
+assert beta*(F(7,10)-F(7,125)) < F(2,100)
+print("All rational certificates passed.")
+\end{verbatim}
+
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Establish signed loss at least
+\(1841\) for every admissible placement of five billion holes, with
+the prescribed window \(w=t/20\).
+\item[Status.] Proved sufficient certificates for the specified
+Fourier-energy and strip-density regimes. Uniform conjecture open.
+\item[Hypotheses, conventions, and domain or data regime.]
+The killed square graph, exact fixed parameters, and separated
+\(7\)-by-\(8\) holes specified in the setting. Strict signed indices
+and inclusive counts for the graph operators.
+\item[Inputs read and canonical dependencies.]
+The previous signed-window handoff gives the loss identity and
+subfamilies. The rational appendix gives the constants here.
+\item[Established result or first unresolved implication.]
+The Fourier-energy criterion gives \(1853\) lost modes, and the
+realized strip-density family gives \(2685\) under independent
+vertical shifts. The bounded concentration and soft-potential
+comparisons give sufficient pointwise uniform targets.
+\item[Attempts ruled out, with the precise obstruction.]
+An abstract Gram matrix with the prescribed diagonal and bounded
+spectrum can give only \(1621\) lost modes. Coupled transverse
+channels and boundary reflection require information beyond this
+abstract data, and prevent summing the scalar rounded gains.
+\item[Files created or changed.]
+This canonical return, the adjacent extracted certificate and
+replay receipt, and the relevant status records.
+\item[Numerical evidence and unavailable material.]
+The appendix establishes the stated rational counts. The formal
+phase-space estimates are heuristic. No geometric realization of the
+abstract Gram matrix is supplied.
+\item[Checks actually completed and their limits.]
+Bounded independent reading and exact appendix replay. The replay
+checks the constants in the sufficient estimates and comparisons.
+No uniform proof or admissible counterexample was obtained.
+\item[Next decisive calculation or lemma.]
+Control reflection and inter-channel resonances for the common
+vacancy indicator, or prove the equivalent bounded concentration
+count for all admissible placements at the prescribed threshold.
+\end{description}
+
+\end{document}

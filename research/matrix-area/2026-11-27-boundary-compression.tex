@@ -1,0 +1,466 @@
+% Created: 2026-11-27
+% Edited: 2026-11-27
+% Merged from: 2026-11-27-boundary-compression.tex, 2026-11-27-centered-octagon-riesz.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\avg}{\mathop{\mathbb E}\nolimits_\theta}
+\newcommand{\nm}{n_-}
+\newcommand{\D}{\overline{\mathbb D}}
+\newcommand{\C}{\mathbb C}
+\title{Boundary and center tests for unit-disk compression}
+\author{}\date{27 November 2026}
+\begin{document}\maketitle
+For sites $a_1,\ldots,a_N$ in the closed unit disk $\D$ and an
+$m$-dimensional subspace $V\subset\C^N$, let $\lambda_k(z)$ be the
+$k$-th smallest eigenvalue, including multiplicity, of the form
+\[
+ Q_z(v)=\sum_{j=1}^N |z-a_j|^2|v_j|^2,\qquad v\in V,
+\]
+with the Euclidean inner product. Repeated sites are allowed. The
+\href{2026-11-27-unit-disk-compression.tex}{unit-disk conjecture}
+asks whether $\max_{z\in\D}\lambda_k(z)\ge k/m$ for every such pencil.
+
+The boundary minimax is explicit. For $k/m>1/9$, that formula and a
+finite test at the center and the $24$th roots of unity give the conjectured
+coefficient one. A separate angular first-Riesz estimate
+gives a second proof on the intervening rank interval. The Dirichlet
+implication in the unit-disk note requires control also at arbitrarily
+small rank fractions.
+
+% ==== Part 1: 2026-11-27-boundary-compression.tex ====
+\section{The sharp boundary minimax}
+\begin{theorem}\label{thm:boundary}
+Let $1\le k\le m$ and $q=\lfloor m/k\rfloor+1$. Then
+\[
+ \min_{N,(a_j),V}\ \max_{|z|=1}\lambda_k(z)=\sin^2(\pi/q).
+\]
+The lower bound already holds for the maximum over any rotated regular
+$q$-gon on the unit circle. The minimum allows the ambient dimension
+to vary and is attained for $N=m+k$.
+\end{theorem}
+
+\begin{proof}
+Write $r=\cos(\pi/q)$ and $t=1-r^2$.
+Let $z_1,\ldots,z_q$ be the vertices of a rotated regular $q$-gon.
+On the mean-zero hyperplane $H=\mathbf1^\perp$ in $\C^q$ the
+compression of $\operatorname{diag}(z_1,\ldots,z_q)$ is, up to a
+phase, the truncated shift of size $q-1$. Indeed in the discrete
+Fourier basis the diagonal is a cyclic shift, and removing the
+constant mode opens the cycle into a path. The real part of every
+unimodular multiple of that truncated shift is unitarily equivalent
+to one half the adjacency matrix of the path. Its eigenvalues are
+$\cos(h\pi/q)$, $1\le h\le q-1$, by substitution of the sine vectors
+with zero endpoints. Thus for $a\in\C$ and $c\in H$,
+\begin{equation}\label{eq:site}
+ \sum_{\ell=1}^q |a-z_\ell|^2 |c_\ell|^2
+ \ \ge\ (1+|a|^2-2r|a|)\|c\|^2
+ \ =\bigl(t+(|a|-r)^2\bigr)\|c\|^2 .
+\end{equation}
+
+If $\lambda_k(z_\ell)<t$ at every vertex, choose $k$-planes
+$U_\ell\subset V$ on which $Q_{z_\ell}<t\|\cdot\|^2$ off the origin.
+The summation map $\bigoplus_\ell U_\ell\to V$ has nontrivial kernel
+because $qk>m$. Choose a nonzero tuple $(u_1,\ldots,u_q)$ in that
+kernel. For each site $j$, its row $c=(u_\ell(j))_{\ell=1}^q$ belongs
+to $H$. Summing \eqref{eq:site} over $j$ gives
+$\sum_\ell Q_{z_\ell}(u_\ell)\ge t\sum_\ell\|u_\ell\|^2$,
+contradicting the strict inequalities.
+
+For the reverse bound use sites $r z_1,\ldots,r z_q$ and retain $H$.
+At every $|z|=1$ the form on $H$ has bottom eigenvalue
+$1+r^2-2r\cos(\pi/q)=t$, by the same path calculation. Take $k$
+orthogonal copies and pad with $m-k(q-1)$ retained scalar coordinates
+at the origin, whose boundary energy is one. The $k$-th eigenvalue is
+exactly $t$ at every point of the boundary. This includes $q=2$, when
+$r=0$.
+\end{proof}
+
+In particular, the conjectured disk inequality follows for
+\[
+ \frac{k}{m}>\frac18
+ \qquad\hbox{and for}\qquad
+ \frac19<\frac{k}{m}\le\sin^2(\pi/9).
+\]
+Indeed for $q=2,\ldots,8$ one has $\sin^2(\pi/q)\ge1/(q-1)$,
+by the displayed values or elementary trigonometry, and for $q=9$
+the assertion is precisely the second interval. For $q\ge10$,
+$\sin^2(\pi/q)<\pi^2/q^2<1/q<k/m$. For $m=8,k=1$ the extremizer
+in the proof has boundary value $\sin^2(\pi/9)<1/8$ and center value
+$\cos^2(\pi/9)>1/8$. This is a concrete obstruction to a boundary
+proof at that pair.
+
+\begin{proposition}\label{prop:strict}
+For fixed $m=nk$ with integer $n\ge4$, the minimum over all pencils
+of $\max_{z\in\D}\lambda_k(z)$ is strictly greater than
+$t=\sin^2(\pi/(n+1))$.
+\end{proposition}
+
+\begin{proof}
+The minimum exists. Indeed the compressed pencil is determined by the
+moments $\sum W_j=I_m$, $T=\sum a_j W_j$, $B=\sum |a_j|^2 W_j$ of its
+positive matrix weights. Conversely any such finite weights are
+realized by an isometry $v\mapsto (W_j^{1/2}v)_j$. Splitting weights
+into rank-one terms and dividing by $m$ realizes $(I_m,T,B)/m$ in the
+convex hull of
+\[
+ \{(P,aP,|a|^2P):P\text{ a rank-one orthogonal projection in }\C^m,
+ \ a\in\D\}.
+\]
+This hull is compact in finite dimension by Carath\'eodory's theorem.
+Taking the slice with first moment component $I_m/m$ gives exactly the
+feasible tuples. Eigenvalues are uniformly continuous in these moments
+for $z\in\D$, so the maximum has a minimizer with a finite realization.
+
+Suppose now that a pencil satisfies $\lambda_k(z)\le t$ throughout
+the disk. Set $q=n+1$, $r=\cos(\pi/q)$. Rotate a regular boundary
+$q$-gon so that $|a_j-z_\ell|^2\ne t$ at all pairs with $|a_j|=r$.
+Only finitely many rotations are excluded since $r>0$. At each vertex
+choose a $k$-plane $U_\ell$ on which $Q_{z_\ell}\le t\|\cdot\|^2$.
+The summation map has kernel $L$ of dimension at least $qk-m=k$.
+Every tuple in $L$ attains equality in the sum of \eqref{eq:site}.
+Hence its rows vanish off the sites with $|a_j|=r$. At a remaining
+site set $d_\ell=|a_j-z_\ell|^2-t$. The compression of
+$\operatorname{diag}(d_\ell)$ to $H$ is positive semidefinite by
+\eqref{eq:site}. Its quadratic form vanishes on that row, so
+$(d_\ell c_\ell)_\ell$ is a constant vector. All $d_\ell$ are nonzero.
+If one component of this row vanishes then the entire row vanishes.
+
+Consequently each coordinate evaluation $L\to U_\ell$ is injective.
+It is also onto, since $\dim L\ge k=\dim U_\ell$. Thus $\dim L=k$
+and every $U_\ell$ is supported on $|a_j|=r$. Their sum has dimension
+$qk-k=m$, so it is all of $V$. At the origin $Q_0=r^2 I$ on $V$.
+Since $q\ge5$ implies $r^2>t$, this contradicts $\lambda_k(0)\le t$.
+\end{proof}
+
+Proposition~\ref{prop:strict} gives no quantitative lower bound on the
+improvement. At the first missing integer ratio the following construction
+obtains the required improvement explicitly.
+
+\section{Three octagons and the center}
+
+\begin{theorem}\label{thm:center}
+If $3m<26k$, the maximum over the center and the $24$th roots of unity
+is at least $1/8$. In particular the unit-disk conjecture holds for
+every $k/m>1/9$.
+\end{theorem}
+
+\begin{proof}
+Use three regular octagons at phases $\phi_j=2\pi j/24$, $j=0,1,2$,
+and two coordinates at the origin. Call these $26$ query positions $b_i$.
+For a vector on the query positions write $v\in\C^2$ for the central
+coordinates and $y_j=8^{-1/2}\sum_{\ell=0}^7 x_{j\ell}$ for the three
+normalized sums on the rings. Let $U:\C^2\to\C^3$ be the isometry onto
+$\mathbf1^\perp$ given by the last two Fourier columns of order three.
+Impose the three independent relations $y=Uv/\sqrt7$.
+We will prove for every $a\in\D$ that on this codimension-three space
+\begin{equation}\label{eq:26}
+ \sum_i (|b_i-a|^2-1/8)|x_i|^2\ge0 ,
+\end{equation}
+where the coordinates $x_i$ include $v$.
+
+Put $\tau=1/8$. If $a=0$ the expression is bounded below by
+$(1-\tau)\|y\|^2-\tau\|v\|^2=0$. For $a=re^{i\theta}$ with $r>0$,
+set $x=(1+r^2-\tau)/(2r)$. In each octagon the shifted form is
+positive definite on the mean-zero subspace by \eqref{eq:site} and
+$\sin^2(\pi/8)>\tau$. For fixed normalized sum $y_j$, its minimum
+equals $|y_j|^2/g_j$ with
+\[
+ g_j=\frac18\sum_{\ell=0}^7
+ \frac{1}{1+r^2-\tau-2r\cos(\theta-\phi_j-2\pi\ell/8)}.
+\]
+Indeed the scalar Schur complement of the positive mean-zero block
+is the reciprocal of the constant-coordinate entry of the inverse
+diagonal. When a diagonal entry vanishes the Schur complement still
+exists and the reciprocal extends by continuity. With
+$T_8(\cos u)=\cos(8u)$, factorization of the product of the eight
+denominators and logarithmic differentiation give
+\[
+ g_j^{-1}=16r\,\frac{T_8(x)-\cos(8(\theta-\phi_j))}{T'_8(x)}.
+\]
+Here $x\ge\sqrt{7/8}>\cos(\pi/8)$, so $T'_8(x)>0$.
+The phases $e^{8i\phi_j}$ are the three cube roots of unity. On
+$\operatorname{ran}U$ their diagonal compression has numerical radius
+$1/2$ by the path calculation for $q=3$. Substituting the relations
+and adding the central contribution, the total form is bounded below by
+\[
+ \left[r^2-\tau+\frac{16r}{7}
+             \frac{T_8(x)-1/2}{T'_8(x)}\right]\|v\|^2 .
+\]
+For a short rational check put $u=r^2$. Multiplication of the bracket
+by $(2r)^7T'_8(x)/u>0$ gives $\sum_{j=0}^7 d_j u^j$ with coefficients
+in increasing order
+\[
+ \left(\tfrac{84035}{256},\tfrac{1029}{32},-\tfrac{525}{4},
+ -\tfrac{2602}{7},-\tfrac{1936}{7},-\tfrac{1920}{7},
+ -\tfrac{1024}{7},\tfrac{8192}{7}\right).
+\]
+This follows by inserting $T_8(x)=128x^8-256x^6+160x^4-32x^2+1$.
+On $[0,1]$ the degree-$12$ Bernstein coefficients are
+$B_i=\sum_{j=0}^{\min(i,7)}d_j\binom ij/\binom{12}j$.
+Their integer parts in order $i=0,\ldots,12$ are
+\[
+ 328,\ 330,\ 331,\ 328,\ 319,\ 301,\ 270,\ 219,\ 148,\ 64,\ 2,\ 39,\ 330 .
+\]
+The Bernstein basis is nonnegative and sums to one, proving \eqref{eq:26}.
+
+If $\lambda_k(b_i)<\tau$ for every query, choose a strict $k$-plane
+at each query, including a separate copy at each of the two central
+coordinates. Imposing the three displayed linear relations in $V$
+on their direct sum costs at most $3m$ dimensions. Since $26k>3m$,
+there is a nonzero tuple satisfying them. Applying \eqref{eq:26}
+at each ambient site and summing contradicts strictness on the
+chosen planes. Finally $3/26<\sin^2(\pi/9)$, for example by
+$\sin v\ge v-v^3/6$ and $3.14<\pi<22/7$. Thus the interval
+$(3/26,1/8]$ overlaps the interval supplied by the nonagon in
+Theorem~\ref{thm:boundary}. The other boundary ranges cover
+$k/m>1/8$. This proves the assertion.
+\end{proof}
+
+% ==== Part 2: 2026-11-27-centered-octagon-riesz.tex ====
+\section{A centered octagon and the first Riesz mean}
+\begin{theorem}\label{th:main}
+For $1/9+1/3200\le k/m\le1/8$, some rotation of the centered octagon
+(the origin and eight boundary vertices) contains a point $z$ with
+$\lambda_k(z)\ge k/m$.
+\end{theorem}
+
+This yields another proof for the full range $k/m>1/9$.
+Theorem~\ref{thm:boundary} covers $k/m>1/8$ and
+$1/9<k/m\le\sin^2(\pi/9)$, which includes $1/9+1/3200$ by
+$\sin x\ge x-x^3/6$ and $\pi>3.14$. We retain the dimension of
+the space of relations among nine low-energy subspaces.
+
+\subsection{Counting a space of relations}
+
+Take $q$ test sites $b_i\in\D$, a rank-$h$ matrix $A\in\C^{h\times q}$,
+and $K=\ker A$. For uniform angle $\theta$ write $D_\theta(a)$ for the
+compression to $K$ of the $q\times q$ diagonal matrix with entries
+$|a-e^{i\theta}b_i|^2$. For a Hermitian matrix $H$, $H_+$ is its positive
+part. Put $\alpha=k/m$. If $q\alpha>h$, $s>\alpha$, and
+\begin{equation}\label{eq:criterion}
+ \sup_{a\in\D}\avg\tr (sI_K-D_\theta(a))_+
+       \le(q\alpha-h)(s-\alpha),
+\end{equation}
+then at least one tested point $e^{i\theta}b_i$ satisfies
+$\lambda_k(e^{i\theta}b_i)\ge\alpha$.
+
+Indeed, suppose otherwise. Fix $\theta$ and choose $k$-planes
+$U_i\subset V$ with $Q_{e^{i\theta}b_i}<\alpha\|\cdot\|^2$ on their
+nonzero vectors. In $\bigoplus_i U_i\subset\C^q\otimes V$, the kernel
+$Y$ of $A\otimes I_V$ has dimension at least $qk-hm>0$ and is contained
+in $K\otimes V$. On $K\otimes\C^N$ define $\mathcal D$ as the direct
+sum, in the ambient site coordinate $j$, of $D_\theta(a_j)$.
+Its quadratic form on $Y$ equals the sum of the $q$ forms on the
+components. For $P_Y$ the orthogonal projection onto $Y$ this gives
+\begin{align*}
+ (qk-hm)(s-\alpha)
+ &< \tr\!\big(P_Y(sI-\mathcal D)\big)\\
+ &\le\tr\!\big((I_K\otimes P_V)(sI-\mathcal D)_+\big)
+   =\sum_j (P_V)_{jj}\,\tr(sI_K-D_\theta(a_j))_+ .
+\end{align*}
+We used $P_Y\le I_K\otimes P_V$ against a positive operator.
+The right side is continuous in $\theta$ and $(P_V)_{jj}\ge0$ sum
+to $m$. Averaging contradicts \eqref{eq:criterion}. The argument
+applies to any finite ambient dimension and to repeated sites.
+
+\subsection{The nine test points}
+
+Use the origin and the eight eighth roots of unity. Take $A=c^*$ with
+positive coordinates $c_0=\sqrt p$, $c_j=\sqrt{(1-p)/8}$ for
+$1\le j\le 8$. We choose the rational parameters
+\[
+ s=\frac{401}{3200},\qquad p=\frac{200439}{1600000},\qquad
+ L=\frac{623871}{5000000},\qquad C=\frac{213}{2},\qquad \beta=\frac18.
+\]
+We will show, uniformly over $a\in\D$, that
+\begin{equation}\label{eq:target}
+ \avg\tr(sI-D_\theta(a))_+<\beta(s-\beta).
+\end{equation}
+For $\alpha$ between $s+1/9-\beta=1/9+1/3200$ and $\beta$, one has
+$(9\alpha-1)(s-\alpha)\ge(9\beta-1)(s-\beta)=\beta(s-\beta)$
+by factoring the difference of the two sides. This proves the claimed
+range by \eqref{eq:criterion}.
+
+By rotation invariance we may take $a=r$, $0\le r\le1$.
+The minimum intersite distance is $2\sin(\pi/8)>2\sqrt{s}$.
+Thus at most one of the nine diagonal entries can be below $s$.
+By interlacing this also holds for their compression. Write
+$\lambda(r,\theta)$ for its smallest eigenvalue, so the Riesz
+mean in \eqref{eq:target} is the average of $(s-\lambda(r,\theta))_+$.
+
+\subsubsection*{The central region}
+For $r\le3/5$ we claim $\lambda(r,\theta)\ge p$.
+If $r^2\ge p$, all nine diagonal entries are at least $p$ since
+$(1-3/5)^2>p$. Otherwise put $B=1+r^2-p$. Only the central entry
+of the diagonal form at threshold $p$ is negative. All other entries
+are strictly positive. The compression to $c^\perp$ is nonnegative if
+\[
+ \frac{p}{r^2-p}
+    +\frac{1-p}{8}\sum_{j=0}^7
+      \frac{1}{B-2r\cos(\theta+j\pi/4)}\le0.
+\]
+Indeed the determinant of the compression of an invertible diagonal
+$D$ to $c^\perp$ is $(\det D)c^*D^{-1}c$ for unit $c$, by the
+cofactor formula. All but the lowest compressed eigenvalue are positive
+by interlacing. Here $B>2r$. Averaging each antipodal pair bounds
+the mean of the eight reciprocals by $B/(B^2-4r^2)$. The desired sign
+follows from
+\[
+ p(B^2-4r^2)-(1-p)(p-r^2)B=r^2(B-4p)\ge0
+\]
+since $p<1/5$. Consequently the central Riesz mean is at most
+$s-p<\beta(s-\beta)$.
+
+\subsubsection*{The outer region}
+For $3/5\le r\le1$ and threshold $v\le s$, the determinant of
+$D_\theta(r)-vI$ gives an angular level-set formula. Put
+$x=(1+r^2-v)/(2r)$ and let $T_8(\cos u)=\cos(8u)$. Then
+\begin{equation}\label{eq:angular}
+ X(r,v)=T_8(x)+\frac{1-p}{8p}\frac{r^2-v}{2r}\,T_8'(x),
+ \qquad
+ \nm(D_\theta(r)-vI)=\mathbf1_{\{\cos(8\theta)>X(r,v)\}}
+\end{equation}
+away from the angles of zero determinant. Indeed the product of
+the eight shifted rim diagonal entries is
+$2r^8(T_8(x)-\cos(8\theta))$, by the factorization of the Chebyshev
+polynomial. Differentiating the product with respect to $1+r^2-v$
+while keeping $r$ fixed gives the sum of its eight products of seven
+entries. The cofactor formula, or its polynomial extension to singular
+diagonals, yields
+$\det(D_\theta(r)-vI)=2pr^8(X(r,v)-\cos(8\theta))$.
+At most one eigenvalue is negative, and the zero angles form a finite
+set since $pr>0$.
+
+\begin{lemma}\label{le:certificate}
+For $3/5\le r\le1$ and $L\le v\le s$ one has
+$X(r,v)>1-C(v-L)$.
+\end{lemma}
+
+\begin{proof}
+We give an exact rational Bernstein coefficient certificate.
+Put $u=r^2$, $B=1+u-v$, and let $(c_0,\ldots,c_4)=(1,-32,160,-256,128)$
+be the coefficients of $T_8(x)=\sum_{k=0}^4 c_k x^{2k}$.
+The polynomial to certify positive on
+$[9/25,1]\times[L,s]$ is
+\begin{align*}
+ F(u,v)&=8p(2r)^8\big(X(r,v)-1+C(v-L)\big)\\
+ &=8p\sum_{k=0}^4 c_k(4u)^{4-k}B^{2k}
+  +(1-p)(u-v)\sum_{k=1}^4 2k c_k(4u)^{4-k}B^{2k-1}\\
+ &\hspace{1cm}-8p(4u)^4\big(1-C(v-L)\big).
+\end{align*}
+It has degree at most eight in each variable. Affinely rescale
+each variable to $[0,1]$ and express it in the product of the degree-eight
+Bernstein bases $\binom8j t^j(1-t)^{8-j}$. They are nonnegative and
+sum to one. For rescaled univariate power coefficients $d_j$, the
+Bernstein coefficients are $\sum_{j\le i} d_j\binom ij/\binom8j$,
+by the binomial theorem. Bisect in $u$ whenever the smallest coefficient
+is nonpositive. Repeated adjacent pair averages split the coefficients
+at the midpoint: the first and last entries at each stage give the
+left and right Bernstein coefficients, respectively, in opposite orders
+for the two sides. This follows by applying the binomial theorem to
+the two affine restrictions. The
+\href{2026-11-27-boundary-compression/verify_octagon.py}{exact verifier}
+finds eight leaf rectangles, with maximum depth seven. Every leaf
+coefficient exceeds $1/10000$. The test uses integer and rational
+arithmetic throughout.
+\end{proof}
+
+At $v=L$ the lemma gives $X>1$, so $\lambda(r,\theta)\ge L$.
+From \eqref{eq:angular} the fraction of occupied angles at threshold
+$v\in[L,s]$ is bounded above by
+$\pi^{-1}\arccos(1-C(v-L))$. For $0\le y\le C(s-L)$ we use
+\[
+ \arccos(1-y)=2\arcsin\sqrt{y/2}\le\sqrt{2y}(1+y/10).
+\]
+Indeed $(1-w)^{-1/2}\le1+3w/5$ for $0\le w\le1/25$, by squaring,
+and $C(s-L)/2<1/25$. Integrate that inequality with $w=x^2$
+from zero to $\sqrt{y/2}$. Integration in $v$ now gives, with
+$\Delta=s-L$,
+\[
+ \avg(s-\lambda(r,\theta))_+
+ \le \frac{2\sqrt{2C}}{3\pi}\Delta^{3/2}
+                  (1+3C\Delta/50)
+ <\beta(s-\beta).
+\]
+The last strict inequality follows by squaring with the rational
+lower bound $3.14<\pi$ and is checked in the verifier. This proves
+\eqref{eq:target} and finishes Theorem~\ref{th:main}.
+
+\paragraph{Literature and dependencies.}
+Theorem~2.1 of H.~Gaaya,
+\href{https://arxiv.org/abs/1004.3751}{\emph{On the higher rank
+numerical range of the shift operator}}, computes the higher-rank
+numerical ranges of a truncated shift. Its rank-one case gives the
+radius $\cos(\pi/q)$ in dimension $q-1$ used here. The path
+diagonalization above proves the needed case directly. The
+\href{2026-11-19-cyclic-momentum-inertia.tex}{cyclic inertia note}
+estimates integrated areas for concyclic input sites. In
+Theorem~\ref{thm:boundary} the query points are concyclic and the
+input sites are unrestricted.
+
+The
+\href{2026-11-27-linear-relations-obstruction.tex}{fixed-relations note}
+determines the optimal small-rank-fraction asymptotic for tests using
+a uniform gap on the whole relation space. Here \eqref{eq:criterion}
+instead bounds the trace of its low-energy part. The cofactor identity,
+Chebyshev factorization and Bernstein calculation used for the nine
+points are given above. A verifier rerun needs only Python~3 and its
+standard library:
+\begin{verbatim}
+PYTHONDONTWRITEBYTECODE=1 python3 verify_octagon.py
+\end{verbatim}
+Run this in the adjacent data directory. It also checks the rational
+separation, central and angular inequalities.
+
+\section*{Handoff}
+\raggedright
+\begin{description}
+\item[Objective and exact claim.] Compute the sharp boundary minimax and prove
+the disk estimate for $k/m>1/9$ by finite queries and by a first Riesz mean.
+\item[Status.] Proved in the stated range. The unrestricted conjecture is open.
+\item[Hypotheses, conventions, and domain or data regime.] $1\le k\le m$,
+finite complex subspaces, Euclidean norm, multiplicities, and possibly
+repeated sites in the closed disk. The sharpness example varies $N$.
+All counting arguments use strict sublevels.
+\item[Inputs read and canonical dependencies.] The unit-disk, matrix-area,
+cyclic-inertia and fixed-linear-relations notes, the project strategy and
+failure register, and Gaaya's truncated-shift calculation.
+\item[Established result or first unresolved implication.] \hfill\break
+The sharp
+boundary value is $\sin^2(\pi/(\lfloor m/k\rfloor+1))$. When $26k>3m$,
+three octagons coupled through the center give the value $1/8$ as a
+lower bound. Angular averaging of one centered octagon gives $k/m$
+on $[1/9+1/3200,1/8]$. The first uncovered reciprocal integer is $1/9$.
+\item[Attempts ruled out, with the precise obstruction.] Boundary-only
+estimates already fail at $(m,k)=(8,1)$. The extremizing block has
+larger energy at the center. As $k/m\to0$, the fixed-relations result
+also limits the first Riesz mean criterion to coefficient $1/2$.
+\item[Files created or changed.] This combined run and its adjacent
+\href{2026-11-27-boundary-compression/verify_octagon.py}{centered-octagon verifier}.
+\item[Numerical evidence and unavailable material.] The three-octagon
+proof supplies its Bernstein coefficients in the text. Floating-point
+search selected the one-octagon parameters, which the rational
+certificate verifies independently of that search.
+\item[Checks actually completed and their limits.] The original boundary
+audit covered the path spectrum, rotated roots, dimension count,
+sharpness and equality rigidity. A separate audit covered the
+three-octagon Schur complements, expansion and positivity. The
+one-octagon audit checked the relation-space trace, both radial
+regions, determinant sign and angular integration. Its independent
+rational interpolation found eight rectangles and a minimum Bernstein
+coefficient exceeding $0.0008517$. At consolidation the unchanged
+verifier was rerun and this combined source was compiled.
+\item[Next decisive calculation or lemma.] Test a second ring of
+interior points at $k/m=1/9$. At vanishing rank fraction, reaching
+coefficient one requires a different estimate from the fixed-relations
+and first-Riesz criteria.
+\end{description}
+\end{document}

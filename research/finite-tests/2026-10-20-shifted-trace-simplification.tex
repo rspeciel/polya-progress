@@ -1,0 +1,1051 @@
+% Created: 2026-10-20
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Id}{I}
+\newcommand{\W}{\mathcal W}
+\newcommand{\PSD}{\succeq0}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\arsinh}{arsinh}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={A focused shifted-trace route to ninety-nine percent of planar Polya}}
+\title{A focused shifted-trace route to\\ninety-nine percent of planar P\'olya}
+\author{Mathematical research handoff}
+\date{20 October 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The sole completion target is
+\[
+ \lambda_k(D)\ge\frac{99}{100}\frac{4\pi k}{|D|}
+\]
+for every nonempty bounded open planar set and every rank.
+The sharp coefficient \(4\pi\) is not required.
+An accepted Dirichlet-collar reduction makes a fixed local counting
+certificate sufficient. A previously assembled degree-four operator-moment
+relaxation has \(96\) free real variables and positive-semidefinite matrices
+of order at most \(12\), but its required optimum is unknown.
+
+Further analytical work gives an equivalent lean specification with at most
+\(85\) charge-split cones, new common Hilbert--Schmidt constraints requiring
+no new moments, and one exact smaller-box alternative.
+The new common Gram can replace the old one without increasing the global
+maximum matrix order. These changes were derived without executing an
+assembler, optimizer, spectral calculation, or mathematical certificate.
+The new variants have not been assembled or solved.
+The remaining decisive task is a certificate with the paid local constant;
+small dimensions and valid constraints alone do not establish it.
+\end{abstract}
+
+\tableofcontents
+
+\section{The target and the decision that matters}
+\label{sec:target}
+
+For every nonempty bounded open \(D\subset\RR^2\), let \(H_D\) be the
+Friedrichs Dirichlet Laplacian associated with
+\[
+ q_D[u]=\int_D|\nabla u|^2,\qquad \operatorname{Dom}q_D=H_0^1(D).
+\]
+Write \(A=|D|\), list eigenvalues with multiplicity, and use inclusive counts
+\[
+ N_D(E)=\#\{j:\lambda_j(D)\le E\}.
+\]
+The required theorem is equivalently
+\begin{equation}
+ \boxed{N_D(E)\le\frac{100}{99}\frac{AE}{4\pi}
+ \quad\text{for every }D,\ E>0.}
+ \label{eq:goal}
+\end{equation}
+There is no connectedness, smoothness, convexity, hole-count, or separation
+assumption. Evaluating a universal counting bound at \(E=\lambda_k(D)\)
+handles all ranks, including indices within multiple eigenvalues.
+
+\paragraph{Previously checked; accepted for continuation.}
+The bounded operator identities, shifted area trace, shift-derived moment
+cuts, original finite model, and Dirichlet-collar reduction stated below
+have already received mathematical checks. They are usable inputs, rather
+than requests to repeat those checks. The originating base assembly and
+its exact reductions were executed previously. The new simplifications
+and strengthenings in Sections~\ref{sec:lean}--\ref{sec:extra} were derived
+analytically before this handoff was consolidated. Their inventories are
+hand-derived bounds, not new assembly receipts. No optimized value or
+successful universal dual certificate is available.
+
+The main fixed-box target is
+\begin{equation}
+ \boxed{\mu\le M_0:=\frac{775}{768},\qquad L_0=65536.}
+ \label{eq:local-target}
+\end{equation}
+Here \(\mu\) is the supremum of the objective of the chosen valid moment
+relaxation defined in Sections~\ref{sec:operators}--\ref{sec:finite}.
+Any certified bound at this value proves \eqref{eq:goal} through the
+accepted localization. The receiving model should concentrate on obtaining
+this sufficient bound, or identifying which retained information prevents it.
+It need not prove exact P\'olya, characterize all domains, optimize every
+localization constant, or investigate unrelated special geometries.
+
+\section{The paid global-to-local reduction}
+\label{sec:localization}
+
+\subsection{The accepted collar inequality}
+
+Fix \(E,\varepsilon,v>0\), set
+\[
+ T_0=(1+\varepsilon)E,\qquad V=vE,\qquad
+ w=E^{-1/2}\int_0^{\pi/2}
+       \frac{d\theta}{\sqrt{v\sin^2\theta+\varepsilon}},
+\]
+and take a translated square grid of side \(\ell>2w\).
+Let \(W\) be its open collar of width \(w\), the set of points whose distance
+to the grid lines is less than \(w\). Every count on the right below is
+fully Dirichlet:
+\begin{equation}
+ N_D(E)\le
+ \sum_Q N_{D\cap Q}(T_0)+N_{D\cap W}(T_0+V).
+ \label{eq:collar}
+\end{equation}
+The essential construction is a partition into cell cutoffs and one collar
+cutoff \(\zeta\), satisfying
+\[
+ \sum_Q\chi_Q^2+\zeta^2=1,\qquad
+ \sum_Q|\nabla\chi_Q|^2+|\nabla\zeta|^2
+ \le V\zeta^2+\varepsilon E.
+\]
+It comes from
+\(\theta'=-\sqrt{V\sin^2\theta+\varepsilon E}\),
+\(\theta(0)=\pi/2\), \(\theta(w)=0\), with
+\(\chi_Q=\cos\theta(d)\) in a cell and \(\zeta=\sin\theta(d)\).
+Orthogonality against the collar eigenfunctions through \(T_0+V\)
+and the IMS identity prove \eqref{eq:collar}.
+The cell map is injective because its cutoff is positive in each cell
+away from null grid lines. No uniform lower bound on that map's norm is
+needed on the finite-dimensional spectral space.
+Lipschitz multiplication and approximation in \(H_0^1(D)\) justify the
+form-domain assertions for arbitrary open \(D\).
+
+Translation averaging supplies a grid with
+\[
+ |D\cap W|\le f|D|,\qquad
+ f=\frac{4w}{\ell}-\frac{4w^2}{\ell^2}.
+\]
+Only occupied area is charged. Define the finite universal constant
+\[
+ \nu=\sup_{D,E>0}\frac{4\pi N_D(E)}{|D|E}\le2.
+\]
+The last bound follows independently from
+\(\sum_{j\le n}\lambda_j(D)\ge2\pi n^2/A\).
+Suppose that for every open \(U\subset(-L/2,L/2)^2\),
+\[
+ N_U(1)\le M|U|/(4\pi).
+\]
+With \(\ell=L/\sqrt{T_0}\), scaling the cell counts and charging the
+collar at the same unknown \(\nu\) gives
+\[
+ \nu\le (1+\varepsilon)M+(1+\varepsilon+v)f_*\nu
+\]
+whenever \(f\le f_*\) uniformly. Therefore
+\begin{equation}
+ \boxed{\nu\le
+ \frac{(1+\varepsilon)M}{1-(1+\varepsilon+v)f_*}}
+ \label{eq:absorption}
+\end{equation}
+if its denominator is positive. This uses an independently finite supremum,
+not an assumed extremizing domain, and is not circular.
+
+\subsection{The main exact budget}
+
+Retain as the principal choice
+\[
+ \varepsilon=1/10000,\quad v=1,\quad L=L_0=65536.
+\]
+The accepted elementary width bound is
+\[
+ w\sqrt E\le
+ \frac{2}{\sqrt{v+\varepsilon}}\,
+ \arsinh\left(\frac{v+\varepsilon}{\varepsilon}\right)^{1/4}.
+\]
+Thus \(w\sqrt{T_0}<6\), and one may take
+\[
+ f_*=\frac{24}{65536}-\frac{144}{65536^2}
+     =\frac{98295}{268435456},\qquad
+ d_*=\frac{536477712341}{536870912000}.
+\]
+If the local certificate has \(M=M_0\), then
+\begin{equation}
+ \nu\le F_0:=
+ \frac{(10001/10000)(775/768)}{d_*}
+ =\frac{1625455329280}{1609433137023}
+ <\frac{100}{99}.
+ \label{eq:main-payoff}
+\end{equation}
+The exact positive margin is
+\[
+ \frac{100}{99}-F_0
+ =\frac{7745367860}{53111293521759}.
+\]
+This is already enough for the ninety-nine percent theorem. Further
+improvement of the global counting factor is optional.
+
+\subsection{One smaller-box alternative}
+\label{sec:smaller-box}
+
+An analytical alternative reduces the coordinate scale eightfold:
+\begin{equation}
+ \varepsilon=1/1024,\quad v=1,\quad L_1=8192,\quad
+ M_1=257/256.
+ \label{eq:alternative}
+\end{equation}
+The same width estimate gives
+\[
+ w\sqrt{T_0}\le2\arsinh(1025^{1/4})<5.
+\]
+For an exact guard, \(1025<6^4\) and
+\[
+ \sinh(5/2)>
+ \frac52+\frac{125}{48}+\frac{3125}{3840}
+             +\frac{78125}{645120}
+ >\frac52+\frac{13}{5}+\frac45+\frac1{10}=6.
+\]
+Consequently \(f<20/L_1=5/2048\). A local certificate \(M_1\) yields
+\begin{equation}
+ \nu<
+ \frac{(1025/1024)(257/256)}
+      {1-(2049/1024)(5/2048)}
+ =\frac{2107400}{2086907}<\frac{100}{99},
+ \label{eq:alternative-payoff}
+\end{equation}
+because \(99\cdot2107400=208632600<208690700\).
+The local box is now \((-4096,4096)^2\).
+
+The coordinate parameter \(2/L\) becomes \(2^{-12}\), instead of \(2^{-15}\),
+and its square increases by a factor \(64\). This improves an explicit
+small parameter; no new assembled coefficient range or numerical
+conditioning performance has been measured.
+\emph{The alternative is not a dominating improvement: it asks the moment
+relaxation to prove a stronger local constant.}
+
+There is a rational frontier behind this option. With
+\(\varepsilon=1/1024,v=1\), any rational \(L>10\) with positive denominator
+has the sufficient condition
+\begin{equation}
+ M\le
+ \frac{100}{99\cdot1025}\left(1024-\frac{40980}{L}\right).
+ \label{eq:frontier}
+\end{equation}
+This is enough parameter information for continuation. Do not make further
+collar tuning the main task.
+
+\section{The bounded common operator data}
+\label{sec:operators}
+
+Let \(U\subset(-L/2,L/2)^2\) be bounded, nonempty and open, normalize the
+counting energy to one, and put \(C=|U|/(4\pi)\). Set
+\[
+ H=H_U,\quad R=(H+\Id)^{-1},\quad
+ T=R^{1/2}D_+R^{1/2},\quad D_\pm=\partial_x\pm i\partial_y.
+\]
+Multiplication by \(z=x+iy\) and by \(\bar z\) is bounded and subnormal
+on \(H_0^1(U)\) with norm
+\(\|u\|_{q_1}^2=\|\nabla u\|_2^2+\|u\|_2^2\).
+Transport these operators to \(L^2(U)\), calling them \(M,N\), and define
+\[
+ m=M/L,\qquad n=N/L,\qquad \eta=2/L.
+\]
+Their formal expressions
+\(M=R^{-1/2}zR^{1/2}\) and
+\(N=R^{-1/2}\bar zR^{1/2}\)
+refer to the bounded energy-space realizations. They do not insert
+an unbounded inverse as a moment variable.
+
+The accepted exact identities are
+\begin{align}
+ n&=m^*+\eta T^*,&
+ B&=R-TT^*,& B'&=R-T^*T,\label{eq:defs}\\
+ [m,n]&=0,&
+ [m^*,m]&=\eta^2B,&[n^*,n]&=\eta^2B',\label{eq:coordinates}\\
+ [m,R]&=-\eta TR,&
+ [n,R]&=\eta T^*R,&
+ [T,m]&=\eta T^2,\label{eq:ward}\\
+ [m,T^*]&=\eta B.&&&&\label{eq:mixed}
+\end{align}
+The norm and positivity bounds are
+\[
+ 0\preceq R\preceq\Id,\quad
+ \|T\|\le\tfrac12,\quad
+ \|m\|,\|n\|\le1/\sqrt2,\quad
+ 0\preceq B,B'\preceq\Id.
+\]
+Both derivative matrices hold:
+\begin{equation}
+ F_+=\begin{pmatrix}R&T\\T^*&\Id-R\end{pmatrix}\PSD,\qquad
+ F_-=\begin{pmatrix}R&T^*\\T&\Id-R\end{pmatrix}\PSD.
+ \label{eq:flat}
+\end{equation}
+These are consequences of the two weak derivative factorizations.
+Keeping just one without a valid symmetry implication can admit
+non-Euclidean magnetic models.
+
+The shifted area identity and its first weighted consequence are
+\begin{equation}
+ \Tr B=\Tr B'=C,\qquad
+ \Tr R^2=2\Tr(BR).
+ \label{eq:area}
+\end{equation}
+Here \(R\) is Hilbert--Schmidt, \(T\) is in Schatten class \(\mathcal S_4\),
+and \(B,B'\) are positive trace class. In dimension two the separate traces
+\(\Tr R,\Tr TT^*,\Tr T^*T\) generally diverge. Never establish
+\eqref{eq:area} by subtracting those traces.
+
+For reference, the accepted shift family uses
+\[
+ R_s=(H+s)^{-1},\quad T_s=R_s^{1/2}D_+R_s^{1/2},\quad
+ B_s=R_s-T_sT_s^*,\qquad \Tr B_s=C.
+\]
+Trace-norm differences justify differentiation, giving
+\(\Tr R_s^2=2\Tr(B_sR_s)\).
+Scalar Fourier--Jensen gives
+\begin{equation}
+ \Tr R^q\le \frac{C}{q-1}\quad(q>1).
+ \label{eq:berezin}
+\end{equation}
+The higher shifted identities give, for every integer \(k\ge1\),
+\begin{equation}
+ \Tr R^{k+1}
+ =\sum_{\ell=0}^k\Tr(R^\ell T R^{k-\ell}T^*),\qquad
+ \frac{\Tr(BR^k)}C\le\frac1{k+1}.
+ \label{eq:power}
+\end{equation}
+These are accepted inputs; they do not require new spectral calculations.
+
+Finally let
+\[
+ P=\mathbf1_{[0,1]}(H)=\mathbf1_{[1/2,1]}(R).
+\]
+It is a finite-rank projection with \([P,R]=0\) and
+\begin{equation}
+ PR-\tfrac12P\PSD,\qquad
+ (\Id-P)(\tfrac12\Id-R)\PSD.
+ \label{eq:spectral}
+\end{equation}
+Weak inequalities retain the inclusive threshold.
+
+\section{The finite moment problem in full}
+\label{sec:finite}
+
+The following mathematical specification is sufficient to reconstruct the
+model. No private coefficient file or program is required to understand
+or continue the route.
+
+\subsection{Two states and their legitimate bridges}
+
+For bounded words define
+\[
+ \phi(W)=\frac{\Tr(PW)}C,\qquad
+ \psi(W)=\frac{\Tr(BW)}C.
+\]
+They are positive functionals; \(\psi(1)=1\), and the counting objective is
+\[
+ p:=\phi(1)=\frac{4\pi N_U(1)}{|U|}.
+\]
+The accepted \(2/3\) eigenvalue theorem supplies the valid input \(p\le3/2\).
+The finite relaxation is not assumed to rederive that theorem.
+The finite-rank and trace-class supports give
+\begin{align}
+ \phi(PW)&=\phi(WP)=\phi(W),\label{eq:support}\\
+ \phi(XPY)&=\phi(YPX),&
+ \psi(XBY)&=\psi(YBX),\label{eq:cycles}\\
+ \phi(XBY)&=\psi(YPX).\label{eq:bridge}
+\end{align}
+Neither functional is tracial on unrestricted words.
+
+Use the real star-substitution
+\[
+ \mathcal S(m)=n,\quad \mathcal S(T)=-T^*,\quad
+ \mathcal S(R)=R,\quad \mathcal S(P)=P,\quad
+ \mathcal S(W^*)=\mathcal S(W)^*.
+\]
+It is an involution. Reflection averaging permits real word moments and
+gives
+\begin{equation}
+ \phi\circ\mathcal S=\phi,\qquad
+ \phi(XB'Y)=\psi\bigl(\mathcal S(YPX)\bigr).
+ \label{eq:reflection}
+\end{equation}
+It does \emph{not} give \(\psi\circ\mathcal S=\psi\).
+Complex conjugation on physical functions, denoted \(J\), satisfies
+\(JRJ=R\), \(JPJ=P\), \(JTJ=-T^*\), and \(JBJ=B'\).
+
+\subsection{Dictionary and affine equalities}
+
+The alphabet is
+\(\mathcal A=\{m,m^*,T,T^*,R,P\}\).
+Let \(\W_j\) contain all words of length at most \(j\), including \(1\).
+Use real moments \(f(w)\), \(f=\phi,\psi\), through degree four, identifying
+\[
+ f(w^*)=f(w).
+\]
+The star reverses word order and exchanges adjoint letters; adjoint letters
+are not identified individually. Extend moments linearly to real
+polynomials.
+
+Here is the precise finite equality prescription.
+\begin{enumerate}
+\item Impose \(\psi(1)=1\).
+\item For both functionals, impose \(f(X^*gY)=0\) whenever
+ \(|X|+|Y|\le4-\deg g\), for the relators
+ \[
+ \begin{gathered}
+ P^2-P,\quad [P,R],\quad [m,n],\quad
+ [m^*,m]-\eta^2B,\\
+ [m,R]+\eta TR,\quad [n,R]-\eta T^*R,\quad
+ [T,m]-\eta T^2,\quad [m,T^*]-\eta B.
+ \end{gathered}
+ \]
+ Expand \(n,B,B'\) using \eqref{eq:defs}; their degrees are respectively
+ one, two, two. Adjoint equations follow by star.
+\item Impose \eqref{eq:support} for every \(|W|\le3\), and the
+ \(\phi\) identity in \eqref{eq:cycles} for every \(|X|+|Y|\le3\).
+\item Impose the \(\psi\) identity in \eqref{eq:cycles},
+ \eqref{eq:bridge}, and the reflected \(B'\) bridge in
+ \eqref{eq:reflection} for every \(|X|+|Y|\le2\).
+\item Impose \(\phi(\mathcal S w)=\phi(w)\) for every \(|w|\le4\).
+ Retain the real symmetry equations of the shared Gram specified next.
+\end{enumerate}
+All occurrences of one moment use the same variable. Affine equalities
+must be preserved when redundant cone constraints are later removed.
+
+\subsection{The original cone constraints}
+
+For \(f=\phi,\psi\), impose the ordinary moment Gram
+\[
+ \Gamma_f=[f(u^*v)]_{u,v\in\W_2}\PSD.
+\]
+For a polynomial \(g\), write
+\[
+ L_f(g)=[f(u^*gv)]_{u,v\in\W_1}.
+\]
+The original \(7\)-column scalar localizers use
+\[
+ \begin{gathered}
+ R,\ \Id-R,\ P,\ \Id-P,\ B,\ B',\ \Id-B,\ \Id-B',\\
+ \tfrac14\Id-T^*T,\quad \tfrac14\Id-TT^*,\\
+ \tfrac12\Id-m^*m,\quad\tfrac12\Id-mm^*,\quad
+ \tfrac12\Id-n^*n,\quad\tfrac12\Id-nn^*,\\
+ PR-\tfrac12P,\qquad(\Id-P)(\tfrac12\Id-R).
+ \end{gathered}
+ \label{eq:all-localizers}
+\]
+The last pair can be symmetrized before using \([P,R]=0\).
+Localize both \(F_\pm\) in \eqref{eq:flat} by \(\W_1\), giving matrices
+with entries \(f(u^*(F_\pm)_{ab}v)\).
+
+Subnormality for each \(a=m,n\) gives the graded matrices
+\begin{equation}
+ S_{f,a}\bigl((i,u),(j,v)\bigr)
+   =f(u^*a^{*j}a^iv)\PSD,\qquad
+ i,j=0,1,2,\quad |u|\le2-i,\quad |v|\le2-j.
+ \label{eq:subnormal}
+\end{equation}
+The counterordered exponents \(j,i\) are essential.
+The order is \(43+7+1=51\).
+
+For every word \(|w|\le2\), the original scalar guards are
+\begin{equation}
+ f(w^*w)\le c(w)^2 f(1),
+ \quad c(w)=\prod_{a\text{ in }w}c_a,\quad
+ (c_m,c_{m^*},c_T,c_{T^*},c_R,c_P)
+ =(2^{-1/2},2^{-1/2},1/2,1/2,1,1).
+ \label{eq:word-guards}
+\end{equation}
+Finally impose the shared Hilbert--Schmidt Gram of
+\[
+ \{uP:u\in\W_1\}\cup\{vB:v\in\W_1\},
+\]
+divided by \(C\). Its upper blocks are
+\begin{equation}
+ G_{PP}(u,v)=\phi(u^*v),\quad
+ G_{PB}(u,v)=\phi(u^*vB),\quad
+ G_{BB}(u,v)=\psi(u^*vB).
+ \label{eq:old-gram}
+\end{equation}
+The lower cross block is the adjoint. Its entrywise symmetry equations
+are retained among the affine equalities.
+Add the scalar cones
+\[
+ \tfrac32-\phi(1)\ge0,\qquad
+ \frac1{k+1}-\psi(R^k)\ge0\quad(k=1,2,3,4).
+\]
+Maximize \(\phi(1)\).
+
+\subsection{The accepted exact reductions and their limits}
+
+Rotation charges are
+\[
+ q(m)=q(T)=1,\quad q(m^*)=q(T^*)=-1,\quad q(R)=q(P)=0.
+\]
+Set nonzero-charge moments to zero, then pinch each cone along its charge
+blocks. This preserves the objective and the optimum of the original
+model. Rotated domains need not stay in the same square: the only
+coordinate input is \(\sup |z|/L\), which is rotation invariant.
+
+The original assembly has \(1612\) real moments. Charge reduction leaves
+\(432\); the affine equalities have rank \(336\), giving \(96\) free
+coordinates. Common-kernel compression removes \(101\) directions and
+leaves \(230\) PSD blocks of maximum order \(12\).
+Those are prior executed assembly results, not results of a new run.
+The charge splittings before kernel removal are
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Family & Raw order & Charge blocks\\
+\midrule
+Ordinary Gram &43&15,10,10,4,4\\
+Subnormality &51&17,13,10,7,4\\
+Scalar localizer &7&3,2,2\\
+Flat derivative localizer &14&5,5,2,2\\
+Shared trace Gram &14&6,4,4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a self-contained reconstruction, eliminate equalities over the
+rationals, retaining \(\phi(1)\) as a free coordinate if possible. For an
+affine symmetric block \(A(y)=A_0+\sum_jy_jA_j\), select common independent
+columns by stacking columns over all coefficients, including \(A_0\).
+A rational matrix \(K\) with identity selected columns and
+\[
+ A_j=K^T(A_j)_{I,I}K\quad\text{for every coefficient }j
+\]
+gives exactly
+\(A(y)\PSD\Longleftrightarrow A(y)_{I,I}\PSD\).
+This describes the needed preprocessing mathematically.
+It proves equivalence, not strict feasibility or success at
+\eqref{eq:local-target}.
+
+\section{An equivalent lean specification}
+\label{sec:lean}
+
+The following analytical simplification preserves the original finite
+feasible set. It is a deletion of redundant cones, not a stronger
+mathematical claim about the optimum.
+
+\subsection{A conservative deletion with short proofs}
+
+Keep every original affine equality. For each functional retain the
+following eight scalar localizer matrices:
+\begin{equation}
+ \begin{gathered}
+ L_f(R),\quad L_f(\Id-R),\\
+ L_f(\tfrac14\Id-T^*T),\quad L_f(\tfrac14\Id-TT^*),\\
+ L_f(\tfrac12\Id-m^*m),\quad L_f(\tfrac12\Id-n^*n),\\
+ L_f(PR-\tfrac12P),\quad
+ L_f((\Id-P)(\tfrac12\Id-R)).
+ \end{gathered}
+ \label{eq:lean-localizers}
+\end{equation}
+Initially retain both flat blocks and both subnormality blocks for each
+functional, the shared Gram, mass cut, and all four shift cuts.
+Only the five word guards
+\begin{equation}
+ Rm,\quad Rm^*,\quad RT,\quad RT^*,\quad R^2
+ \label{eq:five-guards}
+\end{equation}
+are needed for each functional.
+
+Here are the exact recoveries of the deleted cones.
+\begin{enumerate}
+\item \(\Gamma_f\) is the \(i=j=0\) principal submatrix of
+ \(S_{f,m}\); the separate ordinary Gram is redundant.
+\item The \(P\) and \(\Id-P\) localizers are the Grams of
+ \(\{Pu\}\) and \(\{(\Id-P)u\}\), using \(P^2=P\).
+ All columns lie in the span of \(\W_2\).
+\item In \(S_{f,m}\), use the column combinations
+ \[
+  -(i=0,m^*u)+(i=1,u),\qquad u\in\W_1.
+ \]
+ Their Gram is
+ \([f(u^*(m^*m-mm^*)v)]=\eta^2L_f(B)\).
+ Since \(\eta>0\), \(L_f(B)\PSD\). The same construction for \(n\)
+ recovers \(L_f(B')\).
+\item Since
+ \[
+ \Id-B=(\Id-R)+TT^*,\qquad
+ \Id-B'=(\Id-R)+T^*T,
+ \]
+ their localizers are sums of a retained cone and ordinary Grams of
+ \(T^*u\), respectively \(Tu\), in \(\W_2\).
+\item The left coordinate norm localizers follow from
+ \[
+ \tfrac12\Id-mm^*=(\tfrac12\Id-m^*m)+\eta^2B,
+ \quad
+ \tfrac12\Id-nn^*=(\tfrac12\Id-n^*n)+\eta^2B'.
+ \]
+\item Single-letter norm guards follow from these localizers, except
+ that for \(R\) one uses
+ \[
+ R-R^2=(\Id-R)R(\Id-R)+R(\Id-R)R.
+ \]
+ The two retained localizers at test polynomials \(\Id-R,R\in\W_1\)
+ give \(f(R^2)\le f(R)\le f(1)\) using only degree-three moments.
+ For a two-letter word \(av\) with \(a\ne R\), the appropriate norm
+ localizer at \(v\in\W_1\), followed by its single-letter bound,
+ gives the product guard. For \(RP\), use \(RP=PR\).
+ The remaining cases are precisely \eqref{eq:five-guards}.
+\end{enumerate}
+All recovery arguments use moments of degree at most four, so they apply
+to the truncated model, not merely to actual operators.
+
+This conservative specification has \(40\) unrotated cone families:
+\[
+ 16+4+4+10+1+1+4=40,
+\]
+in the order scalar localizers, flat blocks, subnormality blocks, scalar
+word guards, shared Gram, mass cut, shift cuts. Their charge splitting has
+at most
+\[
+ 48+16+20+10+3+1+4=102
+\]
+blocks before common-kernel removal.
+
+\subsection{Reflection reduces the inventory further}
+
+Apply the exact identity \(\phi\circ\mathcal S=\phi\), exclusively for
+\(\phi\). The substitution is an invertible change of the relevant
+degree-one and degree-two column spaces. It shows that:
+\begin{itemize}
+\item the \(\phi,n\) subnormality cone is a congruent copy of the
+ \(\phi,m\) cone;
+\item the \(\phi,F_-\) cone follows from \(\phi,F_+\), with a sign
+ change on the second column family;
+\item the \(\phi,n\) right norm localizer follows from the
+ \(\phi,m\) right norm localizer;
+\item the \(\phi\) left \(T\)-norm localizer follows from the right one.
+\end{itemize}
+Delete these four cones. The \(\phi\) guard for \(RT^*\) is the reflection
+of that for \(RT\), and the \(\psi\) guard for \(R^2\), namely
+\(\psi(R^4)\le1\), follows from the stronger existing cut
+\(\psi(R^4)\le1/5\).
+
+The final lean specification therefore retains:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Family & \(\phi\) & \(\psi\)\\
+\midrule
+Scalar localizers &6&8\\
+Flat derivative blocks &1&2\\
+Subnormality blocks &1&2\\
+Word guards &\(Rm,Rm^*,RT,R^2\)&\(Rm,Rm^*,RT,RT^*\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The six \(\phi\) scalar localizers are \(R,\Id-R\), the right \(T\)
+norm, the right \(m\) norm, and the two counting localizers.
+Retain the common Gram, mass cut and four shift cuts.
+This is \(34\) unrotated families and at most
+\begin{equation}
+ \boxed{42+12+15+8+3+1+4=85}
+ \label{eq:lean-count}
+\end{equation}
+charge-split blocks.
+The \(96\) affine variables are unchanged.
+Existing common-kernel congruences apply to every retained block, so the
+maximum compressed order remains at most \(12\).
+The number \(85\) is an analytical upper inventory, not a newly assembled
+final count.
+
+\paragraph{What this does and does not permit.}
+Both physical derivative directions remain enforced: their equivalence
+for \(\phi\) uses its exact reflection identity, while both are retained
+explicitly for \(\psi\). Do not assume reflection invariance of \(\psi\).
+Preserve \emph{all} old affine equalities, including symmetry equations
+introduced when constructing subsequently deleted matrices.
+Finally, recovering \(L_f(B)\) from subnormality divides by \(\eta^2\).
+The equivalence is exact, but explicit redundant cones can be useful for
+numerical scaling. The lean specification is an option for reducing the
+certificate search, not evidence that deleting every redundant cone
+necessarily improves numerical performance.
+
+\section{Common Hilbert--Schmidt data without new moments}
+\label{sec:hs}
+
+These are valid strengthenings of the original finite model.
+Their numerical gain, and whether every consequence is independent of the
+old constraints, are unknown.
+
+\subsection{Two linear cuts from the full resolvent and both defects}
+
+Write
+\[
+ r=\psi(R),\qquad b=\psi(B),\qquad c=\psi(B').
+\]
+The normalized Hilbert--Schmidt Gram of \(R,B,B'\) is exactly
+\begin{equation}
+ \begin{pmatrix}
+ 2r&r&r\\ r&b&c\\ r&c&b
+ \end{pmatrix}\PSD.
+ \label{eq:core-hs}
+\end{equation}
+Indeed, \eqref{eq:area} gives the \(RR\) entry;
+conjugation gives
+\(\Tr(RB')=\Tr(RB)\) and \(\Tr(B'^2)=\Tr(B^2)\).
+All these products are trace class.
+
+Given the already valid \(r,b,c\ge0\), condition \eqref{eq:core-hs} is
+equivalent to the two additional linear cuts
+\begin{equation}
+ \boxed{\psi(B')\le\psi(B),\qquad
+        \psi(B)+\psi(B')\ge\psi(R).}
+ \label{eq:new-linear}
+\end{equation}
+There is no endpoint issue at \(r=0\).
+One can see the signs directly, without division:
+\[
+ b-c=\frac{\|B-B'\|_{\rm HS}^2}{2C},\qquad
+ b+c-r=\frac{\|R-B-B'\|_{\rm HS}^2}{2C}.
+\]
+Alternatively diagonalize \eqref{eq:core-hs} into symmetric and
+antisymmetric defect directions. These cuts have degree at most two and
+use no new variables. In particular
+\[
+ \tfrac12\psi(R)\le\psi(B)\le\psi(R).
+ \label{eq:consequence}
+\]
+The weighted inequality
+\(\psi(T^*T)\ge\psi(TT^*)\) implicit here is not an operator
+hyponormality assertion about \(T\).
+
+\subsection{A sixteen-column replacement for the shared Gram}
+
+Use the normalized Hilbert--Schmidt inner product
+\(\langle A_1,A_2\rangle_C=C^{-1}\Tr(A_1^*A_2)\).
+Replace \eqref{eq:old-gram} by the Gram of
+\begin{equation}
+ \{uP:u\in\W_1\}\cup\{vB:v\in\W_1\}\cup\{R,B'\}.
+ \label{eq:new-columns}
+\end{equation}
+Retain its old entries. The additional upper entries are
+\begin{align}
+ G_{uP,R}&=\phi(u^*R),&
+ G_{vB,R}&=\psi(v^*R),&
+ G_{RR}&=2\psi(R),\label{eq:new-r}\\
+ G_{uP,B'}&=\phi(u^*B'),&
+ G_{vB,B'}&=\psi(v^*B'),&
+ G_{B'B'}&=\psi(B),\label{eq:new-b}\\
+ G_{R,B'}&=\psi(R).&&&&\label{eq:new-rb}
+\end{align}
+The adjoints fill the lower triangle.
+Every entry is already in the degree-four dictionary; the new entries
+in fact have degree at most three.
+The raw order is \(16\), with charge blocks
+\[
+ \boxed{8,\ 4,\ 4}.
+\]
+This remains below the original global maximum compressed order \(12\).
+It contains the original Gram as a principal submatrix and implies
+\eqref{eq:new-linear}.
+Replacing the old shared Gram in the lean specification by this one
+introduces no new variables or charge-block families.
+Its charge-split cone inventory is still at most \(85\).
+No new affine elimination or kernel count has been executed.
+
+\subsection{The common complementary-spectrum reserve}
+
+The new resolvent column has a useful exact interpretation.
+The column \(RP\) is already present in \(\{uP\}\), so replace \(R\) by
+\[
+ X=(\Id-P)R=R-RP
+\]
+using an invertible column operation. There is no need to add a
+seventeenth column. Then
+\begin{equation}
+ \langle uP,X\rangle_C=0,\qquad
+ \|X\|_C^2=2\psi(R)-\phi(R^2),
+ \label{eq:tail}
+\end{equation}
+and
+\[
+ \langle vB,X\rangle_C
+ =\psi(v^*R)-\psi(v^*RP).
+ \label{eq:tail-overlap}
+\]
+The orthogonality follows from the disjoint right supports \(P\) and
+\(\Id-P\), with \([P,R]=0\). This gives, in particular,
+\[
+ \phi(R^2)\le2\psi(R).
+\]
+The improvement is that the unused spectral mass is a common
+Hilbert--Schmidt vector with specified overlaps, rather than independent
+exterior scalar data.
+It does not by itself show that the target optimum is attained.
+
+\section{Small optional additions and a limited fallback}
+\label{sec:extra}
+
+\subsection{Separate higher resolvent columns}
+
+If a further degree-four strengthening is useful, append \(R^k\)
+\emph{separately to the original fourteen-column Gram}, for \(k=2,3\).
+Use
+\[
+ G_{uP,R^k}=\phi(u^*R^k),\quad
+ G_{vB,R^k}=\psi(v^*R^k),\quad
+ G_{R^k,R^k}=\frac1{2k-1}.
+\]
+The true last diagonal is \(\Tr R^{2k}/C\), at most the displayed
+constant by \eqref{eq:berezin}. Inflating only that diagonal preserves
+positivity. Each individual matrix uses no new moments and splits into
+\(7,4,4\). Its charge-\(\pm1\) blocks duplicate existing blocks.
+One may therefore keep just its additional charge-zero block.
+Do not combine different bare powers, or append them to
+\eqref{eq:new-columns}, without supplying their mutual full-trace entries.
+
+There is also the exact bound
+\[
+ \frac{k+1}{k}\psi(R^k)
+ \le\frac{\Tr R^{k+1}}C\le2\psi(R^k),\qquad k\ge1.
+\]
+For the upper bound, put \(A_k=\Tr R^{k+1}\),
+\(X_k=\Tr(R^kTT^*)\). The \(k+1\) nonnegative terms of
+\eqref{eq:power} include two equal endpoint terms \(X_k\), so
+\(A_k\ge2X_k\); now \(C\psi(R^k)=A_k-X_k\).
+The lower bound is the accepted weighted arithmetic--geometric-mean
+comparison of those terms.
+For the separate \(R^2\) column, \(2\psi(R^3)\) is consequently another
+valid affine diagonal upper bound. It can be imposed as a separate
+positive matrix. None of these options requires higher-degree moments.
+
+\subsection{A stronger already available mass cap}
+
+The prior computer-assisted unrestricted bound
+\[
+ \lambda_k(D)>
+ c_\star\frac{\pi k}{|D|},\qquad
+ c_\star=\frac{6596868440064}{2150618428331},
+\]
+is available as a previously checked input with its existing
+computer-assisted status. If retained as an input, replace \(p\le3/2\) by
+\[
+ p\le\alpha_\star:=
+ \frac{4\cdot2150618428331}{6596868440064}.
+\]
+This costs no new moments and improves the residual mass cap as well.
+The route remains self-contained with the weaker \(3/2\) cap if that
+additional input is not used. Neither cap proves
+\eqref{eq:local-target}.
+
+\subsection{Exact derivative factorization is a fallback, not the first task}
+
+The base model uses \eqref{eq:flat}, rather than every exact derivative
+factorization. If a genuine obstruction survives the cheap common-data
+additions, an already specified strengthening introduces
+\[
+ S=R^{1/2},\qquad V_\pm=D_\pm S,
+\]
+with
+\begin{gather*}
+ S^2=R,\quad0\preceq S\preceq\Id,\quad V_\pm^*V_\pm=\Id-R,\\
+ SV_+=T,\quad SV_-=-T^*,\quad
+ SV_+=-V_-^*S,\quad [S,R]=[S,P]=0.
+\end{gather*}
+For each state, augment \(\W_2\) with
+\[
+ S\W_1,\quad V_+\W_1,\quad V_-\W_1,\quad
+ V_+^*\W_1,\quad V_-^*\W_1.
+\]
+These are \(78\) selected columns. Use a common dictionary for their
+pairings, impose the displayed identities wherever entries exist, and
+use their contraction norm guards. The rotation charges are zero for
+\(S\), \(+1\) for \(V_+,V_-^*\), and \(-1\) for \(V_-,V_+^*\).
+The principal Grams split into \(26,18,18,8,8\).
+This strengthening has not been implemented or solved, and no adequacy
+theorem guarantees it will pass.
+Do not enlarge the model merely because a larger model is available.
+
+\section{What a successful certificate must establish}
+\label{sec:certificate}
+
+Let \(A_i(y)\PSD\) denote the finitely specified affine moment matrices
+and \(e_j(y)=0\) the preserved affine equalities, with objective \(p\).
+A dual certificate for \(\gamma\) has a coefficient identity of the form
+\[
+ \gamma-p=\sum_i\langle Z_i,A_i(y)\rangle+\sum_j a_je_j(y),
+ \qquad Z_i\PSD.
+\]
+It proves \(p\le\gamma\) for every feasible table, hence for the averaged
+data of every domain in the local box.
+With \(\gamma\le775/768\), \eqref{eq:main-payoff} proves the universal
+ninety-nine percent theorem.
+A certified feasible primal point above the local target would reject
+that finite relaxation, not the domain inequality.
+
+A useful eventual numerical search target is
+\(\gamma_0=1009/1000\), leaving
+\[
+ \frac{775}{768}-\frac{1009}{1000}=\frac{11}{96000}
+\]
+for rationalization and residuals.
+No assertion is made that this value is attainable.
+Replace dual PSD matrices by rational Gram factors, expand the identity
+in the original common moment dictionary, and eliminate normalizations
+exactly. For residual coefficient vectors \(r_\phi,r_\psi\),
+\begin{equation}
+ \left|\text{residual evaluation}\right|
+ \le \tfrac32\|r_\phi\|_1+\|r_\psi\|_1.
+ \label{eq:residual}
+\end{equation}
+If the stronger mass cap is used, replace \(3/2\) by \(\alpha_\star\).
+An error at most \(1/10000\) fits the displayed reserve.
+For the smaller-box target, a separate certificate must meet
+\(257/256\); the constants are not interchangeable.
+
+The existing reduced cone coefficients range from \(2^{-61}\) to
+\(2^{61}\). Exact elimination creates reciprocal powers of \(\eta\).
+Common-kernel removal does not establish strict feasibility.
+Possible preparations already available are alternative rational pivots
+in the \(432\)-moment representation, equilibration, retention of useful
+redundant cones, and the smaller-box tradeoff.
+No solve time, precision requirement, or new coefficient range has been
+measured. The new Gram additions retain the same moment-residual
+accounting \eqref{eq:residual}.
+
+There is no geometric-mask error, spectral truncation error, momentum
+quadrature error, or occupied-rank error in a valid finite operator dual.
+The actual difficulty is proving its coefficient identity and positive
+dual matrices at the required objective value.
+
+\section{Avoid the known detours}
+\label{sec:detours}
+
+The original geometric finite alternatives are valid but have
+astronomical pattern bounds. Checking one threshold per mask and certifying
+intervals of domains do not supply a manageable universal cover.
+The present shifted-trace route is intended to avoid that enumeration.
+
+Same-momentum scalar Fourier relaxations with a free exterior outcome
+admit excess-count models. Refining their scalar grid or adding arbitrary
+same-momentum moment positivity preserves those bad points.
+They are not Dirichlet domains and do not refute the common operator
+model here. The common resolvent, both derivative directions, coordinate
+relations, and trace bridges are precisely additional information that
+must not be discarded.
+
+Neither \(\eta=0\) nor a one-sided derivative model is an interchangeable
+limit of the positive-\(\eta\), two-sided problem.
+Finite matrix size is not an adequacy theorem.
+Do not infer that an optimum above the target supplies a domain
+counterexample, or that higher moment degree must eventually settle it.
+
+The verified one-circular-hole results and restricted necklace
+certificates remain useful special cases. A necklace count at a chosen
+energy does not close the quantifiers over arbitrary geometry and every
+energy. They are not needed for the shifted-trace local certificate.
+The earlier compact scalar filter is also an alternative sign problem,
+not a prerequisite here. No unbounded filter hierarchy is needed to
+prove only \eqref{eq:goal}.
+
+\section{The next work and the stopping criterion}
+\label{sec:next}
+
+The immediate analytical continuation should use the main
+\((L_0,M_0)\) target, the unchanged degree-four common dictionary, and
+the explicit sixteen-column common Gram. The lean equivalent cone list
+is available when it helps control bookkeeping; redundant cones may be
+retained when they provide useful scaling.
+
+The new task is to extract a dimension-independent comparison or a small
+dual combination reaching \(775/768\), with all coefficients interpreted
+on the common data. The two linear cuts and the complementary-spectrum
+reserve identify concrete additional terms to use.
+The optional separate resolvent-power columns can be considered before
+introducing new operator letters.
+There is presently no candidate dual and no known optimum.
+
+The first informative test
+is one suitably scaled primal--dual solve of a fully specified variant,
+followed by exact certification of any successful dual.
+No such solve was performed in this phase.
+A certified obstruction to the small variant should determine a targeted
+next constraint; it does not justify open-ended expansion.
+Use the \(78\)-column factorization augmentation only if it addresses a
+specific missing relation.
+
+\begin{quote}
+\textbf{Completion means a universal ninety-nine percent bound.}
+Stop once a rigorous local certificate plus the paid localization proves
+\eqref{eq:goal}. Exact coefficient one, a realization theorem, optimal
+collar constants, and a complete classification of equality are unnecessary.
+Until the local bound is certified, report the universal theorem as open.
+\end{quote}
+
+\section{Handoff record}
+
+\begin{description}
+\item[Objective and exact claim.]
+Prove \(|D|\lambda_k(D)\ge(99/100)4\pi k\) for every nonempty bounded
+open planar domain and every rank.
+\item[Status.]
+Accepted analytic reductions and new analytical simplifications;
+the universal target and the requisite finite optimum remain open.
+\item[Hypotheses and conventions.]
+Friedrichs Dirichlet operators, inclusive counts, all multiplicities;
+no favorable geometry or topology hypotheses. The finite model uses
+positive \(\eta=2/L\), both derivative directions, and nontracial states.
+\item[Inputs and dependencies.]
+All necessary operator definitions, accepted identities, finite equality
+and cone prescriptions, localization constants, and certification
+rules are stated in this document. The public reference below is
+supplementary.
+\item[Established progress and first unresolved implication.]
+Equivalent lean cone inventory at most \(85\), shared-resolvent and
+two-defect Gram additions without new moments, and an exact
+eightfold smaller-box option. No proof of the required local objective
+bound follows yet.
+\item[Ruled-out shortcuts.]
+Unpaid scalar exterior data, removal of one physical derivative direction
+without a valid symmetry, divergent trace cancellation, treating small
+matrix order or assembly as proof, and optimizing unrelated special
+geometries instead of the local certificate.
+\item[Artifacts and implementation status.]
+This standalone TeX report specifies the new variants.
+The original base model had prior executed exact assembly and preprocessing;
+the lean and strengthened variants have not been assembled or optimized.
+\item[Numerical evidence and missing objects.]
+No candidate optimum, dual coefficient identity, or successful universal
+certificate is available. No numerical evidence for the adequacy of
+degree four is asserted.
+\item[Checks and limits.]
+The prior checked inputs are accepted for continuation. The new work
+consisted of hand derivations and bounded independent mathematical reviews
+before consolidation. Document compilation checks syntax only.
+No mathematical program was executed in this phase.
+\item[Next decisive task.]
+Produce a valid comparison or certifiable dual at \(775/768\) using the
+explicit common-data constraints. A later focused solve can test
+adequacy.
+\end{description}
+
+\begin{thebibliography}{9}
+\bibitem{Speciel}
+R.~Speciel,
+\emph{Planar Dirichlet eigenvalue bounds from a trace identity},
+arXiv:2610.05636 (2026).
+\url{https://arxiv.org/html/2610.05636}.
+The unshifted area trace, scalar sum rules, and universal \(2/3\) bound
+are the underlying accepted inputs; the shifted and finite-model
+statements needed here are explicitly given above.
+\end{thebibliography}
+\end{document}

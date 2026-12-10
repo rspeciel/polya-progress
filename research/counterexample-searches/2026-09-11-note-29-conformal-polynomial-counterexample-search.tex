@@ -1,0 +1,428 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05, 2026-11-19
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+\newcommand{\D}{\mathbb D}
+\title{Conformal polynomial domains as a P\'olya test family\\
+\large A full-space search and an exact rank-83 exclusion}
+\author{Working research notes}
+\date{5 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A conformal map of the disk moves the domain geometry into a polynomial
+mass weight while leaving Dirichlet energy unchanged. This gives an
+explicit curved-domain trial space with rational stiffness, mass and
+normalized area data. We record 219 floating-point parameter-level
+eigensolves, always evaluating the first 100 ranks. A sixth-harmonic
+perturbation lowers the area-normalized rank-83 value substantially,
+but the best computed ratio remains \(1.06671512\).
+An exact Bessel sign computation and enclosing-disk comparison prove that
+this candidate, and its entire amplitude interval \(0\le c\le3/4\), cannot
+violate P\'olya at that rank. No assertion about all ranks is made.
+\end{abstract}
+
+\section{Family, univalence, and exact area}
+Let \(\D=\{|z|<1\}\). The principal family is
+\begin{equation}\label{eq:single}
+ f_{m,c}(z)=z+\frac{c}{m+1}z^{m+1},\qquad
+ m\in\mathbb N,\quad 0\le c<1,\qquad
+ \Omega_{m,c}=f_{m,c}(\D).
+\end{equation}
+The secondary test used
+\begin{equation}\label{eq:two}
+ f(z)=z+\frac{a}{p+1}z^{p+1}+\frac{b}{q+1}z^{q+1},
+ \quad p\ne q,\quad p,q\ge1,\quad |a|+|b|<1,
+\end{equation}
+with real \(a,b\).
+If \(\|f'-1\|_{L^\infty(\D)}\le\gamma<1\), integration along the
+straight segment between \(z,w\in\D\) gives
+\[
+ |f(z)-f(w)-(z-w)|\le\gamma|z-w|.
+\]
+Thus these maps are injective and bi-Lipschitz on the closed disk; their
+derivatives do not vanish there. No numerical univalence assumption is
+needed. Orthogonality of monomials gives the exact areas
+\begin{align}
+ |\Omega_{m,c}|&=\pi\alpha,\qquad
+ \alpha=1+\frac{c^2}{m+1},\label{eq:areaone}\\
+ |f(\D)|&=\pi\alpha,\qquad
+ \alpha=1+\frac{a^2}{p+1}+\frac{b^2}{q+1}.\label{eq:areatwo}
+\end{align}
+The mixed contribution to the \emph{total area} vanishes, but it does
+not vanish in the mass matrix.
+
+\section{A conforming criterion without boundary approximation}
+\status{\StatusProved}
+Pullback to the disk changes the Rayleigh quotient into
+\[
+ \mathcal R_f(v)=
+ \frac{\int_\D|\nabla v|^2}
+      {\int_\D |f'|^2|v|^2},\qquad v\in H^1_0(\D).
+\]
+We used the entire space
+\[
+ V_N=(1-x^2-y^2)\mathcal P_N(x,y),\qquad
+ d_N=(N+1)(N+2)/2,
+\]
+where \(\mathcal P_N\) denotes real polynomials of total degree at most
+\(N\). Pullback by \(f^{-1}\) gives a conforming subspace of
+\(H^1_0(f(\D))\). If \(K,M_f\) are its full energy and mass matrices,
+the \(k\)-th generalized Ritz value \(\mu_{k,N}\) satisfies
+\[
+ \lambda_k(f(\D))\le\mu_{k,N},\qquad
+ \frac{|f(\D)|\lambda_k(f(\D))}{4\pi k}
+       \le\frac{\alpha\mu_{k,N}}{4k}.
+\]
+This inequality's direction is crucial: a Ritz ratio greater than one
+does not prove that the true ratio is greater than one.
+
+The two-frequency weight used in assembly is the full expression
+\[
+\begin{split}
+ |f'|^2={}&1+a(z^p+\bar z^p)+b(z^q+\bar z^q)
+       +a^2|z|^{2p}+b^2|z|^{2q}\\
+       &+ab(z^p\bar z^q+z^q\bar z^p).
+\end{split}
+\]
+All lower modes, angular couplings, mixed terms and quadratic mass
+corrections enter the generalized eigenproblem. No isolated-mode
+Rayleigh quotient was substituted for the required \(k\)-dimensional
+maximum.
+
+For rational coefficients \(a,b,c\), the real monomial basis gives
+rational matrices \(\bar K=K/\pi\), \(\bar M=M_f/\pi\), because odd
+moments vanish and
+\begin{equation}\label{eq:moments}
+ \frac1\pi\int_\D x^{2u}y^{2v}\dd x\dd y
+ =\frac{(2u)!(2v)!}
+        {4^{u+v}u!v!(u+v+1)!}.
+\end{equation}
+Thus the following is an exact curved-domain specialization of the
+certificate proved in note 10.
+
+\begin{proposition}\label{prop:certificate}
+Let \(Q\) be a rational \(d_N\) by \(k\) matrix. If
+\begin{equation}\label{eq:certificate}
+ \boxed{\quad Q^T(4k\bar M-\alpha\bar K)Q\succ0,\quad}
+\end{equation}
+then \(|f(\D)|\lambda_k(f(\D))<4\pi k\).
+\end{proposition}
+\begin{proof}
+Strict positivity implies that \(Q\) has independent columns. Every
+nonzero function in its \(k\)-dimensional image has quotient less than
+\(4k/\alpha\). Min--max and \(|f(\D)|=\pi\alpha\) give the result.
+\end{proof}
+
+Here even the factor \(\pi\) cancels: the area normalization, moments,
+and positive-definiteness test are all rational. Rational \(LDL^T\)
+pivots, or interval-enclosed pivots with positive lower bounds, would
+make the endpoint directly checkable. No positive matrix satisfying
+\eqref{eq:certificate} was found.
+
+\section{What was computed}
+\status{\StatusHeuristic\ numerical discovery}
+For conditioning, the executed solver used the equivalent complex basis
+\[
+ (1-r^2)r^{|\ell|}
+ P_j^{(2,|\ell|)}(2r^2-1)e^{i\ell\theta},
+ \qquad |\ell|+2j\le N,
+\]
+normalized to make the unweighted disk mass the identity. Conjugate
+angular indices recover the real trial space. Polynomial moments were
+assembled before floating-point eigensolution; this did not certify the
+rounding in the normalized matrices or their eigenvalues.
+The dimensions at \(N=20,30,40\) were \(231,496,861\).
+
+There were \textbf{219 parameter-level generalized eigensolves}, with
+all ranks \(1\le k\le100\) examined in each solve:
+\begin{itemize}
+\item 72 at \(N=20\): \(m=1,\ldots,12\) and
+      \(c=0,.25,.5,.75,.95,.99\);
+\item 123 at \(N=30\): 48 coarse single-frequency cases, 26 further
+      single-frequency cases, and 49 two-frequency cases;
+\item 24 at \(N=40\): 14 single-frequency grid cases, three
+      single-frequency refinements, and seven two-frequency refinements.
+\end{itemize}
+Four additional solves were validation runs, not additional search
+parameters. Repeated disk cases and refinements are included in these
+solve counts.
+
+The 49 two-frequency cases used
+\[
+ (p,q,a)\in\{(4,5,.30),(4,7,.30),(4,9,.30),
+ (6,4,.47),(6,7,.47),(6,9,.47),(6,12,.47)\}
+\]
+and \(b=-.3,-.2,-.1,0,.1,.2,.3\). The seven \(N=40\)
+two-frequency refinements kept \((p,q,a)=(6,9,.47)\) and this \(b\)
+grid. Every tested map satisfied the stated univalence bound.
+The remaining complete single-frequency parameter lists did not survive.
+
+Selected results for \(\alpha\mu_{k,N}/(4k)\) are:
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+family&parameters&\(k\)&\(N\)&Ritz ratio\\
+\midrule
+single&\(m=6,c=.47\)&83&30&1.066715504671\\
+single&\(m=6,c=.47\)&83&40&1.066715120809\\
+two&\(p=6,q=9,a=.47,b=\pm.1\)&83&30&1.070362902205\\
+two&\(p=6,q=9,a=.47,b=\pm.1\)&83&40&1.070323817952\\
+single&\(m=4,c=.30\)&88&40&1.0680136202\\
+single&\(m=6,c=.50\)&83&30&1.06958717\\
+single&\(m=6,c=.50\)&83&40&1.06956844\\
+single&\(m=6,c=.25\)&94&20&1.07930975\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the best point the Ritz eigenvalue was \(343.315491539169\) at
+\(N=30\) and \(343.315367995717\) at \(N=40\). The two-frequency
+\(N=40\) value was \(344.143188605398\). No tested ratio was below one.
+The best noncircular \(N=20\) value in the table was worse than that
+truncation's best disk value, \(1.07327604\) at rank 90.
+
+For comparison, independently located disk zeros gave
+\[
+ \nu_{83}=\nu_{84}=j_{3,5}^2\approx376.725399432167,\qquad
+ \frac{\nu_{83}}{332}\approx1.134715058530624.
+\]
+The preceding doublet was
+\(\nu_{81}=\nu_{82}=j_{5,4}^2\approx360.245481919752\).
+The rank-88 disk ratio was about \(1.0931304122\).
+These decimal zero locations are numerical benchmarks; the rigorous
+rank-83 bound used below is obtained separately by rational arithmetic.
+
+\subsection{Validation and provenance}
+The maximum relative discrepancies of the first 100 disk Ritz values
+from independently bisected library Bessel zeros were approximately
+\[
+ 1.15336\cdot10^{-2}\ (N=20),\quad
+ 1.91\cdot10^{-9}\ (N=30),\quad
+ 1.78\cdot10^{-15}\ (N=40).
+\]
+At \(N=40,m=4,c=.3\), the first-100 normalized matrix residuals were at
+most \(2.11\cdot10^{-16}\), and the mass orthonormality discrepancy
+was at most \(1.32\cdot10^{-14}\). These test the finite eigensolver;
+they do not bound the continuum discretization error.
+
+The selected values, known grids, aggregate counts and validation
+summaries are retained in
+\path{research/counterexample-searches/2026-09-11-note-29-conformal-polynomial-counterexample-search/29_conformal_search_records.json}.
+The original eigensolver source, complete parameter log, matrices,
+Ritz vectors and full spectra had already been deleted before recording.
+No fresh reproduction of all 219 searches is claimed. In contrast,
+the exact disk checker below has been reconstructed, retained, and
+rerun during recording.
+
+\section{Why the sixth harmonic was promising}
+\status{\StatusProved\ local variation; insufficient for a counterexample}
+The disk doublet at ranks 83--84 has angular order three.
+At \(m=6\), the first-order weight \(2cr^6\cos6\theta\) couples its
+opposite angular modes. Its normalized radial matrix element is
+\[
+ \beta=\frac{\int_0^1r^7J_3(j_{3,5}r)^2\dd r}
+              {\int_0^1rJ_3(j_{3,5}r)^2\dd r}=\frac17.
+\]
+One can obtain this exact identity without numerically evaluating
+oscillatory integrals. The boundary normal velocity of \(f_{6,c}\)
+at \(c=0\) is \(\cos6\theta/7\). A normalized angular
+\(\cos3\theta\) disk eigenfunction has squared normal derivative
+\((2\nu/\pi)\cos^2 3\theta\). Hadamard's formula, together with
+\(\int_0^{2\pi}\cos6\theta\cos^2 3\theta\dd\theta=\pi/2\), gives
+the variation \(-\nu/7\); the sine mode gives \(+\nu/7\).
+Comparing with the mass variation proves the displayed moment identity.
+Thus, for sufficiently small positive \(c\),
+\[
+ \lambda_{83}(\Omega_{6,c})=\nu(1-c/7+O(c^2)),\qquad
+ \lambda_{84}(\Omega_{6,c})=\nu(1+c/7+O(c^2)).
+\]
+Area has no linear change. This explains the choice of harmonic,
+but there are 82 required lower modes and nontrivial interactions
+at finite \(c\). The full polynomial trial spaces include all of them.
+The observed downward branch is not itself a rank-83 certificate.
+
+\section{An exact geometric exclusion}
+\status{\StatusProved}
+For \(\Omega_{m,c}\) one has the simple containment
+\[
+ \Omega_{m,c}\subset R\D,\qquad R=1+c/(m+1).
+\]
+Dirichlet monotonicity therefore gives the genuine lower bound
+\begin{equation}\label{eq:containment}
+ \frac{|\Omega_{m,c}|\lambda_k(\Omega_{m,c})}{4\pi k}
+ \ge
+ \frac{\nu_k}{4k}\,
+ \frac{1+c^2/(m+1)}{(1+c/(m+1))^2}.
+\end{equation}
+The last factor decreases on \(0\le c\le1\), with infimum
+\((m+1)/(m+2)\). Consequently a certified disk bound satisfying
+\[
+ \frac{\nu_k}{4k}\frac{m+1}{m+2}>1
+\]
+excludes the entire amplitude range at that fixed \(m,k\).
+This is a rank-dependent high-harmonic screening criterion, not an
+all-rank exclusion of conformal polynomial domains.
+
+\subsection{Exact disk count at \texorpdfstring{\(E=3767/10\)}{E=3767/10}}
+Define the normalized Bessel series
+\[
+ S_\ell(E)=\sum_{j=0}^\infty
+ \frac{(-E/4)^j\ell!}{j!(\ell+j)!}
+ =\ell!\left(\frac2{\sqrt E}\right)^\ell J_\ell(\sqrt E).
+\]
+For rational \(E\), every partial sum is rational. If the absolute
+term ratio after term \(N\) is less than one, all subsequent ratios
+decrease, and the infinite sum lies between the partial sums at
+\(N\) and \(N+1\). A strict common sign of these two rational numbers
+therefore certifies the sign of \(J_\ell(\sqrt E)\).
+
+The retained checker evaluates these signs for orders \(0\le\ell\le19\)
+at \(x=1,2,\ldots,19,\sqrt E\), first with 80 and independently with
+160 terms. It also checks the preliminary thresholds \(E=370,376\).
+All signs are nonzero and both truncation lengths give identical results.
+To justify that sign changes count every zero, rather than only an
+odd number of zeros, use the following two elementary controls.
+
+First, \(S_\ell(x^2)>0\) for \(0<x\le1\), by the first two terms and
+the decreasing alternating tail. Second,
+\[
+ y(x)=\sqrt{x}J_\ell(x),\qquad
+ y''+\left(1-\frac{\ell^2-1/4}{x^2}\right)y=0.
+\]
+Between consecutive positive zeros, integration against \(y\) and
+the one-dimensional Dirichlet Poincar\'e inequality give spacing
+at least \(\pi\) for \(\ell\ge1\).
+For \(\ell=0\) and \(x\ge1\) the coefficient is at most \(5/4\),
+so spacing is at least \(2\pi/\sqrt5>2\). Every sampling interval
+has length at most one. Zeros are simple by uniqueness for this ODE;
+thus each interval contains exactly one zero when its signs differ,
+and none otherwise.
+Finally, angular orders \(\ell\ge20\) have Dirichlet Rayleigh quotient
+at least \(\ell^2\ge400>E\), so no omitted order contributes.
+
+At each of \(E=370,376,3767/10\), the exact radial zero counts for
+orders \(0,\ldots,19\) are
+\[
+ (6,5,5,4,4,4,3,3,2,2,2,1,1,1,1,0,0,0,0,0).
+\]
+Order zero has multiplicity one and the others multiplicity two.
+Their total is \(6+2\cdot38=82\). In particular,
+\begin{equation}\label{eq:disklower}
+ N_\D(3767/10)=82,\qquad \nu_{83}>3767/10.
+\end{equation}
+The strict endpoint follows from the nonzero certified endpoint signs.
+This proof uses neither floating Bessel values nor an assumption about
+the ordering of nearby disk doublets.
+
+\begin{proposition}\label{prop:exclusion}
+For every \(0\le c\le3/4\),
+\[
+ |\Omega_{6,c}|\lambda_{83}(\Omega_{6,c})>4\pi\cdot83.
+\]
+At the numerical candidate \(c=47/100\), the ratio is strictly greater
+than \(1904079121/1852589880=1.0277931136\ldots\).
+\end{proposition}
+\begin{proof}
+Combining \eqref{eq:containment} and \eqref{eq:disklower}, it suffices
+that
+\[
+ D(c)=\frac{3767}{10}(1+c^2/7)-332(1+c/7)^2
+     =\frac{447}{10}-\frac{664}{7}c+\frac{23049}{490}c^2>0.
+\]
+Its derivative is increasing but still negative at \(c=1\), so
+\(D\) decreases on \([0,1]\). The exact endpoint value is
+\[
+ D(3/4)=129/7840>0.
+\]
+Substitution of \(c=47/100\) gives the claimed rational ratio.
+\end{proof}
+
+The two-frequency candidates \(p=6,q=9,a=.47,b=\pm.1\) are also
+excluded at rank 83. Indeed, their enclosing radius is at most
+\(1+.47/7+.1/10\), and \eqref{eq:disklower} gives
+\[
+ \frac{|f(\D)|\lambda_{83}(f(\D))}{332\pi}
+ >
+ \frac{1905924951}{1887473120}
+ =1.0097759437\ldots .
+\]
+This last statement concerns those two parameter points, not the
+whole two-frequency class.
+
+\section{Strongest conclusion and remaining calculation}
+The exact checker is
+\path{research/counterexample-searches/2026-09-11-note-29-conformal-polynomial-counterexample-search/29_disk_count_certificate.py}.
+
+Its retained output is
+\path{research/counterexample-searches/2026-09-11-note-29-conformal-polynomial-counterexample-search/29_disk_count_certificate.json}.
+
+It uses integer and rational arithmetic only, asserts agreement of both
+series truncations, checks the count and all rational inequalities above,
+and writes no files when run normally.
+
+The strongest conclusion here is a continuum exclusion of the whole
+single-frequency interval in Proposition~\ref{prop:exclusion}, despite
+the favorable single-branch variation and the numerical improvement.
+The numerical search itself excludes no additional continuum parameters.
+A further conformal search would need another rank or parameters outside
+the proved interval, screened first by \eqref{eq:containment}; any
+positive endpoint must supply \eqref{eq:certificate}. Simply increasing
+precision for the excluded \(m=6,c=.47,k=83\) candidate cannot change
+its assessment.
+
+This conformal \emph{domain deformation} is distinct from the proposed
+holomorphic balancing of oscillator weights refuted in note 26.
+Neither result should be substituted for the other.
+\end{document}

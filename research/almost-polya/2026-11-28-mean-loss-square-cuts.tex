@@ -1,0 +1,388 @@
+% Created: 2026-11-28
+% Edited: 2026-11-28
+% Supplied source: mean-loss-square-cuts.tex
+% SHA-256: 41f4bdc96de0f5b8988127d7dde255c57f450c50991d7728d4c1dde5d4f4fcf0
+% Compared: three-conjectures-partial-results.tex, section 2
+% SHA-256: 2feceac9e5c64112ea37e71e55042804fe99918f71c99e02a1e255ba3991d78f
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Per}{\operatorname{Per}}
+\setlength{\emergencystretch}{2em}
+\title{Mean spectral loss across translated square cuts}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Source and status.}
+This report integrates the supplied \texttt{mean-loss-square-cuts.tex}
+and the overlapping estimates from the original joint return. The four
+propositions below have direct proofs. The reduction of the sufficient
+rank cutoff from $1\,250\,000$ to $96\,385$ is conditional on the
+general mean-cut estimate.
+
+
+For a bounded open set $D\subset\R^2$, write
+\[
+ N_D(E)=\#\{j:\lambda_j(D)\le E\}
+\]
+for the inclusive counting function of the Friedrichs Dirichlet Laplacian,
+with multiplicities, and set $N_\varnothing(E)=0$. Let
+$\mathcal Q_L(\tau)$ be the open squares of the axis-aligned tiling of
+side $L$ translated by $\tau$, uniform in $[0,L)^2$. Every new cut carries
+Dirichlet conditions.
+
+\begin{conjecture}[Mean loss across square cuts]\label{conj:grid}
+For every bounded connected smooth domain $D\subset\R^2$ with finitely
+many boundary components and $\Per(D)\le A=|D|$,
+\[
+ N_D(1)\le \E_\tau\sum_{Q\in\mathcal Q_L(\tau)}
+ N_{D\cap Q}(1.001)+\frac{3A}{4L},\qquad L=1100.
+\]
+\end{conjecture}
+
+\paragraph{Conditional rank reduction.}
+Write \(\Gamma=\sup_{D,E>0}4\pi N_D(E)/(|D|E)\), with \(D\) ranging
+over all nonempty bounded planar open sets. The
+\href{2026-11-24-regular-witness-lattice-test.tex}{regular-witness reduction}
+gives domains satisfying the hypotheses of Conjecture~\ref{conj:grid}
+whose score at energy one approaches \(\Gamma\). If
+\(\Gamma\ge100/99\), a witness can be chosen so that
+\[
+ \frac{4\pi N_D(1)}{A}-\frac{3\pi}{1100}>1.001.
+\]
+The conjecture then forces a translation and tile \(Q\) with
+\(4\pi N_{D\cap Q}(1.001)>1.001|D\cap Q|\), since the tile areas sum
+to \(A\). A connected component retains the strict excess. By inclusion
+in the tile, its count at \(1.001\) is bounded by the Dirichlet square
+count, which is at most \(\lfloor1.001(1100)^2/(4\pi)\rfloor=96\,385\).
+Thus it would suffice to exclude a strict P\'olya violation through
+rank \(96\,385\) on these pieces.
+
+We prove the conjecture for domains carrying at most one mode and a
+stronger estimate for axis-aligned rectangles, both without the energy
+shift. We also give an exact spectral-flow identity for a single cut and
+its relation to the square-grid problem. The general conjecture remains
+open.
+
+\section{Domains carrying at most one mode}
+
+\begin{proposition}\label{prop:one}
+Let $D\subset\R^2$ be a bounded connected smooth domain with finitely
+many boundary components. If $N_D(1)\le1$, then for every $L>0$,
+\[
+ N_D(1)-\E_\tau\sum_{Q\in\mathcal Q_L(\tau)}N_{D\cap Q}(1)
+ \le \frac{\Per(D)}{\sqrt2 L}.
+\]
+In particular, if $\Per(D)\le A$, then Conjecture~\ref{conj:grid} holds
+with $3/4$ replaced by $1/\sqrt2$, even at zero energy shift.
+\end{proposition}
+
+\begin{proof}
+Let $a,b$ be the horizontal and vertical widths of $D$. The total
+variations of the two coordinate functions along the outer boundary are
+at least $2a$ and $2b$, respectively. Consequently,
+\[
+ 2(a+b)\le\int_{\partial D}(|dx|+|dy|)
+ \le\sqrt2\,\Per(D).
+\]
+The probabilities that a vertical or horizontal grid line intersects
+$D$ are at most $a/L$ and $b/L$, respectively. Thus
+\[
+ \mathbb P_\tau(D\text{ is cut})\le\frac{a+b}{L}
+ \le\frac{\Per(D)}{\sqrt2 L}.
+\]
+If $D$ is not cut, its counting function is unchanged. If it is cut,
+Dirichlet bracketing and $N_D(1)\le1$ show that at most one mode is lost.
+Taking expectations proves the estimate. The last assertion follows from
+$1/\sqrt2<3/4$ and monotonicity in the energy.
+\end{proof}
+
+By additivity, the same estimate holds for a finite disjoint union of
+smooth connected domains each carrying at most one mode. Only the total
+perimeter (the sum of the component perimeters) need be bounded by the
+total area. In particular, a collection
+of disjoint one-mode rooms satisfying this global perimeter condition
+cannot give a counterexample. The argument does not, however, extend to
+an arbitrary connected collection of rooms joined by passages: the
+hypothesis is on the count of each connected component, not on the counts
+of individual rooms before coupling.
+
+\section{Axis-aligned rectangles}
+
+\begin{proposition}\label{prop:rect}
+For every axis-aligned rectangle $R\subset\R^2$, every $E>0$ and every
+$L>0$,
+\[
+ N_R(E)\le\E_\tau\sum_{Q\in\mathcal Q_L(\tau)}N_{R\cap Q}(E)
+ +\frac{2|R|\sqrt E}{\pi L}.
+\]
+No perimeter hypothesis or energy shift is required.
+\end{proposition}
+
+\begin{proof}
+Write $R=(0,a)\times(0,b)$. Separation of variables gives
+\[
+ N_R(E)=\sum_{1\le n\le b\sqrt E/\pi}
+ \left\lfloor\frac{a}{\pi}
+ \sqrt{E-\frac{\pi^2n^2}{b^2}}\right\rfloor.
+\]
+Suppose the vertical grid lines divide $(0,a)$ into intervals of
+lengths $a_1,\ldots,a_{r+1}$. Since
+\[
+ \left\lfloor\sum_{i=1}^{r+1}x_i\right\rfloor
+ -\sum_{i=1}^{r+1}\lfloor x_i\rfloor\le r,
+\]
+these cuts lose at most $r\lfloor b\sqrt E/\pi\rfloor$ modes.
+The expected number of vertical cuts is $a/L$, so the expected loss is
+at most $ab\sqrt E/(\pi L)$.
+
+Apply the same argument to the horizontal cuts in each resulting
+rectangle. Conditional on the vertical translation, the horizontal
+translation is uniform, and the total expected additional loss is at
+most
+\[
+ \sum_i\frac{a_i b\sqrt E}{\pi L}
+ =\frac{ab\sqrt E}{\pi L}.
+\]
+Adding the two estimates proves the proposition.
+\end{proof}
+
+At energy one the coefficient of $A/L$ is $2/\pi\simeq0.636620$ for
+rectangles and $1/\sqrt2\simeq0.707107$ in Proposition~\ref{prop:one}
+under the perimeter hypothesis. Both are below the conjectured
+coefficient $3/4$; the latter exceeds the rectangular coefficient by
+about $17.8\%$.
+
+\section{A spectral-flow identity for single cuts}
+
+Set $e=1.001$ and $m=N_D(e)$. For a vertical cut at $t$, define
+\[
+ F_-(t)=N_{D\cap\{x<t\}}(e),\qquad
+ F_+(t)=N_{D\cap\{x>t\}}(e).
+\]
+Domain monotonicity implies that $F_-$ is nondecreasing and $F_+$ is
+nonincreasing, while Dirichlet bracketing gives
+\[
+ F_-(t)+F_+(t)\le m.
+\]
+For $1\le j\le m$, let
+\[
+ \alpha_j=\inf\{t:F_-(t)\ge j\},\qquad
+ \beta_j=\sup\{t:F_+(t)\ge j\}.
+\]
+These numbers are finite because $D$ is bounded. The bracketing
+inequality implies $\alpha_j\ge\beta_{m+1-j}$.
+
+\begin{proposition}\label{prop:flow}
+The integrated loss from a single vertical cut is
+\[
+ I_x:=\int_{\R}(m-F_-(t)-F_+(t))\,dt
+ =\sum_{j=1}^m(\alpha_j-\beta_{m+1-j}).
+\]
+The analogous identity holds for horizontal cuts, with integrated loss
+$I_y$.
+\end{proposition}
+
+\begin{proof}
+Except at the finitely many crossing positions, monotonicity gives
+\[
+ F_-(t)=\sum_{j=1}^m\mathbf 1_{\{t>\alpha_j\}},\qquad
+ F_+(t)=\sum_{j=1}^m\mathbf 1_{\{t<\beta_j\}}.
+\]
+Reindexing the second sum and using
+$\beta_{m+1-j}\le\alpha_j$ yields
+\[
+ m-F_-(t)-F_+(t)=
+ \sum_{j=1}^m\mathbf 1_{(\beta_{m+1-j},\alpha_j)}(t)
+ \quad\text{for almost every }t.
+\]
+Integrating proves the identity. Endpoint conventions do not affect the
+integral, including when an eigenvalue equals the threshold.
+\end{proof}
+
+Each interval $(\beta_{m+1-j},\alpha_j)$ measures the separation of a
+pair of oppositely directed eigenvalue crossings. The integrated loss
+is the sum of the lengths of these intervals, counted with multiplicity.
+
+
+\paragraph{A check at an inclusive threshold.}
+Take the rectangle $(0,2\pi)\times(0,2\pi)$ at $E=5/4$. Its three
+modes have indices $(1,1),(1,2),(2,1)$; the last two lie exactly at
+the threshold. For a vertical cut at $t\in(0,2\pi)$, the numbers of
+left-hand modes change at
+\(\pi/\sqrt{(5/4)-(1/2)^2}=\pi\) and $2\pi$.
+Indeed the first transverse channel counts
+$\lfloor t/\pi\rfloor$, the second counts $\lfloor t/(2\pi)\rfloor$.
+Thus $(\alpha_1,\alpha_2,\alpha_3)=(\pi,2\pi,2\pi)$ and, by reflection,
+$(\beta_1,\beta_2,\beta_3)=(\pi,0,0)$. The identity gives
+$I_x=4\pi$. Away from the midpoint a vertical cut leaves exactly one
+mode across the two pieces, giving loss $2$ on a set of length $2\pi$.
+At the midpoint each half contributes one mode. This checks the
+crossing multiplicity and the irrelevance of endpoint values in the
+integral. The proof of Proposition~\ref{prop:flow} applies at any fixed
+energy.
+
+\section{Relation to translated square grids}
+
+When the coordinate widths $a,b$ of $D$ are smaller than $L$, the
+single-cut identity gives a reduction of the mean square-grid loss with
+an explicit remainder.
+
+\begin{proposition}\label{prop:grid}
+Suppose $a,b<L$. Then
+\[
+ \begin{split}
+ N_D(1)-\E_\tau\sum_{Q\in\mathcal Q_L(\tau)}N_{D\cap Q}(e)
+ &=N_D(1)-m+\frac{I_x+I_y}{L}+\mathcal R,\\
+ |\mathcal R|&\le\frac{mab}{L^2}.
+ \end{split}
+\]
+\end{proposition}
+
+\begin{proof}
+There is at most one grid line in each coordinate projection of $D$,
+up to a null set of translations. Let $\ell_x$ and $\ell_y$ denote the
+losses at energy $e$ when only the vertical or only the horizontal grid
+lines are imposed, respectively. Let $\ell_{xy}$ denote the loss when
+both families of lines are imposed. Uniformity of the translation in
+each coordinate gives
+\[
+ \E_\tau\ell_x=\frac{I_x}{L},\qquad
+ \E_\tau\ell_y=\frac{I_y}{L}.
+\]
+By domain monotonicity and bracketing,
+\[
+ \max\{\ell_x,\ell_y\}\le\ell_{xy}\le m,
+ \qquad |\ell_{xy}-\ell_x-\ell_y|\le m.
+\]
+The difference $\ell_{xy}-\ell_x-\ell_y$ vanishes unless there are cuts
+in both directions, an event of probability $ab/L^2$ by independence
+of the two coordinate translations. Hence
+\[
+ \E_\tau\ell_{xy}=\frac{I_x+I_y}{L}+\mathcal R,
+ \qquad |\mathcal R|\le\frac{mab}{L^2}.
+\]
+Adding $N_D(1)-m$ proves the formula.
+\end{proof}
+
+In particular, for a fixed $D$ the leading term of the mean loss at
+energy $e$ as $L\to\infty$ is $(I_x+I_y)/L$, with an error bounded by
+$mab/L^2$. The identity also suggests a way to test candidate
+counterexamples with small coordinate widths: enclose the individual
+crossing positions instead of computing the spectra for a dense family
+of two-dimensional grid translations. The remainder must still be
+controlled at the prescribed value $L=1100$.
+
+\section{The unresolved estimate}
+
+The rectangular argument suggests looking for a one-directional
+estimate of the form
+\begin{equation}\label{eq:strip}
+ N_D(E)\le\E_\theta\sum_{k\in\Z}
+ N_{D\cap\{\theta+kL<x<\theta+(k+1)L\}}(E+\delta)
+ +c\frac{|D|}{L},
+\end{equation}
+where $\theta$ is uniform in $[0,L)$ and $\delta=0.0005$. If this were
+proved for all bounded open sets at $E=1$ and $E=1.0005$, with $c=3/8$,
+it would imply Conjecture~\ref{conj:grid}, even without the perimeter
+hypothesis. Indeed, first apply \eqref{eq:strip} vertically, then apply
+its rotated version horizontally to each strip piece, and take the
+expectation over the vertical translation. The areas of the strip pieces
+sum to $A$, so the two error terms add to $3A/(4L)$ and the energy shifts
+add to $0.001$. This is a sufficient condition, stronger than the
+original conjecture, not an established inequality.
+
+The precise obstruction to extending the rectangular proof is that the
+number of propagating transverse modes on a cut does not in general
+bound the loss of the coupled Dirichlet spectrum. A cut across a thin
+passage can raise an eigenvalue of a nearby room even when the passage
+has no propagating transverse mode at energy one. Such effects arise
+from evanescent modes, whose contribution must be controlled using the
+fixed positive energy shift. A shift-independent estimate of order
+$A/L$ on unrestricted domains is, moreover, excluded by the
+room-and-passage examples cited below
+as the shift tends to zero.
+
+A second issue is that the perimeter condition cannot simply be reused
+after the first family of cuts: the artificial interfaces add to the
+perimeters of the resulting pieces. Thus a one-directional estimate
+requiring $\Per(D)\le |D|$ would not, by itself, justify the iteration
+above.
+
+Propositions~\ref{prop:one} and~\ref{prop:rect} settle the one-mode
+and rectangular cases, and Propositions~\ref{prop:flow} and~\ref{prop:grid}
+give exact reductions for single cuts and grids with at most one cut
+in each direction. Neither establishes the required multimode bound
+for arbitrary connected smooth domains at the prescribed shift. No
+certified numerical counterexample is provided here.
+
+
+\paragraph{Source comparison.}
+The joint return alternatively obtains the width bound by applying
+coarea on the smooth boundary: almost every line in either projection
+has at least two intersections. The
+\href{../all-domains/2026-11-20-translated-grid-cut-defect.tex}{room-and-passage theorem}
+constructs disjoint smooth one-mode rooms with a loss of order at least
+$(A/L)\sqrt{\log(1/s)}$ at energy one in the wide-grid regime for
+sufficiently small $s$. It supplies neither the constants at the
+prescribed $s=0.001$ nor the required perimeter bound. The
+\href{../all-domains/2026-11-20-localization-of-counting-excess.tex}{finite-rank localization theorem}
+gives the existing $1\,250\,000$ cutoff via a separate Dirichlet
+count on the transition layer.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] For $L=1100$ and $\Per(D)\le|D|$,
+bound the expected loss between the uncut count at $1$ and the
+square-piece counts at $1.001$ by $3|D|/(4L)$.
+\item[Status.] Proved for the stated one-mode and rectangular classes;
+the crossing identity and remainder estimate are proved. The general
+multimode estimate is open.
+\item[Hypotheses, conventions, and domain or data regime.]
+Inclusive Dirichlet counts with multiplicity. Uniform independent
+translations in the two coordinates of a fixed square grid. The
+one-mode bound uses the perimeter of a connected smooth domain;
+rectangles may have corners and any aspect ratio. The two-cut
+remainder requires both projection widths strictly below $L$.
+\item[Inputs read and canonical dependencies.] The individual and joint
+returns, the original conjecture and the two project notes linked
+above. The partial proofs use domain monotonicity, min--max and the
+Dirichlet spectrum of the rectangle.
+\item[Established result or first unresolved implication.] The
+unshifted losses are at most $\Per(D)/(\sqrt2 L)$ for at most one
+mode and $2|D|\sqrt E/(\pi L)$ for rectangles. For multiple modes on a
+general domain, the crossing formula supplies no upper bound on its
+sum of interval lengths or a uniform treatment of interacting cuts.
+\item[Attempts ruled out, with the precise obstruction.] Evanescent
+transverse modes change the room spectrum. A strip estimate assuming
+$\Per(D)\le A$ cannot automatically be iterated, since the first cuts
+create boundary. The small-shift obstruction has different hypotheses.
+\item[Files created or changed.] This integrated TeX run.
+\item[Numerical evidence and unavailable material.] The supplied
+proofs are analytic. No numerical certificate or multimode
+counterexample accompanies the return.
+\item[Checks actually completed and their limits.] Reviewed
+projection widths, rectangle floor counts, independent translations,
+paired crossing order and multiplicity, and the interaction remainder.
+The square example checks the threshold convention exactly. Compared
+the claim with the room-and-passage theorem and the established
+localization theorem. No new external literature search or
+fresh-context independent audit was performed for this integration.
+\item[Next decisive calculation or lemma.] Bound the expected
+one-directional loss with coefficient $3/8$ at energies $1$ and
+$1.0005$, allowing a shift of $0.0005$ at each step and the pieces
+created by a preceding cut. For a candidate with both widths below
+$L$, the crossing intervals and remainder give an explicit initial test.
+\end{description}
+
+\end{document}

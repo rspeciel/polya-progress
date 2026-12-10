@@ -1,0 +1,85 @@
+COMPLETED REFLECTION CERTIFICATE: 20 <= t <= 500
+
+Result:
+  Q_n(t) >= (27/20)t - 5 for every nonzero even integer n.
+  Consequently L_l(k,mu) >= (27/20)k - 5 for every mu>0 and l!=0,
+  provided 20<=k<=500.
+
+All 30,720 closed cells [j/64,(j+1)/64], j=1280,...,31999, passed.
+The least margin in the stored rational bounds is 47446033/5242880.
+The completed CSV SHA256 is:
+  3732a7d5d2e9228905ed72d5716cb7769769199efe5ce2a58ebef8b08b9f0d58
+
+FAST AUDIT OF THE FINAL DATA
+
+From the directory containing the files, run:
+
+  python weighted_reflection_merge_audit.py --final-only
+
+This command needs only weighted_reflection_merge_audit.py and
+weighted_reflection_cells_complete.csv. It checks the exact consecutive
+cell indices, dimensions, every stored rational target comparison, and
+the minimum margin. It does not recompute the Bessel phase enclosures.
+
+RECOMPUTE AND MERGE THE CERTIFIED PHASE DATA
+
+Runtime dependencies: Python 3 standard library, a C11 compiler named gcc,
+and MPFR 4.x with its correctly rounded integer-order Bessel functions.
+The recorded run used MPFR 4.2.1 and libmpfr.so.6. No MPFR header package
+is needed by the supplied source. The shared library is built automatically.
+
+Required source files in one directory:
+  weighted_reflection_certificate.py
+  weighted_phase_quantize.c
+  root_bprime_verify.c
+  weighted_reflection_merge_audit.py
+
+Run these three commands; they may run in independent processes:
+
+  python weighted_reflection_certificate.py --start 20 --stop 300 --csv weighted_reflection_cells_20_300.csv > weighted_reflection_certificate_20_300.txt
+  python weighted_reflection_certificate.py --start 300 --stop 400 --csv weighted_reflection_cells_300_400.csv > weighted_reflection_certificate_300_400.txt
+  python weighted_reflection_certificate.py --start 400 --stop 500 --csv weighted_reflection_cells_400_500.csv > weighted_reflection_certificate_400_500.txt
+
+After all three finish successfully:
+
+  python weighted_reflection_merge_audit.py > weighted_reflection_complete_audit.txt
+
+The original completed computation preserved the [20,300] prefix of a
+longer run as weighted_reflection_cells_20_300.csv. The other two shards
+were run independently. All three completed shard CSVs are supplied:
+
+  weighted_reflection_cells_20_300.csv
+  weighted_reflection_cells_300_400.csv
+  weighted_reflection_cells_400_500.csv
+
+The completed [300,400] and [400,500] logs are also supplied. The merge
+script checks every row of all three closed shards and writes the final
+CSV. It does not depend on any still-running process or open output file.
+
+MATHEMATICAL DEPENDENCIES AND ADDITIONAL CHECKS
+
+  weighted_reflection_proof.tex
+    Full error analysis, circle-reflection argument, and proof that the
+    finite data cover every frequency and every even shift.
+
+  python weighted_p4_factorization.py
+    Exact rational-algebra verification of the trigonometric minorant.
+
+The midpoint-to-cell allowance uses the separate completed certificate
+B'(t) <= t/2+3/5 on [1,1728]. This reflection computation does not
+recompute that derivative bound. All phase quantization and acceptance
+calculations use directed MPFR arithmetic or exact integers/Fractions;
+hardware floating point is used only in timing and progress text.
+
+MACROSCOPIC SHELL REFINEMENT
+
+  weighted_mixed_macro_proof.tex
+  python weighted_macro_budget_check.py
+
+The exact endpoint checks prove that, for k>=1000, 1/2<=r<=5/6, and
+every integer shift l,
+
+  L_l(k,rk) - (9*pi/5)(1-r)k > (9/20)k.
+
+Its normalized lower bound increases in both k and r. At k=1000,
+r=1/2, the rational lower bound is 3153/7000 = 9/20+3/7000.

@@ -1,0 +1,274 @@
+% Created: 2026-11-24
+% Edited: none
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\title{Two block sizes for certifying families of lattice masks}
+\author{}\date{24 November 2026}
+\begin{document}\maketitle
+The \href{2026-11-24-perimeter-bounded-polya-test.tex}{perimeter-bounded
+test} bounds the sharp planar counting ratio by $R_*+13/2048$, where
+$R_*$ is the largest conforming score at the prescribed one-percent
+parameters. Here one certificate disposes of more than
+$2^{2\cdot10^{18}}$ connected masks of vertex density just under $7/8$
+at those parameters. In the smaller regular-witness box it also
+certifies $2^{55\,000\,000\,000}$ distinct completed masks. We give a family for which optimizing
+the aligned dyadic block sizes in this certificate still costs a factor of two.
+
+\section{Neumann cuts and one pinned vertex}
+Let $K_J=4I-A_J$ on a finite set of square-lattice vertices $J$,
+with $A_J$ its axial adjacency matrix. Its energy after zero extension
+to $\mathbb Z^2$ is the sum of squared differences over all unoriented
+nearest-neighbour edges. Write $N_t(J)$ for its inclusive count at $t>0$.
+Partition the host (with zero padding allowed) into disjoint square
+blocks. Dropping edges across block boundaries decreases the form
+and leaves the direct sum of the internal-edge Neumann forms,
+restricted by all actual vacancies. Min--max bounds $N_t(J)$ by
+the sum of the restricted local counts.
+
+\begin{lemma}\label{pin}
+On an $s$-by-$s$ Neumann block with $s\ge2$, a vector vanishing at one
+vertex satisfies $\|v\|^2\le C_s q(v)$, where
+\[
+ C_s=s^2\left(\frac14+
+             \sum_{r=1}^{s-1}\frac{2r+1}{r^2}\right).
+\]
+If a fraction $\theta$ of the block is known vacant, its lowest
+restricted eigenvalue is at least
+$\theta\,4\sin^2(\pi/(2s))$ whenever there are retained sites.
+\end{lemma}
+\begin{proof}
+The constant path mode is $s^{-1/2}$. Substitution gives the
+remaining normalized modes and their eigenvalues,
+\[
+ (2/s)^{1/2}\cos(\pi k(j+\tfrac12)/s),\qquad
+ 4\sin^2(\pi k/(2s)),\qquad 1\le k<s,\quad 0\le j<s .
+\] Their products $\phi_{km}$
+give a square basis with $\|\phi_{km}\|_\infty\le2/s$ and eigenvalues
+$\lambda_{km}\ge4(k^2+m^2)/s^2$. Write $v=\sum b_{km}\phi_{km}$.
+Cauchy--Schwarz at the pin $p$ gives
+\[
+ |b_{00}|^2
+ =s^2\Big|\sum_{(k,m)\ne(0,0)}b_{km}\phi_{km}(p)\Big|^2
+ \le 4q(v)\sum_{(k,m)\ne(0,0)}1/\lambda_{km}.
+\]
+The other coefficients have squared sum at most $s^2 q(v)/4$.
+There are $2r+1$ pairs with $\max(k,m)=r$. This proves the first
+bound. For the second, support size and Cauchy--Schwarz give
+$|b_{00}|^2\le(1-\theta)\|v\|^2$, and the first nonconstant cosine
+level bounds the energy of the remainder.
+\end{proof}
+
+Fix $0<t<1$ and two sides $s\mid S$ with $tC_s<1$.
+In a square $Q$ of side $S$, let $u_Q$ count the $s$-squares that
+contain no known vacancy. A pinned small square has zero levels
+through $t$. A free small square has only its constant at that
+threshold, since its first nonzero eigenvalue is at least $4/s^2>t$.
+Let $b_S(t)$ be the full $S$-square Neumann count and put
+$\kappa=(1-t/4)^{-1/2}$. Then
+\begin{align}
+ N_t(J)&\le\sum_Q \min\{u_Q,b_S(t)\},\label{cap}\\
+ \frac{4\pi b_S(t)}{t S^2}
+ &\le\kappa^2+\frac{8\kappa}{S\sqrt t}+\frac{4\pi}{S^2t}.\label{neucap}
+\end{align}
+For the first line, use either the small-square cuts in $Q$ or its
+full Neumann count. An entirely vacant $Q$, or one whose vacancy
+fraction lower bound in Lemma~\ref{pin} puts it strictly above $t$,
+can be assigned zero. For the second line, if a product mode is
+counted, both one-dimensional arguments $x=\pi k/(2S)$ obey
+$x\le\kappa\sin x$, by integrating the derivative of $\arcsin$ up
+to $\sqrt t/2$. The pair therefore lies in the nonnegative quarter
+disk of radius $r=S\sqrt t\,\kappa/\pi$. Attach a unit square to
+the southwest of every strictly positive pair. Its area lies in
+that disk, so such pairs contribute at most $\pi r^2/4$. The axes
+contribute at most $2r+1$. This proves \eqref{neucap}.
+
+For a family specified by $F\subseteq J\subseteq U$, every vertex outside
+$U$ is a known vacancy. Cardinality bounds, including ones stronger
+than $|F|$, can be carried separately. If the right side of
+\eqref{cap} is $B$ and $|J|\ge m>0$, every completion has graph score
+at most $4\pi B/(t m)$. This also bounds its conforming score $R(J)$
+on the southwest--northeast unit triangulation. Indeed the consistent
+mass matrix $M_J\le I$ by convexity of the square and integration of
+the barycentric hats, each of integral one. The union of the full hat
+supports has area at least $|J|$ by integrating their sum, at most one
+pointwise. Min--max then gives $N_{\rm Ritz}(t)\le N_t(J)$.
+
+\section{At the one-percent parameters}
+The prescribed threshold is $t=1/D^2$ with $D=1\,048\,064$.
+The side is $M=240S+2$ with $S=2^{32}$. Take $s=2^{17}$.
+Grouping integers in dyadic shells gives
+$\sum_{r<s}1/r\le17$, and $\sum_{r\ge1}1/r^2\le2$. Hence
+$tC_s\le2375680/4190209<0.57$. Substituting in \eqref{neucap}
+gives an upper bound $1.001955$ on its left side. In particular a
+large square with $|J\cap Q|\ge0.999 S^2$ has a contribution at most
+$1.00296\,t |J\cap Q|/(4\pi)$. A large square with a known vacancy
+in every small square costs zero. These two conditions can be used
+in any arrangement. If all large squares satisfy at least one,
+the resulting upper bound on $R(J)$ is strictly smaller than
+\[
+ \frac{100}{99}-\frac{13}{2048}=\frac{203513}{202752}.
+\]
+This upper threshold suffices when testing for a universal $0.99$
+coefficient. A mixture of the two classes can have low density in
+the whole host.
+
+\paragraph{A connected family with one eighth of its vertices vacant.}
+Take a $(240S)$-square inside the prescribed host, leaving the two
+extra rows and columns vacant. Color its large squares as a checkerboard.
+In each of the $28\,800$ squares of one color, remove the centered
+$(s/2)$-square from every small square. The other $28\,800$ large squares
+each contain $2^{46}$ disjoint pairs of candidate sites. Put each pair
+in a different interior $4$-by-$4$ tile, taking the two sites $(1,1)$
+and $(2,1)$ in coordinates from the tile's lower corner indexed by zero.
+Avoid exterior tile rows and columns, which leaves more than $2^{46}$
+tiles available. Remove exactly one site per pair. All remaining sites
+are connected. Each small square in the first color retains its connected
+outer frame, and every tile in the second retains its boundary and a
+path from every retained interior site to that boundary. Adjacent full
+frames share axial neighbours. The removed squares and isolated sites
+have disjoint boundary edges. Consequently the perimeter is exactly
+\[
+ 4(240 S)+28\,800\big((S/s)^2\,2s+4\cdot2^{46}\big)
+ =16\,212\,962\,781\,702\,389\,760,
+\]
+below the prescribed $291\,833\,255\,853\,608\,140\,800$. Its
+$28\,800\cdot2^{46}=2\,026\,619\,832\,316\,723\,200$ choices of
+binary coordinate are independent. For $n=240S$, the vertex fraction $|J|/n^2$ lies strictly
+between $0.87$ and $7/8$, so $n^2/|J|>8/7$. The consistent triangle
+support is larger. Writing $H=28\,800(S/s)^2$ for the number of square
+holes and $k=s/2$, its area is $n^2+2n-H(k-1)^2$. The full square
+mask has triangle support $n^2+2n$ by direct counting. Isolated pins
+remove no triangles, and each square hole removes two triangles for
+each of its $(k-1)^2$ internal grid squares. Thus the triangle support
+divided by $n^2$ slightly exceeds $7/8$. The joined count bound uses
+only the smaller denominator $|J|$.
+
+
+\section{Distinct completed supports in the smaller regular-witness box}
+Consider the first row of the
+\href{2026-11-24-regular-witness-lattice-test.tex}{regular-witness test},
+with $m=2\,880\,000$, $t=16008/1638393997$ and perimeter cap
+$829\,441\,152\,001$. Take $s=64$ and $S=14\,400$. Here $tC_s<0.58$
+and \eqref{neucap} bounds the normalized full large-square count by
+$1.185$. Indeed $t>1/321^2$, and $C_s/s^2\le1/4+12+2$.
+A checkerboard of $200$ by $200$ large squares has $20\,000$ squares
+of each color. In the first color remove a centered $32$-by-$32$
+vertex square from each of the $225^2$ small squares. In every large
+square of the second color, choose $2\,750\,000$ distinct interior
+$8$-by-$8$ tiles and remove one $3$-by-$3$ vertex square from each.
+It may have its southwest corner at $(1,1)$ or $(4,4)$, coordinates
+again starting at zero. Either choice leaves the entire tile
+boundary occupied. All $55\,000\,000\,000$ binary choices are independent.
+All the masks are connected, by the frame argument above. All are
+completed under the operation of adding vertices with all incident
+triangles present. Indeed every missing vertex belongs to an
+all-missing triangle inside the same square hole, including at its
+four corners. Distinct choices therefore give distinct triangle supports.
+The perimeter is
+\[
+ 4m+20\,000(225^2\cdot128 + 2\,750\,000\cdot12)
+ =789\,611\,520\,000 .
+\]
+The first-color squares cost zero. The total material per pair of
+opposite colors, counted in vertices, is
+$(7/4)S^2-9\cdot2\,750\,000>1.63 S^2$. Consequently the common
+upper bound for $R_t(J)$ is $1.185/1.63<0.73$, below the required
+$9901/9900$. The inferences use the geometry shared by all choices.
+The certificate never forms an individual mask or stiffness matrix.
+
+\section{A limitation of changing the cut scale}
+Return to $t=1/1\,048\,064^2$, $s=2^{17}$ and $S=2^{32}$, and let $L=16s$. In the $(240S)$-square core retain
+vertical bands of width $L$ alternating with empty bands of width
+$L$, aligned to the dyadic grid. Then $N_t(J)=0$. Each occupied
+component is a Dirichlet rectangle. Its horizontal ground energy
+is $4\sin^2(\pi/(2(L+1)))\ge8/(L+1)^2>t$, using the chord bound for
+sine on $[0,\pi/4]$.
+
+Nevertheless, allow any recursive subdivision of the $S$-squares
+into aligned dyadic squares down to side $s$. In each resulting
+block use the better of its full Neumann count and its number of
+unpinned small squares, setting the count to zero also when the
+vacant-fraction test of Lemma~\ref{pin} permits. Even for the exact
+mask $F=U=J$, the resulting upper bound is at least twice
+$t|J|/(4\pi)$. For a block of side $w\le L$, it is either empty
+or full. A full block costs at least one, and $t L^2<2\pi$. A block
+of side $w\ge2L$ is half full. Its vacant-fraction gap bound is
+at most $\pi^2/(8L^2)<t$. Its full Neumann count is at least
+$tw^2/(4\pi)$. Indeed, the symbol is bounded above by the squared
+frequency. Taking the coordinatewise floor of points in the nonnegative
+quarter disk of radius $w\sqrt t/\pi$ maps them to counted
+modes with at most unit area per pair. Its number of unpinned small
+squares $w^2/(2s^2)$ is at least the same amount. Summing proves
+the claim.
+
+The obstruction persists on a connected mask. Fill a single entire
+interior row of the $n$-by-$n$ core, $n=240S$, joining all the
+strips. Write $a=4\sin^2(\pi/(2(L+1)))$. Then $a>2t$, since
+$\sin v\ge(99/100)v$ for $0\le v\le1/5$ by the cubic Taylor bound
+and $9(99/100)^2D^2>2(L+1)^2$, with $\pi>3$ and $D=1\,048\,064$.
+For any trial vector, the horizontal energy off the joining row
+is at least $a$ times the squared norm $B$ off that row. For each
+entry $v_0$ on the joining row, average the two inequalities
+$|v_0|^2\le2|v_\pm|^2+2|v_0-v_\pm|^2$ for its immediate
+vertical neighbours $v_\pm$. Summing gives $\|v\|^2\le2B+q_y(v)$.
+Thus $q(v)\ge\min(a/2,1)\|v\|^2>t\|v\|^2$ for nonzero $v$.
+For each fixed dyadic partition, every local bound in the preceding
+paragraph is nondecreasing in $J$. The lower bound already obtained
+for the best sum persists. The area in vertices grew by the factor
+$1+1/n$, so this certified zero-count connected example still costs
+at least $2n/(n+1)$ times its Weyl budget under those block bounds.
+
+\paragraph{Literature and dependencies.}
+The \href{../finite-tests/2026-10-20-polya-099-reduction.tex}{October
+density screen} uses Neumann Poincar\'e inequalities with a vacancy
+area fraction and a heat trace with the resulting potential. The
+point-pin estimate above exploits discrete point capacity. The
+large-square leading coefficient follows directly from counting
+product modes. A complementary upper bound of order
+$\rho/\log(1/\rho)$ for the spectral gap after pinning a fraction
+$\rho$ of sites appears in the
+\href{2026-11-24-finite-masks-and-lattice-edge.tex}{finite-mask
+manuscript}, in its section on logarithmic capacity. That estimate
+requires a sufficiently small pin density, and its square version has
+an additional inverse-square side term. The
+\href{2026-11-24-fixed-threshold-mask-pruning.tex}{fixed-threshold
+branch bound} uses submask and supermask inertia. The present bounds can
+precede the inertia calculations. This
+comparison uses project sources and makes no novelty claim.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Give uniform family certificates at
+the one-percent threshold and test their limitations under changing block size.
+\item[Status.] The family bounds and the dyadic obstruction are proved.
+The unrestricted one-percent result is open.
+\item[Hypotheses, conventions, and domain or data regime.] Finite square-lattice
+masks with Dirichlet diagonal four, inclusive counts, and Neumann seams
+in the upper estimates. The conforming conclusion uses full hat supports.
+\item[Inputs read and canonical dependencies.] The five manuscripts linked
+above and their threshold and geometry conventions.
+\item[Established result or first unresolved implication.] A single pair
+of block sizes at each threshold certifies the corresponding mixed connected family. Arbitrary
+wavelength-scale mixed regions remain unresolved.
+\item[Attempts ruled out, with the precise obstruction.] Even optimal
+aligned dyadic cuts with the stated bounds charge twice the Weyl budget
+on zero-count stripes and at least $2n/(n+1)$ times it after connecting them.
+\item[Files created or changed.] This run and the adjacent
+\href{2026-11-24-pinned-block-certificates/check_blocks.py}{arithmetic checker}.
+\item[Numerical evidence and unavailable material.] Constants and geometric
+counts use rational or integer arithmetic. No spectral search is an input.
+\item[Checks actually completed and their limits.] The checker reruns
+the numerical inequalities, including the connected-row bound, using $\pi<22/7$ and $\pi>3$. The family
+bounds and the lower bound for all dyadic partitions use the analytic
+arguments above. An independent proof audit checked both families,
+the corrected triangle-area formula and both stripe obstructions,
+and independently reran the expanded checker. It reported no gap.
+\item[Next decisive calculation or lemma.] Extend the directional estimate from a single
+joining row to networks with many junctions and price the interaction
+by the number of low modes on their connecting rows.
+\end{description}
+\end{document}

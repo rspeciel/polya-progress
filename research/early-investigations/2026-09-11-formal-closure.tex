@@ -1,0 +1,1412 @@
+% Created: 2026-09-11
+% Edited: 2026-09-12, 2026-10-05, 2026-11-19, 2026-12-08, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2193}{\ensuremath{\downarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+}\makeatother
+\begin{document}
+\hypertarget{formal-foundations-and-the-unresolved-sharp-inequality}{%
+\section{Formal foundations and the unresolved sharp inequality}\label{formal-foundations-and-the-unresolved-sharp-inequality}}
+
+The full planar Dirichlet Pólya conjecture is \textbf{not proved} by this investigation. The original Lean proposition is retained, with its original definitions and hypotheses. Two foundational gaps are closed: the variational infimum is taken over a nonempty, bounded-below set, and the two originally stated versions of Pólya are equivalent. Actual integral and differentiable function arguments are now formalized as well.
+
+The two new modules add 32 proved theorems. The full project builds without warnings, and all 129 proved theorems plus the two original proposition definitions passed the final axiom audit.
+
+The research also establishes a curvature estimate and constructs actual Dirichlet domains that prevent its promotion to a uniform rigidity argument. A separate exact smooth convex example contradicts a recently published Riesz-mean comparison that might otherwise have appeared to supply a shortcut. These analytic results are written proofs with specified classical inputs; they are not Lean proofs.
+
+\hypertarget{the-unchanged-target}{%
+\subsection{The unchanged target}\label{the-unchanged-target}}
+
+For every nonempty bounded open set \(\Omega\subset\mathbb R^2\), including disconnected sets and sets with irregular boundary, the target remains \[
+\lambda_k(\Omega)\ge\frac{4\pi k}{|\Omega|},\qquad k=1,2,\ldots.
+\] The source \href{../../lean/Polya/Statement.lean}{Statement.lean} defines the eigenvalue as the infimum of the common Rayleigh upper bounds on \(k\)-dimensional subspaces of real \(C_c^\infty(\Omega)\). It uses ordinary planar Lebesgue area and the squared Euclidean derivative norm. Neither multiplicities nor partial selections at a repeated eigenvalue are removed.
+
+The following claims must be distinguished.
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Claim\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Current status\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+The smooth trial class is nontrivial and contains spaces of every finite dimension\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Proved in Lean\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Every such trial space has a finite common Rayleigh bound\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Proved in Lean\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+The defining infimum has a nonempty, bounded-below set for positive rank\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Proved in Lean\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+The maximum Rayleigh quotient is attained on the mass-one sphere of every positive-dimensional trial space\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Proved in Lean\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+The two original Pólya propositions are equivalent\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Proved in Lean\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+This smooth-core min--max value equals the eigenvalue of the Friedrichs Dirichlet operator on every stated domain\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Explained mathematically in the original statement; not proved in Lean\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+The sharp \(4\pi\) lower bound for every stated domain and rank\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Open in this project\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+In particular, proving the equivalence of the two propositions does not prove either proposition. Compilation and axiom inspection certify declarations, not the mathematical assertions in comments.
+
+\hypertarget{formal-arguments-added}{%
+\subsection{Formal arguments added}\label{formal-arguments-added}}
+
+\hypertarget{trial-spaces-and-the-real-infimum}{%
+\subsubsection{Trial spaces and the real infimum}\label{trial-spaces-and-the-real-infimum}}
+
+\href{../../lean/Polya/TrialSpace.lean}{TrialSpace.lean} constructs finitely many distinct points in any nonempty open planar set. Smooth bumps supported inside the set interpolate the identity matrix on these points. Evaluation then proves linear independence, and their span is a trial space of the prescribed dimension. This construction also handles dimension zero.
+
+For an arbitrary finite trial space, the map into the actual \(L^2\) space is injective: almost-everywhere equality of continuous functions is equality everywhere for planar volume. Pulling back the \(L^2\) norm gives a norm on the trial space. The derivative map into \(L^2\) of continuous linear functionals is linear and, by finite dimension, continuous. Its operator norm squared is a finite common Rayleigh bound. No eigenfunction, compact-resolvent theorem, or assumed existence certificate enters this construction.
+
+For positive-dimensional trial spaces, compactness of the unit sphere supplies a mass-one maximizer of the Rayleigh quotient. The maximizer and nonemptiness of the infimum set yield \[
+\texttt{PlanarDirichletPolya}
+\quad\longleftrightarrow\quad
+\texttt{PlanarDirichletPolyaVariational}.
+\] The final theorem uses the exact original propositions, not replacement definitions. The associated \protect\hyperlink{f-statement-audit-report-md}{statement audit} records the semantic scope and remaining operator-theoretic bridge.
+
+\hypertarget{integrals-and-actual-derivatives}{%
+\subsubsection{Integrals and actual derivatives}\label{integrals-and-actual-derivatives}}
+
+\href{../../lean/Polya/IntegratedAVP.lean}{IntegratedAVP.lean} proves an averaged variational inequality over an arbitrary measure space. For a finite index set, signed real \(a_j\), nonnegative integrable \(f_j\), and \(\int f_j\le L\), it proves integrability of the positive part and \[
+\int\Bigl(\sum_j a_jf_j\Bigr)_+
+\le L\sum_j(a_j)_+.
+\] The module also treats \(f_j=\|U_j\|^2\) for actual square-integrable functions, and identifies the Bochner integral with the squared \(L^2\) quotient norm. A measurable response bounded by the nonnegative spectral majorant has an integrable positive part; integrability of its negative part is not required.
+
+For a finite differentiable real family \(U\), it defines \[
+\phi_\varepsilon(x)=
+\sqrt{\sum_jU_j(x)^2+\varepsilon^2}-\varepsilon,\qquad\varepsilon>0,
+\] computes its actual Fréchet derivative, and proves the directional skew-subtracted energy inequality. Square-integrability of the family and its directional derivatives gives the corresponding integral inequality. This treats common zeros without dividing by the unregularized density.
+
+For Schwartz functions and bounded smooth multipliers of temperate growth, the module defines the modulation coefficient by its explicit \(\exp(-2\pi i\langle x,\xi\rangle)\) integral. It proves the coefficient's Fourier identification and its frame bound by Plancherel. The finite-family AVP then uses this derived frame bound. This normalization uses frequency \(\xi\), with momentum \(p=2\pi\xi\); no unrecorded Fourier factor is absorbed into the constants. General zero-extended Dirichlet eigenfunctions are not assumed to be Schwartz.
+
+The module's final \protect\hyperlink{f-formalization-result-md}{formalization report} lists the precise declarations and hypotheses. The regularization limit for arbitrary \(H_0^1\) families, the domain spectral expansion, the heat-kernel estimate, and the graph-to-continuum localization theorem are not thereby formalized.
+
+\hypertarget{curvature-a-valid-estimate-and-decisive-limitations}{%
+\subsection{Curvature: a valid estimate and decisive limitations}\label{curvature-a-valid-estimate-and-decisive-limitations}}
+
+Let \(U=(u_1,\ldots,u_m)\) be an initial real orthonormal Dirichlet family, \(E=\lambda_m\), \(S=\sum_{j\le m}\lambda_j\), and \(\phi=|U|\). Let \(A_1,A_2\) be the real skew matrices of the compressed coordinate derivatives, and put \[
+Q=q(\phi),\quad I=\sum_{\ell=1}^2\|A_\ell\|_{\rm HS}^2,\quad
+D=S-Q-I,\quad C=\|[A_1,A_2]\|_{\mathfrak S_1}.
+\] The complete \protect\hyperlink{f-endpoint-result-md}{endpoint proof} establishes \[
+C\le2\sqrt{QD}+D,\qquad
+D\ge(\sqrt{Q+C}-\sqrt Q)^2,\qquad C\le S-I.
+\] The commutator identity uses integration by parts in \(H_0^1\), not unjustified differentiation across the boundary. The radial part cancels in the matrix wedge product. The remaining terms are controlled by Cauchy--Schwarz, with nuclear-norm constants calculated explicitly.
+
+However, the following unit-area connected convex rectangles have exactly commuting compressed derivatives: \[
+\Omega_m=
+(0,\sqrt m/a^{1/4})\times(0,a^{1/4}/\sqrt m),
+\qquad0<a\le3.
+\] Their first \(m\) modes are exactly the first transverse band. They satisfy \[
+\frac{S}{mE}\longrightarrow\frac{1+a/3}{1+a},\qquad
+\frac{I}{mE},\frac{S-Q}{mE}\longrightarrow\frac{a}{3(1+a)}>0,
+\] \[
+0\le\frac{D}{mE}\le
+\frac{32a}{\pi^2(1+a)}\,\frac{H_m}{m}\longrightarrow0,
+\qquad C=0.
+\] Setting \(a=a_m=(1-r)/(r-s_m)\), where \(s_m=(m+1)(2m+1)/(6m^2)\), gives \(S/(mE)=r\) exactly for all sufficiently large \(m\), with \(0<a_m\le3\). Thus every fixed interior mean \(r\in(1/2,1)\) admits actual domains with positive compressed-derivative energy and arbitrarily small relative covariant defect. There is no uniform positive rigidity gap depending only on that mean.
+
+A second construction, a square spectral cut together with precisely counted ground-state disks, keeps both area and diameter controlled. It also has normalized defect and curvature tending to zero, while \(I/(mE)\to1-r\). Its limiting area surplus is \((2r-1)(j_{0,1}^2/4-1)>0\). The endpoint report further checks that this particular surplus formula cannot serve as a universal profile bound: the unit disk at rank three violates that proposed interpolation.
+
+These examples satisfy Pólya and do not rule out a rigidity or decomposition theorem restricted to a putative violation \(|\Omega|E\le4\pi m\). That restriction would be a substantive new hypothesis in an intermediate lemma, not an assumption that may be silently inserted into a universal one.
+
+\hypertarget{external-source-closure-attempts}{%
+\subsection{External-source closure attempts}\label{external-source-closure-attempts}}
+
+The \protect\hyperlink{f-sources-riesz-comparison-md}{Riesz comparison audit} gives an explicit smooth convex domain of area \(\pi\) for which \[
+R_1(29/2,\Omega)-R_1(29/2,D)>\frac{47}{2688},
+\] where \(D\) is the unit disk. Its construction is an area-normalized superellipse of exponent \(512\), containing an explicitly scaled rectangle. The proof uses domain monotonicity, exact rectangle eigenvalues, and rational Bessel-series bounds. It contradicts the disk-maximization statement in Alexa's Theorem 1.1(3), with the exact source and hypotheses recorded in the audit.\footnote{A. Alexa, \emph{A Dynamical Approach to the Berezin--Li--Yau Inequality}, arXiv:2512.08966v4, 24 May 2026, Theorem 1.1 and Lemma 3.3, \href{https://arxiv.org/pdf/2512.08966v4}{primary manuscript}; J. Functional Analysis 291 (2026), 111577, \href{https://www.sciencedirect.com/science/article/pii/S0022123626002417}{publisher page}. Only the precise comparison and boundary-series claims are challenged.}
+
+Independently, the positive boundary series proposed in that paper's Lemma 3.3 diverges on the unit disk under the deformation \(u(\theta)=\cos2\theta\): infinitely many summands exceed \(4\lambda_1(D)\). This is an explicit failure of the stated representation, not merely an unverified technical lemma.
+
+The \protect\hyperlink{f-sources-uncertainty-md}{quantitative uncertainty calculation} maps Frank--Larson--Pfeiffer's improved Riesz-mean estimate to the present normalization and checks the required remainder size.\footnote{NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.2}{§10.2, equation (10.2.2)}, and \href{https://dlmf.nist.gov/10.6}{§10.6}. Rectangle separation, Rellich normalization and min--max comparisons are explicit in the argument above.} Its direct volume-based use does not supply the missing uniform constant. The stronger geometry-sensitive form is not refuted by that calculation.
+
+\hypertarget{the-remaining-implication}{%
+\subsection{The remaining implication}\label{the-remaining-implication}}
+
+Write \(r=S/(mE)\), \(i=I/(mE)\), and \(t=|\Omega|E/(4\pi m)\). The previous \href{2026-09-11-gap-closure.tex\#f-mixed-result-md}{mixed-profile argument}, using its explicitly stated area-commutator input, gives \[
+t\ge B_{\rm tail}
+ +\frac12\left(\frac1{r+i}+\frac1{3r-i}\right).
+\] The exact crossing trace also contains a nonnegative Jensen remainder. To close this route, the tail and that remainder must pay the deficit left by the reciprocal expression. Neither their nonnegativity nor the new curvature estimate proves the required size. For \(r>2/3\), even \(i=0\) leaves the reciprocal expression below one.
+
+The earlier mean-flat localization result addresses a uniform neighborhood of \(r=1\); it does not supply this estimate over the entire intermediate range. The actual rectangle and disk examples above prevent two proposed shortcuts. There is no proved replacement inequality in this investigation.
+
+\hypertarget{verification-and-handoff}{%
+\subsection{Verification and handoff}\label{verification-and-handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Exact objective:} the original all-domain planar Dirichlet proposition with constant \(4\pi\).
+\item
+  \textbf{Status:} foundational and intermediate Lean theorems proved; curvature and obstruction arguments proved analytically; full target unresolved.
+\item
+  \textbf{Inputs:} original Lean modules and pinned mathlib; complete dependency arguments linked in the endpoint and source audits; live project overview, strategy, source map and failed-approach record.
+\item
+  \textbf{Changes:} two new Lean modules; imports and current status in the Lean entry point and README; this investigation directory. The seven prior mathematical Lean modules and dependency configuration are preserved.
+\item
+  \textbf{Checks:} \protect\hyperlink{f-verification-md}{verification record}, module audit receipts, and {delivery check}. Exact rational checks support the written analytic proofs; they are not numerical domain certificates or Lean formalizations of those proofs.
+\item
+  \textbf{Remaining gap:} the sharp inequality itself, plus the stated analytic dependencies still outside Lean.
+\item
+  \textbf{Next decisive lemma:} an area-sensitive estimate for the unused crossing trace and its spread, valid under \(t\le1\), with sufficient size over the remaining intermediate profiles. A universal positive curvature gap or the linear mixture surplus is ruled out as a substitute.
+\end{itemize}
+
+\hypertarget{sources}{%
+\subsection{Sources}\label{sources}}
+
+\protect\hypertarget{f-verification-md}{}{}
+
+
+\hypertarget{verification-and-formalization-limits}{%
+\subsection{Verification and formalization limits}\label{verification-and-formalization-limits}}
+
+This is the dated verification record from 11 September 2026. The recorded compiler runs and mathematical reviews are distinct from the current file and retained-evidence checker.
+
+The two new modules contain \textbf{32 proved theorems}: sixteen in \href{../../lean/Polya/IntegratedAVP.lean}{IntegratedAVP} and sixteen in \href{../../lean/Polya/TrialSpace.lean}{TrialSpace}. Each module passed fresh source compilation without warnings and an audit of every theorem's actual axiom dependencies. The integrated project build also passed, completing 3463 jobs. The final independent full-project audit passed for all 129 proved theorems and both conjecture proposition definitions: 131 declarations, using only the three standard axioms listed below, with no warnings. These results do not prove either conjectural proposition.
+
+\hypertarget{compiler-and-dependency-verification}{%
+\subsubsection{Compiler and dependency verification}\label{compiler-and-dependency-verification}}
+
+The checks use Lean 4.29.1 and mathlib revision \texttt{5e932f97dd25535344f80f9dd8da3aab83df0fe6}. The tracked mathlib checkout was checked for modifications. The retained \href{2026-09-11-formal-closure/formalization/verification.json}{full verification receipt} records compiler output, the dependency revision, source hashes and theorem names.
+
+The allowed theorem dependencies are exactly the usual foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The audit rejects every additional axiom, including \texttt{sorryAx}. The two conjecture declarations are definitions of propositions, not declarations of proofs or assumed axioms. Counting them in the audit checks their definitions only.
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Evidence\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Location\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+New integral-module fresh compilation and 16-theorem axiom audit\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-11-formal-closure/formalization/verification.json}{formalization receipt}, \href{2026-09-11-formal-closure/formalization/fresh-check.txt}{source check}, \href{2026-09-11-formal-closure/formalization/axioms.txt}{axioms}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+New trial-space fresh compilation and 16-theorem axiom audit\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-11-formal-closure/statement-audit/verification.json}{statement receipt}, \href{2026-09-11-formal-closure/statement-audit/fresh-check.txt}{source check}, \href{2026-09-11-formal-closure/statement-audit/axioms.txt}{axioms}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Integrated nine-module project build\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-11-formal-closure/formalization/full-build.txt}{full-build.txt}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Full theorem and original proposition audit commands\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-11-formal-closure/formalization/FullAxiomAudit.lean}{FullAxiomAudit.lean}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Full audit output\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-11-formal-closure/formalization/full-axioms.txt}{full-axioms.txt}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact finite domain/source calculations\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-11-formal-closure/endpoint/checks.json}{endpoint checks}, \href{2026-09-11-formal-closure/sources/checks.json}{source checks}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+{delivery-check.json}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{semantic-review}{%
+\subsubsection{Semantic review}\label{semantic-review}}
+
+The new trial-space proofs were read independently of their compiler results. They retain the actual functions, support condition, finite differentiability quantifier, finite-dimensional submodules, mass, energy and original propositions. The maximum-attainment theorem assumes positive dimension. Only trial-space and Rayleigh-bound existence include rank zero.
+
+The new integral proofs were checked for their exact function class, measurability, integrability, positive-part convention, empty index set, common zeros, and Fourier phase. The concrete modulation theorem uses Schwartz functions and smooth multipliers of temperate growth. It does not apply automatically to zero-extended Dirichlet eigenfunctions.
+
+The \protect\hyperlink{f-formalization-result-md}{formalization report} and \protect\hyperlink{f-statement-audit-report-md}{statement audit} state the remaining analytic bridges. In particular, the following have no Lean proofs in this project:
+
+\begin{itemize}
+\tightlist
+\item
+  The Friedrichs spectral identification for arbitrary bounded open domains.
+\item
+  The required Sobolev and spectral extension of the smooth/Schwartz integral statements, including its convergence and normalization steps.
+\item
+  The complete heat-kernel, physical-grid, graph-localization and continuum limit arguments used in the written near-flat result.
+\item
+  The new curvature and domain-obstruction theorems as analytic domain statements.
+\item
+  The unrestricted sharp \(4\pi\) inequality itself.
+\end{itemize}
+
+Thus all \textbf{new Lean theorem bodies} are verified, while the claim that \textbf{all mathematical arguments in the investigation} are formalized is false.
+
+\hypertarget{source-preservation}{%
+\subsubsection{Source preservation}\label{source-preservation}}
+
+Current compiler checkers compare the prepared mathematical sources and dependency pins with the current checkout. Compiler products belong in the supplied prepared project; existing audit commands, logs and JSON receipts remain dated evidence until explicitly rerun.
+
+\hypertarget{reproduction}{%
+\subsubsection{Reproduction}\label{reproduction}}
+
+From the project root, using the prepared pinned environment:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-formal-closure/formalization/check.py \
+  --project /path/to/prepared-project \
+  --lake ~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lake \
+  --full-project
+\end{verbatim}
+
+The expected result is \texttt{PASS}, sixteen integral-module theorems, and a full-project census of 129 proved theorems plus two conjecture proposition definitions. The separate \protect\hyperlink{f-statement-audit-verification-md}{trial-space verification} gives its reproduction command.
+
+The preserved evidence and local navigation can be checked with:
+
+\begin{verbatim}
+python3 -B lean/check_investigations.py --replay
+\end{verbatim}
+
+That second script checks current files and saved evidence, then reruns seven selected finite checks in temporary storage. It uses only the standard library and performs no Lean compilation or download. These calculations supplement the written proofs; they do not certify the full infinite-dimensional arguments. No TeX or PDF was produced, so no visual compilation check is claimed.
+
+\protect\hypertarget{f-endpoint-result-md}{}{}
+
+
+\hypertarget{curvature-coercivity-and-the-failure-of-uniform-spectral-map-rigidity}{%
+\subsection{Curvature coercivity and the failure of uniform spectral-map rigidity}\label{curvature-coercivity-and-the-failure-of-uniform-spectral-map-rigidity}}
+
+\textbf{11 September 2026. Status: analytic theorem and exact domain obstructions. These results do not prove or disprove Pólya.}
+
+The question is whether the covariant defect of the initial spectral map can pay the missing area budget at every intermediate mean energy. There is a uniform curvature estimate, proved in Section 1. However, for every limiting mean \(r\in(1/2,1)\), connected convex rectangles have exactly commuting compressed derivatives, positive normalized derivative compression, and covariant defect tending to zero. A second construction has uniformly bounded diameter after area normalization and saturates the constraint \(I/(mE)\le1-r\), while both normalized defect and curvature tend to zero. These are actual Dirichlet domains, not abstract scalar models.
+
+The previous qualitative equality theorem remains valid. Its equality case has no uniform stability gap in these natural normalized quantities. None of our examples is a Pólya counterexample: their area surplus is explicitly positive. In particular they do not disprove an estimate restricted to putative violations \(|\Omega|E\le4\pi m\).
+
+\hypertarget{1-a-uniform-curvature-estimate}{%
+\subsubsection{1. A uniform curvature estimate}\label{1-a-uniform-curvature-estimate}}
+
+Use the notation of the complete \href{2026-09-11-gap-closure.tex\#f-mixed-result-md}{mixed-profile argument} and \href{2026-09-11-gap-closure.tex\#f-mixed-rigidity-md}{rigidity proof}. Thus \(\Omega\) is any nonempty bounded open planar set, \(u_1,\ldots,u_m\) are real orthonormal initial Dirichlet modes, \(E=\lambda_m\), and
+
+\[
+U=(u_1,\ldots,u_m)^t,\quad \rho=|U|^2,\quad\phi=\sqrt\rho,
+\quad S=\sum_{b\le m}\lambda_b,
+\] \[
+J=S-q(\phi),\qquad
+(A_\ell)_{ba}=\int u_a\partial_\ell u_b,
+\qquad I=\sum_\ell\|A_\ell\|_{\mathrm{HS}}^2.
+\]
+
+The constant matrices \(A_\ell\) are real skew-symmetric, with \(P\partial_\ell U=A_\ell U\). Write
+
+\[
+Q=q(\phi),\qquad D=J-I,\qquad
+\mathcal C=\|[A_1,A_2]\|_{\mathfrak S_1},
+\tag{1}
+\]
+
+where \(\mathfrak S_1\) is the finite-matrix nuclear norm. The prior argument proves \(D\ge0\), \(Q\ge m\lambda_1\), and \(Q+D=S-I\).
+
+\textbf{Theorem 1.} For every such initial cut, including any partial selection in the cutoff eigenspace,
+
+\[
+\boxed{\mathcal C\le2\sqrt{QD}+D,\qquad
+D\ge\bigl(\sqrt{Q+\mathcal C}-\sqrt Q\bigr)^2.}
+\tag{2}
+\]
+
+Also
+
+\[
+\boxed{\mathcal C\le S-I,\qquad
+\|[A_1,A_2]\|_{\mathrm{HS}}^2\le2E(S-I).}
+\tag{3}
+\]
+
+\textbf{Proof, including the full commutation identity.} Let \(w_\ell=(1-P)\partial_\ell U\). For any \(f,g\in H_0^1(\Omega)\), zero extension and approximation by compactly supported smooth functions give
+
+\[
+\int\partial_1 f\,\partial_2g
+=\int\partial_2 f\,\partial_1g.
+\tag{4}
+\]
+
+This does not differentiate an eigenfunction across the boundary or assert that a first derivative lies in \(H_0^1\). Applying (4) to every pair \(u_a,u_b\), decomposing the derivatives into their projected and orthogonal parts, and using \(\int UU^t=\mathrm{Id}\) gives
+
+\[
+\boxed{[A_1,A_2]=\int_\Omega(w_1w_2^t-w_2w_1^t).}
+\tag{5}
+\]
+
+In fact the projected part of the left side of (4), before subtraction, is \(A_1A_2^t=-A_1A_2\), and the mixed projected/orthogonal parts integrate to zero. This fixes the sign in (5).
+
+On every active connected component, \(\phi>0\), including partial cutoff selections, as proved in the rigidity note. Put
+
+\[
+n=U/\phi,\qquad e_\ell=\partial_\ell n-A_\ell n.
+\]
+
+Then \(|n|=1\), \(n\cdot e_\ell=0\), and
+
+\[
+w_\ell=n\partial_\ell\phi+\phi e_\ell,
+\quad Q_\ell=\int|\partial_\ell\phi|^2,
+\quad D_\ell=\int\rho|e_\ell|^2,
+\quad Q=Q_1+Q_2,\quad D=D_1+D_2.
+\tag{6}
+\]
+
+There is no contribution from inactive components. All the functions in (5) are in \(L^2\), and all wedge products below are therefore integrable. The identities on the active set are sufficient; no division at \(\rho=0\) is made.
+
+For real finite vectors \(v,w\), the matrix \(vw^t-wv^t\) has two equal nonzero singular values, each \(\sqrt{|v|^2|w|^2-(v\cdot w)^2}\), unless its rank is zero. This follows by restricting to the two-dimensional span of \(v,w\). Hence its nuclear norm is twice that quantity.
+
+Expanding (5) with (6), the radial-radial wedge cancels exactly. Since \(n\perp e_\ell\), the triangle inequality for the integral and then Cauchy--Schwarz yield
+
+\[
+\begin{aligned}
+\mathcal C
+&\le2\left[\sqrt{Q_1D_2}+\sqrt{Q_2D_1}+\sqrt{D_1D_2}\right]\\
+&\le2\sqrt{QD}+D.
+\end{aligned}
+\tag{7}
+\]
+
+With \(s=\sqrt D\), (7) is \(Q+\mathcal C\le(s+\sqrt Q)^2\), which gives (2).
+
+For (3), regard \(C_\ell=(1-P)\partial_\ell P\) as a map from the finite initial subspace into \(L^2\), and set \(T_\ell=\|C_\ell\|_{\mathrm{HS}}^2\). These are bounded finite-domain maps, not globally defined derivative operators. One has \(T_1+T_2=S-I\). Formula (5), or the corresponding matrix of \(C_1^*C_2-C_2^*C_1\), gives
+
+\[
+\mathcal C\le2\|C_1\|_{\mathrm{HS}}\|C_2\|_{\mathrm{HS}}
+\le T_1+T_2.
+\]
+
+Moreover \(\|C_\ell\|\le\sqrt E\), because every vector in the initial spectral subspace has total Dirichlet energy at most \(E\) times its squared norm. Thus
+
+\[
+\|[A_1,A_2]\|_{\mathrm{HS}}
+\le\sqrt E(\sqrt{T_1}+\sqrt{T_2})
+\le\sqrt{2E(T_1+T_2)}.
+\]
+
+This proves (3). The nuclear estimate also follows directly from the rank-one decomposition and Cauchy--Schwarz, so it does not require a separate infinite-dimensional Schatten theorem. \(\square\)
+
+In normalized notation \(d=D/(mE)\), \(q_0=Q/(mE)\), \(c=\mathcal C/(mE)\), the new estimate is
+
+\[
+d\ge\bigl(\sqrt{q_0+c}-\sqrt{q_0}\bigr)^2.
+\tag{8}
+\]
+
+It is a quantitative lower bound on the covariant defect when the curvature is known. It supplies no lower bound on the curvature itself.
+
+\hypertarget{2-an-exact-one-dimensional-leakage-estimate}{%
+\subsubsection{2. An exact one-dimensional leakage estimate}\label{2-an-exact-one-dimensional-leakage-estimate}}
+
+For the interval \((0,\ell)\), let \(v_p(x)=\sqrt{2/\ell}\sin(p\pi x/\ell)\). Direct integration gives
+
+\[
+\langle v_s,v_p'\rangle=
+\begin{cases}
+\displaystyle\frac{4ps}{\ell(s^2-p^2)},&p+s\text{ odd},\\
+0,&p+s\text{ even},
+\end{cases}
+\tag{9}
+\]
+
+where the diagonal coefficient is zero. This is the real derivative formula already recorded in \href{../all-domains/2026-09-11-note-24-coordinate-tails-and-local-model-obstruction.tex}{Note 24}. We use it at the actual initial cutoff, rather than at a fixed multiple of that cutoff.
+
+Let \(P_N^{(1)}\) project onto \(v_1,\ldots,v_N\), and let \(H_N=\sum_{j=1}^N1/j\). Completeness in \(L^2\) gives the exact nonnegative leakage
+
+\[
+L_N:=\sum_{p=1}^N\|(1-P_N^{(1)})v_p'\|_2^2
+=\sum_{p\le N<s}|\langle v_s,v_p'\rangle|^2.
+\]
+
+Because \(s/(s+p)\le1\), and because \(\sum_{k=d}^\infty k^{-2}\le2/d\) for every integer \(d\ge1\),
+
+\[
+\begin{aligned}
+L_N
+&\le\frac{16}{\ell^2}\sum_{p\le N}p^2
+\sum_{s>N}(s-p)^{-2}\\
+&\le\frac{32}{\ell^2}\sum_{p\le N}\frac{p^2}{N+1-p}
+\le\boxed{\frac{32N^2H_N}{\ell^2}}.
+\end{aligned}
+\tag{10}
+\]
+
+The parity restriction was enlarged only in this upper bound. For the tail bound on \(k^{-2}\), use \(1+\int_1^\infty x^{-2}dx=2\) when \(d=1\), and \(d^{-2}+\int_d^\infty x^{-2}dx\le2/d\) in general. No asymptotic spectral theorem is needed for (10).
+
+\hypertarget{3-connected-convex-counterexamples-to-uniform-rigidity}{%
+\subsubsection{3. Connected convex counterexamples to uniform rigidity}\label{3-connected-convex-counterexamples-to-uniform-rigidity}}
+
+Fix \(a\in(0,3]\). For each integer \(m\ge1\), put
+
+\[
+\ell_m=\frac{\sqrt m}{a^{1/4}},\qquad
+w_m=\frac{a^{1/4}}{\sqrt m},\qquad
+\Omega_m=(0,\ell_m)\times(0,w_m).
+\tag{11}
+\]
+
+Its area is one. Its rectangular eigenvalues are
+
+\[
+\lambda_{p,q}=\pi^2\left(\frac{\sqrt a\,p^2}{m}
++\frac{m q^2}{\sqrt a}\right).
+\]
+
+\textbf{Cutoff check.} The first \(m\) modes are exactly \((p,1)\), \(1\le p\le m\). Indeed, they are strictly ordered within that band, and
+
+\[
+\lambda_{1,2}-\lambda_{m,1}
+=\frac{\pi^2m}{\sqrt a}\left(3-a+\frac a{m^2}\right)>0.
+\tag{12}
+\]
+
+The endpoint \(a=3\) is allowed because the last term remains positive. Every \(q\ge2\) mode is above \(\lambda_{1,2}\), and every \(p>m,q=1\) mode is above \(\lambda_{m,1}\). There is no multiple cutoff or favorable eigenspace selection in this example.
+
+Write
+
+\[
+B_m=\pi^2/w_m^2,\qquad
+X_m=\frac{\pi^2}{\ell_m^2}\sum_{p=1}^m p^2.
+\]
+
+Then
+
+\[
+E_m=\frac{\pi^2m(1+a)}{\sqrt a},\qquad
+S_m=mB_m+X_m,
+\] \[
+r_m=\frac{S_m}{mE_m}
+=\frac{1+a(m+1)(2m+1)/(6m^2)}{1+a}
+\longrightarrow r_a:=\frac{1+a/3}{1+a}.
+\tag{13}
+\]
+
+The compressed transverse derivative is zero: all selected modes have the same normalized first transverse sine, and its inner product with its derivative is zero. Thus
+
+\[
+\boxed{A_2=0,\qquad [A_1,A_2]=0.}
+\tag{14}
+\]
+
+All compressed derivative energy is longitudinal. Equation (10) gives
+
+\[
+0\le X_m-I_m\le\frac{32m^2H_m}{\ell_m^2}.
+\tag{15}
+\]
+
+The density factors exactly as
+
+\[
+\phi_m(x,y)=v^{(w_m)}_1(y)
+\sqrt{\sum_{p=1}^m(v^{(\ell_m)}_p(x))^2}.
+\]
+
+The first transverse sine is positive in the interval. Its energy contribution is exactly \(mB_m\), so \(Q_m\ge mB_m\), and therefore \(J_m\le X_m\). Combining this with the already proved \(I_m\le J_m\) gives
+
+\[
+0\le D_m=J_m-I_m\le X_m-I_m
+\le\frac{32m^2H_m}{\ell_m^2}.
+\tag{16}
+\]
+
+Consequently
+
+\[
+\boxed{
+\frac{D_m}{mE_m}\le
+\frac{32a}{\pi^2(1+a)}\frac{H_m}{m}\longrightarrow0,
+\qquad
+\frac{I_m}{mE_m},\frac{J_m}{mE_m}
+\longrightarrow\frac{a}{3(1+a)}>0.}
+\tag{17}
+\]
+
+Since \(a=3(1-r)/(3r-1)\), every prescribed \(r\in[1/2,1)\) occurs. In particular, there is no positive function of the limiting mean alone that provides a uniform local lower bound for \(D/I\) around any interior mean \(r\in(1/2,1)\). Nor does vanishing curvature, even exact vanishing, force \(I=0\). The qualitative theorem assumes \(D=0\) exactly, and is not contradicted.
+
+One can keep the mean \textbf{exactly fixed}, not just convergent. Given \(r\in(1/2,1)\), put \(s_m=(m+1)(2m+1)/(6m^2)\) and choose \[
+a_m=\frac{1-r}{r-s_m}.
+\tag{17a}
+\] For all sufficiently large \(m\), the denominator is positive, and \(a_m\le3\) is precisely the condition \(r\ge(1+3s_m)/4\), which eventually holds. Formula (13) now gives \(r_m=r\) exactly, while \(a_m\to3(1-r)/(3r-1)>0\). All the bounds and limits in (17) remain valid. Thus even an arbitrary strictly positive coefficient \(f(r)\) in a purported universal bound \(D\ge f(r)I\) is ruled out at every fixed interior \(r\); no continuity assumption on \(f\) is needed.
+
+These examples are well above the Pólya threshold:
+
+\[
+\boxed{\frac{|\Omega_m|E_m}{4\pi m}
+=\frac{\pi(1+a)}{4\sqrt a}\ge\frac\pi2>1.}
+\tag{18}
+\]
+
+They obstruct the proposed uniform rigidity mechanism; they do not address the additional hypothesis \(t\le1\).
+
+\hypertarget{a-finite-exact-criterion}{%
+\paragraph{A finite exact criterion}\label{a-finite-exact-criterion}}
+
+For \(m=2^h\), one has \(H_m\le h+1\) by dyadic blocks. Also \(\pi^2>9\) and \(\sum_{p\le m}p^2\ge m^3/3\). Define the rational number
+
+\[
+\varepsilon_h=\frac{32(h+1)}{3\cdot2^h}.
+\]
+
+Whenever \(\varepsilon_h<1\), equations (15)--(16) prove
+
+\[
+\boxed{\frac{D_m}{I_m}\le
+\frac{\varepsilon_h}{1-\varepsilon_h}.}
+\tag{19}
+\]
+
+Here \(I_m>0\) already for \(m\ge2\), by the nonzero \((p,s)=(1,2)\) coefficient. For example, \(h=16\) gives \(\varepsilon_h=17/6144\) and \(D_m/I_m\le17/6127\). This is a finite, exact analytic bound for actual rectangles of rank \(65536\); it does not depend on a numerical diagonalization or an unverified asymptotic.
+
+\hypertarget{4-bounded-diameter-almost-flat-curvature-and-saturation-of-the-mixed-constraint}{%
+\subsubsection{4. Bounded diameter, almost-flat curvature, and saturation of the mixed constraint}\label{4-bounded-diameter-almost-flat-curvature-and-saturation-of-the-mixed-constraint}}
+
+The preceding rectangles have unbounded diameter at fixed area. This is not the only obstruction. We next keep area and diameter controlled, allowing the disconnected domains included in the original problem.
+
+\hypertarget{41-the-complete-square-cut}{%
+\paragraph{4.1 The complete square cut}\label{41-the-complete-square-cut}}
+
+Take the unit square \(Q=(0,1)^2\), and for integer \(N\ge1\) put
+
+\[
+R_N=\sqrt{N^2+1},\qquad E_N=\pi^2R_N^2,
+\qquad \mathcal I_N=\{(p,q)\in\mathbb N^2:p^2+q^2\le R_N^2\},
+\quad M_N=|\mathcal I_N|.
+\]
+
+Here \(\mathbb N=\{1,2,\ldots\}\). The level is attained by \((N,1)\), and the entire cutoff eigenspace is included. For each \(1\le q\le N\), set \(n_q=\lfloor\sqrt{R_N^2-q^2}\rfloor\). The selected longitudinal modes in that row are precisely \(1\le p\le n_q\). Applying (10) in every row, and then symmetrically in every column, gives
+
+\[
+T_N:=S_N-I_N
+\le64\sum_{q=1}^N n_q^2 H_{n_q}
+\le64N^3 H_N.
+\tag{20}
+\]
+
+The second bound uses \(n_q\le N\). It follows that
+
+\[
+0\le Q_N\le T_N,\quad
+0\le D_N\le T_N,\quad
+\|[A_1,A_2]\|_{\mathfrak S_1}\le T_N.
+\tag{21}
+\]
+
+The elementary Riemann sums over the positive quadrant give
+
+\[
+\frac{M_N}{R_N^2}\longrightarrow\frac\pi4,
+\qquad
+\frac{S_N}{\pi^2R_N^4}\longrightarrow\frac\pi8.
+\tag{22}
+\]
+
+For completeness, the two integrands are the indicator of the positive quarter unit disk and \((x^2+y^2)\) times that indicator; both are bounded and Riemann integrable because their discontinuities lie on the axes and the unit circle. Their mesh is \(1/R_N\). Polar integration gives respectively \(\pi/4\) and \(\pi/8\). This is a direct lattice proof, not an invocation of a uniform Weyl law for varying domains.
+
+Since \(H_N\le1+\log N\), equations (20)--(22) imply
+
+\[
+\frac{S_N}{M_NE_N}\to\frac12,
+\quad\frac{I_N}{M_NE_N},\frac{J_N}{M_NE_N}\to\frac12,
+\quad\frac{D_N}{M_NE_N},\frac{\mathcal C_N}{M_NE_N}\to0.
+\tag{23}
+\]
+
+\hypertarget{42-add-precisely-counted-ground-state-components}{%
+\paragraph{4.2 Add precisely counted ground-state components}\label{42-add-precisely-counted-ground-state-components}}
+
+Fix \(\beta>0\), set \(K_N=\lceil\beta M_N\rceil\), and let \(j=j_{0,1}\) be the first positive zero of \(J_0\). Form a disjoint union \(\Omega_N\) of the unit square and \(K_N\) equal disks of radius \(j/\sqrt{E_N}\). Each disk has ground eigenvalue exactly \(E_N\), simple on that component, and its higher eigenvalues are strictly larger. Consequently the complete initial cut at \(E_N\) has rank
+
+\[
+m_N=M_N+K_N.
+\]
+
+There are no omitted lower disk modes or omitted members of the cutoff eigenspace. Choose component-supported eigenfunctions. All quantities are unchanged by an orthogonal change of basis in this full cutoff subspace.
+
+On a disk with just its positive ground state selected, \(I=J=D=0\), while \(Q=E_N\). The derivative matrices of the union are block diagonal. Thus all \(I,J,D,\mathcal C\) contributions in the union come from the square, and
+
+\[
+S(\Omega_N)=S_N+K_NE_N,
+\qquad |\Omega_N|=1+\frac{K_N\pi j^2}{E_N}.
+\tag{24}
+\]
+
+Putting \(\gamma=j^2/4\), (22)--(24) give
+
+\[
+\boxed{
+r_N\to r_\beta:=\frac{1/2+\beta}{1+\beta},\qquad
+\frac{I}{m_NE_N},\frac{J}{m_NE_N}\to
+\frac1{2(1+\beta)}=1-r_\beta,}
+\tag{25}
+\]
+
+\[
+\boxed{
+\frac{D}{m_NE_N},\frac{\mathcal C}{m_NE_N}\to0,
+\qquad
+\frac{|\Omega_N|E_N}{4\pi m_N}\to
+\frac{1+\beta\gamma}{1+\beta}
+=1+(2r_\beta-1)(\gamma-1).}
+\tag{26}
+\]
+
+Thus the exact mixed-current constraint \(I/(mE)\le1-r\) is asymptotically saturated by actual domains at every prescribed interior mean, even as both the covariant defect and the nuclear norm of the curvature vanish after normalization. The area surplus in (26) is the cost of the ground-state disk components. It is positive, rather than an abstract violation of Pólya.
+
+\textbf{Diameter and area checks.} Place the disks on a square lattice of spacing three times their radius in a separate rectangle to the right of the unit square. Their number is \(O_\beta(N^2)\), their radii are \(O(N^{-1})\), and they therefore fit into a box with side bounded independently of \(N\). This gives a uniform diameter bound for fixed \(\beta\), with positive separation of components. The areas in (24) converge to \(1+\beta\gamma>0\). Rescale the entire union by \(|\Omega_N|^{-1/2}\) to make its area exactly one. The diameter remains uniformly bounded. Under scaling by \(s\), \(E,S,I,J,D,\mathcal C\) all multiply by \(s^{-2}\), so every ratio in (25)--(26) is unchanged.
+
+No connected approximation is needed or claimed in this second construction. The first construction already gives connected convex examples, with a different area surplus.
+
+\hypertarget{5-the-first-unsupported-implication-and-an-exact-endpoint-test}{%
+\subsubsection{5. The first unsupported implication and an exact endpoint test}\label{5-the-first-unsupported-implication-and-an-exact-endpoint-test}}
+
+Let \(r=S/(mE)\), \(i=I/(mE)\), \(k=r-i\), and let \(B_{\rm tail}\) be the normalized unused area-commutator trace in the mixed report. Its valid separate-Jensen consequence is
+
+\[
+t:=\frac{|\Omega|E}{4\pi m}
+\ge B_{\rm tail}+\frac{2r}{4r^2-k^2}.
+\tag{27}
+\]
+
+The new curvature estimate gives
+
+\[
+k=\frac{Q+D}{mE}
+\ge q_0+\bigl(\sqrt{q_0+c}-\sqrt{q_0}\bigr)^2.
+\tag{28}
+\]
+
+All denominators in (27) are positive, because \(0\le k\le r\) and \(r>0\). For actual values of \(Q,\mathcal C,r\), one finite sufficient criterion for Pólya is therefore
+
+\[
+\boxed{
+B_{\rm tail}+
+\frac{2r}{4r^2-
+\left[q_0+(\sqrt{q_0+c}-\sqrt{q_0})^2\right]^2}
+\ge1.}
+\tag{29}
+\]
+
+The squared expression in the denominator is at most \(k^2\), by (28). Formula (29) is a sufficient test, not a new universal inequality asserting that the test passes. In particular the quantity supplied by (28) is only \(q_0\) when the curvature vanishes. For \(r>2/3\), even the largest possible value \(k=r\) leaves the tail-free right side of (27) at most \(2/(3r)<1\). This branch cannot close that range without a quantitative unused-trace or non-Jensen spread contribution.
+
+The first unsupported step would be to claim that the spectral-map equation forces a uniformly positive curvature or relative covariant defect throughout the intermediate regime. Sections 3--4 disprove that assertion globally, with exact domain constructions. A bound incorporating the area restriction \(t\le1\), or a decomposition that charges its ground-state portions to their Faber--Krahn area, is not disproved and remains unproved here. Any such result must retain this distinction.
+
+The mixture line in (26) is \textbf{not} a universal lower envelope. The parent investigation supplied a short countertest on the unit disk at rank three. Write \(a=j_{0,1}^2\), \(b=j_{1,1}^2\); its first three eigenvalues are \(a,b,b\), so \(t=b/12\), \(r=(a+2b)/(3b)\), and \(\gamma=a/4\). Direct subtraction gives
+
+\[
+1+(2r-1)(\gamma-1)-t
+=\frac{2a^2+ab+8b-8a-b^2}{12b}>0.
+\tag{30}
+\]
+
+Here all bounds can be exact: \(57/10<a<6\) and \(29/2<b<59/4\). The stronger lower bound for \(a\) follows because the decreasing odd third partial polynomial for \(J_0(2\sqrt t)\) has value \(583/256000>0\) at \(t=57/40\). The upper bound for \(b\) follows because the even sixth partial polynomial for \(J_1(2\sqrt t)/\sqrt t\) is \(-110449898327/60881161420800<0\) at \(t=59/16\). The alternating remainders have the displayed signs. The other bounds follow from the full Bessel argument in the parent's \protect\hyperlink{f-sources-riesz-comparison-md}{source counterexample}.
+
+To check the ordering up to \(b\), rather than just up to \(29/2\), suppose a second positive zero of \(J_0\) occurred at or before the first positive zero \(\sqrt b\) of \(J_1\). Rolle's theorem between the first two \(J_0\) zeros, together with \(J_0'=-J_1\), would give a positive \(J_1\) zero strictly before \(\sqrt b\), a contradiction. Thus the second radial eigenvalue exceeds \(b\). For an angular frequency \(\ell\ge2\), the radial Rayleigh quotient exceeds its frequency-one counterpart by \[
+(\ell^2-1)\frac{\int_0^1 |f(r)|^2r^{-1}\,dr}
+{\int_0^1 |f(r)|^2r\,dr}\ge\ell^2-1>0.
+\] The positive-frequency form domains agree, so min--max puts every such eigenvalue strictly above \(b\). The first frequency-one radial eigenvalue contributes its sine and cosine modes, and later radial zeros are strictly larger. Consequently \(a,b,b\) are exactly the first three eigenvalues with multiplicity.
+
+The numerator of (30) is increasing in \(a\) in the stated range. After setting \(a=57/10\), it is decreasing in \(b\), and its value at \(b=59/4\) is \(1557/400>0\). Thus even this natural replacement profile bound is refuted by an actual smooth domain.
+
+An informative next test is an area-sensitive decomposition inequality that accounts for the exact component cost in (26), without asserting the refuted universal line (30). The currently proved mean-flat localization theorem supplies the ground-state area cost only near \(r=1\). Extending an appropriate decomposition to every intermediate \(r\), including the disk rank-three test, would be a new theorem; the curvature calculation does not establish it.
+
+\hypertarget{6-coverage-evidence-and-reproduction}{%
+\subsubsection{6. Coverage, evidence, and reproduction}\label{6-coverage-evidence-and-reproduction}}
+
+The full dependency arguments were read, including \href{../all-domains/2026-09-11-note-12-three-halves-polya-bound.tex}{Note 12}, \href{../all-domains/2026-09-11-note-13-oscillator-transport-extensions.tex}{Note 13}, \href{../all-domains/2026-09-11-note-24-coordinate-tails-and-local-model-obstruction.tex}{Note 24}, the mixed report and rigidity proof linked above, and the complete \href{2026-09-11-gap-closure.tex\#f-grid-result-md}{physical-grid and mean-flat proof}. Note 13's scalar ladder is explicitly only a relaxation; its discussion of Note 24's polarized obstruction and Note 26's failed balancing conditions is preserved. No scalar ladder realization or holomorphic balancing existence is used here.
+
+The new curvature identities, one-dimensional tail bounds, spectral-cut checks, and both domain constructions are analytic arguments with proofs above. The Bessel ground eigenvalue and separation on a disk enter the second explicit construction and the rank-three profile countertest, through the standard separation-of-variables Dirichlet spectrum. No external conjectural comparison, spectral-flow assertion, numerical eigenvalue certificate, or claim of literature priority is used.
+
+\href{2026-09-11-formal-closure/endpoint/check_exact.py}{check\_exact.py} records finite rational checks of the initial-cut formulas, the finite compressed derivative coefficients, the dyadic criterion (19), and exact lattice cuts. \href{2026-09-11-formal-closure/endpoint/checks.json}{checks.json} preserves those parameters and results. These checks supplement the proofs; the Python script is not a Lean formalization of the analytic statements. It uses only the standard library and writes only its retained JSON next to itself:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-formal-closure/endpoint/check_exact.py
+\end{verbatim}
+
+The general Pólya statement remains unproved in this branch. No old source or report was modified.
+
+\textbf{Independent mathematical review.} The parent checked the full rectangle leakage coefficient, cutoff ordering, square-plus-disk construction, and curvature inequality. The geometry investigation independently checked the commutator sign, wedge nuclear norm, inequality (2), the exact factor \(32H_m\) in the leakage estimate, its normalization, and the first rectangle family's limits. Its subsequent audit also covered all of Sections 4.1--4.2: the square tail coefficient and Riemann limits, complete threshold, disk-mode count, additivity, area limit, and bounded-diameter normalization. It did not audit the later rank-three Bessel countertest, which the parent and this branch checked separately. These are independent mathematical checks, not formal certificates.
+
+\protect\hypertarget{f-endpoint-source-audit-md}{}{}
+
+
+\hypertarget{independent-audit-of-the-proposed-disk-riesz-comparison}{%
+\subsection{Independent audit of the proposed disk Riesz comparison}\label{independent-audit-of-the-proposed-disk-riesz-comparison}}
+
+\textbf{11 September 2026. Scope: mathematical and source audit, read-only with respect to the parent's report.}
+
+I read the entire \protect\hyperlink{f-sources-riesz-comparison-md}{source counterexample report}, including its smooth positive-curvature variant. I also checked the current \href{https://arxiv.org/html/2512.08966v4}{primary manuscript HTML}: Theorem 1.1, equation (3), is the claimed fixed-volume order-one Riesz comparison; Definition 2.1 fixes the same Riesz convention; Remark 1.1 extends to all cutoffs. Lemma 3.3, equation (26), and its proposed boundary derivation in equations (31)--(34), are as identified in the report.
+
+The following mathematical checks pass.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The displayed Bessel partial sums have the correct remainder directions. Their tails decrease throughout the claimed intervals, starting at the first omitted term; it is not necessary that the first few terms decrease. The polynomial derivative bounds give positivity on entire intervals. The identity \(J_0'=-J_1\) and the comparison of positive angular-frequency radial forms account for every disk mode and its multiplicity.
+\item
+  The rectangle has area \(\pi\), and its first two separated eigenvalues are \(7\pi/\sqrt{10}\) and \(13\pi/\sqrt{10}\). The next possibilities are larger. The inner rectangle of scale \(2^{-1/512}\) lies in the open superellipse, because each normalized coordinate is strictly below that scale. The outer rectangle contains the superellipse. The gradient is nonzero on its boundary, giving smoothness, and the defining even-power norm is convex.
+\item
+  The area-normalized min--max bound includes the factor \(B/\pi\) with the correct direction. The binomial estimate and the bounds for \(\pi\) and \(\sqrt{10}\) give the exact sum bound \(20-47/2688\). The inequality \((\Lambda-\lambda)_+\ge\Lambda-\lambda\) makes the two-mode Riesz lower bound valid without assuming those are the only modes below the superellipse cutoff.
+\item
+  Adding \(\varepsilon(X^2+Y^2)\) makes the Hessian positive definite. The sublevel sets increase to the original superellipse as \(\varepsilon\downarrow0\); area convergence and min--max convergence preserve the strict Riesz margin after normalization. No numerical continuity tolerance is needed for this existential positive-curvature variant.
+\item
+  For normal velocity \(u(\theta)=\cos2\theta\), the disk ground normal derivative has amplitude \(\sqrt{a/\pi}\), and a normalized angular-two cosine mode of eigenvalue \(\nu_s\) has amplitude \(\sqrt{2\nu_s/\pi}\). Since \(\int_0^{2\pi}\cos^2(2\theta)d\theta=\pi\), the exact square is \(A_{s1}(u)^2=2a\nu_s\). Therefore every term \(2A_{s1}^2/(\nu_s-a)\) with \(\nu_s>\Lambda\) exceeds \(4a>0\). Infinitely many radial indices remain, so the nonnegative series diverges. Smooth finite-window spectral shape variation at a regular cutoff is finite. This decisively refutes the unrenormalized boundary identity.
+\end{enumerate}
+
+There is one additional nuance concerning the phrase ``first unsupported step.'' As literally written, source equation (31) omits the spectral membership restriction: differentiating a projection gives \(PP'P=0\), whereas its displayed right-hand side need not vanish for distinct eigenvalues on the same side of the cutoff. Equations (31)--(32), applied to the disk ground and an angular-two mode both below the cutoff with velocity \(\cos2\theta\), would give a nonzero same-side entry. Restricting that formula to cross-threshold entries repairs this particular omission. It does \textbf{not} repair the divergent boundary series. The decisive defect in equations (26)/(34) is independent of that earlier repairable error.
+
+The new rank-three disk test in \protect\hyperlink{f-endpoint-result-md}{RESULT.md}, equation (30), was also independently checked. It refutes interpreting the square-plus-ground-disks mixture line as a universal area lower bound. Its extra rational Bessel values and positive polynomial margin are retained in \href{2026-09-11-formal-closure/endpoint/checks.json}{checks.json}.
+
+This audit establishes no Pólya counterexample and does not challenge the classical Berezin--Li--Yau inequality. It is not a Lean formalization and makes no statement about the source author's other claims beyond the precise steps checked here.
+
+\protect\hypertarget{f-formalization-result-md}{}{}
+
+
+\hypertarget{actual-integral-avp-density-differentiation-and-fourier-frames}{%
+\subsection{Actual integral AVP, density differentiation, and Fourier frames}\label{actual-integral-avp-density-differentiation-and-fourier-frames}}
+
+\href{../../lean/Polya/IntegratedAVP.lean}{IntegratedAVP.lean} adds \textbf{16 proved theorems}. They extend the preceding finite algebra to arbitrary-measure Bochner integrals, actual Fréchet derivatives of a regularized finite-family density, and explicit Fourier integrals of Schwartz functions. The module does not prove \texttt{Polya.PlanarDirichletPolya} or the complete physical-grid/continuum density estimate.
+
+\hypertarget{1-arbitrary-measure-averaged-variation}{%
+\subsubsection{1. Arbitrary-measure averaged variation}\label{1-arbitrary-measure-averaged-variation}}
+
+Let \texttt{(X,μ)} be any measure space, \texttt{S} any finite index set, \texttt{a\_i∈ℝ}, and \texttt{f\_i:X→ℝ}. Suppose each \texttt{f\_i} is integrable and nonnegative almost everywhere. No finiteness, probability normalization, σ-finiteness, topology, or nonzero-mass hypothesis on \texttt{μ} is required. The theorem \texttt{integral\_positive\_rayleigh\_le} proves
+
+\[
+\int_X\left(\sum_{i\in S}a_if_i(x)\right)_+\,d\mu(x)
+\le \sum_{i\in S}(a_i)_+\int_X f_i\,d\mu.
+\]
+
+The positive part on the left is proved integrable before integral monotonicity is invoked. The proof combines the finitely many almost-everywhere nonnegativity statements, applies the already proved finite positive-part inequality pointwise, integrates, and interchanges only a finite sum with the integral.
+
+If each coordinate integral is at most \texttt{L}, \texttt{integral\_frame\_avp} derives
+
+\[
+\boxed{\int_X\left(\sum_{i\in S}a_if_i(x)\right)_+\,d\mu(x)
+\le L\sum_{i\in S}(a_i)_+.}
+\]
+
+The empty index set and zero measure are included. The theorem even permits arbitrary real \texttt{L}; for a nonempty index set the other hypotheses themselves force a consistent nonnegative upper bound. Weighted sampling is represented by the choice of measure, or by nonnegative coordinate mass functions.
+
+The theorems \texttt{integral\_L2\_frame\_avp} and \texttt{integral\_L2\_norm\_frame\_avp} take \texttt{f\_i=‖U\_i‖²}, where the coefficients take values in any normed additive group and satisfy \texttt{MemLp\ U\_i\ 2\ μ}. They derive integrability of each coordinate mass. The latter theorem accepts the actual \texttt{L²} quotient-space norm as its frame input. The helper
+
+\[
+\texttt{norm\_toLp\_two\_sq}:\qquad
+\|[U]\|_{L^2(\mu)}^2=\int_X\|U(x)\|^2\,d\mu(x)
+\]
+
+is proved for arbitrary normed-group-valued \texttt{U}, not just real scalar functions. \href{../../lean/Polya/TrialSpace.lean}{TrialSpace.lean} uses this helper to identify the original concrete mass and derivative-energy integrals with quotient-space norms.
+
+The theorem \texttt{integral\_spectral\_majorant} also treats a response \texttt{R} which may fail to be integrable on the whole sample space. Its assumptions are only strong measurability almost everywhere and the pointwise almost-everywhere domination
+
+\[
+R(x)\le \sum_{i\in S}(a_i)_+f_i(x).
+\]
+
+The conclusion proves integrability of \texttt{R\_+} and its bound by \texttt{LΣ(a\_i)\_+}. Thus an eventually negative response such as \texttt{T−m\textbar{}p\textbar{}²} fits the theorem's form. The theorem does not assume that response's integral exists, and it does not assume the averaged conclusion.
+
+\hypertarget{2-differentiating-and-integrating-the-actual-density}{%
+\subsubsection{2. Differentiating and integrating the actual density}\label{2-differentiating-and-integrating-the-actual-density}}
+
+Let \texttt{E} be any real normed space, \texttt{S} finite, \texttt{U\_i:E→ℝ}, and \texttt{ε\textgreater{}0}. The module defines the actual function
+
+\[
+\Phi_\varepsilon(x)=
+\sqrt{\sum_{i\in S}U_i(x)^2+\varepsilon^2}-\varepsilon.
+\]
+
+If every \texttt{U\_i} is Fréchet differentiable at \texttt{x}, \texttt{regularizedDensity\_fderiv\_apply} proves, for every direction \texttt{v∈E},
+
+\[
+D\Phi_\varepsilon(x)[v]
+=\frac{\sum_i U_i(x)\,DU_i(x)[v]}
+{\sqrt{\sum_i U_i(x)^2+\varepsilon^2}}.
+\]
+
+The positive regularization proves the square-root argument and denominator are nonzero, including at a common zero of the entire family. This result uses the actual \texttt{fderiv} of the defined function, not a symbolic variable called a derivative.
+
+For an arbitrary real matrix \texttt{A} skew on \texttt{S}, the finite skew-contraction theorem gives the pointwise estimate \texttt{regularizedDensity\_directional\_bound}:
+
+\[
+\boxed{|D\Phi_\varepsilon(x)[v]|^2
+\le \sum_{i\in S}\left|DU_i(x)[v]-\sum_{j\in S}A_{ij}U_j(x)\right|^2.}
+\]
+
+Now equip \texttt{E} with any measurable space and measure \texttt{ν}. Suppose each \texttt{U\_i} is globally differentiable, with \texttt{U\_i} and \texttt{x↦DU\_i(x){[}v{]}} in \texttt{L²(ν)}. The matrix remains fixed in \texttt{x}. The theorem \texttt{aestronglyMeasurable\_regularizedDensity\_directional} derives measurability from the derivative formula and the input functions; no compatibility between the domain topology and measurable space is needed. The theorem \texttt{integral\_regularizedDensity\_directional\_bound} then proves both the integrability of the left-hand energy and
+
+\[
+\boxed{
+\int_E|D\Phi_\varepsilon(x)[v]|^2\,d\nu
+\le\sum_{i\in S}\int_E
+\left|DU_i(x)[v]-\sum_{j\in S}A_{ij}U_j(x)\right|^2\,d\nu.
+}
+\]
+
+The proof constructs each residual as an \texttt{L²} function by finite linear combination and subtraction, proves its square integrable, obtains integrability of the actual density derivative by domination, and then integrates the pointwise bound. The index set may be empty. There is no assertion here that a weak eigenfunction is globally differentiable or that its zero extension has that property.
+
+\hypertarget{3-an-explicit-continuum-fourier-frame}{%
+\subsubsection{3. An explicit continuum Fourier frame}\label{3-an-explicit-continuum-fourier-frame}}
+
+Let \texttt{E} be a finite-dimensional real inner-product space with its Borel structure and canonical Lebesgue measure. Let \texttt{u:E→ℂ} be a Schwartz function. Let \texttt{φ:E→ℂ} have \texttt{HasTemperateGrowth} in mathlib's sense: it is smooth and its derivatives satisfy the prescribed polynomial growth bounds. Assume \texttt{M≥0} and \texttt{\textbar{}φ(x)\textbar{}≤M} for all \texttt{x}. Schwartz multipliers and constants are examples; boundedness alone is not the full stated hypothesis.
+
+The definition \texttt{modulationCoefficient} is the actual integral
+
+\[
+C_{\varphi,u}(\xi)=\int_E
+e^{-2\pi i\langle x,\xi\rangle}\varphi(x)u(x)\,dx.
+\]
+
+The theorem \texttt{modulationCoefficient\_eq\_schwartz\_fourier} identifies this displayed integral with mathlib's Fourier transform of the Schwartz product. The frequency measure is \texttt{dξ}; there is no \texttt{(2π)\^{}\{-dim\ E\}} prefactor in this convention. Translating to angular frequency \texttt{p=2πξ} requires the corresponding change of variables, which this module does not claim to formalize.
+
+\texttt{integral\_modulationCoefficient\_norm\_sq} proves integrability and the exact identity
+
+\[
+\int_E|C_{\varphi,u}(\xi)|^2\,d\xi
+=\int_E|\varphi(x)u(x)|^2\,dx.
+\]
+
+The proof does not substitute an arbitrary isometry of \texttt{L²} for the Fourier integral. Its integrability inputs follow from the Schwartz product and Schwartz Fourier transform being in \texttt{L²}.
+
+\texttt{schwartz\_modulation\_frame\_bound} then derives
+
+\[
+\boxed{\int_E|C_{\varphi,u}(\xi)|^2\,d\xi
+\le M^2\int_E|u(x)|^2\,dx.}
+\]
+
+For a finite family \texttt{u\_i} with \texttt{∫\textbar{}u\_i\textbar{}²≤1}, \texttt{integral\_schwartz\_modulation\_avp} combines this proved frame bound with Section 1 to establish
+
+\[
+\boxed{\int_E\left(\sum_{i\in S}a_i
+|C_{\varphi,u_i}(\xi)|^2\right)_+\,d\xi
+\le M^2\sum_{i\in S}(a_i)_+.}
+\]
+
+No orthogonality is needed for this particular conclusion. For complex eigenfunctions, matching a specified Hilbert-space coefficient convention may require conjugating \texttt{u\_i} or reversing the Fourier sign. The module proves the displayed product convention exactly; it does not silently identify it with a differently normalized projection coefficient.
+
+\hypertarget{4-what-has-and-has-not-been-closed}{%
+\subsubsection{4. What has and has not been closed}\label{4-what-has-and-has-not-been-closed}}
+
+The arbitrary-measure integration step is now proved. The smooth-family density derivative and its integrated residual estimate are now proved. The Fourier-coordinate bound is now proved for the explicitly stated Schwartz/temperate class. These are substantive analytic statements rather than conditional scalar rearrangements.
+
+To obtain the complete \href{2026-09-11-gap-closure.tex\#f-grid-result-md}{physical-grid/continuum density estimate}, the formal development still needs:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The Dirichlet operator/closed-form spectral realization for arbitrary bounded open sets and its relationship with the original compactly supported variational definition. Trial-space existence and the equivalence of the two original variational formulations are handled in the separate TrialSpace branch; a complete spectral realization is not.
+\item
+  The Fourier coefficient and energy identities for the actual zero-extended Dirichlet eigenfunction family and its density. The present Schwartz theorem does not prove an \texttt{H₀¹} approximation, the necessary product limits, an infinite spectral expansion, or the angular-frequency change of variables.
+\item
+  For the mixed density argument, Sobolev composition, skewness of the compressed weak derivatives by integration by parts, the identification of residual norms with projection leakage, and the limit \texttt{ε↓0}. The present theorem supplies the smooth directional integral estimate used before that limit.
+\item
+  Heat-semigroup domination and its sharp diagonal constant, the exact frequency-ball or lattice-torus integration, and the spectral positive-majorant application. The finite physical-grid heat estimate also requires its own graph/walk and torus formalization.
+\item
+  The independently proved analytic localization and limit arguments wherever they are used. Their external theorem hypotheses cannot be replaced by finite scalar certificates.
+\end{enumerate}
+
+Even completing these formal bridges would formalize the proved density and localization mechanisms; the full Pólya endpoint outside the established regimes still requires a mathematical argument. The present module neither assumes that endpoint nor uses it in a proof.
+
+\hypertarget{5-verification-and-reproduction}{%
+\subsubsection{5. Verification and reproduction}\label{5-verification-and-reproduction}}
+
+The source is frozen after a warning-free \texttt{lake\ build\ Polya.IntegratedAVP} using Lean \textbf{4.29.1} and mathlib revision \texttt{5e932f97dd25535344f80f9dd8da3aab83df0fe6}. The isolated module build completed \textbf{2853 jobs}. The clean pinned dependency checkout lives in the existing prepared project \texttt{/path/to/prepared-project}.
+
+\href{2026-09-11-formal-closure/formalization/check.py}{check.py} performs a fresh source check, a library build, and the actual \texttt{\#print\ axioms} audit of all 16 theorem declarations. It also checks source equality with the prepared project, Lean version, the pinned mathlib revision, and the absence of tracked mathlib changes. The retained machine-readable result is \href{2026-09-11-formal-closure/formalization/verification.json}{verification.json}, with \href{2026-09-11-formal-closure/formalization/AxiomAudit.lean}{AxiomAudit.lean}, \href{2026-09-11-formal-closure/formalization/fresh-check.txt}{fresh-check.txt}, \href{2026-09-11-formal-closure/formalization/build.txt}{build.txt}, \href{2026-09-11-formal-closure/formalization/compiler.txt}{compiler.txt}, and \href{2026-09-11-formal-closure/formalization/axioms.txt}{axioms.txt}. The checker rejects any theorem dependency outside \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+From the workspace root, this command rechecks the delivered module against the prepared pinned environment:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-formal-closure/formalization/check.py \
+  --project /path/to/prepared-project \
+  --lake ~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lake
+\end{verbatim}
+
+The expected result is \texttt{PASS}, 16 theorem names, and only those standard axioms. To build the integrated entry and audit every current theorem plus the two original conjecture proposition definitions, append \texttt{-\/-full-project}. The optional full check preserves \href{2026-09-11-formal-closure/formalization/full-build.txt}{full-build.txt}, \href{2026-09-11-formal-closure/formalization/FullAxiomAudit.lean}{FullAxiomAudit.lean}, and \href{2026-09-11-formal-closure/formalization/full-axioms.txt}{full-axioms.txt}; it records hashes of all delivered modules, entry, README, and dependency pins. It compares all current mathematical sources, the entry module and dependency pins with the supplied prepared project; baseline source preservation is now recorded in Git. Auditing a conjecture proposition's definition is not a proof of the conjecture.
+
+
+
+\textbf{Next informative formalization.} Extend the explicit modulation coefficient identity from the Schwartz class to the exact bounded-domain \texttt{L¹∩L²} products used by the spectral density argument, proving the approximation and normalization bridge. This targets a precise missing analytic input rather than assuming a new frame inequality.
+
+\protect\hypertarget{f-sources-riesz-comparison-md}{}{}
+
+
+\hypertarget{a-disk-comparison-fails-on-smooth-convex-domains}{%
+\subsection{A disk comparison fails on smooth convex domains}\label{a-disk-comparison-fails-on-smooth-convex-domains}}
+
+The proposed inequality \[
+R_\Lambda(\Omega)\le R_\Lambda(D_{|\Omega|}),\qquad
+R_\Lambda(\Omega)=\sum_j(\Lambda-\lambda_j(\Omega))_+,
+\tag{1}
+\] is false even for smooth bounded convex planar domains. An explicit area-normalized superellipse gives a strict reverse inequality. The positive boundary-series formula proposed as an input to this comparison also diverges on the unit disk.
+
+These conclusions concern a proposed route to Pólya, not Pólya itself. An order-one Riesz-mean comparison is distinct from the pointwise eigenvalue conjecture.
+
+\hypertarget{the-exact-source-claim}{%
+\subsubsection{The exact source claim}\label{the-exact-source-claim}}
+
+Anton Alexa's \emph{A Dynamical Approach to the Berezin--Li--Yau Inequality}, arXiv:2512.08966v4, 24 May 2026, states (1) in Theorem 1.1, equation (3), for smooth bounded convex domains. Definition 2.1 uses exactly the order-one Dirichlet Riesz mean above; Remark 1.1 extends the claim from regular cutoffs to all positive cutoffs. The same comparison appears in the accessible publisher statement.\footnote{A. Alexa, \emph{A Dynamical Approach to the Berezin--Li--Yau Inequality}, arXiv:2512.08966v4, 24 May 2026, Theorem 1.1 and Lemma 3.3, \href{https://arxiv.org/pdf/2512.08966v4}{primary manuscript}; J. Functional Analysis 291 (2026), 111577, \href{https://www.sciencedirect.com/science/article/pii/S0022123626002417}{publisher page}. Only the precise comparison and boundary-series claims are challenged.}
+
+The counterexample below uses ordinary planar area, \(-\Delta\), and energy cutoff \(\Lambda=29/2\). No numerical spectrum or threshold convention is involved.
+
+\hypertarget{an-explicit-smooth-convex-counterexample}{%
+\subsubsection{An explicit smooth convex counterexample}\label{an-explicit-smooth-convex-counterexample}}
+
+Let \(D\) be the unit disk. The exact estimates proved below are \[
+\frac{11}{2}<\lambda_1(D)<6,\qquad \lambda_2(D)>\frac{29}{2}.
+\tag{2}
+\] Thus at \(\Lambda=29/2\) only its ground eigenvalue contributes, and \[
+R_{29/2}(D)=29/2-\lambda_1(D)<9.
+\tag{3}
+\]
+
+Take the centered rectangle \[
+R=(-a/2,a/2)\times(-b/2,b/2),\qquad
+a^2=\pi\sqrt{5/2},\quad b^2=\pi\sqrt{2/5}.
+\] Its area is \(\pi\), and the mode \((p,q)\) has eigenvalue \(\pi(2p^2+5q^2)/\sqrt{10}\). Its first two modes are \((1,1)\) and \((2,1)\), giving \[
+\lambda_1(R)=7\pi/\sqrt{10},\qquad
+\lambda_2(R)=13\pi/\sqrt{10},\qquad
+\lambda_1(R)+\lambda_2(R)=2\pi\sqrt{10}.
+\tag{4}
+\]
+
+Define the concrete superellipse \[
+K=\{(x,y):(2x/a)^{512}+(2y/b)^{512}<1\},\quad
+B=|K|,\qquad \Omega=\sqrt{\pi/B}\,K.
+\tag{5}
+\] It is nonempty, bounded and convex. Its boundary is \(C^\infty\): the gradient of the defining polynomial never vanishes on its level set of value one. It is strictly convex as a set, although curvature vanishes at four axial points. These are the source's stated smooth convex hypotheses, and \(|\Omega|=\pi\).
+
+For \(q=2^{-1/512}\), normalized coordinates directly give \[
+qR\subset K\subset R,\qquad 0<B\le\pi.
+\tag{6}
+\] Domain monotonicity and scaling consequently imply \[
+\lambda_1(\Omega)+\lambda_2(\Omega)
+\le (B/\pi)2^{1/256}\,2\pi\sqrt{10}
+\le 2^{1/256}\,2\pi\sqrt{10}.
+\tag{7}
+\] The binomial theorem gives \((1+1/256)^{256}>2\). Together with \(\pi<22/7\) and \(\sqrt{10}<19/6\), this proves \[
+\lambda_1(\Omega)+\lambda_2(\Omega)
+<\frac{257}{256}\,\frac{418}{21}
+=20-\frac{47}{2688}.
+\tag{8}
+\] Since \((\Lambda-\lambda)_+\ge\Lambda-\lambda\) for every real \(\lambda\), no further eigenvalue enumeration is needed: \[
+R_{29/2}(\Omega)\ge29-\lambda_1(\Omega)-\lambda_2(\Omega)
+>9+\frac{47}{2688}.
+\tag{9}
+\] Combining (3) and (9) gives \[
+\boxed{R_{29/2}(\Omega)-R_{29/2}(D)>\frac{47}{2688}>0.}
+\tag{10}
+\] Here \(B\) is the exact Lebesgue measure of the explicitly defined set (5); its numerical evaluation is unnecessary.
+
+Even a positive-curvature interpretation would not rescue (1). In normalized coordinates replace the defining polynomial by \(X^{512}+Y^{512}+\varepsilon(X^2+Y^2)\), \(\varepsilon>0\), then normalize area. The Hessian is positive definite and the boundary smooth. These domains exhaust \(K\) as \(\varepsilon\downarrow0\). Min--max convergence and area convergence preserve a strictly positive margin in (10) for sufficiently small \(\varepsilon\). The explicit domain (5) already suffices for the stated hypotheses.
+
+\hypertarget{exact-disk-bounds}{%
+\subsubsection{Exact disk bounds}\label{exact-disk-bounds}}
+
+Use the standard Bessel series and derivative identity:\footnote{NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.2}{§10.2, equation (10.2.2)}, and \href{https://dlmf.nist.gov/10.6}{§10.6}. Rectangle separation, Rellich normalization and min--max comparisons are explicit in the argument above.} \[
+J_0(x)=\sum_{n=0}^\infty\frac{(-1)^n(x^2/4)^n}{(n!)^2},\qquad
+\frac{J_1(x)}{x/2}=
+\sum_{n=0}^\infty\frac{(-1)^n(x^2/4)^n}{n!(n+1)!},
+\qquad J_0'=-J_1.
+\tag{11}
+\] For \(0\le t\le11/8\), the odd partial sum \(p_0(t)=1-t+t^2/4-t^3/36\) is a lower bound for \(J_0(2\sqrt t)\): the tail begins positive and its consecutive magnitudes decrease. Moreover, \[
+p_0'(t)=-((t-3)^2+3)/12<0,\qquad
+p_0(11/8)=469/18432>0.
+\] Thus the first positive zero of \(J_0\) exceeds \(\sqrt{11/2}\). Its even fourth partial sum at \(\sqrt6\) is the upper bound \[
+J_0(\sqrt6)\le
+\sum_{n=0}^4\frac{(-1)^n(3/2)^n}{(n!)^2}
+=-23/1024<0.
+\] Continuity gives its first zero before \(\sqrt6\).
+
+For \(0\le t\le29/8\), put \[
+p_1(t)=1-t/2+t^2/12-t^3/144+t^4/2880-t^5/86400.
+\] The alternating tail after this odd partial sum gives \(J_1(2\sqrt t)/\sqrt t\ge p_1(t)\) for \(t>0\). All consecutive tail magnitudes decrease, since their ratio is \(t/((n+1)(n+2))<1\) there. Further, \[
+p_1'(t)=
+-((t-4)^2+8)/48+t^3/720-t^4/17280
+\le-1/6+(29/8)^3/720=-37051/368640<0,
+\] \[
+p_1(29/8)=12647491/2831155200>0.
+\] Hence \(J_1(x)>0\) on \(0<x\le\sqrt{29/2}\). The function \(J_0\) strictly decreases there and has only the one zero already located. All later radial eigenvalues exceed \(29/2\). The first angular-frequency-one eigenvalue also exceeds \(29/2\). For every integer angular frequency \(\ell\ge1\), the radial form \[
+\int_0^1\bigl(|f'|^2+\ell^2|f|^2/r^2\bigr)r\,dr
+\] dominates the frequency-one form on the same positive-frequency form domain. Min--max and angular separation show that every non-ground disk eigenvalue exceeds \(29/2\), proving (2) with multiplicities.
+
+\hypertarget{an-unsupported-boundary-series-step}{%
+\subsubsection{An unsupported boundary-series step}\label{an-unsupported-boundary-series-step}}
+
+Lemma 3.3, equation (26), of the cited manuscript claims \[
+\mathcal B_{\Lambda,D}(u,u)
+=2\sum_{\lambda_k<\Lambda<\lambda_j}
+\frac{A_{jk}(u)^2}{\lambda_j-\lambda_k},\qquad
+A_{jk}(u)=\int_{\partial D}u\,\partial_n e_j\,\partial_n e_k\,ds.
+\tag{12}
+\] Choose \(u(\theta)=\cos(2\theta)\) and a regular \(\Lambda>\lambda_1(D)=a\). Let \(e_1\) be the normalized radial ground state. For every radial index \(s\), choose a normalized cosine angular-frequency-two eigenfunction of eigenvalue \(\nu_s\). Rellich's identity on the unit disk gives \[
+\partial_n e_1=\pm\sqrt{a/\pi},\qquad
+\partial_n e_s=\pm\sqrt{2\nu_s/\pi}\cos(2\theta).
+\] Indeed, \(\int_{\partial D}|\partial_n e|^2=2\lambda\), and the relevant angular integrals are \(2\pi\) and \(\pi\). It follows that \[
+A_{s1}(\cos2\theta)^2=2a\nu_s,\qquad
+\frac{2A_{s1}(\cos2\theta)^2}{\nu_s-a}
+=\frac{4a\nu_s}{\nu_s-a}>4a\quad(\nu_s>\Lambda).
+\tag{13}
+\] Infinitely many radial indices meet that condition. The nonnegative series in (12) therefore diverges to \(+\infty\); conditional summation cannot repair it. The actual finite-window shape derivative at a regular cutoff is finite.
+
+There is also an earlier index issue: equation (31), literally stated for all distinct eigenvalues, conflicts with \(PP'P=0\), which follows by differentiating \(P^2=P\). With the same deformation on the disk, take the ground state and an angular-frequency-two mode both below the cutoff; the proposed same-side coefficient is nonzero. Restricting that formula to opposite sides of the cutoff repairs this index issue, but does not repair the divergence in (13).
+
+The transition from the bulk spectral-projection derivative to the boundary normal-derivative density, equations (33)--(34), is thus unsupported. Boundary trace and normal differentiation are unbounded; their variation terms cannot be discarded using only the displayed projection formula. This identifies a concrete failed implication independently of the global sign-propagation argument.
+
+\hypertarget{verification-and-scope}{%
+\subsubsection{Verification and scope}\label{verification-and-scope}}
+
+The \href{2026-09-11-formal-closure/sources/check_riesz_comparison.py}{exact checker} verifies the rational partial sums, derivative bound and margin in (8)--(10). The infinite alternating-tail signs, disk separation, min--max comparison, smooth domain and boundary-series divergence are proved above, not by the finite checker. This is an analytic counterargument, not a new Lean-formalized domain theorem.
+
+The comparison (1) cannot be imported to prove the original Pólya proposition. Its failure does not refute Berezin--Li--Yau: the semiclassical upper bound remains larger than both Riesz means at this cutoff. It does not refute Pólya on the superellipse.
+
+\hypertarget{sources-1}{%
+\subsubsection{Sources}\label{sources-1}}
+
+\protect\hypertarget{f-sources-uncertainty-md}{}{}
+
+
+\hypertarget{quantitative-uncertainty-and-the-remaining-constant}{%
+\subsection{Quantitative uncertainty and the remaining constant}\label{quantitative-uncertainty-and-the-remaining-constant}}
+
+Frank, Larson and Pfeiffer, \emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}, J. Spectr. Theory 16 (2026), 243--270, \href{https://arxiv.org/pdf/2502.02388v2}{Theorem 1, p. 3}, proves, for every finite-measure open planar set and \(E>0\), \[
+R_1(E)\le \frac{AE^2}{8\pi}(1-\epsilon),\qquad
+\epsilon=c\exp(-c'\sqrt{AE}).
+\] The positive constants are universal. Theorem 4 replaces \(\sqrt A\) in the exponent by the regularized inradius. Theorem 6 supplies the underlying quantitative Fourier leakage. These are estimates for Riesz orders at least one, with no boundary regularity assumption.
+
+At an initial rank-\(m\) cutoff, put \[
+r=\frac{\sum_{j\le m}\lambda_j}{mE},\qquad
+t=\frac{AE}{4\pi m}.
+\] Since \(R_1(E)=mE(1-r)\), the displayed bound gives \[
+t\ge\frac{2(1-r)}{1-\epsilon}.
+\] This consequence forces \(t\ge1\) only when \(\epsilon\ge2r-1\). For example, \(r=3/4\) requires \(\epsilon\ge1/2\). At fixed positive \(t\), the volume-based correction \(c\exp(-c'\sqrt{4\pi mt})\) tends to zero as \(m\to\infty\). Thus this direct application does not close the intermediate regime. A geometry-sensitive application of Theorem 4 is not excluded.
+
+\textbf{Evidence:} the cited theorem statements and their Fourier-uncertainty inputs were read; the normalization above was checked directly. No theorem from this paper has been imported as a Lean axiom.
+
+\protect\hypertarget{f-statement-audit-readme-md}{}{}
+
+
+\hypertarget{formal-audit-of-the-original-puxf3lya-statement}{%
+\subsection{Formal audit of the original Pólya statement}\label{formal-audit-of-the-original-puxf3lya-statement}}
+
+\protect\hyperlink{f-statement-audit-report-md}{REPORT.md} records sixteen proved Lean theorems in \href{../../lean/Polya/TrialSpace.lean}{TrialSpace.lean}. They establish actual smooth trial spaces, finite Rayleigh bounds, nonemptiness of the original infimum's set, maximum attainment, and equivalence of the two original conjectural propositions.
+
+\protect\hyperlink{f-statement-audit-verification-md}{VERIFICATION.md} records reproducibility and the precise formalization boundary. Neither the Friedrichs spectral identification nor the unrestricted sharp \(4\pi\) inequality is claimed proved.
+
+\protect\hypertarget{f-statement-audit-report-md}{}{}
+
+
+\hypertarget{the-original-statement-completed-formal-foundations}{%
+\subsection{The original statement: completed formal foundations}\label{the-original-statement-completed-formal-foundations}}
+
+\textbf{11 September 2026. Status: sixteen new Lean theorems proved for the unchanged definitions.} \href{../../lean/Polya/TrialSpace.lean}{TrialSpace.lean} proves both the missing nonemptiness theorem and the exact equivalence of the two propositions originally stated in \href{../../lean/Polya/Statement.lean}{Statement.lean}:
+
+\begin{verbatim}
+theorem rayleighUpperBounds_nonempty {Ω : Set Plane} (ho : IsOpen Ω)
+    (hne : Ω.Nonempty) (k : ℕ) : (rayleighUpperBounds Ω k).Nonempty
+
+theorem planarDirichletPolya_iff_variational :
+    PlanarDirichletPolya ↔ PlanarDirichletPolyaVariational
+\end{verbatim}
+
+No nonemptiness assumption about Rayleigh certificates, trial-space existence axiom, positive-definite mass assumption, spectral theorem, or sharp \(4\pi\) inequality is an input. The nonemptiness result even allows unbounded open sets and rank zero; the original conjecture continues to use bounded sets and positive ranks.
+
+This is a direct formal advance on the original statement. It proves neither of the two equivalent conjectures.
+
+\hypertarget{1-the-complete-construction}{%
+\subsubsection{1. The complete construction}\label{1-the-complete-construction}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A nonempty open subset of the Euclidean plane is infinite. Choose \(k\) distinct points \(p_i\) in it.
+\item
+  For each \(i\), use the actual mathlib smooth-bump theorem on the open neighborhood \(\Omega\setminus\{p_j:j\ne i\}\). It supplies a compactly supported smooth function \(f_i\) with support closure inside that neighborhood and \(f_i(p_j)=\delta_{ij}\).
+\item
+  Evaluation at the chosen points proves pointwise linear independence. The span therefore has finite dimension exactly \(k\). Closure under addition and scalar multiplication proves that every vector in this span satisfies the original \texttt{IsTestFunction} definition.
+\item
+  For an arbitrary trial space \(V\), not just the constructed span, map each vector into the actual Bochner space \(L^2(\mathbb R^2)\). Test-function integrability supplies membership. Equality of continuous functions almost everywhere for Lebesgue measure gives injectivity.
+\item
+  Pull back the \(L^2\) norm to \(V\). Independently map \(u\) to its actual differential in \(L^2(\mathbb R^2;\operatorname{CLM}(\mathbb R^2,\mathbb R))\). Differentiability proves linearity of this second map.
+\item
+  The exact norm identities are \[
+   M(u)=\|u\|_V^2,\qquad E(u)=\|Du\|_{L^2}^2.
+   \] Finite-dimensional continuity makes the differential map bounded. Its squared operator norm is a finite Rayleigh upper bound on all of \(V\).
+\end{enumerate}
+
+The first construction does not require disjoint supports. Its interpolation matrix proves independence; the later \(L^2\) argument retains all mass and energy cross terms. This avoids assuming a diagonal mass matrix or a coefficientwise estimate.
+
+The pulled-back norm and its topology are auxiliary local instances in the proof. They do not change the original pointwise-function submodule, mass, energy, test-function definition, or either target proposition. The proof explicitly uses the topology induced by this norm, rather than the ambient function space's pointwise topology, when invoking finite-dimensional continuity and compactness.
+
+\hypertarget{2-maximum-attainment-and-the-equivalence}{%
+\subsubsection{2. Maximum attainment and the equivalence}\label{2-maximum-attainment-and-the-equivalence}}
+
+For \(k\ge1\), finite dimension and positive rank make the mass-unit sphere in \(V\) compact and nonempty. The continuous norm of the differential attains its maximum there. The theorem \texttt{IsTrialSpace.exists\_rayleigh\_max} consequently gives an actual test function \(u\in V\) with \[
+u\ne0,\qquad M(u)=1,\qquad
+E(v)\le E(u)M(v)\quad\text{for every }v\in V.
+\]
+
+If the original infimum bound holds, the maximizer's energy is a member of \texttt{rayleighUpperBounds}. The infimum is bounded above by this member, giving the required trial-function inequality.
+
+Conversely, the original variational proposition supplies a nonzero test function for every trial space. Positivity of its mass lets the proof cancel the mass from the inequality defining any Rayleigh upper bound. This proves that \(4\pi k/|\Omega|\) is a lower bound for the entire certificate set. The newly proved nonemptiness theorem then permits the real-infimum step.
+
+The companion theorem \texttt{polya\_at\_iff\_rayleigh\_bound} removes the separate nonemptiness conjunct from the previous \texttt{polya\_at\_iff}. The theorem \texttt{dirichletEigenvalue\_antitone\_of\_isOpen} similarly removes the previously assumed certificate nonemptiness from domain monotonicity.
+
+\hypertarget{3-audit-of-the-original-definitions}{%
+\subsubsection{3. Audit of the original definitions}\label{3-audit-of-the-original-definitions}}
+
+The complete original \href{../../lean/Polya/Statement.lean}{Statement}, \href{../../lean/Polya/Foundations.lean}{Foundations}, and \href{../../lean/Polya/Localization.lean}{Localization} files were read before this work.
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Issue in the original statement\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Current status\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Euclidean plane and differential norm\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+The original \texttt{EuclideanSpace\ ℝ\ (Fin\ 2)} is retained. Energy uses its actual continuous-linear-map operator norm.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Smoothness order\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+The original quantification over every natural differentiability order is retained. Bumps are constructed at \texttt{(⊤\ :\ ℕ∞)}, then explicitly coerced to smooth order in \texttt{WithTop\ ℕ∞} and downgraded to every finite order. The analytic order \texttt{⊤\ :\ WithTop\ ℕ∞} is not substituted.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Compact support inside the open domain\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Support closures stay inside the original open set; no closure-of-domain or almost-everywhere support relaxation occurs.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Finite dimension and multiplicity indexing\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+The constructed span has finrank exactly \(k\); arbitrary trial spaces retain the original explicit finite-dimensionality hypothesis.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Test-function mass and energy integrability\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Previously proved in Foundations and used to construct actual \(L^2\) elements here.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Strict positivity of mass for nonzero tests\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Previously proved in Foundations; injectivity of the \(L^2\) realization is also proved here.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Positive finite area for target domains\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Previously proved in Foundations; used in both directions of the equivalence.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Nonempty Rayleigh-certificate set\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Now proved, with actual bumps and an actual finite bound.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Lower boundedness of that set for \(k\ge1\)\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Previously proved in Foundations. Together with new nonemptiness, the real infimum has its intended order-theoretic meaning.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Attainment of the Rayleigh maximum on a trial space\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Now proved using its mass norm. This does not claim that the global infimum is attained by a smooth-core space.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Equivalence of the two original conjectural propositions\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Now a Lean theorem.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Identification with Friedrichs eigenvalues\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Still explanatory mathematics in Statement, not a Lean theorem supplied here.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+The sharp \(4\pi\) inequality for every domain and rank\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Still unproved.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+In particular, the first outstanding semantic bridge is no longer the possibility of an empty real infimum. It is the identification of the concrete smooth-core min--max with the Friedrichs spectrum, if one wants that identification itself checked in Lean. A direct proof of the original variational inequality could also prove the original target without first building an independent spectral operator.
+
+\hypertarget{4-verification-and-exact-scope}{%
+\subsubsection{4. Verification and exact scope}\label{4-verification-and-exact-scope}}
+
+The sixteen theorems in TrialSpace passed a fresh compiler check without warnings. They include the smooth construction, its \(L^2\) realization, nonemptiness, maximum attainment, and equivalence. The file contains no \texttt{sorry} and no new axiom declaration.
+
+The generic identity equating an \(L^2\) norm squared with the Bochner integral of the squared pointwise norm is proved in this cycle's \href{../../lean/Polya/IntegratedAVP.lean}{IntegratedAVP.lean}. TrialSpace imports that proved lemma; it does not assume an averaged variational inequality or any spectral estimate from that module.
+
+The retained reproduction script and compiler/axiom outputs are indexed in \protect\hyperlink{f-statement-audit-verification-md}{VERIFICATION.md}. The proof was checked using a separate scratch project, with read-only shared mathlib dependencies. The seven original mathematical Lean modules and three dependency/configuration files remain unchanged. The coordinating task separately integrates the new modules through the entry point and README; this does not alter the original statement or its definitions.
+
+\textbf{Remaining mathematical task.} Prove the universal trial-space inequality in the unchanged \texttt{PlanarDirichletPolyaVariational}, or equivalently the sharp certificate inequality. The new equivalence cannot turn a conditional analytic estimate, a failed uniform-rigidity proposal, or an inequality with a smaller constant into that proof.
+
+\protect\hypertarget{f-statement-audit-verification-md}{}{}
+
+
+\hypertarget{verification-of-trialspace}{%
+\subsection{Verification of TrialSpace}\label{verification-of-trialspace}}
+
+\textbf{11 September 2026: PASS.} \href{2026-09-11-formal-closure/statement-audit/verification.json}{verification.json} records a fresh source compilation and an axiom audit of every one of the sixteen delivered theorems.
+
+\hypertarget{compiler-and-dependency-checks}{%
+\subsubsection{Compiler and dependency checks}\label{compiler-and-dependency-checks}}
+
+\begin{itemize}
+\tightlist
+\item
+  Lean \textbf{4.29.1}, commit \texttt{f72c35b3f637c8c6571d353742168ab66cc22c00}.
+\item
+  Mathlib revision \texttt{5e932f97dd25535344f80f9dd8da3aab83df0fe6}, with a clean tracked source tree.
+\item
+  \href{../../lean/Polya/IntegratedAVP.lean}{IntegratedAVP.lean} was freshly recompiled first, matching its final delivered source.
+\item
+  \href{../../lean/Polya/TrialSpace.lean}{TrialSpace.lean} was then freshly recompiled, matching its final delivered source.
+\item
+  Both fresh compilations completed without warnings or errors.
+\item
+  The dated run also recorded preservation of seven preexisting mathematical modules and three configuration files. Current reproduction checks the two delivered sources and the three dependency pins against the prepared project; it does not require a historical baseline inventory.
+\end{itemize}
+
+The source hashes recorded by the completed checker are:
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+File\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+SHA-256\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+TrialSpace.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{df194ef3b1649c1e6f46bd98a6df0a7b281dcd2c5c258bac8ee44dd2e2657587}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+IntegratedAVP.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{3972c0fbea7adaeb31733058e5a53a3e04f8658c692f2190ed2169af2aa84d52}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Retained logs are \href{2026-09-11-formal-closure/statement-audit/compiler.txt}{compiler.txt}, \href{2026-09-11-formal-closure/statement-audit/integrated-dependency-check.txt}{integrated-dependency-check.txt}, and \href{2026-09-11-formal-closure/statement-audit/fresh-check.txt}{fresh-check.txt}. The latter two are empty because the successful compiler emitted no warnings or errors.
+
+\hypertarget{axiom-audit}{%
+\subsubsection{Axiom audit}\label{axiom-audit}}
+
+\href{2026-09-11-formal-closure/statement-audit/AxiomAudit.lean}{AxiomAudit.lean} lists exactly the sixteen theorem declarations, in source order. \href{2026-09-11-formal-closure/statement-audit/axioms.txt}{axioms.txt} records the compiler's actual dependency output for each.
+
+The union of their axiom dependencies is exactly:
+
+\begin{verbatim}
+propext
+Classical.choice
+Quot.sound
+\end{verbatim}
+
+These are Lean's standard propositional extensionality, classical choice, and quotient-soundness axioms. No \texttt{sorryAx} or conjectural axiom appears. Neither original Pólya proposition is introduced as an axiom.
+
+The audit covers the actual compactly supported smooth construction, the exact \(L^2\) maps, finite Rayleigh bounds, nonemptiness, maximum attainment, both directions of the original-proposition equivalence, and the two resulting reductions. It is not merely an audit of a scalar implication with nonemptiness left as a hypothesis.
+
+\hypertarget{reproduction-1}{%
+\subsubsection{Reproduction}\label{reproduction-1}}
+
+\href{2026-09-11-formal-closure/statement-audit/check.py}{check.py} performs fresh compiler, source-equality, dependency-pin and axiom checks without downloading dependencies or modifying source files. Historical preservation comparisons are retained in Git. It requires a prepared project containing the delivered TrialSpace and IntegratedAVP sources and the pinned compiled dependencies. This run used the separate scratch project \texttt{/path/to/prepared-project}.
+
+From the project folder, the recorded invocation is:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-formal-closure/statement-audit/check.py \
+  --project /path/to/prepared-project \
+  --lake ~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lake
+\end{verbatim}
+
+The expected result is \texttt{"status":\ "PASS"} and \texttt{"theorem\_count":\ 16}. The script writes its verification logs here and fresh compiler artifacts only in the supplied prepared project. Scratch paths may need replacement on another machine; the mathematical source and dependency revisions are fixed above.
+
+\hypertarget{boundary-of-the-result}{%
+\subsubsection{Boundary of the result}\label{boundary-of-the-result}}
+
+The original statement's real-infimum nonemptiness and the equivalence of its two propositions are now proved in Lean. The independent Friedrichs-spectrum identification, full Sobolev/compact-resolvent bridge, and the universal sharp \(4\pi\) inequality are not proved by this module.
+
+\end{document}

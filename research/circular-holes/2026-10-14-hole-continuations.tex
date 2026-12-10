@@ -1,0 +1,3283 @@
+% Created: 2026-10-13
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; annuli_logarithmic_radius.tex; polya_counterexample_search.tex; polya_directional_stretching.tex; polya_doubly_connected.tex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polya inequalities on doubly connected planar domains},
+ pdfsubject={Research note: proofs, obstructions, and conditional stability},
+ pdfkeywords={Polya inequality, annuli, spectral geometry, Dirichlet Laplacian}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conditional}[theorem]{Conditional theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\D}{\mathbb D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\bu}{\mathbf u}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Nlt}{N^{<}}
+\newcommand{\Nle}{N^{\le}}
+\newcommand{\nminus}{n_-}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\dt}{\,dt}
+\newcommand{\dx}{\,dx}
+\newcommand{\ds}{\,ds}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\Smat}{\mathsf S}
+\newcommand{\Mmat}{\mathsf M}
+\newcommand{\Cmat}{\mathsf C}
+\newcommand{\Lmat}{\mathsf L}
+\hypersetup{pdftitle={Strict Dirichlet Polya inequalities after directional stretching}}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{208A}{\ensuremath{_{\mathrm{+}}}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\title{Supplied hole continuations: incorporation and source accounting}
+\author{}\date{}
+\maketitle
+% ==== Part 1: polya_doubly_connected.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{P\'olya inequalities on doubly connected planar domains:\\ proofs, obstructions, and a stability problem}\addcontentsline{toc}{section}{P\'olya inequalities on doubly connected planar domains:\\ proofs, obstructions, and a stability problem}
+\begin{abstract}
+We collect the results and unsuccessful reductions arising from an attempt to
+extend the holonomy proof of the planar \Polya\ inequality to doubly connected
+domains. The main self-contained result is a shifted eigenvalue-moment
+inequality for one-dimensional Schr\"odinger operators with increasing
+potential. A contractive holomorphic characteristic function proves the
+inequality, including a matrix-valued version, and yields a proof of strict
+Dirichlet \Polya\ for circular annuli. For general boundary shapes, spectral
+bracketing and the strict simply connected theorem give a uniform small-hole
+result with a square-root remainder. We also establish exact interface and
+determinant identities, a conformally covariant first-order resonance
+formulation, and several obstructions to naive extensions. Finally, we prove
+an abstract stability theorem under a uniform high-energy estimate and explain
+how a finite-time billiard argument might verify its hypothesis near a
+circular annulus. That uniform microlocal step is not proved here. No theorem
+for unrestricted doubly connected domains is claimed.
+\end{abstract}
+
+\enlargethispage{4pt}
+\tableofcontents
+
+\section{Scope, conventions, and the status of the results}\label{sec:scope}
+
+For a bounded nonempty open set $U\subset\mathbb R^2$, the Dirichlet Laplacian
+$-\Delta_U^D$ is the self-adjoint operator on $L^2(U)$ associated with
+\[
+ q_U[u]=\int_U|\nabla u|^2\dx,\qquad u\in H_0^1(U),
+\]
+where $H_0^1(U)$ is the closure of $C_c^\infty(U)$ in $H^1(U)$. Its eigenvalues,
+repeated with multiplicity, are
+\[
+ 0<\lambda_1(U)\le\lambda_2(U)\le\cdots.
+\]
+We use both counting conventions, and keep them distinct:
+\[
+ \Nlt_U(E)=\#\{j:\lambda_j(U)<E\},\qquad
+ \Nle_U(E)=\#\{j:\lambda_j(U)\le E\}.
+\]
+For statements involving the spectral deficit, $N_U$ always means $\Nle_U$.
+The strict Dirichlet \Polya\ inequality is
+\begin{equation}\label{eq:polya}
+ |U|\lambda_j(U)>4\pi j\quad(j\ge1),
+ \qquad\text{equivalently}\qquad
+ \Nle_U(E)<\frac{|U|E}{4\pi}\quad(E>0).
+\end{equation}
+Here $|U|$ denotes area; $P_U=|\partial U|$ denotes boundary length when the
+boundary is smooth. For a self-adjoint operator with finite negative spectrum,
+$\nminus(H)$ is the dimension of its strictly negative spectral subspace.
+For a quadratic form, the same notation denotes its negative index.
+
+Unless stated otherwise, the domains considered below have $C^\infty$
+boundary. A smooth doubly connected domain will be written
+\[
+ \Omega=G\setminus\overline K,\qquad \overline K\subset G,
+\]
+where $G$ and $K$ are bounded simply connected domains. A circular annulus is
+\[
+ A_{a,b}=\{x\in\mathbb R^2:a<|x|<b\},\qquad 0<a<b.
+\]
+Inner products are linear in the first argument. We retain the conventions
+of the supplied exposition:
+\[
+ \partial=\tfrac12(\partial_{x_1}-i\partial_{x_2}),\qquad
+ \bar\partial=\tfrac12(\partial_{x_1}+i\partial_{x_2}),\qquad
+ \Delta=4\partial\bar\partial.
+\]
+
+\subsection*{Established input and proved consequences}
+Tang--Wang prove strict \Polya\ for bounded simply connected planar domains
+\cite{TW}. Strict \Polya\ for circular annuli was proved by
+Filonov--Levitin--Polterovich--Sher \cite{FLPS}. The proof in
+Sections~\ref{sec:moment}--\ref{sec:annuli} is independent of the Bessel-phase
+and computer-assisted estimates used for the latter theorem. No claim of
+literature priority is made for the one-dimensional argument.
+
+The strongest completed statements here for noncircular boundary shapes are
+the small-perforation theorem in Section~\ref{sec:smallholes} and the exact
+identities in Sections~\ref{sec:gluing}--\ref{sec:firstorder}. The stability
+result in Section~\ref{sec:stability} is a complete implication from a precisely
+stated uniform high-energy hypothesis.
+
+\subsection*{A correction to the exploratory discussion}
+An earlier discussion announced an unconditional neighborhood theorem around
+circular annuli. Its finite-time argument did not provide a complete
+parameter-uniform boundary microlocal proof, nor a cited theorem with the
+required uniform quantifiers. The present note therefore separates that
+analytic input from its elementary consequences. The conditional formulation
+is a correction of the proof status, not a claim that the neighborhood theorem
+is false. Ordinary eigenvalue continuity and a Weyl law for each individual
+domain do not by themselves imply the required uniform estimate.
+
+The original file \texttt{polya\_exposition(1).tex} is the starting exposition;
+this is a separate, standalone note. Uncertified numerical observations and
+subjective research-success percentages from the exploration are not used as
+evidence for any mathematical assertion.
+
+\section{What survives from the holonomy proof}\label{sec:holonomy}
+
+\subsection{The one-sided jet and its curvature}
+Let $S$ be the unilateral shift on $\ell^2(\mathbb N)$, $Se_n=e_{n+1}$, and set
+\[
+ P=[S^*,S]=\langle\,\cdot,e_1\rangle e_1,\qquad
+ A(X)=\frac i2(XS^*+\overline XS),\quad X\in\mathbb C.
+\]
+The operator $A(X)$ is bounded and skew-adjoint, and
+\begin{equation}\label{eq:curvature}
+ [A(X),A(Y)]=\frac i2\im(\overline XY)P.
+\end{equation}
+For a smooth density $a$ on $S^1$, with normalized arclength $d\sigma$, put
+\[
+ u_n(x)=\int_{S^1}\overline\omega^{\,n}a(\omega)
+ e^{ix\cdot\omega}\,d\sigma(\omega),\qquad n\ge0.
+\]
+The Herglotz wave $u=u_0$ solves $(\Delta+1)u=0$. Its jet
+$\bu=(u_1,u_2,\ldots)$ belongs to $\ell^2$ by Parseval, and along a curve
+$\gamma$ it satisfies
+\begin{equation}\label{eq:jet}
+ \partial_t(\bu\circ\gamma)
+ =A(\gamma')(\bu\circ\gamma)
+  +\frac i2\overline{\gamma'}(u\circ\gamma)e_1.
+\end{equation}
+Dropping the source defines a unitary ODE on $\ell^2$.
+
+For a conformal exhaustion of a simply connected domain, its holonomy has
+initial value $I$ and positive trace-class radial generator. The integrated
+trace is half the swept area. A Green identity and Herglotz approximation
+relate Dirichlet resonances to nearly complete clockwise turns. This is the
+mechanism isolated in the supplied exposition; the strict version uses the
+positive trace left outside the finitely many spectral directions being
+counted \cite{TW}.
+
+\subsection{Relative holonomy has the correct annular area}
+Let $F:A_{a,b}\to\Omega$ be conformal and preserve the order of the boundary
+components. Write $\gamma_r(t)=F(re^{it})$. Solve the radial ODE starting at
+$r=a$, then the circular ODE:
+\[
+ T_r'=A(F'(r))T_r,\quad T_a=I,\qquad
+ \partial_t\Psi_r=A(\gamma_r')\Psi_r,\quad\Psi_r(0)=T_r.
+\]
+Set
+\[
+ V_r=T_r^*\Psi_r(2\pi),\qquad U_{a,r}=V_a^*V_r.
+\]
+Thus $U_{a,a}=I$. The first variation of holonomy, using
+$\partial_t\gamma_r=ir\partial_r\gamma_r$ and \eqref{eq:curvature}, gives
+\begin{equation}\label{eq:relative-area}
+ iU_{a,r}^*\partial_rU_{a,r}
+ =\frac r2\int_0^{2\pi}|F'(re^{it})|^2\Psi_r(t)^*P\Psi_r(t)\dt.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:relative-trace}
+ \int_a^b\Tr\bigl(iU_{a,r}^*\partial_rU_{a,r}\bigr)\,dr
+ =\frac{|\Omega|}{2}.
+\end{equation}
+The generator is positive and trace class, and $U_{a,r}-I$ is trace class.
+Thus the area identity is not the obstruction. The missing statement is a
+resonance comparison for this relative family.
+
+\subsection{Herglotz approximation fails on an annulus}
+The angular average of an entire Herglotz wave is $cJ_0(r)$ for some constant
+$c$. Hence a radial function approximable by Herglotz waves in
+$L^2(A_{a,b})$ must lie in the closed one-dimensional space spanned by $J_0$.
+However,
+\[
+ Y_0(a)J_0(r)-J_0(a)Y_0(r)
+\]
+solves the radial Helmholtz equation and vanishes at $r=a$. At an outer zero
+$r=b$, it is a radial Dirichlet eigenfunction. When $J_0(a)\ne0$, it is not
+approximable by Herglotz waves even in $L^2$.
+
+Allowing $Y$-solutions does not preserve the original jet space. The identity
+\[
+ \left(\frac2i\right)^n\partial^nY_0(r)
+ =i^ne^{-in\theta}Y_n(r)
+\]
+shows that its jet is not square summable. Indeed, the Wronskian relation
+\begin{equation}\label{eq:bessel-wronskian}
+ J_{n+1}(r)Y_n(r)-J_n(r)Y_{n+1}(r)=\frac2{\pi r}
+\end{equation}
+would be contradicted by $Y_n(r)\to0$, since $J_n(r)\to0$.
+See \cite[\S10.5]{DLMF}. The connected-complement hypothesis in the Herglotz
+Runge theorem is therefore essential here \cite[Proposition~2.2]{KSS}.
+
+A fixed diagonal reweighting does not repair the same ODE. If
+$\sum_{n\ge1}w_n|u_n|^2$ is to make $A(X)$ skew-adjoint for every $X$, comparison
+of neighboring coordinates forces $w_{n+1}=w_n$. Singular jets would require
+a genuinely different Hilbert-space realization.
+
+\subsection{The seam source does not cancel}
+The relative loop follows a connecting seam outwards, the outer boundary
+counterclockwise, the seam back, and the inner boundary clockwise. An annular
+Dirichlet eigenfunction $\varphi$ vanishes on the circles, not on the seam.
+Let $h=\varphi\circ\gamma$, $\varphi_1=(2/i)\partial\varphi$, and solve
+\[
+ \xi'=A(\gamma')\xi+\frac i2\overline{\gamma'}he_1,\qquad \xi(0)=0.
+\]
+The two oppositely oriented seam integrals cancel in
+$\int\gamma'(\varphi_1\circ\gamma)\overline h\dt$. But
+\[
+ \frac d{dt}\|\xi\|^2=\im(\gamma'\xi_1\overline h),
+\]
+so, if the loop ends at time $T$,
+\begin{equation}\label{eq:seam-error}
+ \re\left\{\frac1{2i}\int_0^T
+ \gamma'(\varphi_1\circ\gamma-\xi_1)\overline h\dt\right\}
+ =-\frac12\|\xi(T)\|^2.
+\end{equation}
+The right-hand side is not forced to vanish. In the simply connected argument,
+vanishing of the entire boundary trace makes the corresponding expression
+zero at resonance and allows its first variation to determine a sign. That
+argument cannot be repeated on the relative loop without a correction.
+
+A proposed inequality comparing annular eigenvalue counts directly with the
+completed turns of $U_{a,r}$ remains unproved. Neither
+\eqref{eq:relative-trace} nor an uncertified finite-section calculation decides
+it.
+
+\section{A shifted one-dimensional eigenvalue-moment inequality}\label{sec:moment}
+
+The successful replacement is a scalar holomorphic characteristic function.
+The shift in its half-plane of contractivity will supply the half-unit needed
+for angular counting.
+
+\subsection{A finite Blaschke-product estimate}
+\begin{lemma}\label{lem:blaschke}
+Let $c\ge0$, and let $f$ be holomorphic on $\{\re z>-c\}$, with $|f|\le1$.
+Suppose
+\[
+ \lim_{R\to+\infty}R(1-f(R))=L\in\mathbb R.
+\]
+For any finite collection of real zeros $x_1,\ldots,x_N>-c$, counted with
+multiplicity,
+\begin{equation}\label{eq:zero-budget}
+ \sum_{j=1}^N(x_j+c)\le\frac L2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a zero $x_j$, the half-plane Blaschke factor is
+\[
+ b_j(z)=\frac{z-x_j}{z+x_j+2c}.
+\]
+The Schwarz lemma, after a conformal map to the disk, shows that division by
+$b_j$ leaves a contractive holomorphic function. Iteration gives, for large
+real $R$,
+\[
+ |f(R)|\le\prod_{j=1}^N\frac{R-x_j}{R+x_j+2c}.
+\]
+Multiply $1$ minus this inequality by $R$. The left-hand limit is $L$, and the
+right-hand limit is $2\sum_j(x_j+c)$. Only finitely many factors are involved.
+\end{proof}
+
+\subsection{The characteristic function and its exact energy identity}
+\begin{theorem}[Shifted moment inequality]\label{thm:moment}
+Let $\alpha<\beta$, let $V\in C^1([\alpha,\beta])$ be strictly positive, and
+suppose
+\begin{equation}\label{eq:growth}
+ V'\ge4cV\qquad\text{for some }c\ge0.
+\end{equation}
+Let the nonpositive Dirichlet eigenvalues of
+\[
+ H=-\frac{d^2}{dt^2}-V(t)\quad\text{on }(\alpha,\beta)
+\]
+be $-\kappa_1^2,\ldots,-\kappa_M^2$, with $\kappa_j\ge0$, repeated with
+multiplicity. Then
+\begin{equation}\label{eq:moment}
+ \sum_{j=1}^M(\kappa_j+c)<\frac14\int_\alpha^\beta V(t)\dt.
+\end{equation}
+The empty sum is interpreted as zero. In particular the non-strict inequality
+holds if only the negative eigenvalues are included.
+\end{theorem}
+\begin{proof}
+For $z\in\mathbb C$, solve
+\begin{equation}\label{eq:wode}
+ w_z''+2zw_z'+Vw_z=0,\qquad w_z(\alpha)=1,\quad w_z'(\alpha)=0,
+\end{equation}
+and put $D(z)=w_z(\beta)$. The initial-value problem makes $D$ entire.
+Direct differentiation gives the exact identity
+\begin{equation}\label{eq:wenergy}
+ \frac d{dt}\left(|w_z|^2+\frac{|w_z'|^2}{V}\right)
+ =-\left(4\re z+\frac{V'}V\right)\frac{|w_z'|^2}{V}.
+\end{equation}
+The mixed terms cancel. By \eqref{eq:growth}, the expression on the left is
+nonincreasing for $\re z\ge-c$ and starts at $1$. Hence
+\begin{equation}\label{eq:Dcontract}
+ |w_z(t)|\le1,\qquad |D(z)|\le1\qquad(\re z\ge-c).
+\end{equation}
+For real $R>0$, integration of \eqref{eq:wode} gives
+\begin{equation}\label{eq:wvolterra}
+ w_R(t)=1-\frac1{2R}\int_\alpha^t
+ (1-e^{-2R(t-s)})V(s)w_R(s)\ds.
+\end{equation}
+Thus $w_R\to1$ uniformly, and dominated convergence gives
+\begin{equation}\label{eq:Dinfinity}
+ \lim_{R\to\infty}R(1-D(R))
+ =\frac12\int_\alpha^\beta V(t)\dt.
+\end{equation}
+
+Extend $V$ by zero to $(-\infty,\alpha)$, and let $\widetilde H$ be the resulting
+Schr\"odinger operator on $(-\infty,\beta)$ with a Dirichlet condition at
+$\beta$. For $\kappa>0$, its square-integrable solution on the left is a
+multiple of $e^{\kappa(t-\alpha)}$. On $[\alpha,\beta]$ the same solution is
+\[
+ u(t)=e^{\kappa(t-\alpha)}w_\kappa(t).
+\]
+Both $u$ and $u'$ match at $\alpha$. Consequently,
+\begin{equation}\label{eq:Dzeros}
+ D(\kappa)=0\quad\Longleftrightarrow\quad
+ -\kappa^2\in\spec(\widetilde H).
+\end{equation}
+
+We need a strict version of domain comparison, including a possible zero
+Dirichlet eigenvalue. Let $\mu_j\le0$ be the $j$th Dirichlet eigenvalue on
+$(\alpha,\beta)$. Zero extension of the span of the first $j$ Dirichlet
+eigenfunctions gives a $j$-dimensional form subspace on which
+$q_{\widetilde H}\le\mu_j\|\cdot\|^2$. If $\widetilde H$ had fewer than $j$
+eigenvalues strictly below $\mu_j$, a nonzero vector in this subspace could be
+chosen orthogonal to all of them. Its spectral measure would be supported in
+$[\mu_j,\infty)$, so equality in the form inequality would force it to be a
+$\mu_j$-eigenfunction of $\widetilde H$. But it vanishes on
+$(-\infty,\alpha)$, contradicting uniqueness for the second-order ODE.
+Therefore $\widetilde H$ has at least $j$ eigenvalues strictly below $\mu_j$.
+In particular, its first $M$ negative eigenvalues satisfy
+\begin{equation}\label{eq:strict-relaxation}
+ \widetilde\kappa_j>\kappa_j\qquad(1\le j\le M).
+\end{equation}
+Its essential spectrum is $[0,\infty)$, so the spectral-subspace argument also
+applies when $\mu_j=0$.
+
+Apply Lemma~\ref{lem:blaschke} to the zeros
+$\widetilde\kappa_1,\ldots,\widetilde\kappa_M$ of $D$, using
+\eqref{eq:Dcontract} and \eqref{eq:Dinfinity}. If $M\ge1$,
+\[
+ \sum_{j=1}^M(\kappa_j+c)
+ <\sum_{j=1}^M(\widetilde\kappa_j+c)
+ \le\frac14\int_\alpha^\beta V(t)\dt.
+\]
+For $M=0$, strictness follows from $V>0$.
+\end{proof}
+
+\begin{remark}[Why the half-line relaxation is useful]
+The characteristic function is normalized at infinity because its left
+initial condition is the free square-integrable half-line solution. Its zeros
+do not encode the two-ended Dirichlet problem directly. Strict domain
+comparison moves the zeros in the useful direction and also resolves the
+endpoint $\kappa=0$. This is why the proof yields strict \Polya\ below without
+an additional limiting argument.
+\end{remark}
+
+\subsection{Noncommuting matrix potentials}
+\begin{theorem}\label{thm:matrix}
+Let $V(t)$ be a $C^1$ positive-definite Hermitian $d\times d$ matrix on
+$[\alpha,\beta]$, and suppose $V'(t)\ge4cV(t)$ as quadratic forms, with $c\ge0$.
+For the nonpositive Dirichlet eigenvalues $-\kappa_j^2$ of
+$-d^2/dt^2-V(t)$ on $L^2((\alpha,\beta);\mathbb C^d)$,
+\begin{equation}\label{eq:matrix-moment}
+ \sum_j(\kappa_j+c)<\frac14\int_\alpha^\beta\Tr V(t)\dt.
+\end{equation}
+No commutation assumption on the matrices $V(t)$ is made.
+\end{theorem}
+\begin{proof}
+Solve
+\[
+ Y_z''+2zY_z'+VY_z=0,\qquad Y_z(\alpha)=I,\quad Y_z'(\alpha)=0.
+\]
+For $y=Y_zv$,
+\begin{equation}\label{eq:matrix-energy}
+ \frac d{dt}\left(\|y\|^2+\langle V^{-1}y',y'\rangle\right)
+ =\left\langle\bigl((V^{-1})'-4\re z\,V^{-1}\bigr)y',y'\right\rangle.
+\end{equation}
+Since $(V^{-1})'=-V^{-1}V'V^{-1}\le-4cV^{-1}$, it follows that
+$\|Y_z(\beta)\|\le1$ for $\re z\ge-c$. Thus $D(z)=\det Y_z(\beta)$ is
+contractive there. The matrix version of \eqref{eq:wvolterra} gives
+\[
+ \lim_{R\to\infty}R(I-Y_R(\beta))=\frac12\int_\alpha^\beta V(t)\dt,
+\]
+and hence
+\[
+ \lim_{R\to\infty}R(1-D(R))=\frac12\int_\alpha^\beta\Tr V(t)\dt.
+\]
+Each negative half-line eigenvalue is a zero of $D$, whose order is at least
+its eigenspace dimension. To see the multiplicity assertion, choose a fixed
+basis in the kernel of $Y_\kappa(\beta)$: after this constant change of basis,
+that many columns of $Y_z(\beta)$ vanish at $z=\kappa$ and are divisible by
+$z-\kappa$. The strict form-subspace comparison in the scalar proof applies
+unchanged to the vector ODE. Lemma~\ref{lem:blaschke} now proves the result.
+\end{proof}
+
+The shift $c$ is the distance added to each zero when the half-plane of
+contractivity moves from $\re z>0$ to $\re z>-c$. Noncommutativity is not the
+obstruction to extending this mechanism. Positivity of the effective
+potential, and the differential inequality that makes
+\eqref{eq:matrix-energy} dissipative, are the essential requirements.
+
+\section{Strict \Polya\ for circular annuli}\label{sec:annuli}
+
+\subsection{Logarithmic radius and angular counting}
+\begin{corollary}[Logarithmic-radius inequality]\label{cor:logmoment}
+Let $0<a<b$ and $E>0$. If $-\kappa_j(E)^2$, $\kappa_j(E)\ge0$, are the
+nonpositive Dirichlet eigenvalues of
+\[
+ H_E=-\frac{d^2}{dt^2}-Ee^{2t}
+ \quad\text{on }(\log a,\log b),
+\]
+then
+\begin{equation}\label{eq:logmoment}
+ \sum_j\left(\kappa_j(E)+\frac12\right)
+ <\frac{E(b^2-a^2)}8.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:moment} with $V(t)=Ee^{2t}$ and $c=1/2$.
+\end{proof}
+
+\begin{theorem}[Circular annuli]\label{thm:annuli}
+For every $0<a<b$, every $E>0$, and every $j\ge1$,
+\[
+ \Nle_{A_{a,b}}(E)<\frac{E|A_{a,b}|}{4\pi},\qquad
+ |A_{a,b}|\lambda_j(A_{a,b})>4\pi j.
+\]
+\end{theorem}
+\begin{proof}
+Under $r=e^t$, the Helmholtz quadratic form becomes
+\begin{equation}\label{eq:cylinderform}
+ \int_{A_{a,b}}(|\nabla u|^2-E|u|^2)\dx
+ =\int_{\log a}^{\log b}\int_0^{2\pi}
+ \bigl(|u_t|^2+|u_\theta|^2-Ee^{2t}|u|^2\bigr)\,d\theta\dt.
+\end{equation}
+This change of variables preserves the negative index and nullity of the
+form; it is not being used as a unitary equivalence with the unweighted
+cylinder Laplacian. Fourier decomposition in $\theta$ gives
+\begin{equation}\label{eq:annulus-count}
+ \Nle_{A_{a,b}}(E)
+ =\sum_j\#\{m\in\mathbb Z:m^2\le\kappa_j(E)^2\}.
+\end{equation}
+The sum includes the zero eigenvalues of $H_E$. For every $\kappa\ge0$,
+\[
+ \#\{m\in\mathbb Z:m^2\le\kappa^2\}
+ =2\lfloor\kappa\rfloor+1\le2\kappa+1.
+\]
+Using \eqref{eq:logmoment},
+\[
+ \Nle_{A_{a,b}}(E)
+ \le2\sum_j\left(\kappa_j(E)+\frac12\right)
+ <\frac{E(b^2-a^2)}4.
+\]
+Evaluate at $E=\lambda_j(A_{a,b})$ to obtain the eigenvalue inequality.
+\end{proof}
+
+The $1/2$ in the moment inequality is exactly the term required by the
+integer angular spectrum. This proves the strict endpoint count directly,
+including angular and radial multiplicities.
+
+\subsection{A stronger circular relaxation}
+The half-line part of the argument also gives
+\begin{equation}\label{eq:circular-fill}
+ \nminus\bigl(-\Delta_{B_b}^D-E\mathbf1_{A_{a,b}}\bigr)
+ \le\frac{E|A_{a,b}|}{4\pi}.
+\end{equation}
+Indeed, logarithmic radius turns the radial potential into
+$Ee^{2t}\mathbf1_{(\log a,\log b)}$ on $(-\infty,\log b)$, whose negative
+eigenvalues are the zeros of the characteristic function in the proof above.
+The bound for their shifted sum is non-strict, and
+$\#\{m:m^2<\kappa^2\}\le2\kappa+1$ gives \eqref{eq:circular-fill}.
+The origin causes no additional form condition: a point has zero
+$H^1$-capacity in the plane, and functions supported away from it are form
+core approximants. This stronger relaxed inequality will fail for general
+shapes in Section~\ref{sec:fillcounter}.
+
+\subsection{Why total Bessel phase is not the right substitute}
+For comparison, write
+\[
+ J_m(r)+iY_m(r)=M_m(r)e^{i\eta_m(r)}
+\]
+with a continuous phase. The Wronskian gives
+\[
+ \eta_m'(r)=\frac{2}{\pi r(J_m(r)^2+Y_m(r)^2)}>0.
+\]
+Sturm oscillation in the radial equation gives the exact count
+\begin{equation}\label{eq:bessel-count}
+ \Nle_{A_{a,b}}(1)
+ =\sum_{m\in\mathbb Z}
+ \left\lfloor\frac{\eta_{|m|}(b)-\eta_{|m|}(a)}\pi\right\rfloor;
+\end{equation}
+see \cite[\S4]{FLPS}. The diagonal unitary with eigenvalues
+\[
+ \exp\{-2i(\eta_{|m|}(r)-\eta_{|m|}(a))\}
+\]
+detects these resonances exactly. Its total angular speed, however, is
+\[
+ \frac4{\pi r}\sum_{m\in\mathbb Z}
+ \frac1{J_{|m|}(r)^2+Y_{|m|}(r)^2},
+\]
+not $\pi r$. Already the zeroth summand is larger than $\pi r$ for small $r$,
+since
+\[
+ r^2(J_0(r)^2+Y_0(r)^2)\longrightarrow0\qquad(r\downarrow0)
+\]
+by the small-argument formulas \cite[\S10.7]{DLMF}. The excess can consist of
+unfinished turns. Discarding their fractional parts destroys the desired
+area estimate.
+
+A possible alternative would pair adjacent angular orders before estimating.
+For the radial expressions
+\[
+ L_m=-\frac{d^2}{dr^2}+\frac{m^2-\frac14}{r^2},\qquad
+ D_m=\frac d{dr}+\frac{m+\frac12}{r},
+\]
+one has the exact formal factorizations
+\begin{equation}\label{eq:adjacent}
+ L_m=D_mD_m^*,\qquad L_{m+1}=D_m^*D_m.
+\end{equation}
+They change Dirichlet data into Robin data. A summed estimate would have to
+retain both endpoint contributions and their integer phase jumps. No such
+compensation inequality is established here.
+
+\section{The direct conformal extension is rigid}\label{sec:conformal}
+
+Let $F:A_{a,b}\to\Omega$ be conformal, mapping outer boundary to outer
+boundary. With $z=e^{t+i\theta}$, define
+\[
+ \rho(t,\theta)=|zF'(z)|^2.
+\]
+Then the pulled-back Dirichlet Helmholtz form is
+\begin{equation}\label{eq:general-cylinder}
+ \int_{\log a}^{\log b}\int_0^{2\pi}
+ \bigl(|u_t|^2+|u_\theta|^2-E\rho|u|^2\bigr)\,d\theta\dt.
+\end{equation}
+The sufficient condition from Theorem~\ref{thm:moment}, with $c=1/2$, would be
+$\rho_t\ge2\rho$. It has no nontrivial conformal flexibility.
+
+\begin{proposition}\label{prop:rigidity}
+If $\rho_t\ge2\rho$ throughout the cylinder, then $F$ is affine.
+\end{proposition}
+\begin{proof}
+Put $h(t,\theta)=\log|F'(e^{t+i\theta})|$. It is harmonic and periodic, and
+\[
+ \partial_t\log\rho=2+2h_t.
+\]
+The tangent $izF'(z)$ to $F(re^{i\theta})$ has winding number one. Hence $F'$
+has winding number zero, and the Cauchy--Riemann equations imply
+\[
+ \int_0^{2\pi}h_t(t,\theta)\,d\theta=0.
+\]
+The assumed inequality gives $h_t\ge0$, so $h_t=0$. Harmonicity and periodicity
+make $h$ constant. A nonconstant holomorphic function cannot have constant
+modulus; therefore $F'$ is constant.
+\end{proof}
+
+There is a second obstruction. As an operator-valued radial problem,
+\eqref{eq:general-cylinder} involves
+\[
+ -\partial_t^2+(-\partial_\theta^2)-E M_{\rho(t,\cdot)}.
+\]
+The effective potential
+$E M_{\rho(t,\cdot)}-(-\partial_\theta^2)$ is not positive. Thus the matrix
+energy in \eqref{eq:matrix-energy} is unavailable; the angular term cannot be
+silently omitted when applying Theorem~\ref{thm:matrix}.
+
+\section{Harmonic filling fails for general holes}\label{sec:fillcounter}
+
+For $\Omega=G\setminus\overline K$, consider
+\[
+ L_E=-\Delta_G^D-E\mathbf1_\Omega.
+\]
+Zero extension gives $\Nlt_\Omega(E)\le\nminus(L_E)$. Minimizing the quadratic
+form over the values in $K$, at fixed interface trace, produces the harmonic
+extension into $K$. This explains the terminology of harmonic filling.
+
+\begin{proposition}\label{prop:fillcounter}
+For every integer $M\ge1$ and every $\eta>0$, there is a smooth simply
+connected $K\Subset B_1$ such that $\Omega=B_1\setminus\overline K$ is doubly
+connected and, for some $E>0$,
+\begin{equation}\label{eq:fillcounter}
+ \nminus(-\Delta_{B_1}^D-E\mathbf1_\Omega)\ge M,
+ \qquad \frac{E|\Omega|}{4\pi}<\eta.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix disjoint closed disks $\overline{B(x_j,R_0)}\subset B_1$, $1\le j\le M$.
+For $r\ll R_0$, take a thin collar of $\partial B_1$ and join the disks
+$B(x_j,r)$ to it by a thin embedded tree, attached to the collar at one place.
+A sufficiently thin regular neighborhood has no additional cycles. Its
+bounded complement is a topological disk; smoothing the boundary gives a
+smooth simply connected $K$ and a doubly connected $\Omega$ with
+\begin{equation}\label{eq:pocket-area}
+ \bigcup_{j=1}^M B(x_j,r)\subset\Omega,
+ \qquad |\Omega|<2M\pi r^2.
+\end{equation}
+The collar and tubes can have arbitrarily small area relative to $r^2$.
+Put $\ell=\log(R_0/r)$ and $E=4/(r^2\ell)$. Define
+\[
+ u_j(x)=
+ \begin{cases}
+ 1,&|x-x_j|\le r,\\
+ \log(R_0/|x-x_j|)/\ell,&r<|x-x_j|<R_0,\\
+ 0,&|x-x_j|\ge R_0.
+ \end{cases}
+\]
+These $H_0^1(B_1)$ functions have disjoint supports and satisfy
+\[
+ \int_{B_1}|\nabla u_j|^2\dx=\frac{2\pi}{\ell},\qquad
+ \int_\Omega|u_j|^2\dx\ge\pi r^2.
+\]
+Their span is therefore an $M$-dimensional negative subspace for $L_E$.
+Meanwhile \eqref{eq:pocket-area} gives
+$E|\Omega|/(4\pi)<2M/\ell$. Let $r\downarrow0$.
+\end{proof}
+
+This rules out both a universal area bound for the filled problem and a fixed
+additive correction depending only on the number of holes. These are not
+counterexamples to \Polya. When $E|\Omega|<4\pi$, Faber--Krahn gives
+$\lambda_1(\Omega)|\Omega|\ge\pi j_{0,1}^2>4\pi$, so the actual Dirichlet
+problem has no eigenvalue below $E$. The new negative directions exist only
+because the inner Dirichlet condition was removed. They decay through the
+filled region with logarithmically small energy.
+
+\section{Exact interface and determinant identities}\label{sec:gluing}
+
+\subsection{The two different gluing problems}
+Let $\Sigma=\partial K$. For $z$ off the Dirichlet spectrum of $\Omega$, let
+$P_z f$ solve
+\[
+ (-\Delta-z)P_zf=0\text{ in }\Omega,\qquad
+ P_zf|_{\partial G}=0,\quad P_zf|_\Sigma=f.
+\]
+Define $\Lambda_\Omega(z)f=\partial_{\nu_\Omega}P_zf|_\Sigma$, with the normal
+pointing out of $\Omega$. Define $\Lambda_K(z)$ with the outward normal of
+$K$. The maps act from $H^{1/2}(\Sigma)$ to $H^{-1/2}(\Sigma)$; their sums
+have self-adjoint elliptic realizations in $L^2(\Sigma)$ at real nonresonant
+energies.
+
+For the harmonically filled problem, put
+\[
+ B(E)=\Lambda_\Omega(E)+\Lambda_K(0).
+\]
+For $E\notin\spec(-\Delta_\Omega^D)$, the form decomposition gives
+\begin{equation}\label{eq:harmonic-index}
+ \nminus(-\Delta_G^D-E\mathbf1_\Omega)
+ =\Nlt_\Omega(E)+\nminus(B(E)).
+\end{equation}
+Indeed, split a function into zero-trace parts on $\Omega$ and $K$ and the
+extension of its common trace, Helmholtz on $\Omega$ and harmonic on $K$. These parts
+are orthogonal for the form. The zero-trace part on $K$ is positive, and the
+trace form is $\langle B(E)f,f\rangle$.
+
+In contrast, for the ordinary Laplacian on $G$, both sides carry the same
+energy. Away from the Dirichlet spectra of the three domains,
+\begin{equation}\label{eq:full-index}
+ \Nlt_G(E)-\Nlt_\Omega(E)-\Nlt_K(E)
+ =\nminus\bigl(\Lambda_\Omega(E)+\Lambda_K(E)\bigr).
+\end{equation}
+The identical decomposition proves this formula. These are standard
+Dirichlet-to-Neumann index mechanisms; see \cite{CJM}. At eigenvalues, use
+one-sided limits consistent with the chosen counting convention.
+
+Cutting an annulus along a seam produces the same mechanism: away from the
+cut-domain Dirichlet spectrum, the negative index of the sum of the two seam
+normal derivatives counts the eigenvalues restored by gluing equal traces.
+At the seam endpoints one uses the trace space of the cut form domain, rather
+than assigning unrestricted endpoint traces. This restores precisely the
+information discarded by imposing a Dirichlet condition on the seam.
+
+\subsection{Resolvent comparison for harmonic filling}
+On $L^2(\Omega)$, write
+\[
+ R=(-\Delta_\Omega^D)^{-1},\qquad
+ A=\mathbf1_\Omega(-\Delta_G^D)^{-1}\mathbf1_\Omega,
+\]
+where the latter notation includes zero extension and restriction. Put
+\[
+ B_0=\Lambda_\Omega(0)+\Lambda_K(0),\qquad
+ T=P_0B_0^{-1/2}.
+\]
+The operator $B_0$ is strictly positive: its form is the sum of the two
+harmonic energies, with zero trace on $\partial G$. Matching the fluxes of a
+solution across $\Sigma$ gives
+\begin{equation}\label{eq:resolvent-difference}
+ A-R=TT^*.
+\end{equation}
+Also,
+\begin{equation}\label{eq:Cformula}
+ C(z):=B_0^{-1/2}B(z)B_0^{-1/2}
+ =I-zT^*(I-zR)^{-1}T.
+\end{equation}
+For example, $P_z=(I-zR)^{-1}P_0$ follows by subtracting the zero-energy
+Poisson solution; Green's formula then gives \eqref{eq:Cformula}.
+
+The inverses $A$ and $R$ are Hilbert--Schmidt. Boundary elliptic calculus gives
+$T^*T$ order $-2$ on the one-dimensional interface, so it is trace class.
+Equivalently, $P_0^*P_0$ has order $-1$ and each $B_0^{-1/2}$ has order
+$-1/2$. In particular $T$ is Hilbert--Schmidt. Put
+\[
+ \tau=\Tr(TT^*)=\Tr(T^*T).
+\]
+
+\subsection{Cancellation in a relative determinant}
+For a Hilbert--Schmidt operator $Q$, write
+\[
+ \det{}_2(I+Q)=\det((I+Q)e^{-Q}).
+\]
+The product rule for regularized determinants gives
+\begin{equation}\label{eq:detidentity}
+ \det{}_2(I-zR)
+ =e^{-z\tau}\frac{\det{}_2(I-zA)}{\det C(z)}.
+\end{equation}
+Initially this is an identity off the poles and zeros of the factors, and
+then a meromorphic identity with the cancellations understood. To verify it,
+factor
+\[
+ I-zA=(I-zR)\bigl(I-z(I-zR)^{-1}TT^*\bigr).
+\]
+The second factor is identity plus trace class and has ordinary determinant
+$\det C(z)$ by Sylvester's determinant identity. The regularization correction
+is $e^{z\tau}$, which yields \eqref{eq:detidentity}. See \cite{BCGNSZ} for the
+product formula.
+
+Thus the large harmonic-filling contribution cancels exactly when the filled
+and interface determinants are combined. This is an algebraic cancellation,
+not yet a contractivity estimate for the remaining Dirichlet determinant.
+
+\subsection{A contractive boundary family with the wrong coefficient}
+For $\im z>0$, Green's identity gives
+\[
+ \im\langle B(z)f,f\rangle=-\im z\,\|P_zf\|_{L^2(\Omega)}^2.
+\]
+Hence $C(z)$ is dissipative. Define
+\[
+ \mathcal U(z)=-i(C(z)+iI)(C(z)-iI)^{-1}.
+\]
+Then $\mathcal U(0)=I$, $\mathcal U(z)-I$ is trace class, and
+\begin{equation}\label{eq:boundarycontraction}
+ I-\mathcal U(z)^*\mathcal U(z)
+ =-4(C(z)-iI)^{-*}\,\im C(z)\,(C(z)-iI)^{-1}\ge0.
+\end{equation}
+Moreover $\mathcal U'(0)=iT^*T$, and therefore
+\begin{equation}\label{eq:taucoefficient}
+ \lim_{R\to\infty}R\bigl(1-\det\mathcal U(i/R)\bigr)=\tau.
+\end{equation}
+The function $z\mapsto\det\mathcal U(i/z)$ is contractive on $\re z>0$.
+It has the right analytic type for a zero estimate, but the coefficient is
+$\tau$, not area.
+
+There is no universal estimate $\tau\le C|\Omega|$. In the one-pocket
+examples from Proposition~\ref{prop:fillcounter}, the variational
+Birman--Schwinger principle gives $E\|A\|>1$, while Faber--Krahn gives
+$\|R\|\le|\Omega|/(\pi j_{0,1}^2)$. By \eqref{eq:resolvent-difference},
+\[
+ \frac\tau{|\Omega|}
+ \ge\frac{\|A\|-\|R\|}{|\Omega|}
+ >\frac1{E|\Omega|}-\frac1{\pi j_{0,1}^2},
+\]
+which is unbounded. Contractivity alone does not provide the required
+normalization.
+
+\subsection{The energy parameter cannot reproduce the finite zero argument}
+\begin{proposition}\label{prop:noenergyblaschke}
+There is no nonzero bounded holomorphic function on $\re z>0$ having every
+Dirichlet eigenvalue of a nonempty bounded planar domain as a zero, with
+multiplicity.
+\end{proposition}
+\begin{proof}
+After rescaling the function, assume $|f|\le1$. Choose $x>0$ with $f(x)\ne0$.
+Removing finitely many Blaschke factors at zeros $\lambda_j>x$ gives
+\[
+ |f(x)|\le\prod_{\lambda_j>x}\frac{\lambda_j-x}{\lambda_j+x},
+\]
+with any finite set on the right. A rectangle contained in the domain and
+domain monotonicity give $\lambda_j\le Cj$. Hence $\sum_j\lambda_j^{-1}$
+diverges, and the finite products tend to zero, a contradiction.
+\end{proof}
+The circular characteristic function uses complex angular order at fixed
+physical energy, with finitely many relevant real zeros. It is not a bounded
+energy determinant with the full Dirichlet spectrum in the interior of a
+half-plane. Upper-half-plane scattering functions, whose physical resonances
+lie on the boundary, are not excluded by Proposition~\ref{prop:noenergyblaschke}.
+
+\section{A conformally covariant first-order resonance problem}\label{sec:firstorder}
+
+\subsection{Both Dirichlet boundaries are retained}
+Let $w=t+i\theta$, $\alpha=\log a$, $\beta=\log b$, and put
+\[
+ p(w)=\frac d{dw}F(e^w),\qquad h(t,\theta)=|p(w)|.
+\]
+Thus $\rho=h^2$ and
+\[
+ |\Omega|=\int_\alpha^\beta\int_0^{2\pi}h^2\,d\theta\dt.
+\]
+The function $p$ has winding number one. It has a holomorphic square root on
+the covering strip satisfying
+\[
+ p^{1/2}(w+2\pi i)=-p^{1/2}(w).
+\]
+Choose the square root of $\overline p$ to be the complex conjugate of this
+choice. Set $d_\pm=\partial_t\pm i\partial_\theta$.
+For $k\ne0$, a solution of
+\[
+ (\partial_t^2+\partial_\theta^2+k^2h^2)u=0
+\]
+can be written
+\[
+ v=\frac{d_+u}{ik\overline p},\qquad
+ f=p^{1/2}u,\qquad g=\overline p^{\,1/2}v.
+\]
+Since $d_+p=d_-\overline p=0$, this is equivalent to
+\begin{equation}\label{eq:diracsystem}
+ d_+f=ikhg,\qquad d_-g=ikhf.
+\end{equation}
+The functions $f,g$ are antiperiodic in $\theta$, and the physical Dirichlet
+condition is exactly
+\begin{equation}\label{eq:diracboundary}
+ f(\alpha,\cdot)=f(\beta,\cdot)=0.
+\end{equation}
+Conversely, \eqref{eq:diracsystem}--\eqref{eq:diracboundary} reconstruct the
+Dirichlet solution by $u=p^{-1/2}f$. This is a multiplicity-preserving
+correspondence for $k\ne0$. It is related to the Dirac realization with a
+one-component, or zigzag, boundary condition; see \cite{EH} for the associated
+operator-theoretic spectral correspondence.
+
+With $D_\theta=-i\partial_\theta$ on antiperiodic functions,
+$\spec D_\theta=\mathbb Z+1/2$, and
+\begin{equation}\label{eq:radialfirstorder}
+ \partial_t\begin{pmatrix}f\\g\end{pmatrix}
+ =\begin{pmatrix}D_\theta&ikh\\ikh&-D_\theta\end{pmatrix}
+ \begin{pmatrix}f\\g\end{pmatrix}.
+\end{equation}
+The half-integer angular shift survives conformal distortion. The coefficients
+now couple the angular modes. The unbounded two-sided operator $D_\theta$
+means that this is an elliptic boundary problem, not a bounded-generator
+initial-value ODE on $\ell^2$.
+
+\subsection{Flux, contractivity, and resonances}
+For smooth solutions, integration by parts in $\theta$ gives
+\begin{equation}\label{eq:flux}
+ \frac d{dt}\int_0^{2\pi}2\re(f\overline g)\,d\theta
+ =-2\im k\int_0^{2\pi}h(|f|^2+|g|^2)\,d\theta.
+\end{equation}
+Put $r=(f+g)/\sqrt2$, $s=(f-g)/\sqrt2$. Prescribe the incoming boundary data
+\[
+ b=(r(\alpha),s(\beta)),
+\]
+and read off the outgoing data $c=(s(\alpha),r(\beta))$. This defines a
+boundary scattering operator $c=\mathcal S(k)b$.
+
+Here is the standard elliptic justification for this realization. In a
+high-frequency angular mode, the principal radial system is
+$f'=mf$, $g'=-mg$. At each boundary the prescribed combination is nonzero on
+the decaying principal solution, so the boundary condition is elliptic. At
+$k=0$, Fourier decomposition solves the problem explicitly, and its index is
+zero. Equation~\eqref{eq:flux} gives uniqueness for $\im k>0$. At real $k$,
+zero incoming data force zero outgoing data; vanishing of both Cauchy traces
+then forces the solution to vanish. Elliptic Fredholm theory gives solvability
+and holomorphic dependence. The flux estimate extends the operator from
+smooth boundary data to $L^2$.
+
+Integrating \eqref{eq:flux} gives
+\[
+ \|c\|^2-\|b\|^2
+ =-2\im k\int_\alpha^\beta\int_0^{2\pi}h(|f|^2+|g|^2)\,d\theta\dt.
+\]
+Thus $\mathcal S(k)$ is contractive in the upper half-plane and unitary at
+real $k$. Since $f=0$ means $r=-s$, for real $k\ne0$,
+\begin{equation}\label{eq:scatteringresonance}
+ \dim\ker(\mathcal S(k)+I)
+ =\dim\ker(-\Delta_\Omega^D-k^2).
+\end{equation}
+Differentiation with the incoming datum fixed gives
+\begin{equation}\label{eq:scatteringgenerator}
+ \langle-i\mathcal S(k)^*\mathcal S'(k)b,b\rangle
+ =\int_\alpha^\beta\int_0^{2\pi}h(|f_b|^2+|g_b|^2)\,d\theta\dt\ge0.
+\end{equation}
+Thus resonance detection and positivity are both available.
+
+\subsection{The positive generator has infinite trace}
+Let $L=\beta-\alpha$ and $m=1/2,3/2,\ldots$. At $k=0$, take
+\[
+ g_m=0,\qquad
+ f_m(t,\theta)=
+ \left(\frac{2}{1+e^{-2mL}}\right)^{1/2}
+ e^{m(t-\beta)}\frac{e^{im\theta}}{\sqrt{2\pi}}.
+\]
+Their incoming data $b_m$ are orthonormal. Since $h\ge h_{\min}>0$,
+\[
+ \langle-i\mathcal S(0)^*\mathcal S'(0)b_m,b_m\rangle
+ \ge h_{\min}\frac{\tanh(mL)}m.
+\]
+The sum diverges. Consequently,
+\begin{equation}\label{eq:infinite-trace}
+ \Tr(-i\mathcal S(0)^*\mathcal S'(0))=+\infty.
+\end{equation}
+These are boundary-localized directions. In particular, there is no
+trace-class area identity for this unrenormalized scattering family. At zero
+energy the Dirichlet-type boundary condition also leaves infinitely many
+solutions in the unconstrained component, so the spectral point $-1$ cannot
+be treated as an ordinary isolated finite-multiplicity eigenvalue throughout
+the construction.
+
+There is nevertheless an exact identity imposed by holomorphicity. If
+$\mathcal P(t)$ is multiplication by $p(t,\theta)$, then
+\begin{equation}\label{eq:holocommutator}
+ \mathcal P'=[D_\theta,\mathcal P],\qquad
+ (\mathcal P^*\mathcal P)'
+ +D_\theta\mathcal P^*\mathcal P+\mathcal P^*\mathcal P D_\theta
+ =2\mathcal P^*D_\theta\mathcal P.
+\end{equation}
+These equalities hold on smooth antiperiodic functions. A positive-frequency
+compression would give a sign to the right-hand side, but would change the
+boundary problem. A successful relative construction would have to account
+for this change while removing the divergent contribution in
+\eqref{eq:infinite-trace}.
+
+\section{Two tempting simplifications that fail}\label{sec:otherfailures}
+
+\subsection{Angular averaging does not dominate the count}
+Let $A=\{1<|z|<2\}$ and $F_\eps(z)=z+\eps z^3$, with $\eps>0$ small. The map is
+injective on $B_2$ if $12\eps<1$, since
+\[
+ |F_\eps(z)-F_\eps(w)|\ge(1-12\eps)|z-w|.
+\]
+The pulled-back eigenproblem is
+\[
+ -\Delta u=\lambda w_\eps u,\qquad
+ w_\eps=1+6\eps r^2\cos2\theta+9\eps^2r^4.
+\]
+Its angular average is $\overline w_\eps=1+9\eps^2r^4$, with the same total
+mass.
+
+Let $\lambda$ be the first radial eigenvalue in angular order one, with
+orthogonal basis $\phi(r)\cos\theta$, $\phi(r)\sin\theta$. This is an isolated
+double eigenvalue: the radial interval comparison gives
+$\lambda_{1,1}\le\pi^2+3/4<4\pi^2-1/4\le\lambda_{0,2}$, and the first radial
+eigenvalue is strictly increasing with angular order. Put
+\[
+ c=\frac{\int_1^2r^3\phi(r)^2\,dr}{\int_1^2r\phi(r)^2\,dr}>0.
+\]
+The first-variation matrix for the weighted eigenproblem
+\cite[Chapter~II]{Kato} is diagonal, with
+\begin{equation}\label{eq:averaging-split}
+ \lambda_{\cos}'(0)=-3\lambda c,\qquad
+ \lambda_{\sin}'(0)=3\lambda c.
+\end{equation}
+This follows by pairing $-\lambda w_0'$ with the two normalized eigenfunctions.
+For the averaged weight both derivatives vanish. At
+$E_\eps=\lambda-\frac32\lambda c\eps$, continuity of the other eigenvalues
+therefore gives, for small $\eps>0$,
+\begin{equation}\label{eq:averagingfailure}
+ \Nlt_{w_\eps}(E_\eps)=\Nlt_{\overline w_\eps}(E_\eps)+1.
+\end{equation}
+Here the subscript denotes the Dirichlet generalized eigenproblem with that
+weight on $A$. The averaged logarithmic potential satisfies the scalar growth
+condition, but its count is not an upper bound for the conformal problem.
+The angular interaction must be retained.
+
+\subsection{The area trace does not determine the resonance mechanism}
+On the Bergman space of $\D$, let $T$ be multiplication by $z$. In its standard
+orthonormal basis,
+\[
+ Te_n=\sqrt{\frac{n+1}{n+2}}e_{n+1},\qquad
+ Ce_n:=[T^*,T]e_n=\frac1{(n+1)(n+2)}e_n.
+\]
+Thus $C>0$, $\Tr C=1$, and $\|C\|=1/2$. Replace the shift in the connection by
+$T$:
+\[
+ A_T(X)=\frac i2(XT^*+\overline XT).
+\]
+For its circle holonomy $U_r$, in a radial frame, the same curvature
+calculation gives
+\[
+ L_r:=iU_r^*U_r'
+ =\frac r2\int_0^{2\pi}\Psi_r(t)^*C\Psi_r(t)\dt,
+\]
+so
+\begin{equation}\label{eq:bergmanbudget}
+ L_r\ge0,\qquad \Tr L_r=\pi r,\qquad
+ \int_0^{\sqrt E}\Tr L_r\,dr=\frac{\pi E}{2}.
+\end{equation}
+But $\|L_r\|\le\pi r/2$, whence
+\[
+ \int_0^{\sqrt E}\|L_r\|\,dr\le\frac{\pi E}{4}.
+\]
+For $E=7$ this is less than $2\pi$, so no clockwise eigenphase starting from
+$I$ can complete a full turn: along every eigenbranch its speed is at most
+$\|L_r\|$. On the other hand, the trial function $1-|x|^2$ gives
+$\lambda_1(\D)\le6<7$. Thus the Dirichlet resonance correspondence fails for
+this replacement even on the disk.
+
+A positive self-commutator with the correct trace is not enough. Its relation
+to the boundary differential equation is an independent requirement.
+
+\section{Strict \Polya\ for small perforations}\label{sec:smallholes}
+
+This argument uses strictness in the simply connected theorem, rather than
+an annular holonomy. It is uniform in the placement of the holes.
+
+For a smooth bounded domain $U$, define
+\begin{equation}\label{eq:deficit}
+ \delta_U(E)=\frac{|U|E}{4\pi}-N_U(E),\qquad N_U(E)=\Nle_U(E).
+\end{equation}
+We use the following established high-energy estimates for each fixed smooth
+planar domain:
+\begin{equation}\label{eq:SF}
+ N_U(E)\le\frac{|U|E}{4\pi}-\frac{P_U}{8\pi}\sqrt E+o(\sqrt E),
+ \qquad
+ N_U(E)=\frac{|U|E}{4\pi}+O(\sqrt E).
+\end{equation}
+They follow from \cite[Theorem~1.4 and the proof of Theorem~2.1]{SF}; the
+one-sided estimate is also explicitly recorded in \cite[Remark~1.4]{TW}.
+No billiard nonperiodicity assumption is needed for these bounds. They are
+fixed-domain estimates, not uniform statements about all nearby domains.
+
+\begin{theorem}[Small perforations]\label{thm:smallholes}
+Let $G,K\subset\mathbb R^2$ be bounded nonempty simply connected domains with
+$C^\infty$ boundaries. Set
+\begin{equation}\label{eq:smallconstants}
+ c_G=\inf_{E\ge\lambda_1(G)}\frac{\delta_G(E)}{\sqrt E},\qquad
+ C_K=\sup_{E>0}\frac{\delta_K(E)}{\sqrt E}.
+\end{equation}
+Then $0<c_G<\infty$ and $0<C_K<\infty$. If
+\[
+ 0<\eps<\frac{c_G}{C_K},\qquad
+ \overline{x+\eps K}\subset G,
+\]
+the doubly connected domain $\Omega=G\setminus\overline{x+\eps K}$ satisfies,
+with $\eta=c_G-\eps C_K>0$,
+\begin{align}
+ N_\Omega(E)&\le\frac{|\Omega|E}{4\pi}-\eta\sqrt E
+ &&(E\ge\lambda_1(G)),\label{eq:smallcount}\\
+ |\Omega|\lambda_j(\Omega)&\ge4\pi j+4\pi\eta\sqrt{\lambda_j(\Omega)}
+ &&(j\ge1).\label{eq:smalleigen}
+\end{align}
+The constants are independent of $x$. No uniform lower bound on the distance
+between the boundary components is required beyond compact containment.
+\end{theorem}
+\begin{proof}
+Strict \Polya\ for $G$ \cite{TW} gives $\delta_G(E)>0$ for every $E>0$.
+Equation~\eqref{eq:SF} bounds $\delta_G(E)/\sqrt E$ away from zero at high
+energy. On a compact interval beginning at $\lambda_1(G)$, there are finitely
+many eigenvalue jumps. Between jumps,
+\[
+ \frac{\delta_G(E)}{\sqrt E}
+ =\frac{|G|}{4\pi}\sqrt E-\frac{N_G(E)}{\sqrt E}
+\]
+is increasing. Strictness at the jumps gives a positive minimum. This proves
+$c_G>0$. For $K$, \eqref{eq:SF} gives boundedness at high energy, and for
+$0<E<\lambda_1(K)$ the quotient equals $|K|\sqrt E/(4\pi)$. Hence
+$0<C_K<\infty$.
+
+Write $H=x+\eps K$. Zero extension gives a form inclusion
+\[
+ H_0^1(\Omega)\oplus H_0^1(H)\subset H_0^1(G),
+\]
+preserving norm and energy. Min--max yields
+\begin{equation}\label{eq:bracketing}
+ N_\Omega(E)+N_H(E)\le N_G(E),\qquad
+ \delta_\Omega(E)\ge\delta_G(E)-\delta_H(E).
+\end{equation}
+Scaling gives
+\[
+ \delta_H(E)=\delta_K(\eps^2E)\le\eps C_K\sqrt E.
+\]
+This proves \eqref{eq:smallcount}. For $E<\lambda_1(G)$, domain monotonicity
+gives $N_\Omega(E)=0$. At $E=\lambda_j(\Omega)\ge\lambda_1(G)$, the inequality
+$j\le N_\Omega(E)$ proves \eqref{eq:smalleigen}.
+\end{proof}
+
+The constants in \eqref{eq:smallconstants} are spectral, not explicit geometric
+bounds in terms of diameter or area. The qualitative small-hole consequence
+is already noted in \cite[Remark~1.4]{TW}; removal methods are developed in
+\cite{JL}. The formulation here records the threshold and surviving remainder.
+
+\begin{corollary}[Several holes]\label{cor:manyholes}
+Let $K_1,\ldots,K_m$ be fixed smooth bounded simply connected domains. If the
+closed sets $\overline{x_\ell+\eps_\ell K_\ell}$ are pairwise disjoint and lie
+in $G$, and
+\[
+ \sum_{\ell=1}^m\eps_\ell C_{K_\ell}<c_G,
+\]
+then the complement satisfies \eqref{eq:smallcount}--\eqref{eq:smalleigen} with
+$\eta=c_G-\sum_\ell\eps_\ell C_{K_\ell}$.
+\end{corollary}
+\begin{proof}
+Use the direct sum of all the hole form domains in \eqref{eq:bracketing}.
+\end{proof}
+
+\subsection{The exact deficit comparison}
+The sufficient condition before taking worst-case constants is simply
+\begin{equation}\label{eq:deficitcriterion}
+ \delta_K(E)<\delta_G(E)\qquad(E\ge\lambda_1(G)).
+\end{equation}
+This can hold even when the estimate using $c_G$ and $C_K$ is inconclusive.
+On a compact energy interval, the difference
+\[
+ \delta_G(E)-\delta_K(E)
+ =\frac{|\Omega|E}{4\pi}-N_G(E)+N_K(E)
+\]
+is increasing except at eigenvalues of $G$. Jumps from eigenvalues of $K$ are
+upward. Therefore only eigenvalues of $G$, together with the lower endpoint,
+need to be checked on a finite interval.
+
+The exact bracketing remainder is
+\[
+ \mathcal I(E)=N_G(E)-N_\Omega(E)-N_K(E)\ge0,
+\]
+and
+\begin{equation}\label{eq:exact-deficit}
+ \delta_\Omega(E)=\delta_G(E)-\delta_K(E)+\mathcal I(E).
+\end{equation}
+Away from spectral endpoints, \eqref{eq:full-index} realizes $\mathcal I(E)$
+as the negative index of an interface operator. Another realization imposes
+the interface gradually through
+\[
+ q_\tau[u]=\int_G|\nabla u|^2\dx+\tau\int_\Sigma|u|^2\ds,
+ \qquad u\in H_0^1(G),\quad\tau\ge0.
+\]
+As $\tau\to\infty$, the form converges to the decoupled Dirichlet problem on
+$\Omega$ and $K$. Its eigenvalues increase; for a simple normalized branch,
+\[
+ \lambda_j'(\tau)=\int_\Sigma|u_j(\tau)|^2\ds.
+\]
+Thus $\mathcal I(E)$ counts the eigenvalues pushed through $E$ by the inner
+Dirichlet constraint. This nonnegative term, dropped by the small-hole proof,
+is a natural candidate to control larger holes.
+
+\subsection{Why repeated small removals are not automatic}
+Small area is not smallness in the norm
+$\sup_E\delta_U(E)/\sqrt E$. A thin smooth annular layer can have area tending
+to zero while its total boundary length stays bounded below. Applied to each
+fixed layer, \eqref{eq:SF} gives
+\[
+ \liminf_{E\to\infty}\frac{\delta_U(E)}{\sqrt E}\ge\frac{P_U}{8\pi}.
+\]
+Consequently an arbitrarily thin removal need not be cheap in the estimate
+used by Theorem~\ref{thm:smallholes}. The theorem cannot simply be iterated
+to enlarge a hole to any prescribed size.
+
+\section{An obstruction to universal first-order shape descent}\label{sec:shape}
+
+A possible geometric reduction would move or deform the hole until it meets
+the outer boundary, while decreasing an area-normalized eigenvalue. The
+following calculation rules out a universal strictly descending first
+variation. It does not rule out a nonlinear or higher-order deformation.
+
+\begin{proposition}\label{prop:stationary}
+There is a circular annulus $A$ and an index $k$ such that every smooth domain
+deformation $A_s$ through $A_0=A$ satisfies
+\[
+ \left.\frac d{ds}\right|_{s=0+}
+ \bigl(|A_s|\lambda_k(A_s)\bigr)\ge0.
+\]
+\end{proposition}
+\begin{proof}
+Fix an angular order $m\ge2$. For $A_a=\{a<|x|<1\}$, let $\lambda_m(a)$ be
+the first radial eigenvalue in that angular order, and put
+\[
+ J_m(a)=\pi(1-a^2)\lambda_m(a).
+\]
+This function has an interior minimum. Near $a=0$, take the corresponding disk
+eigenfunction $\phi=O(r^m)$ and a radial cutoff $\chi_a$ equal to zero for
+$r\le a$ and one for $r\ge2a$. The exact identity
+\[
+ \int_\D\bigl(|\nabla(\chi_a\phi)|^2-
+ \lambda_m(0)|\chi_a\phi|^2\bigr)\dx
+ =\int_\D|\nabla\chi_a|^2|\phi|^2\dx
+\]
+gives $\lambda_m(a)\le\lambda_m(0)+Ca^{2m}$. Since $m\ge2$, it follows that
+$J_m(a)<J_m(0)$ for small $a>0$. As $a\uparrow1$, the transformed radial
+potential is $(m^2-1/4)/r^2\ge0$, so
+$\lambda_m(a)\ge\pi^2/(1-a)^2$ and $J_m(a)\to\infty$.
+
+Choose an interior minimizer $a_*$, write $A=A_{a_*}$ and
+$\lambda=\lambda_m(a_*)$, and normalize
+\[
+ u_1=R(r)\cos(m\theta),\qquad u_2=R(r)\sin(m\theta)
+\]
+to be orthonormal. Thus $\pi\int_{a_*}^1R^2r\,dr=1$. Hadamard's formula for
+increasing the inner radius gives
+$\lambda_m'(a_*)=\pi a_*R'(a_*)^2$. The identity $J_m'(a_*)=0$ implies
+\[
+ |A|R'(a_*)^2=2\lambda.
+\]
+Rellich's identity gives
+\[
+ \pi\bigl(R'(1)^2-a_*^2R'(a_*)^2\bigr)=2\lambda.
+\]
+Therefore
+\begin{equation}\label{eq:normalderivs}
+ R'(1)^2=R'(a_*)^2=\frac{2\lambda}{|A|},\qquad
+ (\partial_\nu u_1)^2+(\partial_\nu u_2)^2
+ =\frac{2\lambda}{|A|}\quad\text{on }\partial A.
+\end{equation}
+
+For a deformation with outward normal velocity $V$, the first variations of
+the branches of the area-normalized eigenvalue cluster are the eigenvalues
+of the matrix
+\begin{equation}\label{eq:shapematrix}
+ M_{ij}=\lambda\left(\int_{\partial A}V\ds\right)\delta_{ij}
+ -|A|\int_{\partial A}V\,\partial_\nu u_i\,\partial_\nu u_j\ds.
+\end{equation}
+This is the multiple-eigenvalue Hadamard formula; see \cite{BL}. By
+\eqref{eq:normalderivs}, the trace of its compression to
+$\operatorname{span}\{u_1,u_2\}$ is zero. Hence the full first-variation matrix
+has a nonnegative eigenvalue, even if the cluster has additional accidental
+multiplicity. If $k$ is the largest index in the cluster, its right derivative
+is the largest eigenvalue of that matrix, and is nonnegative.
+\end{proof}
+
+The proposition does not say that $A$ is a local minimizer for all
+perturbations. It says that a proof cannot always select a negative first
+variation of the relevant ordered eigenvalue. A zero first variation could
+still conceal a higher-order decrease.
+
+\section{Stability: a complete reduction and the missing uniform estimate}\label{sec:stability}
+
+\subsection{Topology on domains}
+Fix a smooth bounded reference domain $U_0$. Nearby domains are images
+$U=\Phi(U_0)$, where $\Phi:\overline{U_0}\to\overline U$ is a smooth
+diffeomorphism close to the identity. A $C^\infty$ neighborhood means an open
+neighborhood for the seminorms of $\Phi-\Id$ on $\overline{U_0}$; a basic such
+neighborhood imposes finitely many derivative bounds. Area and each ordered
+Dirichlet eigenvalue are continuous in this topology, already under $C^1$
+control of $\Phi$ and its inverse. Indeed, the pulled-back Rayleigh quotient is
+\[
+ \frac{\int_{U_0}|D\Phi^{-T}\nabla v|^2|\det D\Phi|\dx}
+ {\int_{U_0}|v|^2|\det D\Phi|\dx},
+\]
+whose coefficients converge uniformly to those for $U_0$.
+
+\begin{hypothesis}[Uniform high-energy deficit]\label{hyp:highenergy}
+There exist a neighborhood $\mathcal V$ of $U_0$ and constants
+$\gamma>0$, $E_*>0$ such that
+\begin{equation}\label{eq:uniformhigh}
+ N_U(E)\le\frac{|U|E}{4\pi}-\gamma\sqrt E
+ \qquad(U\in\mathcal V,\ E\ge E_*).
+\end{equation}
+\end{hypothesis}
+
+\begin{theorem}[Abstract stability implication]\label{thm:abstractstability}
+Suppose $U_0$ satisfies strict \Polya\ and
+Hypothesis~\ref{hyp:highenergy}. Then, after shrinking $\mathcal V$, there
+exists $c>0$ such that
+\begin{equation}\label{eq:stableeigen}
+ |U|\lambda_j(U)\ge4\pi j+c\sqrt{\lambda_j(U)}
+ \qquad(U\in\mathcal V,\ j\ge1).
+\end{equation}
+Equivalently, on this neighborhood,
+\begin{equation}\label{eq:stablecount}
+ N_U(E)\le\frac{|U|E}{4\pi}-\frac c{4\pi}\sqrt E
+ \qquad(E\ge\lambda_1(U)).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $\lambda_j(U)\ge E_*$, \eqref{eq:uniformhigh} gives
+\[
+ |U|\lambda_j(U)-4\pi j\ge4\pi\gamma\sqrt{\lambda_j(U)}.
+\]
+Choose $J$ with $\lambda_{J+1}(U_0)>E_*$. Eigenvalue continuity ensures
+$\lambda_{J+1}(U)>E_*$ near $U_0$. Strictness at the reference domain gives
+\[
+ c_{\rm low}=\frac12\min_{1\le j\le J}
+ \frac{|U_0|\lambda_j(U_0)-4\pi j}{\sqrt{\lambda_j(U_0)}}>0.
+\]
+By continuity, the same normalized gaps are at least $c_{\rm low}$ nearby.
+Taking $c=\min\{4\pi\gamma,c_{\rm low}\}$ proves \eqref{eq:stableeigen}.
+For $n=N_U(E)\ge1$, the function
+\[
+ s\longmapsto\frac{|U|s-4\pi n}{\sqrt s}
+\]
+is strictly increasing. Its value at $s=\lambda_n(U)$ is at least $c$, hence
+so is its value at $s=E$. This proves \eqref{eq:stablecount}.
+\end{proof}
+
+The distinction between a pointwise and a uniform high-energy statement is
+essential. An estimate for each fixed $U$ may have a threshold tending to
+infinity as $U\to U_0$. Eigenvalue continuity alone controls no such sequence
+of indices. Likewise, a multiplicative comparison
+$\lambda_j(U)\ge(1-\eps)\lambda_j(U_0)$ incurs an error of order
+$\eps\lambda_j$, which eventually exceeds a square-root deficit.
+
+\subsection{A stronger sufficient microlocal statement}
+The proposed finite-time approach would establish the following input.
+
+\begin{hypothesis}[Fixed-error two-term estimate at the reference domain]\label{hyp:fixederror}
+For every $\eta>0$, there exist a neighborhood $\mathcal V_\eta$ of $U_0$ and
+$k_\eta>0$ such that
+\begin{equation}\label{eq:fixederror}
+ \left|N_U(k^2)-\frac{|U|}{4\pi}k^2+\frac{P_U}{4\pi}k\right|
+ \le\eta k
+ \qquad(U\in\mathcal V_\eta,\ k\ge k_\eta).
+\end{equation}
+\end{hypothesis}
+This is not a uniform $o(k)$ statement on one fixed neighborhood: the
+neighborhood may shrink with $\eta$. It is nonetheless stronger than the
+individual-domain two-term Weyl laws.
+
+\begin{conditional}[Neighborhoods of circular annuli]\label{thm:conditionalannuli}
+Fix $0<a<b$. If Hypothesis~\ref{hyp:fixederror} holds at $A_{a,b}$, there exist
+an integer $m\ge2$ and constants $\eps,c>0$ such that every pair of real smooth
+$2\pi$-periodic functions $f,g$ with
+\[
+ \|f\|_{C^m}+\|g\|_{C^m}<\eps
+\]
+defines a doubly connected domain
+\[
+ \Omega_{f,g}=\{re^{i\theta}:a+f(\theta)<r<b+g(\theta)\}
+\]
+satisfying \eqref{eq:stableeigen} for every $j$. Here
+$\|f\|_{C^m}=\max_{0\le\ell\le m}\sup_\theta|f^{(\ell)}(\theta)|$,
+and $\eps$ is chosen so that the boundary curves are positive and disjoint.
+\end{conditional}
+\begin{proof}
+Put $P_A=2\pi(a+b)$ and use Hypothesis~\ref{hyp:fixederror} with
+$\eta=P_A/(16\pi)$. Shrink the neighborhood so that $P_U\ge3P_A/4$. Then
+\[
+ N_U(k^2)\le\frac{|U|}{4\pi}k^2-\frac{P_A}{8\pi}k
+\]
+for a uniform large-frequency threshold. Thus
+Hypothesis~\ref{hyp:highenergy} holds. Theorem~\ref{thm:annuli} supplies strict
+\Polya\ at the reference annulus, and Theorem~\ref{thm:abstractstability}
+applies. A basic neighborhood imposes finitely many derivative bounds, giving
+some $m$ and $\eps$ in the stated boundary-graph representation.
+\end{proof}
+
+\subsection{The reference annulus has negligible periodic billiards}
+A billiard trajectory preserves signed angular momentum
+$p=x_1v_2-x_2v_1$, $|v|=1$. In the outer-boundary return map, for $0<p<b$,
+the angular advance is
+\begin{equation}\label{eq:billiardadvance}
+ \Delta(p)=
+ \begin{cases}
+ 2\bigl(\arccos(p/b)-\arccos(p/a)\bigr),&0<p<a,\\
+ 2\arccos(p/b),&a<p<b.
+ \end{cases}
+\end{equation}
+On $(0,a)$ it is strictly increasing, and on $(a,b)$ strictly decreasing:
+\[
+ \Delta'(p)=2\left(\frac1{\sqrt{a^2-p^2}}-
+ \frac1{\sqrt{b^2-p^2}}\right)>0,
+ \qquad
+ \Delta'(p)=-\frac2{\sqrt{b^2-p^2}}<0,
+\]
+respectively. Regular periodic trajectories require
+$\Delta(p)/(2\pi)\in\mathbb Q$. Thus only countably many angular momenta
+occur. The radial and tangent cases also have measure zero. Since the section
+measure is proportional to $d\theta\,dp$, the periodic billiard trajectories
+have Liouville measure zero. Here Liouville measure is the invariant measure
+on the unit-speed phase space, obtained by suspending the boundary-section
+measure along each flight.
+
+Ivrii's nonperiodicity condition therefore holds for the reference annulus,
+and the usual two-term law holds for that annulus \cite{Ivrii}. This
+calculation does not, by itself, prove Hypothesis~\ref{hyp:fixederror} for all
+nearby domains.
+
+\subsection{The finite-time strategy and its exact remaining obligation}
+The intended microlocal argument fixes a time $T$, removes a small
+neighborhood of singular or nearly returning trajectories in the reference
+phase space, and uses the nonreturning compact region for long-time
+Fourier--Tauberian control. For fixed $T$, transversality and a positive
+nonreturn separation on that compact set persist under sufficiently small
+smooth perturbations.
+
+The estimate needed to complete the argument has the schematic form
+\[
+ \frac1k\left|N_U(k^2)-\frac{|U|}{4\pi}k^2+\frac{P_U}{4\pi}k\right|
+ \le C(T^{-1}+\delta)+r_U(k),
+\]
+where $\delta$ measures an excluded microlocal region and $r_U(k)\to0$
+uniformly for the chosen perturbations. The required order of choices is
+$T$, then $\delta$, then the neighborhood, then the frequency threshold.
+The finite-time method and the Fourier--Tauberian framework are described in
+\cite{Ivrii,Sa}; neither reference is cited here as a ready-made theorem with
+all the above parameter-uniform quantifiers.
+
+A complete proof must control the boundary and glancing contribution,
+the dependence on the fixed microlocal cutoffs, and the unsmoothed counting
+function uniformly in the domain. It must retain the exact area coefficient.
+These are analytic estimates, not consequences of compactness of the
+classical good region alone. Until they are supplied, the neighborhood
+statement remains Conditional Theorem~\ref{thm:conditionalannuli}.
+
+Even if that theorem becomes unconditional, local stability does not imply a
+global deformation theorem. Along a large deformation, a finite-index strict
+gap may close at a limiting domain. No argument excluding that event has been
+obtained here.
+
+\section{Further routes and precise targets}\label{sec:routes}
+
+\subsection{A coupled deficit estimate}
+Equation~\eqref{eq:exact-deficit} identifies the natural general target:
+\[
+ \mathcal I(E)\ge\delta_K(E)-\delta_G(E).
+\]
+As written, this is equivalent to the desired non-strict \Polya\ inequality,
+not a new bound. Progress would require estimating the interface index in
+\eqref{eq:full-index} by independent boundary trial spaces, or comparing the
+positive interface-penalty flow with the phase information retained in the
+simply connected proof. This route does not remove the inner Dirichlet
+condition at any stage.
+
+The fixed-energy difference $\delta_G-\delta_K$ may be substantially better
+than the separate constants in \eqref{eq:smallconstants}. For example, if at
+high energy
+\[
+ \delta_G(E)\ge a_G\sqrt E-b_G,\qquad
+ \delta_K(E)\le a_K\sqrt E+b_K,
+ \qquad a_G>a_K,
+\]
+then the deficit comparison is automatic above an explicit threshold, leaving
+only finitely many eigenvalues of $G$ to check. This gives a concrete route
+to larger special holes without pretending that bracketing alone handles all
+holes.
+
+\subsection{Confocal elliptical annuli}
+The conformal map
+\[
+ F(z)=z+q/z,\qquad 0<q<a^2,\qquad a<|z|<b,
+\]
+is injective: $F(z)=F(w)$ implies either $z=w$ or $zw=q$, and the latter is
+impossible in the annulus. Its boundary curves are confocal ellipses with
+semiaxes $r+q/r$ and $r-q/r$. The density in logarithmic coordinates is
+\[
+ \rho(t,\theta)=e^{2t}+q^2e^{-2t}-2q\cos2\theta.
+\]
+Thus the Helmholtz form separates into a Dirichlet radial operator and a
+periodic angular operator:
+\begin{align*}
+ R_E&=-\frac{d^2}{dt^2}-E(e^{2t}+q^2e^{-2t}),\\
+ A_E&=-\frac{d^2}{d\theta^2}+2Eq\cos2\theta.
+\end{align*}
+If their eigenvalues are $r_j(E)$ and $a_\ell(E)$, with multiplicity, then
+\[
+ N_\Omega(E)=\#\{(j,\ell):r_j(E)+a_\ell(E)\le0\}.
+\]
+The area is
+\[
+ |\Omega|=\pi\bigl[b^2-a^2+q^2(a^{-2}-b^{-2})\bigr].
+\]
+These are the radial and angular Mathieu equations associated with elliptical
+ring membranes \cite[\S28.33]{DLMF}. A joint phase estimate preserving the
+common parameter $Eq$ would be a meaningful next test of the logarithmic-radius
+argument. Independent radial and angular bounds may lose the correlation
+needed for the sharp count. No such joint estimate is proved here.
+
+\subsection{Thin curved collars}
+Let $\gamma:\mathbb R/L\mathbb Z\to\mathbb R^2$ be a smooth embedded curve
+parametrized by arclength, and let $\nu$ be a unit normal. For small $h>0$,
+\[
+ \Omega_h=\{\gamma(s)+n\nu(s):|n|<h/2\}
+\]
+is doubly connected and has area exactly $Lh$. The flat cylinder comparison
+has eigenvalues
+\[
+ (2\pi m/L)^2+(\pi n/h)^2,
+ \qquad m\in\mathbb Z,\quad n\ge1.
+\]
+Thin product results are available in \cite{HW}; a curved collar has variable
+metric coefficients and is not a product. A proof for collars would need a
+quantitative flat deficit that absorbs curvature errors, together with a
+uniform overlap between transverse-mode and high-energy regimes. An error
+$ChE$ in the counting estimate is not acceptable at arbitrarily large energy,
+even when $h$ is small.
+
+\subsection{A relative first-order or jet construction}
+The first-order system in Section~\ref{sec:firstorder} retains both boundaries
+and the half-integer shift. The determinant identity
+\eqref{eq:detidentity} shows that a large interface contribution can cancel
+exactly. The desired synthesis would eliminate boundary-localized directions
+by a Schur complement before taking a phase trace or determinant, while
+retaining both the resonance correspondence and a positive area-controlled
+coefficient.
+
+This is not achieved merely by constructing a contractive scattering matrix:
+\eqref{eq:infinite-trace} gives a counterexample to that inference. Nor is it
+achieved by an arbitrary positive-curvature replacement of the unilateral
+shift, as \eqref{eq:bergmanbudget} shows. The two-boundary constraint and the
+normalization must be built into the same identity.
+
+\subsection{What the successful logarithmic proof suggests}
+The scalar proof has three exact components: a positive energy identity on a
+shifted half-plane, an identifiable coefficient at infinity, and a
+multiplicity-preserving comparison between characteristic zeros and the
+physical spectrum. Its matrix extension shows that commutation of different
+potential values is unnecessary. The general-domain problem is to recover
+these three properties without harmonic filling and without discarding the
+angular operator. The identities and counterexamples above delimit that
+problem; they do not constitute a proof for unrestricted doubly connected
+domains.
+
+\appendix
+\section{Proof-status checklist and corrections}\label{app:status}
+
+The shifted moment inequality, its matrix extension, and strict \Polya\ for
+circular annuli have complete proofs in this note. The small-hole theorem is
+complete using the cited strict simply connected theorem and fixed-domain
+spectral asymptotics. The interface, resolvent, and determinant identities use
+the standard smooth-boundary elliptic realizations specified in
+Section~\ref{sec:gluing}. The first-order resonance formulation is a standard
+elliptic boundary problem, and its infinite-trace obstruction is explicit.
+
+The finite-time uniform estimate in Hypothesis~\ref{hyp:fixederror} is not a
+proved lemma of this note. Accordingly, an open neighborhood of strict \Polya\
+domains around every annulus is recorded conditionally, not as an established
+consequence of individual Weyl laws. The earlier unqualified claim of such a
+neighborhood was too strong for the proof then supplied.
+
+The proposed direct relative-holonomy count, a joint Mathieu estimate, a thin
+curved-collar theorem, and a positivity-preserving renormalized phase identity
+are unresolved here. The harmonic-filling counterexample is not a
+counterexample to \Polya. The stationary-annulus calculation rules out only a
+universal strictly decreasing first variation, not all possible global or
+higher-order deformations.
+
+The strict form of Theorem~\ref{thm:moment} is a small strengthening of the
+initial discussion: it includes zero Dirichlet eigenvalues and uses strict
+half-line comparison. This avoids mixing $<$ and $\le$ counting conventions
+when deriving the strict circular-annulus theorem. No numerical calculation
+is needed for any result included above.
+
+\begin{thebibliography}{BCGNSZ}
+
+\bibitem[BCGNSZ]{BCGNSZ}
+T.~Britz, A.~Carey, F.~Gesztesy, R.~Nichols, F.~Sukochev and D.~Zanin,
+\emph{The product formula for regularized Fredholm determinants},
+\href{https://arxiv.org/abs/2007.12834}{arXiv:2007.12834} (2020).
+
+\bibitem[BL]{BL}
+D.~Buoso and P.~D.~Lamberti,
+\emph{Eigenvalues of poly-harmonic operators on variable domains},
+\href{https://arxiv.org/abs/1205.0948}{arXiv:1205.0948} (2012).
+
+\bibitem[CJM]{CJM}
+G.~Cox, C.~K.~R.~T.~Jones and J.~L.~Marzuola,
+\emph{Manifold decompositions and indices of Schr\"odinger operators},
+\href{https://arxiv.org/abs/1506.07431}{arXiv:1506.07431} (2015; revised 2016).
+
+\bibitem[DLMF]{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.5}{\S10.5 (Wronskians and cross-products)},
+\href{https://dlmf.nist.gov/10.7}{\S10.7 (Limiting forms)}, and
+\href{https://dlmf.nist.gov/28.33}{\S28.33 (Physical applications of Mathieu functions)}.
+
+\bibitem[EH]{EH}
+P.~Exner and M.~Holzmann,
+\emph{Dirac operator spectrum in tubes and layers with a zigzag type boundary},
+\href{https://arxiv.org/abs/2112.08109}{arXiv:2112.08109} (2021).
+
+\bibitem[FLPS]{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{\Polya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/abs/2505.21737}{arXiv:2505.21737}.
+
+\bibitem[HW]{HW}
+X.~He and Z.~Wang, \emph{\Polya's conjecture for thin products},
+\href{https://arxiv.org/abs/2402.12093}{arXiv:2402.12093} (2024; revised 2025).
+
+\bibitem[Iv]{Ivrii}
+V.~Ivrii, \emph{100 years of Weyl's law},
+Bull. Math. Sci. \textbf{6} (2016), 379--452.
+\href{https://doi.org/10.1007/s13373-016-0089-y}{doi:10.1007/s13373-016-0089-y};
+\href{https://arxiv.org/abs/1608.03963}{arXiv:1608.03963}.
+
+\bibitem[JL]{JL}
+R.~Jiang and F.~Lin,
+\emph{\Polya's conjecture up to $\epsilon$-loss and quantitative estimates for
+the remainder of Weyl's law},
+\href{https://arxiv.org/abs/2507.04307v2}{arXiv:2507.04307v2} (2026).
+
+\bibitem[K]{Kato}
+T.~Kato, \emph{Perturbation Theory for Linear Operators},
+2nd ed., reprint, Classics in Mathematics, Springer-Verlag, Berlin, 1995.
+
+\bibitem[KSS]{KSS}
+P.-Z.~Kow, M.~Salo and H.~Shahgholian,
+\emph{On positivity sets for Helmholtz solutions},
+Vietnam J. Math. \textbf{51} (2023), 985--994.
+\href{https://doi.org/10.1007/s10013-023-00646-y}{doi:10.1007/s10013-023-00646-y}.
+
+\bibitem[Sa]{Sa}
+Yu.~Safarov, \emph{Fourier Tauberian theorems and applications},
+J. Funct. Anal. \textbf{185} (2001), 111--128.
+\href{https://doi.org/10.1006/jfan.2001.3764}{doi:10.1006/jfan.2001.3764}.
+
+\bibitem[SF]{SF}
+Yu.~G.~Safarov and N.~D.~Filonov,
+\emph{Asymptotic estimates of the difference between the Dirichlet and Neumann
+counting functions}, Funct. Anal. Appl. \textbf{44} (2010), 286--294.
+\href{https://doi.org/10.1007/s10688-010-0039-5}{doi:10.1007/s10688-010-0039-5}.
+
+\bibitem[TW]{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet \Polya\ inequality for simply connected planar domains},
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1} (2026).
+
+\end{thebibliography}
+
+% ==== Part 2: polya_counterexample_search.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{What a counterexample to P\'olya would have to do:\\
+spectral constraints and an AI-assisted search}\addcontentsline{toc}{section}{What a counterexample to P\'olya would have to do:\\
+spectral constraints and an AI-assisted search}
+\begin{abstract}
+The strict P\'olya theorem for simply connected planar domains implies
+stability under sufficiently small perforations. We explain how this
+restricts a search for counterexamples among doubly connected domains.
+An exact identity separates the outer domain's spectral deficit, the
+hole's deficit, and the loss caused by the new Dirichlet interface.
+It suggests searching for holes that remove appreciable area while
+preserving a sufficiently large low-energy subspace, rather than merely
+for geometrically complicated holes. We distinguish these rigorous
+constraints from geometric heuristics, derive variational tools for
+constructing candidates, and describe an AI-assisted search whose final
+output is a finite, independently checkable certificate. No numerical
+search or counterexample is claimed here.
+\end{abstract}
+
+\section{The question and its normalization}\label{p2-sec:question}
+
+Let $U\subset\R^2$ be a nonempty bounded domain. Its Dirichlet Laplacian
+is the self-adjoint operator associated with
+\[
+ q_U[u]=\int_U|\nabla u|^2\,dx,
+ \qquad u\in H_0^1(U),
+\]
+where $H_0^1(U)$ is the closure of $C_c^\infty(U)$ in $H^1(U)$.
+Write its eigenvalues, repeated with multiplicity, as
+\[
+ 0<\lambda_1(U)\le\lambda_2(U)\le\cdots,
+\]
+and define
+\begin{equation}\label{p2-eq:definitions}
+ N_U(E)=\#\{j:\lambda_j(U)\le E\},
+ \qquad
+ \delta_U(E)=\frac{|U|E}{4\pi}-N_U(E),
+ \qquad E>0.
+\end{equation}
+Here $|U|$ denotes area. Dirichlet P\'olya is the assertion
+\begin{equation}\label{p2-eq:polya}
+ |U|\lambda_j(U)\ge4\pi j\quad(j\ge1),
+ \qquad\text{equivalently}\qquad
+ \delta_U(E)\ge0\quad(E>0).
+\end{equation}
+Thus a counterexample requires a \emph{strict} violation
+$|U|\lambda_j(U)<4\pi j$. Equality would not disprove \eqref{p2-eq:polya}.
+
+We consider smooth doubly connected domains
+\begin{equation}\label{p2-eq:geometry}
+ \Omega=G\setminus\overline K,
+ \qquad \overline K\subset G,
+\end{equation}
+where $G$ and $K$ are bounded simply connected domains with $C^\infty$
+boundaries. The sets $G$, $K$, and $\Omega$ all carry Dirichlet conditions
+on their entire boundaries. In particular, $K$ is also considered as a
+domain with its own Dirichlet spectrum.
+
+The dimensionless objective is
+\begin{equation}\label{p2-eq:objective}
+ R_j(\Omega)=\frac{|\Omega|\lambda_j(\Omega)}{4\pi j}.
+\end{equation}
+Since $\lambda_j(s\Omega)=s^{-2}\lambda_j(\Omega)$, it is enough to search
+with $|\Omega|=1$. At a multiple eigenvalue, the largest index in the
+cluster gives the smallest value of $R_j$. Multiplicities must therefore
+be retained, not averaged away.
+
+The mathematical input concerning simply connected domains is
+Tang--Wang's strict theorem \cite[Theorem~1.2]{p2-TW}. Circular annuli are
+already covered by Filonov--Levitin--Polterovich--Sher \cite{p2-FLPS}.
+These are exclusion results and useful numerical controls. The failure
+of a holonomy argument to extend to a hole is not, by itself, evidence
+that \eqref{p2-eq:polya} fails there.
+
+\section{The exact constraint imposed by the hole}\label{p2-sec:deficits}
+
+\begin{proposition}[Deficit identity]\label{p2-prop:deficit}
+For \eqref{p2-eq:geometry}, define
+\[
+ \mathcal J(E)=N_G(E)-N_\Omega(E)-N_K(E).
+\]
+Then $\mathcal J(E)$ is a nonnegative integer and
+\begin{equation}\label{p2-eq:deficitidentity}
+ \boxed{\delta_\Omega(E)
+ =\delta_G(E)-\delta_K(E)+\mathcal J(E).}
+\end{equation}
+Consequently, a counting-function violation at energy $E$ is equivalent to
+\begin{equation}\label{p2-eq:violationcriterion}
+ \boxed{\delta_K(E)>\delta_G(E)+\mathcal J(E).}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Zero extension identifies
+$H_0^1(\Omega)\oplus H_0^1(K)$ with a subspace of $H_0^1(G)$,
+preserving the $L^2$ norm and Dirichlet energy. The min--max principle gives
+\begin{equation}\label{p2-eq:bracketing}
+ N_\Omega(E)+N_K(E)\le N_G(E).
+\end{equation}
+Subtract this identity from
+$|\Omega|=|G|-|K|$ in \eqref{p2-eq:definitions}.
+\end{proof}
+
+The term $\mathcal J(E)$ measures the increase in the counting function
+when the artificial Dirichlet interface $\partial K$ is removed and the
+two pieces are joined to form $G$. It is an energy-dependent counting
+quantity, not a topological invariant and not an individual eigenvalue
+shift.
+
+Equation~\eqref{p2-eq:violationcriterion} describes a competing pair of
+requirements. The hole must have a large deficit: its area contribution
+$|K|E/(4\pi)$ must be large relative to $N_K(E)$. At the same time,
+imposing its boundary must not destroy too many modes of $G$, so that
+$\mathcal J(E)$ remains small. A large hole can fail the second
+requirement; a spectrally unobtrusive tiny hole can fail the first.
+
+A useful inexpensive screen follows already from \eqref{p2-eq:bracketing}:
+\begin{equation}\label{p2-eq:screen}
+ N_G(E)-N_K(E)\le\frac{|\Omega|E}{4\pi}
+ \quad\Longrightarrow\quad
+ N_\Omega(E)\le\frac{|\Omega|E}{4\pi}.
+\end{equation}
+For fixed $G$ and a fixed hole shape and size, this screen is independent
+of the hole's position and orientation, as long as it stays inside $G$.
+Passing it is only a necessary condition: it ignores $\mathcal J(E)$.
+
+\subsection{Why a fixed sufficiently small perforation cannot work}
+
+For a smooth simply connected $G$ and a fixed smooth simply connected
+reference hole $K_0$, set
+\begin{equation}\label{p2-eq:constants}
+ c_G=\inf_{E\ge\lambda_1(G)}\frac{\delta_G(E)}{\sqrt E},
+ \qquad
+ C_{K_0}=\sup_{E>0}\frac{\delta_{K_0}(E)}{\sqrt E}.
+\end{equation}
+Then $0<c_G<\infty$ and $0<C_{K_0}<\infty$.
+The inputs are strict P\'olya for $G$ and the smooth-boundary estimates
+\begin{equation}\label{p2-eq:weyl}
+ \delta_U(E)\ge\frac{|\partial U|}{8\pi}\sqrt E+o(\sqrt E),
+ \qquad
+ \delta_U(E)=O(\sqrt E),
+ \qquad E\to\infty.
+\end{equation}
+The first is a one-sided estimate, not an assertion of the full two-term
+Weyl law. See \cite[Theorem~1.4 and the proof of Theorem~2.1]{p2-SF} and
+\cite[Remark~1.4]{p2-TW}. Strictness controls the finitely many low-energy
+jumps for $c_G$; below $\lambda_1(K_0)$,
+$\delta_{K_0}(E)/\sqrt E=|K_0|\sqrt E/(4\pi)$.
+
+\begin{theorem}[Small-hole exclusion]\label{p2-thm:small}
+Let $K=x+\varepsilon K_0$ satisfy $\overline K\subset G$.
+For $E\ge\lambda_1(G)$,
+\begin{equation}\label{p2-eq:smallbound}
+ \delta_\Omega(E)\ge
+ (c_G-\varepsilon C_{K_0})\sqrt E.
+\end{equation}
+In particular, $\Omega$ satisfies strict P\'olya if
+$\varepsilon C_{K_0}<c_G$, and satisfies non-strict P\'olya if
+$\varepsilon C_{K_0}\le c_G$. A counterexample of this form necessarily
+satisfies
+\begin{equation}\label{p2-eq:necessaryscale}
+ \varepsilon C_{K_0}>c_G.
+\end{equation}
+The conclusion is uniform in the admissible placement $x$.
+\end{theorem}
+
+\begin{proof}
+Scaling gives
+$\delta_K(E)=\delta_{K_0}(\varepsilon^2E)
+\le\varepsilon C_{K_0}\sqrt E$.
+Use \eqref{p2-eq:deficitidentity} and $\mathcal J(E)\ge0$.
+Below $\lambda_1(G)$, domain monotonicity gives $N_\Omega(E)=0$.
+\end{proof}
+
+The qualitative removal consequence is already noted in
+\cite[Remark~1.4]{p2-TW}. The point for a search is its quantification.
+For a fixed pair $(G,K_0)$, repeatedly shrinking and relocating the same
+hole eventually searches an excluded regime. Bringing that hole
+arbitrarily close to the outer boundary does not evade the theorem.
+
+There is, however, \emph{no universal area-fraction threshold in this
+argument}. The constants depend on the shapes. A small-area hole that
+remains long or ramified is not a homothetically shrinking copy of a fixed
+reference shape. Nor does \eqref{p2-eq:necessaryscale} provide a uniform
+threshold when $G$ varies. One must not turn a shape-dependent spectral
+condition into the unsupported claim that every counterexample has a
+large hole in area, diameter, or capacity.
+
+\subsection{Frequency restrictions and their quantifiers}
+
+The Faber--Krahn and Hong--Krahn--Szeg\H{o} inequalities give
+\[
+ |\Omega|\lambda_1(\Omega)\ge\pi j_{0,1}^2>4\pi,
+ \qquad
+ |\Omega|\lambda_2(\Omega)\ge2\pi j_{0,1}^2>8\pi,
+\]
+where $j_{0,1}$ is the first positive zero of the Bessel function $J_0$;
+see \cite{p2-BP}. Thus a genuine counterexample has $j\ge3$.
+
+For every \emph{fixed} smooth $\Omega$, \eqref{p2-eq:weyl} excludes all
+sufficiently high energies. Possible violations on that domain occupy
+only a finite spectral range. This does not supply a computable cutoff
+without a controlled remainder, and it supplies no uniform cutoff for
+a degenerating family. A search may therefore increase the index while
+varying the geometry. It may not use fixed-domain asymptotics to dismiss
+such a joint limit.
+
+\section{Geometry suggested by the constraints}\label{p2-sec:geometry}
+
+The preceding statements are rigorous. The choices in this section are
+\emph{search heuristics}, not necessary geometric properties of a
+counterexample and not evidence that one exists.
+
+\subsection{Remove area where the relevant subspace is inexpensive}
+
+A useful hole would remove enough area to lower
+$|\Omega|\lambda_j(\Omega)$ while imposing a comparatively small spectral
+penalty. This suggests following regions in which an appropriate
+low-energy subspace is weak, rather than following the nodal set of one
+chosen eigenfunction. At least $j$ independent trial directions are
+needed to control $\lambda_j$. A hole that preserves one attractive mode
+but destroys the rest does not solve the counting problem.
+
+For exploratory plots, a basis-independent quantity is
+\[
+ \rho_{\mathcal E}(x)=\sum_{\ell=1}^d|u_\ell(x)|^2,
+\]
+where $u_1,\ldots,u_d$ is an orthonormal basis of a specified spectral
+subspace $\mathcal E$. A small value suggests a possible location, but
+neither this density nor pointwise smallness controls the cost of the
+cutoff needed to impose the new boundary. That cost is quantified in
+Section~\ref{p2-sec:variational}. Capacity and vanishing order, rather than
+area alone, also govern small-set spectral perturbations; see
+\cite{p2-AFHL} for precise results.
+
+\subsection{Three families worth comparing}
+
+\paragraph{Nonconcentric, noncircular holes.}
+Start with a small-dimensional family: an elliptical or mildly lobed
+outer boundary and an independently translated, rotated, and deformed
+inner boundary. Vary both boundaries, rather than optimizing only the
+hole in one fixed container. Circular annuli remain controls, not
+candidate counterexamples. Small noncircular perturbations are not
+excluded solely because the circular base case is known; a uniform
+all-index perturbation theorem would be a separate statement.
+
+\paragraph{One elongated or branched hole.}
+A smooth crescent, bent finger, or connected tree-shaped hole can occupy
+several low-amplitude regions while remaining simply connected. Its
+area and diameter can be varied separately. Thin connections must be
+charged in the variational calculation: small connecting area does not
+mean small Dirichlet cost. The hole must remain disjoint from the outer
+boundary, and its complement must remain connected.
+
+\paragraph{Coupled geometric and spectral degenerations.}
+Investigate narrow gaps, uneven annular widths, and nearly pinched
+configurations while varying the target spectral index. Record the gap
+and width relative to the wavelength $E^{-1/2}$, not only relative to
+the domain diameter. These families test the nonuniformity left open by
+the fixed-shape results. Large curvature, large perimeter, or small gaps
+are not intrinsically favorable: they can raise the eigenvalues and
+make certification harder.
+
+There is also a useful limiting check. A finite disjoint union of
+P\'olya domains satisfies P\'olya, because its counting function is the
+sum of their counting functions. Consequently, in a family whose area
+and first $j$ eigenvalues converge to those of such a union with a
+strict gap at $j$, sufficiently advanced members cannot violate at
+that fixed index. A nearly disconnected appearance alone is not a
+mechanism for a counterexample. Spectral convergence, a moving index,
+and the size of the gap must be distinguished.
+
+\section{Variational tools for designing candidates}\label{p2-sec:variational}
+
+\subsection{An exact cutoff calculation}
+
+Let $\phi_1,\ldots,\phi_j$ be real orthonormal Dirichlet eigenfunctions
+of $G$, with eigenvalues $\mu_1,\ldots,\mu_j$. Choose a real Lipschitz
+function $\chi$ which vanishes in a neighborhood of $\overline K$.
+The functions
+\[
+ v_i=\chi\phi_i\in H_0^1(\Omega)
+\]
+are admissible trial functions. Define their mass and stiffness matrices
+by
+\[
+ \Mmat_{i\ell}=\int_G\chi^2\phi_i\phi_\ell,
+ \qquad
+ \Smat_{i\ell}=\int_G\nabla(\chi\phi_i)\cdot\nabla(\chi\phi_\ell).
+\]
+Integration by parts in the two eigenfunction equations gives the exact
+identity
+\begin{equation}\label{p2-eq:cutoffmatrix}
+ \boxed{\Smat
+ =\frac12(\Lmat\Mmat+\Mmat\Lmat)+\Cmat,}
+ \qquad
+ \Lmat=\operatorname{diag}(\mu_1,\ldots,\mu_j),
+ \qquad
+ \Cmat_{i\ell}=\int_G|\nabla\chi|^2\phi_i\phi_\ell.
+\end{equation}
+Here $\Cmat\ge0$. Provided $\Mmat>0$, the min--max principle yields
+\begin{equation}\label{p2-eq:cutoffritz}
+ \lambda_j(\Omega)
+ \le\lambda_{\max}
+ \bigl(\Mmat^{-1/2}\Smat\Mmat^{-1/2}\bigr).
+\end{equation}
+
+This suggests optimizing the hole and its transition region jointly.
+The matrix $\Cmat$ measures the cost of enforcing the boundary, while
+$\Mmat$ measures the surviving linear independence and mass. A small
+pointwise density is helpful only if these two matrices remain favorable.
+If $\Lmat=\mu I$ on a cluster, the right side of
+\eqref{p2-eq:cutoffritz} reduces to
+$\mu+\lambda_{\max}(\Mmat^{-1/2}\Cmat\Mmat^{-1/2})$.
+For a mixed spectral subspace, one must keep the full matrix in
+\eqref{p2-eq:cutoffmatrix}; $\Lmat$ and $\Mmat$ need not commute.
+An isolated cluster of dimension less than $j$ is not by itself a
+$j$-dimensional certificate.
+
+For a fixed outer domain, this construction cannot circumvent
+Theorem~\ref{p2-thm:small}. A favorable cutoff estimate would have to cross
+the finite deficit of the outer problem, not merely improve a normalized
+eigenvalue infinitesimally.
+
+\subsection{Grow the hole using the correct shape derivative}
+
+Suppose $\lambda$ is a simple Dirichlet eigenvalue of $\Omega$, with a
+real eigenfunction $u$ normalized by $\int_\Omega u^2=1$. Grow $K$ with
+normal velocity $w$ pointing from $K$ into $\Omega$, keeping $G$ fixed.
+Then Hadamard's formula gives
+\begin{equation}\label{p2-eq:shape}
+ \frac{d}{ds}\bigg|_{s=0}|\Omega_s|\lambda(\Omega_s)
+ =\int_{\partial K}w\bigl(|\Omega|\,|\partial_\nu u|^2-\lambda\bigr)\,ds.
+\end{equation}
+Here $\nu$ is the outward normal of $\Omega$; its sign is immaterial in
+the squared derivative. The signs are important: growing the hole
+\emph{decreases} area and \emph{increases} the unnormalized eigenvalue.
+For $w\ge0$, locations with
+$|\Omega|\,|\partial_\nu u|^2<\lambda$ are favorable to first order.
+
+At a multiple eigenvalue, use a real orthonormal basis $u_1,\ldots,u_d$
+of the whole eigenspace. The normalized branch derivatives are the
+eigenvalues of the matrix
+\begin{equation}\label{p2-eq:shapematrix}
+ \mathsf B_{i\ell}(w)
+ =\int_{\partial K}w
+ \bigl(|\Omega|\,\partial_\nu u_i\partial_\nu u_\ell
+             -\lambda\delta_{i\ell}\bigr)\,ds.
+\end{equation}
+For the largest index in the cluster, the relevant right derivative is
+$\lambda_{\max}(\mathsf B(w))$, not the derivative of whichever
+eigenvector a numerical solver returns. These formulas are instances
+of the Hadamard perturbation framework; see \cite{p2-BL}.
+
+A negative first variation is a proposal for the next domain, not a
+counterexample. The objective may stop decreasing above one, and a
+first derivative can vanish at a configuration that still has higher-order
+descent directions. Global exploration and cluster-aware local refinement
+should therefore be used together.
+
+\section{An AI-assisted search with separate mathematical roles}\label{p2-sec:search}
+
+An AI system should propose geometry, manage experiments, and extract
+structure from successful or failed candidates. Numerical linear algebra
+should compute the spectral data, and a separate validation step should
+check every claimed inequality. An explanation generated by the proposing
+system is not a substitute for that check.
+
+\subsection{Parameterization and exploration}
+
+Represent the two boundaries by smooth Fourier curves or splines, and
+normalize the area of the retained domain. Begin with few parameters and
+increase their number only when a reproducible spectral mechanism warrants
+it. Star-shaped radial graphs are convenient initially but exclude many
+elongated or branched candidates; they cannot be treated as an exhaustive
+class.
+
+Every proposal must pass geometric validation: two simple disjoint closed
+curves, correct nesting, positive retained area, and exactly one hole.
+Sampling boundary points is not a proof of these properties. In the final
+stage they must be checked analytically, by interval bounds on the curve
+segments, or by exact polygonal geometry. A conformal parameterization
+would instead require global injectivity; a nonvanishing derivative alone
+would not suffice.
+
+Explore a collection of index windows and minimize
+\[
+ \min_{3\le j\le J} R_j(\Omega).
+\]
+The upper index $J$ is an experimental resource limit, not a theorem about
+where violations must occur. Use circles, concentric annuli, and rectangles
+as controls for eigenvalue ordering, multiplicities, scaling, boundary
+conditions, and area computation.
+
+\subsection{Theoretical screening and spectral diagnostics}
+
+Compute the spectra of $G$, $K$, and $\Omega$ over the candidate energy
+window. Record $\delta_G$, $\delta_K$, and $\mathcal J$ in addition to
+$R_j$. The goal is not simply a low objective but the mechanism in
+\eqref{p2-eq:violationcriterion}: does the hole's deficit exceed the outer
+deficit, and how much of that excess is consumed by the interface?
+
+The quantities $c_G$ and $C_K$ involve unbounded energy ranges. Finite
+sampling does not certify them. Similarly, a floating-point count close
+to an eigenvalue must not be used as a rigorous exclusion. A certified
+version of \eqref{p2-eq:screen} needs an upper bound on $N_G$, a lower bound
+on $N_K$, and a lower bound on $|\Omega|$ at the specified energy.
+For an interval of energies, endpoints and all possible spectral jumps
+must be controlled.
+
+Use \eqref{p2-eq:cutoffmatrix} to generate trial spaces before expensive
+refinement. Use \eqref{p2-eq:shapematrix} near clusters. Save all members of
+an unresolved cluster, and compare different initializations and distinct
+boundary families. The AI should suggest modifications based on these
+matrices and on the computed eigenfunctions, rather than extrapolating
+from a single attractive plot.
+
+\subsection{Refinement and an independent test}
+
+A candidate with $R_j$ near one should be remeshed, recomputed at higher
+order or precision, and tested with a separately assembled variational
+space. Narrow gaps and oscillatory boundaries require geometric as well
+as spectral refinement. Track the error in area and the smallest resolved
+geometric scale alongside the eigenvalue estimate.
+
+Conforming Rayleigh--Ritz eigenvalues are upper bounds for the exact
+Dirichlet eigenvalues of the \emph{same} domain, when the forms are
+assembled exactly. Thus a verified Ritz value below the threshold is
+useful in the correct direction. Conversely, a Ritz value above the
+threshold does not rule out a lower exact eigenvalue. Monotone convergence
+under nested refinement is not an error bar, and an approximate boundary
+changes the domain unless containment or a geometry error bound is proved.
+
+Store an exact or rigorously enclosed boundary description, area bounds,
+the full target cluster, the trial space, mass and stiffness matrices,
+refinement history, and the margins in the final inequalities. Failed
+candidates should also be retained when they explain why a proposed
+mechanism loses its advantage. None of these exploratory computations is
+reported as having been performed in this note.
+
+\section{What would constitute a proof of a counterexample?}\label{p2-sec:certificate}
+
+The final verification can be much simpler than a certified computation
+of the whole spectrum.
+
+\begin{theorem}[Finite variational certificate]\label{p2-thm:certificate}
+Let $\Omega$ be a bounded domain and let $v_1,\ldots,v_j\in H_0^1(\Omega)$
+be real trial functions. Define
+\[
+ \Mmat_{i\ell}=\int_\Omega v_i v_\ell,
+ \qquad
+ \Smat_{i\ell}=\int_\Omega\nabla v_i\cdot\nabla v_\ell.
+\]
+Suppose $A_+\ge|\Omega|$, $q>0$, and
+\begin{equation}\label{p2-eq:certificate}
+ \boxed{\Mmat>0,\qquad q\Mmat-\Smat>0,\qquad A_+q<4\pi j.}
+\end{equation}
+Here matrix inequalities mean positive definiteness. Then
+$|\Omega|\lambda_j(\Omega)<4\pi j$.
+
+Conversely, every strict violation has a certificate of this form with
+$v_i\in C_c^\infty(\Omega)$.
+\end{theorem}
+
+\begin{proof}
+Positive definiteness of $\Mmat$ makes the span $j$-dimensional, and
+$q\Mmat-\Smat>0$ places every nonzero vector in that span strictly below
+$q$ in Rayleigh quotient. Min--max gives
+$\lambda_j(\Omega)<q$, and \eqref{p2-eq:certificate} proves the claim.
+
+Conversely, choose
+$\lambda_j(\Omega)<q<4\pi j/|\Omega|$ and approximate the first $j$
+eigenfunctions in $H_0^1(\Omega)$ by compactly supported smooth functions.
+Their mass and stiffness matrices converge to $I$ and
+$\operatorname{diag}(\lambda_1,\ldots,\lambda_j)$. The two strict matrix
+inequalities persist for sufficiently accurate approximations. Choose
+$A_+\ge|\Omega|$ sufficiently close to $|\Omega|$.
+\end{proof}
+
+This theorem is independent of the simply connected theorem and of all
+search heuristics. It shows that a successful search need not certify
+eigenvalue multiplicities, isolate every lower eigenvalue, or prove
+completeness of a computed spectrum. It needs one sufficiently good
+$j$-dimensional admissible subspace.
+
+For a rational polygonal annulus with a rational triangulation,
+continuous piecewise affine trial functions with rational nodal values
+have rational mass and stiffness matrices. The area is rational as well.
+One may choose rational $q$, verify positive definiteness by exact
+$LDL^{\mathsf T}$ elimination, and check
+$A_+q<4\pi_-j$ for a certified rational lower bound $\pi_-<\pi$.
+For curved domains, interval arithmetic can instead enclose the matrix
+entries and the area. A small numerical residual of a proposed
+eigenfunction is not a replacement for these inequalities.
+
+A polygonal certificate with a strict margin can also produce a smooth
+doubly connected counterexample: choose a smooth doubly connected
+superset with arbitrarily small added area, extend the trial functions
+by zero, and retain \eqref{p2-eq:certificate}. Such a superset can be made
+by slightly enlarging and smoothing the outer boundary and shrinking
+and smoothing the inner hole. The positive distance between the polygonal
+boundary components preserves the topology. Thus polygonal geometry is
+not an obstacle to testing the smooth-domain question.
+
+\section{What a negative search would teach}\label{p2-sec:negative}
+
+Failure to find a violation proves neither P\'olya nor a uniform
+small-hole threshold. It can nevertheless identify a statement worth
+proving. The most direct target suggested by the deficit identity is
+\begin{equation}\label{p2-eq:missinginequality}
+ \mathcal J(E)\ge\delta_K(E)-\delta_G(E).
+\end{equation}
+For a specified pair $(G,K)$ this is exactly P\'olya on $G\setminus\overline K$,
+so merely rewriting it is not progress. Progress would be a separately
+proved lower bound on $\mathcal J(E)$, in geometric or boundary terms,
+that dominates the right side in a genuine new class.
+
+A useful experiment should therefore record why each promising proposal
+fails: insufficient area removed, loss of trial-space rank, a large
+cutoff penalty, an adverse splitting of a cluster, or excessive interface
+loss. Repeated failure by one of these mechanisms could suggest the
+missing coercive estimate. Apparent improvement that vanishes under
+geometric refinement suggests a numerical artifact instead.
+
+The disciplined search question is consequently not ``which complicated
+hole looks most dangerous?'' It is:
+\begin{quote}
+Can one retain $j$ independent Dirichlet trial directions below
+$4\pi j/|\Omega|$ after removing a hole that is not covered by the
+small-perforation exclusion?
+\end{quote}
+A positive answer is a finite variational certificate. A negative answer
+for an entire class requires an analytic bound or a validated exhaustive
+argument, not unsuccessful optimization.
+
+\begin{thebibliography}{AFHL}
+
+\bibitem[AFHL]{p2-AFHL}
+L.~Abatangelo, V.~Felli, L.~Hillairet and C.~L\'ena,
+\emph{Spectral stability under removal of small capacity sets and
+applications to Aharonov--Bohm operators},
+J. Spectr. Theory \textbf{9} (2019), no.~2, 379--427.
+\href{https://doi.org/10.4171/JST/251}{doi:10.4171/JST/251}.
+
+\bibitem[BL]{p2-BL}
+D.~Buoso and P.~D.~Lamberti,
+\emph{Eigenvalues of poly-harmonic operators on variable domains},
+preprint, 2012.
+\href{https://arxiv.org/abs/1205.0948v2}{arXiv:1205.0948v2}.
+
+\bibitem[BP]{p2-BP}
+L.~Brasco and A.~Pratelli,
+\emph{Sharp stability of some spectral inequalities},
+Geom. Funct. Anal. \textbf{22} (2012), 107--135.
+\href{https://doi.org/10.1007/s00039-012-0148-9}
+{doi:10.1007/s00039-012-0148-9}.
+
+\bibitem[FLPS]{p2-FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. Lond. Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\href{https://arxiv.org/abs/2505.21737v2}{arXiv:2505.21737v2}.
+
+\bibitem[SF]{p2-SF}
+Yu.~G.~Safarov and N.~D.~Filonov,
+\emph{Asymptotic estimates of the difference between the Dirichlet and
+Neumann counting functions},
+Funct. Anal. Appl. \textbf{44} (2010), no.~4, 286--294.
+\href{https://doi.org/10.1007/s10688-010-0039-5}
+{doi:10.1007/s10688-010-0039-5}.
+
+\bibitem[TW]{p2-TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar
+domains}, preprint, 2026.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+
+\end{thebibliography}
+
+% ==== Part 3: annuli_logarithmic_radius.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{A shifted eigenvalue-moment bound\protect\\
+and P\'olya's inequality for annuli}\addcontentsline{toc}{section}{A shifted eigenvalue-moment bound\protect\\
+and P\'olya's inequality for annuli}
+\begin{abstract}
+Let $-\kappa_j^2$ be the negative Dirichlet eigenvalues of
+$-d^2/dt^2-V$ on a finite interval. For $V>0$ satisfying $V'\geq4cV$,
+where $c\geq0$, we prove
+$\sum_j(\kappa_j+c)\leq\frac14\int V$.
+The proof constructs a holomorphic characteristic function contractive on
+$\re z>-c$ and bounds its zeros by a finite Blaschke product. For
+$V(t)=Ee^{2t}$, the shift $c=1/2$ accounts for the angular lattice count
+and yields the Dirichlet P\'olya inequality for circular annuli.
+We also prove a finite-dimensional matrix version and identify the
+obstructions to applying the argument after a general conformal change
+of variables.
+\end{abstract}
+
+\section{Main results}
+
+\begin{theorem}[Shifted eigenvalue-moment bound]\label{p3-thm:moment}
+Let $\alpha<\beta$, $c\geq0$, and
+$V\in C^1([\alpha,\beta];\mathbb R)$ satisfy
+\begin{equation}\label{p3-eq:growth}
+ V(t)>0,\qquad V'(t)\geq4cV(t)\qquad(\alpha\leq t\leq\beta).
+\end{equation}
+Write the negative eigenvalues of the Dirichlet operator
+\[
+ H=-\frac{d^2}{dt^2}-V(t)
+ \quad\text{on }L^2(\alpha,\beta)
+\]
+as $-\kappa_1^2,\ldots,-\kappa_M^2$, with
+$\kappa_1\geq\cdots\geq\kappa_M>0$. Then
+\begin{equation}\label{p3-eq:moment}
+ \sum_{j=1}^M(\kappa_j+c)
+ \leq\frac14\int_\alpha^\beta V(t)\,dt.
+\end{equation}
+The sum is zero if $H$ has no negative eigenvalues.
+\end{theorem}
+
+All operators on finite intervals below have Dirichlet conditions at both
+endpoints unless stated otherwise. Eigenvalues are repeated according to
+multiplicity, and inner products are linear in the first argument.
+
+For $0<a<b$ and $E>0$, apply Theorem~\ref{p3-thm:moment} to
+\begin{equation}\label{p3-eq:log-operator}
+ H_E=-\frac{d^2}{dt^2}-Ee^{2t}
+ \quad\text{on }(\log a,\log b).
+\end{equation}
+If its negative eigenvalues are $-\kappa_j(E)^2$, the theorem gives
+\begin{equation}\label{p3-eq:log-moment}
+ \sum_j\left(\kappa_j(E)+\frac12\right)
+ \leq\frac{E(b^2-a^2)}8.
+\end{equation}
+The shift by $1/2$ is exactly what is needed to count angular modes.
+
+\begin{corollary}[P\'olya's inequality for circular annuli]\label{p3-cor:polya}
+Let $A_{a,b}=\{x\in\mathbb R^2:a<|x|<b\}$, where $0<a<b$. Its Dirichlet
+Laplacian eigenvalues satisfy
+\begin{equation}\label{p3-eq:polya}
+ |A_{a,b}|\lambda_j(A_{a,b})\geq4\pi j\qquad(j\geq1).
+\end{equation}
+Equivalently, $\#\{j:\lambda_j(A_{a,b})\leq E\}
+\leq E|A_{a,b}|/(4\pi)$ for every $E>0$.
+\end{corollary}
+
+The annular P\'olya inequality was proved by Filonov, Levitin, Polterovich
+and Sher~\cite{p3-FLPS}. The argument here is independent of their Bessel-phase
+and lattice-point estimates. Its connection with the unitary ODE approach
+of Tang and Wang~\cite{p3-TW} is discussed in Section~\ref{p3-sec:structure};
+no result from that proof is used below.
+
+\section{A half-plane zero bound}
+
+\begin{lemma}\label{p3-lem:zeros}
+Let $c\geq0$ and let $f$ be holomorphic on $\{\re z>-c\}$, with
+$|f(z)|\leq1$. Suppose
+\begin{equation}\label{p3-eq:normalization}
+ \lim_{R\to+\infty}R\bigl(1-f(R)\bigr)=L\in\mathbb R.
+\end{equation}
+For any finite collection of positive real zeros $x_1,\ldots,x_N$ of $f$,
+listed with no more than their holomorphic multiplicities,
+\begin{equation}\label{p3-eq:zero-bound}
+ \sum_{j=1}^N(x_j+c)\leq\frac L2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a positive real zero $x$ the map
+\[
+ b_x(z)=\frac{z-x}{z+x+2c}
+\]
+is a conformal bijection from $\{\re z>-c\}$ onto the unit disk, taking
+$x$ to zero. The Schwarz lemma applied to $f\circ b_x^{-1}$ gives
+$|f(z)|\leq|b_x(z)|$. Thus $f/b_x$, with its removable singularity filled
+in, is again holomorphic and contractive on the half-plane. Iterating this
+argument, including repeated zeros, gives
+\[
+ |f(R)|\leq
+ \prod_{j=1}^N\frac{R-x_j}{R+x_j+2c}
+ \qquad\left(R>\max\{0,x_1,\ldots,x_N\}\right).
+\]
+Consequently,
+\[
+ R\bigl(1-|f(R)|\bigr)\geq
+ R\left(1-\prod_{j=1}^N\frac{R-x_j}{R+x_j+2c}\right).
+\]
+By \eqref{p3-eq:normalization}, the left-hand side tends to $L$; the
+right-hand side tends to $2\sum_j(x_j+c)$. This proves
+\eqref{p3-eq:zero-bound}. Only a finite product is used.
+\end{proof}
+
+\section{Proof of the one-dimensional bound}\label{p3-sec:scalar}
+
+\begin{proof}[Proof of Theorem~\ref{p3-thm:moment}]
+For $z\in\mathbb C$, solve
+\begin{equation}\label{p3-eq:ivp}
+ w_z''+2zw_z'+Vw_z=0,
+ \qquad w_z(\alpha)=1,\qquad w_z'(\alpha)=0,
+\end{equation}
+and set $D(z)=w_z(\beta)$. Parameter dependence for this linear
+initial-value problem shows that $D$ is entire.
+
+\smallskip
+\noindent\emph{Contractivity.}
+The exact identity
+\begin{equation}\label{p3-eq:energy}
+ \frac{d}{dt}\left(|w_z|^2+\frac{|w_z'|^2}{V}\right)
+ =-\left(4\re z+\frac{V'}V\right)\frac{|w_z'|^2}{V}
+\end{equation}
+follows by substituting \eqref{p3-eq:ivp}; the mixed terms cancel.
+For $\re z\geq-c$, the right-hand side is nonpositive by
+\eqref{p3-eq:growth}. The expression on the left has initial value $1$.
+Therefore
+\begin{equation}\label{p3-eq:contraction}
+ |w_z(t)|\leq1
+ \quad(\alpha\leq t\leq\beta,\ \re z\geq-c),
+ \qquad |D(z)|\leq1\quad(\re z\geq-c).
+\end{equation}
+
+\smallskip
+\noindent\emph{Normalization at infinity.}
+For $R>0$, integration of \eqref{p3-eq:ivp} gives the Volterra identity
+\begin{equation}\label{p3-eq:volterra}
+ w_R(t)=1-\frac1{2R}\int_\alpha^t
+ \bigl(1-e^{-2R(t-s)}\bigr)V(s)w_R(s)\,ds.
+\end{equation}
+Using \eqref{p3-eq:contraction}, we obtain
+\[
+ \sup_{\alpha\leq t\leq\beta}|w_R(t)-1|
+ \leq\frac1{2R}\int_\alpha^\beta V(s)\,ds.
+\]
+Hence $w_R\to1$ uniformly. Setting $t=\beta$ in
+\eqref{p3-eq:volterra} and applying dominated convergence yields
+\begin{equation}\label{p3-eq:coefficient}
+ \lim_{R\to+\infty}R\bigl(1-D(R)\bigr)
+ =\frac12\int_\alpha^\beta V(t)\,dt.
+\end{equation}
+
+\smallskip
+\noindent\emph{Spectral comparison.}
+Extend $V$ by zero to the left and define
+\begin{equation}\label{p3-eq:halfline}
+ \widetilde H=-\frac{d^2}{dt^2}-\widetilde V(t)
+ \quad\text{on }L^2(-\infty,\beta),\qquad
+ \widetilde V(t)=
+ \begin{cases}
+  0,&t<\alpha,\\
+  V(t),&\alpha\leq t<\beta,
+ \end{cases}
+\end{equation}
+with a Dirichlet condition at $\beta$. Its form domain is
+$\{u\in H^1(-\infty,\beta):u(\beta)=0\}$. The potential is bounded and
+compactly supported in the closed half-line. The essential spectrum is
+$[0,\infty)$, and Neumann bracketing at $\alpha$ shows that there are only
+finitely many negative eigenvalues. No differential inequality is
+required for $\widetilde V$ at its jump at $\alpha$.
+
+For $\kappa>0$, the square-integrable solution on the free half-line is,
+up to a scalar factor, $e^{\kappa(t-\alpha)}$. Its continuation through
+$\alpha$ is
+\begin{equation}\label{p3-eq:matching}
+ u_\kappa(t)=
+ \begin{cases}
+  e^{\kappa(t-\alpha)},&t\leq\alpha,\\
+  e^{\kappa(t-\alpha)}w_\kappa(t),&\alpha\leq t\leq\beta.
+ \end{cases}
+\end{equation}
+Both Cauchy data match at $\alpha$, and
+$-u_\kappa''-\widetilde V u_\kappa=-\kappa^2u_\kappa$ on
+$(-\infty,\beta)$. Thus
+\begin{equation}\label{p3-eq:zeros-spectrum}
+ D(\kappa)=0
+ \quad\Longleftrightarrow\quad
+ -\kappa^2\text{ is an eigenvalue of }\widetilde H.
+\end{equation}
+In particular, the relaxed left boundary condition on $(\alpha,\beta)$ is
+$u'(\alpha)=\kappa u(\alpha)$, not a Dirichlet or a fixed Neumann condition.
+These half-line eigenvalues are simple, since the square-integrable
+solution on the free half-line is unique up to a scalar factor.
+
+Zero extension embeds $H_0^1(\alpha,\beta)$ into the form domain of
+$\widetilde H$ and preserves both the quadratic form and the $L^2$ norm.
+The min--max principle therefore shows that $\widetilde H$ has at least
+$M$ negative eigenvalues. Writing its first $M$ eigenvalues as
+$-\widetilde\kappa_1^2,\ldots,-\widetilde\kappa_M^2$, in increasing order,
+we have
+\begin{equation}\label{p3-eq:minmax}
+ -\widetilde\kappa_j^2\leq-\kappa_j^2,
+ \qquad\text{hence}\qquad
+ \widetilde\kappa_j\geq\kappa_j\quad(1\leq j\leq M).
+\end{equation}
+Apply Lemma~\ref{p3-lem:zeros} to $D$ and these $M$ positive zeros, using
+\eqref{p3-eq:contraction} and \eqref{p3-eq:coefficient}. It gives
+\[
+ \sum_{j=1}^M(\kappa_j+c)
+ \leq\sum_{j=1}^M(\widetilde\kappa_j+c)
+ \leq\frac14\int_\alpha^\beta V(t)\,dt,
+\]
+as required. If $M=0$, the conclusion is immediate.
+\end{proof}
+
+\section{Counting eigenvalues on an annulus}\label{p3-sec:annulus}
+
+\begin{proof}[Proof of Corollary~\ref{p3-cor:polya}]
+Fix $E>0$ and put $I=(\log a,\log b)$. With
+$v(t,\theta)=u(e^t\cos\theta,e^t\sin\theta)$, we have
+\begin{equation}\label{p3-eq:form-pullback}
+ \int_{A_{a,b}}\bigl(|\nabla u|^2-E|u|^2\bigr)\,dx
+ =\int_I\int_0^{2\pi}
+ \left(|\partial_t v|^2+|\partial_\theta v|^2-Ee^{2t}|v|^2\right)
+ \,d\theta\,dt.
+\end{equation}
+The pullback is an invertible map of the form domains, and therefore
+preserves the negative index. It is not a unitary equivalence between
+the planar Laplacian and an unweighted cylinder operator: the planar
+$L^2$ norm pulls back with weight $e^{2t}$. Only the negative index of
+\eqref{p3-eq:form-pullback} is used.
+
+On the unweighted cylinder this is the form of
+$H_E\otimes I+I\otimes(-\partial_\theta^2)$, with Dirichlet conditions in
+$t$ and periodic conditions in $\theta$. The angular eigenvalues are
+$m^2$, $m\in\mathbb Z$. If $-\kappa_j(E)^2$ are the negative eigenvalues
+of $H_E$, separation of variables consequently gives
+\begin{align}\label{p3-eq:exact-count}
+ N_D^{<}(A_{a,b};E)
+ &:=\#\{\ell:\lambda_\ell(A_{a,b})<E\}\notag\\
+ &=\sum_j\#\{m\in\mathbb Z:m^2<\kappa_j(E)^2\}.
+\end{align}
+Zero eigenvalues of $H_E$ contribute nothing to this strict count.
+For every $\kappa>0$, including integral $\kappa$,
+\[
+ \#\{m\in\mathbb Z:m^2<\kappa^2\}
+ =2\lceil\kappa\rceil-1\leq2\kappa+1.
+\]
+Combining this with \eqref{p3-eq:log-moment} gives
+\begin{equation}\label{p3-eq:strict-count}
+ N_D^{<}(A_{a,b};E)
+ \leq2\sum_j\left(\kappa_j(E)+\frac12\right)
+ \leq\frac{E(b^2-a^2)}4
+ =\frac{E|A_{a,b}|}{4\pi}.
+\end{equation}
+For $E>\lambda_j(A_{a,b})$, the left-hand side is at least $j$.
+Letting $E\downarrow\lambda_j(A_{a,b})$ proves \eqref{p3-eq:polya}, including
+all eigenvalue multiplicities. The stated non-strict counting inequality
+is then immediate.
+\end{proof}
+
+\section{Matrix potentials}\label{p3-sec:matrix}
+
+The contraction argument does not require that potentials at different
+points commute. The following finite-dimensional extension makes this
+explicit.
+
+\begin{theorem}\label{p3-thm:matrix}
+Let $\alpha<\beta$, $d\geq1$, $c\geq0$, and
+$V\in C^1([\alpha,\beta];\mathbb C^{d\times d})$ be Hermitian positive
+definite, with $V'(t)\geq4cV(t)$ in the sense of Hermitian forms.
+If $-\kappa_j^2$, $\kappa_j>0$, are the negative Dirichlet eigenvalues of
+$-d^2/dt^2-V(t)$ on $L^2((\alpha,\beta);\mathbb C^d)$, counted with
+multiplicity, then
+\begin{equation}\label{p3-eq:matrix-bound}
+ \sum_j(\kappa_j+c)
+ \leq\frac14\int_\alpha^\beta\Tr V(t)\,dt.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let the matrix $Y_z(t)$ solve
+\[
+ Y_z''+2zY_z'+VY_z=0,
+ \qquad Y_z(\alpha)=I_d,\qquad Y_z'(\alpha)=0,
+\]
+and put $D(z)=\det Y_z(\beta)$. For $y(t)=Y_z(t)v$, differentiation gives
+\begin{equation}\label{p3-eq:matrix-energy}
+ \frac{d}{dt}\left(\|y\|^2+\langle V^{-1}y',y'\rangle\right)
+ =\left\langle
+ \left((V^{-1})'-4\re z\,V^{-1}\right)y',y'
+ \right\rangle.
+\end{equation}
+Since $(V^{-1})'=-V^{-1}V'V^{-1}\leq-4cV^{-1}$, the expression
+differentiated in \eqref{p3-eq:matrix-energy} is nonincreasing for
+$\re z\geq-c$, with initial value $\|v\|^2$.
+It follows that $\|Y_z(t)\|\leq1$ and hence $|D(z)|\leq1$.
+
+Keeping the product in the order $V(s)Y_R(s)$, the matrix Volterra
+identity reads
+\[
+ Y_R(t)=I_d-\frac1{2R}\int_\alpha^t
+ \bigl(1-e^{-2R(t-s)}\bigr)V(s)Y_R(s)\,ds.
+\]
+The contraction bound implies uniform convergence $Y_R\to I_d$, and then
+\[
+ \lim_{R\to+\infty}R\bigl(I_d-Y_R(\beta)\bigr)
+ =\frac12\int_\alpha^\beta V(t)\,dt
+\]
+in matrix norm. Differentiability of the determinant at $I_d$ yields
+\begin{equation}\label{p3-eq:matrix-coefficient}
+ \lim_{R\to+\infty}R\bigl(1-D(R)\bigr)
+ =\frac12\int_\alpha^\beta\Tr V(t)\,dt.
+\end{equation}
+
+Extend $V$ by zero to $(-\infty,\alpha)$, and use the half-line
+Dirichlet operator as in \eqref{p3-eq:halfline}. Its eigenspace at
+$-\kappa^2$, $\kappa>0$, is naturally isomorphic to
+$\ker Y_\kappa(\beta)$: the eigenfunctions have the form
+$e^{\kappa(t-\alpha)}v$ on the free half-line and
+$e^{\kappa(t-\alpha)}Y_\kappa(t)v$ on the interval.
+
+If $\dim\ker Y_\kappa(\beta)=m$, choose a constant unitary matrix $U$
+whose first $m$ columns span this kernel. The first $m$ columns of
+$Y_z(\beta)U$ vanish at $z=\kappa$ and are therefore divisible by
+$z-\kappa$. Consequently $D$ has a zero of order at least $m$ there.
+This verifies the multiplicity required by Lemma~\ref{p3-lem:zeros}.
+Zero extension and the min--max principle give the same spectral
+comparison as \eqref{p3-eq:minmax}, now with multiplicities. Apply the lemma
+to the corresponding zeros of $D$, using
+\eqref{p3-eq:matrix-coefficient}, to obtain \eqref{p3-eq:matrix-bound}.
+\end{proof}
+
+\section{Structure of the proof and the conformal obstruction}\label{p3-sec:structure}
+
+\subsection*{The shifted half-plane comes from a unitary ODE}
+For $V(t)=Ee^{2t}$, put $p_z=w_z'/\sqrt V$. Then \eqref{p3-eq:ivp} becomes
+\begin{equation}\label{p3-eq:first-order}
+ \frac{d}{dt}\begin{pmatrix}w_z\\p_z\end{pmatrix}
+ =\begin{pmatrix}
+  0&\sqrt E\,e^t\\
+  -\sqrt E\,e^t&-2z-1
+ \end{pmatrix}
+ \begin{pmatrix}w_z\\p_z\end{pmatrix},
+ \qquad
+ \begin{pmatrix}w_z(\alpha)\\p_z(\alpha)\end{pmatrix}
+ =\begin{pmatrix}1\\0\end{pmatrix}.
+\end{equation}
+On the line $\re z=-1/2$, the matrix is skew-adjoint, so its fundamental
+solution is unitary. To the right of that line it is dissipative. Thus
+$D(z)=w_z(\beta)$ is an entry of a unitary evolution on the boundary line
+and of a contraction in the half-plane. The half-unit in
+\eqref{p3-eq:log-moment} is the distance from the imaginary axis to this
+boundary line; it is not an estimate added at the counting stage.
+
+For this potential, \eqref{p3-eq:coefficient} becomes
+\[
+ \lim_{R\to+\infty}R\bigl(1-D(R)\bigr)
+ =\frac{E(b^2-a^2)}4
+ =\frac{E|A_{a,b}|}{4\pi}.
+\]
+The zero bound charges $2\widetilde\kappa+1$ for a positive zero
+$\widetilde\kappa$ of $D$. Spectral comparison provides
+$\widetilde\kappa\geq\kappa$, while the number of corresponding angular
+modes is at most $2\kappa+1$. This explains the match between the
+holomorphic estimate and the sharp area coefficient.
+
+The unitary ODE and exact area identity in the holonomy approach
+of~\cite{p3-TW} have analogous roles. Here eigenphase crossings are replaced
+by zeros of a contractive holomorphic function, and the area is recovered
+from its normalization at infinity. The matrix theorem shows that this
+mechanism survives finite-dimensional noncommutativity.
+
+\subsection*{What fails after a general conformal change}
+The obstruction already occurs for a map $F$ holomorphic and injective
+on a neighborhood of $\overline{A_{a,b}}$. Pulling the Helmholtz form on
+$F(A_{a,b})$ back to the logarithmic cylinder gives
+\[
+ \int_I\int_0^{2\pi}
+ \left(|\partial_t v|^2+|\partial_\theta v|^2
+       -E\rho(t,\theta)|v|^2\right)\,d\theta\,dt,
+ \qquad
+ \rho(t,\theta)=|e^{t+i\theta}F'(e^{t+i\theta})|^2.
+\]
+Writing $\zeta=e^{t+i\theta}$, we have
+\begin{equation}\label{p3-eq:conformal-growth}
+ \partial_t\log\rho
+ =2+2\re\left(\frac{\zeta F''(\zeta)}{F'(\zeta)}\right).
+\end{equation}
+There is no general pointwise lower bound by $2$. For example,
+$F(\zeta)=\zeta+\varepsilon\zeta^2$, with $0<2\varepsilon b<1$,
+is injective near $\overline{A_{a,b}}$, but the second term in
+\eqref{p3-eq:conformal-growth} is negative when $\zeta$ is negative real.
+
+Moreover, treating the angular variable as the fiber would give the
+operator-valued potential
+\[
+ V_E(t)=E M_{\rho(t,\cdot)}-(-\partial_\theta^2),
+\]
+where $M_\rho$ denotes multiplication by $\rho$. This potential is not
+positive, so the positive expression involving $V^{-1}$ in
+\eqref{p3-eq:matrix-energy} is unavailable. The determinant argument is also
+finite-dimensional: dropping the transverse operator and truncating
+$E M_\rho$ gives a trace that grows with the number of angular modes.
+Theorem~\ref{p3-thm:matrix} therefore does not supply a general-domain
+estimate by a formal passage to infinitely many modes.
+
+A replacement for the positive energy identity that incorporates the
+transverse operator is still needed in the general case.
+
+\begin{thebibliography}{FLPS}
+\bibitem[FLPS]{p3-FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+
+\bibitem[TW]{p3-TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+preprint, 2026.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+\end{thebibliography}
+
+% ==== Part 4: polya_directional_stretching.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Strict Dirichlet P\'olya inequalities\newline after directional stretching}\addcontentsline{toc}{section}{Strict Dirichlet P\'olya inequalities\newline after directional stretching}
+\begin{abstract}
+Every bounded Lipschitz planar open set with finitely many horizontal and
+vertical boundary segments satisfies the strict Dirichlet P\'olya inequality
+after a sufficiently large stretch in the horizontal direction. The stretch
+is explicitly bounded in terms of a vertical rectangular decomposition and
+works simultaneously for every eigenvalue. There is no restriction on the
+number or arrangement of holes. The proof is elementary: a lattice-point
+estimate retains a negative square-root remainder on mixed rectangles,
+which compensates for Neumann decoupling at the interfaces. We also give a
+sharper finite criterion and consequences for zero-area removals and
+countably many further holes. The argument does not establish an eventual
+stretching theorem for every bounded planar domain.
+\end{abstract}
+
+\section{The stretching theorem}
+
+For a nonempty bounded open set $G\subset\mathbb R^2$, let $\lambda_j(G)$
+be the eigenvalues of the Dirichlet Laplacian defined by its form on
+$H^1_0(G)$, repeated with multiplicity. We use the closed counting convention
+\begin{equation}\label{p4-count-convention}
+ N_G(E)=\#\{j:\lambda_j(G)\leq E\},\qquad
+ d_G(E)=\frac{|G|E}{4\pi}-N_G(E),\qquad E>0.
+\end{equation}
+Thus $d_G(E)>0$ for every $E>0$ is equivalent to
+$|G|\lambda_j(G)>4\pi j$ for every $j\geq1$.
+
+Let $\Omega$ be a nonempty bounded Lipschitz open set whose boundary is a
+finite union of horizontal and vertical segments. We refer to this class
+as finite orthogonal polygons, allowing holes and disconnected sets.
+Draw vertical lines through all boundary vertices. Between consecutive
+lines, each component of a vertical section of $\Omega$ is a fixed interval.
+This decomposes $\Omega$, up to the interfaces, into finitely many rectangles
+\[
+ R_i=(a_i,a_i+\ell_i)\times(b_i,b_i+h_i),\qquad 1\leq i\leq M,
+\]
+with $\ell_i,h_i>0$. The interiors are disjoint, and both horizontal sides
+of each rectangle lie on the physical boundary $\partial\Omega$. Vertical
+sides may lie on the physical boundary or on interfaces.
+
+\begin{theorem}[Directional stretching]\label{p4-main}
+For the decomposition above, put
+\begin{equation}\label{p4-simple-threshold}
+ \tau_0=4\max_{1\leq i\leq M}\frac{h_i}{\ell_i}.
+\end{equation}
+For every $\tau\geq\tau_0$, the domain
+\[
+ \Omega_\tau=\{(\tau x,y):(x,y)\in\Omega\}
+\]
+satisfies
+\begin{equation}\label{p4-main-inequality}
+ |\Omega_\tau|\lambda_j(\Omega_\tau)>4\pi j
+ \qquad\text{for every }j\geq1.
+\end{equation}
+The same threshold applies to all eigenvalues. Neither connectedness nor
+simple connectedness is required.
+\end{theorem}
+
+The geometric hypothesis is essential to the proof below: the long sides
+of the decoupled rectangles retain their Dirichlet conditions. There is no
+upper bound on the finite number of holes, and no assumption that their
+areas are small. The constant in \eqref{p4-simple-threshold} is sufficient,
+not claimed optimal. A sharper threshold and a square-root remainder are
+given in Section~\ref{p4-sec-quantitative}.
+
+\section{The mixed-rectangle estimate}
+
+\begin{lemma}\label{p4-lattice}
+For every $R\geq1$,
+\begin{equation}\label{p4-lattice-bound}
+ \sum_{n=1}^{\lfloor R\rfloor}\sqrt{R^2-n^2}
+ <\frac{\pi R^2}{4}-\frac R4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $m=\lfloor R\rfloor$, $t=R-m$, and
+$f(x)=\sqrt{R^2-x^2}$. Concavity on the unit intervals and on $[m,R]$
+gives
+\[
+ \int_0^R f(x)\,dx-\sum_{n=1}^m f(n)
+ \geq\frac{R-f(m)}2+\frac{t f(m)}2
+ =\frac{R-(1-t)f(m)}2.
+\]
+Since $m\geq1$,
+\[
+ \frac{(1-t)f(m)}R
+ \leq\frac{(1-t)\sqrt{t(2+t)}}{1+t}<\frac12.
+\]
+For the last strict inequality, square both sides and use
+\[
+ (1+t)^2-4(1-t)^2t(2+t)
+ =(1-3t)^2+4t^2(1-t^2)>0\qquad(0\leq t<1).
+\]
+The deficit is therefore strictly greater than $R/4$, while
+$\int_0^R f(x)\,dx=\pi R^2/4$.
+\end{proof}
+
+\begin{lemma}[A mixed rectangle]\label{p4-mixed}
+Let $N_{\ell,h}^{DN}(E)$ count the eigenvalues, including equality, of a
+rectangle of horizontal width $\ell$ and vertical height $h$, with
+Dirichlet conditions on its horizontal sides and Neumann conditions on
+its vertical sides. Then
+\begin{equation}\label{p4-mixed-gap}
+ N_{\ell,h}^{DN}(E)=0\qquad(0<E<\pi^2/h^2),
+\end{equation}
+and
+\begin{equation}\label{p4-mixed-count}
+ N_{\ell,h}^{DN}(E)
+ <\frac{\ell h E}{4\pi}
+       -\frac{\ell-4h}{4\pi}\sqrt E
+ \qquad(E\geq\pi^2/h^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Separation of variables gives the eigenvalues
+\[
+ \left(\frac{\pi p}{\ell}\right)^2+
+ \left(\frac{\pi n}{h}\right)^2,
+ \qquad p\geq0,\quad n\geq1.
+\]
+The spectral gap is immediate. For $R=h\sqrt E/\pi\geq1$, counting $p$
+first gives
+\begin{align*}
+ N_{\ell,h}^{DN}(E)
+ &=\sum_{n=1}^{\lfloor R\rfloor}
+   \left(\left\lfloor\frac{\ell}{h}\sqrt{R^2-n^2}\right\rfloor+1\right)\\
+ &\leq\frac{\ell}{h}\sum_{n=1}^{\lfloor R\rfloor}\sqrt{R^2-n^2}
+       +\lfloor R\rfloor\\
+ &<\frac{\ell}{h}\left(\frac{\pi R^2}{4}-\frac R4\right)+R.
+\end{align*}
+Substitution of $R$ proves \eqref{p4-mixed-count}. In particular, the count
+includes the zero longitudinal mode when $R$ is an integer; no eigenvalue
+at a transverse threshold has been omitted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p4-main}]
+Impose Neumann conditions on every vertical interface, and also replace
+any physical Dirichlet conditions on vertical sides by Neumann conditions.
+Every horizontal side retains its physical Dirichlet condition. Restriction
+to the rectangles is an isometry in $L^2$ and preserves the energy, while
+the decoupled form domain is larger. Thus min--max gives
+\begin{equation}\label{p4-bracketing}
+ N_{\Omega_\tau}(E)\leq\sum_{i=1}^M N_{\tau\ell_i,h_i}^{DN}(E).
+\end{equation}
+The hypothesis says $\tau\ell_i\geq4h_i$ for every $i$. Each active
+rectangle, meaning one with $E\geq\pi^2/h_i^2$, therefore satisfies
+\[
+ N_{\tau\ell_i,h_i}^{DN}(E)<\frac{\tau\ell_i h_i E}{4\pi}.
+\]
+Each inactive rectangle has count zero and a strictly positive area term.
+Summing proves $N_{\Omega_\tau}(E)<|\Omega_\tau|E/(4\pi)$ for every
+$E>0$. At $E=\lambda_j(\Omega_\tau)$, use
+$j\leq N_{\Omega_\tau}(E)$ to obtain \eqref{p4-main-inequality}.
+\end{proof}
+
+\section{A sharper threshold and a remainder}\label{p4-sec-quantitative}
+
+Keep the same decomposition, and set
+\begin{equation}\label{p4-eta-definition}
+ \eta_\tau=
+ \min_{h\in\{h_1,\ldots,h_M\}}
+ \left\{
+ \sum_{h_i\geq h}(\tau\ell_i-4h_i)
+ +\frac{\pi\tau}{h}\sum_{h_i<h}\ell_i h_i
+ \right\},\qquad
+ E_0=\frac{\pi^2}{(\max_i h_i)^2}.
+\end{equation}
+
+\begin{proposition}[Quantitative counting bound]\label{p4-quantitative}
+For every $\tau>0$,
+\begin{equation}\label{p4-quant-count}
+ \begin{aligned}
+ N_{\Omega_\tau}(E)&=0 &&(0<E<E_0),\\
+ N_{\Omega_\tau}(E)&<\frac{|\Omega_\tau|E}{4\pi}
+                   -\frac{\eta_\tau}{4\pi}\sqrt E &&(E\geq E_0).
+ \end{aligned}
+\end{equation}
+Consequently,
+\begin{equation}\label{p4-quant-eigen}
+ |\Omega_\tau|\lambda_j(\Omega_\tau)
+ >4\pi j+\eta_\tau\sqrt{\lambda_j(\Omega_\tau)}
+ \qquad(j\geq1).
+\end{equation}
+In particular, $\eta_\tau\geq0$ suffices for strict P\'olya.
+\end{proposition}
+\begin{proof}
+All decoupled counts vanish below $E_0$. For $E\geq E_0$, the active
+set $I(E)=\{i:h_i\sqrt E\geq\pi\}$ is nonempty. Use
+\eqref{p4-mixed-count} on active rectangles, retaining the full area term
+of every inactive rectangle. Equation~\eqref{p4-bracketing} yields
+\begin{equation}\label{p4-active-bound}
+ d_{\Omega_\tau}(E)>
+ \frac{\sqrt E}{4\pi}
+ \left\{
+ \sum_{i\in I(E)}(\tau\ell_i-4h_i)
+ +\tau\sqrt E\sum_{i\notin I(E)}\ell_i h_i
+ \right\}.
+\end{equation}
+Let $h$ be the smallest height among the active rectangles. Then
+$I(E)=\{i:h_i\geq h\}$ and $\sqrt E\geq\pi/h$. The quantity in braces
+is at least the corresponding term in \eqref{p4-eta-definition}, and hence
+at least $\eta_\tau$. This proves \eqref{p4-quant-count}. Domain bracketing
+gives $\lambda_j(\Omega_\tau)\geq E_0$; evaluating the count at this
+eigenvalue proves \eqref{p4-quant-eigen}.
+\end{proof}
+
+\begin{corollary}[An improved sufficient stretch]\label{p4-sharp-threshold}
+Define
+\begin{equation}\label{p4-tau-star}
+ \tau_*=
+ 4\max_{h\in\{h_1,\ldots,h_M\}}
+ \frac{\displaystyle\sum_{h_i\geq h}h_i}
+ {\displaystyle\sum_{h_i\geq h}\ell_i
+       +\frac\pi h\sum_{h_i<h}\ell_i h_i}.
+\end{equation}
+Then $0<\tau_*\leq\tau_0$. Strict P\'olya holds for every
+$\tau\geq\tau_*$, including equality. For $\tau>\tau_*$, the coefficient
+$\eta_\tau$ in \eqref{p4-quant-eigen} is strictly positive.
+\end{corollary}
+\begin{proof}
+Every expression in the minimum defining $\eta_\tau$ is affine in $\tau$
+with positive slope. Thus $\eta_\tau\geq0$ is equivalent to
+$\tau\geq\tau_*$, and $\eta_\tau>0$ when $\tau>\tau_*$. At
+$\tau=\tau_0$, each $\tau\ell_i-4h_i$ is nonnegative, so
+$\eta_{\tau_0}\geq0$. Proposition~\ref{p4-quantitative} completes the proof.
+\end{proof}
+
+Keeping inactive rectangles is the only refinement over the proof of
+Theorem~\ref{p4-main}. It can compensate for active rectangles whose aspect
+ratios are less than four. The threshold depends on the chosen partition;
+no optimality is asserted.
+
+\section{Consequences without finite-connectivity assumptions}
+
+\begin{corollary}[Zero-area removals]\label{p4-zero-area}
+Let $\Omega$ satisfy Theorem~\ref{p4-main}, and let $Z\subset\Omega$ be
+relatively closed, with $|Z|=0$ and $\Omega\setminus Z\ne\varnothing$.
+For every $\tau\geq\tau_*$, the stretched set
+$(\Omega\setminus Z)_\tau$ satisfies strict Dirichlet P\'olya.
+\end{corollary}
+\begin{proof}
+The stretched removed set still has area zero. Domain monotonicity gives
+\[
+ \lambda_j((\Omega\setminus Z)_\tau)\geq\lambda_j(\Omega_\tau),
+ \qquad |(\Omega\setminus Z)_\tau|=|\Omega_\tau|.
+\]
+Apply Corollary~\ref{p4-sharp-threshold}.
+\end{proof}
+
+No capacity-zero assumption is required. In particular, this corollary
+allows infinitely many holes or components, provided the removed set is
+relatively closed and has zero area.
+
+\begin{corollary}[Countably many further square holes]\label{p4-square-holes}
+Fix $\tau>\tau_*$, write $G=\Omega_\tau$, and let $Q_l\subset G$ be a
+finite or countable pairwise disjoint family of open squares, with side
+lengths $a_l>0$. Suppose $Z\subset G$ is relatively closed and
+\[
+ \bigcup_l Q_l\subset Z,\qquad
+ |Z|=\sum_l a_l^2,\qquad G\setminus Z\ne\varnothing.
+\]
+If
+\begin{equation}\label{p4-square-budget}
+ \sum_l a_l\leq\frac{\eta_\tau}{2\sqrt2\,\pi},
+\end{equation}
+then, for every $j\geq1$,
+\begin{equation}\label{p4-square-remainder}
+ |G\setminus Z|\lambda_j(G\setminus Z)
+ >4\pi j+
+ \left(\eta_\tau-2\sqrt2\,\pi\sum_l a_l\right)
+ \sqrt{\lambda_j(G\setminus Z)}.
+\end{equation}
+In particular, strict P\'olya holds even at equality in
+\eqref{p4-square-budget}. No regularity or connectedness of $G\setminus Z$
+is assumed.
+\end{corollary}
+\begin{proof}
+For a Dirichlet square $Q_a$, put $R=a\sqrt E/\pi$. The unit squares
+with positive integer upper-right corners in the quarter disk of radius
+$R$ cover its open quarter disk of radius $(R-\sqrt2)_+$. Hence
+\[
+ N_{Q_a}(E)\geq\frac\pi4(R-\sqrt2)_+^2
+ \geq\frac{a^2E}{4\pi}-\frac a{\sqrt2}\sqrt E,
+ \qquad d_{Q_a}(E)\leq\frac a{\sqrt2}\sqrt E.
+\]
+Zero extension of independent spectral subspaces gives, by min--max,
+\[
+ N_{G\setminus Z}(E)+\sum_l N_{Q_l}(E)\leq N_G(E).
+\]
+For an infinite family, first apply this to finite subfamilies. The
+counting sum is bounded by $N_G(E)$, and the area sum converges. Thus,
+using the area hypothesis and \eqref{p4-quant-count},
+\[
+ d_{G\setminus Z}(E)
+ \geq d_G(E)-\sum_l d_{Q_l}(E)
+ >\left(\frac{\eta_\tau}{4\pi}-\frac1{\sqrt2}\sum_l a_l\right)\sqrt E
+ \qquad(E\geq E_0).
+\]
+Below $E_0$ there is no spectrum by domain monotonicity. Evaluation at
+the eigenvalues proves \eqref{p4-square-remainder}.
+\end{proof}
+
+The area hypothesis excludes an extra positive-area accumulation set not
+accounted for by the squares. These corollaries cover some infinitely
+connected domains, but not arbitrary prescribed infinite perforations.
+Corollary~\ref{p4-square-holes} is applied to the already-stretched set $G$;
+it is not an eventual stretching theorem for every perforated starting set.
+
+\section{The scope of the theorem and the limiting issue}
+
+The assertion proved here is
+\[
+ \text{for each finite orthogonal polygon }\Omega,\quad
+ \exists\,\tau_*<\infty\quad
+ \forall\,\tau\geq\tau_*\quad\forall\,j\geq1:
+ \quad |\Omega_\tau|\lambda_j(\Omega_\tau)>4\pi j.
+\]
+There is no bound on its finite topological complexity. This must not be
+replaced by the assertion that every bounded planar open set satisfies
+P\'olya after some finite stretch.
+
+\begin{proposition}[The uniformity needed for exhaustion]\label{p4-exhaustion}
+Let $\Omega_n$ be an increasing sequence of nonempty bounded Lipschitz
+orthogonal polygons whose union is a bounded open set $\Omega$. Suppose
+their decompositions can be chosen so that the thresholds in
+\eqref{p4-tau-star} satisfy
+\[
+ \sup_n\tau_*(\Omega_n)\leq T<\infty.
+\]
+Then, for every fixed $\tau\geq T$,
+\[
+ |\Omega_\tau|\lambda_j(\Omega_\tau)\geq4\pi j\qquad(j\geq1).
+\]
+\end{proposition}
+\begin{proof}
+Fix $\tau\geq T$. All the stretched approximants satisfy strict P\'olya.
+They form an increasing exhaustion of $\Omega_\tau$, so min--max and
+$C_c^\infty$-density give
+\[
+ \lambda_j((\Omega_n)_\tau)\downarrow\lambda_j(\Omega_\tau),
+ \qquad |(\Omega_n)_\tau|\uparrow|\Omega_\tau|.
+\]
+Passing to the limit proves the non-strict inequality. Strictness does
+not follow from this limiting argument.
+\end{proof}
+
+No uniform bound on these thresholds has been proved for an arbitrary
+domain. An exhaustion may introduce increasingly narrow slabs. Even
+subdividing the unit square into $n$ equal vertical strips changes the
+computed threshold from $4$ to $4n$. Thus arbitrary refinement does not
+preserve a uniform certificate. This does not disprove an eventual
+stretching theorem for more general domains; it identifies the additional
+uniform estimate that the present approximation argument would require.
+
+The stretching direction is aligned with one of the two boundary directions.
+A rigid rotation gives the corresponding statement for polygons with edges
+parallel to any fixed pair of perpendicular axes. Isotropic scaling also
+shows that the area-preserving deformation
+\[
+ \widetilde\Omega_\tau
+ =\{(\sqrt\tau\,x,y/\sqrt\tau):(x,y)\in\Omega\}
+ =\tau^{-1/2}\Omega_\tau
+\]
+has the same area-normalized eigenvalues as $\Omega_\tau$. Finally, the
+conclusion at large $\tau$ cannot be propagated back to $\tau=1$ by domain
+monotonicity: the pulled-back energy of this area-preserving deformation is
+\[
+ \tau^{-1}\int_\Omega|\partial_xu|^2
+ +\tau\int_\Omega|\partial_yu|^2,
+\]
+and these forms are not ordered in $\tau$.
+
+\medskip
+\noindent\emph{Provenance.}
+This note isolates the directional argument from Section~10 of
+\emph{P\'olya's inequality beyond simple connectivity: proved extensions,
+exact reductions, and obstructions}, together with its elementary lattice
+estimate and removal corollaries. All ingredients needed for the statements
+above are proved here. The argument uses neither the simply connected
+holonomy theorem nor a high-energy Weyl asymptotic.
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\hypertarget{supplied-hole-continuations-incorporation-and-source-accounting}{%
+\section{Supplied hole continuations: incorporation and source accounting}\label{supplied-hole-continuations-incorporation-and-source-accounting}}
+
+Incorporated \textbf{14 October 2026} from \texttt{simply-connected-proof/ideas/}. The directory date records this incorporation; the expanded doubly connected source is internally dated 13 October. The other sources have no printed date.
+
+\textbf{These complete arguments are retained as supplied material, without a new independent mathematical audit.} They claim a logarithmic-radius proof of a shifted eigenvalue-moment estimate and restricted annular/geometric consequences, supply further obstructions and exact identities, and propose a counterexample search. They establish no recorded improvement of the unrestricted coefficient and contain no executed numerical search. Planar Dirichlet Pólya for arbitrary bounded open sets remains open in this project.
+
+\textbf{Read this correction before the expanded source:} its statement that the unchanged relative-holonomy completed-turn comparison is unresolved is superseded. The \href{2026-10-09-holes-boundary-transport.tex\#f-annulus-result-md}{9 October annular argument}, \href{2026-10-12-holonomy-extensions.tex}{12 October consolidated counterexample} and \href{../eccentric-annuli/2026-10-12-annular-proof-extension.tex\#f-audit-result-md}{independent annular audit} already refute that comparison. For small inner radius \(a\) and outer radius \(j_{2,1}+a^3\), they give physical count five and relative completed-turn count four at energy one. This is a counterexample to that comparison, not to Pólya. The supplied mathematical text is unchanged; its broader representation and stability questions remain distinct. The only source edits remove unavailable optional presentation dependencies, as recorded below.
+
+\hypertarget{source-disposition}{%
+\subsection{Source disposition}\label{source-disposition}}
+
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Original filename under \texttt{simply-connected-proof/ideas/}\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Outcome and distinct role\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{annuli\_logarithmic\_radius.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained here: concise scalar/matrix shifted-moment proof and weak annular consequence, with explicit conformal-extension obstructions.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_doubly\_connected.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained here: larger synthesis with a strict endpoint strengthening, additional analytic constructions/obstructions and conditional stability. Its obsolete relative-holonomy status is corrected above.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_directional\_stretching.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained here: focused standalone exposition of the directional bracketing theorem, with explicit uniformity requirements for exhaustion.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_counterexample\_search.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained here: rigorous screening and variational formulas separated from geometry heuristics and an unexecuted search workflow.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_consolidated.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Deleted as redundant with the complete \href{2026-10-12-holonomy-extensions.tex}{canonical holonomy manuscript}. The canonical copy retains every mathematical passage, reference and label.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+
+\hypertarget{contributions-dependencies-and-limits}{%
+\subsection{Contributions, dependencies and limits}\label{contributions-dependencies-and-limits}}
+
+\hypertarget{logarithmic-radius-moment-proof}{%
+\subsubsection{Logarithmic-radius moment proof}\label{logarithmic-radius-moment-proof}}
+
+The concise source states, for a scalar \(V\in C^1([\alpha,\beta])\) with \(V>0\), \(c\ge0\) and \(V'\ge4cV\),
+
+\[
+\sum_{\mu_j<0}\bigl(\sqrt{-\mu_j}+c\bigr)
+\le\frac14\int_\alpha^\beta V(t)\,dt,
+\qquad \mu_j\in\operatorname{spec}_D(-d^2/dt^2-V).
+\]
+
+Its proposed mechanism is a characteristic function contractive on \texttt{Re\ z\ \textgreater{}\ −c}, a finite Blaschke-product zero bound, and comparison with a half-line operator. A finite-dimensional positive-definite Hermitian matrix version retains noncommuting potentials and spectral multiplicities. Substituting \(V=Ee^{2t}\), \(c=1/2\), pays the angular lattice count and yields weak Pólya for circular annuli.
+
+This addresses the stronger exponential-potential target explicitly left open in \href{../eccentric-annuli/2026-10-12-annular-proof-extension.tex\#4-what-an-extension-still-has-to-prove}{the 12 October annular investigation}. That investigation's diagnostics and disk proof do not certify this later proof. The concise source does not claim strictness; the expanded source makes a stronger strict comparison, including zero Dirichlet radial eigenvalues, and derives a strict closed count directly. These are distinguishable versions and purposes, so both remain.
+
+The concise source also explains why \(\partial_t\log|e^{t+i\theta}F'(e^{t+i\theta})|^2\ge2\) fails under general conformal perturbations, why subtracting the angular Laplacian destroys positivity of the effective potential, and why an infinite-dimensional determinant does not follow from the finite matrix theorem.
+
+\hypertarget{expanded-doubly-connected-note}{%
+\subsubsection{Expanded doubly connected note}\label{expanded-doubly-connected-note}}
+
+The expanded source contains complete supplied proofs and exact formulations beyond the concise moment argument:
+
+\begin{itemize}
+\tightlist
+\item
+  The strict scalar and matrix moment statements include nonpositive radial eigenvalues. Circular separation then gives strict annular Pólya, while a related non-strict harmonic-filling bound is asserted for concentric circles.
+\item
+  Its conformal growth criterion is rigid: with outer boundary mapped to outer boundary, that pointwise criterion forces the conformal map to be affine. The transverse operator still prevents direct use of the positive matrix theorem.
+\item
+  A thin collar/tree/pocket construction makes the negative index of the harmonically filled problem arbitrarily large relative to its area budget even with one simply connected hole. These are auxiliary-operator countermodels; the actual Dirichlet problem is different.
+\item
+  Smooth-boundary Dirichlet-to-Neumann index decompositions, a resolvent difference and a regularized determinant identity retain the interface cancellation. A contractive boundary family has coefficient \texttt{Tr(T*T)}, which is not uniformly area bounded. A bounded holomorphic energy function cannot have the entire planar Dirichlet spectrum as interior half-plane zeros with multiplicity.
+\item
+  A conformally covariant antiperiodic first-order boundary formulation retains both Dirichlet boundaries and spectral multiplicities. Its unrenormalized positive scattering generator has infinite trace; positivity and resonance detection alone therefore do not provide an area trace.
+\item
+  An angular-order-one splitting under \texttt{F(z)=z+εz³} refutes the proposed domination by angular averaging. A Bergman-shift replacement has the correct curvature trace but fails Dirichlet resonance detection even on a disk.
+\item
+  Small-hole remainder transfer is uniform in hole placement for fixed smooth shapes, with shape-dependent spectral constants. It overlaps the \href{2026-10-12-holonomy-extensions.tex}{canonical removal arguments}, and does not give a universal removed-area threshold. Its stationary-annulus calculation obstructs a universally strictly decreasing first variation, while allowing higher-order deformations.
+\item
+  The annular-neighborhood conclusion is expressly \textbf{conditional} on a parameter-uniform high-energy estimate. The note corrects an earlier unqualified claim. Pointwise Weyl asymptotics, fixed-rank continuity and negligible periodic billiards for the reference annulus do not supply the missing uniform microlocal estimate.
+\item
+  Coupled interface bounds, a joint Mathieu estimate for confocal elliptical annuli, thin curved collars and a renormalized first-order construction remain proposed directions.
+\end{itemize}
+
+The expanded source's mention of \texttt{polya\_exposition(1).tex} is historical provenance as supplied. No file with that exact name was found in the inspected project; no byte identity with an archived version is inferred. Its displayed arguments are standalone. Imported literature statements and elliptic/scattering realizations have not been reverified by this incorporation.
+
+\hypertarget{directional-stretching}{%
+\subsubsection{Directional stretching}\label{directional-stretching}}
+
+The focused source isolates the existing directional theorem for finite Lipschitz orthogonal polygons, allowing holes and disconnected sets. For a vertical rectangular partition with widths \(\ell_i\) and heights \(h_i\), it gives the simple sufficient stretch \texttt{τ\ ≥\ 4\ max\_i(h\_i/ℓ\_i)} and the sharper finite criterion and square-root remainder. Its lattice estimate, mixed-boundary counts and zero-area/countable-hole corollaries overlap Sections 8--10 of the canonical consolidated source.
+
+It is retained for its separate expository role and its explicit exhaustion qualification: extension to an arbitrary exhaustion needs a common finite stretching threshold, which arbitrary subdivision does not provide. It also explains why area-normalized stretching has no monotone return to the original geometry. Its unused optional \texttt{needspace} import was removed after the unavailable package blocked compilation; no mathematical text changed.
+
+\hypertarget{counterexample-search-note}{%
+\subsubsection{Counterexample-search note}\label{counterexample-search-note}}
+
+The exact closed-count identity is
+
+\[
+\delta_{G\setminus\overline K}(E)
+=\delta_G(E)-\delta_K(E)+\mathcal J(E),
+\qquad
+\mathcal J(E)=N_G(E)-N_{G\setminus\overline K}(E)-N_K(E)\ge0.
+\]
+
+This identifies an interface-loss constraint; rearranging it is not a proof of Pólya. The fixed-shape small-hole exclusion, its lack of a universal area-fraction threshold, finite-rank continuity limitations and moving-index caveats are retained explicitly.
+
+The source derives the full cutoff identity \texttt{S=(ΛM+MΛ)/2+C} and the complete multiple-eigenvalue Hadamard matrix, preserving mass, cross terms, rank and area costs. It separates these formulas from suggested nonconcentric, branched and degenerating geometries. Its finite certificate uses admissible trial functions, \texttt{M\textgreater{}0}, \texttt{qM−S\textgreater{}0}, and an upper area bound \texttt{A₊q\textless{}4πj}; it also proves that every strict violation admits such a certificate. Rational polygonal realization and smoothing with a strict margin are discussed. No candidate spectrum, numerical data or executed search accompanies this note.
+
+\hypertarget{identity-and-verification-record}{%
+\subsection{Identity and verification record}\label{identity-and-verification-record}}
+
+The final retained source hashes are:
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Source\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+SHA-256\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{annuli\_logarithmic\_radius.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{d913443bc2ad6f4577c0883db9992ccfb541cd2c95900038b2ddb31e70701fd2}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_doubly\_connected.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{212b793dcdf4c98c1edd95acfd01fadfe64535fda497f53e3d4cdd8018b00ca8}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_directional\_stretching.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{6ef402ce6c99cfa3a22e3e69afc9a78b305c916849cfeb89ed64586a024310bc}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{polya\_counterexample\_search.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{feeb4a0efe0aee082319407c5a038a7f0a128cde5ac378ba8c2eda0a5a5b7bae}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+
+Every source was then compiled from scratch outside the project with pdfLaTeX and shell escape disabled. The final-pass logs had no errors, unresolved references or citations, missing glyphs, or overfull/underfull boxes. Their sole warning concerned deliberately disabled shell escape.
+
+\begin{longtable}{@{}lrr@{}}
+\toprule
+Source & Final successful passes & PDF pages\tabularnewline
+\midrule
+\endhead
+\texttt{annuli\_logarithmic\_radius.tex} & 2 & 5\tabularnewline
+\texttt{polya\_doubly\_connected.tex} & 3 & 22\tabularnewline
+\texttt{polya\_directional\_stretching.tex} & 2 & 5\tabularnewline
+\texttt{polya\_counterexample\_search.tex} & 2 & 7\tabularnewline
+\bottomrule
+\end{longtable}
+
+All scratch PDFs and auxiliary files were removed; no new project PDF exports were requested or retained. Compilation verifies document integrity, not mathematical correctness. Other checks comprise full source reading for integration, exact canonical-overlap comparison, source identity, reversible source-change accounting, absence of external file imports/assets, and local navigation. No detailed visual inspection, new proof audit, literature search, numerical experiment, certificate replay or Lean build was performed. Earlier reviews and executions retain their own dates and owners.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate all five loose hole-related sources, preserve their complete contributions and correct routing/evidence boundaries.
+\item
+  Status: \textbf{supplied analytic claims}, \textbf{conditional} annular stability and \textbf{proposed} search; the unchanged relative-holonomy comparison is already \textbf{refuted} by earlier owners; unrestricted Pólya remains \textbf{open}.
+\item
+  Hypotheses, conventions, and domain or data regime: scalar/matrix positive potentials with quantified growth; circular annuli for separation; smooth doubly connected domains for interface/scattering claims; finite orthogonal geometry for stretching; closed counts with separately stated strict radial counts and endpoint strengthening.
+\item
+  Inputs read and canonical dependencies: complete five incoming sources, current simply connected draft and archived-audit report, canonical holonomy manuscript and incorporation record, annular investigation, and project guides. The source map names the maintained owners.
+\item
+  Established result or first unresolved implication: every incoming contribution has a retained owner; the new moment proof still needs its own mathematical audit, and the general-domain and uniform stability estimates remain unresolved.
+\item
+  Attempts ruled out, with the precise obstruction: earlier completed-turn undercount remains decisive; supplied later obstructions concern harmonic filling, conformal growth rigidity, angular averaging, divergent scattering trace and universal first-order descent, with the limitations described above.
+\item
+  Files created or changed: four sources moved here, with the two documented optional presentation-dependency fixes; this report and central routing created/updated; the mathematically identical consolidated intake copy deleted after source comparison.
+\item
+  Numerical evidence and unavailable material: none accompanies these four sources; \texttt{polya\_exposition(1).tex} is not locally identified. The prior annular diagnostic and published finite certificate remain at their original owner.
+\item
+  Checks actually completed and their limits: source/content accounting, structural checks and final two-/three-pass standalone builds as itemized above; no new analytic or formal proof verification.
+\item
+  Next decisive calculation or lemma: independently audit the shifted scalar/matrix moment argument and strict half-line endpoint comparison, then test a fully specified replacement for the transverse-operator obstruction. Favorable annular sampling or the existing relative-area identity alone would not settle it.
+\end{itemize}
+
+\end{document}

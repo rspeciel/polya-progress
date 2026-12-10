@@ -1,0 +1,2991 @@
+% Created: 2026-10-15
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; eccentric_annuli_research_record.tex
+% Standalone source: no external .bib, image, or input file is required.
+% Compile with a standard LaTeX installation; run pdfLaTeX twice for references.
+% The supplied roadmap was not edited.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polya for eccentric annuli: a consolidated research record},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Unproved target}
+\newtheorem{inputthm}[theorem]{Recorded input}
+\newtheorem{recorded}[theorem]{Recorded argument}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\nnonpos}{n_{\leq0}}
+\newcommand{\nneg}{n_{-}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\bpartial}{\bar\partial}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status.} #1\par\smallskip}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\title{P\'olya for eccentric annuli\\[3pt]\large A consolidated record of the investigation}
+\author{}
+\date{15 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+This document consolidates the substantive calculations, proof attempts,
+obstructions, and proposed mechanisms developed here. It
+includes the initial effective sector argument, the scalar and coupled
+Bessel-phase formulations, two-boundary Hardy and Bergman constructions,
+tests that invalidate area-normalized surrogate models, the
+canonical $\bar\partial$ formulation and its exact sign-indefinite trace
+identity, geometric counterarguments to endpoint minimization, the exact
+Toeplitz--Hankel first-order system, and the final dynamical and relative
+wave-trace investigation. The supplied roadmap is treated as a dated
+source of inputs, not as an independently reproduced certificate. Arguments
+are recorded with their hypotheses and limitations; research targets are
+not promoted to theorems. No full proof of P\'olya for eccentric annuli,
+and no counterexample to that inequality, was obtained here.
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\part{Scope, conventions, and exact starting points}
+
+\section{What this record does and does not establish}
+\label{sec:scope}
+
+The target throughout is the Friedrichs Dirichlet spectrum of
+\begin{equation}\label{eq:domain}
+ \Omega_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},
+ \qquad 0<r<1,\quad 0\le d<1-r.
+\end{equation}
+The outer radius is normalized to one. Put
+\begin{equation}\label{eq:parameters}
+ \begin{gathered}
+ A=\pi(1-r^2),\qquad h=1-r,\qquad
+ \eta=\frac d h,\qquad g=1-r-d,\\
+ k=\sqrt E,\qquad\mu=rk,\qquad x=kd,\qquad\delta=k-\mu.
+ \end{gathered}
+\end{equation}
+Thus $0\le x<\delta$. The desired weak inequality is
+\begin{equation}\label{eq:polya}
+ \lambda_j(\Omega_{r,d})\ge\frac{4j}{1-r^2}
+ \qquad(j\ge1).
+\end{equation}
+The analysis usually aimed at the strict strengthening. For an outer
+radius $R$, the right side is $4j/(R^2-r_{\mathrm{inner}}^2)$.
+
+Always use the inclusive counting function
+\[
+ N_{r,d}(E)=\#\{j:\lambda_j(\Omega_{r,d})\le E\},\qquad
+ W_r(E)=\frac{(1-r^2)E}{4}.
+\]
+Weak P\'olya is equivalent to $N_{r,d}(E)\le W_r(E)$ for every $E>0$;
+strict P\'olya is equivalent to the strict count inequality for every
+$E>0$. At the $j$th P\'olya threshold, a sufficient strict certificate is
+\[
+ N_{r,d}\!\left(\frac{4j}{1-r^2}\right)\le j-1.
+\]
+Full multiplicities, including the double nonzero angular orders in
+concentric models, are indispensable.
+
+\subsection{Provenance and status}
+
+The analytic claims and interval certificates cited from \cite{Roadmap} retain their original evidentiary status. The supporting calculations were not independently reproduced here.
+
+
+A proposition with a proof below records a mathematical derivation, not
+an assertion of external publication or independent peer review. A
+\emph{recorded argument} preserves a longer claim from the analysis
+whose delicate limiting or spectral-flow step is explicitly identified.
+A \emph{recorded input} is a dependency rather than a new proof. An
+\emph{unproved target} is precisely a missing implication. In particular,
+a reformulation equivalent to \eqref{eq:polya} is not itself progress on
+its truth unless an additional inequality has been established.
+
+References support the stated background facts or methods. They do not
+attribute the new calculations here to the cited authors.
+The bibliography retains the original roadmap keys where possible and
+adds primary references used in the subsequent discussion.
+
+
+\subsection{Global and quantitative approaches}
+Appendix~\ref{app:sector} gives the quantitative sector estimate. The main text examines mechanisms that might cover the full range of radii and ranks.
+
+
+The exploration then passed through boundary phases, holonomy and Hardy
+spaces, a branched-ellipse model, geometric deformations, canonical
+$\bar\partial$ operators, an exact first-order system, and finally dynamics
+and microlocal analysis. Repeated limitations were:
+\[
+ \text{positivity}\;\not\Rightarrow\;\text{physical spectral count},
+ \qquad
+ \text{exact area}\;\not\Rightarrow\;\text{sharp unsmoothed inequality}.
+\]
+The final dynamical direction concerns the physical relative propagator,
+not another auxiliary unitary chosen only for its area trace.
+
+\subsection{Notation that must not be conflated}
+
+Inner products are conjugate-linear in the first argument. The bilateral
+shift $U$ acts on $\ell^2(\Z)$; the unilateral shift $S$
+acts on $\ell^2(\N_0)$. $B(t)$ denotes a diagonal matrix of Bessel
+functions only in the Bessel sections. Coordinate multiplication on a
+Hardy or Bergman space is named explicitly. $P$ denotes the Bergman
+projection in the canonical-operator sections and is not a boundary
+perimeter. The letter $a$ is the conformal inner radius; scalar phase
+thresholds are denoted $\alpha_0$ where a collision would occur.
+The return-section tangential coordinate is $\zeta$, not the geometric
+parameter $\eta=d/(1-r)$.
+
+\section{Inputs and exact physical comparisons}
+\label{sec:inputs}
+
+\subsection{External and roadmap inputs}
+
+Filonov--Levitin--Polterovich--Sher prove strict Dirichlet P\'olya for
+\emph{concentric} annuli \cite[Theorem 1.1]{FLPSann}. That theorem does
+not already include eccentric annuli. The roadmap also imports the
+Tang--Wang preprint theorem for bounded simply connected planar domains
+\cite[Theorem 1.2]{TW}. It is relevant to the tangent crescent, but is an
+optional external dependency here; this record does not independently
+audit its proof.
+
+The disk remainder input is
+\begin{equation}\label{eq:disk-remainder}
+ \mathcal D(t):=N_{B_1}(t^2)
+ =\frac{t^2}{4}-\frac t2+R_D(t),\qquad
+ |R_D(t)|\le C_D(1+t^{2/3}),
+\end{equation}
+with an enlarged global constant, following \cite{CdV}. Uniform Bessel
+phase enclosures are available in \cite{FLPSphase}. These results are
+separate from the new arguments below.
+
+The roadmap reports global ranks $1$--$64$, all ranks for
+$r\le41/200$, ranks through $2000$ for $r\le4/5$, and ranks through
+$512$ for $r\le17/20$. It also records an unevaluated universal
+high-frequency cutoff, conditional on its shell estimates. These are
+\emph{reported inputs}, not certificates executed here. Their exact role is summarized in
+Appendix~\ref{app:roadmap}; none supplies the remaining full theorem.
+
+\subsection{Disk subtraction}
+
+Zero extension of the annulus and the removed disk into $B_1$ gives
+\begin{equation}\label{eq:disk-subtract}
+ N_{r,d}(k^2)+\mathcal D(\mu)\le\mathcal D(k).
+\end{equation}
+Equivalently, for $\delta_D(t)=t^2/4-\mathcal D(t)$,
+\[
+ W_r(k^2)-N_{r,d}(k^2)\ge\delta_D(k)-\delta_D(\mu).
+\]
+This is independent of displacement, but it is not sharp enough in
+all regimes. At $k=j_{0,1}$ its upper count is one for every $r<1$,
+whereas $W_r(k^2)$ can be smaller than one; the actual annular count is
+then zero. Failure of this screen is not failure of P\'olya.
+
+\subsection{The exact interface identity}
+
+Let $D=B_1$, $K=B((d,0),r)$, $\Gamma=\partial K$, and let $\gamma$
+be the trace on $\Gamma$. Away from the outer-disk spectrum define
+\begin{equation}\label{eq:single-layer}
+ S_E=\gamma(-\Delta_D^D-E)^{-1}\gamma^*.
+\end{equation}
+This is the single-layer operator formed from the disk Green function,
+interpreting $\gamma^*$ as a surface distribution. It is compact,
+self-adjoint, and has finite strictly negative index. The roadmap's
+physical identity is
+\begin{equation}\label{eq:interface-count}
+ N_{r,d}(E)+\mathcal D(r\sqrt E)
+ =\mathcal D(\sqrt E)-\nneg(S_E).
+\end{equation}
+It permits inner-disk and annular resonances; the outer disk must be
+nonresonant.
+
+Off all spectra, decompose the disk energy form into the two zero-trace
+Dirichlet spaces and the Helmholtz extension of a common interface trace.
+The interface form is the sum of the two outward Dirichlet-to-Neumann
+maps, inverse to $S_E$ on the appropriate trace spaces. Inertia gives
+\eqref{eq:interface-count} off resonances. Between disk poles,
+\[
+ \ip{S'_Ef}{f}
+ =\norm{(-\Delta_D^D-E)^{-1}\gamma^*f}_{L^2(D)}^2\ge0.
+\]
+Taking energies down to the target retains the strictly negative index
+and makes all physical counts inclusive. This is why zero eigenvalues
+of $S_E$ are not counted as negative.
+
+In the normalized Fourier basis on $\Gamma$, put
+\[
+ Q(t)=\operatorname{diag}_{m\in\Z}\frac{Y_{|m|}(t)}{J_{|m|}(t)},
+ \quad B(t)=\operatorname{diag}_{m\in\Z}J_m(t),
+ \quad T_x=e^{x(U-U^*)/2}.
+\]
+Then $(T_x)_{mn}=J_{m-n}(x)$ and $T_x$ is unitary. At regular endpoints,
+\begin{equation}\label{eq:green-factor}
+ S_{k^2}=\frac{\pi r}{2}B(\mu)
+ \bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)B(\mu).
+\end{equation}
+All unbounded expressions are forms. In particular, $B(\mu)^{-1}$ is
+not bounded. The explicit entry formula is
+\begin{align}\label{eq:green-entries}
+ (S_E)_{n\ell}=\frac{\pi r}{2}\biggl[&
+ -J_n(\mu)Y_n(\mu)\delta_{n\ell}\notag\\
+ &+J_n(\mu)J_\ell(\mu)
+ \sum_{m\in\Z}\frac{Y_m(k)}{J_m(k)}
+ J_{m-n}(x)J_{m-\ell}(x)\biggr].
+\end{align}
+The addition theorem and Wronskians used here are in \cite{DLMF}.
+
+\subsection{The exact conformal model}
+\label{sec:conformal}
+
+Set
+\[
+ \Delta=\sqrt{(1-(d+r)^2)(1-(d-r)^2)},\quad
+ q=\frac{2d}{1+d^2-r^2+\Delta},\quad
+ a=\frac{2r}{1-d^2+r^2+\Delta}.
+\]
+Then $0<a<1$, $0\le q<1$, and
+\begin{equation}\label{eq:mobius}
+ F(z)=\frac{z+q}{1+qz},\qquad
+ r=\frac{a(1-q^2)}{1-a^2q^2},\qquad
+ d=\frac{q(1-a^2)}{1-a^2q^2}
+\end{equation}
+maps $A_a=\{a<|z|<1\}$ onto $\Omega_{r,d}$.
+With $z=e^{t+i\theta}$, $\log a<t<0$, the problem becomes
+\begin{equation}\label{eq:cylinder}
+ (-\partial_t^2-\partial_\theta^2)u=k^2w(t,\theta)u,
+ \quad u(\log a,\theta)=u(0,\theta)=0,
+\end{equation}
+periodically in $\theta$, where
+\begin{equation}\label{eq:conformal-weight}
+ w=\frac{(1-q^2)^2e^{2t}}{|1+qe^{t+i\theta}|^4},\qquad
+ \int w\dd t\dd\theta=A.
+\end{equation}
+The exact logarithmic derivative is
+\begin{equation}\label{eq:loggrowth}
+ \partial_t\log w
+ =\frac{2(1-q^2e^{2t})}{|1+qe^{t+i\theta}|^2}>0.
+\end{equation}
+Conformal invariance preserves the Dirichlet energy, not the mass. No
+flat-cylinder spectral theorem can be substituted for \eqref{eq:cylinder}.
+
+\part{Boundary phases, topology, and holonomy tests}
+
+\section{Scalar phases, arc covering, and admissible threshold algebras}
+\label{sec:scalar}
+
+\subsection{The common-phase comparison}
+
+For one real number $\alpha_0$, common to all angular orders, define
+\[
+ C_{\alpha_0}(t)=\sum_{m\in\Z}
+ \#\{s\in(0,t]:Y_{|m|}(s)-\alpha_0J_{|m|}(s)=0\}.
+\]
+The sum is finite. At regular endpoints,
+\[
+ C_{\alpha_0}(t)=\mathcal D(t)+M_t(\alpha_0),\qquad
+ M_t(\alpha_0)=\#\{m:q_m(t)>\alpha_0\},
+ \quad q_m(t)=Y_{|m|}(t)/J_{|m|}(t).
+\]
+Intersect the positive space of $Q(\mu)-\alpha_0I$ with the inverse
+translate of the nonpositive space of $Q(k)-\alpha_0I$. Its dimension is
+at least $M_\mu(\alpha_0)-M_k(\alpha_0)$, and the middle form in
+\eqref{eq:green-factor} is strictly negative on it. Pulling back on a
+finite angular core, and then using \eqref{eq:interface-count}, yields
+\begin{equation}\label{eq:scalar-count}
+ N_{r,d}(k^2)\le C_{\alpha_0}(k)-C_{\alpha_0}(\mu).
+\end{equation}
+At exceptional endpoints use the inclusive zero counts and right limits.
+Choosing a different scalar threshold separately in each angular order
+invalidates this intersection argument.
+
+The exact-rank sufficient target is
+\begin{equation}\label{eq:rank-phase}
+ \inf_{\alpha_0\in\R}
+ \{C_{\alpha_0}(k)-C_{\alpha_0}(\mu)\}\le j-1,
+ \qquad k^2-\mu^2=4j.
+\end{equation}
+It was never proved here. The stronger all-real-energy
+assertion fails: the roadmap records the certified example
+\[
+ r=17/25,\quad k^2=74/5,\quad
+ \inf_{\alpha_0}\{C_{\alpha_0}(k)-C_{\alpha_0}(rk)\}
+ =2>6216/3125=W_r(k^2).
+\]
+This does not refute \eqref{eq:rank-phase} or P\'olya.
+
+\subsection{An exact circular-arc interpretation}
+
+Choose the continuous phases
+\begin{equation}\label{eq:bessel-phase}
+ J_m(t)+iY_m(t)=|J_m(t)+iY_m(t)|e^{i\theta_m(t)},\qquad
+ \theta_m(0+)=-\pi/2,\qquad
+ b_m(t)=\theta_{|m|}(t)/\pi+1/2.
+\end{equation}
+Then, for $0<\alpha<1$,
+\begin{equation}\label{eq:phase-floor}
+ C_{\cot(\pi\alpha)}(t)
+ =\sum_{m\in\Z}\lfloor b_m(t)+\alpha\rfloor.
+\end{equation}
+This follows from $q_m=-\cot(\pi b_m)$, with endpoint equalities counted
+inclusively.
+Write
+\[
+ b_m(k)-b_m(\mu)=\ell_m+\rho_m,
+ \qquad\ell_m\in\N_0,\quad0\le\rho_m<1.
+\]
+There is a circular arc $I_m$ of length $\rho_m$, with position determined
+by $\{b_m(\mu)\}$, such that
+\begin{equation}\label{eq:arcs}
+ C_{\cot(\pi\alpha)}(k)-C_{\cot(\pi\alpha)}(\mu)
+ =\sum_m\ell_m+\sum_m\mathbf1_{I_m}(\alpha).
+\end{equation}
+The family is summable; the large-order arcs accumulate at $\alpha=1$.
+The sufficient target is therefore an exact non-covering theorem for
+these Bessel-determined arcs at integer shell area.
+
+Their average is
+\[
+ \int_0^1\bigl(C_{\cot(\pi\alpha)}(k)
+       -C_{\cot(\pi\alpha)}(\mu)\bigr)\dd\alpha
+ =\mathfrak B(k)-\mathfrak B(\mu),\qquad
+ \mathfrak B(t)=\sum_m b_m(t).
+\]
+The phase sum has an additional boundary contribution,
+$\mathfrak B(t)=t^2/4+t/2+o(t)$ in the recorded phase analysis.
+Averaging discards the cyclic order of the arc endpoints; an exact
+oscillation or canonical-system argument would have to retain it.
+
+The roadmap reports that every nonnegative normalized trigonometric
+phase density of degree at most eight fails on certain asymptotic
+integer-area shells with $(k-\mu)/\sqrt{k}\to1$. Its finite Toeplitz
+margin is reported as $G>I/50$, with a mean exceeding
+$j+\sqrt{k}/100$. No finite witness frequency was supplied. This rules
+out that averaging class, not the minimum over individual phases.
+
+\subsection{Threshold algebras: what extra freedom does and does not give}
+
+Two independent scalar thresholds in the reflection sectors give no
+improvement: if the nonzero-order contribution is $H(\alpha_0)$ and the
+zeroth-order correction $e(\alpha_0)$ has one fixed sign and values in
+$\{0,1\}$ or $\{0,-1\}$, then
+\[
+ \max_{\alpha_0}(2H+e)
+ =\max_{\alpha_0}H+\max_{\alpha_0}(H+e).
+\]
+In contrast, a bounded self-adjoint $C_0$ commuting with every $T_x$
+gives the valid lower interface-index estimate
+\[
+ \nneg(S_{k^2})\ge
+ n_+(Q(\mu)-C_0)-n_+(Q(k)-C_0).
+\]
+The roadmap records a strict improvement over scalar thresholds using
+\[
+ C_0=\tfrac73I-2(U+U^*)+\tfrac25(U^2+(U^*)^2)
+\]
+at the preceding all-energy counterexample. The result there is a
+physical upper count of zero, already obtainable by radial exclusion.
+
+Convolution thresholds have an artificial angular-shift symmetry. Their
+optimal gain $\Gamma$ obeys
+\[
+ \Gamma\le\inf_{s\in\Z}
+ \#\{m:q_{|m|}(\mu)>q_{|m+s|}(k)\}.
+\]
+The roadmap records an example at
+$r=98/125$, $k^2=4062500/6021$, where
+$3\le\Gamma\le18<25$, the last number being the concentric interface
+index. The disk difference is already $64$ at rank $65$, so this ceiling
+is not an obstruction to P\'olya at that point.
+
+With $Re_m=(-1)^me_{-m}$, the full commutant is recorded as
+\[
+ \mathcal A=\{(U-U^*)/2\}'
+ =\{f(U)+g(U)R:f,g\in L^\infty(S^1)\},\qquad
+ \mathcal A'=\{\psi(\sin\theta)\}.
+\]
+The relevant Bessel form space has norm
+\[
+ \|u\|_{\mathcal H_t}^2\asymp |u_0|^2+
+ \sum_{n\ne0}\frac{(|n|!)^2}{|n|}(2/t)^{2|n|}|u_n|^2.
+\]
+The roadmap records boundedness of
+$T_x:\mathcal H_\mu\to\mathcal H_k$ precisely for
+$|x|+\mu\le k$, and a classification of whole-space admissible central
+unitaries as $e^{i\gamma}T_x$ in that range. This classification does not
+prove a minimax identity for the optimized commutant threshold; rational
+multipliers may act on finite-codimension subcores after pole cancellation.
+The proposed finite dual matches ordinary diagonal and twisted
+antidiagonal sums of positive matrices. No sharp trace inequality under
+that matching was proved.
+
+\section{Positive Bessel evolution: eccentricity is not the positivity obstruction}
+\label{sec:positive-bessel}
+
+Let $K_0=(U-U^*)/2$. The Bessel Wronskians give
+\[
+ q_m'(t)=\frac{2}{\pi tJ_m(t)^2},\qquad
+ q_{m+1}(t)-q_m(t)=-\frac{2}{\pi tJ_m(t)J_{m+1}(t)}.
+\]
+Integer-order signs are retained in $B(t)$, even though $q_m=q_{-m}$.
+Comparison of the diagonal and adjacent diagonals gives the exact form
+identity on finite angular cores,
+\begin{equation}\label{eq:positive-ratio}
+ B(t)\bigl(Q'(t)+\eta[Q(t),K_0]\bigr)B(t)
+ =\frac{2}{\pi t}\left(I-\eta\frac{U+U^*}{2}\right).
+\end{equation}
+In the Fourier representation the last operator is multiplication by
+$1-\eta\cos\theta$. It is positive for every admissible displacement,
+not merely for small $\eta$.
+
+Use the bounded Cayley transform
+\begin{equation}\label{eq:Sbessel}
+ \mathsf S(t)=\operatorname{diag}_m
+ \frac{Y_m(t)-iJ_m(t)}{Y_m(t)+iJ_m(t)}
+ =\operatorname{diag}_m e^{2\pi i b_m(t)},
+\end{equation}
+and set
+\[
+ V_\eta(t)=T_{\eta(t-\mu)}^*\mathsf S(t)T_{\eta(t-\mu)},
+ \quad \mu\le t\le k,\qquad
+ D_b(t)=\operatorname{diag}_m\frac1{Y_m(t)+iJ_m(t)}.
+\]
+Then
+\begin{equation}\label{eq:positive-cayley}
+ -iV_\eta^*V_\eta'
+ =\frac4{\pi t}\,T_{\eta(t-\mu)}^*D_b(t)^*
+ \left(I-\eta\frac{U+U^*}{2}\right)
+ D_b(t)T_{\eta(t-\mu)}\ge0.
+\end{equation}
+The large-order Bessel asymptotics make $D_b(t)$ Hilbert--Schmidt, so
+this is trace class. It extends through every real zero of $J_m$.
+Its trace is independent of eccentricity:
+\begin{equation}\label{eq:bessel-trace}
+ \Tr(-iV_\eta^*V_\eta')
+ =\frac4{\pi t}\sum_m\frac1{J_m(t)^2+Y_m(t)^2}.
+\end{equation}
+The off-diagonal term contributes zero to the trace. Therefore
+\[
+ \frac1{2\pi}\int_\mu^k\Tr(-iV_\eta^*V_\eta')\dd t
+ =\mathfrak B(k)-\mathfrak B(\mu).
+\]
+
+\status{The positivity and trace identities are exact. They are not a
+proof of P\'olya. The trace is the scattering-phase quantity, with a
+boundary-phase surplus, rather than the annular area. Nor does
+\eqref{eq:green-factor} justify identifying physical boundary nullvectors
+with $\ell^2$ fixed vectors after dividing by $B(\mu)$. Inside--outside
+duality distinguishes phase limits from an unrestricted fixed-vector
+correspondence; see \cite{EP}.}
+
+\section{A coupled unitary upper count obtained from inertia}
+\label{sec:coupled-count}
+
+Define the relative unitary
+\begin{equation}\label{eq:coupled-unitary}
+ \mathcal U_{k,\mu,x}
+ =T_x^*\mathsf S(k)T_x\mathsf S(\mu)^*.
+\end{equation}
+It differs from $I$ by a trace-class operator. On the unit circle put
+\begin{equation}\label{eq:tau}
+ \tau(e^{2\pi is})=\min\{s,2(1-s)\},\qquad0\le s\le1.
+\end{equation}
+This is continuous, nonnegative, zero at $1$, and bounded by a constant
+times $|e^{2\pi is}-1|$.
+
+\begin{recorded}[Coupled-phase upper count]\label{prop:coupled}
+The analysis derived
+\begin{equation}\label{eq:coupled-bound}
+ N_{r,d}(k^2)\le
+ \mathfrak B(k)-\mathfrak B(\mu)
+ -\Tr\tau(\mathcal U_{k,\mu,x}).
+\end{equation}
+The derivation below uses the physical interface inertia and one-sided
+spectral clipping. It does not assume a physical resonance correspondence
+for $\mathcal U$. Its infinite-dimensional clipping and endpoint passage
+are the functional-analytic steps to retain in any independent audit.
+\end{recorded}
+
+\subsection{The finite-dimensional Cayley inertia identity}
+
+For a self-adjoint matrix $A_0$, set
+\[
+ f(A_0)=\tfrac12I+\pi^{-1}\arctan A_0,\qquad
+ \mathsf C(A_0)=(A_0-iI)(A_0+iI)^{-1}=e^{2\pi if(A_0)}.
+\]
+For self-adjoint $A_0,B_0$,
+\begin{equation}\label{eq:cayley-inertia}
+ \frac1{2\pi}\Tr\Arg_{[0,2\pi)}
+ \bigl(\mathsf C(A_0)\mathsf C(B_0)^*\bigr)
+ =\Tr(f(A_0)-f(B_0))+n_-(A_0-B_0),
+\end{equation}
+where $\Arg(1)=0$. Let $A_s=B_0+s(A_0-B_0)$. The identity
+\[
+ \mathsf C(A_s)\mathsf C(B_0)^*-I
+ =2is(A_s+iI)^{-1}(A_0-B_0)(B_0-iI)^{-1}
+\]
+shows that the multiplicity at $1$ is constant for $s>0$. At $s=0$,
+the infinitesimal generator is congruent to $A_0-B_0$. Negative directions
+enter the argument interval near $2\pi$, positive directions near zero.
+The integer difference in \eqref{eq:cayley-inertia} is therefore
+$n_-(A_0-B_0)$ throughout the homotopy.
+
+Every real function $\phi$ with
+$\phi(e^{2\pi is})\le s$ for $0\le s<1$ consequently satisfies
+\begin{equation}\label{eq:cayley-minorant}
+ n_-(A_0-B_0)\ge
+ \Tr\phi(\mathsf C(A_0)\mathsf C(B_0)^*)
+ -\Tr f(A_0)+\Tr f(B_0).
+\end{equation}
+
+\subsection{The common form domain and the physical index}
+
+At regular endpoints let
+\[
+ \mathsf A=T_x^*Q(k)T_x,\qquad \mathsf B=Q(\mu),\qquad
+ \Gamma=B(\mu),\qquad H_0=\gamma I-\mathsf B,
+\]
+where $\gamma>\sup\sigma(\mathsf B)$. The kernel of
+$\Gamma\mathsf A\Gamma$ is the smooth regular part of the disk Green
+function on the strictly interior circle. Moreover,
+\[
+ (H_0)_{mm}J_m(\mu)^2\sim\frac1{\pi|m|}.
+\]
+Thus $H_0^{-1/2}\mathsf A H_0^{-1/2}$ is compact: it is obtained from a
+smooth kernel by operators of angular order $1/2$ on both sides.
+The form $\mathsf A-\mathsf B$ is closed, lower semibounded, and has
+finite negative index on $\Dom H_0^{1/2}$. The range of $\Gamma$ lies
+in that domain and contains all finite sequences, hence is form dense.
+It follows by approximation of finite-dimensional negative spaces that
+\begin{equation}\label{eq:physical-inertia}
+ n_-(S_{k^2})=n_-(\mathsf A-\mathsf B).
+\end{equation}
+No bounded inverse for $\Gamma$ is used.
+
+\subsection{Clip only one endpoint}
+
+Set $\mathsf A_L=\max\{\mathsf A,-LI\}=-LI+F_L$, with $F_L$ finite
+rank. Since $\mathsf A_L\ge\mathsf A$,
+\[
+ n_-(\mathsf A-\mathsf B)\ge n_-(\mathsf A_L-\mathsf B).
+\]
+Initially choose a smooth circle minorant $\phi$ which equals $s$ near
+$s=0$ and $s-1$ near $s=1$. With $c_L=\mathsf C(-L)$, one has
+$\phi(c_L)=f(-L)$ for sufficiently large $L$. Compress to finite spectral
+subspaces of $\mathsf B$ and apply \eqref{eq:cayley-minorant}. Letting
+the compressions exhaust the space gives
+\begin{align}\label{eq:clipped-count}
+ n_-(\mathsf A-\mathsf B)\ge{}&
+ \Tr\bigl[\phi(\mathsf C(\mathsf A_L)\mathsf C(\mathsf B)^*)
+                -\phi(c_L)I\bigr]\notag\\
+ &-\Tr\bigl[f(\mathsf A_L)-f(-L)I\bigr]+\Tr f(\mathsf B).
+\end{align}
+The scalar backgrounds cancel exactly. Spectral calculus gives
+\[
+ f(\mathsf A_L)-f(-L)I\longrightarrow f(\mathsf A),\qquad
+ \mathsf C(\mathsf A_L)-c_LI\longrightarrow\mathsf C(\mathsf A)-I
+\]
+in trace norm. Passing to the limit yields
+\[
+ n_-(\mathsf A-\mathsf B)\ge
+ \Tr\phi(\mathcal U_{k,\mu,x})
+ -\Tr f(\mathsf A)+\Tr f(\mathsf B).
+\]
+Smooth minorants converging pointwise to $\tau$, bounded uniformly by
+$C|\zeta-1|$, permit dominated summation over the eigenvalues of
+$\mathcal U-I$. This avoids passing a discontinuous principal argument
+to an infinite-dimensional limit.
+
+Finally, at regular frequencies,
+\[
+ \mathfrak B(t)=\mathcal D(t)+\Tr f(Q(t)).
+\]
+Combining this identity with \eqref{eq:interface-count} and
+\eqref{eq:physical-inertia} gives \eqref{eq:coupled-bound}. At exceptional
+frequencies take right limits. The Bessel phases and Cayley transforms
+are continuous; the trace of $\tau$ is controlled by trace-norm tails.
+
+\subsection{The still missing area inequality}
+
+The proposed global sufficient inequality is
+\begin{equation}\label{eq:coupled-target}
+ \mathfrak B(k)-\mathfrak B(\mu)
+ -\Tr\tau(\mathcal U_{k,\mu,x})
+ <\frac{k^2-\mu^2}{4},
+ \quad 0<\mu<k,\quad0\le x<k-\mu.
+\end{equation}
+It was not proved. At $x=0$, with $s_m=b_m(k)-b_m(\mu)$, its left side is
+\begin{equation}\label{eq:coupled-concentric}
+ \sum_m\left[\lfloor s_m\rfloor
+       +3\bigl(\{s_m\}-2/3\bigr)_+\right].
+\end{equation}
+The first sum is the exact concentric annular count. The additional
+fractional-phase term is nonnegative; the proposed inequality is
+stronger than the known concentric theorem. Positivity alone gives no
+reason why the Weyl deficit must absorb it.
+
+\section{Intrinsic Hardy space and the branched-ellipse reformulation}
+\label{sec:hardy-ellipse}
+
+\subsection{A hole is compatible with a positive exact-area commutator}
+
+Give the annular Hardy space on $A_a$ the norm
+\[
+ \|f\|^2=\frac1{2\pi}\int_{|z|=1}|f|^2\dd s
+       +\frac1{2\pi}\int_{|z|=a}|f|^2\dd s.
+\]
+The orthonormal Laurent basis is
+\[
+ e_n(z)=\frac{z^n}{\sqrt{1+a^{2n+1}}},\qquad n\in\Z.
+\]
+Multiplication $M=M_z$ is the bilateral weighted shift
+\[
+ Me_n=\beta_ne_{n+1},\qquad
+ \beta_n^2=\frac{1+a^{2n+3}}{1+a^{2n+1}}.
+\]
+The weights increase from $a^2$ to $1$, so
+\begin{equation}\label{eq:hardy-area}
+ [M^*,M]>0,\qquad \Tr[M^*,M]=1-a^2.
+\end{equation}
+For $F(z)=\sum_{n\ge0}c_nz^n$, rotational covariance and telescoping give
+\begin{equation}\label{eq:hardy-F}
+ \Tr[F(M)^*,F(M)]
+ =\sum_{n\ge1}n|c_n|^2(1-a^{2n})
+ =\frac1\pi\int_{A_a}|F'|^2\dd A.
+\end{equation}
+For the M\"obius map \eqref{eq:mobius}, this equals $1-r^2=A/\pi$.
+Multiplication by $F$ is subnormal, so the self-commutator is positive.
+This is consistent with the Berger--Shaw framework \cite{BS}.
+
+\status{The area calculation is exact. Coordinate multiplication is not
+the differentiation shift in a Helmholtz boundary ODE. An earlier calculation
+reported a numerical diagnostic in which a direct weighted-shift
+substitution missed concentric resonances, but no numerical log or
+certified witness was supplied. That diagnostic is not a theorem; the
+analytic surrogate counterexamples in Section~\ref{sec:surrogates} are
+the stronger retained tests.}
+
+The proposed replacement was a Helmholtz-adapted two-boundary Cauchy
+space containing both regular entire waves
+\[
+ u(x)=\int_{S^1}e^{ikx\cdot\omega}a(\omega)\dd\omega
+\]
+and multipoles with singularities inside the removed disk. A density
+and boundary-resonance theorem for the coupled regular/singular sectors
+would be needed. Entire waves alone need not capture the hole topology.
+
+\subsection{Fold the annulus onto an ellipse}
+
+The map
+\begin{equation}\label{eq:joukowski}
+ \zeta=z+\frac a z
+\end{equation}
+is a two-sheeted branched covering of the ellipse
+\[
+ \mathcal E_a=\left\{
+ \frac{(\Re\zeta)^2}{(1+a)^2}
+ +\frac{(\Im\zeta)^2}{(1-a)^2}<1\right\}
+\]
+by $A_a$. Both boundary circles map onto the same ellipse, with opposite
+parametrizations. The branch points are $z=\pm\sqrt a$ and
+$\zeta=\pm2\sqrt a$. The inverse branches are
+\[
+ z_\pm(\zeta)=\frac{\zeta\pm\sqrt{\zeta^2-4a}}2,
+ \qquad G_\pm=F\circ z_\pm.
+\]
+For a physical eigenfunction set $u_\pm=u\circ G_\pm$. Away from a
+branch cut,
+\begin{equation}\label{eq:ellipse-system}
+ -\Delta_\zeta u_\pm=E|G_\pm'|^2u_\pm,
+ \qquad u_\pm|_{\partial\mathcal E_a}=0.
+\end{equation}
+Across the cut, values and derivatives are glued by sheet exchange.
+The finite-energy Friedrichs condition at the branch points is part of
+the realization. With these conditions,
+\begin{align}\label{eq:ellipse-forms}
+ \int_\Omega|\nabla u|^2
+ &=\int_{\mathcal E_a}(|\nabla u_+|^2+|\nabla u_-|^2),\notag\\
+ \int_\Omega|u|^2
+ &=\int_{\mathcal E_a}(|G_+'|^2|u_+|^2+|G_-'|^2|u_-|^2),\\
+ \int_{\mathcal E_a}(|G_+'|^2+|G_-'|^2)&=A.\notag
+\end{align}
+Near a branch point $|G_\pm'|^2\asymp|\zeta-\zeta_*|^{-1}$.
+This density is integrable but singular.
+
+\status{This is an exact reformulation, not a comparison. Omitting the
+exchange matching, replacing the matrix density by its trace, or treating
+the two sheets independently changes the spectrum. The suggested new
+machinery was a two-channel boundary ODE or Dirichlet-to-Neumann identity
+that accounts for the exchange without an unpaid winding contribution.
+No such counting theorem was obtained.}
+
+\section{Two exact tests of positive area-normalized holonomies}
+\label{sec:surrogates}
+
+\subsection{The unilateral disk model and the failure of relative subtraction}
+
+On $\ell^2(\N_0)$ let $Ne_m=me_m$, let $S$ be the unilateral shift,
+and put
+\[
+ K_1=(S-S^*)/2,\qquad A_1=(S+S^*)/2,\qquad
+ X(t)=e^{tK_1}(N+tA_1)e^{-tK_1},\qquad P_0=e_0e_0^*.
+\]
+The identities $[N,K_1]=A_1$ and $[K_1,A_1]=-P_0/2$ give
+\begin{equation}\label{eq:unilateral-X}
+ X(t)=N-\frac12\int_0^t s\,e^{sK_1}P_0e^{-sK_1}\dd s.
+\end{equation}
+Thus $X'\le0$ and $\Tr(N-X(t))=t^2/4$. For
+$V(t)=e^{-2\pi iX(t)}$, the phase generator is positive and has trace
+$\pi t$. The relative path $V(t)V(\mu)^*$, $\mu\le t\le k$, therefore
+has total lifted phase, in turns,
+\begin{equation}\label{eq:relative-area}
+ \frac{k^2-\mu^2}{4}.
+\end{equation}
+For a disk, the square-summable eigenvector of $N+tA_1$ at eigenvalue
+$\lambda$ is proportional to $(-1)^nJ_{n-\lambda}(t)$, with endpoint
+condition $J_{-\lambda-1}(t)=0$. Integer crossings recover the disk
+count, including the two copies of positive angular orders.
+
+\begin{recorded}[Why the relative disk model undercounts an annulus]
+Let $a_2=j_{2,1}$ and choose $k=a_2+\mu^3$ as $\mu\downarrow0$.
+The concentric order-two annular root satisfies
+\[
+ J_2(k)Y_2(\mu)-Y_2(k)J_2(\mu)=0,
+ \qquad k_{\mathrm{ann},2}(\mu)=a_2+O(\mu^4),
+\]
+since $J_2(\mu)/Y_2(\mu)=O(\mu^4)$. Both order-two physical modes
+are therefore counted at $k=a_2+\mu^3$; all lower modes remain below
+and the next disk level is separated. Thus
+\[
+ N_{\mu/k,0}(k^2)=\mathcal D(a_2).
+\]
+In contrast, \eqref{eq:unilateral-X} gives
+\begin{equation}\label{eq:small-inner-V}
+ V(\mu)=I+\frac{i\pi\mu^2}{2}P_0+O_{\Sch_1}(\mu^3).
+\end{equation}
+The eigenvector $v_n=(-1)^nJ_{n+3}(a_2)$ of $N+a_2A_1$ has eigenvalue
+$-3$. Set $w=e^{a_2K_1}v$. The shift exponential satisfies
+\[
+ (e^{sK_1}e_0)_n=J_n(s)+J_{n+2}(s).
+\]
+A telescoping Bessel sum gives
+\begin{align}\label{eq:nonzero-resonant-component}
+ \ip{e_0}{w}
+ &=\sum_{n\ge0}(J_n(a_2)+J_{n+2}(a_2))J_{n+3}(a_2)\notag\\
+ &=-\frac{a_2}{3}J_1(a_2)J_3(a_2)
+ =\frac{a_2}{3}J_3(a_2)^2>0.
+\end{align}
+Thus the inner correction hits a resonant direction at order $\mu^2$,
+whereas the outer increment is only order $\mu^3$. It undoes at least
+one turn that the physical annulus has already completed.
+
+The analysis formulated the conclusion as
+\[
+ M(a_2+\mu^3,\mu)\le\mathcal D(a_2)-1,
+\]
+where $M$ is the completed-turn count of this relative unitary model.
+Because $1$ is an accumulation point of the unitary spectrum, a rigorous
+spectral-flow implementation uses a logarithm with a cut away from $1$
+and from the spectrum, followed by a min--max argument on its finite
+negative spectral subspace together with $w$. It must not use an
+isolated-eigenvalue perturbation theorem at $1$. This is the delicate
+implementation step retained with the recorded argument.
+\end{recorded}
+
+The mechanism is that a small physical hole acts in angular order $m$
+through $\mu^{2m}$, whereas the relative area correction is rank one at
+order $\mu^2$ in the wrong basis. Positivity and the exact area do not
+preserve these order-dependent cancellations.
+
+\subsection{The Bergman-coordinate holonomy misses the first disk mode}
+
+A second construction fails without a small-hole limit. On the unit-disk
+Bergman space,
+\[
+ e_m(z)=\sqrt{(m+1)/\pi}\,z^m,\qquad
+ Be_m=\sqrt{\frac{m+1}{m+2}}\,e_{m+1}.
+\]
+Here
+\begin{equation}\label{eq:bergman-disk-commutator}
+ [B^*,B]e_m=\frac1{(m+1)(m+2)}e_m,\qquad
+ \Tr[B^*,B]=1.
+\end{equation}
+Define $K_B=(B-B^*)/2$, $A_B=(B+B^*)/2$ and
+\[
+ X_B(k)=e^{kK_B}(N+kA_B)e^{-kK_B},\qquad
+ V_B(k)=e^{-2\pi iX_B(k)}.
+\]
+Then
+\begin{equation}\label{eq:bergman-positive}
+ X_B'(k)=-\frac k2e^{kK_B}[B^*,B]e^{-kK_B}\le0,
+ \qquad\Tr(N-X_B(k))=k^2/4.
+\end{equation}
+The unitary phase generator is positive with trace $\pi k$, hence has
+the exact area phase $k^2/4$.
+
+Nevertheless, if $\kappa=j_{0,1}$ and $\nu_n(k)$ are the ordered
+eigenvalues of $N+kA_B$, then
+\begin{equation}\label{eq:no-bergman-turn}
+ n-1<\nu_n(k)\le n,\qquad0\le k\le\kappa.
+\end{equation}
+The upper bound follows from $X_B(k)\le N$. For the lower bound,
+compress to the tail beginning at $e_n$ and subtract $n$. Its diagonal
+is $0,1,2,\ldots$, while every off-diagonal weight is strictly smaller
+than $k/2$. After alternating signs, the ground state is strictly
+positive. Its Rayleigh quotient strictly decreases when the weights
+are replaced by the constant weights $k/2$. At $k=\kappa$, the latter
+Jacobi operator has ground eigenvalue $-1$, with vector
+$(-1)^mJ_{m+1}(\kappa)$. Monotonicity in $k$ and the min--max principle
+give the lower bound in \eqref{eq:no-bergman-turn}.
+
+Thus every lifted phase $2\pi(n-\nu_n(k))$ is less than $2\pi$ up to
+$k=\kappa$. The model counts no completed turn at the first disk
+Dirichlet eigenvalue, although $N_{B_1}(\kappa^2)=1$.
+
+\status{This is an analytic failure of the spectral correspondence, not
+of P\'olya. The weighted coordinate shift has the correct trace but is
+not the Helmholtz differentiation shift.}
+
+\section{Other topological and global ideas explored}
+\label{sec:other}
+
+\subsection{Exact gluing rather than an unpaid slit}
+
+A Dirichlet slit raises eigenvalues and therefore has the wrong comparison
+direction. An exact gluing argument would instead retain the two banks as
+coupled Cauchy data and eliminate them by a Schur complement. In a
+concentric cylinder with negative radial eigenvalues $-\nu_p^2$, the
+periodic count is
+\[
+ \sum_p(2\lfloor\nu_p\rfloor+1),
+\]
+whereas a Dirichlet angular slit gives $\sum_p\lfloor2\nu_p\rfloor$.
+Away from angular thresholds their difference is
+\begin{equation}\label{eq:seam-cost}
+ \#\{p:\{\nu_p\}<1/2\}.
+\end{equation}
+It can involve many radial modes. One hole does not mean one missing
+index. Relative Maslov indices, boundary relations, or unitary
+scattering-network factorizations were suggested as frameworks for
+retaining the full seam index. No cancellation theorem was proved.
+
+\subsection{Meromorphic characteristics rather than division by free evolution}
+
+The scalar shifted-moment proof is given in
+Section~\ref{sec:scalar-moment}. Its operator extension fails if the
+transverse kinetic energy makes the potential indefinite. A quotient by
+free transverse evolution can also have uncancelled poles. The roadmap
+records, for angular order $m\ge1$ and logarithmic length $L\to\infty$,
+free zeros
+\[
+ z_L=im+\frac{i\pi^2}{2mL^2}-\frac{\pi^2}{m^2L^3}+O_m(L^{-4}).
+\]
+These enter every fixed shifted half-plane, and suitable exponential
+potentials do not cancel them. The suggested alternative was a signed
+zero--pole budget in a generalized Schur or Nevanlinna class \cite{Nevanlinna}, not an
+assumption that the poles disappear. A rank-one angular coupling remains
+infinite rank after the radial variable is retained; a finite Pontryagin
+index cannot simply be declared. This was a proposal, not a derived
+operator theorem.
+
+\subsection{Universal covers and flux}
+
+A long-cover or Floquet argument naturally controls an average over
+twists. The physical annulus is the untwisted fiber. On a circle, for
+$H_\alpha=(-i\partial_\theta+\alpha)^2$ and $0<\kappa<1/2$,
+\[
+ N_0(\kappa^2)=1,\qquad
+ \int_0^1N_\alpha(\kappa^2)\dd\alpha=2\kappa<1.
+\]
+Thus twist averaging can be smaller than the physical periodic count.
+Aharonov--Bohm flux reveals the missing seam index but does not remove it.
+
+\subsection{Self-similar shells}
+
+Let $p=d/(1-r)$ and $H(z)=p+r(z-p)$. Then $H(B_1)=B((d,0),r)$, and
+the shells $H^n(\Omega)$ partition $B_1$ up to the fixed point. Dirichlet
+bracketing gives the exact inequality
+\begin{equation}\label{eq:selfsimilar}
+ \sum_{n\ge0}N_\Omega(r^{2n}E)\le N_{B_1}(E).
+\end{equation}
+These are differently scaled copies, not a tiling by congruent domains.
+The inequality controls a scale average and does not isolate the
+unsmoothed term $N_\Omega(E)$. A new renewal inequality would be needed.
+
+\subsection{Inversion, doubling, and flat models}
+
+Circle inversion and the Schottky double organize holomorphic data, but
+under a conformal map the Helmholtz equation becomes
+$-\Delta v=E|F'|^2v$. Replacing the result by a flat torus or cylinder
+spectrum discards the mass density. Similarly, a determinant-one
+flattening does not allow the mixed kinetic term to be dropped: an exact
+determinant-one diagonal lower comparison of the homothetic metric would
+force zero eccentricity. Removing the mixed term by a change of variables
+alters the required potential derivative. These are comparison
+obstructions, not exclusions of all doubled or conformal formulations.
+
+\subsection{Heat traces, Riesz means, and orbital sums}
+
+Heat domination and integrated spectral inequalities cannot be inverted
+or differentiated to obtain an unsmoothed count without an additional
+positivity or Tauberian theorem. Taking absolute values of periodic-orbit
+contributions returns to remainder estimation and loses cancellations.
+The final relative-wave calculation in Section~\ref{sec:relative-wave}
+turns this general warning into an explicit sign-changing interaction
+term.
+
+\part{Physical operator formulations and geometric tests}
+
+\section{The canonical \texorpdfstring{$\bar\partial$}{d-bar} operator}
+\label{sec:canonical}
+
+\subsection{The spectrum is exact from the outset}
+
+On a smooth bounded planar domain let
+\[
+ T=\bpartial=\tfrac12(\partial_x+i\partial_y)
+\]
+be the maximal distributional operator in $L^2(\Omega)$. Its kernel is
+the Bergman space $A^2(\Omega)$; let $P$ be the orthogonal projection onto
+that kernel and put $Q=I-P$. Then
+\[
+ T^*=-\partial,\qquad\Dom T^*=H_0^1(\Omega),\qquad
+ TT^*=\tfrac14(-\Delta_\Omega^D).
+\]
+The canonical solution operator is
+\begin{equation}\label{eq:canonical-def}
+ C=T^*(TT^*)^{-1}=-4\partial(-\Delta_\Omega^D)^{-1}.
+\end{equation}
+It satisfies $TC=I$, $PC=0$, and $CT=Q$ on $\Dom T$. With
+$G=(TT^*)^{-1}=4(-\Delta_\Omega^D)^{-1}$,
+\begin{equation}\label{eq:canonical-spectrum}
+ C^*C=G,\qquad s_j(C)^2=\frac4{\lambda_j(\Omega)}.
+\end{equation}
+This is a genuine physical spectral correspondence, not a resonance
+interpretation of a model unitary.
+
+For $h\in A^2(\Omega)$, $T(\bar zh)=h$, so
+\begin{equation}\label{eq:canonical-hankel}
+ Ch=(I-P)(\bar zh).
+\end{equation}
+Thus $CP$ is the Hankel operator with symbol $\bar z$. If $Z$ is
+coordinate multiplication on the Bergman space, then
+\[
+ (CP)^*(CP)=[Z^*,Z].
+\]
+The canonical-solution/Hankel relation is classical; see
+\cite{HaslingerBergman,HaslingerRadial}.
+
+\subsection{Exact area on the holomorphic restriction}
+
+On $A_a$, let
+\[
+ m_n=\int_{A_a}|z|^{2n}\dd A,\qquad
+ e_n=z^n/\sqrt{m_n},\qquad n\in\Z.
+\]
+Bergman multiplication $B=M_z$ is the bilateral weighted shift with
+squared weights $m_{n+1}/m_n$. The weights tend to $1$ at $+\infty$ and
+to $a^2$ at $-\infty$. Telescoping gives
+\[
+ \Tr[(B^*)^p,B^p]=p(1-a^{2p}),\qquad p\ge1.
+\]
+For $F$ in \eqref{eq:mobius}, the coefficients of its positive powers
+are $c_p=(1-q^2)(-q)^{p-1}$. Rotational orthogonality and telescoping
+therefore give
+\begin{align}\label{eq:bergman-area}
+ \Tr[F(B)^*,F(B)]
+ &=\sum_{p\ge1}p|c_p|^2(1-a^{2p})\notag\\
+ &=1-\frac{a^2(1-q^2)^2}{(1-a^2q^2)^2}=1-r^2.
+\end{align}
+Conformal unitary equivalence of the Bergman spaces yields
+\begin{equation}\label{eq:CP-area}
+ \|CP\|_{\Sch_2}^2=\Tr(PGP)=\frac A\pi.
+\end{equation}
+The full Green operator $G$ is not trace class in dimension two; only
+the displayed compression is being traced.
+
+\subsection{Eccentricity is an explicit rational multiplier}
+
+The map
+\[
+ (\mathcal U_Fu)(z)=F'(z)u(F(z))
+\]
+is unitary from physical $L^2$ to $L^2(A_a)$ and maps the physical
+Bergman space onto $A^2(A_a)$. The complex derivative, rather than its
+absolute value, is essential for the latter property. The chain rule
+gives
+\[
+ \bpartial(\mathcal U_Fu)=\overline{F'}\,\mathcal U_F(\bpartial u).
+\]
+Uniqueness of the canonical solution then implies
+\begin{equation}\label{eq:canonical-mobius}
+ \mathcal U_FC_\Omega\mathcal U_F^{-1}
+ =C_aM_{\overline{F'}}
+ =(1-q^2)C_a(I+qM_{\bar z})^{-2}
+ =:\mathcal C_{a,q}.
+\end{equation}
+In particular,
+\[
+ \mathcal C_{a,q}P_a=(I-P_a)M_{\overline F}P_a.
+\]
+The complete P\'olya problem becomes
+\begin{equation}\label{eq:weak-schatten-target}
+ j\,s_j(\mathcal C_{a,q})^2
+ \le\|\mathcal C_{a,q}P_a\|_{\Sch_2}^2,
+ \qquad0<a<1,\quad0\le q<1,\quad j\ge1.
+\end{equation}
+This is an exact reformulation, not an established weak-Schatten estimate.
+
+\subsection{Coordinate commutators}
+
+Let $Z=M_z$ now act on full $L^2(\Omega)$. The canonical property gives
+\begin{equation}\label{eq:dbar-commutator}
+ [M_{\bar z},C]=C^2.
+\end{equation}
+Indeed both sides have $\bpartial$ equal to $C$ and lie in
+$A^2(\Omega)^\perp$. Multiplication by $\bar z$ preserves this orthogonal
+complement. More generally, for holomorphic $F$,
+\begin{equation}\label{eq:dbar-F-commutator}
+ [M_{\overline F},C_a]=C_aM_{\overline{F'}}C_a.
+\end{equation}
+The commutator retains the relation between multiplication and
+\emph{differentiation} that the naive weighted-shift substitutions lost.
+
+\section{The weighted magnetic test rules out an abstract shortcut}
+\label{sec:magnetic}
+
+On $B_1$ use
+\[
+ L_b^2=L^2(B_1,e^{b|z|^2}\dd A),\qquad b>0,
+\]
+let $T_b=\bpartial$ be maximal, $P_b$ the weighted Bergman projection,
+and $C_b$ the canonical inverse. Then
+\[
+ T_b^*=-\partial-b\bar z
+\]
+with Dirichlet boundary condition. The holomorphic and coordinate
+identities still hold:
+\[
+ C_bP_b=(I-P_b)M_{\bar z}P_b,\qquad
+ [M_{\bar z},C_b]=C_b^2.
+\]
+The weighted Bergman coordinate shift has squared weights tending to
+one, so telescoping yields
+\begin{equation}\label{eq:magnetic-area}
+ \|C_bP_b\|_{\Sch_2}^2=1
+ \quad\hbox{for every }b>0.
+\end{equation}
+Nevertheless, $\|C_b\|\to\infty$.
+
+Choose $\chi\in C_c^\infty(B_1)$ equal to one on $|z|\le1/2$, and set
+$u_b=\chi e^{-b|z|^2}$. The first-order terms cancel:
+\[
+ T_b^*u_b=-(\partial\chi)e^{-b|z|^2}.
+\]
+Consequently,
+\[
+ \|u_b\|_b^2\ge\frac\pi b(1-e^{-b/4}),\qquad
+ \|T_b^*u_b\|_b^2\le C e^{-b/4}.
+\]
+The variational principle gives
+\[
+ \lambda_1(T_bT_b^*)\le C'b e^{-b/4}\to0.
+\]
+Since $C_b^*C_b=(T_bT_b^*)^{-1}$,
+\begin{equation}\label{eq:magnetic-counterexample}
+ s_1(C_b)^2\longrightarrow\infty,
+ \qquad\|C_bP_b\|_{\Sch_2}^2=1.
+\end{equation}
+Thus canonical solvability, the coordinate commutator, and a positive
+holomorphic area defect do not imply the proposed abstract singular-value
+bound. This is not a counterexample to flat Dirichlet P\'olya. After
+unitary conjugation, weighted $\bpartial$ is related to magnetic Pauli
+factorization; see \cite{HaslingerMagnetic}.
+
+On interior test functions the distinction is
+\[
+ [T,T^*]=0\quad\hbox{in the flat case},\qquad
+ [T_b,T_b^*]=-bI.
+\]
+The first equation is a differential identity, not commutation of the
+full boundary realizations. The flat Green operator also has the real
+symmetry $JGJ=G$, where $J$ is complex conjugation.
+
+\section{Flatness identities and the exact missing sign}
+\label{sec:flatness}
+
+\subsection{An antilinear factorization}
+
+Write $\overline C=JCJ$. Since $G$ is real and $\bpartial G=-\overline C$,
+the canonical identity $C\bpartial=Q$ gives immediately
+\begin{equation}\label{eq:flat-factor}
+ C\overline C=-QG.
+\end{equation}
+A coordinate calculation also gives
+\begin{equation}\label{eq:flat-commutator}
+ [Z,C]=PG,\qquad[M_{\bar z},C]=C^2.
+\end{equation}
+For clarity, $[T,Z]=0$, $[T^*,Z]=-I$, and $[TT^*,Z]=-T$ on the
+appropriate Dirichlet domains. Thus $[G,Z]=GTG$ and
+$[Z,C]=C\overline C+G=PG$. These intermediate differential calculations
+can first be made on the Dirichlet Laplacian domain; the resulting
+identities are bounded-operator identities.
+
+On $QL^2$, the antilinear operator $\mathcal A=CJ$ maps the space into
+itself and satisfies
+\begin{equation}\label{eq:antilinear}
+ \mathcal A^2=-QGQ.
+\end{equation}
+Every nonzero eigenvalue of the compressed operator $QGQ$ has even
+complex multiplicity: its eigenspace is invariant under $\mathcal A$,
+and after rescaling $\mathcal A^2=-I$. This says nothing directly about
+the multiplicities of the full physical Green operator $G$.
+
+\subsection{Quasinilpotence of the canonical inverse}
+
+If $Cf=\zeta f$ with $\zeta\ne0$, then $Pf=0$ and
+$\bpartial f=\zeta^{-1}f$. Hence $f=e^{\bar z/\zeta}h$ for a holomorphic
+$h$. Coordinate multiplication $B$ on $A^2(\Omega)$ is bounded and
+\[
+ P(e^{\bar z/\zeta}h)=e^{B^*/\zeta}h.
+\]
+The exponential is invertible, so $Pf=0$ forces $h=0$. Therefore $C$
+has no nonzero eigenvalues. Compactness implies
+\begin{equation}\label{eq:quasinilpotent}
+ \sigma(C)=\{0\}.
+\end{equation}
+This is compatible with nonzero singular values and does not bound them.
+
+\subsection{A trace identity at the physical threshold}
+
+Let $L=-\Delta_\Omega^D$, choose a real orthonormal eigenbasis
+$Lu_j=\lambda_ju_j$, and put
+\[
+ z_{ij}=\int_\Omega z\,u_iu_j\dd A.
+\]
+Then $z_{ij}=z_{ji}$, although the matrix is not Hermitian. The physical
+commutator $[L,M_{\bar z}]=-4\partial$ gives
+\[
+ \ip{u_i}{Cu_j}
+ =\left(\frac{\lambda_i}{\lambda_j}-1\right)\overline{z_{ij}},
+\]
+with a consistent matrix-element convention. The diagonal of
+$[Z,C]=PG$ is
+\[
+ \frac4{\lambda_i}\|Pu_i\|^2
+ =\sum_j\left(\frac{\lambda_j}{\lambda_i}
+             -\frac{\lambda_i}{\lambda_j}\right)|z_{ij}|^2.
+\]
+Summing over $i\le n$ cancels all terms internal to the first $n$ indices:
+\begin{equation}\label{eq:bergman-transition}
+ \sum_{i\le n}\frac4{\lambda_i}\|Pu_i\|^2
+ =\sum_{i\le n<j}(\lambda_j-\lambda_i)
+ \left(\frac1{\lambda_i}+\frac1{\lambda_j}\right)|z_{ij}|^2.
+\end{equation}
+The coordinate sum rule is
+\[
+ \sum_j(\lambda_j-\lambda_i)|z_{ij}|^2=2,
+\]
+because
+\[
+ \int_\Omega|\nabla(zu_i)|^2-\lambda_i|zu_i|^2
+ =\int_\Omega|\nabla z|^2u_i^2=2.
+\]
+Thus
+\begin{equation}\label{eq:coordinate-sum}
+ \sum_{i\le n<j}(\lambda_j-\lambda_i)|z_{ij}|^2=2n.
+\end{equation}
+This is the coordinate-commutator mechanism in spectral sum rules; see
+\cite{HarrellStubbe} for broader background.
+
+Subtracting $2/\lambda_n$ times \eqref{eq:coordinate-sum} from
+\eqref{eq:bergman-transition}, and using \eqref{eq:CP-area}, gives
+\begin{equation}\label{eq:missing-sign}
+\begin{split}
+ \frac A\pi-\frac{4n}{\lambda_n}
+ ={}&\sum_{j>n}\frac4{\lambda_j}\|Pu_j\|^2\ 
+ +\sum_{i\le n<j}(\lambda_j-\lambda_i)\nobreak\\[-2pt]
+ &\hspace{13mm}\cdot
+ \left(\frac1{\lambda_i}+\frac1{\lambda_j}
+                    -\frac2{\lambda_n}\right)|z_{ij}|^2.
+\end{split}
+\end{equation}
+Multiplication by $z$ preserves the smooth Dirichlet Laplacian domain,
+so for fixed $i$ the sums are absolutely convergent; for example,
+$\sum_j\lambda_j^2|z_{ij}|^2<\infty$. If a multiplicity is split by
+$n$, its cross-threshold terms have $\lambda_j-\lambda_i=0$.
+
+\status{The left side of \eqref{eq:missing-sign} has exactly the desired
+P\'olya sign. The first sum is nonnegative, but the second is not: for
+$i=n$ and $\lambda_j>\lambda_n$, its parenthesis is
+$1/\lambda_j-1/\lambda_n<0$. No comparison proving that the high-energy
+Bergman mass compensates this negative part was obtained. The earlier
+hope that flatness or even multiplicities of $QGQ$ automatically give the
+sharp weak-Schatten bound is therefore not justified.}
+
+Tracing the first $n$ eigenvectors of $G$ gives
+$\sum_{i\le n}4/\lambda_i$, not $4n/\lambda_n$. The partial trace grows
+logarithmically and cannot be bounded by the fixed area trace. Similarly,
+replacing the full $G$ by its compression $QGQ$ changes the spectral
+count. These are separate invalid shortcuts.
+
+\section{Shape derivatives and failures of endpoint comparison}
+\label{sec:shape}
+
+\subsection{What stationarity actually implies}
+
+For a simple normalized eigenfunction, Hadamard's formula gives
+\[
+ \partial_d\lambda_j
+ =\int_{\partial B_r(d)}|\partial_\nu u|^2\cos\phi\dd s,
+ \qquad
+ \partial_r\lambda_j
+ =\int_{\partial B_r(d)}|\partial_\nu u|^2\dd s.
+\]
+At an interior critical point of $(1-r^2)\lambda_j$, put
+\[
+ I_1=\int_{\partial B_r(d)}|\partial_\nu u|^2\cos\phi\dd s,
+ \qquad I_{\rm in}=\int_{\partial B_r(d)}|\partial_\nu u|^2\dd s.
+\]
+Then
+\[
+ I_1=0,\qquad I_{\rm in}=\frac{2r\lambda}{1-r^2}.
+\]
+Rellich's identity about the outer center reads
+\[
+ I_{\rm out}-rI_{\rm in}-dI_1=2\lambda.
+\]
+Consequently,
+\begin{equation}\label{eq:stationary-flux}
+ \frac{I_{\rm out}}{2\pi}
+ =\frac{I_{\rm in}}{2\pi r}=\frac\lambda A.
+\end{equation}
+Equal boundary averages and a vanishing first moment do not imply
+constant normal derivative, and do not contain the rank $j$. They are
+not an overdetermined boundary problem of Serrin type. At a multiple
+eigenvalue the full Hermitian Hadamard matrices, not an arbitrary branch,
+are required. A spectral-projector or second-variation inequality would
+be additional new information; none was established.
+
+\subsection{Fixed conformal modulus: even comparison with the better endpoint fails}
+\label{sec:modulus-counterexample}
+
+At fixed $a$, varying $q$ in \eqref{eq:mobius} deforms a concentric
+annulus toward a disk with a shrinking boundary-adjacent hole. The
+proposed global comparison was
+\begin{equation}\label{eq:false-modulus}
+ (1-r^2)\lambda_j(F_q(A_a))
+ \ge\min\{(1-a^2)\lambda_j(A_a),\lambda_j(B_1)\}.
+\end{equation}
+The analysis gave an analytic counterargument already for $j=2$.
+
+Let $\kappa=j_{1,1}$, $\Lambda=\kappa^2=\lambda_2(B_1)$, and choose
+\[
+ u(\rho,\theta)=cJ_1(\kappa\rho)\sin\theta,
+ \qquad\|u\|_{L^2(B_1)}=1.
+\]
+At $p=(q,0)$, $u(p)=0$ and
+\[
+ \alpha(q)=\partial_yu(p)=cJ_1(\kappa q)/q\longrightarrow0
+ \quad(q\uparrow1).
+\]
+For a small hole $B(p,\varepsilon)$, construct $V_\varepsilon\in H_0^1(B_1)$
+equal to $u$ inside it. Its leading exterior term is the dipole
+\[
+ V_\varepsilon(p+\rho e^{i\theta})
+ =\alpha(q)\frac{\varepsilon^2}{\rho}\sin\theta.
+\]
+Cut off at fixed distance and match the higher angular data. The leading
+interior and exterior energies are each
+$\pi|\alpha(q)|^2\varepsilon^2$; higher terms and the remote cutoff are
+$o(\varepsilon^2)$. Also
+$\|V_\varepsilon\|^2=O(\varepsilon^4\log(1/\varepsilon))$.
+The eigenfunction identity gives
+\[
+ q_\Lambda(u-V_\varepsilon)=q_\Lambda(V_\varepsilon),
+ \quad q_\Lambda(v)=\int(|\nabla v|^2-\Lambda|v|^2).
+\]
+Hence the odd trial function $u-V_\varepsilon$ has quotient
+\[
+ \Lambda+2\pi|\alpha(q)|^2\varepsilon^2+o(\varepsilon^2).
+\]
+An even cut-off ground-state trial has quotient tending to
+$\lambda_1(B_1)<\Lambda$. Reflection makes the two trial functions
+orthogonal for both mass and energy. Min--max therefore gives
+\begin{equation}\label{eq:small-hole-normalized}
+ (1-\varepsilon^2)\lambda_2(B_1\setminus\overline{B(p,\varepsilon)})
+ \le\Lambda+
+ (2\pi|\alpha(q)|^2-\Lambda)\varepsilon^2+o(\varepsilon^2).
+\end{equation}
+For fixed $q$ close enough to one, this is strictly below $\Lambda$.
+This argument treats the double disk eigenvalue by a trial space, not
+by misapplying a simple-eigenvalue perturbation theorem. General
+$u$-capacity background is in \cite{Capacity}.
+
+For the concentric annulus, its order-one root satisfies
+\[
+ J_1(k)Y_1(ak)-Y_1(k)J_1(ak)=0.
+\]
+The small-argument expansion and Wronskian yield
+\[
+ k=\kappa+\frac{a^2\kappa}{2J_1'(\kappa)^2}+o(a^2),
+\]
+so
+\begin{equation}\label{eq:small-concentric-normalized}
+ (1-a^2)\lambda_2(A_a)
+ =\Lambda+a^2\Lambda
+ \left(\frac1{J_2(\kappa)^2}-1\right)+o(a^2)>\Lambda.
+\end{equation}
+Here $J_1'(\kappa)=-J_2(\kappa)$ and $|J_2(\kappa)|<1$.
+Along the actual M\"obius family,
+$r=a(1-q^2)+O(a^3)$ and $d=q+O(a^2)$, so the preceding construction
+applies uniformly for the fixed $q$. Thus, for small $a$,
+\[
+ (1-r^2)\lambda_2(F_q(A_a))
+ <\min\{(1-a^2)\lambda_2(A_a),\lambda_2(B_1)\}.
+\]
+This refutes \eqref{eq:false-modulus}, not P\'olya. The hole can exploit
+a nodal eigenfunction even at fixed conformal modulus.
+
+\subsection{Fixed radius: the minimum need not be concentric or tangent}
+\label{sec:fixed-radius-counterexample}
+
+A second proposed reduction, now at fixed small hole radius, was
+\begin{equation}\label{eq:false-fixed-radius}
+ \lambda_j(\Omega_{\varepsilon,d})
+ \ge\min\{\lambda_j(\Omega_{\varepsilon,0}),
+          \lambda_j(\Omega_{\varepsilon,1-\varepsilon})\}.
+\end{equation}
+All domains have the same area. The analysis developed the following
+counterargument, including an explicit tangent-hole capacity calculation.
+
+\begin{recorded}[Interior displacement minima at infinitely many indices]
+Let $\kappa_n=j_{0,n}$, $p_n=\kappa_{n-1}/\kappa_n$ for $n\ge2$, and
+let $\ell_n$ be the disk index of the simple radial eigenvalue
+$\kappa_n^2$. For sufficiently large fixed $n$ and then sufficiently
+small $\varepsilon>0$,
+\begin{equation}\label{eq:fixed-radius-failure}
+ \lambda_{\ell_n}(\Omega_{\varepsilon,p_n})
+ <\min\{\lambda_{\ell_n}(\Omega_{\varepsilon,0}),
+        \lambda_{\ell_n}(\Omega_{\varepsilon,1-\varepsilon})\}.
+\end{equation}
+The tangent term is the Friedrichs realization. The leading capacity
+constants are derived below; the blow-up passage and simple-eigenvalue
+perturbation are part of the argument, not a consequence of the interior
+small-hole theorem alone.
+\end{recorded}
+
+The normalized radial eigenfunction is
+\[
+ u_n(\rho)=\frac{J_0(\kappa_n\rho)}{\sqrt\pi|J_1(\kappa_n)|},
+ \qquad
+ |u_n'(1)|^2=\frac{\kappa_n^2}\pi,
+\]
+and
+\begin{equation}\label{eq:radial-derivative-ratio}
+ \frac{|u_n'(p_n)|^2}{|u_n'(1)|^2}
+ =\frac{J_1(\kappa_{n-1})^2}{J_1(\kappa_n)^2}\longrightarrow1.
+\end{equation}
+Simplicity and the noncoincidence of distinct integer-order Bessel zeros,
+as well as the large-zero asymptotics, are the standard facts used here
+\cite{DLMF}. The order of limits is important: fix $n$, then shrink the
+hole.
+
+The three leading shifts recorded here are
+\begin{align}\label{eq:three-hole-shifts}
+ \lambda_{\ell_n}(\Omega_{\varepsilon,0})
+ &=\kappa_n^2+\frac{2\pi|u_n(0)|^2}{|\log\varepsilon|}
+       +o(|\log\varepsilon|^{-1}),\notag\\
+ \lambda_{\ell_n}(\Omega_{\varepsilon,p_n})
+ &=\kappa_n^2+2\pi|u_n'(p_n)|^2\varepsilon^2+o(\varepsilon^2),\\
+ \lambda_{\ell_n}(\Omega_{\varepsilon,1-\varepsilon})
+ &=\kappa_n^2+\frac{\pi^3}{3}|u_n'(1)|^2\varepsilon^2
+       +o(\varepsilon^2).\notag
+\end{align}
+
+\paragraph{From capacity to the simple eigenvalue shift.}
+For a normalized simple disk eigenfunction $u$, let $w_\varepsilon$
+minimize the Dirichlet energy in $H_0^1(B_1)$ subject to
+$w_\varepsilon=u$ on the hole, and let
+$q_\varepsilon=\int|\nabla w_\varepsilon|^2$. Then
+\begin{equation}\label{eq:capacity-shift}
+ \lambda_\ell(B_1\setminus K_\varepsilon)-\lambda_\ell(B_1)
+ =q_\varepsilon+o(q_\varepsilon).
+\end{equation}
+The mechanism is the one studied in \cite{Capacity}. To see the relevant
+estimate here, set $v_\varepsilon=u-w_\varepsilon$. Energy orthogonality
+gives
+\[
+ \int|\nabla v_\varepsilon|^2=\lambda-q_\varepsilon,\qquad
+ \|v_\varepsilon\|^2
+ =1-2q_\varepsilon/\lambda+\|w_\varepsilon\|^2.
+\]
+Moreover $\|w_\varepsilon\|^2=o(q_\varepsilon)$: normalize by
+$\sqrt{q_\varepsilon}$, use weak compactness in $H_0^1(B_1)$, and test
+away from the limiting point. Every weak limit is harmonic with zero
+Dirichlet trace and hence zero; an interior point is removable by its
+zero $H^1$ capacity. Compactness in $L^2$ proves the claim. The residual
+of $v_\varepsilon$ at $\lambda$ has squared norm $o(q_\varepsilon)$.
+Spectral convergence and the isolation of the simple eigenvalue then give
+\eqref{eq:capacity-shift}.
+
+At an interior nodal point the rescaled datum is $X$ on the unit disk.
+The minimizing extension is $X$ inside and $X/(X^2+Y^2)$ outside. Its
+interior and exterior energies are each $\pi$, giving $2\pi$. At the
+center the nonzero constant datum gives the logarithmic capacity term.
+
+\paragraph{The tangent half-plane problem.}
+Blow up the contact point by $Z=i(1-z)/\varepsilon=X+iY$. The outer disk
+becomes $Y>\varepsilon|Z|^2/2$ and the hole is exactly
+$K=\{|Z-i|<1\}$. In the limit the ambient domain is $H=\{Y>0\}$,
+and the normalized datum is a multiple of $Y$ on $K$.
+Let $V=Y$ on $K$, let $V=0$ on $\partial H$, and minimize the energy
+outside $K$. Write $V=Y-h$ there. Inversion $w=-1/Z$ maps the exterior
+to $0<\Im w<1/2$. The required harmonic function is
+\begin{equation}\label{eq:tangent-harmonic}
+ h(Z)=-\Im[\pi\coth(\pi w)],\qquad w=-1/Z.
+\end{equation}
+It vanishes on both boundary components and satisfies
+\[
+ h(Z)=Y-\frac{\pi^2}{3}\frac{Y}{|Z|^2}+O(|Z|^{-3})
+ \quad(|Z|\to\infty).
+\]
+Green's identity gives
+\[
+ \int_K|\nabla Y|^2+\int_{H\setminus K}|\nabla V|^2
+ =\int_{\partial K}Y\partial_{n_K}h.
+\]
+Apply Green's second identity to $Y,h$ on a truncated exterior. If
+$c=\pi^2/3$, the large semicircle contributes
+$2c\int_0^\pi\sin^2\theta\dd\theta=\pi c$. Therefore
+\begin{equation}\label{eq:tangent-capacity}
+ \int_K|\nabla Y|^2+\int_{H\setminus K}|\nabla V|^2=\pi^3/3.
+\end{equation}
+The passage from the rescaled disk uses lower semicontinuity after zero
+extension for the lower bound, and approximation of a finite-energy
+zero-trace correction away from the boundary and contact point for the
+upper bound. The cusp is not ignored; the density statement and recovery
+sequence are needed to identify this limiting capacity.
+
+Since $2\pi<\pi^3/3$, \eqref{eq:radial-derivative-ratio} makes the
+interior nodal placement smaller than the tangent shift for all large
+fixed $n$. It is also smaller than the logarithmic concentric shift.
+This gives \eqref{eq:fixed-radius-failure}. Fixed-rank spectral continuity
+at tangency then yields an actual interior displacement minimum.
+
+\status{The endpoint principle is refuted by this recorded argument,
+not P\'olya. It still leaves open a selective statement that an interior
+minimum \emph{below the P\'olya threshold} is impossible. Such a theorem
+would have to use the rank, which the first-variation identities do not
+supply.}
+
+\section{The scalar shifted moment and its exact limitations}
+\label{sec:scalar-moment}
+
+A useful independent ingredient of the roadmap is a scalar theorem. Let
+$V>0$ be $C^1$ on $(a_0,b_0)$ with $V'\ge4cV$, $c\ge0$. If the
+nonpositive Dirichlet eigenvalues of $-\partial_t^2-V$ are
+$-\kappa_j^2$, including zero, then
+\begin{equation}\label{eq:shifted-moment}
+ \sum_j(\kappa_j+c)<\frac14\int_{a_0}^{b_0}V(t)\dd t.
+\end{equation}
+The roadmap supplies the following proof. Solve
+\[
+ w_z''+2zw_z'+Vw_z=0,\qquad
+ w_z(a_0)=1,\quad w_z'(a_0)=0,\quad D(z)=w_z(b_0).
+\]
+The exact identity
+\[
+ \frac d{dt}\left(|w_z|^2+\frac{|w_z'|^2}{V}\right)
+ =-\left(4\Re z+\frac{V'}V\right)\frac{|w_z'|^2}{V}
+\]
+makes $D$ holomorphic and bounded by one in $\Re z\ge-c$. Its Volterra
+formula gives
+\[
+ \lim_{R\to+\infty}R(1-D(R))=\frac12\int V.
+\]
+If $s_j''+(V-\kappa_j^2)s_j=0$, $s_j(a_0)=0$, $s_j'(a_0)=1$, the
+Wronskian gives
+\[
+ D(\kappa_j)=e^{-\kappa_j(b_0-a_0)}/s_j'(b_0),
+ \qquad\operatorname{sgn}D(\kappa_j)=(-1)^j.
+\]
+There are real zeros $\xi_1>\kappa_1$ and
+$\kappa_j<\xi_j<\kappa_{j-1}$ for $j\ge2$. Dividing by the Blaschke
+factors $(z-\xi_j)/(z+\xi_j+2c)$ and evaluating at positive infinity
+yields
+\[
+ \sum_j2(\xi_j+c)\le\frac12\int V.
+\]
+Since each $\xi_j>\kappa_j$, \eqref{eq:shifted-moment} follows.
+
+For $V=Ee^{2t}$ on $(\log r,0)$, choose $c=1/2$. Separation gives
+\[
+ N_{r,0}(E)=\sum_j(2\lfloor\kappa_j\rfloor+1)
+ \le\sum_j(2\kappa_j+1)<E(1-r^2)/4.
+\]
+The half-unit shift pays precisely for the angular zero mode.
+
+For an eccentric M\"obius weight, the uniform bound from
+\eqref{eq:loggrowth} only gives $c=(1-q)/(2(1+q))<1/2$. Treating angles
+independently discards coupling; incorporating $\partial_\theta^2$ makes
+the operator potential indefinite; the trace of a positive multiplication
+potential over all angular modes is infinite. These are hypothesis
+failures, not estimates that may be silently weakened. The Toeplitz--Hankel
+system in the next section retains the coupling rather than discarding it.
+
+\section{An exact first-order Toeplitz--Hankel system}
+\label{sec:firstorder}
+
+\subsection{From the physical Helmholtz equation}
+
+In the conformal coordinates of Section~\ref{sec:conformal}, let
+\[
+ D_\theta=-i\partial_\theta,\qquad
+ b(t,\theta)=zF'(z)=\frac{(1-q^2)z}{(1+qz)^2},\quad z=e^{t+i\theta}.
+\]
+The equation is
+\[
+ u_{tt}+u_{\theta\theta}+k^2|b|^2u=0,
+ \qquad u(\log a,\theta)=u(0,\theta)=0.
+\]
+For $k>0$ define
+\[
+ v=\frac{u_t-D_\theta u}{k\overline b}.
+\]
+Because $(\partial_t+D_\theta)\overline b=0$, the second-order problem
+is exactly equivalent to
+\begin{equation}\label{eq:firstorder-uv}
+ u_t=D_\theta u+k\overline b\,v,\qquad
+ v_t=-D_\theta v-kb\,u,
+ \qquad u|_{t=\log a}=u|_{t=0}=0.
+\end{equation}
+Applying $\partial_t+D_\theta$ to the first equation verifies the
+second-order equation. Conversely the definition of $v$ gives the
+second equation. Since $b\ne0$ on the closed annulus, this preserves
+physical eigenspaces and multiplicities.
+
+\subsection{One-sided angular coefficients}
+
+The expansion has only positive angular frequencies:
+\begin{equation}\label{eq:bcoeff}
+ b(t,\theta)=\sum_{\ell\ge1}b_\ell(t)e^{i\ell\theta},\qquad
+ b_\ell=(1-q^2)\ell(-q)^{\ell-1}e^{\ell t}.
+\end{equation}
+Put $c=(1-q^2)e^t$, $\rho=-qe^t$ and define on $\ell^2(\N_0)$
+\begin{equation}\label{eq:LH}
+ L=c(I-\rho S)^{-2},\qquad
+ H_{ij}=c(i+j+2)\rho^{i+j+1},\qquad
+ De_n=(n+\tfrac12)e_n.
+\end{equation}
+These are the exact angular blocks of multiplication by $b$.
+If $u_m,v_m$ are Fourier coefficients, set
+\[
+ f_{+,n}=e^{t/2}u_n,\quad f_{-,n}=e^{t/2}u_{-n-1},\quad
+ g_{-,n}=e^{t/2}v_{-n},\quad g_{+,n}=e^{t/2}v_{n+1}.
+\]
+Then \eqref{eq:firstorder-uv} becomes
+\begin{equation}\label{eq:LH-system}
+\begin{aligned}
+ f_+'&=Df_++kL^*g_+,\\
+ g_-'&=Dg_--kL^*f_-,\\
+ f_-'&=-Df_-+kLg_-+kHg_+,\\
+ g_+'&=-Dg_+-kLf_+-kHf_-.
+\end{aligned}
+\end{equation}
+The boundary conditions are exactly
+\begin{equation}\label{eq:LH-boundary}
+ f_+(\log a)=f_-(\log a)=f_+(0)=f_-(0)=0.
+\end{equation}
+Since $D$ is unbounded, this is an elliptic boundary-value system, not a
+bounded ODE on arbitrary $\ell^2$ initial data. On the smooth Fourier
+coefficients of physical eigenfunctions all equations are legitimate.
+At $q=0$, $L=e^tI$, $H=0$, and the system separates into the usual radial
+problems, with angular order zero once and every positive order twice.
+
+\subsection{The eccentric coupling satisfies exact algebraic constraints}
+
+The Toeplitz and Hankel blocks obey
+\begin{equation}\label{eq:LH-normal}
+ H^2=L^*L-LL^*,\qquad HL=L^*H.
+\end{equation}
+The relation $HS=S^*H$ gives the second identity by the series for $L$;
+the first follows by retaining the missing negative indices in the two
+Toeplitz products. Equivalently,
+\[
+ \begin{pmatrix}L&H\\0&L^*\end{pmatrix}
+\]
+is normal. Thus $H$ is not an independent arbitrary perturbation: it is
+the defect completing the unilateral blocks to bilateral multiplication.
+
+Let $\mathbf v=(\rho^n)_{n\ge0}$ and
+$\mathbf w=((n+1)\rho^n)_{n\ge0}$. Then
+\begin{equation}\label{eq:H-rank}
+ H=c\rho(\mathbf w\mathbf v^*+\mathbf v\mathbf w^*).
+\end{equation}
+It has angular rank two for $q>0$ and vanishes for $q=0$.
+Since $(I-\rho S)^2\mathbf w=e_0$ and
+$(I-\rho S)^2\mathbf v=e_0-\rho e_1$,
+\begin{equation}\label{eq:H-corner}
+ L^{-1}H(L^*)^{-1}
+ =\frac{\rho}{c}\bigl(2e_0e_0^*-\rho e_0e_1^*-\rho e_1e_0^*\bigr).
+\end{equation}
+The displayed $2\times2$ corner is indefinite for $q>0$, its determinant
+being $-\rho^4/c^2$. Furthermore, rank two at each radius is not finite
+rank on $L^2((\log a,0);\ell^2)$; the radial variable survives. No fixed
+additive correction of two eigenvalues follows.
+
+\subsection{Radial variation and exact area}
+
+The same operator satisfies
+\begin{equation}\label{eq:L-derivative}
+ L'=L+[D,L],\qquad
+ L^{-1}L'=(I+\rho S)(I-\rho S)^{-1}.
+\end{equation}
+Its real part is
+\begin{equation}\label{eq:positive-logderivative}
+ \Re(L^{-1}L')
+ =(1-\rho^2)(I-\rho S^*)^{-1}(I-\rho S)^{-1}>0.
+\end{equation}
+Every diagonal entry equals one. Thus for the first-$M$ coordinate
+projection $P_M$,
+\begin{equation}\label{eq:trace-logderivative}
+ \Tr(P_M\Re(L^{-1}L')P_M)=M.
+\end{equation}
+Replacing the real part by its smallest eigenvalue yields only
+$(1-|\rho|)/(1+|\rho|)$ and loses the sharp half-unit shift. Its exact
+trace retains more information than that scalar lower bound. This is
+the operator form of the mean-one Poisson kernel.
+
+The area is also encoded in the same block:
+\begin{equation}\label{eq:L-area}
+ A=2\pi\int_{\log a}^0\|L(t)e_0\|^2\dd t.
+\end{equation}
+Indeed $\|Le_0\|^2=\sum_{\ell\ge1}|b_\ell|^2$, and explicitly
+\[
+ \|Le_0\|^2=c^2\frac{1+\rho^2}{(1-\rho^2)^3},\qquad
+ \int_{\log a}^0\|Le_0\|^2\dd t=\frac{1-r^2}{2}.
+\]
+
+\begin{target}[The coupled shifted count]\label{target:LH}
+Let $\mathcal N(k)$ count the positive resonances of
+\eqref{eq:LH-system}--\eqref{eq:LH-boundary} up to $k$, with
+multiplicity. Prove
+\begin{equation}\label{eq:LH-target}
+ \mathcal N(k)<\frac{k^2}{2}
+ \int_{\log a}^0\|L(t)e_0\|^2\dd t.
+\end{equation}
+Since $\mathcal N(k)=N_{r,d}(k^2)$, this is the full strict target,
+not a theorem proved by the reformulation.
+\end{target}
+
+The total-norm energy identity is indefinite:
+\begin{align}\label{eq:LH-energy}
+ \frac d{dt}(&\|f_+\|^2+\|g_-\|^2+\|f_-\|^2+\|g_+\|^2)\notag\\
+ &=2\ip{Df_+}{f_+}+2\ip{Dg_-}{g_-}
+   -2\ip{Df_-}{f_-}-2\ip{Dg_+}{g_+}.
+\end{align}
+All off-diagonal terms cancel. This does not furnish a positive
+trace-class phase budget. A transformation using $L^{-1}$ also
+differentiates $L^{-1}$, generating \eqref{eq:L-derivative}; it cannot
+remove $H$ for free. The trace identity \eqref{eq:trace-logderivative}
+controls an entire angular compression, not the directions selected by
+physical resonances. No implication from these exact identities to
+\eqref{eq:LH-target} was proved.
+
+\part{Dynamics, microlocal analysis, and the relative propagator}
+
+\section{Classical first returns to the inner circle}
+\label{sec:dynamics}
+
+\subsection{The exact noninteracting component}
+
+For the unit-speed billiard flow on $S^*\Omega$, put $p=x\wedge v$ on a
+free flight and $R=d+r$. Reflection at the outer unit circle preserves
+$p$. The set
+\begin{equation}\label{eq:Wset}
+ \mathcal W=\{(x,v):|x\wedge v|>R\}
+\end{equation}
+is invariant: its circular caustic stays outside the hole. Modulo a
+Liouville-null set, these are all trajectories that never encounter the
+hole. For fixed $p$, an irrational disk rotation makes chord orientations
+dense, and a line at signed distance $p$ meets the displaced disk for an
+open set of orientations precisely when $|p|<d+r$. The exceptional
+rational rotation numbers form a countable set of $p$-values. A reflection
+at the hole cannot enter $\mathcal W$, since $|x\wedge v|\le|x|\le R$
+there. Recurrence in finite Liouville measure gives almost-everywhere
+returns on the saturation of the inner section.
+
+Parametrize oriented lines by direction $\alpha$ and signed distance
+$p$. The chord length is $2\sqrt{1-p^2}$. Hence
+\begin{equation}\label{eq:Wvolume}
+ \vol(\mathcal W)
+ =2\pi\int_{|p|>R}2\sqrt{1-p^2}\dd p
+ =4\pi(\arccos R-R\sqrt{1-R^2}).
+\end{equation}
+This is an exact phase-space volume, not an eigenvalue count.
+
+\subsection{The return-time identity}
+
+On the inner circle use arclength $s$ and tangential velocity component
+$\zeta\in(-1,1)$, with velocity pointing into the annulus. Let
+$\tau_{\rm ret}(s,\zeta)$ be the time to the next inner collision,
+including intervening outer reflections. The invariant transverse measure
+is $\dd s\dd\zeta$. Suspending the return map gives
+\begin{equation}\label{eq:return-volume}
+ \int_{\partial B((d,0),r)}\int_{-1}^{1}
+ \tau_{\rm ret}(s,\zeta)\dd\zeta\dd s
+ =2\pi A-4\pi(\arccos R-R\sqrt{1-R^2}).
+\end{equation}
+This is the first-return Santal\'o identity with the nonreturning
+component removed; see \cite{Stoyanov} for the distinction in the
+presence of trapping. The section has measure $4\pi r$, so its mean
+return time is
+\[
+ \frac{A-2(\arccos R-R\sqrt{1-R^2})}{2r}.
+\]
+The classical decomposition is not an exact orthogonal decomposition of
+the Dirichlet spectrum. Microlocal separation of whispering-gallery and
+interacting states would still have to control quantum coupling.
+
+\section{Axial dynamics and the obstruction to absolute orbit summation}
+\label{sec:axial}
+
+There are two axial two-bounce orbits with one-way lengths
+\[
+ L_-=1-r-d,\qquad L_+=1-r+d.
+\]
+Use transverse free and reflection matrices
+\[
+ F_L=\begin{pmatrix}1&L\\0&1\end{pmatrix},\quad
+ R_o=\begin{pmatrix}1&0\\-2&1\end{pmatrix},\quad
+ R_i=\begin{pmatrix}1&0\\2/r&1\end{pmatrix}.
+\]
+The return matrix $M_L=R_iF_LR_oF_L$ obeys
+\begin{equation}\label{eq:axial-trace}
+ \det M_L=1,\qquad\Tr M_L=4(1-L)(1+L/r)-2.
+\end{equation}
+For $L_-$,
+\[
+ (1-L_-)(1+L_-/r)
+ =1+\frac{d(1-r-d)}r>1
+\]
+when $d>0$, so the narrow-gap orbit is hyperbolic. For $L_+$,
+\[
+ (1-L_+)(1+L_+/r)=\frac{(r-d)(1+d)}r.
+\]
+Thus the opposite orbit is elliptic for
+\begin{equation}\label{eq:elliptic-regime}
+ 0<d<\min\{r,1-r\}.
+\end{equation}
+The returning dynamics cannot be assumed uniformly hyperbolic. More
+elaborate elliptic and KAM behavior in annular billiards is studied in
+\cite{DettmannFain}.
+
+If the elliptic eigenvalues are $e^{\pm i\omega}$, the linearized factor
+in the nondegenerate wave-trace contribution of the $m$th repetition is
+\begin{equation}\label{eq:elliptic-repetition}
+ |\det(I-M_{L_+}^m)|^{-1/2}
+ =\frac1{2|\sin(m\omega/2)|}.
+\end{equation}
+For irrational $\omega/(2\pi)$ these denominators become arbitrarily
+small; at resonant repetitions the nondegenerate formula fails. Thus
+termwise absolute orbit bounds do not give a uniform summation strategy.
+The whole quantum normal-form contribution, including repetitions and
+Maslov phases, must be organized together. Quantum monodromy supplies
+a framework for that organization \cite{SjostrandZworski}, but a
+semiclassical trace formula is not an all-energy P\'olya inequality.
+
+\section{Relative wave traces remove all one-boundary dynamics}
+\label{sec:relative-wave}
+
+\subsection{Four full-space realizations}
+
+Let $\Gamma_o=\partial B_1$, $\Gamma_i=\partial B((d,0),r)$. On
+$L^2(\R^2)$ let $L_0=-\Delta$, and let $L_o,L_i,L_{oi}$ impose
+Dirichlet conditions on the indicated circles, on both sides of each
+interface. In particular,
+\[
+ L_{oi}=L_{B((d,0),r)}^D\oplus L_\Omega^D
+ \oplus L_{\R^2\setminus\overline{B_1}}^D.
+\]
+Define the distributional relative trace
+\begin{equation}\label{eq:relative-wave}
+ \mathcal W_{\rm rel}(t)=\Tr\bigl[
+ \cos(t\sqrt{L_{oi}})-\cos(t\sqrt{L_o})
+ -\cos(t\sqrt{L_i})+\cos(t\sqrt{L_0})\bigr].
+\end{equation}
+Individual full-space traces are not finite; the four-term relative
+combination is the object being defined. Relative trace and boundary-layer
+methods are developed in \cite{HSW,FangStrohmaier}. The nested
+configuration here must be handled with the displayed direct sums; it
+is not literally the usual exterior of two disjoint solid obstacles.
+
+Contributions involving only the outer circle cancel between $L_{oi}$
+and $L_o$; those involving only the inner circle cancel as well. Thus
+one removes the integrable disk families and all local one-boundary
+terms before stationary-phase estimation. With $g=1-r-d$, finite
+propagation gives
+\begin{equation}\label{eq:wave-gap}
+ \mathcal W_{\rm rel}(t)=0\qquad(|t|<2g).
+\end{equation}
+A surviving contribution to the diagonal must visit both circles and
+return, which requires length at least $2g$. This is exact cancellation,
+not merely smoothness of the relative trace near zero.
+
+\subsection{The physical relative counting function}
+
+Let $\sigma_K(k)$ be the exterior Dirichlet scattering phase of the
+isolated disk $K=B((d,0),r)$, with convention
+\[
+ \sigma_K(k)=\frac1{2\pi i}\log\det S_K(k),\qquad\sigma_K(0+)=0.
+\]
+It depends on $r$ but not on the center. With this convention, the
+cumulative spectral shift for \eqref{eq:relative-wave} is
+\begin{equation}\label{eq:relative-count}
+ \mathcal R(k)=N_\Omega(k^2)-\mathcal D(k)-\sigma_K(k).
+\end{equation}
+The inner-disk eigenvalues and outer exterior terms cancel in the
+four-term Birman--Krein formula. This retains the actual Dirichlet
+spectrum, not approximate billiard states.
+Consequently,
+\begin{equation}\label{eq:relative-deficit}
+\begin{split}
+ \frac{Ak^2}{4\pi}-N_\Omega(k^2)
+ ={}&\left(\frac{k^2}{4}-\mathcal D(k)\right)
+ +\left(-\frac{r^2k^2}{4}-\sigma_K(k)\right)
+ -\mathcal R(k).
+\end{split}
+\end{equation}
+All eccentric interaction is in $\mathcal R$; the other terms concern isolated circles.
+
+
+\subsection{Positive Brownian loops do not give a positive spectral shift}
+
+The relative heat trace is
+\[
+ \mathcal H(s)=\Tr[e^{-sL_{oi}}-e^{-sL_o}-e^{-sL_i}+e^{-sL_0}],
+ \qquad s>0.
+\]
+Feynman--Kac and inclusion--exclusion give
+\begin{equation}\label{eq:brownian-relative}
+ \mathcal H(s)=\frac1{4\pi s}\int_{\R^2}
+ \mathbb P_{x,x}^{s}\{\text{the bridge hits both }\Gamma_o
+                        \text{ and }\Gamma_i\}\dd x>0.
+\end{equation}
+The killed kernels count bridges avoiding the indicated interfaces; their
+alternating sum counts those hitting both. This is the irreducible
+interaction interpretation used in worldline/Casimir methods
+\cite{Schaden}. Separation of the boundaries implies, for every $M$,
+\begin{equation}\label{eq:heat-flat}
+ \mathcal H(s)=O(s^M)\qquad(s\downarrow0).
+\end{equation}
+One may use Gaussian bridge excursion estimates, or \eqref{eq:wave-gap}
+and heat--wave subordination.
+
+The spectral shift gives
+\begin{equation}\label{eq:heat-shift}
+ \mathcal H(s)=2s\int_0^\infty k e^{-sk^2}\mathcal R(k)\dd k.
+\end{equation}
+If $\mathcal R\ge0$ almost everywhere and is nonzero, a compact interval
+has $\int_a^b k\mathcal R(k)\dd k>0$. The right side of
+\eqref{eq:heat-shift} would then be at least a positive constant times
+$s e^{-sb^2}$, contradicting \eqref{eq:heat-flat}. If $\mathcal R\le0$
+almost everywhere, it contradicts \eqref{eq:brownian-relative}. Hence
+\begin{equation}\label{eq:relative-signs}
+ \mathcal R\text{ necessarily takes both signs.}
+\end{equation}
+The positivity at imaginary time cannot supply a sign theorem for the
+unsmoothed interaction. What is needed in \eqref{eq:relative-deficit}
+is an upper envelope, not positivity of $\mathcal R$.
+
+\subsection{The interval model: repetitions must be resummed}
+
+For two Dirichlet points at distance $\ell$ on the line, the analogous
+relative heat trace is
+\begin{align}\label{eq:interval-heat}
+ \mathcal H_\ell(s)
+ &=\sum_{n\ge1}e^{-s(\pi n/\ell)^2}
+       -\frac\ell{\sqrt{4\pi s}}+\frac12\notag\\
+ &=\frac\ell{\sqrt{\pi s}}\sum_{m\ge1}e^{-m^2\ell^2/s}>0.
+\end{align}
+Away from thresholds the cumulative interaction is
+\begin{equation}\label{eq:interval-sawtooth}
+ \mathcal R_\ell(k)=\left\lfloor\frac{\ell k}\pi\right\rfloor
+                      -\frac{\ell k}\pi+\frac12.
+\end{equation}
+It changes sign but has exact upper bound $1/2$. At positive eigenvalue
+thresholds the inclusive convention selects its upper value. In a
+full distributional trace formula the endpoint term at $k=0$ must be
+retained as well; dropping it loses the $1/2$ in
+\eqref{eq:interval-heat}. The sawtooth emerges after resumming all
+repeated reflections, not by estimating the positive Gaussian terms
+individually. This was proposed as the model for organizing elliptic
+return contributions in the annulus.
+
+\subsection{An exact band-limited upper-count principle}
+
+Use the Fourier convention $\widehat\varphi(t)=\int e^{-it\lambda}
+\varphi(\lambda)\dd\lambda$. Let $\varphi$ be an even Schwartz function
+with $\varphi\ge0$, $\varphi\ge1$ on $[-k,k]$, and
+$\supp\widehat\varphi\subset(-2g,2g)$. Functional calculus gives
+$N_\Omega(k^2)\le\Tr\varphi(\sqrt{L_\Omega^D})$.
+The relative trace of $\varphi$ vanishes by \eqref{eq:wave-gap}, so
+\begin{equation}\label{eq:bandlimited-bound}
+ N_\Omega(k^2)
+ \le\Tr\varphi(\sqrt{L_{B_1}^D})
+     +\int_0^\infty\varphi(\lambda)\dd\sigma_K(\lambda).
+\end{equation}
+This retains inclusive thresholds and contains no unknown eccentric
+eigenvalue on the right. The scattering term is a signed integral;
+positivity is used on the physical annular spectral side.
+
+A single global time window is determined by the shortest gap, even
+when most return times are much longer. Near tangency that is a serious
+loss. The proposed new direction was a positive spectral majorization
+with a phase-space-dependent stopping time tied to
+$\tau_{\rm ret}(s,\zeta)$, using \eqref{eq:return-volume} for its exact
+integral. No construction controlling localization errors, reflections,
+and the unsmoothed count was produced. Ordinary local Weyl asymptotics
+do not supply such a theorem.
+
+\section{Status at the end of the analysis}
+\label{sec:status-end}
+
+No full proof of \eqref{eq:polya} was obtained. The following distinctions
+are the main reusable outcome of the investigation.
+
+The physical upper-count mechanisms are the interface inertia
+\eqref{eq:interface-count}, the common-phase comparison
+\eqref{eq:scalar-count}, the recorded coupled-unitary bound
+\eqref{eq:coupled-bound}, and the relative spectral majorant
+\eqref{eq:bandlimited-bound}. Each has a separate, explicitly missing
+sharp inequality. The canonical formulation
+\eqref{eq:canonical-spectrum} and the first-order system
+\eqref{eq:LH-system} retain the physical spectrum exactly, but their
+sharp estimates remain unproved. Neither an exact area trace nor a
+reformulation is a substitute for those estimates.
+
+The endpoint comparison principles \eqref{eq:false-modulus} and
+\eqref{eq:false-fixed-radius} fail through nodal small-hole effects.
+The positive unitary models in Section~\ref{sec:surrogates} fail through
+incorrect resonance counting. The magnetic test shows that the
+holomorphic area defect and canonical coordinate identities are too
+weak without the flat real structure. The exact flat trace identity
+\eqref{eq:missing-sign} still has a sign-indefinite cross-threshold term.
+These are failures of particular approaches, not evidence against
+P\'olya.
+
+The dynamical and microlocal direction is genuinely different: cancel
+one-boundary contributions first, organize the remaining physical waves
+by returns to the hole, and retain repeated orbits as a complete quantum
+contribution. The classical return-time budget is exact, but its quantum
+counting analogue is not established. Elliptic orbits prevent an
+unqualified hyperbolic-pressure argument, and positive Brownian-loop
+weights cannot give a pointwise sign for the interaction spectral shift.
+The missing target is its upper envelope in \eqref{eq:relative-deficit},
+or a positive, phase-space-dependent replacement for the global
+band-limited majorant.
+
+\subsection{Global targets that remain distinct}
+
+The exact-rank scalar target \eqref{eq:rank-phase} is sufficient and
+ignores much of the physical restriction on translation. The coupled
+trace target \eqref{eq:coupled-target} retains that translation but is
+stronger than the known concentric count. The canonical weak-Schatten
+target \eqref{eq:weak-schatten-target} is equivalent to the original
+problem for this family; \eqref{eq:missing-sign} isolates its unresolved
+sign. The first-order target \eqref{eq:LH-target} is likewise equivalent
+but adds exact Toeplitz--Hankel constraints. The branched-ellipse system
+is another exact realization with a nontrivial exchange index. None has
+been shown equivalent to the other sufficient \emph{stronger} inequalities.
+A failure of one of those stronger inequalities would not by itself be
+a domain counterexample.
+
+\subsection{What an actual completion must contain}
+
+A global argument must quantify over every $0<r<1$, $0\le d<1-r$, and
+all spectral indices, retain multiplicities and inclusive endpoints, and
+prove its connection to the physical Dirichlet realization. An
+asymptotic statement with an unevaluated onset does not settle the
+remaining energies. A finite computation needs a complete parameter
+cover and certified spectral bounds, not favorable Ritz values or an
+empirical cutoff. A proposed counterexample needs a conforming
+finite-dimensional trial space with a verified Rayleigh bound below the
+threshold. The analysis produced neither a completed global proof
+nor such a counterexample.
+
+\appendix
+\part*{Appendices: historical quantitative work and source provenance}
+\addcontentsline{toc}{part}{Appendices: historical quantitative work and source provenance}
+
+\section{The initial effective thin-window calculation}
+\label{app:sector}
+
+
+\begin{recorded}[Effective thin window]
+For $0<h\le2^{-26}$ and $0\le d<h$,
+\begin{equation}\label{eq:thin-final}
+ N_{1-h,d}(k^2)<\frac{(2h-h^2)k^2}{4}
+ \qquad\left(0<k\le\frac1{2h^2}\right).
+\end{equation}
+More precisely,
+\begin{equation}\label{eq:thin-deficit}
+ N_{1-h,d}(k^2)\le\frac{(2h-h^2)k^2}{4}-\frac k{160}
+ \quad\left(2^{-12}\le h^2k\le\tfrac12\right).
+\end{equation}
+The lower part of the frequency interval uses the already displayed
+sector theorem in the supplied roadmap, reproduced below.
+\end{recorded}
+
+\subsection{Mixed rectangles and inclusive thresholds}
+
+For a rectangle of Dirichlet width $w$ and Neumann length $b$, its
+spectrum is $(\pi n/w)^2+(\pi m/b)^2$, $n\ge1$, $m\ge0$. If
+$a_R=w\kappa/\pi$, then
+\[
+ N_{DN}(\kappa^2)\le\frac{b\kappa}\pi
+ \sum_{n=1}^{\lfloor a_R\rfloor}\sqrt{1-n^2/a_R^2}
+ +\lfloor a_R\rfloor.
+\]
+Concave trapezoid quadrature, for $a_R\ge1$, gives
+\[
+ \sum_{n=1}^{\lfloor a_R\rfloor}\sqrt{1-n^2/a_R^2}
+ \le\frac{\pi a_R}{4}-\frac12+\frac1{\sqrt{2a_R}}.
+\]
+For $m=\lfloor a_R\rfloor$ and $f(s)=\sqrt{1-s^2/a_R^2}$, this follows
+from
+$\sum_{n=1}^mf(n)\le\int_0^mf-1/2+f(m)/2$ and
+$f(m)\le\sqrt{2/a_R}$. Hence
+\begin{equation}\label{eq:rectangle-sharp}
+ N_{DN}(\kappa^2)\le\frac{wb\kappa^2}{4\pi}
+ -\frac{b\kappa}{2\pi}
+ +\frac{b\kappa}{\pi\sqrt{2a_R}}+\frac{w\kappa}\pi.
+\end{equation}
+For every $a_R>0$, decreasing quadrature also gives
+\begin{equation}\label{eq:rectangle-rough}
+ N_{DN}(\kappa^2)\le\frac{wb\kappa^2}{4\pi}+\frac{w\kappa}\pi.
+\end{equation}
+The last terms retain the Neumann angular zero modes, including
+transverse threshold equalities.
+
+\subsection{The exact geometry and the area envelope}
+
+Use polar coordinates about the hole center, $r=1-h$, $\eta=d/h$:
+\[
+ R(\theta)=-d\cos\theta+\sqrt{1-d^2\sin^2\theta},\qquad
+ w(\theta)=R(\theta)-r,\qquad q_\eta=1-\eta\cos\theta.
+\]
+The two-sided bound is
+\begin{equation}\label{eq:width-bounds}
+ h(1-2h)q_\eta\le w\le hq_\eta.
+\end{equation}
+For the lower bound use $\sqrt{1-s}\ge1-s$ and
+$\eta^2\sin^2\theta\le2(1-\eta\cos\theta)$.
+Choose
+\[
+ J=2\left\lceil\frac{\sqrt{\pi k}}2\right\rceil,
+ \quad\ell=2\pi/J,\quad
+ w_\nu=\max_{I_\nu}w,\quad R_\nu=r+w_\nu,\quad b_\nu=R_\nu\ell.
+\]
+Insert Neumann cuts and extend through the outer Dirichlet boundary.
+The unitary substitution $v=\sqrt\rho\,u$ gives the polar form
+\[
+ \int\left(|v_\rho|^2+\rho^{-2}|v_\theta|^2
+                  -\frac{|v|^2}{4\rho^2}\right)\dd\rho\dd\theta.
+\]
+The sector count is bounded by the rectangle $(w_\nu,b_\nu)$ at
+\[
+ \kappa^2=k^2+\frac1{4r^2}.
+\]
+Thus $N(k^2)\le\sum_\nu N_{DN,\nu}(\kappa^2)$.
+
+Let $A_{\rm env}=\sum_\nu b_\nu w_\nu$ and $A=\pi(2h-h^2)$. Then
+\begin{equation}\label{eq:envelope-area}
+ A_{\rm env}-A
+ \le2h\ell+\frac{3\pi h^2}{2}
+        +\frac{2\pi}{3}h\ell^2+4h^2\ell.
+\end{equation}
+Indeed $f=(R^2-r^2)/2$ is monotone on each half-circle,
+$f(\pi)-f(0)=2d$, and $\|f''\|_\infty\le4d$ for $d\le1/4$.
+Its upper sum is its trapezoidal sum plus $2d\ell$, with trapezoidal
+error at most $(2\pi/3)d\ell^2$. Further,
+\[
+ A_{\rm env}=\sum_\nu\ell\max_{I_\nu}f
+              +\frac12\sum_\nu\ell w_\nu^2,
+\]
+while $\int w^2\le\pi h^2(2+\eta^2)\le3\pi h^2$ and
+$\operatorname{Var}(w^2)=8hd$. This proves \eqref{eq:envelope-area}.
+Also
+\begin{equation}\label{eq:mesh-estimates}
+ \sum_\nu w_\nu\le\frac{2\pi h}\ell+4h,\quad
+ \sum_\nu b_\nu\le2\pi(1+h),\quad
+ \ell\le2\sqrt{\frac\pi k},\quad
+ \frac{2h}\ell\le\sqrt{\frac{h^2k}\pi}+\frac{2h}\pi.
+\end{equation}
+
+\subsection{Integrate the width distribution instead of fixing a narrow cutoff}
+
+For $0<s\le1/2$,
+\begin{equation}\label{eq:width-distribution}
+ \ell\#\{\nu:w_\nu<sh\}\le2\pi\sqrt s.
+\end{equation}
+The sectors lie in $\{w<sh\}$, where \eqref{eq:width-bounds} gives
+$q_\eta<2s\le1$. There $\cos\theta>0$ and
+$1-\cos\theta\le q_\eta<2s$. The estimate
+$1-\cos\theta\ge2\theta^2/\pi^2$ on $[-\pi,\pi]$ proves the claim.
+For good sectors with $w_\nu\ge\tau h$, $0<\tau\le1/2$, layer-cake
+integration gives
+\begin{equation}\label{eq:width-layercake}
+ \sum_{\nu\ \mathrm{good}}\frac\ell{\sqrt{w_\nu/h}}
+ \le2\pi\sqrt2+\pi\log\frac1{2\tau}.
+\end{equation}
+Use
+$q^{-1/2}\le\sqrt2+\frac12\int_\tau^{1/2}
+\mathbf1_{q<s}s^{-3/2}\dd s$ for $q\ge\tau$ and
+\eqref{eq:width-distribution}.
+
+Put $a_s=h^2k$ and choose $\tau=4h/a_s=4/(hk)$. If
+$8h\le a_s\le1/2$, the good sectors have $w_\nu\kappa/\pi>1$.
+Apply \eqref{eq:rectangle-sharp} there and
+\eqref{eq:rectangle-rough} elsewhere. The saving is at least
+\[
+ \frac\kappa{2\pi}\sum_{\nu\ \mathrm{good}}b_\nu
+ \ge\kappa r(1-\sqrt\tau).
+\]
+With $\sigma=\kappa/k$, the normalized count is bounded by
+\begin{align}\label{eq:sector-master}
+ \frac{N(k^2)-Ak^2/(4\pi)}k\le{}&
+ \frac{(A_{\rm env}-A)k}{4\pi}
+ +\frac{A_{\rm env}}{16\pi r^2k}
+ -\sigma r(1-\sqrt\tau)\notag\\
+ &+\frac\sigma\pi\sum_\nu w_\nu
+ +\frac\sigma\pi\sum_{\nu\ \mathrm{good}}
+            \frac{b_\nu}{\sqrt{2w_\nu\kappa/\pi}}.
+\end{align}
+For $h\le1/64$, the area and zero-mode terms obey
+\[
+ \frac{(A_{\rm env}-A)k}{4\pi}
+ +\frac{A_{\rm env}}{16\pi r^2k}
+ \le\sqrt{\frac{a_s}\pi}+\frac{3a_s}{8}+6h,
+ \qquad
+ \frac\sigma\pi\sum_\nu w_\nu\le\sqrt{\frac{a_s}\pi}+4h.
+\]
+Here $A_{\rm env}\le4\pi h(1+h)$ and $\sigma\le1+h$ because $hk\ge8$.
+Also
+\[
+ -\sigma r(1-\sqrt\tau)\le-1+\sqrt\tau+h,
+\]
+and \eqref{eq:width-layercake} yields
+\[
+ \frac\sigma\pi\sum_{\nu\ \mathrm{good}}
+ \frac{b_\nu}{\sqrt{2w_\nu\kappa/\pi}}
+ \le\frac32\sqrt{\frac h{a_s}}
+            \left(3+\log\frac{a_s}{8h}\right).
+\]
+Consequently the initial response obtained the explicit budget
+\begin{equation}\label{eq:sector-explicit-budget}
+\begin{split}
+ \frac{N(k^2)-(2h-h^2)k^2/4}{k}
+ \le{}&-1+\frac{3a_s}{8}+2\sqrt{\frac{a_s}\pi}+12h\\
+ &+\sqrt{\frac h{a_s}}
+       \left(\frac{13}{2}+\frac32\log\frac{a_s}{8h}\right).
+\end{split}
+\end{equation}
+The conceptual refinement is the integrated width-distribution remainder,
+rather than a fixed-cutoff error.
+
+\subsection{Evaluation and the low-frequency join}
+
+For $h\le2^{-26}$ and $2^{-12}\le a_s\le1/4$, the logarithmic term in
+\eqref{eq:sector-explicit-budget} is less than $361/2560$, whereas the
+three leading terms are less than $-49/160$. For $1/4\le a_s\le1/2$,
+the logarithmic term is less than $571/81920$, and
+\[
+ -1+3a_s/8+2\sqrt{a_s/\pi}<-29/2000.
+\]
+These follow from monotonicity of
+$z^{-1/2}(13/2+(3/2)\log(z/8))$ for $z\ge8$, from
+$\log2<7/10$, and from $\sqrt{2/\pi}<399/500$. Finally,
+\[
+ -\frac{29}{2000}+\frac{571}{81920}+\frac{12}{2^{26}}<-\frac1{160}.
+\]
+This proves \eqref{eq:thin-deficit}.
+
+For the lower interval, the roadmap proves, for $h\le2^{-12}$,
+\begin{equation}\label{eq:old-thin}
+ N_{1-h,d}(E)<\frac{(2h-h^2)E}{4},\qquad0<E\le2^{-24}h^{-4}.
+\end{equation}
+Here is its normalization and mechanism. Set $s=h^2E$,
+$c_h=(1-h)/(1+h)$, $Z=s/c_h$, and
+\[
+ \Psi(s,q)=\sum_{n\ge1}(s-\pi^2n^2/q^2)_+^{1/2},\qquad
+ F(s,\eta)=\pi^{-1}\int_0^{2\pi}\Psi(s,q_\eta)\dd\theta.
+\]
+Decreasing quadrature gives $F<s/2$. The sharper quarter-circle estimate
+\[
+ \sum_{n\ge1}(R^2-n^2)_+^{1/2}<\pi R^2/4-R/4\quad(R\ge1/2)
+\]
+yields $F(s,\eta)\le s/2-\gamma\sqrt s$ for $s\ge1$, where
+$\gamma=(\pi-2)/(4\pi)>1/12$. One uses $q_\eta\ge1$ on a half-circle
+for $s\ge\pi^2/4$ and the missing transverse modes on the complementary
+half-circle for $1\le s\le\pi^2/4$.
+For an even mesh $b$ beginning at zero, monotonicity gives
+\[
+ hN_{1-h,d}(s/h^2)
+ \le\frac Z2-\frac{\sqrt Z}{12}
+       +\frac{bZ}\pi+h\sqrt Z(2/b+4/\pi).
+\]
+Take $K=256$, $J=2\lceil\pi/(Kh)\rceil$, $b=2\pi/J$. Then
+$Kh/2\le b\le Kh$, the last coefficient is below $1/48$, and
+\[
+ Z/2+bZ/\pi-(2-h)s/4<144hs.
+\]
+For $1\le s\le2^{-24}h^{-2}$, this error is at most
+$9\sqrt s/256$, while the retained saving is at least
+$16\sqrt s/256$. For $s<1$, the transverse lower bound
+$h^2\lambda_1\ge c_h\pi^2/4>1$ makes the count zero. This proves
+\eqref{eq:old-thin}, including its deficit $7\sqrt E/256$ on the
+nontrivial scaled-energy interval.
+Since \eqref{eq:old-thin} is exactly $h^2k\le2^{-12}$, it joins
+\eqref{eq:thin-deficit} without a gap and proves \eqref{eq:thin-final}.
+At the rank threshold it gives
+\[
+ j\le\frac{2-h}{16h^3}\quad\Longrightarrow\quad
+ \lambda_j>\frac{4j}{2h-h^2}.
+\]
+The response also noted the geometric overlap: if $k\ge2^{51}$ and
+$\delta/\sqrt k\le1/\sqrt2$, then $h\le2^{-26}$ and this sector theorem
+applies. This was a historical partial result, not a complete global
+proof.
+
+\section{Roadmap inputs retained for completeness}
+\label{app:roadmap}
+
+This appendix summarizes background used or referred to here.
+It does not reproduce the entire supplied roadmap or reissue its
+computer-assisted conclusions as newly verified results.
+
+\subsection{Transported profiles and the qualitative high-frequency assembly}
+
+For a bounded real sequence $v_m$, put
+\[
+ V=\operatorname{diag}(v_m),\quad
+ f(s)=\tfrac12+\pi^{-1}\arctan s,\quad
+ \mathcal F_v(t)=\mathcal D(t)+\Tr f(Q(t)-V).
+\]
+The same $v$ is used at both endpoints. The recorded profile bound is
+\begin{equation}\label{eq:transport-record}
+\begin{split}
+ N_{r,d}(k^2)\le{}&\mathcal F_v(k)-\mathcal F_v(\mu)\\
+ &+\frac{x^2}{4\pi}
+ \left(\frac9{8\sqrt3}\|\Delta v\|_2^2+\|\Delta^2v\|_1\right).
+\end{split}
+\end{equation}
+The coefficient $9/(8\sqrt3)$ may be replaced by one. The mechanism is
+a common threshold followed by Cauchy averaging and the trace Taylor
+bound, together with
+\[
+ \|V-T_xVT_x^*\|_{\HS}^2\le\frac{x^2}{2}\|\Delta v\|_2^2,
+ \qquad
+ \sum_m|(V-T_xVT_x^*)_{mm}|\le\frac{x^2}{4}\|\Delta^2v\|_1.
+\]
+The diagonal first variation cancels; an operator-norm bound loses that
+information. At resonance the target profile must be frozen while taking
+right limits.
+
+Let $\chi(u)=0$ for $u\le0$, $\chi(u)=3u^2-2u^3$ on $[0,1]$, and
+$\chi(u)=1$ for $u\ge1$. With $R_0=3/\sqrt{13}$,
+\[
+ M=\left\lceil\frac{2\log(k+2)}{\log(1/R_0)}\right\rceil,
+ \quad w_0=\frac1{64M^2},\quad L_0=kw_0/2,
+ \quad v_m=3\chi\left(\frac{|m|-k(1-w_0)}{L_0}\right),
+\]
+the roadmap records, for $0<\delta\le kw_0/2$ and sufficiently large
+$k$,
+\begin{equation}\label{eq:glancing-record}
+ N_{r,d}(k^2)\le\frac{k^2-\mu^2}{4}-c\delta
+ +Ck^{1/3}\log^{2/3}(k+2)+\frac{99}{5\pi}\frac{x^2}{kw_0},
+ \quad c=\frac2\pi\arctan(3/2)-\frac12>0.
+\end{equation}
+The scalar Fourier identity behind the smoothing is, with
+$z(v)=v/(v+2i)$,
+\[
+ \mathcal D_m(t)+f(q_m(t)-v)
+ =b_m(t)+\sum_{n\ge1}
+ \frac{\Im\{\overline{z(v)}^{\,n}(e^{2\pi inb_m(t)}-1)\}}{\pi n}.
+\]
+The phase inputs are
+\[
+ \sum_{0\le m<t}|b_m(t)-G_t(m)-1/4|=O(t^{1/3}),\qquad
+ \sum_{m\ge t}b_m(t)=O(t^{1/3}\log^{2/3}(t+2)),
+\]
+where
+$G_t(m)=(\sqrt{t^2-m^2}-m\arccos(m/t))/\pi$ for $m\le t$.
+Turning and evanescent modes must both be retained.
+
+A degree-three positive density yields a large-shell bound
+\[
+ N_{r,d}(k^2)\le\frac{k^2-\mu^2}{4}-c_3\delta
+ +2P_3\sqrt k+C_3(1+k^{2/5}),
+ \quad c_3=\frac{\sqrt{13}}{2\pi}-\frac12>\frac7{100},
+ \quad P_3<\frac{13}{100}.
+\]
+Together these supply the recorded shell theorem
+\[
+ k\ge K_1,\quad\delta\ge A_1k^{1/3}\log^{2/3}(k+2)
+ \quad\Longrightarrow\quad N_{r,d}(k^2)<(k^2-\mu^2)/4,
+\]
+with unevaluated constants. Taking a universal $\overline K$ so large
+that $A_1k^{1/3}\log^{2/3}(k+2)\le\sqrt k/64$ for all
+$k\ge\overline K$, and using \eqref{eq:old-thin} below that shell width,
+gives the roadmap's conditional universal tail. It also gives all ranks
+for sufficiently thin annuli and all sufficiently large ranks globally.
+It does not prove the remaining bounded region.
+
+\subsection{The broad-profile remainder that remained unevaluated}
+
+The later broad profile was
+\[
+ v_m=3\chi\left(\frac{|m|-(\mu-L_b)}{L_b}\right),\qquad L_b=3k/10,
+ \quad v_*(u)=3\chi((u-7/10)/(3/10)).
+\]
+Its leading polygon amplitude is
+\begin{equation}\label{eq:polygon-amplitude-record}
+ P_b=\sum_{n=2}^\infty\frac1{\pi n}
+ \sum_{\ell=1}^{\lfloor n/2\rfloor}
+ \epsilon_{n\ell}\sqrt{\frac{\pi\sin(\pi\ell/n)}n}
+ |z(v_*(\cos(\pi\ell/n)))|^n,
+\end{equation}
+where $\epsilon_{n\ell}=2$ except for the diameter endpoint, where it is
+one. A reported interval computation through $n=128$ gave
+$P_b<3/100$, approximately $0.0297855283$, with tail below
+$1.48\times10^{-11}$. Its general tail bound was
+\[
+ \sum_{n>N}(\hbox{amplitudes})
+ \le\frac{R_0^{N+1}}{(1-R_0)\sqrt{\pi(N+1)}}.
+\]
+This certifies a leading coefficient only, not an onset frequency.
+The surrounding broad-profile assertion was explicitly pending an
+independent end-to-end audit in the roadmap:
+\[
+ \mathcal F_v(k)-\mathcal F_v(\mu)
+ \le\frac{k^2-\mu^2}{4}-c\delta+2P_b\sqrt k+o(\sqrt k)
+ \quad\left(\tfrac12\le\delta/\sqrt k\le4\right).
+\]
+The proposed summable harmonic bound is
+\[
+ \left|\sum_m e^{i(2n\pi G_t(m)+n\pi/2)}\right|
+ \le C(\sqrt{nt}+\sqrt{t/n}+1),
+\]
+with weighted amplitude variation $O(R_0^n/n)$; it permits dominated
+convergence across harmonics. Each fixed harmonic then uses stationary
+phase and the Bessel phase remainder. The transport cost is at most
+$33\delta^2/(\pi k)\le528/\pi$. Since $c>1/8$,
+$c/2-2P_b>1/400$. The uncompleted effective budget was
+\begin{equation}\label{eq:broad-budget-record}
+ \frac{\mathcal R_b(k)}{\sqrt k}+\frac{528}{\pi\sqrt k}<\frac1{400}
+ \quad(k\ge K_b).
+\end{equation}
+The initial response made the geometric overlap effective, not this
+phase remainder or the full residual certificate.
+
+\subsection{Reported arithmetic and what was not available}
+
+The roadmap reports 593 contiguous rational radius cells and 36,173
+rank/cell tests for the global ranks $4$--$64$ certificate: 13,568 radial
+exclusions, 9,293 disk subtractions, and 13,312 scalar-phase tests. It
+describes a 192-bit producer and an independent 256-bit replay of
+1,195,637 Bessel pairs, with 1,095 disk-root brackets below frequency
+94 and minimum integer margin one. Ranks one and two use classical
+isoperimetric inequalities; rank three is assigned a separate phase
+proof with threshold $19/20$. These tables and replay files were not
+attached here.
+
+The small-hole certificate is reported to use 32,726 root brackets,
+132,010 ball-arithmetic sign evaluations up to 512 bits, and 48,000
+rational rank/cell tests on 24 cells. A quoted disk-deficit margin at
+frequency $512$ is $0.01126627574910$. These numbers are provenance
+claims of \cite{Roadmap}, not computations performed here.
+The roadmap also mentions a diagnostic normalized spectral value
+approximately $1.032661747$ at rank $978$, radius $0.175$, and relative
+displacement $0.05$. Favorable floating values above the threshold are
+not lower spectral certificates. Unstabilized thin computations and an
+unsuccessful high-mode finite-element run provide no certificate.
+
+\subsection{Exact certification mechanisms, should they be needed}
+
+In the cylinder realization set $H_E=H_0-Ew$, with
+$H_0=-\partial_t^2-\partial_\theta^2$ and Dirichlet $t$ endpoints. Then
+\[
+ N_{r,d}(E)=n_{\le0}(H_E).
+\]
+Let $P_f$ project onto a finite collection of product modes, let
+$Q_f=I-P_f$, and suppose
+$Q_fH_0Q_f\ge\Lambda_QQ_f$, $\gamma=\Lambda_Q-Ew_{\max}>0$.
+For $W=P_fwP_f$, $W_2=P_fw^2P_f$, the Schur complement gives
+\begin{equation}\label{eq:finite-schur}
+ N_{r,d}(E)\le n_{\le0}\left(
+ P_fH_0P_f-EW-\frac{E^2}{\gamma}(W_2-W^2)\right).
+\end{equation}
+The subtraction is essential. Bare Galerkin eigenvalues are upper bounds
+on physical eigenvalues and give the wrong direction for proving an
+upper count. The boundary alternative uses any verified $p$-dimensional
+negative subspace of $S_E$:
+\[
+ N_{r,d}(E)\le\mathcal D(\sqrt E)-\mathcal D(r\sqrt E)-p.
+\]
+Omitted boundary modes can only increase the negative index, unlike the
+cylinder upper-index problem.
+
+For $r\in[r_-,r_+]$ and $|d-d_0|\le\varepsilon$, put
+$\widehat r=r_--\varepsilon>0$. Then
+$B((d_0,0),\widehat r)\subset B((d,0),r)$ and
+\[
+ (1-r^2)\lambda_j(r,d)
+ \ge(1-r_+^2)\lambda_j(\widehat r,d_0).
+\]
+This converts a certified anchor bound into a whole parameter-box bound.
+A finite certificate must cover all required boxes without gaps and
+include all tail estimates. Alternatively, at the scalar level, a radius
+cell $[\alpha,\beta]$ is covered by
+\[
+ C_{\alpha_0}\!\left(\sqrt{\frac{4j}{1-\beta^2}}\right)
+ -C_{\alpha_0}\!\left(\alpha\sqrt{\frac{4j}{1-\alpha^2}}\right)
+ \le j-1.
+\]
+The same scalar threshold must be used at both endpoints.
+
+A genuine counterexample would instead follow from a conforming
+$j$-dimensional trial space with stiffness and mass matrices $S_f,M_f$,
+and verified
+\[
+ M_f>0,\qquad E_0M_f-S_f>0,\qquad A_+E_0<4\pi j,
+\]
+where $A_+$ is an upper area bound. No such certificate was produced.
+
+\subsection{Optional contact and mixed-boundary inputs}
+
+At tangency, $d=1-r$, the crescent is simply connected. Conditional on
+\cite{TW}, it satisfies strict P\'olya. Fixed-rank Mosco convergence,
+using the zero capacity of the contact point, gives neighborhoods for
+each rank. A uniform high-frequency tail is needed to make that
+all-rank openness. Connectedness of parameter space does not propagate
+strictness past a finite-rank equality.
+
+The roadmap further records a conditional all-rank tangency regime
+$g\le c_0h^3$ with unevaluated $c_0$. Its proposed neck-cut budget is
+\[
+ \varepsilon_0+\frac{16\varepsilon_0}{L^2E}<\frac\beta A,
+ \qquad
+ \varepsilon_0=9\exp[-\pi(L/(2w)-1)],
+\]
+for a neck of width at most $w$, half-length $L>2w$, and
+$Ew^2\le\pi^2/4$, with removed area $\beta$. The requisite mass
+localization is a statement about the \emph{whole spectral subspace},
+not a sum of individual eigenfunction estimates. This auxiliary input
+was not independently established here.
+
+An alternative thin proof uses exact curved blocks approaching mixed
+rectangles of length in $[8,16]$. Its substantial imported microlocal
+input is a sequential two-term law
+\[
+ N_{Q_n}^{DN}(k_n^2)
+ =\frac{|Q_n|k_n^2}{4\pi}
+ +\frac{P_{N,n}-P_{D,n}}{4\pi}k_n+o(k_n)
+\]
+for smoothly convergent blocks and arbitrary $k_n\to\infty$, retaining
+the exact moving area. A fixed-domain Weyl law is not enough. The
+adaptive coordinate is $s(\theta)=\int_0^\theta r/w_h(u)\dd u$;
+normalized blocks converge smoothly to rectangles even with very small
+minimum gap. The roadmap maps this optional input to \cite{Ivrii}, but
+does not rederive the full parametrices.
+
+Two failures matter beyond this particular construction. Optimal affine
+enclosures of a circular cell of half-angle $\ell$ already lose area
+$(1/3+2/(3r))\ell^3+O(\ell^5)$; after summation this produces
+$O(\ell^2k^2)$ without a thin factor. Also, zero diagonal first variation
+in a product basis does not imply a small form error: near-resonant
+modes in the affine-width strip can have first-order off-diagonal
+coupling of order the square of the mode number. The roadmap's example
+has modes $(m,n),(m+1,n-2)$ with $m=128(n-1)$, gap $\pi^2/64$, and a
+lower compression shift
+$-32A_0K_n/(257\pi^2)+o(K_n)$ at perturbation size $A_0/K_n$.
+This is a failure of a modewise form shortcut, not a count violation.
+
+\section{Chronological map and editorial notes}
+\label{app:chronology}
+
+The substantive sequence of responses is recorded here so that the
+reorganization does not conceal how conclusions changed.
+
+\begin{longtable}{p{0.08\textwidth}p{0.40\textwidth}p{0.42\textwidth}}
+\toprule
+Stage & Main investigation & Retained outcome\\
+\midrule
+\endhead
+1 & Effective mixed-sector calculation &
+Appendix~\ref{app:sector}: the $2^{-26}$ thin window and its full budget;
+not a global theorem.\\[4pt]
+2 & Broad conceptual exploration &
+Positive Bessel evolution, intrinsic Hardy area, branched ellipse,
+arc-covering interpretation, gluing and flux limitations.\\[4pt]
+3 & Coupled phase inertia and relative holonomy &
+Recorded upper count \eqref{eq:coupled-bound}; missing trace bound
+\eqref{eq:coupled-target}; small-hole failure of the relative disk model.\\[4pt]
+4 & Fresh geometry and canonical $\bar\partial$ &
+Failure of fixed-modulus endpoint comparison; exact singular values and
+area; magnetic counterexample to an abstract bound.\\[4pt]
+5 & Fixed-radius geometry and flatness &
+Recorded interior-minimum construction with tangent capacity $\pi^3/3$;
+antilinear factorization and quasinilpotence.\\[4pt]
+6 & Threshold trace and Bergman holonomy test &
+Exact sign-indefinite identity \eqref{eq:missing-sign}; positive
+area-normalized Bergman holonomy misses the first disk eigenvalue.\\[4pt]
+7 & Toeplitz--Hankel first-order formulation &
+Physical boundary-value system, rank-two angular defect, positive
+logarithmic derivative, exact area, but no resonance bound.\\[4pt]
+8 & Dynamics and microlocal analysis &
+Exact classical return volume; elliptic obstruction; relative wave
+cancellation; signed interaction and band-limited majorant.\\
+\bottomrule
+\end{longtable}
+
+Notation has been harmonized only where the analysis reused the
+same letter for incompatible objects. In particular, the scalar phase
+threshold is separated from the conformal radius, the two different
+unilateral holonomies are distinguished, and the return time is not the
+circle function $\tau$ of the coupled-phase bound. Repeated proposals
+are consolidated with the later obstruction immediately attached.
+
+The claims of numerical diagnostics and independent checks in earlier
+responses are not treated as available evidence when their underlying
+files are absent. The mathematical arguments visible here
+are retained; no unseen computation or new certificate is claimed. The wave-trace bibliography has also been
+made explicit: the relative wave singularity paper is by Fang and
+Strohmaier, whereas the basic relative trace paper is by Hanisch,
+Strohmaier, and Waters.
+
+\begin{thebibliography}{99}
+
+\bibitem{Roadmap}
+\emph{A roadmap to P\'olya's inequality for eccentric annuli},
+earlier research document, 15 October 2026.
+Source filename: \texttt{eccentric\_annuli\_roadmap(1).tex}.
+Imported analytic and computational inputs retain the status stated in
+that document; the original file is unchanged.
+
+\bibitem{FLPSann}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/abs/2505.21737}{arXiv:2505.21737}, version 2.
+Theorem 1.1 concerns concentric annuli.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint, 9 October 2026.
+\href{https://arxiv.org/abs/2610.13139}{arXiv:2610.13139v1}.
+Theorem 1.2 is the optional preprint input referred to in the roadmap.
+
+\bibitem{CdV}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk}.
+\href{https://arxiv.org/abs/1104.2233}{arXiv:1104.2233}, Theorem 1.
+
+\bibitem{FLPSphase}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions and
+their derivatives}, SIAM J. Math. Anal. \textbf{56} (2024), no.~6,
+7644--7682.
+\href{https://doi.org/10.1137/24M1642032}{doi:10.1137/24M1642032};
+\href{https://arxiv.org/abs/2402.06956}{arXiv:2402.06956}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.5}{Section 10.5 (Wronskians)},
+\href{https://dlmf.nist.gov/10.6}{Section 10.6 (recurrences)},
+\href{https://dlmf.nist.gov/10.7}{Section 10.7 (limiting forms)},
+\href{https://dlmf.nist.gov/10.12}{Section 10.12 (generating functions)},
+\href{https://dlmf.nist.gov/10.19}{Section 10.19 (large order)}, and
+\href{https://dlmf.nist.gov/10.21}{Section 10.21 (zeros)}.
+
+\bibitem{EP}
+J.-P.~Eckmann and C.-A.~Pillet,
+\emph{Spectral Duality for Planar Billiards} (1994).
+\href{https://arxiv.org/abs/chao-dyn/9405001}{arXiv:chao-dyn/9405001}.
+
+\bibitem{BS}
+C.~A.~Berger and B.~I.~Shaw,
+\emph{Selfcommutators of multicyclic hyponormal operators are always trace
+class}, Bull. Amer. Math. Soc. \textbf{79} (1973), 1193--1199.
+\href{https://doi.org/10.1090/S0002-9904-1973-13375-0}
+{doi:10.1090/S0002-9904-1973-13375-0}.
+
+\bibitem{HaslingerBergman}
+F.~Haslinger,
+\emph{The canonical solution operator to d-bar restricted to Bergman spaces}
+(2001).
+\href{https://arxiv.org/abs/math/0108035}{arXiv:math/0108035}.
+
+\bibitem{HaslingerRadial}
+F.~Haslinger,
+\emph{The canonical solution operator to d-bar restricted to Bergman spaces
+and spaces of entire functions} (2001).
+\href{https://arxiv.org/abs/math/0108039}{arXiv:math/0108039}.
+
+\bibitem{HaslingerMagnetic}
+F.~Haslinger,
+\emph{Schr\"odinger operators with magnetic fields and the canonical solution
+operator to d-bar} (2002).
+\href{https://arxiv.org/abs/math/0206207}{arXiv:math/0206207}.
+
+\bibitem{HarrellStubbe}
+E.~M.~Harrell II and J.~Stubbe,
+\emph{Trace identities for commutators, with applications to the distribution
+of eigenvalues} (2009).
+\href{https://arxiv.org/abs/0903.0563}{arXiv:0903.0563}.
+
+\bibitem{Capacity}
+L.~Abatangelo, V.~Bonnaillie-No\"el, C.~L\'ena and P.~Musolino,
+\emph{Asymptotic behavior of $u$-capacities and singular perturbations for the
+Dirichlet-Laplacian} (2019).
+\href{https://arxiv.org/abs/1911.06686}{arXiv:1911.06686}.
+This is background for the capacity mechanism, not an attribution of the
+new tangent-disk calculation.
+
+\bibitem{Nevanlinna}
+D.~Alpay, A.~Dijksma and H.~Langer,
+\emph{$J$-unitary factorization and the Schur algorithm for Nevanlinna
+functions in an indefinite setting}, Linear Algebra Appl.
+\textbf{419} (2006), 675--709.
+\href{https://doi.org/10.1016/j.laa.2006.06.010}
+{doi:10.1016/j.laa.2006.06.010}.
+This is a suggested framework only, not an annular counting theorem.
+
+\bibitem{Stoyanov}
+L.~Stoyanov,
+\emph{Santalo's formula and stability of trapping sets of positive measure}
+(2016).
+\href{https://arxiv.org/abs/1601.03828}{arXiv:1601.03828}, version 2.
+
+\bibitem{DettmannFain}
+C.~P.~Dettmann and V.~Fain,
+\emph{Linear and nonlinear stability of periodic orbits in annular billiards},
+Chaos \textbf{27} (2017), 043106.
+\href{https://doi.org/10.1063/1.4979795}{doi:10.1063/1.4979795};
+\href{https://arxiv.org/abs/1609.03652}{arXiv:1609.03652}.
+
+\bibitem{SjostrandZworski}
+J.~Sj\"ostrand and M.~Zworski,
+\emph{Quantum monodromy and semi-classical trace formulae} (2001).
+\href{https://arxiv.org/abs/math/0108052}{arXiv:math/0108052}.
+
+\bibitem{HSW}
+F.~Hanisch, A.~Strohmaier and A.~Waters,
+\emph{A relative trace formula for obstacle scattering} (2020; revised 2022).
+\href{https://arxiv.org/abs/2002.07291}{arXiv:2002.07291}, version 4.
+
+\bibitem{FangStrohmaier}
+Y.-L.~Fang and A.~Strohmaier,
+\emph{Trace singularities in obstacle scattering and the Poisson relation
+for the relative trace}, Ann. Math. Qu\'ebec \textbf{46} (2022), 55--75.
+\href{https://doi.org/10.1007/s40316-021-00188-0}
+{doi:10.1007/s40316-021-00188-0};
+\href{https://arxiv.org/abs/2104.01017}{arXiv:2104.01017}.
+
+\bibitem{Schaden}
+M.~Schaden,
+\emph{Irreducible Many-Body Casimir Energies of Intersecting Objects},
+Europhys. Lett. \textbf{94} (2011), 41001.
+\href{https://doi.org/10.1209/0295-5075/94/41001}
+{doi:10.1209/0295-5075/94/41001};
+\href{https://arxiv.org/abs/1011.2475}{arXiv:1011.2475}.
+
+\bibitem{Ivrii}
+V.~Ivrii,
+\emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications},
+author manuscript, 9 July 2023, as cited in the supplied roadmap.
+The roadmap maps its optional mixed-boundary input to Section 4.5.2,
+equation (4.5.32), Theorem 7.4.1, and Examples 11.2.13 and 11.2.27.
+\href{https://www.math.utoronto.ca/ivrii/}{Author's publication site}.
+The full parametrix argument was not rederived here.
+
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{global-eccentric-annulus-research-record--integration-15-october-2026}{%
+\section{Global eccentric-annulus research record --- integration, 15 October 2026}\label{global-eccentric-annulus-research-record--integration-15-october-2026}}
+
+The supplied \texttt{eccentric\_annuli\_research\_record.tex} is incorporated as the maintained standalone source and PDF. Its new arguments remain \textbf{supplied and unaudited}. Full eccentric-annulus and unrestricted planar Dirichlet Pólya remain open in this project; no new coefficient or domain counterexample is established.
+
+\hypertarget{intake-and-ownership}{%
+\subsection{Intake and ownership}\label{intake-and-ownership}}
+
+
+The arguments share notation and build on successive counterarguments. Appendix B identifies the inputs inherited from the earlier roadmap.
+
+
+\hypertarget{complete-content-map}{%
+\subsection{Complete content map}\label{complete-content-map}}
+
+All numbered sections below belong to the retained source, rather than to newly created fragments.
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Section\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Retained content\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Status and first unresolved implication\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Target, inclusive count, multiplicities, notation, provenance, change toward global conceptual methods\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Scope and verification limits.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+External/roadmap inputs, disk subtraction, interface Green identity and exact Möbius cylinder\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Existing physical starting points; full domain/endpoint hypotheses preserved. Literature citations are retained, not newly verified.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Common scalar phase, exact arc covering, phase averages, convolution/full-commutant thresholds\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Earlier comparison and certificate owners remain authoritative for their dated checks; no unrestricted exact-rank phase theorem or commutant minimax equality is supplied.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Positive translated Bessel evolution and trace identity\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied derivation; its trace is the scattering-phase sum, not area. Positivity does not identify physical fixed vectors after an unbounded Bessel division.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Finite Cayley inertia, common form domain, one-sided clipping, coupled-unitary upper count and proposed area bound\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Recorded argument; infinite-dimensional clipping and endpoint passage need audit. The area target is open and stronger than the concentric count.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+6\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Intrinsic annular Hardy trace and Joukowski branched-ellipse model\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied exact realizations, not comparisons. Sheet exchange and branch-point Friedrichs conditions remain essential.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+7\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Relative unilateral small-hole undercount; analytic Bergman-holonomy failure at the first disk mode\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied counterarguments. The first overlaps an already checked mechanism; its spectral-flow implementation remains separately identified.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+8\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact slit index, meromorphic characteristics, flux average, homothetic shell sum, inversion/doubling, heat/Riesz/orbital limitations\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Alternative routes and their precise failures; no unpaid gluing or inversion of a smoothed bound.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+9\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Physical canonical inverse, Bergman compression, rational Möbius multiplier and coordinate commutators\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied operator formulation with exact spectral correspondence; sharp weak-Schatten target remains equivalent to Pólya for this family.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Weighted magnetic disk test\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied countermodel to an abstract area/commutator implication, outside the flat Dirichlet target class.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+11\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Antilinear flatness factorization, even compressed multiplicities, quasinilpotence and threshold trace identity\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied identities; the signed cross-threshold remainder has no proved compensation. Full Green and compressed spectra must remain distinct.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+12\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Shape derivatives, fixed-modulus endpoint counterargument, fixed-radius interior minima and tangent capacity\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied counterarguments. The tangent blow-up/cusp recovery and simple-eigenvalue shift need review; no Pólya violation is claimed.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+13\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Scalar shifted moment and its concentric application\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Dependency also owned by the short concentric proof; general angular positivity and trace hypotheses fail.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+14\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact Toeplitz--Hankel first-order system, rank-two angular defect, positive logarithmic derivative and area\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied realization; the coupled resonance count is unproved. Pointwise angular rank does not bound full-cylinder rank.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+15\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Noninteracting caustics, exact phase volume and first-inner-return identity\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied classical calculation; no exact quantum spectral decomposition follows.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+16\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Two axial orbits, hyperbolic/elliptic regimes and repetition denominators\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied dynamical obstruction to uniform hyperbolic or absolute orbit estimates.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+17\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Nested-interface relative wave/heat/counting formulas, sign-changing interaction, interval resummation and band-limited bound\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied physical alternative; trace domains, scattering conventions and endpoints need review. No sharp interaction upper envelope or localized positive quantum majorant is proved.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+18\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Distinct global targets and completion requirements\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Explicit unresolved implications retained; reformulations and stronger sufficient inequalities are not identified with one another.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Appendix A\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Initial explicit sector derivation, width distribution, constant budget and low-frequency join\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Historical internally supplied range \texttt{h≤2\ensuremath{^{\mathrm{-26}}}}, \texttt{h²k≤1/2}; not adopted into the established coverage table without audit.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Appendix B\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Transport profiles, broad-profile remainder budget, arithmetic provenance, full finite-Schur and boundary certificates, radius boxes, contact/mixed inputs\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Reported inputs retain their earlier owners. No missing script, matrix, tail bound or replay is manufactured.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Appendix C and bibliography\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Eight-stage chronology, notation changes and primary-reference list\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Preserved provenance; the historical roadmap filename is retained and mapped below.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{dependencies-and-overlaps}{%
+\subsection{Dependencies and overlaps}\label{dependencies-and-overlaps}}
+
+The receiving project's \href{../overview/research-map.tex}{eccentric-annulus guide} owns the complete current routing and established coverage. In particular:
+
+\begin{itemize}
+\tightlist
+\item
+  The incoming bibliography's \texttt{eccentric\_annuli\_roadmap(1).tex} refers to a supplied roadmap. Its maintained counterpart is \href{2026-10-14-eccentric-annuli-roadmap.tex}{eccentric\_annuli\_roadmap.tex}, revised separately before this integration. The historical filename is not a live file dependency.
+\item
+  Physical phase and interface inputs have earlier owners in the \href{2026-10-14-eccentric-spectral-investigation.tex}{spectral investigation} and \href{2026-10-15-eccentric-phase-comparison.tex}{standalone phase comparison}. The latter owns the recorded small Bessel replay, not a new audit of this source's coupled-unitary derivation.
+\item
+  First-64-rank arithmetic belongs to the \href{2026-10-15-eccentric-phase-global.tex}{global producer} and \href{2026-10-15-eccentric-annuli-continuation.tex}{independent continuation}; the all-rank small-radius argument belongs to the \href{2026-10-14-eccentric-creative-synthesis.tex}{creative synthesis}. They exist in the project even though the earlier study did not receive their companion files.
+\item
+  Universal frequency coverage belongs to the \href{2026-10-15-eccentric-glancing-threshold-audit.tex}{glancing synthesis and audits}. The \href{2026-10-15-eccentric-phase-critical.tex\#f-glancing-diagnostic-md}{broad-profile recording} retains its separate remainder/assembly limits. Appendix B's conditional wording describes its source, not a downgrade of the earlier project theorem.
+\item
+  The relative completed-turn obstruction overlaps the \href{../circular-holes/2026-10-12-holonomy-extensions.tex}{holonomy integration} and \href{2026-10-12-annular-proof-extension.tex\#f-audit-result-md}{annular audit}. The \href{2026-10-15-annular-short-proof.tex}{short concentric proof} owns its separate shifted-moment checks. None transfers an audit to every new argument in this record.
+\item
+  Earlier offset nonmonotonicity and stationarity tests remain in the \href{2026-10-14-eccentric-annulus-proof-attempt.tex}{Möbius proof attempt}. The stronger better-endpoint comparisons in §12 are retained here with their new tangent-limit obligation.
+\end{itemize}
+
+No numerical companion came with this intake. The record's unsupported weighted-shift diagnostic, unsuccessful high-mode runs and reported computations retain their stated limitations. Existing repository certificates were not replayed. No new primary-source search or novelty claim accompanies integration.
+
+\hypertarget{checks-and-changes}{%
+\subsection{Checks and changes}\label{checks-and-changes}}
+
+The source was read completely. The integration checks content accounting, preservation against the original files, existing evidence routing, local documentation links, TeX references/citations and compilation. It is not an independent proof audit, certificate replay, spectral search or Lean build.
+
+
+
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate the supplied complete global eccentric-annulus record without losing unique mathematics or upgrading evidence status.
+\item
+  Status: integration complete; new arguments supplied and unaudited; full eccentric and unrestricted Pólya open.
+\item
+  Hypotheses, conventions, and domain or data regime: positive Friedrichs Dirichlet Laplacian; \texttt{0\textless{}r\textless{}1}, \texttt{0≤d\textless{}1−r}; full multiplicities and inclusive counts. Tangency, magnetic weights, classical flow and surrogate operators have separate scopes.
+\item
+  Inputs read and canonical dependencies: complete incoming source, canonical predecessors and evidence owners are mapped above.
+\item
+  Established result or first unresolved implication: content integrated; the coupled area bound, canonical trace compensation, first-order count, and relative interaction envelope remain unproved. Several supplied intermediate arguments require an independent audit first.
+\item
+  Attempts ruled out, with the precise obstruction: supplied endpoint/nodal and magnetic/holonomy counterarguments and signed/dynamical limitations are indexed above; no new mathematical exclusion was verified during cleanup.
+\item
+  Files created or changed: one maintained source, PDF and this report; the nine existing guides/history listed above; old intake path removed after verification.
+\item
+  Numerical evidence and unavailable material: no numerical attachment; existing earlier certificate and audit packages remain in place, with no execution here.
+\item
+  Checks actually completed and their limits: complete source reading, exact reversible source comparison, roadmap byte preservation, compilation, link and artifact-integrity checks; no full proof audit or literature verification.
+\item
+  Next decisive calculation or lemma: audit the nested-interface trace and sign conventions in §17, or the common-form-domain/clipping passage in §5, before attempting the corresponding missing sharp inequality.
+\end{itemize}
+
+\end{document}

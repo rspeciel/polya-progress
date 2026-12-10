@@ -1,0 +1,418 @@
+% Created: 2026-11-19
+% Edited: 2026-11-19
+\documentclass[11pt,reqno]{amsart}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\title{A Dirichlet counting bound from parallel chord lengths}
+\author{}
+\date{19 November 2026}
+\begin{document}
+\maketitle
+
+Let \(U\subset\R^2\) be a nonempty bounded open set and let \(N_U(E)\)
+count its Friedrichs Dirichlet eigenvalues at most \(E\), with multiplicity.
+Fix any orthonormal coordinates \((x,y)\). The chords on a line \(x=\text{constant}\)
+are the component intervals \(I\) of \(U_x=\{y:(x,y)\in U\}\). Write
+\(\ell(I)=|I|\). The area in chords longer than \(s\) is
+\[
+ A_{>s}=\int_\R\sum_{I\subset U_x:\,\ell(I)>s}\ell(I)\dd x ,
+\]
+where throughout the note a sum over \(I\) ranges over component intervals.
+An interior point lying on a chord longer than \(s\) lies on a compact
+subinterval of length greater than \(s\) contained in \(U_x\), with the
+point in its interior. This persists on nearby lines and proves measurability.
+
+\begin{theorem}\label{thm:chords}
+Fix \(E>0\). Each of the following hypotheses in a single direction implies
+\(N_U(E)<|U|E/(4\pi)\).
+\begin{enumerate}
+\item For almost every line in that direction, every chord has length
+at most \(H\), where \(H^2E\le 9\pi^2/5\).
+\item \(A_{>\pi/\sqrt E}\le 3|U|/16\).
+\item For the chosen unit direction \(e\), the set of points \(z\) with
+the entire segment \([z,z+\pi e/\sqrt E]\) in \(U\) has area at most
+\(|U|/10\).
+\end{enumerate}
+In particular, a domain with positive counting surplus at \(E\) must have
+more than \(3/16\) of its material area in chords longer than
+\(\pi/\sqrt E\) in every direction.
+\end{theorem}
+
+The proof uses a finite matrix comparison in the longitudinal variable.
+A transverse slice with several interval components contributes all its
+occupied Dirichlet modes. A long outer span or many separated components
+on a single line are permitted.
+
+\section{A finite matrix counting estimate}
+
+\begin{lemma}\label{lem:phase}
+Let \(W\) be a bounded, positive semidefinite, piecewise constant
+Hermitian matrix on a finite interval \((a,b)\), with finitely many
+pieces. Give \(T=-\partial_x^2-W\) Dirichlet conditions at both ends.
+For \(\kappa,q>0\), put
+\[
+ B=\kappa^2+q^2,\qquad \theta=\arctan(\kappa/q),\qquad
+ g(w)=\frac{q}{B}w+\frac{\kappa^2}{Bq}(w-B)_+
+ \quad(w\ge0).
+\]
+Then
+\begin{equation}\label{eq:matrix}
+ \#\{\lambda_j(T)<-\kappa^2\}
+ \le \frac{1}{2\theta}\int_a^b \tr g(W(x))\dd x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(M''=(\kappa^2 I-W)M\), with \(M(a)=0\) and \(M'(a)=I\).
+The conserved Wronskian \(M^*M'-(M')^*M\) vanishes. At a regular
+point set \(R=-M'M^{-1}\). It is Hermitian, and
+\[
+ R'=R^2-\kappa^2 I+W
+\]
+on each constant piece. Define the nondecreasing function
+\[
+ \Phi(r)=\int_{-\kappa}^{\max(-\kappa,\min(r,\kappa))}
+                      \frac{q}{q^2+s^2}\dd s .
+\]
+It ranges from zero to \(2\theta\).
+At almost every regular point the ordered eigenvalues \(r_i\) of \(R\)
+are differentiable, and one may choose an orthonormal eigenbasis
+\(e_i\) so that \(r_i'=r_i^2-\kappa^2+w_i\), where
+\(w_i=\langle e_i,W e_i\rangle\).
+Indeed, the eigenvalues are locally Lipschitz by min--max. At a repeated
+eigenvalue their first-order shifts are the eigenvalues of \(R'\)
+compressed to that eigenspace, by expansion of the complementary Schur
+block, which is invertible near the repeated eigenvalue.
+For \(|r_i|\le\kappa\),
+\[
+ \frac{q(r_i^2-\kappa^2+w_i)}{q^2+r_i^2}
+ \le \max\left(\frac{q w_i}{B},\,\frac{w_i-\kappa^2}{q}\right)=g(w_i).
+\]
+The fraction is monotone in \(r_i^2\) for fixed \(w_i\), giving its two
+endpoint values. Outside this range the clipped phase is constant.
+For almost every point at which \(r_i=\pm\kappa\) its derivative is
+zero on that level set, so the same bound applies at the corners.
+The function \(g\) is convex and nonnegative. Scalar Jensen in the
+spectral decomposition of \(W\) now gives
+\[
+ (\tr\Phi(R))'\le\sum_i g(w_i)\le\tr g(W).
+\]
+
+For the jumps, suppose \(M(x_0)\) is singular of nullity \(m\).
+Write \(J=\ker M(x_0)\) and \(Y=\operatorname{ran}M(x_0)\).
+The Wronskian gives \(M'(x_0)J\subset Y^\perp\). ODE uniqueness gives
+injectivity on \(J\), hence equality of these spaces by dimension.
+Use column coordinates \(J\oplus J^\perp\) and row coordinates
+\(Y^\perp\oplus Y\). With \(h=x-x_0\), expansion gives
+\[
+ M(x_0+h)=
+ \begin{pmatrix}hA+O(h^2)&hD+O(h^2)\\ O(h^2)&C+hG+O(h^2)\end{pmatrix},
+\]
+with \(A,C\) invertible on their spaces. The first derivative has the
+corresponding constant blocks \(A,D,0,G\) and errors \(O(h)\).
+These expansions hold on both sides of a jump of \(W\) since \(M,M'\)
+are continuous there. Inverting by the lower-right Schur block shows
+that \(R\) has upper-left block \(-h^{-1}I_m+O(1)\), bounded
+off-diagonal blocks, and lower-right block \(-GC^{-1}+O(h)\).
+The same conclusion follows directly when the complement is empty.
+The bounded eigenvalues tend from either side to those of \(-GC^{-1}\)
+(by eliminating the diverging block). Thus the singular point is
+isolated and \(\tr\Phi(R)\) drops by \(2m\theta\) across it.
+Near \(a\), \(R=-(x-a)^{-1}I+O(x-a)\), so the initial phase is zero.
+There are finitely many interior singular points by isolation, the
+one-sided expansions at the two endpoints, and compactness.
+
+For completeness the sum of their nullities equals the strict count
+on the left of \eqref{eq:matrix}. For \(t\in(a,b]\), the nullity of
+\(M(t)\) is the multiplicity of \(-\kappa^2\) for the Dirichlet
+operator on \((a,t)\). All ordered eigenvalues on \((a,t)\) decrease
+strictly with \(t\). Indeed, equality for two endpoints at rank \(j\)
+would give a nonzero vector in the zero-extended first \(j\)-dimensional
+space orthogonal to all strictly lower states on the larger interval.
+Its Rayleigh quotient forces it to be an eigenfunction there, although
+it vanishes on the added open interval. This contradicts ODE uniqueness.
+The eigenvalues vary continuously for \(t>a\). Rescaling to a unit
+interval makes the kinetic coefficient continuous and the bounded
+step potentials continuous in \(L^1\); the one-dimensional Sobolev
+bound controls the resulting form differences. All eigenvalues tend
+to \(+\infty\) as \(t\downarrow a\) by interval Poincar\'e.
+Consequently each endpoint eigenvalue strictly below \(-\kappa^2\)
+crossed that level once at an interior point, counted with multiplicity.
+A crossing at \(b\) itself contributes zero to the strict count.
+Integrate the derivative estimate between the poles, take the left
+limit at \(b\), and use nonnegativity of the final phase.
+\end{proof}
+
+\section{Slicing a Dirichlet domain}
+
+\begin{lemma}\label{lem:slicing}
+For \(0<E<\mu\), take \(\kappa=\sqrt{\mu-E}\) and any \(q>0\).
+Use \(g,\theta\) from Lemma~\ref{lem:phase}. Then the inclusive count
+satisfies
+\begin{equation}\label{eq:chord-sum}
+ N_U(E)\le \frac1{2\theta}\int_\R
+  \sum_{I\subset U_x}\sum_{j\ge1}
+  g\left(\left(\mu-\frac{\pi^2j^2}{\ell(I)^2}\right)_+\right)\dd x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take \(U\) to be a finite union of axis-parallel open rectangles.
+Between successive vertical side coordinates its fiber \(U_x\) is
+constant. On \(L^2(\R_y)\) let \(W(x)\) be the positive part of
+\(\mu-(-\partial_y^2)_{D,U_x}\), extended by zero from \(L^2(U_x)\).
+The subscript here denotes the direct sum of Dirichlet interval
+Laplacians. The nonzero eigenvalues of \(W(x)\) are precisely the
+positive chord weights in \eqref{eq:chord-sum}. There are finitely
+many different fibers up to null sets, so the ranges of all these
+\(W(x)\) span a common finite-dimensional space \(S\).
+
+Extend \(u\in H^1_0(U)\) by zero. The transverse spectral theorem gives
+\[
+ \int_U (|\nabla u|^2-\mu|u|^2)
+ \ \ge\int_{\R}
+   \left(\|\partial_x u(x,\cdot)\|^2
+     -\langle u(x,\cdot),W(x)u(x,\cdot)\rangle\right)\dd x .
+\]
+One may first use compactly supported smooth functions and then use
+form closure. Choose \((a,b)\) containing the longitudinal projection
+of \(\overline U\). The comparison operator on the right splits on
+\(S\oplus S^\perp\), with only nonnegative longitudinal kinetic energy
+on the second summand. The map \(u\mapsto P_S u\) therefore takes any
+strict trial subspace below \(E\) injectively to a strict trial subspace
+of the matrix operator below \(-\kappa^2\): the negative threshold
+allows the decreased norm on projection. Lemma~\ref{lem:phase} proves
+\eqref{eq:chord-sum} for the strict count of a rectangle union.
+
+For any bounded open \(U\), a finite-dimensional space strictly below
+\(E\) can be approximated in form norm by a smooth compactly supported
+space of the same dimension still strictly below \(E\). Its supports
+fit in a finite union of open rectangles with closures in \(U\).
+On each line enlargement to \(U_x\) can only increase the chord sum:
+the ordered eigenvalues of the one-dimensional Dirichlet Laplacian
+decrease by zero extension and min--max, and \(g\) is nondecreasing.
+The integrand is measurable, for instance by integrating over points
+of each chord its summand divided by the chord length; length at an
+interior point is measurable by the compact-subinterval argument above.
+All sums are integrable. The decreasing-function grid bound gives
+\begin{equation}\label{eq:grid}
+ \sum_{j\ge1}\left(z-\frac{\pi^2j^2}{\ell^2}\right)_+
+ \le \int_0^\infty\left(z-\frac{\pi^2s^2}{\ell^2}\right)_+\dd s
+ =\frac{2\ell z^{3/2}}{3\pi}\qquad (z>0),
+\end{equation}
+and \(g(w)\le Cw\). This proves the strict count inequality for \(U\).
+Finally apply it at \(E'>E\) and take \(E'\downarrow E\), keeping
+\(\mu,q\) fixed and setting \(\kappa'=\sqrt{\mu-E'}\). The constants
+and chord summands are continuous, with a common integrable majorant
+from \eqref{eq:grid}. This takes care of all eigenvalues at \(E\)
+without changing any specified geometric cutoff.
+\end{proof}
+
+\section{Geometric consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chords}]
+For the first assertion write \(a=\pi^2/H^2\). The one-dimensional
+Poincar\'e inequality on each chord gives transverse energy at least
+\(a\|u\|^2\), first on test functions and then on \(H^1_0(U)\).
+Every nonzero zero-extended function has strictly positive longitudinal
+energy, so \(N_U(E)=0\) for \(E\le a\). Suppose \(1<x=E/a\le9/5\).
+Set \(\mu=4a\), \(\kappa^2=4a-E\), \(q^2=E-a\), so that \(B=3a\).
+Only the first mode of each chord has positive weight, and its weight
+is at most \(B\). For \(0<t=\ell/H\le1\),
+\[
+ (4-t^{-2})_+\le 3ct,\qquad
+ c=\frac{16}{9\sqrt3}.
+\]
+Indeed \((4-t^{-2})/(3t)\) attains its positive maximum at
+\(t=\sqrt3/2\). Summing \eqref{eq:chord-sum}, where \(g(w)=qw/B\)
+for these weights, gives
+\[
+ N_U(E)\le
+ \frac{c|U|\sqrt{E-a}}{2H\arctan\sqrt{(4a-E)/(E-a)}}.
+\]
+It suffices that \(2c\sqrt{x-1}/x<\arctan\sqrt{(4-x)/(x-1)}\).
+The left side grows up to \(x=2\), and the right side decreases. At
+\(x=9/5\) the left side is \(320/(81\sqrt{15})<1.021\). The right side
+is \(\arctan(\sqrt{11}/2)>1.026\). Indeed, subtracting \(\pi/4\)
+gives \(\arctan v\), with \(v=(\sqrt{11}-2)/(\sqrt{11}+2)>0.247\);
+use \(\pi/4>0.785\) and
+\(\arctan v\ge v-v^3/3\) for \(0\le v\le1\).
+
+For the second assertion dilate by \(\sqrt E\) to set \(E=1\). Choose
+\(\mu=3,\ \kappa=\sqrt2,\ q=1/3,\ B=19/9,\ \theta=\arctan(3\sqrt2)\).
+Then \(g(w)=3w/19+(54/19)(w-19/9)_+\).
+On \(\ell\le\pi\) only the first transverse mode can contribute, with
+weight at most \(2<B\). Since
+\((3-t^{-2})_+\le2t\) on \(0<t=\ell/\pi\le1\), the contribution
+to the right of \eqref{eq:chord-sum} is at most \(p_s\ell/(4\pi)\),
+with \(p_s=12/(19\theta)\).
+For longer chords apply \eqref{eq:grid} to \(z=3\) and \(z=8/9\)
+in the two positive parts of \(g\). Their contribution is at most
+\(p_l\ell/(4\pi)\), where
+\[
+ p_l=\frac{4(9\sqrt3+32\sqrt2)}{57\theta}>p_s.
+\]
+Writing \(h=A_{>\pi}/|U|\) gives
+\(4\pi N_U(1)/|U|\le(1-h)p_s+hp_l\). Finally
+\[
+ 13p_s+3p_l=\frac{156+36\sqrt3+128\sqrt2}{19\theta}<16.
+\]
+For example \(\theta=\pi/2-\arctan(1/(3\sqrt2))>1.33\), and
+\(\sqrt3<1.733,\sqrt2<1.415\) suffice for the numerator.
+
+For the last assertion, let \(V_e(s)\) be the area of starting points
+for which \([z,z+se]\subset U\). This set is open by compact containment.
+Slicing along \(e\) gives \(V_e(s)=\int\sum_I(\ell(I)-s)_+\dd x\).
+Continue to use \(E=1\) and the same phase parameters. Write
+\(S_b(t)=\sum_{j\ge1}(b-j^2/t^2)_+\), where \(t=\ell/\pi\).
+We claim that
+\[
+ S_{8/9}(t)\le(t-1)_+,\qquad
+ S_3(t)\le2t+3(t-1)_+ .
+\]
+The first sum is zero for \(t\le1\). For \(1<t<3\) at most two terms
+contribute. With one term the required inequality follows from
+\(t+t^{-2}\ge3\cdot2^{-2/3}>17/9\); the strict comparison is
+\(27^3>4\cdot17^3\). With two terms use
+\(t+5t^{-2}\ge3(5/4)^{1/3}>25/9\).
+For \(t\ge3\), \eqref{eq:grid} gives
+\(S_{8/9}(t)\le (2/3)(8/9)^{3/2}t\le t-1\).
+In the second sum a single contributing term is at most \(2t\) by
+\(2t+t^{-2}\ge3\); for \(t\le1\) there is at most one. For \(1<t<2\)
+the two- and three-term cases require, respectively,
+\[
+ 5t+5t^{-2}\ge9,\qquad 5t+14t^{-2}\ge12 .
+\]
+Their minima over \(t>0\) are \(15\cdot2^{-2/3}\) and
+\((15/2)(28/5)^{1/3}\), which suffice. For \(t\ge2\), the integral
+bound \(S_3(t)\le2\sqrt3\,t\le5t-3\) finishes the proof of the claims.
+Inserting both bounds in \eqref{eq:chord-sum} gives
+\[
+ \frac{4\pi N_U(1)}{|U|}
+ \le \frac{12}{19\theta}+\frac{126}{19\theta}\frac{V_e(\pi)}{|U|}.
+\]
+Since \(19\theta>19(1.33)>12+126/10\), the asserted strict bound
+follows. In particular, the same conclusion holds if the ordinary
+translation overlap \(|U\cap(U-\pi e)|\) is at most \(|U|/10\), since
+this overlap contains every visible starting point. Scaling restores
+the displacement \(\pi/\sqrt E\).
+\end{proof}
+
+\section{The capacity cost of blocking visible segments}
+
+For compact \(K\subset\R^2\) and \(\alpha>0\), define the massive
+capacity
+\[
+ C_{\alpha^2}(K)=\inf_{v}\int_{\R^2}(|\nabla v|^2+\alpha^2|v|^2),
+ \qquad v\in C_c^\infty(\R^2;\R),\quad v\ge1
+ \text{ on a neighborhood of }K .
+\]
+Write \(V_{U,e}(s)\) for the visibility area to exhibit its dependence
+on the domain. For every \(s>0\) and every unit vector \(e\),
+\begin{equation}\label{eq:capacity}
+ 0\le V_{U,e}(s)-V_{U\setminus K,e}(s)
+ \le \frac{s}{\alpha\tanh(\alpha s)} C_{\alpha^2}(K).
+\end{equation}
+Indeed every lost starting point lies in the compact set
+\(K-[0,s]e\). Fix an admissible \(v\). Its restriction to a segment
+from this set takes a value at least one at some time \(u\in[0,s]\).
+On a subinterval of length \(b>0\), a function with prescribed value
+\(c\) at time zero and free other endpoint has energy
+\(\int_0^b(|f'|^2+\alpha^2|f|^2)\ge c^2\alpha\tanh(\alpha b)\).
+The minimizer is \(c\cosh(\alpha(b-t))/\cosh(\alpha b)\), as is
+verified by integration by parts. The lower bound is zero at \(b=0\).
+Apply this inequality on both sides of the hitting point. The segment
+energy is at least
+\[
+ \alpha\big(\tanh(\alpha u)+\tanh(\alpha(s-u))\big)
+ \ge \alpha\tanh(\alpha s).
+\]
+Integrating over starting points, Fubini bounds the total segment energy
+by \(s\int_{\R^2}(|\partial_e v|^2+\alpha^2|v|^2)\). Taking the
+infimum proves \eqref{eq:capacity}.
+
+In particular, if \(U\) violates the count at \(E\), deleting a compact
+\(K\) so that \(V_{U\setminus K,e}(\pi/\sqrt E)=0\) in even one direction
+requires
+\[
+ C_E(K)>\frac{\tanh\pi}{10\pi}\,E|U|.
+\]
+This follows from the visibility assertion and \eqref{eq:capacity}
+at \(\alpha=\sqrt E,\ s=\pi/\sqrt E\). It applies also when \(K\)
+has zero area.
+
+\section{An obstruction to a geometry-independent phase budget}
+
+The sharp count for arbitrary long chords cannot follow from an
+unrestricted pointwise separation of the same scalar phase variables.
+More precisely, at \(E=1,\ \mu=1+\kappa^2\), consider any clipped phase
+whose nonnegative bounded piecewise continuous derivative \(f\) is
+supported on \([-\kappa,\kappa]\) and normalized by \(\int f=1\).
+A pointwise scalar payment \(g(w)\ge0\) for every Riccati value requires
+\[
+ g(\mu-y^2)\ge f(r)(1+r^2-y^2)
+ \quad(0\le y<\sqrt\mu,\ |r|\le\kappa)
+\]
+at regular values of \(f\). At \(r=\pm y\), \(0<y<\kappa\), this gives
+\[
+ \int_0^{\sqrt\mu}g(\mu-y^2)\dd y
+ \ \ge\int_0^\kappa\max(f(y),f(-y))\dd y\ \ge\tfrac12 .
+\]
+For a bounded continuous payment with \(g(0)=0\), the chord sum divided
+by \(\ell\) tends as \(\ell\to\infty\) to \(1/\pi\) times this integral
+by Riemann sums. Its coefficient is thus at least \(1/(2\pi)\).
+A sharp all-domain proof by such a phase needs a constraint on the
+actual evolution or a different estimate coupling channels. The
+pointwise test treats the Riccati data as independent of the transverse
+cost. The restricted chord results keep the geometric lengths in the
+bound and do not impose that independence as an equality.
+
+\section*{Handoff}
+\begin{description}
+\item[Objective and exact claim.] Dirichlet P\'olya for arbitrary
+bounded planar open sets. Theorem~\ref{thm:chords} proves strict
+counting under three explicit geometric conditions.
+\item[Status.] Proved in those regimes. The unrestricted conjecture
+remains open.
+\item[Hypotheses, conventions, and domain or data regime.]
+Inclusive counting and arbitrary multiplicities. Chord conditions
+hold in any one chosen direction; neither connectedness nor boundary
+regularity is imposed.
+\item[Inputs read and canonical dependencies.]
+\hfill\break Project \href{../overview/strategy.tex}{strategy},
+\href{../overview/failed-approaches.tex}{register of failed approaches},
+and \href{../overview/research-map.tex}{research map}. The matrix phase
+and its planar transfer are derived above.
+\item[Established result or first unresolved implication.]
+\hfill\break Equation~\eqref{eq:chord-sum} controls the full count by all transverse
+chord modes. It yields the \(9/5\) width condition and the \(3/16\)
+material-area condition, as well as a \(1/10\) directional visibility
+condition at displacement \(\pi/\sqrt E\).
+\item[Attempts ruled out, with the precise obstruction.]
+For long chords the independent pointwise phase payment costs at least
+twice the Weyl coefficient after the scalar momentum integral.
+Equation~\eqref{eq:capacity} also gives the positive massive capacity
+required to block all half-wavelength segments of a hypothetical
+violating domain in one direction.
+\item[Files created or changed.] This standalone note.
+\item[Numerical evidence and unavailable material.] The rational endpoint
+checks in the proof are elementary inequalities. No spectral computation
+enters either theorem.
+\item[Checks actually completed and their limits.]
+Form-domain comparison, matrix poles and multiplicities, finite
+transverse reduction, open-set approximation and inclusive endpoints
+were checked analytically. No formal verification is claimed.
+\item[Next decisive calculation or lemma.]
+Control the phase accumulated on long chords by using the joint
+evolution of the Riccati eigenvectors and transverse modes, beyond the
+independent pointwise scalar payment.
+\end{description}
+\end{document}

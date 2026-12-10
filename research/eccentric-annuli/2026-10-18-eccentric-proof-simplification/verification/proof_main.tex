@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,longtable,graphicx,xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}\newcommand{\Om}{\Omega}\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\nneg}{n_-}
+\newcommand{\spec}{\operatorname{spec}}\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Polya}{P\'olya}
+\setlength{\emergencystretch}{3em}\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Strict Dirichlet Polya inequality for eccentric annuli},
+ pdfauthor={}}
+\title{Strict Dirichlet \Polya\ inequality for eccentric annuli\\[4pt]
+\large A proof by retained scattering phases and finite certificates}
+\author{}
+\date{19 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the strict Dirichlet \Polya\ inequality at every rank for a disk
+with one strictly interior circular hole, uniformly in the displacement
+of the hole. A boundary index identity and a finite-dimensional Cayley
+identity reduce the problem to distances between circular scattering
+phases. Reflection, explicit oscillatory estimates, a bound for the total
+phase derivative, and an effective disk counting remainder settle the
+unbounded frequency range. Closed parameter covers with directed
+interval and exact integer arithmetic settle the remaining compact
+range. The manuscript includes the operator passage, all quantitative
+constants, the coverage argument, and the specifications of the
+accompanying executable certificates. The numerical part is a
+computer-assisted proof; it has not been translated into a proof-assistant
+formalization.
+\end{abstract}
+\clearpage
+\setcounter{tocdepth}{2}
+{\small\renewcommand{\addvspace}[1]{}\tableofcontents}
+\clearpage
+
+\section{The theorem and its exact counting convention}
+Let
+\[
+ \Omega_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},\qquad
+ 0<r<1,\quad 0\le d<1-r,\quad e_1=(1,0).
+\]
+The eigenvalues of the positive Friedrichs Dirichlet Laplacian, repeated
+with multiplicity, are denoted by $\lambda_1\le\lambda_2\le\cdots$.
+We use the inclusive count $N_{r,d}(E)=\#\{j:\lambda_j(r,d)\le E\}$.
+
+\begin{theorem}\label{thm:main}
+For every such eccentric annulus and every integer $j\ge1$,
+\[
+ \boxed{(1-r^2)\lambda_j(r,d)>4j.}
+\]
+Equivalently, for every $E>0$,
+\[
+ N_{r,d}(E)<\frac{(1-r^2)E}{4}.
+\]
+For outer radius $R$ and inner radius $\rho$, the result is
+$(R^2-\rho^2)\lambda_j>4j$, provided the closed inner disk is strictly
+contained in the outer disk.
+\end{theorem}
+
+At the rank-$j$ test frequency set
+\[
+ q=1-r^2,\quad k=k_j(r)=2\sqrt{j/q},\quad
+ \mu=rk,\quad x=dk,\quad \delta=k-\mu.
+\]
+Thus $x<\delta$ and $(k^2-\mu^2)/4=j$. It suffices to prove
+$N_{r,d}(k^2)<j$, which, because the count is an integer, gives
+$N_{r,d}(k^2)\le j-1$. All endpoint conventions in this manuscript
+are chosen to prove this strict conclusion.
+
+Write $D(t)=N_{B(0,1)}(t^2)$ and
+\[
+ E_D(t)=D(t)-t^2/4+t/2.
+\]
+The disk angular orders are indexed by all of $\Z$; equivalently the
+nonnegative orders carry weights $1,2,2,\ldots$.
+Faber--Krahn and Krahn--Szeg\H{o}, using the first $J_0$ zero $j_{0,1}>2$,
+settle ranks one and two strictly. No result for general simply connected
+domains is used.
+
+\input{proof_foundations.tex}
+
+\section{Quantitative ingredients and their roles}\label{sec:ingredients}
+The circular phases and $L_\ell,Q_n$ have the normalization established
+above. The proofs in the appendices establish the following statements.
+
+\begin{lemma}[Phase budget]\label{lem:global-budget}
+For every $t\ge1$,
+\[
+ \B'(t)\le\frac t2+\frac35.
+\]
+Consequently, if $k\ge\mu\ge1$ and $(k^2-\mu^2)/4=j$, then
+\[
+ 3\pi\{\B(k)-\B(\mu)-j\}\le\frac{9\pi}{5}\delta.
+\]
+\end{lemma}
+The analytic proof covers $t\ge1728$. The finite portion consists of
+13,816 closed cells of length $1/8$ in $[1,1728]$; its largest certified
+upper excess is less than $0.571111608<3/5$.
+
+\begin{lemma}[Correlation bounds]\label{lem:correlations-combined}
+The following bounds hold with the full integer angular multiplicity.
+\begin{enumerate}
+\item If $k\ge500$, $\mu>0$, and $\ell\ne0$, then
+\[
+ L_\ell(k,\mu)\ge\frac65k-25.
+\]
+\item If $k\ge100$ and $13/10\le\delta\le k/4$, then
+\[
+ L_0(k,k-\delta)\ge\frac75k.
+\]
+\item If $k\ge1000$ and $k/2\le\mu\le5k/6$, then every integer shift
+satisfies
+\[
+ L_\ell(k,\mu)-\frac{9\pi}{5}(k-\mu)>\frac9{20}k.
+\]
+\item If $20\le t\le500$ and $n\ne0$ is even, then
+\[
+ Q_n(t)\ge\frac{27}{20}t-5.
+\]
+\end{enumerate}
+\end{lemma}
+The first three statements follow from explicit analytic estimates with
+small exact rational integral certificates. The fourth is a
+one-variable interval certificate, with an analytic bound on every
+omitted angular order and all nonoverlapping shifts. It is not an
+assumption that the minimizing shift is zero.
+
+\begin{lemma}[Disk estimates]\label{lem:disk-estimates-combined}
+The following statements hold for inclusive disk counts.
+\begin{align*}
+ E_D(t)&\le\frac4{25}t &&(t\ge1000),\\
+ E_D(t)&\ge-\frac4{25}t-1 &&(t\ge0),\\
+ E_D(t)&\le\frac3{50}t &&(500\le t\le1000),\\
+ E_D(t)&\ge-\frac1{25}t-4 &&(330\le t\le1000).
+\end{align*}
+If $200\le k\le500$ and
+$D(k)-D(\mu)\ge(k^2-\mu^2)/4$, then
+\[
+ \delta<\frac{(27/20)k-5}{9\pi/5}.
+\]
+If $20\le k\le200$ and the same disk inequality holds, then $\mu>10$.
+\end{lemma}
+The infinite disk tail has the explicit bound
+\[
+ |E_D(t)|\le \frac t{28}+27\sqrt t+13t^{1/3}+27
+ <\frac3{20}t\qquad(t\ge65536).
+\]
+The remaining portions of the lemma are gapless one-variable
+certificates. Their counting enclosures and their integer verification
+are described below; in particular they control the intervals between
+disk eigenfrequencies, not just values sampled at integers.
+
+\input{proof_finite_certificates.tex}
+
+\section{Completion of the proof}\label{sec:completion}
+We now prove Theorem~\ref{thm:main}. After ranks one and two, radial
+exclusion, and disk subtraction, the only shells to consider are
+\[
+ \mathcal R=\left\{(j,r):j\ge3,\quad0<r<\frac j{j+1},\quad
+                  D(k_j(r))-D(rk_j(r))\ge j\right\}.
+\]
+Every shell in this set satisfies
+\[
+ \delta^2=4j\frac{1-r}{1+r}>
+ \frac{4j}{2j+1}\ge\frac{12}{7}>\left(\frac{13}{10}\right)^2.
+\tag{C}
+\]
+Thus no microscopic-width correlation estimate is required.
+In each use of the derivative budget below, its hypothesis $\mu\ge1$
+is automatic: the successive disk exclusions give $\mu>10$,
+$\mu>3k/4$, $\mu\ge4k/5$, or $\mu\ge k/2$, respectively.
+The low-frequency anchors use direct phase sums.
+
+\paragraph{Frequencies at most 20.}
+The closed radius-cell certificate described above covers every possible
+rank $3\le j\le99$ below this frequency, with the strict radial collar
+covering its omitted upper endpoint. It proves $N(k^2)<j$ uniformly in
+$d$. No higher rank can have $k\le20$, since $k^2=4j/(1-r^2)>4j$.
+
+\paragraph{Frequencies from 20 through 200.}
+Lemma~\ref{lem:disk-estimates-combined} gives $\mu>10$ on the residual
+set, and (C) gives $\delta>13/10$. The rectangle certificate covers
+every such exact-rank shell. Its anchor comparison yields
+$N(k^2)<j$, including cell edges, disk poles, and arbitrary admissible
+displacements.
+
+\paragraph{Frequencies from 200 through 500.}
+The disk-deficit certificate gives
+\[
+ \delta<\frac{(27/20)k-5}{9\pi/5}<\frac k4,
+\]
+where the last inequality follows already from $\pi>3$.
+For $\ell\ne0$, reflection and the finite reflection certificate give
+$L_\ell(k,\mu)\ge(27/20)k-5$. For $\ell=0$, the centered estimate gives
+$L_0\ge7k/5>(27/20)k-5$. Consequently
+\[
+ \inf_{\ell\in\Z}L_\ell(k,\mu)>\frac{9\pi}{5}\delta
+ \ge3\pi\{\B(k)-\B(\mu)-j\}.
+\]
+The retained-phase counting inequality proves the required strict count.
+
+\paragraph{Frequencies from 500 through 1000.}
+Disk subtraction excludes $r<4/5$. Indeed, when $\mu\le330$,
+\[
+ D(k)-D(\mu)-j
+ =-\frac\delta2+E_D(k)-E_D(\mu)
+ \le-\frac{11}{25}k+\frac{33}{50}\mu+1
+ \le-\frac65<0.
+\]
+When $\mu\ge330$ and $r<4/5$,
+\[
+ D(k)-D(\mu)-j
+ \le-\frac{11}{25}k+\frac{27}{50}\mu+4
+ <-\frac1{125}k+4\le0.
+\]
+Thus a residual shell has $r\ge4/5$, and so $\delta\le k/5$.
+The nonzero-shift and centered bounds give
+$\inf_\ell L_\ell\ge6k/5-25$. Moreover,
+\[
+ \frac65k-25-\frac{9\pi}{5}\delta
+ \ge\left(\frac65-\frac{9\pi}{25}\right)k-25
+ >\frac{65}{7}>0,
+\]
+using $k\ge500$ and $\pi<22/7$. The retained-phase inequality again
+proves $N(k^2)<j$.
+
+\paragraph{Frequencies at least 1000.}
+If $r<1/2$, the global disk bands imply
+\[
+ D(k)-D(\mu)-j
+ \le-\frac\delta2+\frac4{25}(k+\mu)+1
+ \le-\frac1{100}k+1<0.
+\]
+If $1/2\le r\le5/6$, the third correlation bound in
+Lemma~\ref{lem:correlations-combined} pays the phase budget strictly.
+Finally, if $r\ge5/6$, then $\delta\le k/6$ and the first two
+correlation bounds give
+\[
+ \inf_\ell L_\ell-\frac{9\pi}{5}\delta
+ \ge\left(\frac65-\frac{3\pi}{10}\right)k-25>0.
+\]
+These cases exhaust all radii, frequencies, and ranks. Hence
+$N_{r,d}(k_j(r)^2)\le j-1$ for every $j$, proving
+$(1-r^2)\lambda_j(r,d)>4j$. Scaling gives the general-radius form.
+\hfill$\square$
+
+\section{Verification scope}
+The certificates consist of finite arithmetic statements, explicit
+interval enclosures, and a closed cover. No numerical Ritz eigenvalue
+is used as a lower spectral bound. The implementation relies on MPFR
+4.2.1 for correctly rounded Bessel and elementary evaluations; the
+low-frequency series verifier uses Python Decimal with outward
+rounding. Exact integer arithmetic performs the acceptance tests.
+The source and recorded certificates are included in the accompanying
+verification package. Separate mathematical and arithmetic audits
+were performed during this execution. These checks are distinct from
+proof-assistant formalization and external peer review.
+
+\appendix
+\clearpage
+\section{The circular phase derivative}\label{app:phase}
+\input{proof_parts/phase_derivative.tex}
+\input{proof_parts/phase_finite.tex}
+\clearpage
+\section{Nonzero shifts at large frequencies}\label{app:nonzero}
+\input{proof_parts/nonzero.tex}
+\clearpage
+\section{Centered correlations}\label{app:centered}
+\input{proof_parts/centered_base.tex}
+\input{proof_parts/centered_improved.tex}
+\clearpage
+\section{Macroscopic mixed correlations}\label{app:macro}
+\input{proof_parts/macro.tex}
+\clearpage
+\section{The explicit disk remainder}\label{app:disk}
+\input{proof_parts/disk.tex}
+\clearpage
+\section{The finite reflection certificate}\label{app:reflection}
+\input{proof_parts/reflection.tex}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{FLPSphase} N.~Filonov, M.~Levitin, I.~Polterovich, D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives}, Theorem 1.4 and Corollary 1.7,
+\url{https://arxiv.org/html/2402.06956v2}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+Sections 5.9, 10.5, 10.9, 10.12, 10.19, 10.21, 10.23, and 10.32,
+\url{https://dlmf.nist.gov/}.
+\bibitem{Vaaler} J.~D.~Vaaler, \emph{Some extremal functions in
+Fourier analysis}, Bull. Amer. Math. Soc. (N.S.) 12 (1985), 183--216,
+\url{https://doi.org/10.1090/S0273-0979-1985-15349-2}.
+\bibitem{BZ} S.~Baier, L.~Zhao, \emph{On Hecke eigenvalues at primes
+of the form $[g(n)]$}, Acta Arith. 158.4 (2013), Lemma 2.2,
+\url{https://doi.org/10.4064/aa158-4-3}.
+\bibitem{MPFR} The GNU MPFR Library, version 4.2.1,
+\url{https://www.mpfr.org/mpfr-4.2.1/mpfr.html}.
+\bibitem{Decimal} Python Software Foundation, Decimal arithmetic,
+\url{https://docs.python.org/3/library/decimal.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,556 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05, 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\HS}{\mathrm{HS}}
+\title{Coordinate Tails and the Empty Local Matrix Model\\
+\large A correction to Note 16 and quantitative domain estimates}
+\author{Working research notes}
+\date{5 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The nearest-level model in Note 16 has no nonzero realization: its polarized
+Bethe identity already contradicts locality in the first three levels.
+Consequently its sharp-constant implication is vacuous. We quantify the
+necessary nonlocal mass, prove that every Dirichlet coordinate column has
+an infinite third moment on arbitrary bounded open sets, and retain finite
+spectral tails in an explicit refinement of the factor-\(3/2\) estimate.
+Disk, rectangle, and degenerating-rectangle tests show why neither adjacency
+nor high rank makes those tails uniformly small. The full conjecture and
+any improvement of the universal coefficient remain open.
+\end{abstract}
+
+\section{Conventions and the identities actually used}
+
+Unless stated otherwise, $\Omega\subset\R^2$ is nonempty, bounded and open,
+with no smoothness or connectedness assumption. Let $H=-\Delta_D$ be its
+Friedrichs Dirichlet Laplacian, $A=|\Omega|$, and $(u_b)$ a real orthonormal
+eigenbasis. Write $D=\partial_x+i\partial_y$ and
+$z_{ab}=\int_\Omega z u_a u_b\dd A$. Thus $z_{ab}=z_{ba}$.
+The weak product rule gives
+\begin{equation}\label{eq:product}
+ zu_b\in\operatorname{dom}H,\qquad
+ (H-\lambda_b)(zu_b)=-2Du_b.
+\end{equation}
+Indeed multiplication by $z$ preserves $H^1_0$, and its distributional
+Laplacian is in $L^2$. The identity
+$\langle Du,Dv\rangle=\langle\nabla u,\nabla v\rangle$ on $H^1_0$
+follows first for compactly supported smooth functions and then by density.
+Parseval therefore proves the polarized Bethe identity
+\begin{equation}\label{eq:bethe}
+ \sum_r(\Lambda_r-\Lambda_a)(\Lambda_r-\Lambda_b)
+ Z_{ra}^*Z_{rb}=4\Lambda_b\delta_{ab}I_{E_b}.
+\end{equation}
+Here $0<\Lambda_0<\Lambda_1<\cdots$ are distinct eigenvalues,
+$E_n$ their finite-dimensional eigenspaces, $d_n=\dim E_n$, and
+$Z_{rn}=P_{E_r}M_z|_{E_n}$, in the chosen real bases. Reverse blocks are
+transposes, not adjoints. All the series in \eqref{eq:bethe} converge
+absolutely entrywise by Cauchy--Schwarz. The following algebraic argument
+also applies to abstract blocks satisfying precisely these hypotheses.
+
+\section{The local model is empty}
+
+\begin{theorem}[Three-level obstruction]\label{thm:empty}
+There is no complex symmetric block matrix on nonzero finite-dimensional
+levels $E_n$, with strictly increasing positive levels $\Lambda_n$,
+satisfying \eqref{eq:bethe} and $Z_{rn}=0$ whenever $|r-n|\geq2$.
+No flatness, TRK, or trace-class hypothesis is needed.
+\end{theorem}
+\begin{proof}
+Put $\Delta_n=\Lambda_{n+1}-\Lambda_n$ and $B_n=Z_{n+1,n}$.
+The diagonal identities at levels zero and one give
+\begin{align*}
+ \Delta_0^2B_0^*B_0&=4\Lambda_0I,\\
+ \Delta_1^2B_1^*B_1+\Delta_0^2\overline{B_0}B_0^{\mathsf t}
+ &=4\Lambda_1I.
+\end{align*}
+Consequently $B_0$ is injective and
+$\Delta_1^2B_1^*B_1\geq4(\Lambda_1-\Lambda_0)I$, so $B_1$ is
+injective too. The $(0,2)$ entry of \eqref{eq:bethe} has only the
+intermediate level one, and says $B_0^*B_1^{\mathsf t}=0$.
+Transposing gives $B_1\overline{B_0}=0$, contradicting both injectivities.
+\end{proof}
+
+\status{\StatusProved\ obstruction}
+Note 16's local theorem is an implication from inconsistent assumptions;
+this does not refute the implication, but it refutes its interpretation as
+a sharp, nonempty comparison model. Its proof takes diagonal Bethe blocks
+while omitting the decisive off-diagonal block. The old proof is retained
+there as a historical record with this correction. The scalar ladder is
+still excluded from the full Euclidean algebra, now for this stronger reason.
+
+There is a second consistency check on the old argument. Its arithmetic
+ladder and TRK cut law give $\Delta=2\Lambda_0$ and
+$F_n=2\sum_{r\leq n}d_r$. Taking the trace of diagonal Bethe at level one
+gives $\Delta(F_1+F_0)=4\Lambda_1d_1$, hence $d_1=d_0$.
+The old isotropy argument gives $d_1\geq2d_0$, another contradiction.
+
+\section{A quantitative estimate keeping the missing blocks}
+
+Define positive operators on $E_n$ by
+\begin{equation}\label{eq:Rn}
+ R_n=\sum_{|r-n|\geq2}(\Lambda_r-\Lambda_n)^2Z_{rn}^*Z_{rn},
+ \qquad
+ \alpha=\frac{\Tr R_0}{4\Lambda_0d_0},\quad
+ \beta=\frac{\|R_1\|}{4\Lambda_1}.
+\end{equation}
+Both $\alpha,\beta$ belong to $[0,1]$; they are not assumed small.
+
+\begin{theorem}[Forced leakage]\label{thm:leakage}
+For the blocks above, and in particular for every bounded open planar set,
+\begin{align}
+ (1-\alpha)(\Delta_0-\Lambda_1\beta)_+
+ &\leq\Lambda_2\alpha,\label{eq:leakage}\\
+ \Delta_0&\leq(\Lambda_2+\Delta_0)\alpha+\Lambda_1\beta,\label{eq:linear}\\
+ \alpha+\beta&\geq\frac{\Delta_0}{\Lambda_2+\Delta_0}.
+ \label{eq:sumleak}
+\end{align}
+Under dilation $\Omega\mapsto s\Omega$, $R_n$ scales by $s^{-2}$;
+$\alpha$ and $\beta$ are invariant. The dimensions and spectral gaps in
+these formulas are explicit; there is no uniform positive bound on the
+right side of \eqref{eq:sumleak} over all domains.
+\end{theorem}
+\begin{proof}
+Diagonal Bethe gives
+\[
+ \Delta_0^2\|B_0\|_\HS^2=4\Lambda_0d_0(1-\alpha),\qquad
+ \Delta_1^2B_1^*B_1\geq4(\Delta_0-\Lambda_1\beta)I.
+\]
+The off-diagonal identity is now
+\[
+ S:=\sum_{r\geq3}(\Lambda_r-\Lambda_0)(\Lambda_r-\Lambda_2)
+ Z_{r0}^*Z_{r2}=\Delta_0\Delta_1B_0^*B_1^{\mathsf t}.
+\]
+Writing the sum as a product of column operators and using diagonal
+Bethe at level two yields $\|S\|_\HS^2\leq4\Lambda_2\Tr R_0$.
+On the other hand, transpose preserves the Hilbert--Schmidt norm, so
+\[
+ \|S\|_\HS^2
+ =\Delta_0^2\Delta_1^2\|B_1\overline{B_0}\|_\HS^2
+ \geq16\Lambda_0d_0(1-\alpha)(\Delta_0-\Lambda_1\beta)_+.
+\]
+This proves \eqref{eq:leakage}. If $\Delta_0\leq\Lambda_1\beta$,
+\eqref{eq:linear} is immediate. Otherwise expand \eqref{eq:leakage}
+and drop its nonnegative $\alpha\beta$ term. Finally
+$\Lambda_1<\Lambda_2+\Delta_0$ proves \eqref{eq:sumleak}.
+\end{proof}
+
+Thus the long transitions supply the cancellation that locality removes.
+One cannot treat the empty model as a realizable zero-error base point at
+fixed positive relative spectral gaps.
+If both $\alpha,\beta\leq\eta\leq1$, \eqref{eq:leakage} also gives
+\[
+ \Lambda_1\eta^2-(2\Lambda_1-\Lambda_0+\Lambda_2)\eta
+                  +\Lambda_1-\Lambda_0\leq0.
+\]
+Thus the smaller root is another explicit lower bound on the maximum of
+these two errors. If $\Delta_0-\Lambda_1\eta\leq0$, the displayed
+polynomial is still nonpositive for $\eta\in[\Delta_0/\Lambda_1,1]$;
+otherwise it follows directly by expanding the product bound.
+
+\section{Every column has an infinite third moment}
+
+\begin{theorem}[No boundary regularity needed]\label{thm:third}
+For every nonzero Dirichlet eigenfunction on every nonempty bounded open
+planar set,
+\[
+ \sum_a\lambda_a(\lambda_a-\lambda_b)^2|z_{ab}|^2=+\infty.
+\]
+In particular the spectral expansion of $Du_b$ has nonzero mass above
+every finite energy cutoff.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:product} and the characterization of the form domain, finiteness
+would imply $Du_b\in H^1_0(\Omega)$. Extend $u_b$ and $Du_b$ by zero to
+$\R^2$. Zero extension commutes with first distributional derivatives of
+$H^1_0$ functions, so
+\[
+ D\widetilde u_b=\widetilde{Du_b},\qquad
+ -\overline D\widetilde{Du_b}=\lambda_b\widetilde u_b.
+\]
+Hence $-\Delta\widetilde u_b=\lambda_b\widetilde u_b$ on $\R^2$.
+Its $L^2$ Fourier transform is supported on the measure-zero circle
+$|\xi|^2=\lambda_b$, and must vanish. This contradicts $u_b\ne0$.
+A finite spectral expansion would belong to $H^1_0$ and gives the same
+contradiction.
+\end{proof}
+
+This strengthens the smooth-domain third-moment obstruction in Notes 13
+and 16. It uses neither boundary traces nor boundary unique continuation.
+
+\section{A finite error quantity and its geometric upper bound}
+
+At rank $m$ put $L=\lambda_m$ and $S_m=\sum_{b\leq m}\lambda_b$. For $R>1$ set
+\begin{equation}\label{eq:tau}
+ \tau_m(R)=\frac1{S_m}\sum_{b\leq m}
+ \|\one_{(RL,\infty)}(H)Du_b\|_2^2
+ =\frac1{4S_m}\sum_{\substack{b\leq m\\\lambda_a>RL}}
+ (\lambda_a-\lambda_b)^2|z_{ab}|^2.
+\end{equation}
+It belongs to $(0,1]$, is invariant under dilation, and decreases to zero
+as $R\to\infty$ for each fixed domain and rank. At complete eigenvalue cuts
+it is basis independent; for partial multiplicities fix a real eigenbasis,
+and every assertion below holds for each such choice. No uniformity over
+varying domains or ranks is implied by the pointwise limit in $R$.
+
+\begin{theorem}[Convex smooth domains]\label{thm:convex}
+If $\Omega$ is bounded, convex, with $C^\infty$ boundary and inradius $r$,
+then for every $m\geq1$ and $R>1$,
+\begin{equation}\label{eq:convex}
+ \tau_m(R)\leq\min\left\{1,
+ \frac{24}{r\sqrt{RL}}+
+ \frac{10\sum_{b\leq m}\lambda_b^2}{RL S_m}\right\}
+ \leq\min\left\{1,\frac{24}{r\sqrt{RL}}+\frac{10}{R}\right\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $f\in H^1(\Omega)$, $E>0$, $\delta=E^{-1/2}$, let
+$v=\min(d/\delta,1)f\in H^1_0(\Omega)$, where $d$ is boundary distance.
+The spectral theorem, $\|\one_{(E,\infty)}v\|^2\leq E^{-1}\|\nabla v\|^2$,
+and elementary squared-norm inequalities give
+\begin{equation}\label{eq:cutoff}
+ \|\one_{(E,\infty)}(H)f\|^2
+ \leq6\int_{d<\delta}|f|^2+4E^{-1}\|\nabla f\|^2.
+\end{equation}
+In inward normal coordinates up to the cut locus, the Jacobian
+$J(s,t)=1-\kappa(s)t$ is nonnegative and decreasing. For each normal ray,
+$|f(s,t)|^2\leq2|f(s,0)|^2+2t\int_0^t|\partial_t f(s,u)|^2\dd u$.
+Multiply by $J(s,t)$ and use $J(s,t)\leq J(s,u)$ for $u\leq t$.
+Integration, ignoring the measure-zero cut locus, gives
+\[
+ \int_{d<\delta}|f|^2\leq2\delta\|f|_{\partial\Omega}\|^2
+                         +\delta^2\|\nabla f\|^2.
+\]
+This holds also when $\delta$ exceeds some normal-ray lengths. Consequently
+\begin{equation}\label{eq:tailf}
+ \|\one_{(E,\infty)}(H)f\|^2
+ \leq12E^{-1/2}\|f|_{\partial\Omega}\|^2+10E^{-1}\|\nabla f\|^2.
+\end{equation}
+For a real normalized eigenfunction, $f=Du_b$ satisfies
+\[
+ \|\nabla Du_b\|^2=\|\nabla^2u_b\|^2
+ =\lambda_b^2-\int_{\partial\Omega}\kappa(\partial_\nu u_b)^2
+ \leq\lambda_b^2.
+\]
+The real Hessian identity here is distinct from the false scalar chiral
+identity corrected in Note 19. Rellich's identity at an incenter $x_0$ gives
+\[
+ 2\lambda_b=\int_{\partial\Omega}(x-x_0)\cdot\nu
+                 (\partial_\nu u_b)^2
+ \geq r\int_{\partial\Omega}(\partial_\nu u_b)^2.
+\]
+Insert these two estimates into \eqref{eq:tailf}, sum, and put $E=RL$.
+\end{proof}
+
+For comparison, the same cutoff argument on a smooth nonconvex domain
+with an injective inward collar of width $\rho$, whose Jacobian lies in
+$[1/2,3/2]$, gives, for $E\geq\rho^{-2}$,
+\[
+ \|\one_{(E,\infty)}(H)f\|^2
+ \leq18E^{-1/2}\|f|_{\partial\Omega}\|^2+22E^{-1}\|\nabla f\|^2.
+\]
+Indeed the layer estimate becomes $3\delta\|f|_{\partial\Omega}\|^2+
+3\delta^2\|\nabla f\|^2$. The subsequent convex Rellich/Hessian bounds
+must not be imported into this nonconvex statement.
+
+\section{Exact tests and degenerations}
+
+\subsection{Rectangles}
+For $(0,\ell)\times(0,w)$,
+\[
+ u_{pq}=\frac2{\sqrt{\ell w}}\sin\frac{p\pi x}{\ell}\sin\frac{q\pi y}{w},
+ \qquad\lambda_{pq}=\pi^2(p^2/\ell^2+q^2/w^2).
+\]
+Direct integration yields
+\[
+ \langle\partial_xu_{pq},u_{rq}\rangle
+ =\frac{4pr}{\ell(r^2-p^2)}\quad(p+r\text{ odd}),
+\]
+and zero otherwise, with the analogous formula in $y$. Thus the numerator
+of the tail of one state at cutoff $E$ is exactly
+\begin{align}\label{eq:rectangle-tail}
+ &\frac{16p^2}{\ell^2}
+ \sum_{\substack{r+p\ {
+m odd}\\\lambda_{rq}>E}}
+       \frac{r^2}{(r^2-p^2)^2}
+ +\frac{16q^2}{w^2}
+ \sum_{\substack{s+q\ {
+m odd}\\\lambda_{ps}>E}}
+       \frac{s^2}{(s^2-q^2)^2}.
+\end{align}
+Parseval permits evaluation as total energy minus a finite sum. These are
+exact series, not numerical spectral approximations.
+
+The proportion of ground-state Bethe mass outside the next distinct level is
+\[
+ \alpha_{\rm square}=1-\frac{64}{9\pi^2},\qquad
+ \alpha_{\ell>w}=1-\frac{64}{9\pi^2}\frac{w^2}{\ell^2+w^2}.
+\]
+At the square the next level is double, explaining the discontinuity in this
+distinct-level statistic as $\ell/w\downarrow1$. For fixed shape, summing
+$\sum_{n>M,\ n\ {
+m even}}n^{-2}\sim(2M)^{-1}$ gives
+\[
+ \tau_1(R)\sim\frac8{\pi^2}
+ \frac{\ell^{-3}+w^{-3}}{(\ell^{-2}+w^{-2})^{3/2}}R^{-1/2}.
+\]
+
+\subsection{The disk}
+On the disk of radius $a$, let $\alpha_*=j_{0,1}$, $\beta_n=j_{1,n}$.
+For its normalized radial ground state $u_1$ and normalized angular $+1$
+states $v_n$, integration by parts gives, up to choices of phases,
+\begin{equation}\label{eq:disk-coordinate}
+ |\langle zu_1,v_n\rangle|
+ =\frac{4a\alpha_*\beta_n}{(\beta_n^2-\alpha_*^2)^2}.
+\end{equation}
+One derivation uses
+$(\lambda_v-\lambda_u)^2\langle zu,v\rangle
+=2\int_{\partial\Omega}(\nu_x+i\nu_y)
+ \partial_\nu u\,\overline{\partial_\nu v}\dd s$
+and the Bessel normalizations. Therefore
+\begin{equation}\label{eq:disk-tail}
+ \tau_1(R)=\sum_{\beta_n^2>R\alpha_*^2}
+ \frac{4\beta_n^2}{(\beta_n^2-\alpha_*^2)^2},\qquad
+ \alpha_{\rm disk}=1-\frac{4j_{1,1}^2}{(j_{1,1}^2-j_{0,1}^2)^2}.
+\end{equation}
+The complete series equals one. The established disk P\'olya theorem is
+external \cite{FLPS}; these formulas are tests of the present method,
+not a new proof of that theorem. Rectangular P\'olya follows directly by
+assigning to each positive lattice point in the spectral quadrant its
+lower-left lattice cell, which lies inside the spectral quarter ellipse.
+
+\subsection{Numerical evaluations, not certificates}
+The following decimal values evaluate \eqref{eq:rectangle-tail} and
+\eqref{eq:disk-tail} by subtracting the finite below-cutoff sum from one.
+The displayed digits are not
+interval-certified. The formulas and limiting statements, rather than
+these decimals, carry the proofs.
+They were reproduced while recording this note with the retained,
+standard-library calculation \path{research/all-domains/2026-09-11-note-24-coordinate-tails-and-local-model-obstruction/24_tail_checks.py}, using
+70-digit decimal Bessel series and bisection. It writes no output files.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$\tau_1(R)$ & $R=3$ & $R=10$ & $R=100$\\
+\midrule
+Disk & .258377417247 & .154024901970 & .052585345439\\
+Square & .279493805210 & .164212814044 & .054117739737\\
+Rectangle $\ell/w=100$ & .999900584823 & .279466127890 & .073882512576\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Thin rectangles: two rigorous nonuniformity tests}
+For area-one rectangles $\ell=\eps^{-1}$, $w=\eps$, and every fixed
+$1<R<4$, the transverse derivative of the ground state has all its mass
+above $R\lambda_1$ for sufficiently small $\eps$. Its fraction of total
+energy tends to one. Thus $\tau_1(R)\to1$, and also the adjacency leakage
+$\alpha\to1$.
+
+High rank does not restore uniform smallness. For integer $m\geq1$ take
+\[
+ \Omega_m=(0,\sqrt m)\times(0,m^{-1/2}).
+\]
+Its first $m$ states are $(p,1)$, $1\leq p\leq m$, with
+\[
+ L=2\pi^2m,\qquad
+ S_m=\pi^2\left[m^2+\frac{(m+1)(2m+1)}6\right].
+\]
+At cutoff $3L$, the transverse target $q=2$ lies below the cutoff and
+every even $q\geq4$ lies above it. The transverse tail fraction is exactly
+\[
+ \frac{\pi^2m^2}{S_m}\left(1-\frac{64}{9\pi^2}\right).
+\]
+For the longitudinal tail, targets satisfy $r>\sqrt5m$ and
+\[
+ \frac{16p^2r^2}{m(r^2-p^2)^2}\leq C\frac{p^2}{mr^2}.
+\]
+Summing over $r$ and $p\leq m$ gives $O(m)$ before division by
+$S_m\asymp m^2$. Consequently
+\begin{equation}\label{eq:highrank}
+ \lim_{m\to\infty}\tau_m(3)
+ =\frac34\left(1-\frac{64}{9\pi^2}\right)
+ =.209620353908\ldots.
+\end{equation}
+Here $r_{\rm in}\sqrt L=\pi/\sqrt2$. This is a rigorous degenerating family,
+and is compatible with the geometric dependence in \eqref{eq:convex}.
+
+\section{An eigenvalue estimate retaining the tails}
+
+Let $P_-$ be the orthogonal projection onto the antiholomorphic Bergman
+space in $L^2(\Omega)$ and define the unused shadow trace
+\begin{equation}\label{eq:shadow}
+ \mathcal R_m=4\sum_{j>m}\frac{\|P_-u_j\|^2}{\lambda_j}>0.
+\end{equation}
+Strict positivity follows because otherwise the infinite-dimensional
+space containing $1,\bar z,\bar z^2,\ldots$ would be contained in a
+finite-dimensional eigenspace span. This works on arbitrary bounded open sets.
+
+\begin{theorem}[Retained-tail refinement]\label{thm:retained}
+For every such $\Omega$, every $m\geq1$, and every $R>3$, put
+$s=\lambda_1/L$ and $c_{R,s}=(R-3)^2/[R(R-s)]$. Then
+\begin{equation}\label{eq:retained}
+ \frac A\pi\geq\frac{8m}{3L}
+ +\frac{8(mL-S_m)}{9L^2}
+ +\frac{4S_m}{9L^2}c_{R,s}\tau_m(R)+\mathcal R_m.
+\end{equation}
+The AFJP area-trace identity is the external input, in exactly the
+normalization used in Note 12. In particular its strictness extension to
+arbitrary bounded open sets gives $\lambda_m>8\pi m/(3A)$.
+\end{theorem}
+\begin{proof}
+For $b\leq m<a$, write $x=\lambda_b$, $y=\lambda_a$, and
+$J_{ba}=(y-x)|z_{ab}|^2\geq0$. The exact cut identities from Notes 12 and 16 are
+\[
+ \sum J_{ba}=2m,\quad \sum(x+y)J_{ba}=8S_m,\quad
+ \frac A\pi=\sum(1/x+1/y)J_{ba}+\mathcal R_m.
+\]
+They are convergent second-moment identities, not formal third moments.
+Use the factorization
+\begin{align*}
+ \frac1x+\frac1y+\frac{x+y}{9L^2}-\frac{16}{9L}
+ &=\frac{(L-x)(9L-x)}{9L^2x}
+   +\frac{(y-3L)^2}{9L^2y}.
+\end{align*}
+Both terms are nonnegative. On $y>RL$, $x\geq sL$,
+\[
+ \frac{(y-3L)^2}{y(y-x)}\geq
+ \frac{(R-3)^2}{R(R-s)}=c_{R,s}.
+\]
+For completeness, with $t=y/L>3$ the lower expression is
+$(t-3)^2/[t(t-s)]$, increasing in $t$, since its logarithmic derivative
+has numerator $(6-s)t-3s>0$.
+Retain this part of the second remainder and sum the identity to obtain
+\eqref{eq:retained} by \eqref{eq:tau}.
+\end{proof}
+
+Every term has dimension length squared; the estimate is dilation
+consistent. It supplies a strict, domain-dependent improvement, but no new
+uniform coefficient. In a collapsed lower spectrum $S_m\simeq mL$, even
+the formal upper bound $c_{R,s}\tau_m(R)\leq1$ contributes at most
+$4m/(9L)$, whereas the gap from $8m/(3L)$ to $4m/L$ is $4m/(3L)$.
+This comparison is a limitation of this particular retained term.
+
+\subsection{A torsion lower bound and its disk obstruction}
+Let $\mathcal T(\Omega)=\langle1,H^{-1}1\rangle$. Projection onto the
+constant function alone gives the rigorous estimate
+\begin{equation}\label{eq:torsion}
+ \mathcal R_m\geq\frac4A\left[
+ \mathcal T(\Omega)-\sum_{j\leq m}
+ \frac{|\int_\Omega u_j|^2}{\lambda_j}\right].
+\end{equation}
+On the unit disk, $\mathcal T=\pi/8$ and, for its ground state,
+$|\int u_1|^2=4\pi/L$, so this lower bound is $1/2-16/L^2$.
+Combining it with \eqref{eq:retained}, even allowing the retained-tail
+coefficient its largest possible value one, gives at most
+\[
+ \frac{28}{9L}+\frac12-\frac{16}{L^2}<\frac4L.
+\]
+Indeed the difference is $8/(9L)+16/L^2-1/2$, decreasing in $L>0$;
+the trial function $1-|z|^2$ proves $L\leq6$, and the difference at six
+is $5/54>0$. Thus this proposed closure fails already on the disk.
+
+More detailed shadow data are available. On the unit disk the diagonal
+entries $4\|P_-u\|^2/\lambda$ are
+\[
+ \frac{16}{j_{0,k}^4}\quad(n=0),\qquad
+ \frac{8(n+1)}{j_{n,k}^4}\quad(n\geq1)
+\]
+for each real sine or cosine state. To check them, project onto the
+normalized monomial $\sqrt{(n+1)/\pi}\,\bar z^n$ and use
+$\int_0^1r^{n+1}J_n(jr)\dd r=J_{n+1}(j)/j$.
+Subtracting the initial entries from the total trace one gives the exact
+unused disk shadow. Under radius scaling, all entries multiply by $a^2$.
+On a rectangle, $\int u_{pq}=8\sqrt{\ell w}/(\pi^2pq)$ for odd $p,q$
+and zero otherwise, whence
+\[
+ \mathcal T=\frac{64\ell w}{\pi^6}
+ \sum_{\substack{p,q\geq1\\p,q\ \mathrm{odd}}}
+ \frac1{p^2q^2(p^2/\ell^2+q^2/w^2)}.
+\]
+For $\ell=\eps^{-1},w=\eps$, dominated convergence gives
+$\mathcal T\sim\eps^2/12$.
+
+\section{Verification boundary and next implication}
+
+The local contradiction, leakage theorem, zero-extension argument,
+geometric tail bound, exact model series, degeneration limits, and the
+algebra of \eqref{eq:retained} have the proofs above. The AFJP trace theorem
+\cite{AFJP}, Theorems 1.1(i), 1.2 and formula (1.7), journal pp. 179--181,
+is imported through Note 12. The corpus records an earlier primary-source
+verification. The source was unavailable for an independent verification here.
+
+
+The first unresolved implication is a positive trace estimate strong enough
+to turn the forced off-diagonal cancellations into the full missing
+$4m/L$ budget. A useful next test must keep several complete spectral
+windows, their relative phases, the module identities, and the unused
+shadow simultaneously. Testing only a scalar tail fraction cannot address
+this implication. Smooth convex estimates alone also leave nonconvex,
+degenerating, disconnected, and arbitrary-open domains untreated.
+
+\begin{thebibliography}{9}
+\bibitem{AFJP} J. Arazy, S. D. Fisher, S. Janson, and J. Peetre,
+An identity for reproducing kernels in a planar domain and Hilbert--Schmidt
+Hankel operators, \emph{J. Reine Angew. Math.} \textbf{406} (1990), 179--199,
+\href{https://doi.org/10.1515/crll.1990.406.179}{doi:10.1515/crll.1990.406.179}.
+\bibitem{FLPS} N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Euclidean balls, \emph{Invent. Math.}
+\textbf{234} (2023), 129--169,
+\href{https://arxiv.org/abs/2203.07696v4}{arXiv:2203.07696v4}.
+\end{thebibliography}
+\end{document}

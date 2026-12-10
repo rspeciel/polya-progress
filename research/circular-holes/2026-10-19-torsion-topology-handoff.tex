@@ -1,0 +1,1794 @@
+% Created: 2026-10-19
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; torsion_spectral_descent.tex; torsion_topology_handoff.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Torsion level sets: spectral descent and the regular-level obstruction},
+  pdfsubject={Research note on a torsion-level approach to planar Dirichlet Polya}}
+\newtheorem{inputtheorem}{Accepted input}[section]
+\newtheorem{propositionZzb}[inputtheorem]{Previously obtained reduction}
+\newtheorem{problemZzb}[inputtheorem]{Open target}
+\newtheorem{remarkZzb}[inputtheorem]{Remark}
+\hypersetup{pdftitle={Torsion level sets and topological descent toward planar Dirichlet Polya}}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\title{Torsion topology and spectral descent: integration map}
+\author{}\date{}
+\maketitle
+% ==== Part 1: torsion_spectral_descent.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Torsion level sets:\\spectral descent and the regular-level obstruction}\addcontentsline{toc}{section}{Torsion level sets:\\spectral descent and the regular-level obstruction}
+\begin{abstract}
+We examine a torsion-level approach to the planar Dirichlet P\'olya inequality.
+At every critical point of the torsion function which is not a local maximum,
+all prescribed finitely many products $|D_s|\lambda_j(D_s)$ strictly decrease
+through a whole interval of levels.  The proof combines an exact Lipschitz
+estimate for the inverse Laplacian with the divergent area loss forced by an
+analytic normal form; neither a Morse hypothesis nor spectral simplicity is
+needed.  At regular levels, the derivative of the inverse Laplacian is a
+harmonic averaging operator, and the Green operator is its integral over all
+torsion levels.  Nevertheless, a natural rank-dependent bound for this
+derivative fails on every fixed concentric annulus, along eigenvalues whose
+normalized products approach the P\'olya threshold.  The obstruction persists
+for the complete spectral regularizer.  Using the simply connected inequality
+as an external input, a hypothetical counterexample can be followed to a
+regular, connected equality domain without losing any of its minimally chosen
+holes.  We also prove a spectral cutoff gap and an exact first-order identity
+for smooth unrestricted local optimizers.  These results isolate a regular-level
+obstruction; they do not prove P\'olya's inequality for general planar domains.
+\end{abstract}
+
+\section{Setup and scope}
+
+Let $D\subset\R^2$ be a nonempty bounded open set with smooth boundary.
+Unless connectedness is specified, finitely many components are allowed.
+For any bounded open set $U$, let $H_U$ be the Friedrichs Dirichlet Laplacian
+with form domain $H^1_0(U)$, and write
+\[
+  0<\lambda_1(U)\le\lambda_2(U)\le\cdots
+\]
+with multiplicities.  This definition applies also to the nonsmooth level
+sets occurring below.  The desired P\'olya inequality is
+\begin{equation}\label{eq:polya}
+  |U|\lambda_k(U)\ge4\pi k,\qquad k\ge1.
+\end{equation}
+
+Let $w$ be the torsion function of $D$:
+\begin{equation}\label{eq:torsion}
+  -\Delta w=1\quad\hbox{in }D,\qquad w=0\quad\hbox{on }\partial D.
+\end{equation}
+Set
+\begin{equation}\label{eq:notation}
+  M=\max_D w,\quad D_s=\{w>s\},\quad A_s=|D_s|,
+  \quad G_s=H_{D_s}^{-1},\qquad 0\le s<M.
+\end{equation}
+We extend $G_s$ by zero to $L^2(D)$ and write
+\[
+  \mu_j(s)=\lambda_j(D_s)^{-1},\qquad
+  Q_j(s)=A_s\lambda_j(D_s).
+\]
+The complete regularized objective is
+\begin{equation}\label{eq:regularizer}
+  \mathcal S_k(U)=\sum_{j=1}^k\lambda_j(U),\qquad
+  \mathcal F_{k,\eps}(U)
+    =\lambda_k(U)+\frac{\eps}{k}\mathcal S_k(U),\qquad \eps\ge0.
+\end{equation}
+Its threshold supplied by the individual P\'olya inequalities is
+\begin{equation}\label{eq:regthreshold}
+  \mathcal W_{k,\eps}=4\pi k+2\pi\eps(k+1).
+\end{equation}
+The spectral sum in \eqref{eq:regularizer} is retained throughout.
+
+The positive mechanism is particularly simple in area coordinates:
+near a nonmaximum critical point, $G_s$ changes by
+$o(|A_s-A_c|)$.  Consequently the leading change in $A_s\lambda_j(D_s)$
+comes entirely from the area factor.  The obstruction is equally concrete:
+at regular levels, the individual eigenfunctions can respond to the moving
+boundary too rapidly for a bound determined only by their rank and the area
+loss.  A fixed annulus already exhibits this phenomenon.
+
+Sections~\ref{sec:endpoint}--\ref{sec:selection} use as an external input
+the strict simply connected inequality of Tang--Wang
+\cite[Theorem~1.2]{TW}:
+\begin{equation}\label{eq:SC}
+  |U|\lambda_j(U)>4\pi j
+  \quad\hbox{for every bounded nonempty simply connected planar }U.
+  \tag{SC}
+\end{equation}
+That theorem is not reproved here.  The analytic descent theorem, harmonic
+averaging representation, and annular differential obstruction do not depend
+on \eqref{eq:SC}.  The known strict inequality for concentric annuli
+\cite{FLPS} is used only to locate the annular examples above the threshold.
+We use standard Dirichlet spectral and shape differentiation facts as in
+\cite{Henrot}, recording the formulas and the relevant multiplicity arguments.
+
+\section{An exact comparison for the inverse Laplacian}\label{sec:resolvent}
+
+\begin{lemma}[Torsion nesting and inverse comparison]\label{lem:inverse}
+For $0\le s<t<M$,
+\begin{equation}\label{eq:rowidentity}
+  w_{D_s}=(w-s)_+,\qquad
+  (G_s-G_t)\one=\min\{(w-s)_+,t-s\}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:inverseLip}
+  0\le G_s-G_t\quad\hbox{in quadratic-form order},\qquad
+  \norm{G_s-G_t}_{L^2(D)\to L^2(D)}\le t-s.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:muLip}
+  0\le\mu_j(s)-\mu_j(t)\le t-s\qquad(j\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $(w-s)_+$ belongs to $H^1_0(D_s)$ and solves the torsion equation
+there, so uniqueness gives the first identity.  For example, membership in
+$H^1_0(D_s)$ follows by approximating with $(w-s-\eta)_+$ and then using
+interior approximation.  Subtracting the two torsion functions gives the
+second identity.
+
+Dirichlet Green kernels increase under domain inclusion, by the maximum
+principle (or by smooth exhaustion).  Thus $G_s-G_t$ has a nonnegative
+symmetric kernel whose row integrals, by \eqref{eq:rowidentity}, are at most
+$t-s$.  The Schur estimate proves the norm bound.  Quadratic-form positivity
+has a separate variational justification:
+\[
+  \ip{f}{H_U^{-1}f}
+  =\sup_{v\in H^1_0(U)}
+    \left(2\operatorname{Re}\ip{f}{v}-\int_U|\nabla v|^2\right),
+\]
+and $H^1_0(D_t)\subset H^1_0(D_s)$ after zero extension.
+The compact-operator min--max principle now yields \eqref{eq:muLip}.
+\end{proof}
+
+\begin{lemma}[Finite differences of normalized eigenvalues]\label{lem:finite}
+For all $0\le s<t<M$ and $j\ge1$,
+\begin{equation}\label{eq:finite}
+\begin{split}
+  Q_j(t)-Q_j(s)
+  \le-\lambda_j(D_t)\bigl[
+      A_s-A_t-A_s\lambda_j(D_s)(t-s)\bigr].
+\end{split}
+\end{equation}
+There is no denominator restriction in this inequality.
+\end{lemma}
+
+\begin{proof}
+Equation~\eqref{eq:muLip} implies
+\[
+  \lambda_j(D_t)-\lambda_j(D_s)
+   \le(t-s)\lambda_j(D_s)\lambda_j(D_t).
+\]
+Insert this in
+\[
+  Q_j(t)-Q_j(s)
+  =A_s\bigl(\lambda_j(D_t)-\lambda_j(D_s)\bigr)
+     -(A_s-A_t)\lambda_j(D_t).
+\]
+\end{proof}
+
+The coefficient one in \eqref{eq:inverseLip} cannot be improved at first
+order, even for a fixed smooth connected domain.  Indeed, with
+$T_h=G_0-G_h$, the same row identity gives
+\[
+  \frac{\norm{T_h}}h
+  \ge\frac{\norm{\min\{w,h\}}_{L^2(D)}}{h\sqrt{|D|}}
+  \longrightarrow1
+\]
+by dominated convergence and $w>0$ in $D$.  The opposite bound is
+\eqref{eq:inverseLip}, hence
+\begin{equation}\label{eq:sharp}
+  \lim_{h\downarrow0}\frac{\norm{G_0-G_h}}h=1.
+\end{equation}
+Any stronger spectral estimate must therefore use more than the operator norm.
+
+\section{Critical geometry forces finite-spectrum descent}\label{sec:critical}
+
+\subsection{The analytic normal form}
+
+Since $w+|x|^2/4$ is harmonic, $w$ is real analytic in the interior.
+At a critical point $p$,
+\[
+  \tr D^2w(p)=-1,
+\]
+so the Hessian has a negative direction, even when the critical point is
+degenerate.
+
+\begin{lemma}[Local splitting]\label{lem:splitting}
+Let $\nabla w(p)=0$ and $c=w(p)$.  In analytic local coordinates centered
+at $p$, one of the following forms holds:
+\begin{align}
+  w-c&=Y^m-X^2,\qquad m\ge2,
+      &&\text{if $p$ is not a local maximum};\label{eq:nonmax}\\
+  w-c&=-X^2-Y^{2r},\qquad r\ge1,
+      &&\text{at an isolated local maximum};\label{eq:max}\\
+  w-c&=-X^2,
+      &&\text{along a curve of local maxima}.\label{eq:ridge}
+\end{align}
+The critical set of $w$ is a finite union of isolated points and disjoint
+closed analytic curves.  In particular, it has finitely many critical values.
+\end{lemma}
+
+\begin{proof}
+Choose coordinates with $w_{xx}(p)<0$.  The analytic implicit function theorem
+solves $w_x(r(y),y)=0$ near $p$.  Taylor's formula gives
+\[
+  w(x,y)-c=g(y)+(x-r(y))^2h(x,y),\qquad h<0,
+\]
+where $g(0)=g'(0)=0$.  The analytic change
+$X=(x-r(y))\sqrt{-h(x,y)}$ gives $w-c=-X^2+g(y)$.
+If $p$ is not a local maximum, $g$ is positive on one side of zero.  After
+reversing $y$ if necessary and absorbing its nonvanishing analytic factor
+into the coordinate, $g=Y^m$ for some $m\ge2$.  At an isolated local maximum
+$g=-Y^{2r}$; if the maximum is not isolated, analyticity forces $g\equiv0$.
+
+The Hopf lemma and compactness of the smooth boundary give a collar with no
+critical points.  The critical set is therefore compact in $D$.  In a split
+chart it is either one isolated point or one analytic arc.  A finite such
+cover shows that there are finitely many components.  Each nonisolated
+component is a compact one-dimensional analytic manifold without endpoints,
+hence a closed curve; $w$ is constant on it.  This also proves finiteness of
+the critical values.
+\end{proof}
+
+\subsection{Area loss near a nonmaximum critical point}
+
+\begin{lemma}[Uniform divergence of area secants]\label{lem:area}
+Suppose $c=w(p)$ at a critical point which is not a local maximum.
+There is a function $b(\eta)\to\infty$ as $\eta\downarrow0$ such that,
+for all sufficiently small $\eta$,
+\begin{equation}\label{eq:areasecant}
+  A_s-A_t\ge b(\eta)(t-s)
+  \quad\text{whenever }c-\eta\le s<t\le c+\eta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:nonmax}, and choose a small coordinate rectangle on which the
+Jacobian is bounded below by a positive constant.  Fix $r>0$ small enough
+that the roots below remain in that rectangle for small $\eta$.
+For $(2\eta)^{1/m}\le Y\le r$, the positive roots at levels $s,t$ satisfy
+\begin{align*}
+ &\sqrt{Y^m-(s-c)}-\sqrt{Y^m-(t-c)}\\
+ &\hspace{1cm}=
+ \frac{t-s}{\sqrt{Y^m-(s-c)}+\sqrt{Y^m-(t-c)}}
+ \ge C(t-s)Y^{-m/2}.
+\end{align*}
+The strip between these roots is contained in $\{s<w\le t\}$.
+Consequently one may take
+\[
+  b(\eta)=C\int_{(2\eta)^{1/m}}^rY^{-m/2}\dd Y.
+\]
+This diverges logarithmically for $m=2$ and as a power for $m>2$.
+Other parts of the domain contribute nonnegative area and cannot cancel
+this lower bound.
+\end{proof}
+
+\begin{theorem}[Simultaneous descent through critical levels]\label{thm:descent}
+Let $c=w(p)$ at a critical point which is not a local maximum, and let
+$K\ge1$ be fixed.  There exists $\eta>0$ such that
+\begin{equation}\label{eq:descent}
+  A_t\lambda_j(D_t)<A_s\lambda_j(D_s)
+  \quad(c-\eta\le s<t\le c+\eta,\ 1\le j\le K).
+\end{equation}
+The interval may depend on $K$.  No assertion uniform over the entire
+spectrum is made.
+\end{theorem}
+
+\begin{proof}
+Here $0<c<M$.  Choose $\eta_0>0$ with
+$[c-\eta_0,c+\eta_0]\subset(0,M)$, and put
+\[
+  a_0=A_{c-\eta_0},\qquad E=\lambda_K(D_{c+\eta_0}).
+\]
+Throughout this interval, $A_s\le a_0$ and $\lambda_j(D_s)\le E$ for
+$j\le K$.  Choose $\eta<\eta_0$ so that $b(\eta)>a_0E$.
+The bracket in \eqref{eq:finite} is then strictly positive for every pair
+$s<t$ in the smaller interval.
+\end{proof}
+
+\begin{corollary}[Area coordinates and the full regularizer]\label{cor:flat}
+At the same critical level,
+\begin{equation}\label{eq:areaflat}
+  \norm{G_s-G_c}=o(|A_s-A_c|)\qquad(s\to c).
+\end{equation}
+For every fixed $j$,
+\begin{equation}\label{eq:areaderivative}
+  \frac{Q_j(s)-Q_j(c)}{A_s-A_c}\longrightarrow\lambda_j(D_c).
+\end{equation}
+For each $k$ and every $\eps\ge0$, the whole function
+$s\mapsto A_s\mathcal F_{k,\eps}(D_s)$ strictly decreases on the interval
+given by Theorem~\ref{thm:descent} with $K=k$.
+\end{corollary}
+
+\begin{proof}
+Use \eqref{eq:areasecant} with one endpoint equal to $c$, together with
+\eqref{eq:inverseLip}, to obtain \eqref{eq:areaflat}.  Since $\mu_j(c)>0$,
+the corresponding eigenvalue changes by $o(|A_s-A_c|)$.  Expanding
+$A_s\lambda_j(D_s)$ proves \eqref{eq:areaderivative}.
+The final assertion follows by adding the inequalities
+\eqref{eq:descent} with the nonnegative coefficients in
+\eqref{eq:regularizer}.
+\end{proof}
+
+After rescaling each $D_s$ to a common area $A_*$, its $j$th eigenvalue is
+$A_s\lambda_j(D_s)/A_*$.  Thus the theorem is genuine simultaneous spectral
+descent at fixed area.  In particular, a saddle or degenerate nonmaximum
+critical point is locally favorable to every prescribed finite spectral
+objective of this form.
+
+\section{Harmonic averaging at regular levels}\label{sec:markov}
+
+Let $s$ be a regular value and put $U=D_s$.  On $\partial U$ define
+\begin{equation}\label{eq:g}
+  g_s=-\partial_\nu w_U=|\nabla w|>0,
+  \qquad d_s=-A_s'=\int_{\partial U}\frac1{g_s}\dd\sigma.
+\end{equation}
+The normal velocity of the boundary as $s$ increases is $-1/g_s$.
+Let $\mathcal P_s:L^2(\partial U)\to L^2(U)$ be harmonic Poisson extension.
+Green's formula gives
+\begin{equation}\label{eq:poissonadjoint}
+  \mathcal P_s^*f=-\partial_\nu G_sf.
+\end{equation}
+Define, with zero extension to $L^2(D)$,
+\begin{equation}\label{eq:B}
+  B_s=\mathcal P_s M_{1/g_s}\mathcal P_s^*.
+\end{equation}
+
+\begin{proposition}[A symmetric Markov operator]\label{prop:markov}
+On $L^2(U)$, $B_s$ is positive, self-adjoint and positivity preserving, and
+\begin{equation}\label{eq:markov}
+  B_s\one_U=\one_U,\qquad \norm{B_s}=1,
+  \qquad 0\le B_s\le I_U.
+\end{equation}
+If $\mathsf P_s(x,z)$ is the Poisson kernel, its kernel is
+\begin{equation}\label{eq:Bkernel}
+  K_s(x,y)=\int_{\partial U}
+       \frac{\mathsf P_s(x,z)\mathsf P_s(y,z)}{g_s(z)}\dd\sigma(z).
+\end{equation}
+It is strictly positive for $x,y$ in the same component of $U$, and zero
+between different components.  For real $f\in L^2(U)$,
+\begin{equation}\label{eq:variance}
+  \norm f_2^2-\ip{B_sf}{f}
+  =\frac12\int_U\int_U K_s(x,y)|f(x)-f(y)|^2\dd x\dd y.
+\end{equation}
+Equality holds precisely for functions constant on each component.
+\end{proposition}
+
+\begin{proof}
+The factorization \eqref{eq:B} proves quadratic-form positivity and
+self-adjointness.  Equation~\eqref{eq:poissonadjoint} applied to $1$ gives
+$\mathcal P_s^*1=g_s$, whereas $\mathcal P_s1=1$.  These identities prove
+the row-sum normalization in \eqref{eq:markov}.  The nonnegative symmetric
+kernel and the Schur estimate give $\norm{B_s}\le1$; the constant function
+gives equality.  Expanding the square in \eqref{eq:variance} proves that
+identity.  Positivity of harmonic measure on each smooth connected component
+gives the asserted strictness and equality characterization.
+\end{proof}
+
+\subsection{Eigenvalue derivatives, including clusters}
+
+If $u$ is an $L^2$-normalized simple eigenfunction with eigenvalue $\lambda$,
+the Hadamard formula becomes
+\begin{equation}\label{eq:hadamard}
+  \lambda'(s)
+    =\int_{\partial U}\frac{(\partial_\nu u)^2}{g_s}\dd\sigma
+    =\lambda^2\ip{B_su}{u}.
+\end{equation}
+In particular, for $\theta=\ip{B_su}{u}$,
+\begin{equation}\label{eq:Qprime}
+  Q'(s)=\lambda(s)\bigl(Q(s)\theta-d_s\bigr),
+  \qquad 0<\theta<1.
+\end{equation}
+The upper strict inequality follows from \eqref{eq:variance}, since a
+nonzero Dirichlet eigenfunction is not componentwise constant.  The lower
+strict inequality follows from its nonzero boundary normal derivative.
+
+For clarity about multiplicities, suppose $\lambda$ occupies indices
+$p,\ldots,q$, choose a real orthonormal basis $u_p,\ldots,u_q$, and let
+\begin{equation}\label{eq:cluster}
+  C_{ab}=\ip{B_su_a}{u_b},\qquad p\le a,b\le q.
+\end{equation}
+If $\theta_1\le\cdots\le\theta_m$ are the eigenvalues of $C$, where
+$m=q-p+1$, then
+\begin{equation}\label{eq:onesided}
+  \lambda'_{j,+}(s)=\lambda^2\theta_{j-p+1},\qquad
+  \lambda'_{j,-}(s)=\lambda^2\theta_{q-j+1}.
+\end{equation}
+Here both one-sided derivatives are taken with respect to increasing $s$.
+The reversal on the left is essential.  These formulas follow by restricting
+the differentiated eigenvalue equation to the eigenspace; its matrix is
+the boundary integral in \eqref{eq:hadamard}.  Ordering the branches for
+positive and negative increments gives \eqref{eq:onesided}.
+All eigenvalues of $C$ lie strictly between zero and one.
+
+\subsection{The Green operator as an integral of averaging operators}
+
+\begin{theorem}[Green disintegration]\label{thm:disintegration}
+Assign any value to $B_s$ at the finitely many critical levels.  Then
+\begin{equation}\label{eq:disintegration}
+  G_0=\int_0^M B_s\dd s
+\end{equation}
+in the weak operator sense: for every $f,h\in L^2(D)$,
+$\ip{G_0f}{h}=\int_0^M\ip{B_sf}{h}\dd s$.
+Consequently,
+\begin{equation}\label{eq:hardy}
+  0\le G_0\le M_w,
+\end{equation}
+where $M_w$ denotes multiplication by $w$.  More precisely,
+\begin{equation}\label{eq:integratedvariance}
+\begin{split}
+  \int_Dw|f|^2-\ip{G_0f}{f}
+   =\frac12\int_0^M\int_{D_s}\int_{D_s}
+      K_s(x,y)|f(x)-f(y)|^2\dd x\dd y\dd s.
+\end{split}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At a regular level, differentiating the Dirichlet solution with a fixed smooth
+forcing $f$ gives a harmonic Eulerian derivative with boundary value
+$\partial_\nu(G_sf)/g_s$.  By \eqref{eq:poissonadjoint}, this derivative is
+$-B_sf$.  When differentiating its pairing with a fixed smooth $h$, the
+moving-boundary integral contributes nothing because $G_sf$ vanishes on the
+boundary.  Thus
+\[
+  \frac{\dd}{\dd s}\ip{G_sf}{h}=-\ip{B_sf}{h}
+\]
+at regular levels.  On the other hand, \eqref{eq:inverseLip} makes every
+scalar pairing Lipschitz, including across critical levels.  The scalar
+fundamental theorem of calculus therefore applies without additional atoms
+at those levels.  Finally, the Schur estimate applied to
+$G_s1=(w-s)_+$ gives $\norm{G_s}\le M-s\to0$ as $s\uparrow M$.
+Integration proves \eqref{eq:disintegration} for smooth forcings, and the
+uniform contraction bound extends it to all of $L^2(D)$.
+
+On the ambient space, $0\le B_s\le M_{\one_{D_s}}$.
+Integrate this inequality and use
+$\int_0^M\one_{D_s}(x)\dd s=w(x)$ to obtain \eqref{eq:hardy}.
+Integrating \eqref{eq:variance} gives \eqref{eq:integratedvariance}.
+\end{proof}
+
+Applying \eqref{eq:disintegration} to $1$ recovers the usual layer-cake
+identity for torsion.  The operator inequality \eqref{eq:hardy} is the
+inverse form of the torsional Hardy inequality.  The representation explains
+the coefficient one in the inverse comparison, but its row-sum normalization
+does not supply a bound involving the spectral index.  The next section
+shows that a natural such bound is false.
+
+\section{A fixed-annulus obstruction}\label{sec:annulus}
+
+One tempting strengthening of \eqref{eq:hadamard} would be
+\begin{equation}\label{eq:falsebound}
+  \frac{\lambda'_{k,+}(s)}{\lambda_k(s)^2}
+    \le\frac{d_s}{4\pi k}.
+\end{equation}
+Together with \eqref{eq:Qprime}, this would force strict decrease below
+$4\pi k$ and nonincrease at equality.  The unconditional estimate
+\eqref{eq:falsebound}, however,
+fails even arbitrarily close to that threshold on one fixed analytic domain.
+
+\begin{theorem}[Regular ascent arbitrarily near the threshold]\label{thm:annulus}
+Fix a concentric annulus
+\[
+  U=\{x\in\R^2:a<|x|<b\},\qquad 0<a<b,
+\]
+and let $U_s=\{w_U>s\}$.  Put
+\begin{equation}\label{eq:annulusdata}
+\begin{gathered}
+  L=b-a,\qquad A=\pi(b^2-a^2),\qquad
+  g_a=w_U'(a)>0,\quad g_b=-w_U'(b)>0,\\
+  d=-\left.\frac{\dd}{\dd s}|U_s|\right|_{s=0}
+      =2\pi\left(\frac a{g_a}+\frac b{g_b}\right),\\
+  C_U=
+  \frac{(a+b)(g_a^{-1}+g_b^{-1})}{a/g_a+b/g_b}>1.
+\end{gathered}
+\end{equation}
+There are indices $k_n\to\infty$, each at the end of an eigenvalue cluster,
+such that
+\begin{align}
+  \frac{A\lambda_{k_n}(U)}{4\pi k_n}&\longrightarrow1,
+       \qquad \frac{A\lambda_{k_n}(U)}{4\pi k_n}>1;\label{eq:annulusweyl}\\
+  \liminf_{n\to\infty}
+    \frac{4\pi k_n\lambda'_{k_n,+}(0)}{d\lambda_{k_n}(U)^2}
+      &\ge C_U;\label{eq:annulustheta}\\
+  \liminf_{n\to\infty}
+    \frac{\left.(|U_s|\lambda_{k_n}(U_s))'_{+}\right|_{s=0}}
+         {d\lambda_{k_n}(U)}
+      &\ge C_U-1>0.\label{eq:annulusascent}
+\end{align}
+For every fixed $0<\eps<C_U-1$, the entire regularized objective also satisfies
+\begin{align}
+  \frac{A\mathcal F_{k_n,\eps}(U)}{\mathcal W_{k_n,\eps}}
+      &\longrightarrow1,
+      \qquad\frac{A\mathcal F_{k_n,\eps}(U)}{\mathcal W_{k_n,\eps}}>1;
+      \label{eq:regweyl}\\
+  \liminf_{n\to\infty}
+  \frac{\left.(|U_s|\mathcal F_{k_n,\eps}(U_s))'_+\right|_{s=0}}
+       {d\lambda_{k_n}(U)}
+      &\ge C_U-1-\eps>0.\label{eq:regascent}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Let $E_n$ be the $n$th radial Dirichlet eigenvalue of $U$, and choose a real
+radial eigenfunction $u_n$ normalized in $L^2(U)$.  Set
+$v_n(r)=\sqrt{2\pi r}\,u_n(r)$.  Then
+\begin{equation}\label{eq:radialODE}
+  -v_n''+Vv_n=E_nv_n,\qquad V(r)=-\frac1{4r^2},\qquad
+  v_n(a)=v_n(b)=0,\qquad\int_a^b v_n^2\dd r=1.
+\end{equation}
+Consider the one-dimensional energy
+\[
+  e_n(r)=v_n'(r)^2+(E_n-V(r))v_n(r)^2.
+\]
+Equation~\eqref{eq:radialODE} gives $e_n'=-V'v_n^2$, so the oscillation of
+$e_n$ is bounded independently of $n$.  Integration by parts also gives
+\[
+  \int_a^b e_n\dd r
+     =2E_n-2\int_a^bVv_n^2\dd r=2E_n+O(1).
+\]
+Since $a,b$ are fixed, it follows that
+\begin{equation}\label{eq:ends}
+  v_n'(a)^2=\frac{2E_n}{L}+O(1),\qquad
+  v_n'(b)^2=\frac{2E_n}{L}+O(1).
+\end{equation}
+The torsion level sets remain concentric annuli.  Hadamard's formula for
+the radial branch, together with the endpoint normalization in
+\eqref{eq:radialODE}, is
+\[
+  E_n'(0)=\frac{v_n'(a)^2}{g_a}+\frac{v_n'(b)^2}{g_b}.
+\]
+Consequently,
+\begin{equation}\label{eq:radialspeed}
+  \frac{E_n'(0)}{E_n}
+   \longrightarrow\frac2L\left(\frac1{g_a}+\frac1{g_b}\right).
+\end{equation}
+
+Choose
+\[
+  k_n=\#\{j:\lambda_j(U)\le E_n\}.
+\]
+Thus $\lambda_{k_n}(U)=E_n$, and $k_n$ is the last index of that full
+eigenvalue cluster.  By \eqref{eq:onesided}, its right derivative is the
+largest eigenvalue of the cluster's Hadamard matrix.  Its Rayleigh quotient
+on the radial eigenfunction is $E_n'(0)$; hence
+\begin{equation}\label{eq:lastcluster}
+  \lambda'_{k_n,+}(0)\ge E_n'(0).
+\end{equation}
+This deals with any accidental coincidences with angular eigenvalues.
+Weyl's law \cite{Weyl} gives
+\begin{equation}\label{eq:countweyl}
+  k_n\sim\frac{AE_n}{4\pi}.
+\end{equation}
+Combining \eqref{eq:radialspeed}--\eqref{eq:countweyl} with
+\eqref{eq:annulusdata} proves \eqref{eq:annulustheta}.  The same calculation
+gives
+\[
+  \liminf_n\frac{A\lambda'_{k_n,+}(0)}{dE_n}\ge C_U,
+\]
+which proves \eqref{eq:annulusascent}.  Finally,
+\[
+  C_U-1=\frac{b/g_a+a/g_b}{a/g_a+b/g_b}>0.
+\]
+Equation~\eqref{eq:countweyl} gives the limit in \eqref{eq:annulusweyl},
+and the strict annular P\'olya theorem \cite{FLPS} gives its indicated side.
+
+For the regularizer, domain monotonicity gives
+$\mathcal S'_{k,+}(0)\ge0$, including at clusters, and
+$\mathcal S_k(U)\le k\lambda_k(U)$.  Therefore
+\begin{align*}
+  \left.(|U_s|\mathcal F_{k,\eps}(U_s))'_+\right|_{s=0}
+   &\ge\left.(|U_s|\lambda_k(U_s))'_+\right|_{s=0}
+          -\frac{\eps d}{k}\mathcal S_k(U)\\
+   &\ge\left.(|U_s|\lambda_k(U_s))'_+\right|_{s=0}
+          -\eps d\lambda_k(U).
+\end{align*}
+This proves \eqref{eq:regascent} without an asymptotic formula for the
+derivative of the spectral sum.  Weyl's law implies
+$\mathcal S_k(U)\sim k\lambda_k(U)/2$, giving the limit in
+\eqref{eq:regweyl}.  Summing the strict annular inequalities gives its
+strict lower bound.
+\end{proof}
+
+\begin{remark}[Scope of the obstruction]\label{rem:scope}
+For every fixed annulus and every $\delta>0$, some rank satisfies
+$1<Q_k/(4\pi k)<1+\delta$ while $Q'_{k,+}>0$.
+Thus smoothness, the averaging representation, a cutoff at the end of a
+cluster, and proximity to the threshold do not imply the desired descent.
+These examples obey P\'olya's inequality.  They do not disprove a bound
+whose hypothesis requires a genuine deficit $Q_k<4\pi k$, or additional
+unrestricted optimizer structure.  The fixed-rank critical-level descent
+of Theorem~\ref{thm:descent} is also unaffected.
+\end{remark}
+
+\section{High levels and the first threshold contact}\label{sec:endpoint}
+
+We now use the external input \eqref{eq:SC}.
+
+\begin{theorem}[The high-level endpoint]\label{thm:endpoint}
+For every fixed $K$, all sufficiently high nonempty torsion levels satisfy
+\begin{equation}\label{eq:endpoint}
+  A_s\lambda_j(D_s)>4\pi j\qquad(1\le j\le K).
+\end{equation}
+This holds without a Morse hypothesis.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:splitting} describes the maximum set as finitely many isolated
+points and closed curves.  Outside small disjoint neighborhoods of these
+components, $w$ is bounded strictly below $M$.  Hence high superlevel
+components all lie in these neighborhoods.
+
+Near an isolated maximum the normal form is
+$M-w=X^2+Y^{2r}$.  Its sufficiently high superlevel component is a
+simply connected oval, so \eqref{eq:SC} applies at every rank.
+
+For a curve of maxima $\Gamma$, use arclength and signed normal coordinates
+$(\sigma,n)$.  On $\Gamma$, the Hessian annihilates the tangent direction;
+its trace is $-1$.  Compactness of $\Gamma$ therefore gives uniformly
+\[
+  M-w(\sigma,n)=\tfrac12n^2+O(n^3),\qquad
+  \partial_nw(\sigma,n)=-n+O(n^2).
+\]
+Writing $h=M-s$, the corresponding component is a band of area comparable
+to $\sqrt h$, and every normal fiber is an interval of length at most
+$C\sqrt h$.  The Dirichlet Poincar\'e inequality on each fiber, followed by
+integration with the uniformly comparable tubular Jacobian, gives
+$\lambda_1\ge c/h$.  Consequently
+\[
+  |\text{band}|\lambda_1(\text{band})\ge c h^{-1/2}\longrightarrow\infty.
+\]
+For the prescribed $K$, each such band therefore satisfies the strict
+inequalities through rank $K$.
+
+It remains to pass to the finite disjoint union.  Fix $j\le K$ and allocate
+exactly its first $j$ eigenvalues among the components, with local ranks
+$r_i\ge0$ and $\sum_i r_i=j$.  If $E=\lambda_j(D_s)$, then
+$\lambda_{r_i}(U_i)\le E$ whenever $r_i>0$, so
+\[
+  |D_s|E\ge\sum_{r_i>0}|U_i|E
+       \ge\sum_{r_i>0}|U_i|\lambda_{r_i}(U_i)
+       >4\pi\sum_i r_i=4\pi j.
+\]
+Using exactly $j$ states avoids any overcount at an endpoint multiplicity.
+\end{proof}
+
+\begin{theorem}[First contact has regular boundary]\label{thm:contact}
+Suppose $A_0\lambda_k(D)<4\pi k$.  Then there is $c\in(0,M)$ such that
+\begin{equation}\label{eq:contact}
+  A_c\lambda_k(D_c)=4\pi k,\qquad
+  A_s\lambda_k(D_s)<4\pi k\quad(0\le s<c).
+\end{equation}
+At the first such $c$, $\nabla w\ne0$ on $\partial D_c$, so $D_c$ has
+smooth analytic boundary.  The same conclusion holds for first contact of
+$A_s\mathcal F_{k,\eps}(D_s)$ with $\mathcal W_{k,\eps}$, when the initial
+value is strictly below that threshold.
+\end{theorem}
+
+\begin{proof}
+The analytic function $w$ has level sets of area zero.  Thus $A_s$ is
+continuous, and Lemma~\ref{lem:inverse} gives continuity of each
+$\lambda_j(D_s)$ for $s<M$.  Theorem~\ref{thm:endpoint} supplies a high
+level above the threshold, so a first contact exists.
+
+If a critical point $p$ belonged to $\partial D_c$, it could not be a local
+maximum: every neighborhood of a boundary point of $\{w>c\}$ meets
+$\{w>c\}$.  Theorem~\ref{thm:descent} would then imply
+$Q_k(c)<Q_k(c-h)$ for small $h>0$, contrary to \eqref{eq:contact}.
+The implicit function theorem proves boundary regularity.  For the full
+regularizer use Corollary~\ref{cor:flat} and the sum of the endpoint
+inequalities.
+\end{proof}
+
+The conclusion concerns the boundary of $D_c$.  The number $c$ need not be
+a regular value globally: an unrelated local maximum outside
+$\overline{D_c}$ can have the same value.  Also, a first equality need not
+be a transverse crossing.
+
+\section{A connected reduction with all minimal holes retained}\label{sec:selection}
+
+The preceding reduction can be sharpened by a discrete selection argument.
+It does not use shape optimality.
+
+\begin{lemma}[An exact Morse perturbation of torsion]\label{lem:morse}
+If a smooth connected domain strictly violates \eqref{eq:polya} at rank $k$,
+there is a real-analytic connected domain with the same number of holes
+which still violates it and whose torsion function is Morse with distinct
+critical values.
+\end{lemma}
+
+\begin{proof}
+Choose a sufficiently small positive level $t$ in the noncritical boundary
+collar.  The set $D_t$ is analytic, smoothly isotopic to $D$, and still
+violates the inequality by continuity.  On the fixed interior container
+$D_{t/2}$, consider
+\[
+  f_a(x)=w(x)-t+a\cdot x,
+  \qquad\Omega_a=\{x\in D_{t/2}:f_a(x)>0\},
+  \qquad a\in\R^2.
+\]
+For sufficiently small $a$, $f_a$ is negative on the container boundary,
+and its zero set is a small smooth normal deformation of $\partial D_t$.
+Indeed, a fixed thin collar of the regular level $t$ contains all these
+zero sets, with a uniform nonzero normal derivative.  Topology and the
+strict violation persist.  Since $-\Delta f_a=1$ and $f_a$ vanishes on
+$\partial\Omega_a$, it is exactly the torsion function of $\Omega_a$.
+
+By Sard's theorem, one can choose $a$ arbitrarily small such that $-a$ is
+a regular value of the map $\nabla w$ on the container.  All critical
+points of $f_a$ are then nondegenerate.  They are finite, remain away from
+the boundary, and continue analytically as $x_i(a)$ for nearby parameters.
+For their critical values $c_i(a)=f_a(x_i(a))$,
+\[
+  \nabla_a c_i(a)=x_i(a),\qquad
+  \nabla_a(c_i-c_j)=x_i(a)-x_j(a)\ne0\quad(i\ne j).
+\]
+Avoiding the finitely many equality hypersurfaces makes all critical
+values distinct while keeping all previous properties.
+\end{proof}
+
+\begin{theorem}[A regular connected equality domain]\label{thm:connectedcontact}
+Assume a smooth planar counterexample to \eqref{eq:polya} exists.  Choose
+the least violating rank $k$, and then the least number $m$ of holes among
+smooth connected counterexamples at that rank.  There is a connected
+analytic domain $U$ with exactly $m\ge1$ holes such that
+\begin{equation}\label{eq:connectedcontact}
+  |U|\lambda_k(U)=4\pi k.
+\end{equation}
+It is reached along a torsion-level segment on which the retained component
+has regular boundary, from connected strict counterexamples of the same
+topology.  After rescaling these incoming
+domains to $|U|$, they converge smoothly to $U$ and have strictly smaller
+$k$th eigenvalue.  In particular, $U$ is not a fixed-area local minimizer.
+\end{theorem}
+
+\begin{proof}
+The rank-one inequality follows from the Faber--Krahn theorem
+\cite{Henrot}, so $k\ge2$.  Minimality of $k$ implies the nonstrict
+P\'olya inequality at every smaller rank on every smooth domain.
+It also supplies a connected counterexample at rank $k$: otherwise
+allocating exactly $k$ states among at least two active components would
+use only smaller ranks and contradict a strict violation.  More explicitly,
+if a smooth union $W$ satisfies $|W|E<4\pi k$ and has at least $k$ states
+at energy at most $E$, then all states at energy at most $E$ belong to
+one component.  If two components contributed, one could choose exactly
+$k$ of these states using positive local ranks $r_i<k$, and obtain
+\[
+  |W|E\ge\sum_i|W_i|\lambda_{r_i}(W_i)
+            \ge4\pi\sum_i r_i=4\pi k,
+\]
+a contradiction.  The sole active component has the first $k$ eigenvalues
+of $W$ and is itself a strict counterexample.
+
+By \eqref{eq:SC}, a connected counterexample has at least one hole.
+Choose one with the minimal $m$, and apply Lemma~\ref{lem:morse}.
+Follow its torsion levels while the active connected component has
+normalized $k$th product below $4\pi k$.  At a split, retain the unique
+child carrying its first $k$ eigenvalues.  The preceding argument shows
+that every discarded child has first eigenvalue strictly above the current
+$k$th eigenvalue; the pruning preserves the first $k$ eigenvalues exactly
+and decreases area.
+
+For completeness, consider an active critical level $c$.  Distinct Morse
+critical values make it either a saddle or an isolated maximum.  At a
+saddle, apply Theorem~\ref{thm:descent} to the active domain from a slightly
+earlier regular level; its torsion is the original torsion minus that level.
+The product of the complete union immediately after the event remains
+strictly below $4\pi k$.  Choose pruning times at sufficiently close regular
+levels after each saddle; all lower-rank and minimal-hole comparisons are
+therefore applied to smooth domains.  The retained child's torsion is the
+original torsion minus the pruning level, so the construction restarts on
+that child without any additional spectral comparison.  Thus the critical
+event cannot be a first equality.
+Under superlevel erosion, a planar Morse saddle either removes a hole or
+splits a component; in the latter case the total number of holes is
+unchanged.  A hole-removing event would produce a smaller-hole connected
+counterexample after selecting its active component, contradicting the
+definition of $m$.  At a split, the retained child must have at least $m$
+holes, hence exactly $m$, and every discarded child has none.
+
+An active component with $m\ge1$ holes cannot disappear at an isolated
+Morse maximum, since sufficiently near that maximum the component is a
+disk.  There are only finitely many critical events.  Eventually every
+remaining high-level component is a disk, so it is impossible to remain
+strictly below threshold while retaining all $m$ holes.  A first equality
+therefore occurs on a regular segment, in a connected domain with all
+$m$ holes.  Smooth dependence of regular levels gives smooth convergence
+of the incoming domains.  Rescaling to $|U|$ preserves the strict product
+comparison, proving the final assertion.
+\end{proof}
+
+This selection uses two discrete minima: first rank, then hole number.
+It does not assert that the selected domain minimizes a spectral functional.
+The equality domain in Theorem~\ref{thm:connectedcontact} has the opposite
+local comparison from a minimizer, as its incoming competitors show.
+
+There is also an exact necessary condition at this regular contact.  Let
+$\lambda=\lambda_k(U)$ occupy indices $p,\ldots,q$, and let
+$\theta_1\le\cdots\le\theta_{q-p+1}$ be the eigenvalues of the matrix
+$C$ in \eqref{eq:cluster} for $U$.  Write
+$d_U=\int_{\partial U}|\nabla w_U|^{-1}\dd\sigma$.
+The incoming product is below its value $4\pi k$ at contact, so its left
+derivative is nonnegative.  Equations~\eqref{eq:Qprime}--\eqref{eq:onesided}
+give
+\begin{equation}\label{eq:incoming}
+  0\le Q'_{k,-}(0)
+    =\lambda\bigl(4\pi k\,\theta_{q-k+1}-d_U\bigr),
+  \qquad d_U\le4\pi k\,\theta_{q-k+1}<4\pi k.
+\end{equation}
+If $q=k$, this strengthens to $C\succeq(d_U/(4\pi k))I$.
+Minimality of the violating rank does not imply $q=k$; the left-derivative
+index in \eqref{eq:incoming} must be retained.
+
+\section{What unrestricted optimizer structure actually gives}\label{sec:optimizer}
+
+For comparison, smooth local optimizers do have an additional spectral
+property.  Here ``unrestricted'' means that every sufficiently small smooth
+ambient deformation, followed by area restoration, is admissible.  No
+restriction to circular domains or to a finite-dimensional shape family is
+allowed.
+
+\begin{theorem}[A gap above the spectral cutoff]\label{thm:gap}
+If a smooth bounded domain $U$ is an unrestricted fixed-area local minimizer
+of $\mathcal F_{k,\eps}$ for some $\eps\ge0$, then
+\begin{equation}\label{eq:gap}
+  \lambda_k(U)<\lambda_{k+1}(U).
+\end{equation}
+Connectedness is unnecessary.  The eigenvalue $\lambda_k$ itself may still
+have multiplicity.
+\end{theorem}
+
+\begin{proof}
+Suppose instead that the cluster containing $\lambda_k=\lambda$ occupies
+indices $p,\ldots,q$, with $m=q-p+1$ and $r=k-p+1<m$.
+Choose a real orthonormal eigenbasis and set on the whole boundary
+\[
+  v=(\partial_\nu u_p,\ldots,\partial_\nu u_q)^T,
+  \qquad Q=\int_{\partial U}vv^T\dd\sigma,
+  \qquad h=\sum_{j<p}(\partial_\nu u_j)^2.
+\]
+The matrix $Q$ is positive definite.  Indeed, if a linear combination $u$
+from this eigenspace has vanishing normal derivative, the Rellich identity
+\[
+  2\lambda\int_Uu^2
+     =\int_{\partial U}(x\cdot\nu)(\partial_\nu u)^2\dd\sigma
+\]
+forces $u=0$.  The function $h$ is independent of bases because the indices
+below $p$ comprise complete eigenspaces.
+
+Put $\ell=|\partial U|$ and choose $z_0$ minimizing $h$ on $\partial U$.
+Let $\rho_\delta$ be a nonnegative smooth boundary density of integral one
+supported near $z_0$, and prescribe the outward normal velocity
+$V_\delta=1-\ell\rho_\delta$.  Its first area variation is zero.
+The top-cluster Hadamard matrix tends, as the support shrinks, to
+\[
+  H_0=-Q+\ell v(z_0)v(z_0)^T.
+\]
+On the subspace orthogonal to $v(z_0)$, of dimension at least $m-1$,
+this matrix is strictly negative.  If its eigenvalues are
+$\beta_1\le\cdots\le\beta_m$, then
+$\beta_r<0$ and $\sum_{i=1}^r\beta_i<0$.
+The derivative of the complete lower spectral sum tends to
+\[
+  b_0=\ell h(z_0)-\int_{\partial U}h\dd\sigma\le0.
+\]
+The exact right derivative of the full functional tends to
+\[
+  \beta_r+\frac{\eps}{k}
+       \left(b_0+\sum_{i=1}^r\beta_i\right)<0.
+\]
+Thus one sufficiently small but fixed support gives a smooth deformation
+with a strictly negative derivative.  Its area is $A+O(t^2)$; dilation by
+$(A/|U_t|)^{1/2}$ restores the area and leaves the first derivative
+unchanged.  This contradicts local minimality.
+\end{proof}
+
+The cutoff gap permits a precise comparison between stationarity and
+torsion erosion.  It does not turn the erosion direction into a descending
+direction.
+
+\begin{proposition}[The optimizer's exact torsion-direction excess]
+\label{prop:excess}
+Under the hypotheses of Theorem~\ref{thm:gap}, write
+$A=|U|$, $F=\mathcal F_{k,\eps}(U)$, and $\lambda=\lambda_k(U)$.
+Let the top eigenspace occupy indices $p,\ldots,k$, and put
+$v=(\partial_\nu u_p,\ldots,\partial_\nu u_k)^T$.
+There is a positive semidefinite matrix $T$ with $\tr T=1$ such that
+\begin{equation}\label{eq:pressure}
+  v^TTv+\frac{\eps}{k}\sum_{j=1}^k(\partial_\nu u_j)^2
+       =\frac FA\quad\hbox{on }\partial U.
+\end{equation}
+If $B$ is the torsion averaging operator of $U$ and
+$C_{ab}=\ip{Bu_a}{u_b}$ on this top eigenspace, then
+\begin{equation}\label{eq:excess}
+  \left.(|U_s|\mathcal F_{k,\eps}(U_s))'_+\right|_{s=0}
+     =A\lambda^2\bigl(\lambda_{\max}(C)-\tr(TC)\bigr)\ge0.
+\end{equation}
+For a simple $\lambda_k$, this derivative is zero.
+\end{proposition}
+
+\begin{proof}
+For a smooth mean-zero normal velocity $V$, the right derivative of $F$
+is the maximum, over $T\ge0$ with $\tr T=1$, of
+\[
+  -\int_{\partial U}
+    \left(v^TTv+\frac{\eps}{k}\sum_{j=1}^k(\partial_\nu u_j)^2\right)
+    V\dd\sigma.
+\]
+The spectral sum is differentiable because it ends at the end of a cluster.
+If this compact convex family of boundary pressures contained no constant,
+finite-dimensional separation after subtracting boundary means would give
+a smooth mean-zero $V$ for which every displayed derivative is negative.
+Local minimality excludes this, so a constant pressure exists.  Integrating
+against $x\cdot\nu$, using the Rellich identity and
+$\int_{\partial U}x\cdot\nu=2A$, identifies the constant as $F/A$.
+This proves \eqref{eq:pressure}.
+
+Let $g=-\partial_\nu w_U$ and $d=\int_{\partial U}g^{-1}\dd\sigma$.
+Integrating \eqref{eq:pressure} against $1/g$ gives
+\[
+  \lambda^2\tr(TC)
+   +\frac{\eps}{k}\sum_{j=1}^k\lambda_j^2\ip{Bu_j}{u_j}
+     =\frac FA d.
+\]
+Since $k$ ends its cluster, its right derivative is
+$\lambda^2\lambda_{\max}(C)$.  Subtract the last identity from the actual
+derivative $AF'_+-dF$ to obtain \eqref{eq:excess}.  The final inequality
+follows from $T\ge0$ and $\tr T=1$.
+\end{proof}
+
+The full regularizer cancels from the excess only after it is included in
+both the pressure equation and the derivative.  A global minimum likewise
+does not control the later height of the torsion path: a later interval of
+strict descent may lie entirely above both the initial value and the
+P\'olya threshold.
+
+\section{The remaining global problem}\label{sec:remaining}
+
+The preceding results separate three statements which cannot be
+interchanged.  A nonmaximum critical event has strict local descent for
+every fixed finite spectral objective.  A hypothetical minimal-rank,
+minimal-hole counterexample reaches a regular connected equality domain.
+A smooth unrestricted optimizer has the cutoff gap and the stationary
+pressure identity, but the equality domain supplied by the flow is not
+such an optimizer.
+
+One precise sufficient missing estimate is the following conditional
+regular-level bound:
+\begin{equation}\label{eq:missing}
+  A_s\lambda_k(D_s)<4\pi k
+  \quad\Longrightarrow\quad
+  \frac{\lambda_k'(s)}{\lambda_k(D_s)^2}
+       \le\frac{d_s}{4\pi k}
+  \quad\hbox{at almost every regular level }s.
+\end{equation}
+The derivative here is that of the ordered eigenvalue where it exists;
+\eqref{eq:onesided} specifies the cluster convention.  This is a proposed
+sufficient statement, not a proved lemma.  If it held along every genuinely
+violating torsion segment, \eqref{eq:Qprime} would give
+\[
+  Q_k'(s)\le\lambda_k(D_s)d_s
+                \left(\frac{Q_k(s)}{4\pi k}-1\right)<0
+\]
+almost everywhere before first contact.  The area function is locally
+absolutely continuous by coarea, since the analytic critical set has area
+zero; the eigenvalues are locally Lipschitz by \eqref{eq:muLip}.
+Thus $Q_k$ is locally absolutely continuous and could not rise from a
+strict deficit to equality.  Theorem~\ref{thm:endpoint} would then give a
+contradiction and prove \eqref{eq:polya} in the smooth class.  General
+bounded open sets would follow by smooth inner exhaustion and the
+variational convergence of their Dirichlet eigenvalues.
+
+Theorem~\ref{thm:annulus} rules out the unconditional version of
+\eqref{eq:missing}, including any version justified merely by an arbitrarily
+small excess above the threshold.  Proposition~\ref{prop:excess} shows
+exactly what first-order optimizer information supplies, and why it does
+not itself establish \eqref{eq:missing} on later levels.  A derivative
+condition only at equality would also be insufficient without an
+additional invariance argument: a tangential contact can have zero first
+derivative.
+
+The conceptual conclusion is that the singular topology changes are
+locally favorable in torsion coordinates.  The unresolved task is to
+control the accumulation of spectral cost on the intervening regular
+segments.  Any complete proof along this route must use information
+specific to a genuine spectral deficit, or a new global comparison that
+survives the regular ascent exhibited on fixed annuli.
+
+\begin{thebibliography}{9}
+
+\bibitem{FLPS}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+Journal of the London Mathematical Society \textbf{113} (2026), no.~2,
+e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\href{https://arxiv.org/abs/2505.21737v2}{arXiv:2505.21737v2}.
+
+\bibitem{Henrot}
+A. Henrot,
+\emph{Extremum Problems for Eigenvalues of Elliptic Operators},
+Frontiers in Mathematics, Birkh\"auser, Basel, 2006.
+\href{https://doi.org/10.1007/3-7643-7706-2}{doi:10.1007/3-7643-7706-2}.
+
+\bibitem{TW}
+Q. Tang and Z. Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint, 9 October 2026.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+
+\bibitem{Weyl}
+H. Weyl,
+\emph{Ueber die asymptotische Verteilung der Eigenwerte},
+Nachrichten von der Gesellschaft der Wissenschaften zu G\"ottingen,
+Mathematisch-Physikalische Klasse (1911), 110--117.
+\href{https://geodesic.mathdoc.fr/item/NGWGMP_1911__1911_58792/}{Digitized original}.
+
+\end{thebibliography}
+
+% ==== Part 2: torsion_topology_handoff.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Torsion level sets and topological descent\\toward planar Dirichlet P\'olya\\[4pt]
+\large Standalone research handoff}\addcontentsline{toc}{section}{Torsion level sets and topological descent\\toward planar Dirichlet P\'olya\\[4pt]
+\large Standalone research handoff}
+\begin{abstract}
+The proposed approach is to simplify the topology of a hypothetical
+P\'olya counterexample by passing to superlevel sets of its ordinary
+torsion function. An accepted inverse-operator comparison controls the
+entire selected spectral rank using one scalar cutoff. Together with
+strict P\'olya on simply connected domains, this reduces the approach to
+a precise area--topology selection problem. The spectral comparison and
+the conditional terminal argument are available; the selection theorem
+is open. This document consolidates those inputs, the available optimizer
+choices, and the obstructions to an unjustified descent. No new proof,
+mathematical experiment, certificate replay, or literature search was
+performed in preparing the handoff.
+\end{abstract}
+
+\section{The target and the proposed mechanism}
+
+For every nonempty bounded open $G\subset\R^2$, let $H_G$ be the positive
+Friedrichs Dirichlet Laplacian with form domain $H_0^1(G)$. Its eigenvalues
+are ordered with multiplicity. The long-term target is weak planar
+Dirichlet P\'olya:
+\begin{equation}\label{p2-eq:polya}
+ |G|\lambda_k(G)\ge4\pi k\qquad(k\ge1).
+\end{equation}
+No boundary regularity, connectedness, convexity, or restriction on holes
+is imposed on this target. It remains open in the available work, and no
+domain counterexample has been established.
+
+The immediate idea is to start with a smooth bounded hypothetical
+counterexample $D$ and solve
+\begin{equation}\label{p2-eq:torsion-pde}
+ -\Delta w=1\quad\text{in }D,\qquad w=0\quad\text{on }\partial D.
+\end{equation}
+Use the superlevel sets $D_s=\{w>s\}$ as spectral competitors. Raising
+$s$ removes low-torsion material and may connect previously isolated
+complementary components to one another or to the exterior. The same
+function $w$ supplies an inverse-operator bound, so no separate choice
+of a cutoff for each eigenfunction is required.
+
+The open step is quantitative: does a suitable subthreshold representative
+have a torsion level at which the remaining material has simply connected
+components and the area savings pay for the possible spectral increase?
+Topology simplification alone, or a small spectral increase alone, does
+not give the needed comparison.
+
+\paragraph{Status convention.}
+All statements marked accepted input, and the previously obtained
+reductions, were checked before preparation of this document and are
+accepted for continuation. Their earlier checks need not be repeated as
+a prerequisite for pursuing this idea. An open target remains open;
+qualitative motivation is not being promoted to a theorem. No numerical
+torsion landscape or successful topology-selection instance is supplied.
+
+\section{Normalization and the exact area budget}\label{p2-sec:budget}
+
+Scale the smooth starting domain so that
+\begin{equation}\label{p2-eq:normalization}
+ \lambda_k(D)=1,\qquad A=|D|,\qquad
+ \delta=1-\frac{A}{4\pi k}>0.
+\end{equation}
+If necessary one may take $k$ to be the last index of its eigenvalue
+cluster; no simple-spectrum hypothesis is used. The number $\delta$ is
+the actual relative violation at this normalized rank. No universal
+lower bound on $\delta$ is assumed.
+
+Torsion has the dimensions of length squared. Under a dilation $x\mapsto
+\alpha x$, it scales by $\alpha^2$, so the normalized level $s$ below is
+dimensionless. Before normalization, a corresponding cutoff level is
+$s/\lambda_k(D)$.
+
+For the normalized domain define
+\begin{equation}\label{p2-eq:level-definitions}
+ D_s=\{x\in D:w(x)>s\},\qquad
+ A_s=|D_s|,\qquad b(s)=A-A_s,\qquad 0<s<1.
+\end{equation}
+Here $b(s)$ is the \emph{material area removed}, not the area of the
+original holes. $D_s$ may be disconnected. Torsion is smooth in the
+interior, and for a smooth bounded starting domain its positive superlevel
+sets are compactly contained in $D$. Regular levels provide smooth
+boundaries when those are needed for geometric discussion.
+
+\begin{inputtheorem}[Ordinary-torsion spectral cutoff]\label{p2-thm:level}
+For the smooth normalized domain above,
+\begin{equation}\label{p2-eq:level-spectral}
+ \lambda_k(D_s)\le\frac1{1-s}\qquad(0<s<1).
+\end{equation}
+This is a full-rank comparison, valid through multiplicities. In
+particular, the comparison does not discard an unspecified fraction of
+the first $k$ directions when $D_s$ splits into components.
+\end{inputtheorem}
+
+The accepted general torsion comparison behind this statement is given
+in Section~\ref{p2-sec:cutoff}. The level-set consequence
+\eqref{p2-eq:level-spectral} is an input to the proposed approach, not a
+new theorem proved during preparation.
+
+\begin{inputtheorem}[Strict simply connected P\'olya]\label{p2-thm:SC}
+Every bounded nonempty simply connected planar domain $U$ satisfies
+\[
+ |U|\lambda_j(U)>4\pi j\qquad(j\ge1),
+\]
+without boundary regularity. The same conclusion holds for a bounded
+open set whose connected components are all simply connected, by
+additivity of the counting functions.
+\end{inputtheorem}
+The external input is Tang--Wang, Theorem~1.2~\cite{p2-TW}. For the component
+extension use the inclusive count
+$N_U(E)=\#\{j:\lambda_j(U)\le E\}$; at any fixed energy only finitely
+many components contribute. No connectedness of $D_s$ is needed.
+
+\begin{propositionZzb}[A sufficient terminal level]\label{p2-prop:terminal}
+If some $0<s<1$ has both
+\begin{equation}\label{p2-eq:terminal}
+ \text{every component of }D_s\text{ simply connected},\qquad
+ \frac{A_s}{1-s}\le4\pi k,
+\end{equation}
+then the starting violation \eqref{p2-eq:normalization} is impossible.
+\end{propositionZzb}
+The already available terminal argument is
+\[
+ 4\pi k<A_s\lambda_k(D_s)\le\frac{A_s}{1-s}\le4\pi k.
+\]
+It uses the strict simply connected theorem to prove the weak general
+target; equality in the final area budget is therefore acceptable.
+
+In the notation of \eqref{p2-eq:level-definitions}, the area condition in
+\eqref{p2-eq:terminal} is equivalently
+\begin{equation}\label{p2-eq:removed-budget}
+ b(s)\ge4\pi k(s-\delta).
+\end{equation}
+For $s<\delta$, the right side is negative: the spectral comparison
+already retains a strict violation, regardless of how much material is
+removed. For larger levels, removed area must pay for the additional
+spectral allowance. Thus the question is not restricted to finding a
+topological opening before $\delta$; a later opening can also suffice
+if \eqref{p2-eq:removed-budget} holds.
+
+\section{The accepted torsion comparison in usable form}\label{p2-sec:cutoff}
+
+For any bounded open $U$, ordinary torsion is
+$w_U=H_U^{-1}\one$. It is nonnegative, interior smooth, and bounded by
+the torsion of a containing disc. Statements involving extensions are
+understood with zero extension outside the relevant open set.
+
+\begin{inputtheorem}[General cutoff and inverse comparison]\label{p2-thm:general-cutoff}
+Suppose $\lambda_j(U)\le E$, $0<r<1$, and $C$ is bounded and open.
+If a compact set $K\Subset C$ satisfies
+\begin{equation}\label{p2-eq:compact-cutoff}
+ w_U\le r/E\quad\text{almost everywhere on }U\setminus K,
+\end{equation}
+then
+\begin{equation}\label{p2-eq:general-cutoff}
+ \lambda_j(C)\le\frac E{1-r}.
+\end{equation}
+More precisely, for $V=U\cap C$ and $a=r/E$,
+\begin{align}
+ 0&\le w_U-w_V\le a,\label{p2-eq:torsion-difference}\\
+ T&=H_U^{-1}-H_V^{-1},\qquad
+ \norm{T}_{L^2(U)\to L^2(U)}\le a.\label{p2-eq:inverse-distance}
+\end{align}
+The inverse on $V$ is zero extended to $L^2(U)$.
+\end{inputtheorem}
+
+The existing argument is included as a short explanation of what may be
+used. Weak comparison first gives $w_V\le w_U$. The admissible test
+$(w_U-w_V-a)_+$ is supported inside $K$, hence belongs to $H_0^1(V)$.
+Subtracting the torsion equations gives its zero Dirichlet energy and
+therefore \eqref{p2-eq:torsion-difference}.
+
+The inverse difference $T$ is selfadjoint and positivity preserving,
+with $0\le T\one\le a$. Positivity applied to $(f-t)^2$ gives
+$|Tf|^2\le(T\one)T(f^2)$ for bounded real $f$. Selfadjointness then
+implies $\norm{Tf}_2\le a\norm f_2$. Compact-operator min--max yields
+the $j$th inverse eigenvalue lower bound
+$1/E-a=(1-r)/E>0$, proving \eqref{p2-eq:general-cutoff}.
+The argument is not an inference of an operator ordering from a scalar
+pointwise estimate alone.
+
+This comparison is available on rough starting domains and through
+multiple eigenvalues. Smoothness is used in the proposed topology
+discussion to make the boundary behavior and regular levels transparent.
+For a superlevel competitor, the boundary level can be approached with
+slightly larger torsion bounds in \eqref{p2-eq:compact-cutoff}; the resulting
+limiting form is the accepted estimate \eqref{p2-eq:level-spectral}.
+
+\paragraph{Why this is useful for topology.}
+The scalar comparison controls an entire inverse operator, rather than
+only the occupied mass trace of a chosen cutoff. A trace-small
+eigenfunction cutoff can lose rank; this torsion construction supplies a
+different, full-rank way to remove material. Area and topology still have
+to be estimated separately.
+
+\section{Further torsion inputs already available}\label{p2-sec:torsion-tools}
+
+The following accepted estimates may be used to analyze the area and
+geometry of the levels. They do not themselves imply that the holes
+open at an affordable level.
+
+\paragraph{Truncated energy.}
+For every $\beta>0$,
+\begin{equation}\label{p2-eq:truncated-energy}
+ z=w_U\wedge\beta\quad\Longrightarrow\quad
+ \int_{\R^2}|\nabla z|^2=\int_U z\le\beta|U|.
+\end{equation}
+The whole low-torsion region and its transition are charged in this
+identity; it is not a separate fixed cost assigned to each hole.
+
+\paragraph{Distributional extension and circular means.}
+The zero extension satisfies $-\Delta w_U\le1$ in distributions on
+$\R^2$. Consequently, for $x\in U$ and almost every $R>0$,
+\begin{equation}\label{p2-eq:circle-mean}
+ \frac1{2\pi R}\int_{\partial B(x,R)}w_U\,\dd s
+        \ge w_U(x)-\frac{R^2}{4}.
+\end{equation}
+The extension inequality includes the boundary contribution with its
+proper sign; it is not the assertion that the zero extension solves
+$-\Delta w_U=1$ on the plane.
+
+\paragraph{A radial estimate already used with torsion.}
+Let $\kappa\in(0,\pi/2)$ solve $\tan\kappa=2\kappa$.
+If a real $f\in H^1(B(0,R))$ vanishes near the origin and its trace has
+a zero on almost every concentric circle, then
+\begin{equation}\label{p2-eq:radial-poincare}
+ \int_{B(0,R)}f^2\le\frac{R^2}{\kappa^2}
+                            \int_{B(0,R)}|\nabla f|^2.
+\end{equation}
+This is sharp within that function class. The trace-zero hypothesis is
+essential. In the existing torsion application, circular means supply
+zeros for a truncated-torsion test function. The local estimate and
+\eqref{p2-eq:truncated-energy} control area excess in active-cell
+replacements. Such area estimates are not yet a theorem about global
+connectivity or the saddle levels of torsion.
+
+\paragraph{What the existing finite reduction achieves.}
+These ingredients have been used in a supplied finite positive-tolerance
+reduction. For every rational $0<d<1/2$, there is a finite family of fewer
+than $2^{210000d^{-5}}$ rational circular-hole domains and fewer than
+$50d^{-3}$ spectral ranks which suffices for a terminating alternative:
+certify the universal coefficient $4\pi(1-d)$, or produce a strict
+counterexample to full P\'olya. No such finite spectral table has been
+run. This result is evidence that torsion can provide quantitative
+full-rank replacement; it does not establish the topology-selection
+target in this handoff.
+
+\section{The missing geometric selection statement}\label{p2-sec:selection}
+
+\begin{problemZzb}[An affordable topological opening]\label{p2-prob:selection}
+Assuming a counterexample exists, select a smooth bounded subthreshold
+representative $D$ and rank $k$, normalize as in
+\eqref{p2-eq:normalization}, and find $0<s<1$ such that
+\begin{enumerate}
+\item every component of $D_s$ is simply connected;
+\item $b(s)\ge4\pi k(s-\delta)$.
+\end{enumerate}
+The selection may use an appropriately justified extremal property of
+$D$. Neither existence of such a level nor a suitable extremal argument
+forcing it has been proved.
+\end{problemZzb}
+
+This is a sufficient route to the full weak conjecture by
+Proposition~\ref{p2-prop:terminal}. It is intentionally conditional on the
+existence of a violation. It is not proposed as a statement about every
+smooth multiply connected domain.
+
+The geometric suggestion is to follow the critical levels at which
+low-torsion complementary regions merge, while retaining the single
+global area budget \eqref{p2-eq:removed-budget}. This replaces an arbitrary
+choice of slits or collars by a level chosen by the PDE itself. It is
+still necessary to show that the mergers occur early enough, or remove
+enough area if they occur later.
+
+Do not silently assume that $w$ is Morse, that its critical points are
+nondegenerate, or that it has a prescribed finite list of isolated
+saddles. A regular-level argument and any passage across a critical
+level must retain these possible degeneracies. Disconnected surviving
+material is permitted, and its full ordered spectrum must be used.
+
+\section{Which extremal hypotheses are actually available?}\label{p2-sec:extremizers}
+
+The phrase ``suitable extremizer'' is not a licence to assume a smooth
+global minimizer of $|D|\lambda_k(D)$ with every desired property.
+There are two existing selections, with different comparison classes.
+
+\subsection{Circular minimum-hole extremizers}
+Every strict counterexample on an arbitrary bounded open planar set
+transfers to an outer disc minus finitely many strictly separated closed
+interior discs. If a counterexample exists, let $m$ be the globally least
+such circular hole count. The accepted one-round-hole theorem gives
+$m\ge2$. Every proper filling of a minimum-hole counterexample satisfies
+weak P\'olya at all ranks.
+
+The greatest relative violation among circular configurations with at
+most $m$ holes is attained at positive area and finite last-cluster rank,
+allowing contacts. This gives a genuine circular extremal problem, but
+the attaining configuration need not be smooth at contacts. Separated
+approximants can retain a strict violation; their extremal properties
+must not be inferred automatically.
+
+Crucially, a torsion superlevel set of a circular domain generally has
+noncircular boundaries. Circular global optimality does not authorize
+comparison against $D_s$, and circular minimum hole count is not a
+minimum over all arbitrary-shaped holes. The circular selection is a
+source of candidate geometries, not an already established variational
+justification for this descent.
+
+\subsection{Unrestricted regularized spectral optimizers}
+There is also a previously checked deficit-preserving selection using
+\begin{equation}\label{p2-eq:regularized-objective}
+ \mathcal S_k(U)=\sum_{j\le k}\lambda_j(U),\qquad
+ \mathcal F_{k,\varepsilon}(U)=\lambda_k(U)
+                      +\frac\varepsilon k\mathcal S_k(U).
+\end{equation}
+Suppose an initial domain $U$ satisfies
+$|U|\lambda_k(U)/(4\pi k)\le1-\delta_0$, where
+$0<\delta_0<1/2$, and put $\varepsilon=\delta_0/(1-2\delta_0)$.
+Using the accepted existence/regularity inputs~\cite{p2-MP,p2-KL}, one can
+select a bounded connected analytic global fixed-area minimizer for
+\eqref{p2-eq:regularized-objective} which retains a relative violation of
+at least $\delta_0/2$ for its top selected eigenvalue.
+
+After scaling the selected domain $D$ so that $\lambda_k(D)=1$, write
+$A=|D|$ and $F=\mathcal F_{k,\varepsilon}(D)$. The usable comparison is
+\begin{equation}\label{p2-eq:global-comparison}
+ |V|\mathcal F_{k,\varepsilon}(V)\ge AF
+ \quad\text{for every admissible bounded open competitor }V,
+\end{equation}
+with
+\begin{equation}\label{p2-eq:optimizer-area}
+ 2\pi k\le A\le4\pi(1-\delta_0/2)k,\qquad 1\le F\le1+\varepsilon.
+\end{equation}
+The regularity and comparison inputs are carried forward as accepted;
+this handoff does not request a new audit of their earlier use.
+
+This comparison class does include torsion superlevel competitors.
+However, an improvement of $|V|\lambda_k(V)$ alone is not automatically
+an improvement of $|V|\mathcal F_{k,\varepsilon}(V)$. If global minimality
+is used to force a geometric torsion property, the complete initial
+spectral sum in \eqref{p2-eq:regularized-objective} must be retained. The
+inverse bound \eqref{p2-eq:inverse-distance} is an all-index input available
+for such a comparison, but the needed optimizer-dependent geometric
+inequality has not been supplied.
+
+Replication of an initial violation, followed by this regularized
+selection, provides increasing-rank optimizer sequences with one fixed
+positive deficit. No uniform reach, curvature, separation, hole-number,
+or torsion-saddle bound follows from fixed-rank analytic regularity.
+
+\section{Known obstructions and boundaries of this proposal}\label{p2-sec:obstructions}
+
+\begin{enumerate}
+\item \textbf{A torsion level need not open holes cheaply on every domain.}
+Concentric annuli already show that a hole can persist through the
+nonempty torsion superlevel family. These domains satisfy P\'olya.
+Any universal topological opening assertion must therefore use the
+subthreshold hypothesis and a justified selection property, rather than
+topology or torsion alone.
+
+\item \textbf{The one-hole theorem has a specific geometric scope.}
+Strict P\'olya is accepted for
+$B(0,R)\setminus\overline{B(c,r)}$ with $0<r<R$ and $|c|+r<R$,
+all ranks and multiplicities, by a completed computer-assisted proof.
+A torsion level with one surviving noncircular hole is not automatically
+in this class. Arbitrary doubly connected domains remain outside that
+theorem, and conformal equivalence does not preserve the eigenvalue--area
+product.
+
+\item \textbf{Contact stability does not propagate through all shapes.}
+Exterior-connected circle contacts have simply connected material
+components, and accepted local stability covers nearby separated circular
+configurations. This does not prove monotonicity of the normalized
+eigenvalues along a torsion exhaustion, nor exclude a finite-rank equality
+before a proposed deformation reaches the covered region.
+
+\item \textbf{A lower eigenvalue is not enough for normalized descent.}
+Filling holes can lower eigenvalues while increasing the area--eigenvalue
+product. Conversely, deleting low-torsion material increases eigenvalues;
+the quantity to control is the product, with every removed-area and
+spectral-error term included. The precise available payment is
+\eqref{p2-eq:removed-budget}.
+
+\item \textbf{Small occupied trace is not full rank.}
+Earlier geometric cutoff approaches can discard spectral directions;
+replacing lost directions costs area. This proposal specifically uses
+\eqref{p2-eq:inverse-distance} to retain the selected rank. It must not
+replace that estimate by a trace-small cutoff without paying for rank
+loss, all cross terms, and any replacement components.
+
+\item \textbf{Local estimates do not supply global topology.}
+The truncated-energy and radial inequalities in
+Section~\ref{p2-sec:torsion-tools} control certain local costs. They do not
+bound all torsion saddles, ensure a low-cost connection to the exterior,
+or imply a positive lower violation margin. A sum of unpaid fixed costs
+per hole can be of the same order as the occupied rank.
+
+\item \textbf{Critical levels and repeated steps need bookkeeping.}
+An argument passing across a critical level must state the open
+competitor and its limiting spectral comparison. If several removals
+are composed, their torsion functions, normalizations, area changes and
+inverse errors must be tracked; independent steps do not receive the
+same original deficit budget for free.
+\end{enumerate}
+
+\section{Suggested continuation and what would count as progress}
+
+The current priority is the geometric selection in
+Problem~\ref{p2-prob:selection}, not a new verification of the torsion
+cutoff or the simply connected theorem. The previously proposed tasks
+can be organized as follows:
+\begin{enumerate}
+\item Fix the selection class being used: a smooth counterexample,
+a circular extremizer with its limited competitor class, or an
+unrestricted regularized optimizer satisfying
+\eqref{p2-eq:global-comparison}. Record its actual rank and positive deficit.
+Do not move between these classes without the corresponding comparison.
+
+\item Relate the torsion levels where complementary regions merge to
+the distribution of the removed area $b(s)$. The target is the exact
+budget \eqref{p2-eq:removed-budget}, together with simply connected
+surviving components. The inequalities in
+Section~\ref{p2-sec:torsion-tools} are available quantitative inputs.
+
+\item Seek a deficit-sensitive geometric statement for the selected
+representative. An affordable opening before the retained deficit is
+spent would suffice; a later opening must be accompanied by the required
+area savings. A statement valid only for well-separated holes, bounded
+hole count, or nondegenerate Morse torsion should retain those explicit
+restrictions.
+
+\item If a proposed selection statement fails, identify the configuration
+that keeps a hole alive beyond the affordable levels and the exact budget
+that fails. Annular persistence is a control example for overly strong
+claims, not a counterexample to P\'olya. No numerical instance of the
+new selection statement has yet been supplied.
+\end{enumerate}
+
+A meaningful advance would be a proved affordable opening for a new
+geometric class, an optimizer condition forcing the level budget, or a
+precise obstruction to one of these proposed implications. A plot of
+torsion levels, an equivalent reformulation of P\'olya, or preservation
+of rank without the needed topological and area conclusion is not a
+completion of this route.
+
+The weak target does not require a uniform positive final remainder.
+Each hypothetical strict violation carries its own $\delta>0$ and can
+be contradicted using constants depending on it. If an eventual variant
+has a universal additive counting error, disjoint replication can remove
+that error; an error proportional to the number of holes or components
+generally survives. No such torsion counting estimate is claimed here.
+
+\section{Handoff}
+
+\begin{description}
+\item[Objective and exact claim.]
+Use the ordinary-torsion superlevel sets of a suitable subthreshold
+representative to reach simply connected components with
+$|D_s|/(1-s)\le4\pi k$, and hence prove weak planar Dirichlet P\'olya.
+\item[Status.]
+The inverse comparison, full-rank spectral cutoff and conditional
+terminal contradiction are accepted inputs. The required
+area--topology selection is open.
+\item[Hypotheses and conventions.]
+Friedrichs Dirichlet eigenvalues with multiplicity; normalized
+$\lambda_k(D)=1$; ordinary torsion; $0<s<1$; a smooth bounded domain for
+the initial geometric formulation. Surviving components may be
+disconnected. The general target has no regularity or topology
+restriction.
+\item[Inputs available without further material.]
+The general torsion comparison, its inverse-norm explanation, truncated
+energy, circular-mean and radial inequalities, strict simply connected
+P\'olya, circular counterexample reduction, and the two distinct
+extremizer selections are stated in this document.
+\item[First unresolved implication.]
+No available result forces the selected representative to have an
+affordable torsion level at which all surviving components are simply
+connected. Circular optimality alone does not license the required
+noncircular competitor.
+\item[Known obstructions.]
+Annular persistence, critical-level degeneracy, changed optimizer
+objectives, rank loss in trace-only cutoffs, and unpaid extensive
+per-hole costs retain their stated scopes.
+\item[Artifact and evidence.]
+This standalone TeX source consolidates the existing proposal and inputs.
+No torsion or spectral data, new proof, mathematical experiment,
+certificate replay, or literature search was produced. No essential
+external program or private companion is required to begin continuation.
+\item[Checks performed during preparation.]
+Document syntax, internal references, absence of local dependencies,
+and compilation only. These are document-mechanics checks, not new
+mathematical verification.
+\item[Next decisive task.]
+Use a stated extremal comparison to obtain, or identify a precise
+obstruction to, a topology-changing torsion level satisfying
+\eqref{p2-eq:removed-budget}.
+\end{description}
+
+\begin{thebibliography}{9}
+\bibitem{p2-TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar
+Domains}, preprint, 2026, Theorem 1.2.
+\url{https://arxiv.org/abs/2610.13139v1}.
+\bibitem{p2-MP}
+D.~Mazzoleni and A.~Pratelli,
+\emph{Existence of minimizers for spectral problems},
+J. Math. Pures Appl. \textbf{100} (2013), 433--453.
+Theorem A and the open/quasi-open infimum discussion are the accepted
+existence inputs used in the regularized selection.
+\url{https://doi.org/10.1016/j.matpur.2013.01.008}.
+\bibitem{p2-KL}
+D.~Kriventsov and F.~Lin,
+\emph{Regularity for Shape Optimizers: The Nondegenerate Case},
+Comm. Pure Appl. Math. \textbf{71} (2018), 1535--1596.
+Theorem 1.1, Lemma 2.6, and the planar analytic-regularity scope are
+the accepted regularity inputs for the stated spectral objective.
+\url{https://arxiv.org/abs/1609.02624v2}.
+\url{https://doi.org/10.1002/cpa.21743}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\hypertarget{torsion-topology-and-spectral-descent-integration-map}{%
+\section{Torsion topology and spectral descent: integration map}\label{torsion-topology-and-spectral-descent-integration-map}}
+
+Prepared 19 October 2026. Two complete supplied documents are retained:
+
+\begin{itemize}
+\tightlist
+\item
+  Standalone topology handoff, with an 8-page PDF: the original affordable-opening proposal, accepted cutoff tools, area budget and distinct optimizer choices.
+\item
+  Spectral-descent continuation, with a 14-page PDF: critical-level descent, harmonic averaging, a regular-level obstruction, conditional equality selection and optimizer structure.
+\end{itemize}
+
+Both were read completely, including their proofs and qualifications. They are not duplicates: the continuation develops new analytic arguments but does not replace the handoff's original geometric selection target, accepted-input routing or optimizer/existence discussion. No complete source was replaced by a summary. The present task integrates and records these arguments; it does not launch the proposed research.
+
+\hypertarget{exact-target-and-current-status}{%
+\subsection{Exact target and current status}\label{exact-target-and-current-status}}
+
+The unrestricted target remains \(|U|\lambda_k(U)\ge4\pi k\) for every nonempty bounded open planar set, with Friedrichs Dirichlet eigenvalues and multiplicities. No new coefficient, domain counterexample or all-domain proof is supplied.
+
+For a smooth starting domain, ordinary torsion solves \(-\Delta w=1\), with zero boundary data, and \(D_s=\{w>s\}\). With \(\lambda_k(D)=1\), area \(A\) and actual deficit \(\delta=1-A/(4\pi k)>0\), the original sufficient terminal target is
+
+\[
+\text{all components of }D_s\text{ simply connected},\qquad
+|D_s|/(1-s)\le4\pi k,
+\]
+
+or, equivalently, removed material area \(b(s)\ge4\pi k(s-\delta)\). The full-rank torsion cutoff and strict simply connected input yield the conditional contradiction; no result forces this affordable opening.
+
+The continuation supplies analytic arguments for simultaneous fixed-finite-spectrum descent through nonmaximum critical levels, a harmonic averaging/Green integral formula, a fixed-annulus obstruction to an unconditional regular-level estimate, and two distinct conditional reductions. These have \textbf{complete source reading and bounded integration checks}, not a complete independent proof audit. The remaining deficit-conditional regular-level inequality is explicitly open.
+
+\hypertarget{complete-handoff-accounting}{%
+\subsection{Complete handoff accounting}\label{complete-handoff-accounting}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Handoff section\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Content retained and role\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+1. Target and mechanism\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+States the arbitrary-open-set target and proposes smooth counterexample torsion superlevels; separates topology simplification from its spectral/area cost. No successful level or experiment is supplied.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+2. Normalization and budget\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Uses \(\lambda_k=1\), true positive deficit, complete cluster conventions and the full-rank bound \(\lambda_k(D_s)\le(1-s)^{-1}\). The conditional terminal contradiction permits disconnected surviving components and equality in the final budget. Removed area is material, not hole area.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+3. General cutoff\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Gives inverse comparison via positivity preservation and selfadjointness, with a compact active set; does not infer operator norm from a pointwise scalar bound without its positivity argument. Allows rough domains and multiplicities.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+4. Torsion tools\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Records truncated energy, the signed distributional extension, circular means and the sharp radial inequality with its trace-zero hypothesis. Routes to the finite \(d^{-5}\) round-hole reduction; no executed spectral family or topology theorem follows.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+5. Missing selection\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+States affordable topological opening for a justified selected subthreshold representative. Does not assume Morse torsion, a finite isolated saddle list or a universal positive deficit.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+6. Extremizer choices\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Distinguishes circular minimum-hole extremizers, including contacts, from unrestricted regularized global optimizers. Circular optimality does not admit noncircular torsion competitors. Unrestricted comparison must retain the entire regularizer \(\lambda_k+(\varepsilon/k)\sum_{j\le k}\lambda_j\).\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+7. Obstructions\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retains annular hole persistence, noncircular one-hole scope, contact-versus-global comparison, normalized-area cost, trace-induced rank loss, local-versus-global topology and bookkeeping for repeated removals.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+8. Suggested continuation\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Requires an explicit selection class and exact budget; a torsion picture or spectral cutoff alone is insufficient. Records possible next tasks without claiming completion.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+9. Handoff and bibliography\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Standalone continuation brief and three embedded entries for simply connected, existence and regularity inputs. The original preparation checked document mechanics only.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{complete-spectral-descent-accounting}{%
+\subsection{Complete spectral-descent accounting}\label{complete-spectral-descent-accounting}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Continuation section\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+New arguments and precise scope\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+1. Setup\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Starts with a smooth bounded planar domain, finitely many components allowed; nonsmooth level sets use the Friedrichs form. Defines \(G_s\), \(A_s\), \(Q_j=A_s\lambda_j\), the full regularizer and threshold \(4\pi k+2\pi\varepsilon(k+1)\). States where external simply connected and concentric-annulus inputs enter.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+2. Exact inverse comparison\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Torsion nesting gives \((G_s-G_t)1=\min((w-s)_+,t-s)\), \(\|G_s-G_t\|\le t-s\), quadratic-form positivity and a denominator-free product finite difference. The coefficient one is asymptotically sharp even on a fixed smooth connected domain.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+3. Critical geometry\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Uses analytic splitting \(w-c=Y^m-X^2\) at every nonmaximum critical point, including degeneracies; compactness/Hopf control gives finitely many critical values. Divergent area secants force strict decrease of every prescribed first \(K\) normalized eigenvalues through a whole interval. The interval depends on \(K\), not uniformly on the full spectrum. The complete nonnegative regularizer also descends.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+4. Harmonic averaging\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+At regular levels, \(B_s=\mathcal P_sM_{1/g_s}\mathcal P_s^*\), \(g_s=|\nabla w|\), is a positive symmetric Markov contraction with componentwise-constant equality cases. Gives Hadamard derivatives and reversed left/right branch order at clusters. Weak integration \(G_0=\int B_s\,ds\) has no critical-level atoms, by the inverse Lipschitz bound; it yields \(G_0\le M_w\) and an integrated variance identity. No rank estimate follows from row sums alone.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+5. Fixed-annulus obstruction\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+On every fixed concentric annulus, radial modes at last-cluster indices approach the Pólya threshold \textbf{from above} but have positive normalized right derivative. The ratio has lower limit \(C_U>1\); full regularizers also ascend for \(0<\varepsilon<C_U-1\). Accidental angular coincidences are retained by the last-cluster derivative comparison. This refutes the unconditional rank/area derivative bound, not its genuine-deficit conditional version.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+6. High levels and contact\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Isolated maxima give simply connected ovals; maximum curves give thin bands with area times first eigenvalue tending to infinity. Thus every fixed first \(K\) spectrum is above threshold at sufficiently high levels. First contact from a strict deficit has regular analytic boundary, since a nonmaximum critical boundary point would force descent. The contact value need not be regular on unrelated discarded regions, and crossing need not be transverse.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+7. Minimal selection\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+An exact affine harmonic perturbation makes torsion Morse with distinct values while preserving topology and strict violation. First choose least violating rank, then fewest arbitrary-shaped holes among smooth connected examples at that rank. At splits, retain the sole component carrying the first \(k\) states; every discarded child is spectrally inactive and has no holes. A hole-removing event would contradict minimality. The supplied argument reaches a connected analytic equality domain with all \(m\ge1\) holes, approached by smooth same-area competitors with lower \(\lambda_k\): this domain is \textbf{not} a local minimizer. Its incoming derivative uses the correct left cluster index and does not assume \(k\) ends a cluster.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+8. Unrestricted optimizers\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Separately, smooth unrestricted fixed-area local minimizers of the full regularizer have cutoff gap \(\lambda_k<\lambda_{k+1}\), allowing multiplicity ending at \(k\). A PSD trace-one pressure matrix gives torsion-direction excess \(A\lambda^2(\lambda_{\max}(C)-\operatorname{tr}(TC))\ge0\), zero for simple top eigenvalue. The entire lower spectral sum is needed before cancellation. This is not a descent estimate or a claim that the flow-selected equality domain is an optimizer.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+9. Remaining problem and bibliography\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Proposes only under \(A_s\lambda_k<4\pi k\) the inequality \(\lambda_k'/\lambda_k^2\le(-A_s')/(4\pi k)\) at almost every regular level. Local absolute continuity would turn this into a contradiction with the high-level endpoint; no proof is supplied. Equality-only first derivatives do not exclude tangential contact. Four embedded references are external inputs/context, not freshly audited here.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{comparisons-dependencies-and-limits}{%
+\subsection{Comparisons, dependencies and limits}\label{comparisons-dependencies-and-limits}}
+
+The \href{../finite-tests/2026-10-19-finite-epsilon-check.tex\#f-round-holes-md}{round-hole finite reduction} owns the earlier ordinary-torsion replacement and radial/cell argument. The handoff's topology target is not implied by that reduction. The \href{../all-domains/2026-09-26-new-endpoint-ingredients.tex\#f-extremizers-result-md}{September 26 regularized-optimizer report} owns the deficit-preserving global optimizer selection, imported existence/regularity hypotheses and its original simple-top weighted identity. Its complete report was read for this mapping. The new local optimizer theorem supplies a cutoff gap and PSD pressure matrix under its \textbf{smooth unrestricted local-minimum} hypotheses; it does not silently extend the earlier explicit simple-top coefficients to multiplicities.
+
+The \href{2026-10-19-uniform-hole-cap.tex}{circular minimum-hole report} has a different selection class and retains its own evidence. Circular minimality gives at least two holes because the recorded one-round-hole theorem is verified; it neither excludes a counterexample with one arbitrary-shaped hole nor authorizes a noncircular torsion competitor. The new arbitrary-shape minimal-rank/minimal-hole argument therefore concludes only \(m\ge1\). The general doubly connected case remains open.
+
+No concrete essential unsupported step was identified in the bounded review of the new internal arguments. This is narrower than complete independent verification of the analytic splitting, shape derivatives, topology selection and optimizer proofs or their external dependencies. No external literature verification was performed during this integration, and existing accepted-input status retains its earlier owner/date. No essential named companion, script or table is missing from the written continuation.
+
+The first open implication for this route is regular-level control under a genuine deficit, or a different global estimate paying for regular ascent while preserving topology and area. Critical descent, componentwise Markov contraction, proximity to threshold and optimizer stationarity do not provide it. The fixed-annulus obstruction has no negative Pólya deficit and is not a conjecture counterexample.
+
+\hypertarget{preservation-and-completed-checks}{%
+\subsection{Preservation and completed checks}\label{preservation-and-completed-checks}}
+
+
+Three scratch-directory pdfLaTeX passes per source produced 8-page and 14-page PDFs. Their \href{2026-10-19-torsion-topology-handoff/computations/torsion_topology_handoff_build.json}{handoff build receipt} and \href{2026-10-19-torsion-topology-handoff/computations/torsion_spectral_descent_build.json}{descent build receipt} record exact hashes and final diagnostics. Neither build has unresolved references/citations, duplicate labels, missing glyphs or box warnings; shell escape was disabled and no new TeX dependency installed. No detailed PDF visual inspection was requested or performed. All auxiliary build output was confined to temporary directories and removed.
+
+Complete reading and bounded hypothesis, sign, cluster, topology, scaling and argument comparisons were performed, separately from compilation and source identity. Final source-reference/local-link and cleanup checks are in the integration receipt. No torsion simulation, eigenvalue experiment, finite spectral table, old certificate replay, new exact-arithmetic program, formal verification or full proof audit was run. This package contains analytic sources and document receipts, not a numerical certificate.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate the topology handoff and distinct spectral-descent continuation with their exact claims, hypotheses, regularizer and remaining obstruction.
+\item
+  Status: conditional terminal route and supplied analytic results with complete reading/bounded consistency checks; affordable topology selection and the genuine-deficit regular-level bound remain open. Full planar Pólya is open.
+\item
+  Hypotheses, conventions, and domain or data regime: smooth bounded planar starting domains, multiplicities, ordinary torsion, fixed finite selected rank; general open-set target by the stated approximation route. Distinguish arbitrary-shape minimum holes from circular minimum holes, and flow-selected equality from smooth unrestricted local minimality.
+\item
+  Inputs read and canonical dependencies: both complete incoming documents, current overview and relevant source owners; complete September 26 optimizer report. Prior external theorem and computer-assisted verification scopes were not re-audited or replayed.
+\item
+  Established result or first unresolved implication: the sources supply critical descent, averaging, regular annular ascent and separate conditional selection/optimizer arguments. None proves the missing regular-level estimate under a strict deficit or an affordable simply connected level.
+\item
+  Attempts ruled out, with the precise obstruction: unconditional rank/area derivative bound fails above threshold on fixed annuli; Markov normalization lacks rank information; a smooth equality domain reached by flow is not a minimizer; circular minimality has the wrong competitor class; critical descent does not pay earlier regular ascent; an equality-only first derivative permits tangential contact.
+\item
+  Files created or changed: intact descent-source relocation, both PDFs, this report, two build records and an integration receipt; central indexes, strategy, failed-approach record, workflow and self-contained handoff updated. No complete mathematical source deleted or rewritten.
+\item
+  Numerical evidence and unavailable material: none supplied/generated for the new route; no essential written-argument companion missing. Existing finite-family and annular certificates retain their original owners.
+\item
+  Checks actually completed and their limits: source preservation, complete reading/bounded comparisons, compilation, standalone labels/citations, local links and cleanup. Not a full proof audit, literature review, numerical spectral run or theorem certificate.
+\item
+  Next decisive calculation or lemma: establish or refute the deficit-conditional regular-level inequality on a justified representative, retaining ordered cluster derivatives and the complete regularizer when optimizer comparison is invoked.
+\end{itemize}
+
+\end{document}

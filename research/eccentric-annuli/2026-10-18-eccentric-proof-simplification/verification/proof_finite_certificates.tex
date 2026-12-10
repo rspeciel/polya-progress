@@ -1,0 +1,692 @@
+% Include this file after the analytic phase and disk-remainder lemmas.
+% It requires amsmath, amssymb and hyperref, but defines no global macros.
+\section{Finite certificates and their verification}
+\label{sec:finite-certificates}
+
+This section supplies the bounded-frequency computations used in the
+proof.  Every acceptance decision is an outward interval comparison or
+an exact integer comparison.  The saved cells cover closed parameter
+sets, including disk eigenfrequencies.  Floating-point searches used
+while designing the partition do not enter the acceptance criteria.
+
+Write
+\[
+ E_D(t)=D(t)-\frac{t^2}{4}+\frac t2,
+ \qquad F_D(t)=\frac{t^2}{4}-D(t).
+\]
+The disk count includes multiplicities and endpoints.  The two spectral
+inequalities used below are disk subtraction and the retained-phase
+estimate:
+\begin{align}
+ N_{r,d}(k^2)&\le D(k)-D(rk),\label{fc:disk-screen}\\
+ N_{r,d}(k^2)&\le\mathcal B(k)-\mathcal B(rk)
+       -\frac{1}{3\pi}\inf_{\ell\in\mathbb Z}L_\ell(k,rk).
+       \label{fc:phase-screen}
+\end{align}
+All the correlation estimates below include every integer shift.
+
+\subsection{A common exact correlation certificate}
+\label{fc:integer-correlation}
+
+Put $a_m(t)=c_m(t)-1$.  Let $A_m(t)$ be finitely supported complex
+numbers whose real and imaginary parts are integers divided by $Q$,
+and suppose
+\[
+ \sum_{m\in\mathbb Z}|a_m(t)-A_m(t)|\le\epsilon_t.
+\]
+The constructions below also give
+$|A_m(k)-A_{m-\ell}(\mu)|<3$, whereas the corresponding exact
+difference of two unit complex numbers has modulus at most $2$.
+Consequently
+\begin{equation}
+ \inf_\ell L_\ell(k,\mu)\ge
+ \sum_m|A_m(k)|^2+\sum_m|A_m(\mu)|^2
+ -2\max\left\{0,\max_\ell\operatorname{Re}
+       \sum_m A_m(k)\overline{A_{m-\ell}(\mu)}\right\}
+ -5(\epsilon_k+\epsilon_\mu).
+ \label{fc:fixedpoint-lower}
+\end{equation}
+Indeed, $||z|^2-|w|^2|\le(|z|+|w|)|z-w|$ gives the stated
+error, uniformly in the shift.  Outside the finite overlap the
+correlation is zero, explaining the additional zero in the maximum.
+Thus a finite exact correlation computes a lower bound for the
+infimum over the whole of $\mathbb Z$.
+
+The implementation uses signed 64-bit integer arrays.  Before any
+correlation is accepted it checks
+\[
+ (n_k+n_\mu)(4Q)^2<2^{63},
+\]
+where $n_t$ is the support length.  The coordinate bounds
+$-2Q\le Q\operatorname{Re} A_m\le0$ and
+$|Q\operatorname{Im} A_m|\le Q$ then bound every intermediate
+product and sum by this limit.  The array correlations and norms are
+therefore exact integer operations, without an FFT approximation.
+
+\subsection{All exact shells with $k\le20$}
+\label{fc:low-shells}
+
+Only $j=3,\ldots,99$ need be considered: the first two ranks have
+already been excluded, and $k_j(r)^2=4j/(1-r^2)\le400$, with $r>0$,
+implies $j<100$.  The radial estimate also excludes
+\[
+ r\ge r_c(j):=\frac{8j}{8j+9}.
+\]
+For completeness, replacing $\pi^2$ by $9$ in the normalized radial
+lower bound at this radius gives
+\[
+ 4j+\frac94-\frac{144j+81}{256j^2}>4j.
+\]
+
+For each of these 97 ranks the saved rational cells $[u,v]$ cover
+\[
+ 0\le r\le\min\left\{\sqrt{1-j/100},r_c(j)\right\}.
+\]
+The endpoint at the right was rounded upwards, and the subdivision
+uses a shared rational midpoint, so the union has no missing
+endpoints.  In a cell choose the saved rational values
+\begin{equation}
+ \kappa\ge\sqrt{\frac{4j}{1-v^2}},\qquad
+ 0\le\eta\le u\kappa.\label{fc:radius-anchor}
+\end{equation}
+The square root defining $\kappa$ is rounded upwards; the product
+defining $\eta$ is rounded downwards.  These directions matter.
+They give $k_j(r)\le\kappa$ and $\eta/\kappa\le r$ throughout the
+cell.  Shrinking the hole and increasing the energy therefore reduce
+the required assertion to the anchor $(\kappa,\eta)$, for every
+admissible original displacement.  The anchor is accepted if either
+\[
+ D(\kappa)-D(\eta)<j
+\]
+or an interval calculation proves
+\[
+ \inf_\ell L_\ell(\kappa,\eta)
+ -3\pi\{\mathcal B(\kappa)-\mathcal B(\eta)-j\}>0.
+\]
+The second test uses the full phase sums, rather than a derivative
+estimate; this also permits $\eta<1$.
+
+There are exactly $1038$ saved cells: $716$ disk anchors and $322$
+phase anchors.  The smallest certified phase margin exceeds
+\[
+ \frac{51115693884793129754}{10^{20}}>\frac12.
+\]
+The maximum subdivision depth is six.  Treating every saved decimal
+as an exact rational, an independent check verifies adjacency of the
+cells, \eqref{fc:radius-anchor}, and the two possible right endpoint
+conditions
+\[
+ v^2\ge1-j/100\quad\hbox{or}\quad v\ge r_c(j).
+\]
+It also recomputes all $1038$ spectral tests from the current outward
+Decimal source.  Every test passes.  The data file is
+\path{certification_cover_20.jsonl}; its SHA-256 is
+\begin{center}\small\ttfamily
+f94377bfefc6b392399017d3a26da2aec5f7c4fd435ac21da1d78e09a7065fa8.
+\end{center}
+
+\subsubsection{The outward Decimal Bessel calculation}
+
+The low-frequency calculation uses $120$ decimal digits.  Each
+elementary arithmetic result is enlarged by one representable value
+in the appropriate outward direction.  Decimal square root and
+logarithm are used with their correctly rounded semantics, and are
+likewise enlarged.  These operations are documented in the Python
+\href{https://docs.python.org/3/library/decimal.html}{Decimal
+reference}.  Here are the analytic remainders and the phase-lift
+checks; no unbounded special-function series is simply truncated.
+
+For $n\ge0$ let
+\[
+ T_{n,h}=\frac{(-1)^h(t/2)^{n+2h}}{h!(n+h)!},
+ \qquad H_s=\sum_{v=1}^s\frac1v,\quad H_0=0.
+\]
+The standard convergent Bessel series give
+\begin{align}
+ J_n(t)&=\sum_{h\ge0}T_{n,h},\label{fc:jseries}\\
+ Y_n(t)&=\frac{2}{\pi}\{\log(t/2)+\gamma\}J_n(t)
+       -\frac1\pi\sum_{h\ge0}(H_h+H_{n+h})T_{n,h}
+       -\frac{2\,\mathbf1_{n=1}}{\pi t},\qquad n=0,1.
+       \label{fc:yseries}
+\end{align}
+The general formula for $Y_n$ is DLMF
+\href{https://dlmf.nist.gov/10.8.E1}{10.8.1};
+\eqref{fc:yseries} is its specialization to $n=0,1$ after
+$\psi(s+1)=H_s-\gamma$.  Higher $Y_n$ use the exact recurrence
+$Y_{n+1}=2nY_n/t-Y_{n-1}$ with interval arithmetic.  Higher $J_n$
+may use the same recurrence or \eqref{fc:jseries}; both versions are
+enclosed interval computations.
+
+If $h$ is the first omitted index and
+\[
+ \frac{(t/2)^2}{(h+1)(n+h+1)}<\frac12,
+\]
+the remaining absolute term ratios are at most $1/2$.  The remainder
+in \eqref{fc:jseries} is therefore bounded by $2|T_{n,h}|$.
+Moreover,
+\[
+ H_{h+s}+H_{n+h+s}\le H_h+H_{n+h}+\frac{2s}{h+1},
+\]
+so the remainder in the harmonic-weighted sum is bounded by
+\begin{equation}
+ |T_{n,h}|\left\{2(H_h+H_{n+h})+\frac4{h+1}\right\}.
+ \label{fc:harmonic-remainder}
+\end{equation}
+All quantities in these bounds are themselves rounded upwards.
+The stopping tolerance is $10^{-90}$.
+
+The constant $\pi$ is enclosed by Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and the alternating arctangent
+series, with its first omitted term as an absolute remainder.
+For other arctangents the identity
+\[
+ \arctan x=2\arctan\frac{x}{1+\sqrt{1+x^2}}
+\]
+reduces the argument to magnitude below $1/5$ before the same
+alternating bound is applied.  Negative arguments and intervals
+crossing zero are handled by oddness and monotonicity.
+
+Euler's constant is computed at $N=256$ with $P=30$ corrections:
+\begin{equation}
+ \gamma=H_N-\log N-\frac1{2N}
+       +\sum_{s=1}^{P}\frac{B_{2s}}{2sN^{2s}}+R_P,
+ \qquad
+ |R_P|\le\frac{|B_{2P+2}|}{(2P+2)N^{2P+2}}.
+ \label{fc:gamma}
+\end{equation}
+The Bernoulli numbers in this formula are exact rational numbers.
+To justify the displayed remainder, the digamma Binet formula
+(DLMF \href{https://dlmf.nist.gov/5.9.E15}{5.9.15}) gives
+\[
+ \gamma=H_N-\log N-\frac1{2N}
+ +2\int_0^\infty\frac{x}{(x^2+N^2)(e^{2\pi x}-1)}\,dx.
+\]
+Expand $(x^2+N^2)^{-1}$ by a finite geometric identity.  The
+remainder has one sign and its absolute value is bounded by replacing
+its final denominator $x^2+N^2$ by $N^2$.  Integrating the resulting
+monomial gives exactly the next Bernoulli term in
+\eqref{fc:gamma}.  Thus the error bound is valid at this finite $N$;
+it is not an assumption about a formal asymptotic expansion.
+
+\subsubsection{Phase lifting and the low-frequency angular tail}
+
+Let $b_n(t)=\theta_n(t)/\pi+1/2$, with the continuous Hankel phase
+chosen from $t=0$.  The identity
+\[
+ J_{n+1}(t)Y_n(t)-J_n(t)Y_{n+1}(t)=\frac{2}{\pi t}>0
+\]
+and continuity imply $0<b_n(t)-b_{n+1}(t)<1$.  The angular
+Dirichlet Rayleigh quotient gives $j_{n,1}>n$; hence $b_M(t)\in(0,1)$
+when $M>t$.  In the calculation, $J_M>0$ and $Y_M<0$ are also
+verified.  Starting at this zero-winding channel, the fractional
+phase is obtained from arctangents of $Y_n/J_n$ or $J_n/Y_n$.
+At every descending order the unique integer lift is accepted only
+after interval inequalities establish
+\[
+ b_{n+1}<b_n<b_{n+1}+1.
+\]
+The signs of both Bessel functions are checked away from zero at
+these anchors.  The integer part of the resulting interval is the
+exact inclusive radial count at the anchor, and the weights are
+$1,2,2,\ldots$.
+
+For the tail choose an integer $M>t$ and verify
+\[
+ Y_M<0,\qquad Y_{M+1}<0,\qquad
+ \frac{|Y_{M+1}|}{|Y_M|}\ge\frac Mt.
+\]
+The recurrence then proves
+$|Y_{n+1}|/|Y_n|\ge n/t$ for all $n\ge M$.
+Poisson's integral (DLMF
+\href{https://dlmf.nist.gov/10.9.E4}{10.9.4}) gives
+$|J_n(t)|\le(t/2)^n/n!$.  Set $n_0=M+1$ and
+\[
+ \beta=\frac{(t/2)^{n_0}}{n_0!}\frac{t}{M|Y_M|},
+ \qquad \rho=\frac{t^2}{2n_0(n_0+1)}<1.
+\]
+Then
+\begin{equation}
+ \sum_{|n|>M}b_{|n|}(t)
+ \le\frac{2\beta}{\pi(1-\rho)},\qquad
+ \sum_{|n|>M}|c_n(t)-1|
+ \le\frac{4\beta}{1-\rho}.
+ \label{fc:decimal-tails}
+\end{equation}
+For the first bound use $b_n=\arctan(|J_n/Y_n|)/\pi$ beyond
+the zero-free order; for the second use
+$|c_n-1|\le2|J_n/Y_n|$.  The factors of two for positive and
+negative orders are included.
+
+Each retained coordinate of $a_n$ is quantized with $Q=2^{22}$.
+The interval is required to lie within $1/Q$ of the chosen integer
+coordinate.  Thus its complex error is at most $2/Q$, and
+\eqref{fc:decimal-tails}, together with
+\eqref{fc:fixedpoint-lower}, rigorously bounds every omitted order
+and every shift.  The phase sum is enclosed by adding the first
+tail bound to the finite weighted phase sum.
+
+\subsection{Closed rectangles for $20\le k\le200$}
+\label{fc:rectangles}
+
+The disk-prefix calculation described below proves
+\begin{equation}
+ \inf_{20\le t\le200}F_D(t)\ge\frac{121265}{16384},
+ \qquad
+ \sup_{0\le t\le10}F_D(t)\le\frac{112097}{16384}.
+ \label{fc:small-mu-exclusion}
+\end{equation}
+Their gap is $573/1024>0$, so disk subtraction excludes every
+$\mu\le10$ in this outer-frequency range.  The radial exclusion
+also gives $\delta>\sqrt{12/7}>13/10$ on the remaining exact
+rank shells.  It suffices to cover
+\[
+ 20\le k\le200,\qquad 10<\mu<k-13/10.
+\]
+
+Use the initial closed rectangles
+\begin{equation}
+ [i/8,(i+1)/8]\times[j/8,(j+1)/8],
+ \qquad160\le i\le1599,\quad80\le j\le i-10.
+ \label{fc:initial-rectangles}
+\end{equation}
+The final inner endpoint in each strip is $(i-9)/8$, which exceeds
+$(i+1)/8-13/10$; thus these rectangles cover the entire stated
+set.  A failed test bisects one side at its exact dyadic midpoint.
+
+For a rectangle $[a,b]\times[c,e]$ put
+\[
+ j_- =\max\left\{3,\left\lceil\frac{a^2-e^2}{4}\right\rceil\right\},
+ \qquad j_+=\left\lfloor\frac{b^2-c^2}{4}\right\rfloor.
+\]
+Every exact rank shell intersecting the rectangle has
+$j_-\le j\le j_+$.  Its monotone anchor is $(b,c)$: the energy is
+increased, and the hole ratio is decreased to $c/b$.
+The possible acceptance criteria are
+\begin{enumerate}
+\item $j_->j_+$, so no exact rank shell intersects the cell;
+\item $b-c\le13/10$, so radial exclusion applies throughout;
+\item $D(b)-D(c)<j_-$, using a lower disk bracket at $c$ and an
+      upper bracket at $b$;
+\item a lower bound $\underline L$ from
+      \eqref{fc:fixedpoint-lower} satisfies
+\begin{equation}
+ \underline L>3\pi\left\{
+ \frac{b^2-c^2}{4}+\frac35(b-c)-j_-\right\}.
+ \label{fc:rectangle-test}
+\end{equation}
+\end{enumerate}
+The last criterion follows from the previously established global
+bound $\mathcal B'(t)\le t/2+3/5$; here $c\ge10$.  It proves
+strictly fewer than $j_-$ eigenvalues at the anchor and hence excludes
+every exact rank in the whole original rectangle.
+
+\paragraph{The circle enclosures.}
+At each dyadic anchor $t$ the routine
+\path{weighted_phase_quantize.c} computes $c_n(t)$ for
+$0\le n\le M_t:=\lceil t\rceil+100$, with $512$-bit directed MPFR
+arithmetic.  The initial $J_0,J_1,Y_0,Y_1$ are correctly rounded MPFR
+values.  For the bulk recurrence its local residuals and base errors
+are at most $\varepsilon=2^{-470}$.  The energy form
+\[
+ H_n=z_n^2+z_{n-1}^2-\frac{2n}{t}z_nz_{n-1}
+\]
+for $z_{n+1}=2nz_n/t-z_{n-1}$ gives the propagator estimate
+\[
+ \|P_{N\leftarrow p}\|\le\frac{\sqrt2\,t}{t-N}
+ \quad(1\le p\le N<t).
+\]
+Thus all computed bulk components through
+$N=\lfloor t\rfloor-1$ lie within
+$2t(N+2)\varepsilon$ of the exact components.  Ordinary directed
+interval recurrence is then used for the remaining orders.  A
+failure of a residual, denominator or coordinate-width check aborts
+the computation.  It cannot create an accepted certificate.
+
+The unit-circle coordinates are evaluated from
+\[
+ \operatorname{Re}c_n=\frac{Y_n^2-J_n^2}{Y_n^2+J_n^2},
+ \qquad
+ \operatorname{Im}c_n=\frac{-2J_nY_n}{Y_n^2+J_n^2}.
+\]
+They are quantized with $Q=2^{20}$, each coordinate with error at
+most $1/Q$.  The real coordinate is then decreased by one to obtain
+$a_n=c_n-1$, and the arrays are extended evenly to negative orders.
+
+The generating contour of radius $3/2$ gives
+$|J_n(t)|\le(2/3)^n e^{5t/12}$.  The Nicholson lower bound already
+used in the analytic estimates implies
+$|c_n(t)-1|\le3\sqrt t\,(2/3)^n e^{5t/12}$ for $t\ge1$.
+Consequently, for every anchor $10\le t\le200$ (indeed for
+$1\le t\le500$),
+\begin{equation}
+ \sum_{|n|>M_t}|a_n(t)|<2^{-30}.
+ \label{fc:uniform-circle-tail}
+\end{equation}
+Here is a short rational verification of the numerical constant.
+The six-term alternating lower bound for $\log(3/2)$ is
+$L=259/640$.  The two exact inequalities
+\[
+ 500(5/12-L)-100L<-34,
+ \qquad \sum_{v=0}^{20}\frac{34^v}{v!}>405\,2^{30}
+\]
+give
+$18\sqrt{500}\exp\{500(5/12-L)-100L\}<405e^{-34}<2^{-30}$.
+This bounds the two-sided geometric tail.
+
+If $n_t=2M_t+1$ is the retained support length, the total error is
+$\epsilon_t\le2n_t/Q+2^{-30}$.  In units $Q^2$, the integer
+correlation expression is therefore decreased by exactly
+\begin{equation}
+ 10(n_b+n_c)Q+10\cdot2^{10}.
+ \label{fc:integer-error}
+\end{equation}
+All comparisons in \eqref{fc:rectangle-test} use the rational upper
+bound
+$\pi<3141592653589794/10^{15}$.  If the expression in braces is
+negative, nonnegativity of $L_\ell$ suffices; otherwise the
+cross-multiplied test is a strict comparison of integers.
+
+\paragraph{The completed cover.}
+The $1{,}138{,}320$ initial rectangles in
+\eqref{fc:initial-rectangles} require only $16$ bisections.
+The completed cover has $1{,}138{,}336$ closed leaves:
+$872{,}342$ disk cells and $265{,}994$ phase cells.
+Neither of the first two optional criteria is needed in the final
+leaves.  There are $1505$ distinct circle anchors, the maximum
+subdivision depth is one, and the smallest strict margin in
+\eqref{fc:rectangle-test} is
+\begin{equation}
+ \frac{28258171718722763223129}
+ {167772160000000000000000}>0.16843.
+ \label{fc:rectangle-margin}
+\end{equation}
+It occurs at
+$[169/8,85/4]\times[43/4,87/8]$, with $j_-=82$.
+
+An independent partition audit groups leaves by their initial
+rectangle.  It cuts each such rectangle at every recorded outer
+endpoint and verifies that the active inner intervals concatenate
+exactly from the lower to the upper edge.  This checks both absence
+of gaps and absence of interior overlaps, rather than only equality
+of total areas.  The same audit independently recomputes every saved
+rank range, disk inequality and exact rational phase comparison.
+Its optional \texttt{recompute} mode also regenerates every circle
+anchor with directed MPFR, checks the saved coordinates against
+those regenerated enclosures, and recalculates all integer correlations.
+
+The rectangle data, circle arrays and summary are respectively
+\begin{center}\small
+\path{certification_rectangles_20_200_slope_3-5.csv.gz},\\
+\path{certification_circles_20_200_slope_3-5.npz},\\
+\path{certification_rectangles_20_200_slope_3-5_summary.json}.
+\end{center}
+The first two SHA-256 hashes are
+\begin{center}\small\ttfamily
+d03c9ec74bedcaf02593514f11a40b8bd5c95b171457962f75dadb34ccc211d4\\
+0ae197933ff743399606e865f5eab556d4556dcf121b356dbde2a4d76fb3b373.
+\end{center}
+
+\subsection{Rigorous disk brackets and their arithmetic}
+\label{fc:disk-brackets}
+
+For $0\le n<t$ put
+\[
+ g_t(n)=\frac{\sqrt{t^2-n^2}-n\arccos(n/t)}{\pi},\qquad
+ h_t(n)=\frac{3t^2+2n^2}{24\pi(t^2-n^2)^{3/2}}.
+\]
+The FLPS phase enclosure cited in the analytic part gives
+\begin{equation}
+ \max\{0,g_t(n)+1/4-h_t(n)\}<b_n(t)<g_t(n)+1/4.
+ \label{fc:flps-bracket}
+\end{equation}
+For $n\ge t$ the radial count is zero, by $j_{n,1}>n$.
+Taking the floors of outward lower and upper bounds in
+\eqref{fc:flps-bracket}, and summing with weights $1,2,2,\ldots$,
+therefore gives certified integers $D_-(t)\le D(t)\le D_+(t)$.
+If one radial bracket consists of the consecutive integers $q,q+1$,
+the sign of $J_n(t)$ selects the exact one: its count is even precisely
+when $J_n(t)>0$, away from a zero.  A correctly rounded MPFR
+$J_n(t)$ supplies this sign.  A returned zero or a wider bracket
+is left unresolved; neither is guessed.  The disk data used below
+retain both endpoints whenever necessary.
+
+The direct MPFR implementation uses directed rounding throughout.
+The faster implementation uses IEEE binary64, rounding to nearest,
+and applies \texttt{nextafter} outwards to every arithmetic result.
+It is compiled without contraction or fast-math transformations.
+Square-root endpoints are checked by outward squaring and moved
+outwards until their defining inequalities hold.  For arccosine it
+uses
+\[
+ \arccos(n/t)=2\arctan\sqrt{\frac{t-n}{t+n}}.
+\]
+The arctangent table consists of MPFR-enclosed values at $s/64$,
+$0\le s\le64$.  With $x_0=s/64$ the exact identity
+\[
+ \arctan x=\arctan x_0+
+ \arctan\frac{x-x_0}{1+xx_0}
+\]
+reduces the remaining argument to a verified magnitude at most
+$1/50$.  The four-term odd polynomial has absolute remainder at
+most $|y|^9/9$.  A half-angle reduction with an alternating series is
+the fallback.  Thus the implementation does not assume correctly
+rounded library arccosine or arctangent values.  MPFR correctly
+rounded semantics are specified in its
+\href{https://www.mpfr.org/mpfr-current/mpfr.html}{manual}.
+
+For the longer disk band a block floor-sum implementation is used.
+The elementary identities
+\[
+ g_t'(u)=-\frac{\arccos(u/t)}\pi,\qquad
+ g_t''(u)=\frac1{\pi\sqrt{t^2-u^2}}>0
+\]
+show that a tangent at a block midpoint is below $g_t$, and a secant
+through its endpoints is above it.  Since $h_t(u)$ increases for
+$u\ge0$, subtracting its value at the upper block endpoint gives
+a valid lower line for $g_t+1/4-h_t$.  Both line coefficients are
+quantized outwards with denominator $2^{32}$.  The sums of the floors
+of these rational lines over the integer block are computed exactly
+by the Euclidean floor-sum algorithm with signed 128-bit
+intermediates.  Negative lower summands are replaced by zero.  A
+short terminal angular strip is counted directly.  The chosen block
+length changes the sharpness and run time only; validity follows
+from convexity on each block and the directed coefficient bounds.
+
+\subsection{The disk-prefix certificate on $200\le k\le500$}
+\label{fc:prefix}
+
+The file \path{root_disk_width_nodes.csv.gz} contains brackets at
+all $64001$ dyadic nodes $t_n=n/128$, $0\le n\le64000$.
+On every closed cell $[t_{n-1},t_n]$,
+\[
+ F_D(t)\le\frac{t_n^2}{4}-D_-(t_{n-1}),
+\]
+and on $[t_n,t_{n+1}]$,
+\[
+ F_D(t)\ge\frac{t_n^2}{4}-D_+(t_{n+1}).
+\]
+An exact running maximum of the first expression bounds $F_D$ at
+every smaller frequency, including all jump endpoints.
+
+Put $\Pi=3141592653589794/10^{15}$.  For each of the $38400$
+outer cells in $[200,500]$, with right endpoint $b$, use the prefix
+ending at the first grid node at or above
+\[
+ \bar\mu(b)=\left(1-\frac3{4\Pi}\right)b+\frac{25}{9\Pi}.
+\]
+This is an upper bound for
+$k-(27k/20-5)/(9\pi/5)$ throughout the cell.  The saved lower
+bound for $F_D(k)$ exceeds that whole prefix maximum by at least
+\begin{equation}
+ \frac{157831}{65536}>2.408.
+ \label{fc:prefix-gap}
+\end{equation}
+Thus disk subtraction excludes every
+\[
+ \mu\le k-\frac{27k/20-5}{9\pi/5},
+ \qquad200\le k\le500.
+\]
+Every remaining exact shell has
+\begin{equation}
+ \delta<\frac{27k/20-5}{9\pi/5}<\frac k4.
+ \label{fc:middle-width}
+\end{equation}
+The reflection and centered-correlation estimates from the other
+sections then apply, with the strict budget furnished by
+\eqref{fc:middle-width}.
+
+The same node file gives \eqref{fc:small-mu-exclusion}; no extra
+sampling assumption is made for that use.  Its SHA-256 is
+\begin{center}\small\ttfamily
+44a001c8355163a11ee2c473af296cc56b8569150e07341b42a700d616c48f27.
+\end{center}
+The corresponding integer audit summary is
+\path{root_disk_width_summary.json}.
+
+\subsection{Disk envelopes through $65536$}
+\label{fc:disk-envelopes}
+
+These certificates use closed frequency cells $[a,b]$.  Monotonicity
+of $D$ proves
+\begin{align}
+ E_D(t)\le A t\quad(a\le t\le b)
+ &\quad\hbox{if}\quad
+ D_+(b)\le a^2/4-(1/2-A)a,\label{fc:upper-envelope}\\
+ E_D(t)\ge-Bt-C\quad(a\le t\le b)
+ &\quad\hbox{if}\quad
+ D_-(a)\ge b^2/4-(1/2+B)b-C,
+ \label{fc:lower-envelope}
+\end{align}
+on the ranges below, where the comparison quadratics are increasing.
+Every endpoint is dyadic with denominator dividing $2^{20}$.
+After clearing the rational coefficients and this denominator,
+the two tests are exact integer inequalities.  Consecutive endpoints
+are checked to coincide.
+
+The completed, independently audited certificates are as follows.
+An omitted upper envelope means that only the lower test was needed.
+\begin{center}
+\begin{tabular}{c|c|c|r}
+Frequency interval&Upper envelope&Lower envelope&Closed cells\\\hline
+$[3,500]$&---&$-4t/25-1$&3977\\
+$[330,500]$&---&$-t/25-4$&2592\\
+$[500,1000]$&$3t/50$&$-t/25-4$&8584\\
+$[1000,5000]$&$t/20$&$-t/20$&64274\\
+$[5000,65536]$&$4t/25$&$-4t/25-1$&242144
+\end{tabular}
+\end{center}
+The last row consists entirely of intervals of length $1/4$; no
+refinement or Bessel sign resolution is required there.  Its least
+strict integer slack, with common denominator $200\cdot2^{40}$,
+is $6786323205586944$.  The exact same cells in fact give the
+slightly stronger continuous bounds
+\[
+ \frac{E_D(t)}t\le\frac{1359}{8750},\qquad
+ -\frac{E_D(t)}t\le\frac{367}{2523}
+ \quad(5000\le t\le65536).
+\]
+For $0\le t\le3$, the inequality $D(t)\ge0$ gives
+$E_D(t)\ge-t^2/4+t/2\ge-4t/25-1$ directly.  Combining the rows,
+\begin{equation}
+ E_D(t)\ge-\frac4{25}t-1\quad(0\le t\le65536),
+ \qquad
+ E_D(t)\le\frac4{25}t\quad(1000\le t\le65536).
+ \label{fc:coarse-envelopes}
+\end{equation}
+The analytic disk remainder bound beyond $65536$ extends these two
+envelopes to their required unbounded ranges.
+
+\paragraph{Application on $500\le k\le1000$.}
+The third row gives $E_D(k)\le3k/50$.  If $\mu\le330$, the first
+row and its elementary continuation to zero give
+\[
+ D(k)-D(\mu)-\frac{k^2-\mu^2}{4}
+ \le-\frac{11}{25}k+\frac{33}{50}\mu+1
+ \le-\frac65<0.
+\]
+If $\mu\ge330$ and $\mu<4k/5$, the second and third rows give
+\[
+ D(k)-D(\mu)-\frac{k^2-\mu^2}{4}
+ \le-\frac{11}{25}k+\frac{27}{50}\mu+4
+ <-\frac{k}{125}+4\le0.
+\]
+Thus disk subtraction excludes every $r<4/5$ in this frequency
+range.  The thin-shell correlation estimate treats $r\ge4/5$.
+
+\paragraph{Application on $k\ge1000$.}
+After the analytic continuation of \eqref{fc:coarse-envelopes},
+every $\mu<k/2$ satisfies
+\[
+ D(k)-D(\mu)-\frac{k^2-\mu^2}{4}
+ \le-\frac{17}{50}k+\frac{33}{50}\mu+1
+ <-\frac{k}{100}+1<0.
+\]
+The macroscopic and thin-shell correlation estimates therefore cover
+all remaining ratios.  This is the exact role of the finite disk
+envelopes in joining the bounded-frequency calculation to the
+analytic tail.
+
+\paragraph{Data identifiers.}
+In the row order above, the files are
+\begin{center}\small
+\path{certification_disk_envelope_3_500_none_4-25_1.csv.gz},\\
+\path{certification_disk_envelope_330_500_none_1-25_4.csv.gz},\\
+\path{certification_disk_envelope_500_1000_3-50_1-25_4.csv.gz},\\
+\path{certification_disk_band_1000_5000_eps_1_20.csv.gz},\\
+\path{certification_disk_envelope_5000_65536_4-25_4-25_1.csv.gz}.
+\end{center}
+Their SHA-256 hashes, in the same order, are
+\begin{center}\small\ttfamily
+ecb4ad5a49d248a3fda45c0d035eb5c04e6e3ba9519a24cb5d7b6017f7f42e3e\\
+db0fa06601c90d28de47e1e7db5e9082887a575967fc23cc12a1e5441c7fb1d7\\
+c727472e1cd9ce5fb8ba8c588523e61f89d167650ff17da1b3b41bffc807d308\\
+f5785f6de864465e43967d0515a1eff8e4226fac8f95b49d8371c9f388b950da\\
+b7c04e112f2f13bb9ac611a28bf48397184b9b9545a6d7a68feabf64ce590317.
+\end{center}
+
+\subsection{Reproduction and audit commands}
+\label{fc:reproduction}
+
+The recorded calculation used Python 3.12.14, NumPy 2.3.5, GCC
+13.3.0 and MPFR 4.2.1 on an x86\_64 system with 64-bit C
+\texttt{long}.  SciPy 1.17.0 was used only to propose low-frequency
+radius subdivisions; the saved low-frequency audit does not use it.
+All verification scripts locate their data relative to their own
+directory.  The following commands are run in the extracted proof
+bundle.  The local MPFR ABI declarations avoid a dependency on
+development headers.
+\begin{verbatim}
+gcc -O2 -frounding-math -ffp-contract=off -shared -fPIC \
+  certification_disk.c -Wl,-l:libmpfr.so.6 -lm \
+  -o certification_disk.so
+gcc -O2 -frounding-math -ffp-contract=off -shared -fPIC \
+  certification_disk_poly.c -Wl,-l:libmpfr.so.6 -lm \
+  -o certification_disk_poly.so
+gcc -O2 -shared -fPIC weighted_phase_quantize.c \
+  -Wl,-l:libmpfr.so.6 -o weighted_phase_quantize.so
+
+python certification_low_audit.py
+python certification_rectangles_audit.py \
+  20_200_slope_3-5 recompute
+python certification_disk_audit.py
+\end{verbatim}
+The first audit recomputes every low-frequency Bessel and phase
+anchor.  The second regenerates the directed circle enclosures,
+checks the complete rectangle partition, and recalculates the saved
+integer correlations.  The third checks all
+disk-cell inequalities and the prefix calculations by exact integer
+or rational arithmetic.  To regenerate the principal certificates
+from directed special-function enclosures, use
+\begin{verbatim}
+python root_disk_width_certificate.py
+python certification_rectangles.py 3/5 20 200
+python certification_disk_envelope.py 3 500 none 4/25 1 1/8 fast
+python certification_disk_envelope.py 330 500 none 1/25 4 1/8 fast
+python certification_disk_envelope.py 500 1000 3/50 1/25 4 1/8 fast
+python certification_disk_band.py 1000 5000 1 20
+python certification_disk_envelope.py \
+  5000 65536 4/25 4/25 1 1/4 coarse
+\end{verbatim}
+Compression timestamps can change the hashes of newly generated
+archives.  The stated hashes identify the supplied artifacts; the
+mathematical checks concern their uncompressed exact contents.

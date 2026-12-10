@@ -1,0 +1,492 @@
+% Created: 2026-11-24
+% Edited: 2026-11-24
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Nle}{n_{\leq 0}}
+\title{A perimeter-bounded lattice test for approximate planar Dirichlet P\'olya}
+\author{}\date{24 November 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+We give an effective finite test that either proves $(1-\varepsilon)$
+Dirichlet P\'olya on every bounded planar open set or exhibits a strict
+counterexample to full P\'olya. It uses one rational threshold and
+masks of side $O(\varepsilon^{-9/4}\log(1/\varepsilon))$ and edge
+boundary $O(\varepsilon^{-7/2}\log^2(1/\varepsilon))$. Enumeration by
+boundary edges uses at most
+$2^{O(\varepsilon^{-7/2}\log^3(1/\varepsilon))}$ candidates. The
+mesh size follows from the free heat flow of the occupied spectral
+density, and near-optimality selects a short boundary. The ordinary
+lattice score approaches the sharp continuum ratio with error
+$O(t^{2/5})$. In a prescribed box of side $M$, the optimal conforming
+score has error $O((\log M/M)^{4/9})$.
+\end{abstract}
+
+\section{Statement and explicit test}
+Use inclusive counts $N_D(E)$ for the Friedrichs Dirichlet Laplacian
+on nonempty bounded open $D\subset\R^2$. Set
+$\Gamma=\sup_{D,E>0}4\pi N_D(E)/(E|D|)$. Dilation permits $E=1$.
+The square spectrum and the elementary Fourier moment bound give
+$1\le\Gamma\le2$: the Fourier density of $n$ zero-extended
+orthonormal modes is at most $|D|$, with measure $(2\pi)^{-2}d\xi$,
+and its second moment is at least $2\pi n^2/|D|$. The target is
+$\Gamma\le(1-\varepsilon)^{-1}$.
+
+Use the southwest--northeast triangulation of $h\Z^2$ or of one of its
+translates. For a finite vertex set $J$ write $A_{J,h}$ for the area
+of the full union of incident triangles, including triangles outside
+its specifying box. Write $A_J=A_{J,1}$. The affine hats at retained
+vertices and zero at the other sites belong to $H_0^1$ of the interior
+of their closed support union: truncating each hat from below by a
+positive level gives the required compactly supported approximation.
+The unit-mesh stiffness and mass entries at displacement $0$ are
+$4$ and $1/2$; at an axial neighbor they are $-1$ and $1/12$; at
+$\pm(1,1)$ they are $0$ and $1/12$. The other entries vanish.
+Call the matrices $K_J,M_J$. The physical matrix pair is
+$K_J,h^2M_J$. The same $K_J$ is the ordinary killed lattice
+Laplacian, with diagonal four even at exterior edges.
+Write $P(J)$ for the number of axial nearest-neighbor edges with
+exactly one endpoint in $J$.
+
+\begin{theorem}\label{thm:main}
+For an integer $q\ge6$, use the following parameters:
+\[
+ \eta=2^{-q},\quad a=2^{-\lceil3q/2\rceil-4},\quad
+ h=2^{-\lceil5q/4\rceil-6},\quad
+ T=(1-\eta)^{-2},\quad \tau=h^2T,\quad \ell=32(q+4)/\eta .
+\]
+Set
+\[
+ M=\lceil\ell/h\rceil+2,\qquad
+ P_0=\left\lceil\sqrt{81\eta\ell^4/(h^2a)}\right\rceil .
+\]
+For nonempty $J\subset\{1,\dots,M\}^2$ with $P(J)\le P_0$, maximize
+\[
+ R(J)=\frac{4\pi\Nle(K_J-\tau M_J)}{\tau A_J},
+ \qquad G(J)=\frac{4\pi\Nle(K_J-\tau I)}{\tau |J|}.
+\]
+Call the respective maxima $R_*$ and $G_*$. Then
+\[
+ R_*\le\Gamma\le R_*+13\eta,\qquad
+ G_*-9\eta\le\Gamma\le G_*+13\eta.
+\]
+Given rational $0<\varepsilon<1$, choosing the largest $2^{-q}$
+with $q\ge6$ and $2^{-q}\le\varepsilon/16$ in the $R$ test
+gives a finite certify-or-counterexample algorithm. The algorithm
+uses $2^{O(\varepsilon^{-7/2}\log^3(1/\varepsilon))}$ bit
+operations for its search as $\varepsilon\downarrow0$.
+Selecting $q$ takes polynomial time in the rational input size.
+A positive rational lower bound for the requested tolerance also
+suffices.
+\end{theorem}
+
+\section{Localization near the supremum}
+\label{sec:local}
+The paid-layer argument of the 20 November localization theorem
+is recalled here so that the error used below is explicit.
+For a square tiling of side $L$, let $d(x)$ be distance to its grid
+lines. Put $w_0=\int_0^{\pi/2}(\eta+\sin^2 v)^{-1/2}\,dv$.
+Use a decreasing $\alpha$ with $\alpha(0)=\pi/2$,
+$\alpha'=-\sqrt{\eta+\sin^2\alpha}$ up to $d=w_0$ and
+$\alpha=0$ thereafter. Set $\chi=\cos\alpha(d)$ and
+$\zeta=\sin\alpha(d)$. For $S=D\cap\{d<w_0\}$, multiplication
+maps $H_0^1(D)$ into $H_0^1(D\setminus\{d=0\})\oplus H_0^1(S)$.
+To check this, approximate the input by compactly supported smooth
+functions and replace each multiplier by its positive truncation
+at level $\delta>0$. The products have compact support in the
+respective open sets and converge in $H^1$ as $\delta\downarrow0$.
+The product sum is an isometry in squared $L^2$ norm.
+The pointwise gradient cost is at most $\eta+\zeta^2$.
+The quadratic-form identity and inclusive min--max give
+\[
+ N_D(1)\le\sum_Q N_{D\cap Q}(1+\eta)+N_S(2+\eta),
+\]
+where $Q$ ranges over the open tiles. Averaging the tiling translation
+gives $|S|\le(4w_0/L)|D|$ for at least one shift.
+
+Since $\sin v\ge2v/\pi$ on this interval,
+$w_0\le(\pi/2)\operatorname{arsinh}(1/\sqrt\eta)\le q+4$.
+Choose $L=16(q+4)/\eta$. After scaling each tile intersection to
+energy one it fits in a square of side $\ell=2L$. If $\Gamma_\ell$
+is the supremum of $4\pi N_D(1)/|D|$ for domains in such a square,
+the inequality and the global bound on $N_S$ give
+\[
+ \Gamma\le(1+\eta)\Gamma_\ell+(2+\eta)\eta\Gamma/4.
+\]
+As $\Gamma\le2$, this implies $\Gamma_\ell\ge\Gamma-3\eta$.
+We can therefore choose one $D$ in a square of side $\ell$ with
+\begin{equation}\label{eq:near}
+ n=N_D(1),\quad A=|D|,\qquad 4\pi n/A>\Gamma-4\eta .
+\end{equation}
+No attainment of a supremum is needed.
+
+\section{Transfers with a heat estimate for added area}
+\label{sec:heat}
+Use the notation $J_h f$ for the piecewise constant extension of
+nodal data on the half-open cells $Q_z=z+[0,h)^2$, and $I_h f$ for
+its affine interpolant. Let $C_h u(z)$ be the mean of $u$ on $Q_z$.
+Denote the zero-extended grid energy by $q_h(f)$, the sum of squared
+differences over unoriented axial edges. All three maps extend
+componentwise to vector data. Cell Poincar\'e and Jensen give
+\begin{align*}
+ \|J_h C_hu-u\|_2&\le h\|\nabla u\|_2,
+ &q_h(C_hu)&\le\|\nabla u\|_2^2,\\
+ \|\nabla I_h f\|_2^2&=q_h(f),
+ &\|I_hf-J_hf\|_2&\le h\sqrt{q_h(f)}.
+\end{align*}
+For the second bound, average the gradient along segments connecting
+corresponding points in adjacent cells. For the last, the barycentric
+inequality on each triangle, based at the southwest corner, gives a
+summed bound of $(h^2/6)q_h+(h^2/3)q_{h,d}$, where $q_{h,d}$ is the
+sum of squared diagonal increments. The axial two-step path gives
+$q_{h,d}\le2q_h$. The radial contraction
+$\Phi_b(v)=(1-b/|v|)_+v$, extended by zero at the origin, is
+$1$-Lipschitz, as is seen by separating radius and direction. Thus it
+contracts the aggregate grid energy.
+
+For an orthonormal real eigenbasis $U=(u_i)_{i=1}^n$ of the occupied
+continuum space at energy one, use zero extensions and set
+$w=|U|$. Then
+\[
+ -\Delta w\le w\quad\text{on }\R^2,\qquad
+ \int w^2=n,\qquad\int w\le\sqrt{nA}\le A.
+\]
+For the distributional inequality test the equations with
+$\psi u_i/(|U|^2+\delta^2)^{1/2}$, where $\psi$ is a nonnegative
+smooth compactly supported function. The tests belong to $H_0^1(D)$
+by the Sobolev chain rule and approximation there. The derivative
+of the normalized vector contributes a nonnegative convexity term.
+Sum, then pass to $\delta\downarrow0$ using
+$\sqrt{|U|^2+\delta^2}-\delta\to w$ in $L^2$.
+The norm bounds use $n/A\le1/(2\pi)$.
+
+Let $P_s$ denote convolution with the free Gaussian heat kernel.
+For $s>0$, differentiating $e^s P_sw$ proves that it is increasing in
+$s$, since $\Delta w+w$ is a nonnegative distribution. Convergence
+as $s\downarrow0$ in $L^2$ gives $P_sw\ge e^{-s}w$ almost everywhere.
+Preservation of the total mass therefore gives
+\begin{equation}\label{eq:leak}
+ \int_{D^c}P_sw\le(1-e^{-s})\int w\le sA.
+\end{equation}
+This estimate concerns the scalar density $w$ of the full occupied
+space. It requires no boundary regularity or perimeter bound on $D$.
+
+Define $W(x)=h^{-2}\int_{x+[0,h)^2}w$. It is continuous by translation
+continuity of the square indicator in $L^2$. It is compactly supported,
+belongs to $H^1(\R^2)$, has $\int W=\int w$, and satisfies
+$-\Delta W\le W$ by averaging the distributional inequality. For
+any grid shift $\theta\in[0,h)^2$ and $b\in[a,2a]$ let
+$J_{\theta,b}=\{z\in\theta+h\Z^2: W(z)>b\}$.
+Each retained triangle incident to $z$ is contained in
+$z+[-h,h]^2$. For $x$ in that square and $y\in Q_z$ the squared
+distance is at most $8h^2$, so
+$P_{h^2}w(x)\ge e^{-2}W(z)/(4\pi)>e^{-2}a/(4\pi)$.
+By \eqref{eq:leak} the added area of the entire triangle union is
+at most $4\pi e^2 h^2 A/a$. The affine hat partition satisfies
+$h^2|J|\le A_{J,h}$ by integrating the retained hats, whose sum
+is at most one. Thus for every shift and level
+\begin{equation}\label{eq:area}
+ h^2|J_{\theta,b}|\le A_{J_{\theta,b},h}\le (1+\eta)A.
+\end{equation}
+Here and below use $4\pi e^2<100$ and $2e^4<120$, from
+$\pi<22/7$, $e<11/4$. The chosen parameters satisfy
+$\eta^{3/2}/32\le a\le\eta^{3/2}/16$ and
+$\eta^{5/4}/128\le h\le\eta^{5/4}/64$, which give
+$100h^2/a\le\eta$.
+
+\paragraph{Transfer of the count.}
+On the mask above, let $P$ be the $L^2$ orthogonal projection onto
+the continuum affine Ritz vectors of eigenvalue through $T$.
+On the occupied input space take an orthonormal basis
+$V=(v_i)_{i=1}^k$ of the kernel of $P$. It has
+$k\ge n-N_{\rm Ritz}(T)$. The Ritz count is the nonpositive
+inertia of the stated pencil by congruence using the positive
+definite mass matrix. The vector of cell averages of $V$
+has norm at most $|C_hU(z)|\le W(z)$, so
+$f=\Phi_b(C_hV)$ is supported in $J_{\theta,b}$.
+Its affine interpolant has aggregate energy at most $k$. The
+estimates above and
+$\|\Phi_b(V)-V\|_2\le b\sqrt A$ give
+$\|I_h f-V\|_2\le2h\sqrt k+b\sqrt A$.
+The $P^\perp$ projection of $I_hf$ has norm at most
+$T^{-1/2}\sqrt k=(1-\eta)\sqrt k$. Since $P$ annihilates $V$,
+\[
+ (\eta-2h)\sqrt k\le b\sqrt A,\qquad
+ k\le 4b^2 A/\eta^2\le\eta A/16.
+\]
+The same argument applies to $P$ onto the embedded step functions
+for the graph modes through $\tau$ in $J_{\theta,b}$; use $J_h f$
+instead of $I_hf$ with step norm and grid energy. The error there
+is $h\sqrt k+b\sqrt A$, and the high-mode energy comparison is
+again at $T=\tau/h^2$. Thus both mask counts are at least
+$n-\eta A/16$. This includes the cases of an empty kernel or an
+empty mask. In particular
+\begin{equation}\label{eq:transfer}
+ 4\pi\Nle(K_J-\tau M_J)>(\Gamma-5\eta)A,\qquad
+ 4\pi\Nle(K_J-\tau I)>(\Gamma-5\eta)A
+\end{equation}
+when \eqref{eq:near} holds, since $4\pi/16<1$.
+
+\paragraph{Reverse graph transfer.}
+Let $g(t)$ be the supremum of $4\pi N_{K_J}(t)/(t|J|)$ over
+all nonempty finite masks. For $t=\tau$ take mesh
+$\bar h=\sqrt\tau=h/(1-\eta)$ and a normalized real eigenbasis
+$U$ of the graph modes at physical energy through one, orthonormal
+for the weight $\bar h^2$. Put $r=|U|$, $A'=\bar h^2|J|$ and
+$n'=N_{K_J}(\tau)$. We have $n'/A'\le\pi/8<1$.
+Indeed the free symbol $4-2\cos\xi_1-2\cos\xi_2$ is at least
+$4|\xi|^2/\pi^2$ on $[-\pi,\pi]^2$. Extend the summed Fourier
+density by zero and apply the same disk moment bound with cap
+$|J|$ to a basis orthonormal in the unweighted lattice norm.
+This gives $t n'\ge(8/\pi)n'^2/|J|$.
+
+The eigenvector equations and the triangle inequality give
+$K_{\Z^2}r\le\bar h^2r$. On a retained site this follows by
+taking the norm of the vector of neighbor sums, whose components
+are $(4-\lambda_i)u_i$ with $0<\lambda_i\le\tau<4$. Off the mask
+the inequality is immediate. For adjacency $B$ of the full grid,
+$e^{-K_{\Z^2}}=e^{-4}\sum_{m\ge0}B^m/m!$ is positive and mass
+preserving. Hence $r\le e^{\bar h^2}e^{-K_{\Z^2}}r$ and
+$\sum_{J^c}e^{-K_{\Z^2}}r\le\bar h^2\sum r$.
+Its kernel is at least $e^{-4}/2$ between sites of graph distance
+at most two. Set $J'=\{r>a\}$. Any cell outside $J$ carrying a
+triangle incident to $J'$ has an anchor within two edges of a
+retained site. Consequently
+\[
+ A_{J',\bar h}\le A'+2e^4\bar h^2\sqrt{n'A'}/a\le(1+\eta)A'.
+\]
+For the last bound,
+$120\bar h^2/a\le(120\cdot32/64^2)(1-\eta)^{-2}\eta<\eta$.
+
+Project the embedded step space on the affine Ritz modes of $J'$
+through $T$, and let $V$ be an orthonormal basis of its kernel.
+For $k=\dim V$, apply $\Phi_a$ to the nodal vectors in $V$ before
+interpolating. The result is supported on $J'$ and has aggregate
+energy at most $k$. Its distance to the embedded step basis is
+at most $\bar h\sqrt k+a\sqrt{A'}$. The high Ritz projection
+then gives $k\le4a^2A'/\eta^2\le\eta A'/64$.
+By conformity $4\pi N_{\rm Ritz}(T)\le\Gamma T A_{J',\bar h}$,
+including the empty-retained-mask case. It follows that
+\begin{equation}\label{eq:reverse}
+ g(\tau)\le \Gamma T(1+\eta)+\eta\le\Gamma+9\eta.
+\end{equation}
+We used $T(1+\eta)=(1+\eta)/(1-\eta)^2\le1+4\eta$ for
+$0<\eta\le1/64$. This reverse argument retains a subset of the
+original graph vertices.
+
+\begin{corollary}
+The unrestricted ordinary lattice ratio satisfies
+$|g(t)-\Gamma|=O(t^{2/5})$ as $t\downarrow0$.
+\end{corollary}
+\begin{proof}
+The transfer estimates above only need the indicated intervals for
+$a,h$ in terms of $\eta$ and do not require dyadic values for those
+estimates. For any sufficiently small $t>0$ set
+$\eta=(64\sqrt t)^{4/5}$, choose $a=\eta^{3/2}/16$ and
+$h=(1-\eta)\sqrt t$, so that $\tau=t$ and $h$ is in the required
+interval. The reverse estimate applies. Apply the forward estimate
+without size or perimeter restriction to domains with energy-one
+ratio approaching $\Gamma$. It gives
+$g(t)\ge(\Gamma-\eta)/(T(1+\eta))\ge\Gamma-9\eta$.
+\end{proof}
+
+\section{The perimeter restriction and running time}
+\label{sec:perim}
+Use the same $D$ from \eqref{eq:near} for every shift and level.
+Combining the graph part of \eqref{eq:transfer} at $b=2a$ with
+\eqref{eq:reverse} gives
+\[
+ h^2|J_{\theta,2a}|\ge
+ A\frac{(\Gamma-5\eta)(1-\eta)^2}{\Gamma+9\eta}
+ \ge(1-16\eta)A .
+\]
+The last inequality follows by subtracting the middle ratio from
+one and using $\Gamma\ge1$. The normalized translation average
+of $h^2|J_{\theta,b}|$ is $|\{W>b\}|$. Together with \eqref{eq:area}
+at $b=a$ this gives $|\{a<W\le2a\}|\le17\eta A$.
+This small band uses near-optimality of the input, proved by
+localization in Section~\ref{sec:local}.
+
+Let $v=\min(a,(W-a)_+)$. Testing $-\Delta W\le W$ against
+$\min(W,2a)$ gives
+$\int|\nabla v|^2\le2a\int W\le2aA$.
+The test is justified by nonnegative smooth mollification of the
+compactly supported $H^1$ truncation. Coarea on one edge is the
+identity
+$\int_a^{2a}|\mathbf 1_{W(x)>b}-\mathbf 1_{W(y)>b}|\,db
+=|v(x)-v(y)|$.
+Sum over axial edges and average both the shift and a uniform $b$:
+\begin{align*}
+ \mathbb E P(J_{\theta,b})
+ &=\frac1{ah^2}\sum_{i=1}^2\int_{\R^2}|v(x+he_i)-v(x)|\,dx\\
+ &\le\frac1{ah}\sum_{i=1}^2\int|\partial_i v|
+ \le\frac{\sqrt{68}\,A\sqrt\eta}{h\sqrt a}
+ <\frac{9A\sqrt\eta}{h\sqrt a}.
+\end{align*}
+The first inequality uses the $L^1$ translation bound; the second
+uses Cauchy--Schwarz on the small band, since the weak gradient
+vanishes almost everywhere at the clipping levels. Hence one
+shift and one level have $P(J)\le P_0$. Every marked cell meets
+the containing square of side $\ell$, so after translating lattice
+indices its anchors fit in an $M\times M$ box. The area and rank
+bounds hold for that same shift and level. In particular both its
+scores are at least $(\Gamma-5\eta)/(T(1+\eta))\ge\Gamma-13\eta$.
+This and conformity and \eqref{eq:reverse} prove the enclosures
+in Theorem~\ref{thm:main}.
+
+There are $2M(M+1)$ axial edges touching the box, including those
+to exterior zero sites. Enumerate subsets of at most $P_0$ of
+these edges. The edge boundary determines the vertex status
+uniquely, since toggling across an edge in the boundary and starting
+with zero outside recovers all statuses. Test consistency and
+discard invalid subsets. A bound for the number of subsets is
+$(2M(M+1)+1)^{P_0+1}$. At the chosen scales,
+\[
+ M=O(\eta^{-9/4}\log(1/\eta)),\qquad
+ P_0=O(\eta^{-7/2}\log^2(1/\eta)).
+\]
+The triangle count is exact and $\tau$ is rational. Counts
+including equality can be computed in polynomial bit complexity
+in box size and input bit length, for example by clearing
+denominators, computing the characteristic polynomial over the
+integers, and isolating its real roots with their multiplicities.
+These costs are absorbed by the stated exponential bound.
+The $R$ score is $4\pi$ times a rational number for every mask.
+Take a rational enclosure of $R_*$ of width at most $\eta$.
+If its lower endpoint exceeds one, the maximizing mask gives a
+strict continuum violation by conforming min--max even with an
+inclusive Ritz count. Otherwise $\Gamma\le1+14\eta\le
+(1-\varepsilon)^{-1}$. The $G$ score needs a reverse-transfer
+allowance before inferring a continuum violation; for example
+with $\eta\le\varepsilon/32$, a lower endpoint above $1+9\eta$
+certifies $\Gamma>1$, and otherwise an enclosure of width $\eta$
+gives $\Gamma\le1+23\eta$. A graph witness can be recovered by the
+reverse transfer to a retained subset, or by a separate conforming
+search.
+
+\begin{corollary}[Prescribed conforming box]\label{cor:box}
+Let $\mathcal C_m$ be the supremum of
+$4\pi\Nle(K_J-sM_J)/(s A_J)$ over $s>0$ and nonempty masks in an
+$m$-by-$m$ box. As $m\to\infty$,
+\[
+  0\le\Gamma-\mathcal C_m
+     =O\!\left(\left(\frac{\log m}{m}\right)^{4/9}\right).
+\]
+\end{corollary}
+\begin{proof}
+Conformity gives $\mathcal C_m\le\Gamma$. When $M(q)\le m$, each
+mask in Theorem~\ref{thm:main} is admissible at $s=\tau$, so
+$\Gamma-\mathcal C_m\le13\eta$. For large $m$ choose a dyadic
+$\eta$ in $[x,2x)$ with $x=K(\log m/m)^{4/9}$. Since
+$M(q)\le C\eta^{-9/4}\log(1/\eta)$, a sufficiently large fixed
+$K$ ensures $M(q)\le m$. Optimizing in $s$ gives the same
+$\mathcal C_m$ as maximizing $4\pi j/(A_J\rho_j(J))$, where
+$\rho_j(J)$ is the $j$th unit-mesh Ritz eigenvalue with multiplicity.
+\end{proof}
+
+\section{Evidence, comparison, and limits}
+The earlier padded-square and exact-support tests imply an
+$O(m^{-1/8})$ box modulus. The previous $O(t^{1/4})$ graph transfer
+with paid-layer localization uses side $O(\varepsilon^{-3}\log(1/\varepsilon))$.
+At $\varepsilon=1/100$ the present $R$
+test gives $q=11$, $h=2^{-20}$, $\ell=983040$ and
+$M=983040\cdot 2^{20}+2>10^{12}$, with
+$P_0=291833255853608140800$. For unrestricted masks at these scales a
+small-perimeter bound alone cannot eliminate the combinatorial
+logarithm: a filled box with $p$ mutually separated interior
+single-site deletions has perimeter $4M+4p$, and $p$ such sites
+can be chosen from $\Theta(M^2)$ sites on a spacing-three grid.
+Their number is $\binom{\Theta(M^2)}p$. This concerns the raw
+perimeter family; it makes no claim about which masks score well.
+At the displayed one-percent parameters this family already contains
+at least $2^{10^{18}}$ masks: choose one deletion from each of
+$10^{18}$ disjoint pairs of interior sites in a spacing-three grid.
+The $4M+4\cdot10^{18}$ perimeter fits the cap. The
+\href{../finite-tests/2026-10-20-polya-099-reduction.tex}{October one-percent record}
+gives a smaller reported geometric bound for its different hexagonal
+family. Its torsion-threshold construction had already used a
+boundary encoding and obtained an asymptotic logarithmic size of
+order $O(\varepsilon^{-9/2}\log(1/\varepsilon))$. The present result
+improves that exponent asymptotically with different constants.
+
+The accompanying \href{2026-11-24-perimeter-bounded-polya-test/count_perimeter.py}
+{exact perimeter counter} counts masks at the illustrative scales below.
+With $M$-bit row states, it propagates the
+generating polynomial by multiplying by the horizontal boundary
+weight of the next row and by $x^{d_H}$ for the vertical boundary
+between consecutive rows. The Hamming-distance transform factors
+into one two-by-two polynomial matrix per bit. Exterior rows and
+columns are fixed to zero. An independent direct enumeration
+matched all perimeter coefficients at sides one through four.
+Here are counts of nonempty masks at illustrative caps:
+\[
+\begin{array}{r|r|r}
+ M&P&\#\{J\ne\varnothing:P(J)\le P\}\\\hline
+ 4&12&1909\\
+ 6&18&1055679\\
+ 8&24&977003291\\
+ 10&30&1243758739770\\
+ 12&36&2048036237057008\\
+ 12&48&38207973895395676699
+\end{array}
+\]
+The companion
+\href{2026-11-24-fixed-threshold-mask-pruning.tex}{fixed-threshold search}
+implements exact branch pruning with this same axial perimeter
+cap for the ordinary graph score $G$. Its capped benchmarks compare
+with exhaustive enumeration on the $4$-by-$4$ box.
+
+\paragraph{Literature check.}
+The closest project inputs checked were
+\href{2026-11-17-finite-polya-test.tex}{the 17 November finite test},
+\href{../all-domains/2026-11-19-wired-forest-count.tex}{the wired-forest transfer},
+\href{../all-domains/2026-11-20-localization-of-counting-excess.tex}
+{the paid-layer localization}, and
+\href{2026-11-24-finite-masks-and-lattice-edge.tex}{the finite-mask return}.
+The original literature comparison included Bogosel--Bucur's
+\href{https://www.numdam.org/articles/10.5802/jep.250/}
+{first-eigenvalue computation for polygons of prescribed side count}
+and Filonov--Levitin--Polterovich--Sher's
+\href{https://arxiv.org/abs/2505.21737}{separated annular counting problem}.
+The transfer here uses the unrestricted Dirichlet form.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.]
+Test $(1-\varepsilon)$ P\'olya at one rational threshold on a finite mask family.
+\item[Status.]
+Finite-test and transfer estimates proved. The one-percent inequality remains open.
+\item[Hypotheses, conventions, and domain or data regime.]
+Arbitrary bounded open planar sets, inclusive counts, axial perimeter,
+consistent mass and full triangle area.
+\item[Inputs read and canonical dependencies.]
+Earlier finite tests, wired-forest transfer and paid-layer localization, linked above.
+\item[Established result or first unresolved implication.]
+Theorem~\ref{thm:main} gives the explicit family, Corollary~\ref{cor:box}
+its consequence for a prescribed box. A one-percent bound for its spectral
+maximum remains open.
+\item[Attempts ruled out, with the precise obstruction.]
+The graph score needs transfer slack. Separated defects give combinatorially
+many low-perimeter masks. The perimeter bound selects a near-maximizing mask.
+\item[Files created or changed.]
+This run, its exact perimeter counter, and research navigation.
+\item[Numerical evidence and unavailable material.]
+Exact geometric counts for $M\le12$. The counter performs no spectral optimization.
+\item[Checks actually completed and their limits.]
+The original independent audit found no gap in Theorem~\ref{thm:main}
+or the two-sided ordinary transfer, including endpoints and bit complexity.
+The dyadic inversion in Corollary~\ref{cor:box} received a separate
+independent check. The perimeter counter agrees with exhaustive enumeration for $M\le4$.
+\item[Next decisive calculation or lemma.]
+Bound the spectral score for many separated hole placements in one family certificate.
+\end{description}
+\end{document}

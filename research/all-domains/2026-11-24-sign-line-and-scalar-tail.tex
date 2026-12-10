@@ -1,0 +1,1338 @@
+% Created: 2026-11-24
+% Edited: 2026-11-24
+% Continuation of 2026-11-24-gamma-ladder-handoff(2).tex.
+% Companion computational witness: signline_certificate.py.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\Be}{\mathfrak B}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Planar Dirichlet P\'olya: global scalar structure, spectral flow, and a real sign-line countermodel}
+\author{}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record three successive attempts to pass from the geometric
+commutator proof of the sharp gamma bound through shape six to the
+full planar Dirichlet P\'olya conjecture. The principal new results
+are a computer-assisted strict counting excess on a flat real sign
+line, an operator-valued area identity with a finite-rank topological
+defect, a rank-one commutator characterization of a global scalar
+Cauchy right inverse, and a Bergman observability theorem giving a
+positive unitary spectral flow for arbitrary topology. We also record
+exact spectral gluing identities and obstructions to several proposed
+proof mechanisms. The scalar P\'olya conjecture remains unresolved.
+The computational witness is supplied separately in the reproducible
+script \texttt{signline\_certificate.py}.
+\end{abstract}
+\section*{Intake record}
+\begingroup\raggedright
+This run incorporates the complete mathematical text of the submitted
+\texttt{polya-geometric-continuation.tex}. The preceding abstract and
+the numbered sections through ``Conclusions and outstanding implications'' are the submitter's account. Statements about checks in
+those sections describe the submitter's work. The intake assessment
+below the bibliography distinguishes the present checks. The source
+cites \texttt{2026-11-24-gamma-ladder-handoff(2).tex}; its title,
+area trace, sign-line question and shape-six formula match the route's
+\texttt{2026-11-24-gamma-ladder-handoff.tex}. That export has no
+separate identifier. No assertion about the bytes of the file with
+the duplicate-download suffix is needed for this match.\par\endgroup
+
+\noindent SHA-256 of the original TeX, then of its companion
+\texttt{signline\_certificate.py}:
+\begin{verbatim}
+3a6c7ef4ab524178cd8b84dcf8181155d7fef240f502ee2002c7d7f6415fbc52
+ae48ae117463cb450971fa2aa05873da699bdd42169584c409e04df7f3645024
+\end{verbatim}
+The data directory bearing this run's basename contains the original
+Python certificate with its three embedded trial vectors.
+
+\tableofcontents
+
+\section{Setting and the precise outstanding problem}
+
+Let $U\subset\R^2\simeq\C$ be a smoothly bounded connected domain,
+$A=|U|$, and $H=-\Delta_U^{\mathrm D}$, with real orthonormal
+eigenfunctions $u_j$ and eigenvalues $\lambda_j$. Put
+\[
+ N(E)=\#\{j:\lambda_j\le E\},\qquad W(E)=\frac{AE}{4\pi}-N(E).
+\]
+The aim is $W(E)\ge0$ for every $E>0$, equivalently
+$A\lambda_k\ge4\pi k$ for every $k$. Proving this for smooth connected
+domains suffices by additivity and smooth inner exhaustion. In the
+latter step one uses the convergence of the Dirichlet eigenvalues
+from above and convergence of areas, rather than convergence of an
+inclusive count at a jump.
+
+We take the previous gamma-ladder handoff \cite{handoff} and its
+supplied area trace and shape-six theorem as inputs. In particular,
+\[
+ \sum_j e^{-t\lambda_j}\sum_{\ell=0}^4
+ \frac{(t\lambda_j)^\ell}{\ell!}<\frac{5A}{4\pi t},\qquad t>0.
+\]
+The full conjecture is equivalent to complete monotonicity of
+\[
+ \frac{A/(4\pi t)-\Tr e^{-tH}}{t}
+ =\int_0^\infty e^{-tE}W(E)\,dE.
+\]
+Equivalently, if $X_s$ is a rate-one gamma random variable of shape
+$s$, it suffices to prove a uniform bound tending to one, along
+unbounded shapes, on
+\[
+ G_s=\sup_{U,\eta>0}\mathbb E\frac{4\pi N(\eta X_s)}{A\eta X_s}.
+\]
+We do not reproduce the previous gamma certificate or the earlier
+numerical counterexamples here.
+
+Write $\D=2\partial_{\bar z}$, $\mathcal R=\D H^1_0(U)$ and let $P$
+be the orthogonal projection onto the antiholomorphic Bergman space
+$\B=\ker\partial_z=\mathcal R^\perp$. The Dirichlet isometry $\D$
+identifies $H^1_0(U)$ with $\mathcal R$. The coordinate self-commutator,
+for $T=M_z|_{\mathcal R}$, satisfies
+\begin{equation}\label{area}
+ Q=[T^*,T]\ge0,\qquad \Tr Q=\frac A\pi,
+ \qquad 4\Tr(H^{-1/2}PH^{-1/2})=\frac A\pi.
+\end{equation}
+These are the area trace and Bergman factorization from \cite{speciel,handoff}.
+In the Dirichlet-orthonormal basis $u_j/\sqrt{\lambda_j}$,
+put $a_j=4\|Pu_j\|^2/\lambda_j$ and
+$d_{j\ell}=(\lambda_\ell-\lambda_j)|\ip{zu_j}{u_\ell}|^2$.
+Then
+\begin{equation}\label{osc}
+ a_j=\sum_\ell(\lambda_j^{-1}+\lambda_\ell^{-1})d_{j\ell},\quad
+ \sum_\ell d_{j\ell}=2,\quad
+ \sum_\ell(\lambda_j+\lambda_\ell)d_{j\ell}=8\lambda_j.
+\end{equation}
+Here $d_{j\ell}=-d_{\ell j}\ge0$ for $j<\ell$.
+At a complete spectral cutoff $E=\lambda_k<\lambda_{k+1}$, define
+\[
+ S_k=\sum_{j\le k}\lambda_j,\qquad r=\frac{S_k}{kE},\qquad
+ \tau=\frac{AE}{4\pi k},\qquad
+ \mathcal R_k=4\sum_{j>k}\frac{\|Pu_j\|^2}{\lambda_j}.
+\]
+The supplied crossing-weight estimate is
+\begin{equation}\label{cut}
+ r>\tfrac14,\qquad \tau\ge\frac{2r}{4r-1}+\frac{E\mathcal R_k}{4k}.
+\end{equation}
+Thus $r\le1/2$ already satisfies P\'olya. The intermediate question is
+\begin{equation}\label{tail}
+ \mathcal R_k\stackrel{?}{\ge}\frac{2S_k-kE}{E^2}\qquad(r>1/2).
+\end{equation}
+By \eqref{cut}, this would give
+$\tau\ge 7/8+(4r-3)^2/[8(4r-1)]$, hence $7\pi/2$ in place of $4\pi$.
+Even this is not the full conjecture. The stronger tail proposal
+in \cite{handoff} has a supplied scalar counterexample. The
+following sections seek new geometric information, rather than
+additional finite gamma rungs.
+
+\section{A further obstruction to two-moment certificates}
+
+Normalize $E=1$ by scaling. The two row identities \eqref{osc} lead
+to certificates consisting of multipliers satisfying
+\begin{equation}\label{pair}
+ (a^{-1}+b^{-1})(f(a)-f(b))\ge
+ g(a)-g(b)+(a+b)(h(a)-h(b)),\qquad 0<a<b.
+\end{equation}
+The following shows that even the linear tail estimate \eqref{tail}
+is inaccessible to a natural class of such certificates.
+
+\begin{proposition}
+There are no exponentially decaying real piecewise $C^1$ functions
+$f,g,h$ (with locally finitely many breaks and finite one-sided
+limits) satisfying \eqref{pair} together with
+\[
+ f(x)\le\mathbf1_{(1,\infty)}(x),\qquad
+ g(x)+4xh(x)\ge (x-\tfrac12)\mathbf1_{(0,1]}(x).
+\]
+\end{proposition}
+\begin{proof}
+Set $\psi=g+4xh$ and
+\[
+ f_0(x)=\frac12\left(x\psi(x)+\int_x^\infty\psi(y)\,dy\right).
+\]
+Divide \eqref{pair} by $b$ and let $b\to\infty$ to get $h(a)\le0$.
+Taking $b\downarrow a$ at differentiability points gives
+$2f'(a)/a\le g'(a)+2ah'(a)$. Thus
+\[
+ (f+x^2h-f_0)'\le0.
+\]
+The same monotonicity across each break follows by taking one-sided
+limits in \eqref{pair}. The expression tends to zero at infinity,
+so $f+x^2h\ge f_0$ at continuity points and hence $f\ge f_0$.
+For $0<x<1$,
+\[
+ f_0(x)\ge\frac12\left[x(x-\tfrac12)+\int_x^1(y-\tfrac12)\,dy\right]
+ =\frac{x^2}{4}>0,
+\]
+contrary to $f\le0$ there.
+\end{proof}
+
+Indeed, such a certificate would imply $\mathcal R_k\ge\sum_j
+f(\lambda_j)a_j\ge2\sum_j\psi(\lambda_j)\ge2S_k-k$,
+by summing \eqref{pair} against the crossing weights. This is an
+obstruction to the certificate, not a refutation of \eqref{tail}.
+
+\section{Global Beurling and Fourier identities}
+
+Let $\Be$ be the unitary global Beurling transform, with convention
+$\Be\D v=2\partial_zv$. Define
+\[
+ F:L^2(U)\to L^2(U^c),\qquad Ff=(\Be(\mathbf1_U f))|_{U^c}.
+\]
+If $U$ has $m$ holes, write $h_i$ for the harmonic measure of the
+$i$-th inner boundary component, equal to one there and zero on all
+other components.
+
+\begin{proposition}\label{beurling}
+There is an orthogonal decomposition
+\[
+ \B=\overline{\ran F^*}\oplus
+ \operatorname{span}\{\D h_1,\ldots,\D h_m\}.
+\]
+Denoting the two projections by $P_0$ and $P_{\rm top}$, respectively,
+\[
+ P=P_0+P_{\rm top},\qquad P\ge F^*F+P_{\rm top},\qquad
+ \rank P_{\rm top}=m.
+\]
+\end{proposition}
+\begin{proof}
+If $v\in H^1_0(U)$, its zero extension has both complex derivatives
+supported in $\overline U$, so $F\D v=0$. More generally, if $f\in
+\ker F$, solve $\D v=\mathbf1_U f$ globally in the homogeneous
+Sobolev space by Fourier multipliers. Then $2\partial_zv=\Be
+(\mathbf1_U f)$. Both derivatives vanish off $\overline U$. Thus $v$
+is constant on every complementary component; subtract its exterior
+constant to obtain a compactly supported $H^1$ potential. In $U$,
+$v=v_0+\sum_i c_i h_i$ with $v_0\in H^1_0(U)$. Conversely, every such
+potential extends by constants across the complementary components,
+and its two derivatives vanish there. Consequently,
+\[
+ \ker F=\mathcal R\oplus\operatorname{span}\{\D h_1,\ldots,\D h_m\}.
+\]
+Orthogonality follows from the global Dirichlet inner-product
+identity and harmonicity of $h_i$. The gradients are independent by
+their boundary values. Taking orthogonal complements, then using
+$\|F\|\le1$, proves the assertions.
+\end{proof}
+
+Consequently,
+\begin{equation}\label{beutail}
+ \mathcal R_k\ge4\sum_{j>k}\frac{\|Fu_j\|^2}{\lambda_j}
+ +4\sum_{j>k}\frac{\|P_{\rm top}u_j\|^2}{\lambda_j}.
+\end{equation}
+The first sum is exactly
+\[
+ \frac4{\pi^2}\int_{U^c}\sum_{j>k}\frac1{\lambda_j}
+ \left|\int_U\frac{u_j(z)}{(\zeta-z)^2}\,dA(z)\right|^2dA(\zeta).
+\]
+There is an exact regularized version, since
+\[
+ P_0=\operatorname*{s-lim}_{\varepsilon\downarrow0}
+ F^*F(F^*F+\varepsilon I)^{-1}.
+\]
+The finite-dimensional term is essential: on an annulus,
+$\D\log|z|=1/\bar z$ lies in $\B\cap\ker F$. No estimate of the
+right-hand side of \eqref{beutail} sufficient for \eqref{tail} has
+been obtained.
+
+\subsection{A free Fourier cutoff identity}
+
+Let $K_E$ be the compression to $L^2(U)$ of the free spectral
+projection $\mathbf1_{[0,E]}(-\Delta_{\R^2})$. Its trace is $AE/(4\pi)$.
+All Fourier transforms below are unitary transforms of zero
+extensions. Since $\D u_j/\sqrt{\lambda_j}$ is an orthonormal basis of
+$\mathcal R$, computing the trace in the two orthogonal decompositions
+gives
+\begin{equation}\label{fourier}
+ \Tr(PK_E)=\sum_j\int_{|\xi|^2\le E}
+ \left(1-\frac{|\xi|^2}{\lambda_j}\right)|\widehat u_j(\xi)|^2\,d\xi.
+\end{equation}
+At a complete cutoff, the energy identity rewrites this as
+\begin{align*}
+ \Tr(PK_E)={}&\sum_{j\le k}\int_{|\xi|^2>E}
+ \left(\frac{|\xi|^2}{\lambda_j}-1\right)|\widehat u_j|^2\,d\xi\\
+ &+\sum_{j>k}\int_{|\xi|^2\le E}
+ \left(1-\frac{|\xi|^2}{\lambda_j}\right)|\widehat u_j|^2\,d\xi.
+\end{align*}
+Both terms are nonnegative. On the other hand, P\'olya at the cutoff
+is exactly
+\begin{equation}\label{fourtarget}
+ \sum_{j>k}\int_{|\xi|^2\le E}|\widehat u_j|^2\,d\xi
+ \ge\sum_{j\le k}\int_{|\xi|^2>E}|\widehat u_j|^2\,d\xi.
+\end{equation}
+The new identity controls a weighted sum of leakages, whereas
+\eqref{fourtarget} requires the sign of their unweighted difference.
+
+\section{The global Cauchy transform and trivial holonomy}
+
+Define the interior Cauchy transform
+\[
+ \Cc f(z)=\frac1\pi\int_U\frac{f(w)}{z-w}\,dA(w).
+\]
+It is a compact operator on $L^2(U)$, by truncation near the diagonal
+and the Schur test, and $\partial_{\bar z}\Cc f=f$. If $f=\D v$,
+$v\in H^1_0(U)$, the global zero-extension identity gives $\Cc f=2v$.
+Thus the distinguished module map $J_0=2\D^{-1}$ of \cite{handoff}
+extends to $\Cc$ on the entire coordinate space, and
+\begin{equation}\label{cauchyres}
+ 4H^{-1}=\Cc(I-P)\Cc^*.
+\end{equation}
+In particular, the full conjecture is exactly
+\begin{equation}\label{cauchytarget}
+ k\,s_k(\Cc|_{\mathcal R})^2\le A/\pi.
+\end{equation}
+
+\subsection{Three additional identities}
+
+The transpose below is with respect to the scalar complex bilinear
+pairing. Directly from the kernel,
+\begin{equation}\label{rankone}
+ \Cc^{\mathsf t}=-\Cc,\qquad [M_z,\Cc]=\frac1\pi|1\rangle\langle1|,
+ \qquad \Tr[M_z,\Cc]=\frac A\pi.
+\end{equation}
+Let $c=\Cc1$. Partial fractions in the kernel of $\Cc^2$ give
+\begin{equation}\label{nonlin}
+ [M_c,\Cc]=\Cc^2.
+\end{equation}
+Indeed the kernel of the latter is $(c(z)-c(w))/(\pi(z-w))$.
+Inductively, $\operatorname{ad}_{M_c}^{n}(\Cc)=n!\Cc^{n+1}$.
+Since $c$ is bounded, $\|\Cc^{n+1}\|\le
+(2\|c\|_\infty)^n\|\Cc\|/n!$, so $\Cc$ is quasinilpotent. In particular,
+\begin{equation}\label{mobius}
+ e^{tM_c}\Cc e^{-tM_c}=\Cc(I-t\Cc)^{-1},\qquad t\in\C.
+\end{equation}
+These identities do not require simple connectivity.
+
+\begin{proposition}\label{triv}
+Let $L$ be a flat real line bundle over a connected bounded planar
+domain. If on its complexification there is a compact operator $C_L$
+satisfying
+\[
+ \partial_{\bar z}^{\nabla}C_L=I,\qquad C_L^{\mathsf t}=-C_L,
+ \qquad \rank[M_z,C_L]=1,
+\]
+then $L$ has trivial holonomy.
+\end{proposition}
+\begin{proof}
+The rank-one commutator $K=[M_z,C_L]$ is symmetric for the bilinear
+pairing, hence has the form $Kf=s\int_U sf\,dA$ for a nonzero complex
+section $s$ (absorbing a scalar into $s$). Since
+$\partial_{\bar z}^{\nabla}K=0$, the section $s$ is holomorphic.
+In a relatively compact parallel trivialization, localize both
+variables of $C_L$ to that open set. The compact operator with kernel
+$s(z)s(w)/(z-w)$ has the same coordinate commutator. Their difference
+commutes with the normal multiplication operator $M_z$. By Fuglede's
+theorem and multiplicity one it is multiplication by a function;
+compactness forces it to vanish. Applying $\partial_{\bar z}^{\nabla}$
+to the kernel identity on the trivialization gives $\pi s(z)^2=1$.
+Thus $s$ is a nonvanishing parallel section, proving the assertion.
+\end{proof}
+
+The same local rank argument excludes a rank-one coordinate
+commutator for a compact right inverse on a flat bundle of rank
+larger than one: even without transpose symmetry, the localized
+rank-one kernel has delta coefficient of rank at most one, not the
+fiber identity. Here local compact operators commuting with $M_z$
+are matrix-valued multiplication operators and again vanish.
+
+\subsection{The uncompressed singular-value estimate is false}
+
+It is tempting to prove $ks_k(\Cc)^2\le A/\pi$ and use \eqref{cauchyres}.
+This fails on the unit disk. Let $J$ be scalar conjugation. By
+$\Cc^{\mathsf t}=-\Cc$, the antilinear map $\Cc J$ satisfies
+$(\Cc J)^2=-\Cc\Cc^*$. Every positive eigenspace of $\Cc\Cc^*$ thus
+has even dimension. In particular $s_2(\Cc)=s_1(\Cc)$. The trial
+function $1-|z|^2$ gives $\lambda_1\le6$; \eqref{cauchyres} gives
+$s_1(\Cc)^2\ge4/\lambda_1$. Hence
+\[
+ 2s_2(\Cc)^2\ge8/6>1=A/\pi.
+\]
+The projection constraint in \eqref{cauchytarget} is essential.
+
+\section{An operator-valued area identity}\label{oparea}
+
+Retain $\B_0=\ran P_0$ from Proposition \ref{beurling}. For each real
+eigenfunction $u_j$, define the self-adjoint Toeplitz operator
+$T_j:\B\to\B$ by $T_jf=P(u_jf)$.
+
+\begin{theorem}\label{resolution}
+On $\B_0$ there is the strong operator identity
+\begin{equation}\label{resolve}
+ \sum_{j\ge1}\frac1{\lambda_j}P_0T_j^2P_0=\frac1{4\pi}I_{\B_0}.
+\end{equation}
+For a simply connected domain the same holds on all of $\B$ without
+the compressions.
+\end{theorem}
+\begin{proof}
+Let $g$ be rational with poles outside $\overline U$. For sufficiently
+small real $\varepsilon$, $\phi=z+\varepsilon g$ is injective and
+conformal on $U$: the divided difference of $g$ is uniformly bounded
+on $U\times U$. Conformal invariance of the Dirichlet inner product
+and the area trace on $\phi(U)$ give
+\[
+ \Tr[M_\phi^*,M_\phi]=\frac1\pi\int_U|1+\varepsilon g'|^2\,dA,
+\]
+where the multipliers and adjoints are on the Dirichlet space.
+In the $\D$ representation, the same Bergman factorization as in
+\eqref{area}, using $P(\bar\phi\D u)=-2P(\overline{\phi'}u)$, gives
+\[
+ \Tr[M_\phi^*,M_\phi]=4\sum_j\lambda_j^{-1}
+ \|P(\overline{\phi'}u_j)\|^2.
+\]
+Comparing quadratic coefficients (or averaging the identities at
+$\varepsilon$ and $-\varepsilon$) yields
+\begin{equation}\label{gprime}
+ \sum_j\lambda_j^{-1}\|P(\overline{g'}u_j)\|^2
+ =\frac1{4\pi}\int_U|g'|^2\,dA.
+\end{equation}
+The conjugates of rational derivatives span a dense subspace of
+$\B_0$: orthogonality to $(\bar z-\bar a)^{-2}$ for all $a$ outside
+$\overline U$ is precisely vanishing of the exterior Beurling
+transform. Proposition \ref{beurling} identifies its kernel on $\B$
+with the topological space. Conversely, each rational derivative is
+orthogonal to that space, by integration by parts against harmonic
+measures extended by constants (or by exactness of its holomorphic
+primitive on every boundary component).
+Equation \eqref{gprime} makes $f\mapsto(\lambda_j^{-1/2}T_jf)_j$ an
+isometry up to the factor $(4\pi)^{-1/2}$ on this dense subspace.
+Extension, polarization, and monotonicity of the positive partial
+sums give \eqref{resolve}.
+\end{proof}
+
+\subsection{Finite-rank defect and its possible size}
+
+On $\B$ define $\mathcal T=\sum_j\lambda_j^{-1}T_j^2$. This is bounded
+for a fixed smooth domain. Indeed, on each smooth topological mode
+$f$, the sum of $\lambda_j^{-1}\|P(fu_j)\|^2$ is the squared
+Hilbert--Schmidt norm of $PM_fH^{-1/2}$, finite since smooth
+multiplication is bounded on $H^1_0(U)$ and $PH^{-1/2}$ is
+Hilbert--Schmidt by \eqref{area}. Together with \eqref{resolve} and
+finite dimensionality of the topological space this gives boundedness.
+The compression of $\mathcal T-(4\pi)^{-1}I$ to $\B_0$ is zero, hence
+\begin{equation}\label{finite}
+ \rank(\mathcal T-(4\pi)^{-1}I_{\B})\le2m.
+\end{equation}
+This defect has no uniform norm bound depending only on $m$. On the
+annulus $e^{-L}<|z|<1$ take the normalized topological mode
+$f=(\sqrt{2\pi L}\,\bar z)^{-1}$. Then
+\[
+ \ip{\mathcal Tf}{f}\ge\sum_j\frac{|\ip{u_j}{|f|^2}|^2}{\lambda_j}
+ =\ip{H^{-1}|f|^2}{|f|^2}.
+\]
+In the coordinate $t=-\log|z|$, the solution of $-\Delta v=|f|^2$
+with zero boundary values is $v=t(L-t)/(4\pi L)$. Integrating gives
+\begin{equation}\label{defect}
+ \ip{\mathcal Tf}{f}\ge\frac L{24\pi}\longrightarrow\infty.
+\end{equation}
+
+\subsection{A matrix-coefficient tail bound}
+
+At a complete cutoff define
+\[
+ S_E=\sum_{j\le k}\lambda_j^{-1}P_0T_j^2P_0,\quad
+ B_E=\frac1{4\pi}I_{\B_0}-S_E,\quad f_0=A^{-1/2}.
+\]
+The constant function is in $\B_0$, and \eqref{resolve} gives
+$0\le B_E\le(4\pi)^{-1}I$ and
+$\ip{B_Ef_0}{f_0}=\mathcal R_k/(4A)$. From
+$B_E^2\le(4\pi)^{-1}B_E$,
+\begin{equation}\label{offdiag}
+ \mathcal R_k\ge16\pi A\|\operatorname{proj}_{f_0^\perp}S_Ef_0\|^2.
+\end{equation}
+In particular, for $0\ne g\in\B_0$, $g\perp f_0$,
+\[
+ \mathcal R_k\ge\frac{16\pi A}{\|g\|^2}
+ \left|\sum_{j\le k}\frac{\ip{P(u_jf_0)}{P(u_jg)}}{\lambda_j}\right|^2.
+\]
+This uses correlations between different antiholomorphic directions.
+But on the disk rotational invariance forces $S_E f_0$ to be constant
+at complete cutoffs. Thus this particular off-diagonal bound can
+vanish; the diagonal data or additional Toeplitz relations are needed.
+
+\section{Spectral gluing and the obstruction to domain opening}
+
+Let $\Omega$ be the filled simply connected hull of $U$ and let
+$K_i$ denote the interiors of the holes. The cut Dirichlet operator
+and cut Bergman projection on $L^2(\Omega)$ are
+\[
+ H_{\rm cut}=H_U\oplus\bigoplus_i H_{K_i},\qquad
+ P_{\rm cut}=P_U\oplus\bigoplus_i P_{K_i}.
+\]
+Here $P_V$ denotes the antiholomorphic Bergman projection on $V$,
+not the indicator of $V$. Restriction of antiholomorphic functions
+gives $P_\Omega\le P_{\rm cut}$. Put $Q_\Gamma=P_{\rm cut}-P_\Omega$,
+an orthogonal projection.
+
+\begin{proposition}[Resolvent and trace gluing]\label{gluing}
+Writing $\Cc_\Omega$ for the Cauchy transform on the filled domain,
+\begin{align}
+ 4(H_\Omega^{-1}-H_{\rm cut}^{-1})
+ &=\Cc_\Omega Q_\Gamma\Cc_\Omega^*,\label{glueres}\\
+ \Tr[(H_\Omega^{-1}-H_{\rm cut}^{-1})P_\Omega]
+ &=\Tr(H_{\rm cut}^{-1}Q_\Gamma).\label{gluetrace}
+\end{align}
+\end{proposition}
+\begin{proof}
+A global Cauchy transform of a Dirichlet derivative supported in a
+piece equals twice the Dirichlet potential extended by zero. Thus
+\eqref{cauchyres} for the filled and cut domains uses the same
+$\Cc_\Omega$ and the respective complementary projections.
+Subtract to get \eqref{glueres}. Applying \eqref{area} on the filled
+domain and summing it over the pieces gives \eqref{gluetrace}.
+All traces in this identity are finite, by positivity and the area
+trace for the corresponding domain or pieces.
+\end{proof}
+
+\begin{proposition}[Interface index]\label{index}
+Let $E>0$ lie outside both Dirichlet spectra of $H_\Omega$ and
+$H_{\rm cut}$. On $\ran Q_\Gamma$ define
+\[
+ M_E=I+\tfrac14 Q_\Gamma\Cc_\Omega^*
+ (H_{\rm cut}^{-1}-E^{-1})^{-1}\Cc_\Omega Q_\Gamma.
+\]
+Then
+\begin{equation}\label{gluecount}
+ N_\Omega(E)-N_U(E)-\sum_iN_{K_i}(E)=n_-(M_E),
+\end{equation}
+where $n_-$ is the negative index, counted with multiplicity.
+Equivalently, for the deficit $W_V(E)=|V|E/(4\pi)-N_V(E)$,
+\begin{equation}\label{gluedef}
+ W_U(E)=W_\Omega(E)-\sum_i W_{K_i}(E)+n_-(M_E).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $B=H_{\rm cut}^{-1}-E^{-1}I$ and
+$D=\tfrac12\Cc_\Omega|_{\ran Q_\Gamma}$. The bounded block operator
+\[
+ \begin{pmatrix}B&D\\D^*&-I\end{pmatrix}
+\]
+is congruent both to $\operatorname{diag}(B+DD^*,-I)$ and to
+$\operatorname{diag}(B,-I-D^*B^{-1}D)$. Its positive index is finite.
+Equality of these two expressions for that index, and
+\eqref{glueres}, proves \eqref{gluecount}; area additivity then gives
+\eqref{gluedef}.
+\end{proof}
+
+Let $\Gamma$ denote the union of inner boundaries. The same index
+is the negative index of the boundary quadratic form
+\[
+ \Lambda_U^\Gamma(E)+\bigoplus_i\Lambda_{K_i}(E),
+\]
+with outward normal convention on each piece and zero data on the
+outer boundary. Indeed, at nonresonant energies the quadratic form
+of $-\Delta-E$ on $H^1_0(\Omega)$ decomposes as the form on the
+piecewise Dirichlet subspaces plus its form-orthogonal complement
+of piecewise $E$-harmonic functions. The latter form is the stated
+Dirichlet-to-Neumann form on interface traces.
+
+Thus the exact outstanding interface estimate is
+\begin{equation}\label{indextarget}
+ n_-(M_E)\stackrel{?}{\ge}\sum_iW_{K_i}(E)-W_\Omega(E).
+\end{equation}
+It is equivalent to the desired estimate at nonresonant energies;
+right limits then handle inclusive spectral cutoffs. The exact
+trace balance \eqref{gluetrace} does not establish this hard index
+bound.
+
+\subsection{Herglotz waves miss genuine hole resonances}
+
+The prior discussion considered the simply connected holonomy
+approach attributed to Tang and Wang \cite{tangwang}. We use no
+unverified claim from that preprint as a premise of the results here.
+The obstruction to transferring an argument relying on entire
+Helmholtz waves is concrete. For the circular annulus $r<|z|<R$,
+the $n$-th angular component of an entire Helmholtz wave of energy
+$E=\kappa^2$ is a multiple of $J_n(\kappa\rho)e^{in\theta}$.
+Its two boundary coefficients therefore lie in the one-dimensional
+span of $(J_n(\kappa r),J_n(\kappa R))$, whereas annular Helmholtz
+solutions have an additional $Y_n$ component. Entire Herglotz
+traces are not dense on the full boundary.
+
+More generally, assume $E$ is outside the filled-domain Dirichlet
+spectrum and let $L_\Omega(E)$ be the Dirichlet solution operator
+for $(-\Delta-E)v=0$ on $\Omega$. Entire Helmholtz traces on
+$\partial U$ lie in the closed graph
+\begin{equation}\label{graph}
+ \mathcal G_E=\{(h,L_\Omega(E)h|_\Gamma):
+ h\in H^{1/2}(\partial\Omega)\}.
+\end{equation}
+If one uses the Herglotz trace density theorem on the filled hull,
+the closure is exactly this graph. The inclusion alone is sufficient
+for the following obstruction. Suppose $E_*$ is a Dirichlet
+eigenvalue of $U$ but not of $\Omega$. For $E$ near $E_*$, the filled
+solution operator is uniformly bounded; for nonresonant $E$ the
+solution in $U$ with graph data is the restriction of $L_\Omega(E)h$.
+By Green's formula its Dirichlet-to-Neumann quadratic form satisfies
+\[
+ \left|\left\langle \Lambda_U(E)\operatorname{Tr} L_\Omega(E)h,
+ \operatorname{Tr}L_\Omega(E)h\right\rangle\right|
+ \le C\|h\|_{H^{1/2}(\partial\Omega)}^2
+\]
+uniformly near $E_*$. Thus a genuine eigenvalue of $U$ can be
+invisible to the pole mechanism of the Dirichlet-to-Neumann form
+restricted to entire Herglotz traces. Extra solution directions,
+not merely additional entire plane waves, are required.
+
+\subsection{A capacity obstruction to cutting open holes}
+
+\begin{proposition}\label{annulus}
+For the circular annulus $A_{r,R}=\{r<|z|<R\}$, every nonempty
+simply connected subdomain $V\subset A_{r,R}$ satisfies
+\[
+ \lambda_1(V)\ge\lambda_1(A_{r,R})+\frac1{4R^2}.
+\]
+\end{proposition}
+\begin{proof}
+No centered circle in the annulus can be contained in $V$, since
+it would be a noncontractible loop in $V$. For $u\in C_c^\infty(V)$
+extended by zero, the restriction to each circle vanishes at some
+point. The one-dimensional Dirichlet Poincar\'e inequality on an
+interval of length $2\pi$ gives
+\[
+ \int_0^{2\pi}|\partial_\theta u|^2\,d\theta
+ \ge\tfrac14\int_0^{2\pi}|u|^2\,d\theta.
+\]
+The radial part of the energy is at least
+$\lambda_1(A_{r,R})\|u\|^2$, by the radial one-dimensional Rayleigh
+principle (the annular ground state is radial). The angular energy
+is at least $(4R^2)^{-1}\|u\|^2$. Taking the infimum proves the claim.
+\end{proof}
+
+Opening holes by cuts of vanishing area need not approximate the
+Dirichlet spectrum. The issue is capacity, not area.
+
+\section{A flat real sign-line counterexample}\label{sign}
+
+The original handoff posed the following discriminating question:
+do coordinate multiplicity one and real conjugation, together with
+the local module identities and area trace, suffice for P\'olya?
+The answer is negative. The proof below uses exact rational
+arithmetic to certify a finite-dimensional variational construction.
+
+\begin{theorem}\label{counter}
+There exists a smoothly bounded connected planar domain $U$ and a
+flat real line bundle $L\to U$, with holonomy in $\{1,-1\}$, such that
+its covariant Dirichlet Laplacian satisfies
+\[
+ |U|\lambda_k^\nabla<4\pi k
+\]
+for some $k$. The coordinate self-commutator in the covariant
+Dirichlet inner product nevertheless has trace $|U|/\pi$.
+\end{theorem}
+
+\subsection{Periodic half-flux model and Bloch Rayleigh quotients}
+
+On $\R^2\setminus\mathbb Z^2$ take the flat real line with holonomy
+$-1$ around each lattice point. Parallel frames on the vertical
+strips give the transition $s(y)=(-1)^{\lfloor y\rfloor}$ across
+each vertical integer line. The construction is periodic with
+fundamental cell $Q=(0,1)\times(0,2)$.
+The complexified Bloch conditions are
+\[
+ u(1,y)=e^{ia}s(y)u(0,y),\qquad
+ u(x,2)=e^{2ib}u(x,0).
+\]
+Write $u=e^{i(ax+by)}v$, so the conditions on $v$ are independent of
+$a,b$. With inner products linear in the first variable, the
+Rayleigh quotient is
+\begin{equation}\label{bloch}
+ R_v(a,b)=c_v+2ap_v+2bq_v+a^2+b^2,
+\end{equation}
+where
+\[
+ c_v=\frac{\|\nabla v\|^2}{\|v\|^2},\quad
+ p_v=\frac{\operatorname{Im}\langle\partial_xv,v\rangle}{\|v\|^2},
+ \quad q_v=\frac{\operatorname{Im}\langle\partial_yv,v\rangle}{\|v\|^2}.
+\]
+A single trial section controls a two-dimensional region of Bloch
+parameters. Translation by one unit in $y$ changes $a$ by $\pi$;
+reflection in $x$ and conjugation yield the independent sign
+symmetries. Thus the reduced parameter square is
+$\mathcal Q=[0,\pi/2]^2$, with eight symmetry images in the full
+parameter torus of side lengths $2\pi,\pi$ (up to boundaries).
+
+\subsection{Exact finite-element certificate}
+
+The three trial sections used here are continuous piecewise affine
+on the closed cell in its strip frame, with matching boundary
+traces under the sign transition and zero nodal values at the
+punctures. Their Rayleigh coefficients admit these rational upper
+bounds, with all displayed decimals exact:
+\[
+\begin{array}{c|rrr}
+ &c_v&p_v&q_v\\\hline
+ v_1&5.1705&-0.4939&-0.4939\\
+ v_2&6.0664&-0.2190&-1.0808\\
+ v_3&6.0664&-1.0808&-0.2190
+\end{array}
+\]
+Let $r_j(a,b)$ be the corresponding upper quadratic in \eqref{bloch}.
+Because $a,b\ge0$, the coefficient bounds do give upper bounds
+throughout the reduced square. Define the certified region by
+$\min_j r_j(a,b)\le23/4$. Subdivide $[0,157/100]^2\subset\mathcal Q$
+into $500^2$ squares of side $157/50000$. Convexity of each quadratic
+shows that if a single $r_j$ passes at all four vertices, it passes
+on the entire small square. The exact count of such squares is
+$229993$. If $f$ denotes the fraction of the full parameter torus
+covered by their symmetry images, then
+\[
+ f=\frac4{\pi^2}\,229993\left(\frac{157}{50000}\right)^2.
+\]
+Using $\pi<355/113$ gives the strict bound
+\begin{equation}\label{excess}
+ 2\pi f>\frac{640608012641}{110937500000}>\frac{144}{25}>\frac{23}{4}.
+\end{equation}
+
+\paragraph{Mesh and exact verification.}
+The trial vectors were discovered computationally. For the
+verification, set $n=48$, $D=n^2$, and use the mesh coordinates
+\[
+ x_i=\frac1D\begin{cases}
+ 2i^2,&0\le i\le n/2,\\
+ D-2(n-i)^2,&n/2\le i\le n.
+ \end{cases}
+\]
+The vertical coordinates are two translated copies of the same
+mesh. Each rectangle is split along its lower-left to upper-right
+diagonal. All nodal values are Gaussian integers, encoded without
+loss in the companion script. For a triangle of area $T$ with
+nodal values $A,B,C$, the mass is
+\[
+ \int_\triangle|v|^2=\frac T{12}
+ (|A|^2+|B|^2+|C|^2+|A+B+C|^2).
+\]
+The gradient on a triangle is constant, and the integral of $v$
+is $T(A+B+C)/3$. Thus the stiffness and both momentum integrals
+are rational and explicitly computable.
+
+For clarity, the script's integer formulas are as follows. Write
+$X_i=Dx_i$ and let $Y_j$ be the corresponding integer vertical
+coordinates. Set $d_x=X_{i+1}-X_i$, $d_y=Y_{j+1}-Y_j$ and let $\ell$
+be the least common multiple of the horizontal mesh differences.
+For each triangle in the rectangle, denote its nodal values by
+$p,q,r$ and the appropriate horizontal and vertical nodal
+differences by $g_x,g_y$, so the derivatives are $Dg_x/d_x$ and
+$Dg_y/d_y$. Write $s=p+q+r$. Sum over triangles the quantities
+\begin{align*}
+ K&=\sum\left[d_y(\ell/d_x)|g_x|^2+d_x(\ell/d_y)|g_y|^2\right],\\
+ M&=\sum d_xd_y(|p|^2+|q|^2+|r|^2+|s|^2),\\
+ J_x&=\sum d_y\operatorname{Im}(\bar s g_x),\qquad
+ J_y=\sum d_x\operatorname{Im}(\bar s g_y).
+\end{align*}
+The three Rayleigh coefficients are exactly
+\[
+ (c_v,p_v,q_v)=\left(\frac{12D^2K}{\ell M},
+ \frac{4DJ_x}{M},\frac{4DJ_y}{M}\right).
+\]
+The companion \texttt{signline\_certificate.py} contains all three
+nodal vectors and performs these calculations, the vertex checks,
+and the final strict rational inequality. Run it with standard
+Python 3 (version 3.9 or later):
+\begin{verbatim}
+python3 signline_certificate.py
+\end{verbatim}
+Its verified output is
+\begin{verbatim}
+Verified coefficient upper bounds: [(51705, -4939, -4939),
+ (60664, -2190, -10808), (60664, -10808, -2190)]
+Certified parameter squares: 229993 of 250000
+Strict lower bound on 2*pi*f: 640608012641/110937500000
+Verified: 2*pi*f > 144/25 > 23/4.
+\end{verbatim}
+The first line is wrapped here. The script was rerun successfully
+while preparing this document. It uses only the standard library
+and integer/rational arithmetic, not computed eigenvalues,
+finite-element convergence assumptions, or floating-point tests.
+The script SHA-256 is
+\begin{verbatim}
+ae48ae117463cb450971fa2aa05873da699bdd42169584c409e04df7f3645024
+\end{verbatim}
+The proof is computer-assisted; the explicit nodal witness is an
+essential companion to this section.
+
+\subsection{From the periodic excess to a bounded smooth domain}
+
+Take the periodic rectangle of dimensions $M\times2M$, where $M$
+is an integer, equipped with the compatible periodic sign-line
+transitions. Its discrete Bloch parameters are
+$a=2\pi j/M$, $b=\pi\ell/M$. For each parameter in the certified
+region (including symmetry images) choose one of the trial sections
+with quotient at most $23/4$. Distinct Bloch characters are orthogonal
+in both the mass and stiffness forms. Their span $V_M$ therefore
+satisfies
+\begin{equation}\label{V}
+ \dim V_M=fM^2+o(M^2),\qquad
+ \|\nabla^\nabla u\|^2\le\tfrac{23}4\|u\|^2\quad(u\in V_M),
+\end{equation}
+where the dimension statement follows from Riemann-sum convergence
+for a finite union of closed squares (boundary coincidences do not
+matter asymptotically).
+
+To impose an outer Dirichlet boundary, let $B_M$ be the compression
+to $V_M$ of multiplication by the indicator of a fixed-width
+boundary strip. Each normalized Bloch section has the same mass
+in every fundamental cell. The strip intersects $O(M)$ cells,
+so $\Tr B_M=O(\dim V_M/M)$. Discard the eigenspaces of $B_M$ with
+eigenvalues above $M^{-1/2}$, losing $o(M^2)$ dimensions. On the
+retained subspace the strip mass is at most $M^{-1/2}\|u\|^2$.
+Multiplication by a smooth cutoff $\chi_M$ supported off the
+boundary and equal to one away from the strip yields
+\begin{align*}
+ \|\chi_Mu\|^2&\ge(1-M^{-1/2})\|u\|^2,\\
+ \|\nabla^\nabla(\chi_Mu)\|&\le
+ \left(\sqrt{23/4}+O(M^{-1/4})\right)\|u\|.
+\end{align*}
+The image is injective and has the same dimension. Its Rayleigh
+quotients are at most $23/4+o(1)$ uniformly.
+
+Fix a sufficiently large $M$. Remove small disks around the interior
+punctures. The trial functions vanish there and are Lipschitz in
+each local parallel frame. A cutoff vanishing near each disk and
+equal to one outside a disk of twice its radius changes the trial
+functions by a quantity tending to zero in the Dirichlet norm:
+locally $|u|=O(r)$ and $|\nabla^\nabla u|=O(1)$ on each mesh sector.
+Convergence is uniform on the unit sphere of this fixed
+finite-dimensional trial space. Rounding the outer corners inside
+the region where $\chi_M=0$ causes no additional change.
+Choose radii small enough, after choosing $M$, so that the
+Rayleigh bound is at most $144/25$. The resulting connected smooth
+perforated domain $U_M$ has $|U_M|\le2M^2$ and
+\[
+ N^\nabla_{U_M}(144/25)\ge fM^2+o(M^2).
+\]
+Thus, by \eqref{excess}, for sufficiently large $M$,
+\[
+ \frac{4\pi}{|U_M|}N^\nabla_{U_M}(144/25)
+ \ge2\pi f-o(1)>144/25.
+\]
+This proves the strict spectral excess in Theorem \ref{counter}.
+
+\subsection{Preservation of the area trace and module hypotheses}
+
+Let $p_1,\ldots,p_m$ be the punctures inside the holes. The
+multivalued holomorphic function $s(z)=\prod_i(z-p_i)^{1/2}$
+defines a nowhere-vanishing holomorphic section of the complexified
+sign line. Its squared modulus $w=|s|^2$ is smooth and positive on
+$\overline U$. Writing a section as $sv$ identifies the covariant
+Dirichlet space with the scalar Dirichlet space with inner product
+\[
+ \langle v_1,v_2\rangle_w=\int_U w\D v_1\overline{\D v_2}.
+\]
+The equality of covariant gradient and complex derivative energies
+on Dirichlet sections follows by flatness and integration by parts.
+
+On $\mathcal R=\D H^1_0(U)$, put $\Pi=I-P$, $T=M_z|_{\mathcal R}$
+and $A_0=\Pi M_w|_{\mathcal R}$. The new adjoint is
+$T^{*w}=A_0^{-1}T^*A_0$, where $A_0$ is boundedly invertible since
+$w$ has a strictly positive minimum. Since $\bar z$ preserves
+$\B$, one computes
+\[
+ [T^*,A_0]=\Pi M_wP M_{\bar z}|_{\mathcal R}.
+\]
+Both off-diagonal factors are Hilbert--Schmidt. For
+$PM_{\bar z}|_{\mathcal R}$ this is the scalar Bergman
+factorization. For $PM_w|_{\mathcal R}$, use
+$PM_w\D v=-P((\D w)v)$, the boundedness of smooth multiplication
+on $H^1_0(U)$, and $PH^{-1/2}$ Hilbert--Schmidt. Therefore
+$T^{*w}-T^*=A_0^{-1}[T^*,A_0]$ is trace class. Cyclicity gives
+\[
+ \Tr[T^{*w},T]=\Tr[T^*,T]=|U|/\pi.
+\]
+The commutator is positive also in the weighted inner product,
+since $T$ is the restriction of the normal coordinate multiplier
+on $L^2(U,w\,dA)$ to an invariant closed subspace. This completes
+the proof of Theorem \ref{counter}.
+
+The local Euclidean product rules, covariant Bergman factorization,
+and the module identities from \cite{handoff} persist by exactly
+the same algebraic argument with covariant derivatives; in
+particular real conjugation commutes with the covariant Laplacian
+and there is a real orthonormal eigenbasis. The ambient coordinate
+has spectral multiplicity one, since the complexified fiber is
+one-dimensional. The exact trace, local identities, coordinate
+multiplicity one and real conjugation thus do not suffice for
+P\'olya. The extra global scalar right inverse in Proposition
+\ref{triv} is impossible for this sign line.
+
+\section{Scalar observability from a Rellich identity}\label{observ}
+
+There is an exact resonance-detection result that does not require
+simply connected topology or entire Herglotz traces.
+
+\begin{theorem}\label{obs}
+If $u$ is a real Dirichlet eigenfunction on $U$ and $Pu=0$, then
+$u=0$. In particular $P$ is injective on each real eigenspace.
+\end{theorem}
+\begin{proof}
+By $\ker P=\D H^1_0(U)$ there is $f\in H^1_0(U;\C)$ with
+$\partial_{\bar z}f=u$. Extend $f,u$ by zero to the plane; the
+identity continues to hold distributionally. Write $f=a+ib$.
+Reality of $u$ implies $\partial_xb+\partial_ya=0$, so the global
+vector field $(2a,-2b)$ is curl free. It admits a real potential
+$v$ with $\partial_zv=f$, hence $\Delta v=4u$. The potential is
+constant on each complementary component, and $\nabla v$ has
+zero boundary trace on $\partial U$. Its regularity follows from
+$\nabla v\in H^1$ and the Dirichlet problem inside $U$ (the
+boundary values are constants on the components).
+
+If $-\Delta u=\lambda u$, set $h=v+4u/\lambda$. This is harmonic,
+constant on each boundary component, and
+$\partial_\nu h=(4/\lambda)\partial_\nu u$. In dimension two,
+the harmonic Rellich identity (with the vector field $x$) and
+vanishing tangential derivative give
+\[
+ \int_{\partial U}(x\cdot\nu)|\partial_\nu h|^2\,ds=0.
+\]
+The Dirichlet Rellich identity for $u$ gives
+\[
+ \int_{\partial U}(x\cdot\nu)|\partial_\nu u|^2\,ds
+ =2\lambda\|u\|^2.
+\]
+Combining gives $0=32\|u\|^2/\lambda$, as required.
+\end{proof}
+
+The global exactness of the curl-free vector field is the special
+scalar step; the same construction is not automatically available
+with nontrivial flat holonomy. Let $J$ be complex conjugation,
+$\bar P=JPJ$ and
+\[
+ W:L^2(U)\to\B\oplus J\B,\qquad Wu=(Pu,\bar Pu).
+\]
+(Here $W$ denotes an observation operator, not the scalar deficit
+$W(E)$.) Then $W$ is injective on every complex Dirichlet eigenspace:
+if both projections vanish, the real and imaginary parts are real
+eigenfunctions annihilated by $P$.
+
+\section{A positive unitary spectral flow for arbitrary topology}
+
+Set $G=H^{-1}$, $L=WH^{-1/2}$ and $T_0=L^*L$. The area trace and
+conjugation give
+\begin{equation}\label{T0trace}
+ \Tr T_0=A/(2\pi).
+\end{equation}
+Define
+\begin{equation}\label{flow}
+ R(E)=(I-EG-iET_0)^{-1},\qquad
+ \mathcal U(E)=I+2iE LR(E)L^*,\qquad E\ge0.
+\end{equation}
+The family $\mathcal U$ acts on $\B\oplus J\B$.
+
+\begin{theorem}\label{flowthm}
+The inverse in \eqref{flow} exists for every $E\ge0$; the family
+$\mathcal U$ is analytic and unitary. It satisfies
+\begin{align}
+ \dim\ker(\mathcal U(E)+I)&=\dim\ker(H-E),\label{crossing}\\
+ -i\mathcal U(E)^*\mathcal U'(E)&\ge0,\label{positiveflow}\\
+ \Tr[-i\mathcal U(0)^*\mathcal U'(0)]&=A/\pi.\label{initialtrace}
+\end{align}
+The crossing form is strictly positive on each $-1$ eigenspace.
+\end{theorem}
+\begin{proof}
+For $E>0$, taking the imaginary part of the quadratic form of
+$I-EG-iET_0$ on a kernel vector gives $Lx=0$, and then
+$(I-EG)x=0$. Observability (Theorem \ref{obs}) implies $x=0$;
+Fredholm theory gives invertibility. At zero it is immediate.
+Analyticity follows locally from invertibility.
+
+Away from resonances define
+\[
+ F_E=E W(H-E)^{-1}W^*=E L(I-EG)^{-1}L^*.
+\]
+The resolvent identity gives the Cayley transform
+$\mathcal U(E)=(I+iF_E)(I-iF_E)^{-1}$, hence unitarity, extended
+through resonances by continuity. Moreover,
+\[
+ F_E'=WH(H-E)^{-2}W^*\ge0,
+\]
+so the generator is
+\[
+ -i\mathcal U^*\mathcal U'=2(I+iF_E)^{-1}F_E'(I-iF_E)^{-1}\ge0.
+\]
+Again continuity extends positivity through the resonances.
+
+If $(I-EG)x=0$, then $R(E)T_0x=ix/E$, so
+$\mathcal U(E)Lx=-Lx$. Conversely, if $\mathcal U(E)y=-y$,
+put $x=R(E)L^*y$. Then $y=-iELx$ and $(I-EG)x=0$.
+These maps identify the two eigenspaces (up to nonzero scalar
+multiples), proving \eqref{crossing}. In fact, for a resonant
+vector $x$ at $E_*>0$, the identity
+\[
+ (\mathcal U(E)+I)Lx=2LR(E)(I-EG)x
+\]
+implies $\mathcal U'(E_*)Lx=-2LR(E_*)x/E_*$. Using
+$R(E_*)^*T_0x=-ix/E_*$, the generator quadratic form on $Lx$
+is $2\|x\|^2/E_*^2>0$. Thus the crossings are regular and positive.
+Finally $\mathcal U'(0)=2iLL^*$ and \eqref{T0trace} gives
+\eqref{initialtrace}.
+\end{proof}
+
+This provides a positive unitary spectral flow detecting every
+Dirichlet eigenvalue, for all smooth planar topologies. The missing
+step is an area budget on the \emph{accumulated} phase over an
+energy interval, rather than only its initial derivative.
+Indeed, rescaling $L$ preserves observability and the resonance
+correspondence but changes \eqref{initialtrace} arbitrarily.
+Positivity and an initial trace identity alone cannot prove a
+sharp count. Additional geometric information about the specific
+observation operator is required.
+
+\section{Conclusions and outstanding implications}
+
+The following statements have been established in this continuation:
+\begin{itemize}
+\item A two-moment certificate of the indicated class cannot prove
+even the linear tail estimate \eqref{tail}.
+\item The global scalar Cauchy transform has the additional identities
+\eqref{rankone}--\eqref{mobius}; its rank-one extension distinguishes
+trivial scalar holonomy from flat real sign holonomy. The desired
+singular-value inequality concerns its distinguished restriction,
+not the full transform.
+\item The operator-valued identity \eqref{resolve} refines the area
+trace, with finite-rank topological defect \eqref{finite}. The defect
+can be arbitrarily large in norm. The correlation estimate
+\eqref{offdiag} uses genuine planar information but is insufficient
+on rotationally symmetric domains.
+\item The exact interface count \eqref{gluecount} isolates the
+contribution of the holes; simple domain-opening surgery cannot
+bypass their capacity.
+\item The real sign-line counterexample, Theorem \ref{counter},
+settles the remaining flat-countermodel test in the original
+handoff. It excludes proofs using only the local module identities,
+the exact area trace, simple coordinate multiplicity and real
+conjugation, even in conjunction.
+\item The global scalar observability theorem and positive flow
+\eqref{flow}--\eqref{initialtrace} detect all Dirichlet resonances,
+but do not give the necessary accumulated phase estimate.
+\end{itemize}
+
+The principal unresolved implications are the restricted Cauchy
+singular-value bound \eqref{cauchytarget}, the geometric tail bound
+\eqref{tail}, the interface inequality \eqref{indextarget}, and an
+area budget for the unitary flow. None of these has been proved.
+The scalar conjecture itself has neither been proved nor refuted.
+The sign-line construction is a flat-bundle countermodel, not a
+counterexample on a scalar planar domain.
+
+A possible further direction is to combine the rank-one Cauchy
+extension with the global scalar multiplication and order
+structures. The scalar Dirichlet form generates a Markov semigroup;
+a sign line does not have the corresponding globally defined
+scalar pointwise order or multiplication algebra. At present this
+is a research direction, not a proposed lemma or a proof. Any
+candidate argument must use a hypothesis that fails in the
+countermodel above.
+
+\paragraph{Provenance and verification.}
+The supplied gamma shape-six result, earlier flat rank-two
+countermodel, and earlier certified tail/heat examples are taken
+from \cite{handoff}; their certificates have not been reproduced
+here. The new sign-line certificate has been rerun successfully.
+The analytical results above record the three continuation attempts,
+with explicit proofs and unresolved implications. The prior
+reference to a simply connected holonomy result is included for
+context only and its bibliographic details and proof have not been
+independently reverified in preparing this document. The original
+handoff and the companion certificate have not been modified.
+
+\begin{thebibliography}{9}
+\bibitem{handoff} \emph{Full planar Dirichlet P\'olya via the geometric
+commutator}, research handoff, 24 November 2026 (supplied manuscript).
+\bibitem{speciel} R. Speciel, \emph{Planar Dirichlet eigenvalue bounds
+from a trace identity}, \href{https://arxiv.org/abs/2610.05636v1}{arXiv:2610.05636v1}
+(reference from the supplied handoff).
+\bibitem{tangwang} Tang and Wang, preprint concerning the simply
+connected planar P\'olya inequality,
+\href{https://arxiv.org/abs/2610.13139}{arXiv:2610.13139}
+(reference as recorded in the prior research discussion; not used
+as an input to the proofs here).
+\end{thebibliography}
+\section*{Assessment of the return}
+The submitted sign-line obstruction answers the previous export's
+multiplicity-one, real-conjugation test. Its claim has three layers.
+\begin{enumerate}
+\item \emph{Exact finite witness, replayed.} Running the original
+script with standard Python 3 and assertions enabled reproduced all
+three coefficient triples in Section~\ref{sign}, precisely \(229993\)
+of \(250000\) grid squares, and the lower bound
+\(640608012641/110937500000>144/25\) for \(2\pi f\).
+The mass matrix is the conforming affine-triangle mass, and
+\(\operatorname{Im}(\bar s g_x)\) and \(\operatorname{Im}(\bar s g_y)\)
+give the respective first moments. The momentum coefficient bounds
+are one-sided for \(a,b\ge0\). Maxima of the separate convex
+quadratics on each interval occur at endpoints, so the script's sum
+of maxima is the maximum on the parameter rectangle. The polynomials
+are bounded on a continuum of parameters by this test.
+\item \emph{Bounded smooth example, analytic transfer.} The eight
+images are accounted for by the shift \(a\mapsto a+\pi\) from unit
+vertical translation, \(a\mapsto-a\) from horizontal reflection,
+and simultaneous sign reversal from conjugation. The full parameter
+torus has area \(2\pi^2\). One may take even \(M\to\infty\). The mass
+trace of the outer strip is \(O(M)\) on the selected \(O(M^2)\)
+Bloch states. Discarding strip-mass eigenvalues above \(M^{-1/2}\)
+loses \(O(M^{3/2})\) states. Finite-dimensional approximation near
+the punctures is used only after fixing \(M\). The threshold grows
+from \(23/4\) to \(144/25\) before the count is compared with area
+at most \(2M^2\). This proves an existence implication from the
+witness by min--max; the script computes neither a bounded-domain
+eigenvalue nor an explicit finite \(M\), rank, or hole radius.
+\item \emph{Preserved structure.} The submitted weighted adjoint
+argument for a holomorphic frame uses the lower and upper bounds of
+its squared modulus on the fixed smooth domain and a trace-class
+adjoint difference. If the scalar area trace is imported, it gives
+\(\Tr Q=|U|/\pi\) on the flat line. The line has local Euclidean
+derivatives, real conjugation, and simple coordinate multiplicity.
+The ordinary scalar Cauchy kernel instead has
+\([M_z,\Cc]=\pi^{-1}|1\rangle\langle1|\); Proposition~\ref{triv}
+shows how skew transpose symmetry and this rank-one property
+would force the holonomy to be trivial. This last characterization
+received an intake consistency check.
+\end{enumerate}
+
+\paragraph{Independent sign-line audit.} A fresh-context review, given
+the conforming Bloch trials and their parameter count and the scalar
+area identity, found no gap in the bounded smooth transfer or preservation
+of the area trace. It checked the three parameter symmetries, the
+\(O(M^{3/2})\) dimension loss, both cutoff limits within the strict
+energy gap, and the trace-class perturbation of the coordinate adjoint.
+In the last step, \(P M_{\D w}H^{-1/2}\) factors as
+\((PH^{-1/2})(H^{1/2}M_{\D w}H^{-1/2})\), Hilbert--Schmidt times
+bounded by smooth multiplication on \(H^1_0\). The original-byte-identical
+saved certificate was also replayed independently from scratch.
+
+The remaining supplied results have analytic proofs in the preceding
+text. Principal inputs for further work are the two-moment obstruction,
+the restriction \(4H^{-1}=\Cc(I-P)\Cc^*\), the Bergman resolution
+on the exact differentials, the gluing index at regular energies,
+and the doubled observation \(u\mapsto(Pu,JPJu)\). In the last
+formula \(J\) is conjugation. The harmonic and eigenfunction Rellich
+identities prove injectivity on real eigenspaces. On complex eigenspaces
+both observations are retained. The resulting flow has regular,
+positive crossings with full multiplicity and initial trace speed
+\(A/\pi\). The absent estimate is on the accumulated phase and the
+cost of a crossing. The exterior Beurling bound leaves the harmonic
+measures out; the off-diagonal Toeplitz tail vanishes on the disk
+at complete cutoffs. The operator area formula has a defect of rank
+at most twice the number of holes, but its size can grow as a circular
+hole shrinks. Weighted Fourier leakage and positive gluing corrections
+likewise give no sharp unweighted cutoff estimate.
+
+\paragraph{Literature and scope.}
+The local shape-six source imports Proposition~2 and Lemma~3 of
+Speciel's preprint cited above for scalar coordinate multiplication
+on \(H^1_0(U)\). No externally sourced covariant version is assumed:
+the weight comparison needed here is in Section~\ref{sign}. The
+project's independent-dilation and Brownian results concern scalar
+Dirichlet domains; their shape-\(19/7\) argument and the supplied
+shape-six argument are carried at their prior evidence levels.
+The two fresh-context audits concern the sign-line transfer and area
+trace, and the scalar strip calculation below. Other submitted analytic
+claims retain their intake checks. No new literature search or novelty
+determination was performed. Neither the simply connected preprint
+nor a magnetic analogue of P\'olya is needed for the calculations
+below. No campaign milestone is closed.
+
+\paragraph{Related returns.}
+The boundary-transport return also supplies the Rellich observation
+and an exact Gaussian area determinant, with separate weighted and
+abstract obstructions. The hole-induction return supplies an explicit
+rank-one formula for the area-resolution defect on annuli. Neither
+quantity gives a lower bound on the unoccupied scalar trace at a
+fixed energy. A derivation using only local flat first-order identities,
+conjugation and the area trace must also be tested on the real
+sign line. Extending an entire determinant or Hankel model to that
+line requires tracking its operator domains, projections and trace
+identity separately.
+\section{A scalar test on thin annuli}
+Use the annulus \(U_R=\{R-1<|z|<R\}\), \(R>1\), with circumference
+\(C_R=2\pi R\). Its width is the unit of length. Write \(x=R-r\),
+\(q=\ell/R\) for the signed Fourier order \(\ell\in\mathbb Z\), and
+\(\beta_n=n\pi\), \(n=1,2,\ldots\). In a fixed angular order, the
+antiholomorphic Bergman space is spanned by
+\(r^{-\ell}e^{i\ell\theta}\), including the negative Laurent powers.
+For a scalar radial Dirichlet eigenfunction \(v\), the fraction of its
+mass in the Bergman projection is therefore exactly
+\[
+ p_{\ell,v}=
+ \frac{|\int_{R-1}^R v(r)r^{1-\ell}\,dr|^2}
+ {\int_{R-1}^R|v(r)|^2 r\,dr\ \int_{R-1}^R r^{1-2\ell}\,dr}.
+\]
+For \(\ell=1\) the last integral is logarithmic. Green's identity gives
+\(\lambda\int v(r)r^{1-\ell}dr=[-r^{1-\ell}v'(r)]_{R-1}^R\).
+Both signed orders at each positive angular momentum contribute.
+
+For \(E>0\) let \(k=N(E)\), \(S=\sum_{j\le k}\lambda_j\),
+\(\mathcal R=4\sum_{j>k}\|Pu_j\|^2/\lambda_j\), and set
+\[
+ d_U(E)=E^2\mathcal R-2S+kE,\qquad
+ a_n=\sqrt{(E-\beta_n^2)_+}.
+\]
+At fixed energy the defect \(d_U\) is additive over disjoint components
+by the orthogonal sums for \(H\) and \(P\). Between successive distinct
+eigenvalues its derivative is \(2E\mathcal R+k\ge0\). Thus a strict
+negative value at any energy witnesses failure at a complete cluster end
+on a component. At an empty cutoff \(d_U(E)=E^2|U|/\pi>0\).
+
+In the strip limit the projected mass fraction is
+\[
+ p_n(q)=\frac{2|\int_0^1 e^{qx}\sin(\beta_n x)\,dx|^2}
+                   {\int_0^1 e^{2qx}\,dx}
+ =\frac{4q\beta_n^2}{(q^2+\beta_n^2)^2}
+ \begin{cases}\coth(q/2),&n\ {\rm odd},\\
+                \tanh(q/2),&n\ {\rm even}.\end{cases}
+\]
+It is even in \(q\); the value at zero is the continuous limit.
+The area trace \(4\sum_j\|Pu_j\|^2/\lambda_j=|U_R|/\pi\) eliminates the
+unoccupied infinite sum. The resulting finite expression is
+\begin{align}
+ \Phi(E):=\lim_{R\to\infty}\frac{\pi}{C_R}d_{U_R}(E)
+ &=
+ E^2\left[1-4\sum_n\int_0^{a_n}
+              \frac{p_n(q)}{q^2+\beta_n^2}\,dq\right]\nonumber\\[-2pt]
+ &\hspace{1em}+\sum_n\left[(E-2\beta_n^2)a_n-\tfrac23a_n^3\right].
+ \label{striptest}
+\end{align}
+Indeed the radial mass weight after a harmless constant rescaling
+is \(1-x/R\), and the two energy terms are
+\(\int_0^1 [(1-x/R)|v'|^2+q^2(1-x/R)^{-1}|v|^2]\,dx\).
+On bounded \(q\)-intervals the forms converge uniformly in relative
+form norm to the Dirichlet forms for \(-d_x^2+q^2\). For each fixed
+\(n\) the limiting eigenvalue \(\beta_n^2+q^2\) has a gap uniform in
+\(q\). In particular radial eigenfunctions converge, up to phase, to
+\(\sqrt2\sin(\beta_n x)\) in \(L^2\), uniformly on compact \(q\)-intervals:
+any contradicting subsequence has a convergent subsequence of \(q\)'s
+and, by its energy bound, a convergent subsequence of eigenfunctions.
+Min--max and the weak eigenfunction equation identify its limit.
+The normalized radial Bergman factor follows from
+\((1-x/R)^{-\ell}\to e^{qx}\) uniformly in the same ranges.
+The displayed energy and mass weights give by min--max
+\(\lambda_{\ell,n}\ge(1-1/R)(n\pi)^2+q^2\): bound the radial
+derivative energy from below by \(1-1/R\) times the unweighted one,
+and bound the angular energy from below by \(q^2\) times the mass.
+This bounds the radial orders at fixed \(E\), uniformly for large \(R\),
+and gives \(|q|\le\sqrt E\). The angular Riemann sums have density \(C_R/(2\pi)\) in signed \(q\), and each threshold
+has only finitely many endpoints. These facts give \eqref{striptest}.
+The convergence is also uniform on each compact energy interval:
+the normalized cumulative sums for the count, the occupied energy,
+and the occupied projection weights are individually nondecreasing in
+\(E\), with continuous limits, so a finite partition upgrades their
+pointwise convergence to uniform convergence.
+
+\paragraph{An all-band lower bound.}
+Put \(K=\sqrt E\) and let \(D\) and \(R_{\rm tail}\) denote the limiting
+values per unit circumference of \(2S-kE\) and \(\mathcal R\),
+respectively. Thus \(\Phi(E)=\pi(K^4R_{\rm tail}-D)\). Integration of
+\(2(\beta_n^2+q^2)-K^2\) over occupied momenta gives
+\[
+ D=\frac{K^3}{3\pi}\sum_{n\ge1} f(n\pi/K),\qquad
+ f(x)=(4x^2-1)\sqrt{1-x^2}\quad(0\le x\le1),
+\]
+where \(f=0\) for \(x>1\). Substitution \(x=\sin\theta\) shows
+\(\int_0^\infty f=0\). The function rises from \(-1\) to \(1\)
+at \(\sqrt3/2\), then falls to zero, so its total positive variation
+is \(2\). The right endpoint value on each mesh interval exceeds
+the interval average by at most its positive variation there.
+Summing shows \(D\le2K^3/(3\pi)\). If \(\pi\le K<3\pi\) at most one
+summand is positive: the \(n=1\) term is nonpositive for \(K\ge2\pi\).
+Thus \(D\le K^3/(3\pi)\) in this range.
+
+Let \(N=\lfloor K/\pi\rfloor+1\) and \(t>0\).
+All bands \(n\ge N\) are empty in the limiting count.
+On \(q\ge t\), both hyperbolic factors in \(p_n\) are at least
+\(\tanh(t/2)\). Positivity of the omitted terms yields
+\[
+ R_{\rm tail}\ge\frac4\pi\sum_{n\ge N}
+                 \int_t^\infty\frac{p_n(q)}{\beta_n^2+q^2}\,dq.
+\]
+To justify this bound directly, restrict the annular unoccupied sum
+to \(N\le n\le J\), \(t\le|\ell|/R\le B\). The uniform convergence
+in each such finite window and the strict gap \(\beta_N^2>K^2\)
+put every retained mode above \(E\) for large \(R\). Then let
+\(J,B\to\infty\) by positivity. No separate infinite-strip area trace
+is required. Since
+\(\int_t^\infty q\beta_n^2(q^2+\beta_n^2)^{-3}\,dq
+=\beta_n^2/[4(\beta_n^2+t^2)^2]\) and
+\(\sum_{n\ge N}n^{-2}\ge1/N\),
+\[
+ K^4R_{\rm tail}\ge\frac4{\pi^2}K^3
+ \tanh(t/2)\left(1+\frac{t^2}{N^2\pi^2}\right)^{-2}\frac K{N\pi}.
+\]
+For \(\pi\le K<3\pi\), use \(t=2\), \(N\ge2\) and \(K/(N\pi)\ge1/2\).
+The last three factors have product greater than
+\((3/4)(9/10)^2/2>\pi/12\). For \(K\ge3\pi\), use \(t=3\),
+\(N\ge4\), \(K/(N\pi)\ge3/4\) and \(3/(N\pi)<1/3\).
+Their product exceeds \((9/10)^3(3/4)>\pi/6\).
+The numerical-fraction comparisons follow from \(3<\pi<22/7\),
+\(e^2>7\) and \(e^3>19\). In each range \(K^4R_{\rm tail}>D\), with
+a fixed positive margin times \(K^3\). Below \(\pi\) there are no
+occupied states and \(\Phi(K^2)=K^4>0\).
+
+Consequently \(\Phi(E)>0\) at every \(E>0\), and for each compact
+\(I\subset(0,\infty)\) one has \(d_{U_R}>0\) on \(I\) for all sufficiently
+large \(R\). The quantifier on \(I\) matters: the Riemann-sum argument
+was uniform for bounded energy only. A sequence \(E_R\to\infty\)
+as \(R\to\infty\), or a finite annulus outside this limit, remains
+an actual test for \eqref{tail}.
+
+\paragraph{Independent audit.} The strip claim and its proof were independently reviewed in a fresh
+context with the scalar area identity supplied as an input. The audit
+found no gap in the projected overlap, angular density, treatment of
+band endpoints, unoccupied-tail integral, or either strict margin.
+Its scope was the strip calculation and compact-energy transfer.
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Integrate the returned global
+operator analysis and test the proposed scalar tail estimate
+\(d_U(E)\ge0\), a prospective \(7\pi/2\) bound on
+\(|U|\lambda_k/k\).
+\item[Status.] Exact finite sign-line witness replayed. The covariant
+countermodel's smooth-domain transfer and area trace were independently
+audited conditional on the certified cell inputs and scalar area identity. Scalar P\'olya and the
+all-domain tail bound remain open. The all-band strip proof and
+its compact-energy transfer were audited conditional on the area identity.
+\item[Hypotheses, conventions, and domain or data regime.] Positive
+energies, Friedrichs Dirichlet boundary condition, inclusive counts
+and all multiplicities. The flat sign line and the scalar annuli are
+different operators. Transfer limits are as specified above.
+\item[Inputs read and canonical dependencies.] Original return,
+companion witness, originating gamma export, shape-six and Brownian
+route records, campaign status and obstruction register.
+\item[Established result or first unresolved implication.]
+The sign-line example excludes the joint local hypotheses above.
+The strip tail has a strictly positive margin in all bands. Uniform
+annular control when both radius and energy tend to infinity is missing.
+\item[Attempts ruled out, with the precise obstruction.]
+Two-moment certificates of the specified regularity cannot prove
+the linear tail. An area trace at zero leaves accumulated phase
+uncontrolled; qualitative observation has no quantitative size.
+\item[Files created or changed.] This run, its original companion
+certificate, the next route handoff, route status and Runs list.
+\item[Numerical evidence and unavailable material.] All three
+new finite witness vectors are supplied. Earlier certificates and
+numerics mentioned by the report were not part of this submission.
+\item[Checks actually completed and their limits.] Original-file
+digests, script inspection and exact replay, analytic spot checks,
+independent audits of the sign-line transfer and scalar strip estimate
+with the inputs specified above, and standalone compilation. No
+new audit of the scalar area theorem or shape-six argument.
+\item[Next decisive calculation or lemma.] Prove a uniform annular high-energy transfer of the strip margin or
+construct a scalar finite-radius counterexample to the linear tail.
+\end{description}
+
+\end{document}

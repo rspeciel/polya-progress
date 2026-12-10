@@ -1,0 +1,2767 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,longtable,graphicx,xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}\newcommand{\Om}{\Omega}\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\nneg}{n_-}
+\newcommand{\spec}{\operatorname{spec}}\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Polya}{P\'olya}
+\setlength{\emergencystretch}{3em}\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Strict Dirichlet Polya inequality for eccentric annuli},
+ pdfauthor={}}
+\title{Strict Dirichlet \Polya\ inequality for eccentric annuli\\[4pt]
+\large A simplified argument with explicit computational dependencies}
+\author{}
+\date{18 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We simplify the supplied retained-phase proof of strict Dirichlet
+P\'olya for a disk with one strictly interior circular hole. One
+boundary-index and Cayley argument treats every displacement.
+Two elementary exclusions reduce the exact rank shells to
+$\mu>1$ and $k-\mu>3/2$. A new centered-correlation proof replaces
+all its parameter-grid checks by one explicit polynomial inequality.
+The macroscopic argument is reduced to its single needed estimate,
+and the finite cover uses one monotone-anchor lemma and two tests.
+The full theorem still uses phase-derivative, reflection, disk and
+compact-region certificates: a computer-free proof is not claimed.
+The unchanged original verification bundle accompanies this revision.
+\end{abstract}
+\paragraph{Verification status of this revision.}
+The new analytic simplifications and the operator reduction received
+bounded independent checks. The complete accepted-data audit and a
+fresh replay of all low-frequency anchors passed. The remaining
+special-function enclosures were not all freshly regenerated.
+Thus the full theorem below retains the supplied computer-assisted
+proof claim and its explicit verification limits; this revision
+does not assert a complete independent numerical reproduction.
+
+\clearpage
+\setcounter{tocdepth}{2}
+{\small\renewcommand{\addvspace}[1]{}\tableofcontents}
+\clearpage
+
+\section{The theorem and its exact counting convention}
+Let
+\[
+ \Omega_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},\qquad
+ 0<r<1,\quad 0\le d<1-r,\quad e_1=(1,0).
+\]
+The eigenvalues of the positive Friedrichs Dirichlet Laplacian, repeated
+with multiplicity, are denoted by $\lambda_1\le\lambda_2\le\cdots$.
+We use the inclusive count $N_{r,d}(E)=\#\{j:\lambda_j(r,d)\le E\}$.
+
+\begin{theorem}[Supplied computer-assisted claim]\label{thm:main}
+For every such eccentric annulus and every integer $j\ge1$,
+\[
+ \boxed{(1-r^2)\lambda_j(r,d)>4j.}
+\]
+Equivalently, for every $E>0$,
+\[
+ N_{r,d}(E)<\frac{(1-r^2)E}{4}.
+\]
+For outer radius $R$ and inner radius $\rho$, the result is
+$(R^2-\rho^2)\lambda_j>4j$, provided the closed inner disk is strictly
+contained in the outer disk.
+\end{theorem}
+
+At the rank-$j$ test frequency set
+\[
+ q=1-r^2,\quad k=k_j(r)=2\sqrt{j/q},\quad
+ \mu=rk,\quad x=dk,\quad \delta=k-\mu.
+\]
+Thus $x<\delta$ and $(k^2-\mu^2)/4=j$. It suffices to prove
+$N_{r,d}(k^2)<j$, which, because the count is an integer, gives
+$N_{r,d}(k^2)\le j-1$. All endpoint conventions in this manuscript
+are chosen to prove this strict conclusion.
+
+Write $D(t)=N_{B(0,1)}(t^2)$ and
+\[
+ E_D(t)=D(t)-t^2/4+t/2.
+\]
+The disk angular orders are indexed by all of $\Z$; equivalently the
+nonnegative orders carry weights $1,2,2,\ldots$.
+Faber--Krahn and Krahn--Szeg\H{o}, using the first $J_0$ zero $j_{0,1}>2$,
+settle ranks one and two strictly. No result for general simply connected
+domains is used.
+
+\section{Elementary exclusions and boundary reduction}
+\label{sec:foundations}
+
+Write $\mathbb D=B(0,1)$, $K=B(de_1,r)$, and
+$\Gamma=\partial K$. Throughout, $0<r<1$ and $0\le d<1-r$.
+We use the abbreviations
+\[
+ D(t)=N_{\mathbb D}(t^2),\qquad
+ \mu=rk,\qquad x=dk,\qquad \delta=k-\mu.
+\]
+Thus strict containment is equivalent to $0\le x<\delta$.
+All eigenvalue counts in this proof are inclusive. The notation
+$\nneg$ denotes the dimension of a maximal strictly negative subspace
+of a Hermitian quadratic form or a self-adjoint operator.
+
+\subsection{Elementary exclusions}
+
+\begin{lemma}[The first two ranks]
+\label{lem:fnd-first-two}
+For $j=1,2$ and every annulus under consideration,
+\[
+ (1-r^2)\lambda_j(r,d)>4j.
+\]
+\end{lemma}
+\begin{proof}
+The Faber--Krahn and Krahn--Szeg\H{o} inequalities give, respectively,
+\[
+ |\Om_{r,d}|\lambda_1(r,d)\ge\pi j_{0,1}^2,
+ \qquad
+ |\Om_{r,d}|\lambda_2(r,d)\ge2\pi j_{0,1}^2.
+\]
+Here $j_{0,1}>2$ is the first positive zero of $J_0$, and
+$|\Om_{r,d}|=\pi(1-r^2)$. These inequalities prove the assertions.
+\end{proof}
+
+\begin{lemma}[Disk subtraction]
+\label{lem:fnd-disk-subtraction}
+For every $k>0$,
+\begin{equation}\label{eq:fnd-disk-subtraction}
+ N_{r,d}(k^2)\le D(k)-D(\mu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Imposing a Dirichlet condition on $\Gamma$ in the outer disk gives the
+direct sum of the Dirichlet Laplacians on $\Om_{r,d}$ and $K$.
+The new quadratic-form domain is a subspace of $H^1_0(\mathbb D)$,
+so min--max gives
+$N_{r,d}(k^2)+D(rk)\le D(k)$, including multiplicities and endpoints.
+\end{proof}
+
+\begin{lemma}[Radial exclusion]
+\label{lem:fnd-radial}
+For $0<r<1$ and $0\le d<1-r$,
+\begin{equation}\label{eq:fnd-radial}
+ \lambda_1(r,d)\ge\frac{\pi^2}{4(1-r)^2}-\frac1{4r^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use polar coordinates about $de_1$. The outer endpoint of a ray is
+\[
+ R_d(\theta)=-d\cos\theta+\sqrt{1-d^2\sin^2\theta},
+\]
+and $R_d(\theta)-r\le1+d-r\le2(1-r)$. For a smooth function with
+zero boundary values, put $v=\sqrt\rho\,u$. Integration by parts gives
+\[
+ \int_r^{R_d(\theta)}\rho|u_\rho|^2\dd\rho
+ =\int_r^{R_d(\theta)}
+ \left(|v_\rho|^2-\frac{|v|^2}{4\rho^2}\right)\dd\rho.
+\]
+The interval Poincar\'e inequality, followed by integration in $\theta$
+and omission of the nonnegative angular energy, proves
+\eqref{eq:fnd-radial}. Density extends it to $H^1_0(\Om_{r,d})$.
+\end{proof}
+
+\begin{lemma}[An elementary disk gap]\label{lem:disk-gap}
+The ordered Dirichlet eigenvalues of the unit disk satisfy
+$\lambda_j(\mathbb D)>4j+1$ for every $j\ge1$.
+Consequently, disk subtraction excludes every exact rank shell
+$k^2-\mu^2=4j$ with $\mu\le1$.
+\end{lemma}
+\begin{proof}
+For $t\ge10$, the analytic disk estimate of
+\cite[Theorem~1.5 and Section~7.2]{FLPSannuli} is
+\[
+D(t)<\frac{t^2}{4}-\frac12\lfloor\omega_0t\rfloor,
+\qquad \omega_0=\frac{\sqrt3}{2\pi}-\frac16>\frac1{10}.
+\]
+The last inequality follows from $\pi<22/7$ and
+$\sqrt3>176/105$, verified by squaring. Thus
+$D(\sqrt{4j+1})<j$ for $j\ge25$.
+This imports only the paper's analytic disk theorem, not its
+computer-assisted concentric-annulus theorem.
+
+Here is a direct check of the remaining ranks without numerical roots.
+In angular order $m$, put $A=m+1$, $s=1-\rho^2$ and
+$u(\rho)=\rho^m(1-\rho^2)e^{-a\rho^2}$. Its radial Barta quotient is
+\[
+\frac{-u''-\rho^{-1}u'+m^2\rho^{-2}u}{u}
+=4\left\{\frac{A-2a}{s}+2a+aA-a^2+a^2s\right\}.
+\]
+For $m\ge2$, choose $a=m/2$ and use
+$s^{-1}+m^2s/4\ge m$ to obtain
+$j_{m,1}^2>m^2+10m$. For $m=1$, take $a=3/4$ to obtain
+$j_{1,1}^2>39/4+3\sqrt2>13$.
+Strictness follows by integrating the nonconstant Barta quotient
+against the positive radial ground state. Between consecutive positive
+zeros, $v(t)=\sqrt t J_m(t)$ satisfies
+\[
+-v''+\frac{m^2-1/4}{t^2}v=v.
+\]
+For $m\ge1$, the interval Poincar\'e inequality gives
+$j_{m,n+1}-j_{m,n}>\pi$.
+For $m=0$, the upper continuous-phase enclosure in
+\cite[Theorem~1.4]{FLPSphase} gives
+$j_{0,n}>\pi(n-1/4)$.
+
+Using only $\pi>157/50$, these inequalities give the following
+ordered multiset of lower bounds through 100. The upper row lists
+$(m,n)$; the second row gives a strict lower bound for $j_{m,n}^2$.
+Orders $m>0$ have multiplicity two.
+\[
+\begin{array}{c|rrrrrrr}
+(m,n)&(0,1)&(1,1)&(2,1)&(0,2)&(3,1)&(1,2)&(4,1)\\\hline
+\text{bound}&5&13&24&30&39&45&56\\\hline
+(m,n)&(2,2)&(0,3)&(5,1)&(3,2)&(6,1)&(1,3)&\\\hline
+\text{bound}&64&74&75&81&96&97&
+\end{array}
+\]
+Every omitted mode exceeds 100: it is enough to check
+\[
+(0,4),(1,4),(2,3),(3,3),(4,2),(5,2),(6,2),(7,1)
+\]
+with the same inequalities, and then use their monotonicity in the
+indices. The displayed multiset has 23 entries with multiplicity;
+its ordered values exceed or equal $4j+1$ for $j\le23$, and the
+strict modal bounds give strict eigenvalue inequalities.
+Also $\lambda_{24}>100>97$. This proves the lemma.
+If $\mu\le1$, then $k^2\le4j+1<\lambda_j(\mathbb D)$,
+so $D(k)<j$ and disk subtraction applies.
+\end{proof}
+
+\begin{lemma}[A stronger radial exclusion]\label{lem:width-three-halves}
+At every exact rank shell with $j\ge3$, $\delta\le3/2$ implies
+$N_{r,d}(k^2)=0$. Hence only $\delta>3/2$ need be considered.
+\end{lemma}
+\begin{proof}
+The radial bound implies $\lambda_1>k^2$ whenever
+$\delta^2(1+1/(4\mu^2))<\pi^2/4$.
+If $\delta\le3/2$, the identity
+$\mu=(4j-\delta^2)/(2\delta)$ gives $\mu\ge13/4$.
+Consequently
+\[
+\delta^2\left(1+\frac1{4\mu^2}\right)
+\le\frac{1557}{676}<\frac{\pi^2}{4},
+\]
+where already $\pi>25/8$ proves the last comparison.
+\end{proof}
+
+\subsection{The boundary-index identity away from spectra}
+
+Let $E$ be outside the Dirichlet spectrum of $\mathbb D$ and set
+\begin{equation}\label{eq:fnd-single-layer}
+ S_E=\gamma(-\Delta^D_{\mathbb D}-E)^{-1}\gamma^*.
+\end{equation}
+Here
+$\gamma:H^1_0(\mathbb D)\to H^{1/2}(\Gamma)$ is the interior trace,
+$\gamma^*:H^{-1/2}(\Gamma)\to H^{-1}(\mathbb D)$ is its dual,
+and the resolvent is understood in its bounded weak realization
+from $H^{-1}(\mathbb D)$ to $H^1_0(\mathbb D)$. Thus
+$S_E:H^{-1/2}(\Gamma)\to H^{1/2}(\Gamma)$ is bounded.
+Its restriction to $L^2(\Gamma)$ is compact and self-adjoint.
+
+\begin{proposition}[Boundary-index identity]
+\label{prop:fnd-index}
+If $k^2$ avoids the spectra of the outer disk, inner disk and annulus, then
+\begin{equation}\label{eq:fnd-index}
+ N_{r,d}(k^2)=D(k)-D(\mu)-\nneg(S_{k^2}).
+\end{equation}
+In particular, the strictly negative index of $S_{k^2}$ is finite.
+The final counting inequality below will include every spectral endpoint.
+\end{proposition}
+\begin{proof}
+For $f\in H^{-1/2}(\Gamma)$ let
+$v_E=(-\Delta^D_{\mathbb D}-E)^{-1}\gamma^*f$. Its weak equation gives
+\begin{equation}\label{eq:fnd-layer-energy}
+ \ip{f}{S_Ef}
+ =\int_{\mathbb D}(|\nabla v_E|^2-E|v_E|^2).
+\end{equation}
+Every strictly negative subspace of $S_E$ maps injectively under
+$f\mapsto v_E$ into a strictly negative subspace of the outer-disk
+form. Thus its dimension is at most the finite number of outer-disk
+eigenvalues strictly below $E$.
+
+First suppose that $E$ avoids the spectra of all three domains.
+The subspace of $H^1_0(\mathbb D)$ with zero trace on $\Gamma$ is
+canonically $H^1_0(\Om_{r,d})\oplus H^1_0(K)$. For every
+$h\in H^{1/2}(\Gamma)$ there are unique Helmholtz extensions with
+common trace $h$ into the two pieces, and with zero trace on the
+outer boundary. They give the complementary subspace, orthogonal for
+the form $\int(|\nabla u|^2-E|u|^2)$.
+On this complement the form is
+\[
+ \ip{\Lambda_E h}{h},
+ \qquad
+ \Lambda_E=\Lambda_{\Om_{r,d},E}+\Lambda_{K,E},
+\]
+where both normal derivatives are taken outward from their respective
+pieces. The weak Green identity says that a common-trace extension
+with summed normal flux $f$ is precisely $v_E$; therefore
+\[
+ \Lambda_E S_E=I\quad\hbox{on }H^{-1/2}(\Gamma),
+ \qquad
+ S_E\Lambda_E=I\quad\hbox{on }H^{1/2}(\Gamma).
+\]
+These inverse maps give the same negative index for the interface
+form and the single-layer form. The index of the latter is unchanged
+when its densities are restricted to $L^2(\Gamma)$: approximate a
+basis of any finite negative subspace by smooth densities in
+$H^{-1/2}(\Gamma)$; continuity preserves strict negativity of its
+Gram matrix. Additivity of the negative index under the orthogonal
+decomposition now proves \eqref{eq:fnd-index} away from all spectra.
+
+\end{proof}
+
+\subsection{The Green matrix}
+
+For a frequency $t$ which is not a disk eigenfrequency, put
+\[
+ q_m(t)=\frac{Y_m(t)}{J_m(t)},\qquad Q(t)=\diag(q_m(t)),
+ \qquad m\in\Z.
+\]
+On $\ell^2(\Z)$ let $Ue_m=e_{m+1}$ and
+\[
+ T_x=\exp\bigl(x(U-U^*)/2\bigr).
+\]
+The Bessel generating function gives
+$(T_x)_{mn}=J_{m-n}(x)$. In particular, $T_x$ is unitary.
+
+\begin{lemma}[Exact Green matrix]
+\label{lem:fnd-green-matrix}
+In the arclength-normalized basis
+$e^{in\theta}/\sqrt{2\pi r}$ on $\Gamma$, at regular $k$ one has
+\begin{equation}\label{eq:fnd-green-matrix}
+\begin{split}
+ (S_{k^2})_{n\ell}=\frac{\pi r}{2}\biggl[&
+ -J_n(\mu)Y_n(\mu)\delta_{n\ell}\\
+ &+J_n(\mu)J_\ell(\mu)
+ \sum_{m\in\Z}q_m(k)J_{m-n}(x)J_{m-\ell}(x)\biggr].
+\end{split}
+\end{equation}
+If $\mu$ is also regular, this is the quadratic-form identity
+\begin{equation}\label{eq:fnd-congruence}
+ S_{k^2}=\frac{\pi r}{2}B_\mu
+ \bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)B_\mu,
+ \qquad B_\mu=\diag(J_m(\mu)),
+\end{equation}
+on finite angular sequences.
+\end{lemma}
+\begin{proof}
+The real free Green kernel is $-Y_0(k|z-w|)/4$. Its restriction to
+the inner circle has diagonal Fourier coefficients
+$-(\pi r/2)J_n(\mu)Y_n(\mu)$. The outer-disk correction is
+\[
+ \frac14\sum_{m\in\Z}q_m(k)
+ J_m(k|z|)J_m(k|w|)e^{im(\arg z-\arg w)},
+\]
+which cancels the free kernel on the outer boundary.
+The addition formula expands the regular wave about the hole center
+with coefficients $J_{m-n}(x)J_n(\mu)$; see
+\cite[Section~10.23(ii)]{DLMF}. Integrating against the normalized
+angular basis proves \eqref{eq:fnd-green-matrix}, including its sign
+and factor $\pi r/2$.
+For fixed $n,\ell$, the correction series is absolutely convergent:
+the large-order Bessel estimates give a factor $(x/k)^{2|m|}$ times
+a polynomial in $|m|$, and $x/k=d<1$.
+This proves the finite-sequence form identity
+\eqref{eq:fnd-congruence}. No bounded inverse of the infinite diagonal
+$B_\mu$ is used.
+\end{proof}
+
+\section{Continuous phases and the Cayley inequality}
+\label{sec:fnd-cayley}
+
+\subsection{Normalization of the continuous phases}
+
+Choose the continuous argument
+\[
+ J_n(t)+iY_n(t)=|J_n(t)+iY_n(t)|e^{i\theta_n(t)},
+ \qquad \theta_n(0+)=-\pi/2\qquad(n\ge0).
+\]
+Define
+\begin{equation}\label{eq:fnd-phase-definitions}
+ b_m(t)=\frac{\theta_{|m|}(t)}\pi+\frac12,
+ \qquad \mathcal B(t)=\sum_{m\in\Z}b_m(t),
+ \qquad c_m(t)=\frac{Y_m(t)-iJ_m(t)}{Y_m(t)+iJ_m(t)},
+ \qquad C(t)=\diag(c_m(t)).
+\end{equation}
+The Wronskian gives
+\begin{equation}\label{eq:fnd-phase-identities}
+ c_m(t)=e^{2\pi i b_m(t)},\qquad
+ b_m'(t)=\frac{2}{\pi^2t(J_m(t)^2+Y_m(t)^2)}>0.
+\end{equation}
+Both sequences are even in $m$, and $|c_m(t)|=1$.
+The denominator $Y_m(t)+iJ_m(t)$ never vanishes at a positive real
+argument.
+
+The positive zeros of $J_m$ occur exactly when $b_m$ reaches a
+positive integer. Consequently, with
+\[
+ f(s)=\frac12+\frac1\pi\arctan s,
+\]
+one has, at regular $t$,
+\begin{equation}\label{eq:fnd-phase-trace}
+ \mathcal B(t)=D(t)+\Tr f(Q(t)).
+\end{equation}
+Indeed, in each channel $f(q_m(t))$ is the fractional part of
+$b_m(t)$, and its integer part counts the positive $J_m$-zeros.
+The fixed-argument large-order estimates give locally uniform
+summability of $b_m(t)$, of $f(q_m(t))$ at regular arguments, and of
+\begin{equation}\label{eq:fnd-trace-tail}
+ c_m(t)-1=\frac{-2iJ_m(t)}{Y_m(t)+iJ_m(t)}.
+\end{equation}
+In particular, $\mathcal B$ is continuous, $C(t)-I$ is trace class,
+and $t\mapsto C(t)-I$ is continuous in trace norm. At a $J_m$-zero,
+the jump in its disk count cancels the jump in $f(q_m)$, so
+$\mathcal B$ is the continuous extension of
+\eqref{eq:fnd-phase-trace}.
+
+\subsection{A finite-dimensional identity}
+
+For a self-adjoint matrix or operator define
+\[
+ \mathfrak C(A)=(A-iI)(A+iI)^{-1}.
+\]
+
+\begin{lemma}[Finite Cayley identity]
+\label{lem:fnd-finite-cayley}
+Let $A,B$ be Hermitian matrices. If $\phi_\nu\in[0,2\pi)$ are the
+eigenphases of $\mathfrak C(B)^*\mathfrak C(A)$, with phase zero
+assigned to the eigenvalue one, then
+\begin{equation}\label{eq:fnd-finite-identity}
+ \nneg(A-B)=\Tr f(B)-\Tr f(A)
+ +\frac1{2\pi}\sum_\nu\phi_\nu.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:fnd-finite-bound}
+ \nneg(A-B)\ge\Tr f(B)-\Tr f(A)
+ +\frac1{3\pi}\norm{\mathfrak C(A)-\mathfrak C(B)}_{\rm HS}^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $D=A-B$ and $A_s=B+sD$. The resolvent identity gives
+\[
+ \mathfrak C(A_s)-\mathfrak C(B)
+ =2is(A_s+iI)^{-1}D(B+iI)^{-1}.
+\]
+For every $s>0$, the multiplicity of the eigenvalue one of
+$\mathfrak C(B)^*\mathfrak C(A_s)$ is exactly $\dim\ker D$.
+Thus no nonconstant phase crosses one along $0<s\le1$.
+The infinitesimal Hermitian generator at $s=0$ is
+\[
+ 2(B-iI)^{-1}D(B+iI)^{-1},
+\]
+which is congruent to $D$. When represented in $[0,2\pi)$, the
+initially negative phases therefore contribute $2\pi\nneg(D)$.
+The determinant has continuous argument
+$2\Tr(\arctan A_s-\arctan B)$ starting from zero.
+Comparing this argument with the principal phase sum at $s=1$
+proves \eqref{eq:fnd-finite-identity}, including a nontrivial kernel.
+
+For $0\le\phi<2\pi$,
+\begin{equation}\label{eq:fnd-minorant}
+ \frac43(1-\cos\phi)\le\phi.
+\end{equation}
+To check this, the difference increases on $[\pi,2\pi]$; its only
+possible interior minimum on $[0,\pi]$ is
+$\beta=\pi-\arcsin(3/4)$, where its value is
+$\beta-(4+\sqrt7)/3>0$. The bounds
+$\arcsin(3/4)<7/8$, $\pi>25/8$, and $\sqrt7<11/4$ prove the last
+inequality. The other minimum is the zero value at $\phi=0$.
+Finally,
+\[
+ \norm{\mathfrak C(A)-\mathfrak C(B)}_{\rm HS}^2
+ =2\sum_\nu(1-\cos\phi_\nu),
+\]
+so \eqref{eq:fnd-finite-bound} follows.
+\end{proof}
+
+\subsection{The form core and the infinite-dimensional limit}
+
+At regular $t$, the self-adjoint diagonal $Q(t)$ is upper semibounded
+and has compact resolvent, since $q_m(t)\to-\infty$.
+
+\begin{lemma}[A translated form core]
+\label{lem:fnd-core}
+If $k$ is regular and $0\le x<k$, finite angular sequences are a
+form core for $T_x^*Q(k)T_x$.
+\end{lemma}
+\begin{proof}
+Choose $\sigma>1+\sup_mq_m(k)$ and put $\omega_m=\sigma-q_m(k)$.
+The form space of $\sigma I-Q(k)$ is $\ell^2(\omega)$, and
+\[
+ \omega_m\sim
+ \frac{(|m|-1)!|m|!}{\pi}(2/k)^{2|m|}.
+\]
+It suffices to prove that $T_xc_{00}$ is dense in this space.
+Each translated finite sequence belongs to it because $x<k$.
+Suppose that $y\in\ell^2(\omega)$ is orthogonal to $T_xc_{00}$,
+and put $a_m=\omega_my_m$. As the Bessel coefficients are real,
+orthogonality implies
+\begin{equation}\label{eq:fnd-core-coefficients}
+ \sum_m a_mJ_{m-n}(x)=0\qquad(n\in\Z).
+\end{equation}
+The estimate $|a_m|\le\norm y_{\ell^2(\omega)}\sqrt{\omega_m}$
+makes
+\[
+ u(z)=\sum_m a_mJ_m(|z|)e^{im\arg z}
+\]
+a smooth Helmholtz solution in $|z|<k$. The series and all its
+derivatives converge uniformly on smaller closed disks, by the
+large-order Bessel estimates.
+
+Choose $0<\rho<k-x$. The series is uniformly convergent on the
+circle of radius $\rho$ about $(x,0)$. Integrating its terms against
+each angular Fourier mode and using Bessel addition shows that the
+$n$th Fourier coefficient there is
+\[
+ J_n(\rho)\sum_m a_mJ_{m-n}(x)=0.
+\]
+The coefficient series is absolutely convergent for each fixed $n$,
+since $x<k$. Thus $u$ vanishes near $(x,0)$ and then throughout
+$|z|<k$ by unique continuation. Its expansion about the origin now
+gives every $a_m=0$, and consequently $y=0$. This proves density.
+\end{proof}
+
+\begin{proposition}[Infinite-dimensional Cayley bound]
+\label{prop:fnd-infinite-cayley}
+At regular $k,\mu$, with $x<k$, the single-layer operator in
+\eqref{eq:fnd-congruence} satisfies
+\begin{equation}\label{eq:fnd-infinite-bound}
+ \nneg(S_{k^2})\ge
+ \Tr f(Q(\mu))-\Tr f(Q(k))
+ +\frac1{3\pi}\norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $A=T_x^*Q(k)T_x$ and $B=Q(\mu)$, and let $P_M$ project onto
+the coordinates $|m|\le M$. Denote their form compressions to this
+subspace by $A_M,B_M$. The finite diagonal consisting of the
+$J_m(\mu)$, $|m|\le M$, is invertible. The exact form identity
+\eqref{eq:fnd-congruence} and finite-dimensional congruence therefore
+give
+\[
+ \nneg(S_{k^2})\ge\nneg(A_M-B_M).
+\]
+Apply Lemma~\ref{lem:fnd-finite-cayley} to these two matrices.
+
+We give explicitly the needed convergence of their Cayley transforms.
+Choose $\sigma$ as in Lemma~\ref{lem:fnd-core} and put
+$H=\sigma I-A\ge I$. Let $H_M=\sigma I-A_M$ and
+$R_M=H_M^{-1}P_M$, regarded as an operator on all of $\ell^2$.
+The Galerkin solution $R_Mf$ is the orthogonal projection of
+$H^{-1}f$ in the form inner product of $H$ onto $P_M\ell^2$.
+The form-core property implies $R_Mf\to H^{-1}f$ in that form norm,
+and hence in $\ell^2$. Also $0\le R_M\le I$ uniformly.
+On the interval $[0,1]$ the continuous function
+\[
+ F(s)=\frac{(\sigma-i)s-1}{(\sigma+i)s-1},\qquad F(0)=1,
+\]
+satisfies
+\[
+ F(R_M)=\mathfrak C(A_M)P_M+(I-P_M),\qquad
+ F(H^{-1})=\mathfrak C(A).
+\]
+Polynomial approximation on $[0,1]$ now proves strong convergence
+of the extended Cayley transforms. For the diagonal $B$ the same
+conclusion is immediate.
+
+Order the eigenvalues of $A$ from above, with multiplicity.
+The Rayleigh--Ritz principle gives
+$\lambda_j(A_M)\le\lambda_j(A)$ for every available $j$.
+Since $f\ge0$ is increasing and $f(A)$ is trace class,
+\begin{equation}\label{eq:fnd-trace-minmax}
+ \Tr f(A_M)\le\Tr f(A)=\Tr f(Q(k)),
+ \qquad
+ \Tr f(B_M)\longrightarrow\Tr f(Q(\mu)).
+\end{equation}
+No convergence assertion for $\Tr f(A_M)$ is required.
+
+The differences of the extended Cayley transforms converge strongly.
+For any finite orthonormal set, their summed squared image norms
+converge, and are bounded by the full squared Hilbert--Schmidt norms.
+Taking the supremum over finite orthonormal sets proves lower
+semicontinuity of that norm. Together with
+\eqref{eq:fnd-trace-minmax}, this passes the finite bound to
+\eqref{eq:fnd-infinite-bound}. Finally,
+$\mathfrak C(A)=T_x^*C(k)T_x$, so unitary invariance identifies its
+Hilbert--Schmidt difference with the one displayed in
+\eqref{eq:fnd-infinite-bound}.
+The argument does not require a self-adjoint realization of the
+formal difference $A-B$.
+\end{proof}
+
+\begin{proposition}[Retained-phase counting inequality]
+\label{prop:fnd-retained}
+For every strictly contained eccentric annulus and every $k>0$,
+\begin{equation}\label{eq:fnd-retained}
+ N_{r,d}(k^2)\le
+ \mathcal B(k)-\mathcal B(\mu)
+ -\frac1{3\pi}\norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+At frequencies avoiding all three spectra, combine the boundary-index identity,
+\eqref{eq:fnd-phase-trace}, and
+Proposition~\ref{prop:fnd-infinite-cayley}.
+For exceptional frequencies, fix $r,d$ and let regular frequencies
+decrease to $k$. The physical counts tend to the inclusive count.
+The function $\mathcal B$ is continuous, $C(t)-I$ is trace-norm
+continuous, and $T_x$ is norm-continuous in $x$. The right side of
+\eqref{eq:fnd-retained} therefore converges to its displayed value.
+This proves the inequality also at simultaneous inner-disk,
+outer-disk, or annular eigenfrequencies.
+\end{proof}
+
+\section{Scalar correlations and reflection}
+\label{sec:fnd-correlations}
+
+For $k,\mu>0$ and $\ell\in\Z$ define
+\begin{equation}\label{eq:fnd-correlations}
+ L_\ell(k,\mu)=
+ \sum_{m\in\Z}|c_m(k)-c_{m-\ell}(\mu)|^2.
+\end{equation}
+These sums are finite because each $c(t)-1$ is square summable.
+
+\begin{lemma}[Exact weighted identity]
+\label{lem:fnd-weighted}
+For every real $x$,
+\begin{equation}\label{eq:fnd-weighted}
+ \norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2
+ =\sum_{\ell\in\Z}J_\ell(x)^2 L_\ell(k,\mu)
+ \ge\inf_{\ell\in\Z}L_\ell(k,\mu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The $(m,n)$ entry of the matrix on the left is
+$(c_m(k)-c_n(\mu))J_{m-n}(x)$. Sum its squared modulus and set
+$\ell=m-n$. Tonelli's theorem applies to these nonnegative terms.
+Unitarity of $T_x$ gives $\sum_\ell J_\ell(x)^2=1$, proving the
+last inequality.
+\end{proof}
+
+\begin{lemma}[Unit-circle reflection]
+\label{lem:fnd-circle-reflection}
+Define the nonnegative scalar sum
+\begin{equation}\label{eq:fnd-circle-Q}
+ Q_n(t)=\sum_{m\in\Z}\bigl(2-|c_m(t)+c_{m-n}(t)|\bigr).
+\end{equation}
+It is finite, and for every integer $\ell$,
+\begin{equation}\label{eq:fnd-circle-reflection}
+ L_\ell(k,\mu)\ge
+ \max\{Q_{2\ell}(k),Q_{2\ell}(\mu)\}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:fnd-reflection-quarter}
+ L_\ell(k,\mu)\ge\frac14
+ \max\{L_{2\ell}(k,k),L_{2\ell}(\mu,\mu)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For unit complex numbers $u,v,z$,
+\[
+ |u-z|^2+|v-z|^2
+ =4-2\Rea((u+v)\overline z)\ge4-2|u+v|.
+\]
+Pair the indices $m$ and $2\ell-m$ in $L_\ell(k,\mu)$.
+The inner-frequency value is the same at the two indices by evenness,
+whereas the two outer values are $c_m(k)$ and $c_{m-2\ell}(k)$.
+Summing the displayed inequality over all $m$ proves
+$L_\ell(k,\mu)\ge Q_{2\ell}(k)$. Interchange the two frequencies
+and replace $\ell$ by $-\ell$ to obtain the other bound.
+
+If $s=|u-v|^2\in[0,4]$, then
+\[
+ 2-|u+v|=2-\sqrt{4-s}
+ =\frac{s}{2+\sqrt{4-s}},
+ \qquad \frac{s}{4}\le2-|u+v|\le\frac{s}{2}.
+\]
+This proves both finiteness of $Q_n(t)$ and
+\eqref{eq:fnd-reflection-quarter}.
+\end{proof}
+
+\begin{corollary}[A sufficient budget on a rank shell]
+\label{cor:fnd-budget}
+At a rank shell $k=k_j(r)$, the inequality
+\begin{equation}\label{eq:fnd-budget}
+ \inf_{\ell\in\Z}L_\ell(k,\mu)
+ >3\pi\bigl(\mathcal B(k)-\mathcal B(\mu)-j\bigr)
+\end{equation}
+implies $(1-r^2)\lambda_j(r,d)>4j$ for every $0\le d<1-r$.
+In particular, if $\mathcal B'(t)\le t/2+C$ on $[\mu,k]$, it
+suffices that $\inf_\ell L_\ell(k,\mu)>3\pi C\delta$.
+\end{corollary}
+\begin{proof}
+Equations \eqref{eq:fnd-retained} and \eqref{eq:fnd-weighted}
+give $N_{r,d}(k^2)<j$. The count is an integer, so
+$N_{r,d}(k^2)\le j-1$ and $\lambda_j(r,d)>k^2$.
+For the last assertion, integrate the derivative bound and use
+$k^2-\mu^2=4j$ to obtain
+$\mathcal B(k)-\mathcal B(\mu)\le j+C\delta$.
+\end{proof}
+
+
+\section{Quantitative ingredients and their roles}\label{sec:ingredients}
+The circular phases and $L_\ell,Q_n$ have the normalization established
+above. The proofs in the appendices establish the following statements.
+
+\begin{lemma}[Phase budget]\label{lem:global-budget}
+For every $t\ge1$,
+\[
+ \B'(t)\le\frac t2+\frac35.
+\]
+Consequently, if $k\ge\mu\ge1$ and $(k^2-\mu^2)/4=j$, then
+\[
+ 3\pi\{\B(k)-\B(\mu)-j\}\le\frac{9\pi}{5}\delta.
+\]
+\end{lemma}
+The Nicholson reduction covers $t\ge1728$ using two explicit elementary integral certificates. The finite portion consists of
+13,816 closed cells of length $1/8$ in $[1,1728]$; its largest certified
+upper excess is less than $0.571111608<3/5$.
+
+\begin{lemma}[Correlation bounds]\label{lem:correlations-combined}
+The following bounds hold with the full integer angular multiplicity.
+\begin{enumerate}
+\item If $k\ge500$, $\mu>0$, and $\ell\ne0$, then
+\[
+ L_\ell(k,\mu)\ge\frac65k-25.
+\]
+\item If $k\ge200$ and $3/2\le\delta\le k/4$, then
+\[
+ L_0(k,k-\delta)>\frac{149}{100}k-23\ge\frac{27}{20}k+5.
+\]
+\item If $k\ge1000$ and $k/2\le\mu\le4k/5$, then every integer shift
+satisfies
+\[
+ L_\ell(k,\mu)-\frac{9\pi}{5}(k-\mu)>\frac9{20}k.
+\]
+\item If $20\le t\le500$ and $n\ne0$ is even, then
+\[
+ Q_n(t)\ge\frac{27}{20}t-5.
+\]
+\end{enumerate}
+\end{lemma}
+The first and third statements follow from explicit oscillatory estimates. The second now has a direct polynomial proof with nine displayed coefficient comparisons and no parameter grid. The fourth is a
+one-variable interval certificate, with an analytic bound on every
+omitted angular order and all nonoverlapping shifts. It is not an
+assumption that the minimizing shift is zero.
+
+\begin{lemma}[Disk estimates]\label{lem:disk-estimates-combined}
+The following statements hold for inclusive disk counts.
+\begin{align*}
+ E_D(t)&\le\frac4{25}t &&(t\ge1000),\\
+ E_D(t)&\ge-\frac4{25}t-1 &&(t\ge0),\\
+ E_D(t)&\le\frac3{50}t &&(500\le t\le1000),\\
+ E_D(t)&\ge-\frac1{25}t-4 &&(330\le t\le1000).
+\end{align*}
+If $200\le k\le500$ and
+$D(k)-D(\mu)\ge(k^2-\mu^2)/4$, then
+\[
+ \delta<\frac{(27/20)k-5}{9\pi/5}.
+\]
+If $20\le k\le200$ and the same disk inequality holds, then $\mu>10$.
+\end{lemma}
+The infinite disk tail has the explicit bound
+\[
+ |E_D(t)|\le \frac t{28}+27\sqrt t+13t^{1/3}+27
+ <\frac3{20}t\qquad(t\ge65536).
+\]
+The remaining portions of the lemma are gapless one-variable
+certificates. Their counting enclosures and their integer verification
+are described below; in particular they control the intervals between
+disk eigenfrequencies, not just values sampled at integers.
+
+\section{The finite numerical propositions}\label{sec:finite-certificates}
+The mathematical reduction uses the following finite propositions.
+They are computer-assisted inputs, with the accepted source and data
+preserved in the accompanying \path{verification/} directory.
+The original full specification remains there in
+\path{proof_finite_certificates.tex}; it is not repeated here.
+Stored-data audit, fresh special-function evaluation, and mathematical
+proof of the reduction are separate checks.
+
+\subsection{One anchor lemma and two acceptance tests}
+\begin{lemma}[Monotone anchors]\label{lem:anchor}
+Suppose $k^2-\mu^2=4j$, $k\le\kappa$, and
+$0\le\eta/\kappa\le\mu/k$. If either
+\[
+ D(\kappa)-D(\eta)<j
+ \quad\hbox{or}\quad
+ \inf_\ell L_\ell(\kappa,\eta)
+ >3\pi\{\mathcal B(\kappa)-\mathcal B(\eta)-j\},
+\]
+then $N_{r,d}(k^2)<j$ for every original admissible displacement.
+The second test is used only when $\eta>0$; at $\eta=0$ use the disk test.
+\end{lemma}
+\begin{proof}
+Keep the center fixed, shrink the hole radius to $\eta/\kappa$,
+and increase the energy to $\kappa^2$. Both changes can only increase
+the inclusive Dirichlet count. The smaller hole remains strictly
+contained. Disk subtraction or the retained-phase inequality bounds
+this larger count by a number strictly less than $j$.
+At $\eta=0$, the comparison domain is the filled disk and its
+inclusive count is exactly $D(\kappa)$.
+\end{proof}
+
+For completeness, the uniform all-shift correlation calculation is
+finite. Put $a_m(t)=c_m(t)-1$. If finite rational complex sequences
+$A(t)$ satisfy $\|a(t)-A(t)\|_1\le\epsilon_t$ and
+$|A_m(k)-A_{m-\ell}(\mu)|<3$, then
+\begin{align*}
+\inf_\ell L_\ell(k,\mu)\ge{}&
+ \|A(k)\|_2^2+\|A(\mu)\|_2^2\\
+&-2\max\left\{0,\max_\ell\Rea
+       \sum_m A_m(k)\overline{A_{m-\ell}(\mu)}\right\}
+ -5(\epsilon_k+\epsilon_\mu).
+\end{align*}
+Indeed, the exact differences have modulus at most two, so the
+squared-norm error is at most five times the $\ell^1$ error.
+Only finitely many shifts overlap; every other cross-correlation
+is zero. Quantization to denominator $Q$ reduces the comparison to
+integer arithmetic, with an explicit overflow bound before acceptance.
+
+\subsection{The compact two-frequency cover}
+For $k\le20$, only $3\le j\le99$ remain. The radial bound excludes
+$r\ge8j/(8j+9)$, since its normalized lower bound, using $\pi^2>9$,
+is
+\[
+4j+\frac94-\frac{144j+81}{256j^2}>4j.
+\]
+For each rank, the saved closed rational cells $[u,v]$ cover
+\[
+0\le r\le\min\left\{\sqrt{1-j/100},\frac{8j}{8j+9}\right\}.
+\]
+Their anchors obey
+$\kappa\ge\sqrt{4j/(1-v^2)}$ and $0\le\eta\le u\kappa$.
+Lemma~\ref{lem:anchor} therefore applies. The file
+\path{certification_cover_20.jsonl} has 1038 cells, comprising
+716 disk tests and 322 direct-phase tests. The least phase margin
+is greater than $1/2$. A fresh outward-Decimal replay recomputed
+every anchor during the present review. Direct phase sums are kept
+here; the derivative bound is not assumed below argument one.
+
+For $20\le k\le200$, a disk-prefix comparison gives
+\[
+ \inf_{20\le t\le200}\{t^2/4-D(t)\}
+ \ge\frac{121265}{16384}
+ >\frac{112097}{16384}
+ \ge\sup_{0\le t\le10}\{t^2/4-D(t)\}.
+\]
+Thus disk subtraction excludes $\mu\le10$. The retained closed
+rectangles
+\[
+[i/8,(i+1)/8]\times[h/8,(h+1)/8],\qquad
+160\le i\le1599,\quad80\le h\le i-10,
+\]
+cover the required region $10<\mu<k-13/10$, including the smaller
+residual region used in this revision. A failed test bisects a side
+at its dyadic midpoint. On $[a,b]\times[c,e]$, define
+\[
+j_- =\max\{3,\lceil(a^2-e^2)/4\rceil\},\qquad
+j_+=\lfloor(b^2-c^2)/4\rfloor.
+\]
+Every intersecting exact rank lies between these integers. The anchor
+is $(b,c)$. Each accepted leaf satisfies either
+\[
+D(b)-D(c)<j_-
+\]
+or
+\[
+\underline L(b,c)>3\pi\left\{
+\frac{b^2-c^2}{4}+\frac35(b-c)-j_-\right\}.
+\]
+Here $c\ge10$ permits the derivative budget, and $\underline L$ is
+the rational all-shift lower bound above. These are the only two
+tests used by the accepted leaves. There are 1,138,336 leaves:
+872,342 disk tests and 265,994 phase tests, using 1505 circle anchors.
+The least strict phase margin is
+\[
+\frac{28258171718722763223129}{167772160000000000000000}>0.
+\]
+The exact audit checks the subdivision of each initial rectangle,
+the rank ranges, and every saved comparison. The files are
+\path{certification_rectangles_20_200_slope_3-5.csv.gz},
+\path{certification_circles_20_200_slope_3-5.npz}, and their matching
+summary. Regenerating their special-function enclosures is a separate
+stronger verification mode.
+
+\subsection{The one-frequency disk certificates}
+Write $F_D(t)=t^2/4-D(t)$. At the 64001 dyadic nodes $t_n=n/128$
+through 500, the data give directed disk brackets $D_-(t_n)\le
+D(t_n)\le D_+(t_n)$. Monotonicity gives, on every closed cell,
+\[
+ F_D(t)\le t_n^2/4-D_-(t_{n-1}),\quad t_{n-1}\le t\le t_n,
+\]
+and
+\[
+ F_D(t)\ge t_n^2/4-D_+(t_{n+1}),\quad t_n\le t\le t_{n+1}.
+\]
+A running maximum of the upper bounds therefore controls all smaller
+arguments, rather than sampled values alone. Comparing that prefix
+with the lower bound at $k$ proves
+\[
+200\le k\le500,\quad D(k)-D(\mu)\ge(k^2-\mu^2)/4
+\quad\Longrightarrow\quad
+\delta<\frac{27k/20-5}{9\pi/5}.
+\]
+The least strict prefix gap is $157831/65536$.
+The same file, \path{root_disk_width_nodes.csv.gz}, proves the
+small-$\mu$ exclusion used above.
+
+For $E_D(t)=D(t)-t^2/4+t/2$, closed-cell disk brackets also prove
+the following envelopes:
+\begin{center}
+\begin{tabular}{c|c|c|r}
+Interval&Upper bound&Lower bound&Cells\\\hline
+$[3,500]$&---&$-4t/25-1$&3977\\
+$[330,500]$&---&$-t/25-4$&2592\\
+$[500,1000]$&$3t/50$&$-t/25-4$&8584\\
+$[1000,5000]$&$t/20$&$-t/20$&64274\\
+$[5000,65536]$&$4t/25$&$-4t/25-1$&242144
+\end{tabular}
+\end{center}
+On $[a,b]$, the exact sufficient comparisons are
+\[
+D_+(b)\le a^2/4-(1/2-A)a
+\quad\Longrightarrow\quad E_D(t)\le At,
+\]
+and
+\[
+D_-(a)\ge b^2/4-(1/2+B)b-C
+\quad\Longrightarrow\quad E_D(t)\ge-Bt-C.
+\]
+The comparison quadratics are increasing on the stated ranges.
+Adjacency and every integer inequality are checked. The lower bound
+on $[0,3]$ follows directly from $D\ge0$; the analytic disk remainder
+extends both coarse envelopes beyond 65536. Thus no new finite
+geometry or eigenvalue calculation is hidden in the final assembly.
+
+\subsection{Scope of numerical verification}
+The unchanged manifest identifies all accepted inputs. The current
+stored-data audit checked the entire compact cover, disk envelopes,
+prefix nodes and reflection cells. The fresh low-frequency replay
+also recomputed the Bessel functions, phase lifts, angular tails and
+all-shift correlations at all 1038 anchors. The finite phase-derivative
+grid, MPFR circle/reflection enclosures and disk brackets were not
+all freshly regenerated in this revision. The supplied reproduction
+driver distinguishes accepted-data audit from full regeneration.
+The associated report records source identities, commands and limits.
+
+
+\section{Completion of the proof}\label{sec:completion}
+We now prove Theorem~\ref{thm:main}. After ranks one and two, the elementary exclusions leave only
+\[
+k^2-\mu^2=4j,\qquad j\ge3,\qquad \mu>1,\qquad
+\delta=k-\mu>3/2,\qquad D(k)-D(\mu)\ge j.
+\]
+The derivative budget is therefore valid on every residual exact
+shell. Widened low-frequency anchors retain their direct-phase test.
+We use the centered estimate only at $k\ge200$.
+
+\paragraph{Frequencies at most 20.}
+The closed radius-cell certificate described above covers every possible
+rank $3\le j\le99$ below this frequency, with the strict radial collar
+covering its omitted upper endpoint. It proves $N(k^2)<j$ uniformly in
+$d$. No higher rank can have $k\le20$, since $k^2=4j/(1-r^2)>4j$.
+
+\paragraph{Frequencies from 20 through 200.}
+Lemma~\ref{lem:disk-estimates-combined} gives $\mu>10$ on the residual
+set, and the radial exclusion gives $\delta>3/2$. The rectangle certificate covers
+every such exact-rank shell. Its anchor comparison yields
+$N(k^2)<j$, including cell edges, disk poles, and arbitrary admissible
+displacements.
+
+\paragraph{Frequencies from 200 through 500.}
+The disk-deficit certificate gives
+\[
+ \delta<\frac{(27/20)k-5}{9\pi/5}<\frac k4,
+\]
+where the last inequality follows already from $\pi>3$.
+For $\ell\ne0$, reflection and the finite reflection certificate give
+$L_\ell(k,\mu)\ge(27/20)k-5$. For $\ell=0$, the centered estimate gives
+$L_0>(149/100)k-23\ge(27/20)k+5$. Consequently
+\[
+ \inf_{\ell\in\Z}L_\ell(k,\mu)>\frac{9\pi}{5}\delta
+ \ge3\pi\{\B(k)-\B(\mu)-j\}.
+\]
+The retained-phase counting inequality proves the required strict count.
+
+\paragraph{Frequencies from 500 through 1000.}
+Disk subtraction excludes $r<4/5$. Indeed, when $\mu\le330$,
+\[
+ D(k)-D(\mu)-j
+ =-\frac\delta2+E_D(k)-E_D(\mu)
+ \le-\frac{11}{25}k+\frac{33}{50}\mu+1
+ \le-\frac65<0.
+\]
+When $\mu\ge330$ and $r<4/5$,
+\[
+ D(k)-D(\mu)-j
+ \le-\frac{11}{25}k+\frac{27}{50}\mu+4
+ <-\frac1{125}k+4\le0.
+\]
+Thus a residual shell has $r\ge4/5$, and so $\delta\le k/5$.
+The nonzero-shift and centered bounds give
+$\inf_\ell L_\ell\ge6k/5-25$. Moreover,
+\[
+ \frac65k-25-\frac{9\pi}{5}\delta
+ \ge\left(\frac65-\frac{9\pi}{25}\right)k-25
+ >\frac{65}{7}>0,
+\]
+using $k\ge500$ and $\pi<22/7$. The retained-phase inequality again
+proves $N(k^2)<j$.
+
+\paragraph{Frequencies at least 1000.}
+If $r<1/2$, the global disk bands imply
+\[
+ D(k)-D(\mu)-j
+ \le-\frac\delta2+\frac4{25}(k+\mu)+1
+ \le-\frac1{100}k+1<0.
+\]
+If $1/2\le r\le4/5$, the third correlation bound in
+Lemma~\ref{lem:correlations-combined} pays the phase budget strictly.
+Finally, if $r\ge4/5$, then $\delta\le k/5$ and the first two
+correlation bounds give
+\[
+ \inf_\ell L_\ell-\frac{9\pi}{5}\delta
+ \ge\left(\frac65-\frac{9\pi}{25}\right)k-25>0.
+\]
+These cases exhaust all radii, frequencies, and ranks. Hence
+$N_{r,d}(k_j(r)^2)\le j-1$ for every $j$, proving
+$(1-r^2)\lambda_j(r,d)>4j$. Scaling gives the general-radius form.
+\hfill$\square$
+
+\section{Verification scope}
+The certificates consist of finite arithmetic statements, explicit
+interval enclosures, and a closed cover. No numerical Ritz eigenvalue
+is used as a lower spectral bound. The implementation relies on MPFR
+4.2.1 for correctly rounded Bessel and elementary evaluations; the
+low-frequency series verifier uses Python Decimal with outward
+rounding. Exact integer arithmetic performs the acceptance tests.
+The source and recorded certificates are included in the accompanying
+verification package. The current review checked the new analytic simplifications, the operator passage and the final assembly, and replayed the complete stored-data audit and every low-frequency anchor. The other MPFR enclosures and the finite phase-derivative grid were not all regenerated. These checks are distinct from a complete independent numerical reproduction, proof-assistant formalization and external peer review.
+
+\appendix
+\clearpage
+\section{The circular phase derivative}\label{app:phase}
+For $\nu\geq0$ and $t>0$, put
+\[
+ \omega_\nu(t)=\frac{4}{\pi t\{J_\nu(t)^2+Y_\nu(t)^2\}},
+ \qquad
+ \B'(t)=\frac{\omega_0(t)+2\sum_{m=1}^\infty\omega_m(t)}{2\pi}.
+\]
+The sums converge by the fixed-argument large-order Bessel estimates.
+
+\begin{theorem}
+For every $t\geq1728$,
+\[
+ \B'(t)\leq\frac t2+\frac{35717}{19200\pi}<\frac t2+\frac35.
+\]
+The proof uses two elementary integral inequalities certified by the
+accompanying outward-rounded script \path{weighted_bprime_certificate.py}.
+No Bessel function is evaluated by that script.
+\end{theorem}
+
+\subsection*{1. Two consequences of Nicholson's integral}
+
+We use Nicholson's formula
+\[
+ J_\nu(t)^2+Y_\nu(t)^2
+ =\frac8{\pi^2}\int_0^\infty
+       K_0(2t\sinh u)\cosh(2\nu u)\,du.
+\tag{A.1}
+\]
+This is DLMF 10.9.30.  The positive integral representation
+$K_0(z)=\int_0^\infty e^{-z\cosh u}\,du$ is DLMF 10.32.9.
+
+\paragraph{A global elementary lower bound for $K_0$.}
+Changing variables $s=z(\cosh u-1)$ gives
+\[
+ K_0(z)=e^{-z}\int_0^\infty
+          \frac{e^{-s}}{\sqrt{s}\sqrt{s+2z}}\,ds
+ \geq e^{-z}\sqrt{\frac\pi{2z+1/2}},\qquad z>0.
+\tag{A.2}
+\]
+Indeed, apply Jensen's inequality to the convex function
+$s\mapsto(s+2z)^{-1/2}$ and the Gamma distribution with shape $1/2$,
+whose mean is $1/2$.
+
+\paragraph{Bulk comparison.}
+Put $a=\nu/t<1$ and
+\[
+ I_t(a)=\int_0^\infty K_0(v)
+ \frac{\cosh(2\nu\operatorname{arsinh}(v/(2t)))}
+      {\sqrt{1+(v/(2t))^2}}\,dv,
+ \qquad I_0(a)=\frac\pi{2\sqrt{1-a^2}}.
+\]
+Changing variables $v=2t\sinh u$ in (A.1) gives
+$\omega_\nu(t)=\pi/I_t(a)$.  Moreover,
+$I_0(a)=\int_0^\infty K_0(v)\cosh(av)\,dv$.
+The elementary inequalities
+\[
+ 0\leq u-\operatorname{arsinh}u\leq u^3/6,
+ \qquad 0\leq1-(1+u^2)^{-1/2}\leq u^2/2
+\]
+therefore give
+\begin{align*}
+ 0\leq I_0(a)-I_t(a)
+ &\leq\frac{I_0''(a)}{8t^2}
+       +\frac{aI_0'''(a)}{24t^2}\\
+ &=\frac{\pi(1+4a^2)}{16t^2(1-a^2)^{7/2}}.
+\end{align*}
+Thus, if
+\[
+ E(a,t):=\frac{1+4a^2}{8t^2(1-a^2)^3}<1,
+\]
+then
+\[
+ 2\sqrt{1-a^2}\leq\omega_\nu(t)
+ \leq2\sqrt{1-a^2}
+      +\frac{1+4a^2}{4t^2(1-a^2)^{5/2}\{1-E(a,t)\}}.
+\tag{A.3}
+\]
+
+\subsection*{2. A universal turning-point majorant}
+
+Define, for $s\in\mathbb R$,
+\[
+ F(s)=\int_0^3
+ \frac{\exp\{-2sv-(42/125)v^3\}}
+      {\sqrt{(1011/1000)v+1/1152}}\,dv,
+ \qquad U(s)=\frac{2\sqrt\pi}{F(s)}.
+\tag{A.4}
+\]
+Let $\rho=t^{1/3}\geq12$ and $\nu=t-s\rho\geq0$.  We claim
+\[
+ \omega_\nu(t)\leq\rho^{-1}U(s).
+\tag{A.5}
+\]
+For $0\leq u\leq1/4$,
+\[
+ \sinh u\leq u+\frac{21}{125}u^3.
+\]
+For example, the series for $(\sinh u-u)/u^3$ is bounded above by
+$1/6+(1/1920)/(1-1/672)<21/125$.
+Restrict (A.1) to $0\leq u\leq3/\rho\leq1/4$, use (A.2) and
+$\cosh(2\nu u)\geq e^{2\nu u}/2$, and set $v=\rho u$.
+Then
+\[
+ -2t\sinh u+2\nu u\geq-2sv-(42/125)v^3,
+\]
+and
+\begin{align*}
+ 4t\sinh u+\tfrac12
+ &\leq4\rho^2\left(v+\frac{21v^3}{125\rho^2}
+                         +\frac1{8\rho^2}\right)\\
+ &\leq4\rho^2\left(\frac{1011}{1000}v+\frac1{1152}\right).
+\end{align*}
+Consequently,
+\[
+ J_\nu(t)^2+Y_\nu(t)^2
+ \geq\frac2{\pi^{3/2}\rho^2}F(s),
+\]
+which proves (A.5).
+
+\begin{lemma}[Certified elementary inequalities]
+For the functions in (A.4),
+\[
+ \int_{-\infty}^1U(s)\,ds<\frac72,
+ \qquad U(13/12)<\frac{13}{4}.
+\tag{A.6}
+\]
+\end{lemma}
+
+\begin{proof}
+The function $U$ is increasing. For $s\leq-3$, restrict $F(s)$
+to $1\leq v\leq2$. On that interval its denominator is less than
+$3/2$ and $6v-(42/125)v^3>28/5$.
+The degree-14 Taylor polynomial of $e^{28/5}$ exceeds $270$.
+Since $\sqrt\pi<9/5$, this proves
+\[
+ U(s)<\frac1{50}e^{2(s+3)},\qquad
+ \int_{-\infty}^{-3}U(s)\,ds<\frac1{100}.
+\]
+On $[-3,1]$, use the 800 right endpoint rectangles of width $1/200$.
+For each of their endpoint values, bound $F(s)$ from below on the
+1200 intervals $[i/400,(i+1)/400]$ as follows. The exponent
+$-2sv-(42/125)v^3$ is concave in $v\geq0$, so its minimum on an
+interval is an endpoint value. Multiply the exponential of that
+minimum by the exact integral of
+$\{(1011/1000)v+1/1152\}^{-1/2}$ on the interval.
+The same lower sum is used at $s=13/12$.
+
+The accompanying verifier performs these finite sums with precision
+40 using outward rounding after every potentially inexact operation.
+It uses $\pi<22/7$, rather than a numerical approximation to $\pi$.
+Its certified outputs, rounded outwards again here, are
+\[
+ \int_{-\infty}^1U(s)\,ds<3.496617220,
+ \qquad U(13/12)<3.236971895.
+\]
+These imply (A.6). The exponential and square-root operations use
+correctly rounded Decimal operations, widened by the adjacent
+representable number in the needed direction. All integration
+errors are bounded by the explicit lower sums above; there is no
+unvalidated quadrature error.
+\end{proof}
+
+We also need a derivative estimate that avoids a first-order
+summation loss at the turning point. Let $\mathbb E_s$ denote
+expectation with respect to the probability density proportional
+to the integrand in $F(s)$. Differentiation gives
+\[
+ U'(s)=2U(s)\mathbb E_s[v],\qquad
+ U''(s)=4U(s)\{2\mathbb E_s[v]^2-\mathbb E_s[v^2]\}.
+\]
+Since $0\leq v\leq3$ and
+$0\leq\mathbb E_s[v]^2\leq\mathbb E_s[v^2]$,
+\[
+ |U''(s)|\leq4U(s)\mathbb E_s[v^2]
+ \leq12U(s)\mathbb E_s[v]=6U'(s).
+\tag{A.7}
+\]
+In particular,
+$\int_{-\infty}^a|U''(s)|\,ds\leq6U(a)$.
+
+\subsection*{3. The bulk sum}
+
+Fix $t\geq1728$, write $\rho=t^{1/3}$, and set
+\[
+ M=\lfloor t-\rho\rfloor,\qquad
+ s_0=\frac{t-M}{\rho}\in[1,13/12],\qquad
+ W(y)=2\sqrt{1-y^2/t^2}\quad(0\leq y\leq t).
+\]
+For $0\leq m\leq M$, (A.3) applies with
+\[
+ E(m/t,t)\leq\frac5{8(2-1/\rho^2)^3}<\frac2{25}.
+\]
+Thus $\omega_m(t)\leq W(m)+e(m)$, where
+\[
+ e(y)=\frac{25\{1+4(y/t)^2\}}
+            {92t^2\{1-(y/t)^2\}^{5/2}}.
+\]
+The function $e$ is increasing, so
+\[
+ \sum_{m=0}^M e(m)\leq\int_0^M e(y)\,dy+e(M)<\frac3{16}.
+\tag{A.8}
+\]
+Here are explicit arithmetic details for the last inequality.
+An antiderivative of $(1+4z^2)(1-z^2)^{-5/2}$ is
+\[
+ \frac z{\sqrt{1-z^2}}+
+ \frac{5z^3}{3(1-z^2)^{3/2}}.
+\]
+Since $M/t\leq1-\rho^{-2}$ and
+$\sqrt{2-\rho^{-2}}\geq7/5$, the left side of (A.8) is at most
+\[
+ \frac{25}{92}
+ \left\{\frac1{144a}+\frac5{3a^3}+\frac5{12a^5}\right\}
+ =\frac{41737625}{222659136}<\frac3{16},\qquad a=\frac75.
+\]
+
+By concavity of $W$,
+\[
+ W(0)+2\sum_{m=1}^M W(m)
+ \leq2\int_0^M W(y)\,dy+W(M).
+\tag{A.9}
+\]
+
+\subsection*{4. Matching the bulk and turning-point sums}
+
+For $y\geq M$, set
+$u(y)=\rho^{-1}U((t-y)/\rho)$.  By (A.5),
+$\omega_m(t)\leq u(m)$ for $m\geq M$.
+The composite trapezoidal rule with its Peano kernel gives
+\[
+ 2\sum_{m=M+1}^\infty u(m)
+ \leq2\int_M^\infty u(y)\,dy-u(M)
+        +\frac14\int_M^\infty|u''(y)|\,dy.
+\tag{A.10}
+\]
+All tails converge exponentially. By (A.7),
+\[
+ \int_M^\infty|u''(y)|\,dy
+ \leq\frac6{\rho^2}U(s_0).
+\]
+Moreover, (A.3) and (A.5), applied at $m=M$, imply
+$W(M)\leq\omega_M(t)\leq u(M)$. Thus the endpoint terms
+$W(M)-u(M)$ arising from (A.9)--(A.10) have the favorable sign.
+
+Combining (A.8)--(A.10) and
+$2\int_0^tW(y)\,dy=\pi t$, we obtain
+\[
+ \B'(t)\leq\frac t2+\frac1\pi
+ \left\{\mathcal E+\frac3{16}
+       +\frac{3U(s_0)}{4\rho^2}\right\},
+\tag{A.11}
+\]
+where
+\[
+ \mathcal E=
+ \int_{-\infty}^{s_0}U(s)\,ds
+ -\int_0^{s_0}2\sqrt{s(2-s/\rho^2)}\,ds.
+\]
+For $0\leq s\leq1$, the second integrand is at least
+$2(141/100)\sqrt{s}$, because $\rho\geq12$.
+For $1\leq s\leq s_0\leq13/12$, it is at least $141/50$.
+Using (A.6) and $s_0-1\leq1/12$ gives
+\[
+ \mathcal E\leq\frac72-\frac{47}{25}
+       +\frac1{12}\left(\frac{13}{4}-\frac{141}{50}\right)
+ =\frac72-\frac{47}{25}+\frac{43}{1200}.
+\]
+Also $3U(s_0)/(4\rho^2)\leq13/768$. Therefore the expression in
+braces in (A.11) is at most
+\[
+ \frac72-\frac{47}{25}+\frac{43}{1200}
+ +\frac3{16}+\frac{13}{768}
+ =\frac{35717}{19200}<\frac{15}{8}<\frac{3\pi}{5},
+\]
+where the last comparison uses $\pi>25/8$.
+This proves the theorem.
+
+\paragraph{Sources.}
+Nicholson's formula and the positive representation of $K_0$:
+\url{https://dlmf.nist.gov/10.9.E30} and
+\url{https://dlmf.nist.gov/10.32.E9}.
+Decimal arithmetic documentation:
+\url{https://docs.python.org/3/library/decimal.html}.
+
+\subsection*{The compact interval $1\le t\le1728$}
+Here we specify the finite computation completing the phase-derivative
+lemma. After substituting $v=2t\sinh u$ in Nicholson's formula,
+\[
+ t(J_m(t)^2+Y_m(t)^2)=\frac4{\pi^2}\int_0^\infty K_0(v)
+ \frac{\cosh(2m\operatorname{arsinh}(v/(2t)))}
+      {\sqrt{1+(v/(2t))^2}}\,dv.
+\]
+For $m=0$ the integrand factor increases with $t$; for $m\ge1$ it
+decreases. Indeed, on writing $v/(2t)=\sinh u$, the logarithmic
+derivative of $\cosh(2mu)/\cosh u$ has sign
+$2m\tanh(2mu)-\tanh u\ge0$. Therefore $\omega_0(t)$ decreases and
+each $\omega_m(t)$, $m\ge1$, increases. For a closed cell $[a,b]$,
+\[
+ \B'(t)\le\frac{\omega_0(a)+2\sum_{m\ge1}\omega_m(b)}{2\pi}
+ \qquad(a\le t\le b).
+\tag{A.12}
+\]
+All cells have $a=n/8$, $b=(n+1)/8$, $8\le n<13824$.
+
+The verifier evaluates $J_0,J_1,Y_0,Y_1$ by directed MPFR operations,
+then uses the exact Bessel recurrence. The following energy estimate
+prevents artificial exponential widening in its oscillatory range.
+For a homogeneous recurrence $z_{n+1}=2nz_n/t-z_{n-1}$, define
+\[
+ H_n=z_n^2+z_{n-1}^2-\frac{2n}{t}z_nz_{n-1}.
+\]
+For $n<t$, the eigenvalues of this quadratic form are $1\pm n/t$.
+The recurrence preserves the form with coefficient $n/t$, and changing
+that coefficient to $(n+1)/t$ gives
+\[
+ H_{n+1}\le H_n\frac{t-n+1}{t-n}.
+\]
+The product telescopes. Consequently every homogeneous propagator
+between indices at most $M=\lfloor t\rfloor-1$ has Euclidean norm at
+most $2t$, since $t-M\ge1$.
+
+At precision 512 bits the program verifies, for each step, that the
+computed central recurrence has residual at most
+$\varepsilon=2^{-470}$ for the \emph{exact} coefficient $2n/t$.
+It also checks both initial errors against $\varepsilon$. Each local
+residual is a one-component forcing of the error recurrence; hence
+every bulk component lies within
+\[
+ R=2t(M+2)\varepsilon
+\]
+of its computed center. After order $M$, the code restores these
+intervals for both preceding components and continues ordinary
+outward interval recurrence. The few points with $\lfloor t\rfloor<3$
+use interval recurrence from the outset.
+
+The angular cutoff is $N=\lceil t\rceil+100$. The code checks
+$Y_N,Y_{N-1}<0$ and, with $z_n=-Y_n$, verifies
+$z_N/z_{N-1}\ge N/t$. Since $N\ge t+1$, the recurrence proves
+\[
+ \frac{z_{n+1}}{z_n}\ge\frac{2n}{t}-\frac tn
+ \ge\frac{n+1}{t}\qquad(n\ge N).
+\]
+Thus, with $\rho=t^2/(N+1)^2<1$, the omitted positive-order velocity
+sum is at most
+\[
+ \frac{4}{\pi t z_N^2}\frac{\rho}{1-\rho}.
+\tag{A.13}
+\]
+Every denominator is bounded from below, and all final upper bounds
+are directed upward. The acceptance test is the exact MPFR comparison
+of the right side of (A.12), including (A.13), with $a/2+3/5$.
+No binary64 number is used to accept a cell.
+
+The program \texttt{root\_bprime\_stable.c}, together with its shared
+utilities \texttt{root\_bprime\_verify.c}, passed all 13,816 cells.
+Its largest upward enclosure for the excess over $a/2$ was less than
+$0.571111608$, attained on $[1,9/8]$. The recorded output is
+\texttt{root\_bprime\_stable\_certificate.txt}. Both the interval
+implementation and the energy estimate were independently checked.
+Combined with the analytic half-line proof, this establishes
+$\B'(t)\le t/2+3/5$ for every $t\ge1$.
+
+\clearpage
+\section{Nonzero shifts at large frequencies}\label{app:nonzero}
+\hypertarget{nonzero-statement}{%
+\subsection{Statement}\label{nonzero-statement}}
+
+With the notation of the manuscript, for every \(k \ge 500\), every
+\(\mu > 0\), and every nonzero integer \(\ell\),
+
+\[
+L_\ell(k,\mu)\ge \frac65 k-25.
+\]
+
+The proof uses the FLPS phase enclosure of Filonov, Levitin,
+Polterovich, and Sher:
+
+\[
+0\le \Psi_t(m)-\arg c_m(t)
+\le e_t(m):=\frac{3+2(m/t)^2}{12t(1-(m/t)^2)^{3/2}},\qquad |m|<t,
+\tag{B.1}
+\]
+
+where the arguments are taken with the appropriate continuous lifts (and
+adjusted by integer multiples of \(2 \pi\) for negative integer orders).
+Here
+
+\[
+\Psi_t(u)=2\bigl(\sqrt{t^2-u^2}-u\arccos(u/t)\bigr)+\pi/2.
+\]
+
+Only the absolute-value version of (B.1) is used.
+
+\hypertarget{nonzero-circle-reflection}{%
+\subsection{1. Circle reflection}\label{nonzero-circle-reflection}}
+
+Put
+
+\[
+Q_n(t):=\sum_{m\in\mathbb Z}\bigl(2-|c_m(t)+c_{m-n}(t)|\bigr).
+\]
+
+The evenness \(c_{-m}=c_m\) and pointwise minimization on the unit
+circle give
+
+\[
+L_\ell(k,\mu)\ge Q_{2\ell}(k).
+\tag{B.2}
+\]
+
+Indeed, pair \(m\) with \(2\ell-m\); both inner factors equal
+\(c_{m-\ell}(\mu)\). For unit complex numbers \(u,v,z\),
+
+\[
+|u-z|^2+|v-z|^2\ge4-2|u+v|.
+\]
+
+Summing and dividing by two gives (B.2). By reflection \(Q_{-n}=Q_n\);
+hence only positive even \(n\) matter. Every summand of \(Q_n\) is
+nonnegative, so angular windows can be discarded.
+
+Write
+
+\[
+q(\phi)=2-2|\cos(\phi/2)|=2-\sqrt{4-s},\qquad s=2-2\cos\phi.
+\]
+
+We will prove \(Q_n(t) \ge 6t/5-25\) for every positive even \(n\) and
+\(t\ge 500\).
+
+\hypertarget{nonzero-three-minorants}{%
+\subsection{2. Three minorants}\label{nonzero-three-minorants}}
+
+We use \(q(\phi) \ge (1-\cos(\phi))/2\), i.e.~\(q\ge s/4\), and the
+sharper elementary minorant
+
+\[
+q(\phi)\ge P_2(\phi):=\frac23-\frac79\cos\phi+\frac19\cos2\phi.
+\tag{B.3}
+\]
+
+Equivalently, \(2-\sqrt{4-s} \ge s/6+s^2/18\). For \(y=\sqrt{4-s}\),
+divide by \(s\) (then take the limit at \(s=0\)): the remaining
+inequality is exactly \((y-1)^2(y+4)\ge 0\). The sum of absolute Fourier
+coefficients of \(P_2\), excluding the constant, is \(8/9\); their sum
+after division by harmonic order is \(5/6\); its derivative is bounded
+by \(1\).
+
+The main minorant is
+
+\[
+P_4(\phi)=\alpha+\sum_{h=1}^4\beta_h\cos(h\phi),
+\tag{B.4}
+\]
+
+where, with \(r=\sqrt{5}\),
+
+\[
+\begin{aligned}
+\alpha&=(8-2r)/5,\\
+\beta_1&=-(16+2r)/25,\\
+\beta_2&=(-12+7r)/25,\\
+\beta_3&=(-8+3r)/25,\\
+\beta_4&=(-4+2r)/25.
+\end{aligned}
+\]
+
+Then
+
+\[
+P_4\le q,\quad P_4(0)=0,
+\quad S:=\sum_{h=1}^4|\beta_h|=\frac{8(1+\sqrt5)}{25}<\frac{26}{25},
+\]
+
+\[
+W:=\sum_{h=1}^4\frac{|\beta_h|}{h}=\frac{7+3\sqrt5}{15}<\frac{457}{500},
+\qquad
+\|P_4'\|_\infty\le\sum_{h=1}^4h|\beta_h|=\frac{3\sqrt5}{5}<\frac{27}{20}.
+\tag{B.5}
+\]
+
+For a direct proof, put $v=|\cos(\phi/2)|$. Then
+\begin{align*}
+q(\phi)-P_4(\phi)
+={}&\frac{32}{25}(1-v)
+\left(v^2-\frac{\sqrt5}{2}v+\frac14\right)^2\\
+&\cdot\{(1+\sqrt5)+(5\sqrt5-4)v
++(24-8\sqrt5)v^2+(8\sqrt5-16)v^3\}.
+\end{align*}
+Every factor is nonnegative for $0\le v\le1$, since $2<\sqrt5<3$.
+This proves the minorant by an explicit polynomial identity.
+
+\hypertarget{nonzero-integrated-phase-errors-and-evanescent-tails}{%
+\subsection{3. Integrated phase errors and evanescent
+tails}\label{nonzero-integrated-phase-errors-and-evanescent-tails}}
+
+If \(0<a<1\), monotonicity of \(e_t(u)\) for positive \(u\) gives
+
+\[
+\sum_{|m|\le at}e_t(m)
+\le E(a,t):=\frac{5a}{6\sqrt{1-a^2}}-\frac{\arcsin a}{3}
++\frac{3+2a^2}{6t(1-a^2)^{3/2}}.
+\tag{B.6}
+\]
+
+We use the following elementary consequences:
+
+\[
+E(49/50,t)<4,\qquad E(479/500,t)<5/2\qquad(t\ge500).
+\tag{B.7}
+\]
+
+The first follows already from \(\arcsin a\ge a\) and
+\(\sqrt{99}>497/50\). For the second use \(\arcsin a\ge a+a^3/6\),
+\(\sqrt{1-(479/500)^2}>2867/10000\), and
+\((3+2a^2)/(12(1-a^2)^{3/2})<18\). These are rational inequalities after
+squaring the positive square roots.
+
+The Bessel generating contour of radius \(3/2\) gives, for integers
+\(\nu \ge 11t/10\),
+
+\[
+|J_\nu(t)|\le (3/2)^{-\nu}e^{5t/12}\le e^{-t/40}.
+\]
+
+Here \((11/10)\log(3/2)-5/12>1/40\); the alternating series of
+\(\log(1+1/2)\) proves it. Nicholson's integral gives the uniform lower
+bound
+
+\[
+J_\nu(t)^2+Y_\nu(t)^2\ge\frac2{\pi t}\left(1-\frac1{8t^2}\right).
+\]
+
+Consequently,
+
+\[
+|c_\nu(t)-1|\le\varepsilon(t):=3\sqrt t\,e^{-t/40},\qquad \nu\ge11t/10,
+\qquad t\varepsilon(t)<1/7\quad(t\ge500).
+\tag{B.8}
+\]
+
+The last function is decreasing for \(t\ge 500\), and the value at 500
+is \(<1/7\) (e.g.~bound \(\exp(25/2)\) from below by its positive Taylor
+series). Negative orders follow by evenness.
+
+\hypertarget{nonzero-exponential-sum-bounds}{%
+\subsection{4. Exponential-sum bounds}\label{nonzero-exponential-sum-bounds}}
+
+If the increments of a real sequence \(F(m)\) are monotone and lie in
+\([\lambda,2\pi-\kappa]\), where \(0<\lambda,\kappa\le \pi\), then
+
+\[
+\left|\sum e^{iF(m)}\right|\le1+\frac2\lambda+\frac2\kappa.
+\tag{B.9}
+\]
+
+If all increments lie in \([\lambda,\pi]\), the sharper bound
+\(1+2/\lambda\) holds. These follow by summation by parts with
+
+\[
+\frac1{e^{iu}-1}=-\frac12-\frac i2\cot(u/2).
+\]
+
+For the common-bulk phase
+
+\[
+\phi(m)=\Psi_t(m)-\Psi_t(m-n),
+\]
+
+one has
+
+\[
+\phi'(m)=2\left(\arccos\frac{m-n}{t}-\arccos\frac mt\right)\ge2n/t.
+\]
+
+On the intersection of the two bulk intervals, this derivative decreases
+up to \(n/2\) and increases thereafter. Splitting the integer set at
+\(\operatorname{floor}(n/2)\) gives two monotone-increment sums. If a
+harmonic \(h \phi\) stays below \(2\pi-\kappa\), (B.9) therefore gives
+
+\[
+|S_h|:=\left|\sum_Ie^{ih\phi(m)}\right|
+\le2+\frac{2t}{hn}+\frac4\kappa.
+\tag{B.10}
+\]
+
+When the harmonic increments are at most \(\pi\), omit \(4/\kappa\).
+
+For a single bulk phase, \(\Psi_t'(m)+2\pi\) lies in
+\([2 \arccos(a),2\pi-2 \arccos(a)]\). With \(a=49/50\),
+\(2 \arccos(a)>2/5\), so on any bulk interval
+
+\[
+\left|\sum e^{i\Psi_t(m)}\right|<11.
+\tag{B.11}
+\]
+
+On an interval contained in the negative half of the bulk, its
+increments are at most \(\pi\), so the right side improves to \(6\).
+
+We also need a sum-to-integral bound. If \(F'\) has one sign, is
+monotone, and \(|F'|\le \sigma\le \pi\) on an integer interval
+\([A,B]\), then
+
+\[
+\left|\sum_{m=A}^Be^{iF(m)}-\int_A^Be^{iF(u)}\,du\right|\le1+\sigma/3.
+\tag{B.12}
+\]
+
+Euler summation writes the difference as the two half endpoint values
+plus \(\int \psi(u) iF'(u)e^{iF(u)}du\). Expand the sawtooth in Fourier
+series. For a nonzero Fourier integer \(p\), integration by parts with
+phase \(F+2\pi p u\) and the monotonicity of \(F'/(F'+2\pi p)\) bounds
+the relevant integral by \(2\sigma/(2\pi|p|-\sigma)\). Summing absolute
+bounds gives
+
+\[
+\frac{2\sigma}{\pi}\sum_{p\ge1}\frac1{p(2\pi p-\sigma)}\le\sigma/3.
+\]
+
+All resulting Fourier estimates are absolutely summable. One may first
+use finite Fourier sums (or Abel factors) and then pass to the limit. A
+noninteger endpoint costs at most one more. For an even real cosine sum
+obtained by reflecting a positive-half phase, (B.12) consequently gives an
+error \(<6\) whenever \(\sigma<1\).
+
+\hypertarget{nonzero-three-disjoint-angular-windows}{%
+\subsection{5. Three disjoint angular
+windows}\label{nonzero-three-disjoint-angular-windows}}
+
+Set \(a=49/50\), \(b=11/10\), \(z=n/t\), and retain
+
+\[
+\begin{aligned}
+I&=[n-at,at]\cap\mathbb Z &&\text{if }n\le2at,\\
+O&=[-at,\min(at,n-bt)]\cap\mathbb Z,\\
+P&=[\max(n-at,bt),n+at]\cap\mathbb Z.
+\end{aligned}
+\]
+
+An interval with upper endpoint below its lower endpoint is empty. These
+three sets are disjoint. On \(I\) both phases are in the bulk. On \(O\)
+the first factor is in the bulk and the second is evanescent. On \(P\)
+the roles reverse. Their continuous lengths are
+
+\[
+d_I=(2at-n)_+,
+\qquad d_O=d_P=\min\{\max\{n-(b-a)t,0\},2at\}.
+\tag{B.13}
+\]
+
+Each integer cardinality is at least its continuous length minus one,
+and at most that length plus one.
+
+On \(O\) and \(P\) we always retain only \(s/4\). Replacing its exact
+relative phase by the single bulk phase costs at most half the
+corresponding bulk phase error plus \(\varepsilon/2\) per order. On \(I\),
+the cost for a chosen minorant is at most its derivative bound times the
+sum of the two phase errors.
+
+\hypertarget{nonzero-a.-20-le-n-le-3t10}{%
+\subsubsection{\texorpdfstring{5a.
+\(20 \le n \le 3t/10\)}{5a. 20 \textbackslash le n \textbackslash le 3t/10}}\label{nonzero-a.-20-le-n-le-3t10}}
+
+Use \(P_4\) on \(I\) and \(s/4\) on \(O,P\). The nonoscillatory part is
+at least
+
+\[
+\frac{46}{25}\alpha t-(\alpha+1).
+\tag{B.14}
+\]
+
+Indeed for \(z\le 3/25\) it is \(\alpha(49/25-z)t\), minimized at
+\(z=3/25\); thereafter it is \(\alpha(49/25-z)t+(z-3/25)t\), which
+increases.
+
+For all harmonics \(h\le 4\), the common-bulk phase increment is at most
+
+\[
+8\bigl(\arccos(17/25)-\arccos(49/50)\bigr)<2\pi-6/5.
+\]
+
+Thus (B.10) bounds the common oscillatory loss by
+
+\[
+\frac{16}{3}S+\frac{2Wt}{n}\le\frac{16}{3}S+\frac{Wt}{10}.
+\]
+
+The coefficient of \(t\) is
+
+\[
+\frac{46}{25}\alpha-\frac W{10}
+=\frac{2173-567\sqrt5}{750}>\frac65.
+\tag{B.15}
+\]
+
+The bulk phase replacement costs \(<8(27/20)=10.8\). Both outside
+windows lie in a negative bulk half after translating the second one, so
+their combined single-phase loss is \(<6\). Their combined tail cost is
+\(<.03\) by (B.8), because \(d_O+d_P\le 9t/25\). Counting losses are
+\(<1.71\); the common oscillatory constant is \(<(16/3)(26/25)<5.55\).
+These constants sum to \(<25\). Hence \(Q_n(t)\ge 6t/5-25\).
+
+The quoted elementary trigonometric bound can be checked using
+\(\arccos(.68)<.83\), \(\arccos(.98)>.2\), and \(\pi>3.14\): its left
+side is \(<5.04<2\pi-1.2\). Each arccos bound follows from the
+alternating cosine series at its displayed rational argument.
+
+\hypertarget{nonzero-b.-3t10-le-n-le-17t25}{%
+\subsubsection{\texorpdfstring{5b.
+\(3t/10 \le n \le 17t/25\)}{5b. 3t/10 \textbackslash le n \textbackslash le 17t/25}}\label{nonzero-b.-3t10-le-n-le-17t25}}
+
+Use \(P_2\) on \(I\) and \(s/4\) on \(O,P\). The nonoscillatory part is
+at least
+
+\[
+\left(\frac{89}{75}+\frac z3\right)t-\frac53
+\ge\frac{193}{150}t-\frac53.
+\]
+
+The common phase harmonics \(h\le 2\) have upper increment below
+\(2\pi-2\) because
+
+\[
+4\bigl(\arccos(3/10)-\arccos(49/50)\bigr)<2\pi-2.
+\]
+
+Use \(\arccos(.3)<1.27\), \(\arccos(.98)>.2\), and \(\pi>3.14\) to check
+this. Formula (B.10), together with \(n\ge .3t\), bounds the common
+oscillatory loss by
+
+\[
+4\cdot\frac89+\frac{20}{3}\cdot\frac56=\frac{82}{9}.
+\]
+
+Phase replacement costs \(<8\); outside single-phase oscillation costs
+\(<6\); outside tails cost \(<.081\). Including \(5/3\), these losses
+sum to \(<25\). This yields the asserted bound, since \(193/150>6/5\).
+
+\hypertarget{nonzero-c.-n-ge-17t25}{%
+\subsubsection{\texorpdfstring{5c.
+\(n \ge 17t/25\)}{5c. n \textbackslash ge 17t/25}}\label{nonzero-c.-n-ge-17t25}}
+
+Use only \(s/4\) on all three windows. Formula (B.13) gives
+\(d_I+d_O+d_P\ge 12t/5\), so the nonoscillatory part is at least
+\(6t/5-3/2\).
+
+If \(n\le t\), the common increments are below \(\pi\), and the split
+sum is at most \(2+2t/n<5\). If \(n>t\), the lower common increment is
+at least \(2\), while the upper one is at most
+\(2\pi-4 \arccos(a)<2\pi-4/5\); (B.9), on two halves, gives a bound at
+most \(9\). Thus the common contribution to the loss is at most \(9/2\).
+The two outside sums cost at most \(11\) altogether by (B.11).
+
+The integrated phase replacement over the three disjoint windows costs
+\(<4\): each of the two bulk sequences is used at most once, with
+coefficient one half, and each total phase error is \(<4\). The tail
+loss is at most \((49/25)t \varepsilon+\varepsilon<.281\). Total losses are
+\(<22\), proving the result in this range.
+
+\hypertarget{nonzero-small-positive-even-shifts-n-le-18}{%
+\subsection{\texorpdfstring{6. Small positive even shifts
+\(n \le 18\)}{6. Small positive even shifts n \textbackslash le 18}}\label{nonzero-small-positive-even-shifts-n-le-18}}
+
+Retain the centered window \(m=n/2+s\), \(s \in \mathbb{Z}\),
+\(|s|\le 47t/50\). Both arguments of the exact phase lie in
+\([-479t/500,479t/500]\) because \(n/2\le 9\) and \(t\ge 500\).
+
+Replace the exact relative phase first by
+\(\phi(s)=\Psi_t(s+n/2)-\Psi_t(s-n/2)\), then by
+
+\[
+\phi_0(s)=-2n\arccos(s/t).
+\]
+
+The first replacement, using (B.7) for each sequence and the derivative
+bound in (B.5), costs \(<5(27/20)=6.75\) in the sum of \(P_4\).
+
+For the second replacement, Taylor's formula gives
+
+\[
+|\phi(s)-\phi_0(s)|\le\frac{n^3}{24}
+\sup_{|u-s|\le n/2}\frac{2|u|}{(t^2-u^2)^{3/2}}.
+\]
+
+Since \(2u/(t^2-u^2)^{3/2}\) increases for \(u\ge 0\), summing this
+bound over the symmetric window gives
+
+\[
+\sum_s|\phi(s)-\phi_0(s)|
+\le\frac{n^3}{24}\left(\frac{10}{t}+\frac{164}{t^2}\right)
+\le\frac{2430}{t}+\frac{39852}{t^2}<5.02.
+\tag{B.16}
+\]
+
+Here \(a_1=479/500\) satisfies \(4((1-a_1^2)^{-1/2}-1)<10\) and
+\(4a_1/(1-a_1^2)^{3/2}<164\). Multiplying by the derivative bound
+\(<27/20\) makes this replacement cost \(<6.78\).
+
+For each harmonic \(h\le 4\), the phase \(-2hn \arccos(s/t)\) on the
+positive half has monotone derivative bounded by
+
+\[
+\frac{2hn}{t\sqrt{1-(47/50)^2}}<.85.
+\]
+
+The sum-to-integral bound (B.12), reflected across zero, therefore gives
+error \(<6\) for each cosine sum. Including the constant term, the total
+sampling error for \(P_4\) is less than \(\alpha+6S<7\).
+
+It remains to check
+
+\[
+I_n:=\int_{-47/50}^{47/50}P_4(-2n\arccos u)\,du>6/5.
+\tag{B.17}
+\]
+
+For \(n\ge 8\), use
+
+\[
+\left|\int_{-a_0}^{a_0}\cos(2hn\arccos u)\,du\right|
+\le\frac{4hn}{4h^2n^2-1}
+\]
+
+to obtain
+
+\[
+I_n\ge\frac{47}{25}\alpha-
+\frac{W}{n(1-1/(4n^2))}>1.211>6/5.
+\]
+
+For example, \(\alpha>1411/2000\), \(W<457/500\), and \(n\ge 8\)
+suffice. For \(n=2,4,6\), this is a finite exact algebraic check. With
+\(a_0=47/50\) and Chebyshev polynomials \(T_j\), set
+
+\[
+M_q=\frac{T_{2q+1}(a_0)}{2q+1}-\frac{T_{2q-1}(a_0)}{2q-1}.
+\]
+
+Then \(I_n=2a_0 \alpha+\sum_{h=1}^4 \beta_h M_{hn}\). The recurrence
+\(T_{j+1}(a_0)=2a_0T_j(a_0)-T_{j-1}(a_0)\), evaluated with rational
+arithmetic, and
+
+\[
+2236067977/10^9<\sqrt5<2236067978/10^9
+\]
+
+(verified by squaring) give the following rational enclosures:
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+n & Lower bound for \(I_n\) & Upper bound for \(I_n\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & \(1488510/10^6\) & \(1488511/10^6\) \\
+4 & \(1333198/10^6\) & \(1333199/10^6\) \\
+6 & \(1277502/10^6\) & \(1277503/10^6\) \\
+\end{longtable}
+
+Thus (B.17) holds in every needed small-shift case. The total replacement
+and sampling loss is \(<6.75+6.78+7<21\), giving \(Q_n(t)\ge 6t/5-21\).
+
+Combining all cases proves \(Q_n(t)\ge 6t/5-25\), and (B.2) proves the
+stated nonzero mixed-frequency bound.
+
+
+\clearpage
+\section{Centered correlations}\label{app:centered}
+\subsection{The centered estimate actually needed}
+\begin{theorem}\label{thm:centered-reduced}
+If $k\ge200$ and $3/2\le\delta\le k/4$, then
+\[
+L_0(k,k-\delta)>\frac{149}{100}k-23
+\ge\frac{27}{20}k+5.
+\]
+This proof uses no parameter grid or stored numerical certificate.
+\end{theorem}
+
+\subsection{Sampling and a sharper Fresnel bound}
+For $\mu=k-\delta$ put
+\[
+G(m)=\Psi_k(m)-\Psi_\mu(m)
+=\int_\mu^k2\sqrt{1-m^2/t^2}\,dt,\qquad |m|<\mu.
+\]
+The derivative $G'(m)=-2\{\arcsin(m/\mu)-\arcsin(m/k)\}$
+is nonpositive and decreasing for $m\ge0$.
+The Euler-summation argument in (B.12), keeping the half endpoint
+values, gives the following useful form. For an even phase $F$ on
+$[-b,b]$, with one-signed monotone derivative on $[0,b]$ and
+$|F'|\le\sigma\le\pi$,
+\[
+\sum_{|m|\le b}(2-2\cos F(m))
+\ge\int_{-b}^b(2-2\cos F(u))\,du-8-\frac{4\sigma}{3}.
+\tag{C.1}
+\]
+Indeed, writing $M=\lfloor b\rfloor$ and $\eta=b-M$, Euler
+summation on $[0,M]$ has remainder at most $\sigma/3$.
+Reflect it and use the cardinality $2M+1=2b+1-2\eta$;
+the remaining endpoint interval costs at most eight in squared chords.
+
+We improve the Fresnel primitive bound to
+\[
+\sup_{A>0}\left|\int_0^A e^{-iv}v^{-1/2}\,dv\right|\le\frac52.
+\tag{C.2}
+\]
+For $A\le2$, substituting $v=Au^2$ and using
+$\cos y\le1-y^2/2+y^4/24$ gives its squared modulus at most
+\[
+4A\left(1-\frac{4A^2}{45}+\frac{16A^4}{4725}\right)
+\le4A\left(1-\frac{356A^2}{4725}\right)
+\le\frac{26408}{4725}<\frac{25}{4}.
+\]
+Here the second and fourth moments of $u^2-v^2$ on the unit square
+are $8/45$ and $128/1575$; the last cubic increases on $[0,2]$.
+For $A\ge2$, the complete Fresnel integral and the tail give
+$|F(A)|\le\sqrt\pi+A^{-1/2}<5/2$.
+For clarity, the tail bound follows from
+\[
+\int_A^\infty e^{-iv}v^{-1/2}\,dv
+=\frac{e^{-iA}}{\sqrt\pi}\int_0^\infty
+\frac{e^{-As}s^{-1/2}}{s+i}\,ds,
+\]
+first with Abel damping and then by passage to the limit; its
+modulus is at most $A^{-1/2}$. The final strict comparison follows
+from $\sqrt\pi<71/40$ and $1/\sqrt2<29/40$.
+
+Set $v(m)=2\delta-G(m)$. Its power series has positive coefficients
+and first term $\delta m^2/(k\mu)$.
+The amplitude $h(v)=\sqrt v/v'(m(v))$ is decreasing: its derivative
+has the sign of $v'^2-2vv''$, whose symmetrized power-series
+coefficients are nonpositive, since for $p,q\ge2$,
+$p+q-p^2-q^2+pq\le0$.
+As $h(0)=\sqrt{k\mu}/(2\sqrt\delta)$, Abel integration against
+(C.2) proves
+\[
+\left|\int_0^b e^{iG(m)}\,dm\right|
+\le\frac54\sqrt{\frac{k\mu}{\delta}},\qquad 0<b<\mu.
+\tag{C.3}
+\]
+
+\subsection{One polynomial inequality replaces the integral grids}
+Put $a=19/20$ and
+\[
+I(d)=4\int_0^a[1-\cos(2d\sqrt{1-s^2})]\,ds.
+\]
+We prove $I(d)>7/4$ for $3/2\le d\le5$.
+The global inequality
+\[
+p(y):=\frac{y^2}{2}-\frac{y^4}{24}+\frac{y^6}{720}
+       -\frac{y^8}{40320}\le1-\cos y
+\]
+follows by repeated integration from $1-\cos y\ge0$.
+Set $h=d-7/2$ and
+$P(h)=4\int_0^a p((7+2h)\sqrt{1-s^2}-2\pi)\,ds
+=\sum_{i=0}^8c_i h^i$. Periodicity gives $I(d)\ge P(h)$.
+The following coarse coefficient bounds suffice:
+\[
+\begin{array}{c|c@{\qquad}c|c}
+i&\text{bound}&i&\text{bound}\\\hline
+0&c_0>19/10&1&0<c_1<1/5\\
+2&c_2>18/5&3&-9/20<c_3<-11/25\\
+4&-23/20<c_4<0&5&0<c_5<3/20\\
+6&c_6>13/100&7&-3/200<c_7<-7/500\\
+8&-11/1000<c_8<0&&
+\end{array}
+\tag{C.4}
+\]
+These are small exact arithmetic comparisons, fully specified below.
+For $0\le h\le3/2$, they give
+\[
+P(h)>\frac{19}{10}+h^2\left\{\frac{18}{5}-\frac9{20}h
+-\frac{23}{20}h^2-\frac3{200}h^5-\frac{11}{1000}h^6\right\}
+\ge\frac{19}{10}+\frac{6291}{64000}h^2>\frac74.
+\]
+For $h=-u$, $0\le u\le2$, they give
+$P(-u)>19/10-u/5+u^2B(u)$, where
+\[
+B(u)=\frac{18}{5}+\frac{11}{25}u-\frac{23}{20}u^2
+-\frac3{20}u^3+\frac{13}{100}u^4+\frac7{500}u^5
+-\frac{11}{1000}u^6.
+\]
+Its degree-six Bernstein coefficients on $[0,2]$ are
+\[
+\left(\frac{18}{5},\frac{281}{75},\frac{269}{75},
+\frac{153}{50},\frac{842}{375},\frac{538}{375},\frac{63}{125}\right).
+\]
+Every coefficient is greater than $1/2$, so
+$P(-u)>19/10-u/5+u^2/2\ge47/25>7/4$.
+
+Here are explicit formulas to check (C.4) on paper.
+For $J_p=\int_0^a(1-s^2)^{p/2}\,ds$,
+\[
+J_0=a,\quad J_1=\frac{a\sqrt{1-a^2}+\arcsin a}{2},\quad
+J_p=\frac{a(1-a^2)^{p/2}+pJ_{p-2}}{p+1}.
+\]
+Binomial expansion gives
+\[
+c_i=4\,2^i\!\sum_{\substack{j\in\{2,4,6,8\}\\j\ge i}}
+\frac{(-1)^{j/2+1}}{j!}\binom ji
+\sum_{p=0}^{j-i}\binom{j-i}{p}7^p(-2\pi)^{j-i-p}J_{p+i}.
+\]
+Use
+\[
+\frac{624499799839}{10^{11}}<\sqrt{39}
+<\frac{624499799840}{10^{11}},\quad
+\pi=16\arctan(1/5)-4\arctan(1/239),
+\]
+and $\arcsin(19/20)=\pi/2-\arctan(\sqrt{39}/19)$.
+The square-root bounds follow by squaring. In each arctangent,
+the fourteen-term alternating sum bounds the value below, and
+adding its first omitted term bounds it above; monotonicity handles
+the square-root endpoints. Substitution in the displayed moment
+and coefficient formulas gives (C.4) by rational arithmetic.
+No parameter sampling or special-function enclosure is involved.
+
+\subsection{Two width ranges with one angular window}
+For $3/2\le\delta\le5$, put $T=k-\delta/2$ and retain
+$|m|\le aT$, with $a=19/20$.
+Here $\mu\ge195$ and $aT/\mu\le1501/1560<97/100$.
+The integrated phase-error formula (B.6) gives
+$E(97/100,195)<13/4$, so squared-chord phase replacement costs
+less than 13. The midpoint model
+$F(m)=2\delta\sqrt{1-(m/T)^2}$ has $|F'|<1/5$, so (C.1)
+costs less than nine.
+
+The integrated midpoint error is less than one. Indeed, writing
+\[
+H(u)=\frac{2u^2(3-2u^2)}{(1-u^2)^{3/2}},\qquad u=aT/\mu,
+\]
+the midpoint remainder, summed by its integral and endpoint, is at most
+\[
+\frac{\delta^3u^3}{3\mu\sqrt{1-u^2}}
++\frac{\delta^3H(u)}{6\mu^2}.
+\tag{C.5}
+\]
+To obtain this formula, use the pointwise midpoint remainder
+$\delta^3H(m/\mu)/(24\mu^2)$, the squared-chord Lipschitz
+constant two, and $H(u)=2(d/du)(u^3/\sqrt{1-u^2})$.
+The inequalities $\sqrt{1-(97/100)^2}>243/1000$ and
+$H(97/100)<147$ bound (C.5) by
+\[
+\frac{125(97/100)^3}{3\cdot195\cdot(243/1000)}
++\frac{125\cdot147}{6\cdot195^2}<1.
+\]
+The phase-error bound above follows from the same square-root bound
+and $\arcsin u\ge u+u^3/6$.
+Thus $L_0>(7/4)(k-5/2)-23>(7/4)k-28$.
+
+For $5\le\delta\le k/4$, retain $|m|\le a\mu$ with the same $a$.
+Now $\mu\ge150$ and $E(19/20,150)<5/2$, so phase replacement
+costs less than ten. This uses
+$\sqrt{1-(19/20)^2}>39/125$ and $\arcsin a\ge a+a^3/6$.
+Sampling costs less than 13. By (C.3),
+\[
+L_0>kA(k,\delta)-23,\quad
+A(k,\delta)=\frac{19}{5}\left(1-\frac\delta k\right)
+-5\sqrt{\frac1\delta-\frac1k}.
+\]
+For fixed $k$, $A$ is concave in $\delta\le k/4$:
+the derivative of the positive nonconstant part of $A'$ has the
+sign of $4\delta-3k$. Its minimum is at an endpoint.
+At $\delta=5$, the expression increases with $k\ge200$ and
+\[
+A(200,5)=\frac{741}{200}-5\sqrt{\frac{39}{200}}
+>\frac{299}{200}>\frac{149}{100}.
+\]
+At $\delta=k/4$,
+$A\ge57/20-5\sqrt{3/200}>149/100$.
+The comparisons use $\sqrt{39/200}<221/500$ and
+$\sqrt{3/200}<123/1000$, checked by squaring.
+The small-width bound also dominates $(149/100)k-23$.
+Finally $(149/100)k-23\ge(27/20)k+5$ precisely for $k\ge200$.
+This proves Theorem~\ref{thm:centered-reduced}.
+
+\clearpage
+\section{Macroscopic mixed correlations}\label{app:macro}
+\subsection{The single macroscopic estimate needed}
+\begin{theorem}\label{thm:macro-reduced}
+For $k\ge1000$, $1/2\le r\le4/5$ and every integer $\ell$,
+\[
+L_\ell(k,rk)-\frac{9\pi}{5}(1-r)k>\frac9{20}k.
+\]
+\end{theorem}
+\begin{proof}
+Put $\mu=rk$, $a=49/50$, $b=11/10$, and retain the disjoint sets
+\[
+I=[-ak,ak]\cap[\ell-a\mu,\ell+a\mu]\cap\Z,
+\quad O=([-ak,ak]\setminus\operatorname{int}
+[\ell-b\mu,\ell+b\mu])\cap\Z.
+\]
+The common set is an interval and the outside set has at most two
+intervals. Their lengths and endpoint corrections give
+\[
+2(\#I+\#O)\ge
+\left(\frac{98}{25}-\frac{12r}{25}\right)k-6.
+\]
+Indeed, the missing part of $[-ak,ak]$ lies in the two transition
+intervals of total length $2(b-a)\mu$.
+
+On $I$ use the mixed phase
+$\phi(u)=\Psi_k(u)-\Psi_\mu(u-\ell)$.
+With $\delta=k-\mu$, $u_*=k\ell/\delta$, and $A=k\mu/\delta$,
+\[
+|\phi'(u)|\ge\frac2A|u-u_*|,\qquad
+|\phi'(u)|\le2\pi-4\arccos(a)<2\pi-4/5.
+\]
+The first inequality follows from $|(\arccos)'|\ge1$.
+The second derivative can vanish only at
+$(k^2-\mu^2+\ell^2)/(2\ell)$ if $\ell\ne0$;
+for $\ell=0$ it never vanishes. Thus the derivative is monotone
+on at most two intervals.
+Remove the integers with $|m-u_*|<A\lambda/2$, where
+$\lambda=\sqrt{6/A}$. There are at most $A\lambda+1$.
+The rest split into at most three monotone-increment blocks.
+On each, (B.9) bounds the sum by $1+2/\lambda+5/2$.
+Consequently
+\[
+\left|\sum_{m\in I}e^{i\phi(m)}\right|
+\le2\sqrt{6A}+23/2.
+\]
+Here $\lambda<\pi$, since $A\ge k\ge1000$.
+On the two outside intervals use the single-phase bound (B.11),
+at a total squared-chord cost at most 44.
+
+By (B.6)--(B.8), phase replacement on $I\cup O$ costs less than
+$16+6/5$: the two integrated bulk errors are each less than four,
+and the outside evanescent error is at most
+$(4k+4)\varepsilon(\mu)<8/7+1/875<6/5$.
+This uses $\mu\ge k/2\ge500$. Combining the length, oscillatory
+and replacement bounds gives
+\[
+L_\ell(k,rk)\ge
+\left(\frac{98}{25}-\frac{12r}{25}\right)k
+-4\sqrt{\frac{6kr}{1-r}}-91.
+\]
+After subtracting the budget and dividing by $k$, this lower bound
+increases with $k$. At $k=1000$ its derivative in $r$ is
+\[
+\frac{9\pi}{5}-\frac{12}{25}
+-\frac{2\sqrt6}{\sqrt{1000}\sqrt r(1-r)^{3/2}}>0.
+\]
+The last term increases on $[1/2,4/5]$ and its square at $4/5$
+is $15/4<4$. The positivity follows already from $\pi>3$.
+Thus the minimum occurs at $r=1/2$, where $\pi<22/7$ and
+$4\sqrt{6/1000}<31/100$ give the strict lower bound
+\[
+\frac{92}{25}-\frac{99}{35}-\frac{31}{100}-\frac{91}{1000}
+=\frac{3153}{7000}>\frac9{20}.
+\]
+\end{proof}
+
+\clearpage
+\section{The explicit disk remainder}\label{app:disk}
+\hypertarget{disk-statement}{%
+\subsection{Statement}\label{disk-statement}}
+
+Let \(D(t)\) count the Dirichlet eigenvalues of the unit disk at
+frequency at most \(t\), including equality and angular multiplicity.
+Put
+
+\[
+E_D(t)=D(t)-\frac{t^2}{4}+\frac t2.
+\]
+
+Then, for every real \(t \ge 65536\),
+
+\[
+\boxed{\displaystyle
+|E_D(t)|\le \frac{t}{28}+27\sqrt t+13t^{1/3}+27
+<\frac{3t}{20}.}
+\tag{E.1}
+\]
+
+The only external analytic inputs are the FLPS Bessel-phase enclosure in
+(E.2), and Vaaler's trigonometric approximation to the sawtooth function,
+stated explicitly in (E.10). All subsequent constants are proved below. In
+particular, this proof uses a fixed trigonometric degree 32; it has no
+unspecified asymptotic constants.
+
+\hypertarget{disk-the-action-function-and-the-phase-enclosure}{%
+\subsection{1. The action function and the phase
+enclosure}\label{disk-the-action-function-and-the-phase-enclosure}}
+
+For \(0 \le u \le t\), define
+
+\[
+g_t(u)=\frac{\sqrt{t^2-u^2}-u\arccos(u/t)}{\pi}.
+\]
+
+Extend it by zero for \(u \ge t\). Let \(b_m(t)\) be the increasing
+continuous Hankel phase normalized in \eqref{eq:fnd-phase-definitions},
+so that the number of positive zeros of \(J_m\) at most \(t\) is
+\(\operatorname{floor}(b_m(t))\). For \(0 \le m < t\), the FLPS
+enclosure is
+
+\[
+0\le d_m(t):=g_t(m)+\frac14-b_m(t)
+\le
+\min\left\{g_t(m)+\frac14,
+\frac{3t^2+2m^2}{24\pi(t^2-m^2)^{3/2}}\right\}.
+\tag{E.2}
+\]
+
+The non-singular part of this assertion extends to \(m=t\) by
+continuity. Write \(w_0=1\) and \(w_m=2\) for positive integer \(m\).
+With \(n=\operatorname{floor}(t)\),
+
+\[
+D(t)=\sum_{m=0}^{n}w_m\lfloor b_m(t)\rfloor.
+\tag{E.3}
+\]
+
+There are no omitted zeros: the radial variational principle gives the
+first frequency in angular order \(m\) strictly greater than \(m\).
+
+The elementary action identities are
+
+\[
+g_t'(u)=-\frac{\arccos(u/t)}\pi,
+\qquad
+g_t''(u)=\frac1{\pi\sqrt{t^2-u^2}},
+\qquad
+2\int_0^t g_t(u)\,du=\frac{t^2}{4}.
+\]
+
+For later use, define
+
+\[
+G(t)=g_t(0)+2\sum_{m\ge1}g_t(m).
+\]
+
+The composite trapezoid formula for the convex function \(g_t\),
+extended by zero, gives
+
+\[
+0\le G(t)-\frac{t^2}{4}\le\frac18.
+\tag{E.4}
+\]
+
+Indeed, on each unit interval its trapezoid error is the integral of
+\(g_t''(u)\) against the nonnegative kernel
+\(\operatorname{frac}(u)(1-\operatorname{frac}(u))/2\), bounded by
+\(1/8\). The integral of \(g_t''\) on the positive half line is
+\(g_t'(\infty)-g_t'(0)=1/2\). Multiplying the trapezoid error by two
+proves (E.4). The singularity at \(u=t\) is integrable, and the extended
+first derivative is continuous there.
+
+\hypertarget{disk-a-bound-on-the-total-weighted-phase-deficit}{%
+\subsubsection{A bound on the total weighted phase
+deficit}\label{disk-a-bound-on-the-total-weighted-phase-deficit}}
+
+For all \(t \ge 1\),
+
+\[
+\sum_{m=0}^{\lfloor t\rfloor}w_m d_m(t)
+\le 3t^{1/3}+3.
+\tag{E.5}
+\]
+
+Here is a proof with room in the constant. Set \(h=t^{1/3}\) and
+\(s=t-h\). On \(0\le u\le s\), the second expression in (E.2) is positive
+and increasing, and its integral is
+
+\[
+\int_0^s\frac{3t^2+2u^2}{24\pi(t^2-u^2)^{3/2}}\,du
+=\frac1{24\pi}\left(
+\frac{5s}{\sqrt{t^2-s^2}}-2\arcsin(s/t)\right)
+\le\frac5{24\pi}t^{1/3}.
+\]
+
+Its endpoint value is at most \(5/(24\,\pi)\), because
+\(t^2-s^2 \ge th\). Summing an increasing function below its integral
+plus endpoint, and bounding all weights by two, gives a bulk
+contribution at most
+
+\[
+\frac5{12\pi}(t^{1/3}+1)<\frac16(t^{1/3}+1).
+\]
+
+For \(s<m\le t\), use
+
+\[
+g_t(m)=\frac1\pi\int_m^t\arccos(u/t)\,du
+\le\frac4{3\pi}\frac{(t-m)^{3/2}}{\sqrt t}
+\le\frac4{3\pi}.
+\]
+
+The inequality \(\arccos(x)\le 2 \sqrt{1-x}\) follows by integrating
+\(1/\sqrt{1-x^2}\le 1/\sqrt{1-x}\) from \(x\) to one. Thus
+\(d_m\le g_t(m)+1/4<3/4\). There are at most \(h+1\) such integers, and
+their total weighted contribution is at most \(3(h+1)/2\). Adding these
+estimates actually gives less than \(5(h+1)/3\), and therefore proves
+the weaker stated bound (E.5).
+
+\hypertarget{disk-an-explicit-exponential-sum-estimate}{%
+\subsection{2. An explicit exponential-sum
+estimate}\label{disk-an-explicit-exponential-sum-estimate}}
+
+For any integer \(0\le M<t\), put
+
+\[
+S_p(t,M)=\sum_{m=0}^{M}\exp(2\pi i p g_t(m)).
+\]
+
+For every positive integer \(p\) satisfying \(p<\pi^2\,t/4\),
+
+\[
+\boxed{\displaystyle
+|S_p(t,M)|\le 2\sqrt{pt}+4\sqrt{t/p}+\frac p2+1.}
+\tag{E.6}
+\]
+
+\hypertarget{disk-the-elementary-first-derivative-estimate}{%
+\subsubsection{The elementary first-derivative
+estimate}\label{disk-the-elementary-first-derivative-estimate}}
+
+Suppose a phase \(F\) on an integer interval has consecutive increments
+increasing within \([2\,\pi\,\eta, 2\,\pi\,(1-\eta)]\) modulo a fixed
+multiple of \(2\,\pi\), where \(0<\eta<1/2\). Then
+
+\[
+\left|\sum_m e^{iF(m)}\right|
+\le\cot\left(\frac{\pi\eta}{2}\right)
+\le\frac2{\pi\eta}.
+\tag{E.7}
+\]
+
+For completeness, write \(z_m=\exp(iF(m))\), \(\theta_m=F(m+1)-F(m)\)
+modulo the fixed multiple, and
+
+\[
+C_m=\frac1{e^{i\theta_m}-1}
+=-\frac12-\frac i2\cot(\theta_m/2).
+\]
+
+Summation by parts expresses the sum as two endpoint terms with moduli
+\(|C_{\mathrm{first}}|\) and \(|C_{\mathrm{last}}+1|\), plus the
+variation of \(C_m\). If \(\alpha=\theta_{\mathrm{first}}/2\) and
+\(\beta=\theta_{\mathrm{last}}/2\), the resulting bound is
+
+\[
+\frac12(\csc\alpha+\csc\beta+\cot\alpha-\cot\beta)
+=\frac12\left(\cot\frac\alpha2+\tan\frac\beta2\right)
+\le\cot\frac{\pi\eta}{2}.
+\]
+
+A one-point interval also satisfies (E.7), since the right side is at
+least one.
+
+\hypertarget{disk-cutting-out-derivative-neighborhoods}{%
+\subsubsection{Cutting out derivative
+neighborhoods}\label{disk-cutting-out-derivative-neighborhoods}}
+
+Apply this with \(f(u)=p\,g_t(u)\) and \(F=2\,\pi\,f\). The derivative
+is increasing through a subinterval of \([-p/2,0]\), and
+
+\[
+f''(u)\ge\frac p{\pi t}.
+\]
+
+Remove the closed inverse images of the derivative bands
+\(|f'(u)-q|\le \eta\), with \(q\) integer. On \([0,M]\), there are at
+most \(p/2+1\) such intervals. Each has length at most
+\(2\,\pi\,\eta\,t/p\). Consequently, the number of removed integer
+points is at most
+
+\[
+\pi\eta t(1+2/p)+p/2+1.
+\tag{E.8}
+\]
+
+The retained integer points split into blocks belonging to the
+complementary derivative components. On the entire derivative range
+\([-p/2,0]\), their number is at most \(\operatorname{ceil}(p/2)\), and
+hence at most \(p/2+1\). The increments within a block lie between
+consecutive integer derivative neighborhoods, so (E.7) applies. Their
+combined contribution is at most \((p+2)/(\pi\,\eta)\). Thus
+
+\[
+|S_p(t,M)|\le
+\pi\eta t(1+2/p)+\frac{p+2}{\pi\eta}+p/2+1.
+\]
+
+Taking \(\eta=\sqrt{p}/(\pi\,\sqrt{t})<1/2\) proves (E.6). This argument
+works for every initial partial sum, not merely the sum up to the
+turning point.
+
+\hypertarget{disk-a-fixed-degree-sawtooth-estimate}{%
+\subsection{3. A fixed-degree sawtooth
+estimate}\label{disk-a-fixed-degree-sawtooth-estimate}}
+
+Use the inclusive-floor sawtooth
+
+\[
+\psi(x)=x-\lfloor x\rfloor-\frac12,
+\]
+
+whose value at an integer is \(-1/2\). Fix \(H=32\). For \(0<u<1\), put
+
+\[
+W(u)=\pi u(1-u)\cot(\pi u)+u.
+\]
+
+One has \(0\le W(u)\le 1\): for \(u\le 1/2\), use
+\(0\le \pi\,u\,\cot(\pi\,u)\le 1\); for \(u\ge 1/2\), use
+\(W(1-u)=1-W(u)\).
+
+Vaaler's approximation states that
+
+\[
+\psi_H(x)=-\sum_{p=1}^{H}
+\frac{W(p/(H+1))}{\pi p}\sin(2\pi p x),
+\]
+
+\[
+\Delta_H(x)=\frac1{2(H+1)}+
+\frac1{H+1}\sum_{p=1}^{H}
+\left(1-\frac p{H+1}\right)\cos(2\pi p x)
+\tag{E.9}
+\]
+
+satisfy
+
+\[
+\Delta_H(x)\ge0,
+\qquad |\psi(x)-\psi_H(x)|\le\Delta_H(x)
+\quad\hbox{for every real }x.
+\tag{E.10}
+\]
+
+In particular, no exclusion of integer phase values is necessary. At
+integers the error is exactly \(1/2\), which is the value of
+\(\Delta_H\) there.
+
+A primary research source reproducing precisely this normalization is
+Lemma 2.2, page 344, in S. Baier and L. Zhao, \emph{On Hecke eigenvalues
+at primes of the form {[}g(n){]}}, Acta Arithmetica 158.4 (2013), DOI
+\passthrough{\lstinline!10.4064/aa158-4-3!},
+\url{https://www.impan.pl/shop/en/publication/transaction/download/product/82887}
+. Its stated source is J. D. Vaaler, \emph{Some extremal functions in
+Fourier analysis}, Bulletin of the American Mathematical Society (N.S.)
+12 (1985), 183--216, DOI
+\passthrough{\lstinline!10.1090/S0273-0979-1985-15349-2!}.
+
+For every real shift \(v\), positive weights and (E.10) imply
+
+\[
+\left|\sum_{m=0}^{M}w_m\psi(g_t(m)+v)\right|
+\le\frac{2M+1}{66}
++\sum_{p=1}^{32}a_p\left|\sum_{m=0}^{M}w_m e^{2\pi i p g_t(m)}\right|,
+\tag{E.11}
+\]
+
+where
+
+\[
+a_p=\frac1{\pi p}+\frac{33-p}{1089}.
+\]
+
+The weighted exponential sum is twice \(S_p(t,M)\) minus its
+zeroth-order term. By (E.6),
+
+\[
+\left|\sum_{m=0}^{M}w_m e^{2\pi i p g_t(m)}\right|
+\le (4\sqrt p+8/\sqrt p)\sqrt t+p+3.
+\tag{E.12}
+\]
+
+The following explicit coefficient bounds hold:
+
+\[
+\sum_{p=1}^{32}a_p(4\sqrt p+8/\sqrt p)<27,
+\qquad
+\sum_{p=1}^{32}a_p(p+3)<22.
+\tag{E.13}
+\]
+
+Here is a reproducible exact rational certificate, using only \(\pi>3\).
+It employs integer square roots to give outward rational bounds on each
+\(\sqrt{p}\). No floating-point evaluations occur.
+
+\begin{lstlisting}[language=Python]
+from fractions import Fraction as Q
+from math import isqrt
+
+den = 1000
+B = Q(0)
+C = Q(0)
+for p in range(1, 33):
+    a = Q(1, 3*p) + Q(33-p, 1089)  # strictly above a_p
+    z = isqrt(p*den*den)
+    lo = Q(z, den)
+    hi = Q(z+1, den)
+    assert lo*lo <= p < hi*hi
+    B += a*(4*hi + 8/lo)
+    C += a*(p+3)
+assert B < Q(269, 10) < 27
+assert C < Q(217, 10) < 22
+\end{lstlisting}
+
+Therefore, whenever \(2M+1\le 2t\) and \(t\ge 65536\), (E.11) yields the
+uniform-in-shift estimate
+
+\[
+\left|\sum_{m=0}^{M}w_m\psi(g_t(m)+v)\right|
+\le \frac t{33}+27\sqrt t+22.
+\tag{E.14}
+\]
+
+The condition on \(p\) in (E.6) is automatic for \(1\le p\le 32\) in this
+range.
+
+\hypertarget{disk-comparing-the-true-count-to-the-action-lattice}{%
+\subsection{4. Comparing the true count to the action
+lattice}\label{disk-comparing-the-true-count-to-the-action-lattice}}
+
+Set
+
+\[
+h=10t^{1/3},\qquad M=\lfloor t-h\rfloor,\qquad
+n=\lfloor t\rfloor,\qquad a_m=g_t(m)+\frac14.
+\]
+
+For \(t\ge 65536\), \(M\ge 0\) and \(2M+1\le 2t\). On the bulk
+\(m\le M\), (E.2) gives
+
+\[
+0\le a_m-b_m(t)
+\le\frac5{24\pi\,10^{3/2}}<\frac1{400}=:\varepsilon.
+\tag{E.15}
+\]
+
+Indeed, \(t^2-m^2\ge (t-m)t\ge 10t^{4/3}\). The displayed numerical
+inequality already follows from \(\pi>3\) and \(\sqrt{10}>3\), which
+give an upper bound \(1/432<1/400\).
+
+Consequently, for \(m\le M\),
+
+\[
+\lfloor a_m-\varepsilon\rfloor
+\le\lfloor b_m(t)\rfloor\le\lfloor a_m\rfloor.
+\tag{E.16}
+\]
+
+On the remaining angular orders \(M<m\le n\), the elementary floor
+bounds give
+
+\[
+a_m-d_m-1\le\lfloor b_m(t)\rfloor\le a_m.
+\tag{E.17}
+\]
+
+Use the common baseline
+
+\[
+C(t)=\sum_{m=0}^{n}w_m(a_m-1/2)
+=G(t)-\frac{2n+1}{4}.
+\]
+
+In the upper inequality in (E.16), the deviation from this baseline is
+\(-\psi(a_m)\); in the lower inequality it is
+\(-\varepsilon-\psi(a_m-\varepsilon)\). In (E.17), the upper deviation is at
+most \(1/2\), and the lower deviation is at least \(-d_m-1/2\). Thus
+(E.14), (E.5), and \(n-M\le 10t^{1/3}+1\) imply
+
+\[
+|D(t)-C(t)|
+\le \left(\frac1{33}+\frac1{200}\right)t
++27\sqrt t+13t^{1/3}+26.
+\tag{E.18}
+\]
+
+More explicitly: the contributions are the sawtooth bound
+\(t/33+27 \sqrt{t}+22\), the bulk shift \(\varepsilon\,(2M+1)\le t/200\),
+the total phase deficit \(3t^{1/3}+3\), and half the tail weight
+\(n-M\le 10t^{1/3}+1\).
+
+By (E.4), if \(\theta=t-\operatorname{floor}(t)\) then
+
+\[
+C(t)-\left(\frac{t^2}{4}-\frac t2\right)
+=\left(G(t)-\frac{t^2}{4}\right)+\frac\theta2-\frac14
+\in[-1/4,3/8].
+\tag{E.19}
+\]
+
+Since \(1/33+1/200<1/28\), combining (E.18) and (E.19) proves the first
+inequality in (E.1).
+
+Finally, for \(t\ge 65536\), one has \(\sqrt{t}\ge 256\),
+\(t^{2/3}>1600\), and \(27/t<1/2000\). Hence
+
+\[
+\frac{|E_D(t)|}{t}
+<\frac1{28}+\frac{27}{256}+\frac{13}{1600}+\frac1{2000}
+=\frac{33557}{224000}
+<\frac3{20}.
+\]
+
+This proves (E.1) for every real frequency in the stated half line,
+including disk eigenfrequencies.
+
+\clearpage
+\section{The finite reflection certificate}\label{app:reflection}
+\subsection{The finite one-frequency reflection proposition}
+The unchanged supplied certificate proves
+\[
+Q_n(t)\ge\frac{27}{20}t-5,
+\qquad20\le t\le500,\quad n\in2\Z\setminus\{0\}.
+\tag{F.1}
+\]
+Here is its mathematical interface; the complete directed-arithmetic
+implementation remains in the accepted bundle.
+
+Use the common minorant $P_4$ and coefficients from (B.4)--(B.5).
+For $a_h(m)=c_m(t)^h-1$, its vanishing at zero gives
+\[
+Q_n(t)\ge\sum_{h=1}^4\beta_h
+\left\{2\Rea\sum_m a_h(m)
++\Rea\sum_m a_h(m)\overline{a_h(m-n)}\right\}.
+\tag{F.2}
+\]
+At an exact dyadic anchor, the MPFR helper quantizes the base phases
+through $N=\lceil t\rceil+100$ to coordinate denominator $Q=2^{24}$.
+Its verified coordinate errors are at most $1/Q$.
+Integer multiplication and rounding of the first four powers give
+Euclidean error at most $17/Q$ per retained order. The generating
+contour and Nicholson lower bound imply
+\[
+\sum_{|m|>N}|c_m(t)-1|
+\le18\sqrt t\,e^{5t/12}(3/2)^{-(N+1)}<10^{-9},
+\qquad20\le t\le500.
+\]
+Thus, for the finite even arrays $\widetilde a_h$, extended by zero,
+\[
+\|a_h-\widetilde a_h\|_1
+\le E:=17(2N+1)/Q+4\cdot10^{-9}.
+\]
+The linear and correlation terms in braces in (F.2) change by
+at most $2E$ and $5E$, respectively, since
+$\|a_h\|_\infty\le2$ and $\|\widetilde a_h\|_\infty<3$.
+Their combined error is at most $7SE$, where
+$S=\sum_h|\beta_h|<26/25$.
+All finite correlations are exact integer operations. Only positive
+even shifts through $2N$ need be tested; larger shifts have zero
+finite overlap and a common value in (F.2). Negative shifts give the
+same result. Clearing $Q^2$ leaves expressions in $\mathbb Q(\sqrt5)$,
+bounded with the rational square-root endpoints used above.
+
+The derivative budget controls variation between anchors. The function
+$q(\phi)=2-2|\cos(\phi/2)|$ is one-Lipschitz and
+$\sum_m|c'_m(s)|=2\pi\mathcal B'(s)$, so
+\[
+|Q_n(t)-Q_n(\tau)|
+\le2\pi(\max\{t,\tau\}+6/5)|t-\tau|.
+\tag{F.3}
+\]
+Apply this on each closed cell $[j/64,(j+1)/64]$,
+$1280\le j\le31999$, at its midpoint $\tau=(2j+1)/128$.
+The exact allowance, using $\pi<22/7$, is
+\[
+\frac{44}{7}\left(\frac{j+1}{64}+\frac65\right)\frac1{128}.
+\]
+The saved lower bound, after the angular/quantization errors and this
+allowance, exceeds $(27/20)(j+1)/64-5$ in every cell. Its least
+strict excess is $47446033/5242880>9$.
+The file \path{weighted_reflection_cells_complete.csv} contains all
+30720 consecutive closed cells. The current exact audit checked every
+saved bound and their complete coverage. Regeneration of the MPFR
+phase enclosures remains a distinct stronger check.
+Reflection from Lemma~\ref{lem:fnd-circle-reflection} now transfers
+(F.1) to every nonzero mixed shift.
+
+
+\begin{thebibliography}{10}
+\small
+\bibitem{FLPSphase} N.~Filonov, M.~Levitin, I.~Polterovich, D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives}, Theorem 1.4 and Corollary 1.7,
+\url{https://arxiv.org/html/2402.06956v2}.
+\bibitem{FLPSannuli} N.~Filonov, M.~Levitin, I.~Polterovich,
+D.~A.~Sher, \emph{P\'olya's conjecture for Dirichlet eigenvalues of
+annuli}, J. London Math. Soc. 113 (2026), e70425,
+Theorem 1.5 and Section 7.2 (the analytic disk estimate only),
+\url{https://arxiv.org/html/2505.21737v2}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+Sections 5.9, 10.5, 10.9, 10.12, 10.19, 10.21, 10.23, and 10.32,
+\url{https://dlmf.nist.gov/}.
+\bibitem{Vaaler} J.~D.~Vaaler, \emph{Some extremal functions in
+Fourier analysis}, Bull. Amer. Math. Soc. (N.S.) 12 (1985), 183--216,
+\url{https://doi.org/10.1090/S0273-0979-1985-15349-2}.
+\bibitem{BZ} S.~Baier, L.~Zhao, \emph{On Hecke eigenvalues at primes
+of the form $[g(n)]$}, Acta Arith. 158.4 (2013), Lemma 2.2,
+\url{https://doi.org/10.4064/aa158-4-3}.
+\bibitem{MPFR} The GNU MPFR Library, version 4.2.1,
+\url{https://www.mpfr.org/mpfr-4.2.1/mpfr.html}.
+\bibitem{Decimal} Python Software Foundation, Decimal arithmetic,
+\url{https://docs.python.org/3/library/decimal.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1207 @@
+% Created: 2026-09-08
+% Edited: none
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{80,80,80}
+\definecolor{sourceblue}{RGB}{35,75,145}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof architecture}
+\newtheorem{gap}[theorem]{Open step}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{calculation}[theorem]{Model calculation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusSource}{\textcolor{sourceblue}{\textsc{Inherited}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\indm}{\operatorname{ind}_{-}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm I}
+
+\hypersetup{
+  pdftitle={A rank-complete near-contact counterexample attempt for planar Dirichlet Polya},
+  pdfauthor={Working research notes}
+}
+
+\title{A Rank-Complete Near-Contact Counterexample Attempt\\
+for the Planar Dirichlet P\'olya Conjecture\\
+\large Exact collar elimination, non-bipartite port frames, and the Weyl-window obstruction}
+\author{Working research notes}
+\date{9 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let
+\(0<\lambda_1(\Omega)\leq\lambda_2(\Omega)\leq\cdots\)
+be the Dirichlet eigenvalues of a bounded planar domain.  P\'olya's
+conjecture is
+\[
+  \lambda_k(\Omega)\geq \frac{4\pi k}{|\Omega|},
+  \qquad k\geq1.
+\]
+No planar counterexample is proved in this note.  The purpose is to continue
+the periodic-resonator attempt by replacing its conjectural small-window
+matrix with an exact local calculation and then testing whether that
+calculation can lower the full ordered spectral window required by P\'olya.
+
+The main new identity concerns a rectangular collar
+\((-h,h)\times Y\).  At energy \(E\), compare the solution obtained by
+placing a Dirichlet seam at \(x=0\) with the solution obtained by opening the
+seam, while fixing the traces \(g_-\) and \(g_+\) at \(x=\pm h\).  If
+\(A_Y\) is the tangential Dirichlet Laplacian and
+\(2h\sqrt E<\pi\), then the exact action gain is
+\[
+  \cJ_E(u_{\rm sep})-\cJ_E(u_{\rm join})
+  =\ip{F_{E,h}(A_Y)(g_-+g_+)}{g_-+g_+},
+\]
+where
+\[
+ F_{E,h}(\mu)=
+ \begin{cases}
+ \displaystyle\frac{\sqrt{E-\mu}}
+ {\sin\!\bigl(2h\sqrt{E-\mu}\bigr)},&\mu<E,\\[1.2ex]
+ \displaystyle\frac1{2h},&\mu=E,\\[1.2ex]
+ \displaystyle\frac{\sqrt{\mu-E}}
+ {\sinh\!\bigl(2h\sqrt{\mu-E}\bigr)},&\mu>E.
+ \end{cases}
+\]
+The operator is positive.  Moreover, differentiating the gain with respect
+to \(E\), with the endpoint traces fixed, gives exactly the change in
+\(L^2\)-mass.  For a degenerate room eigenspace this produces a finite
+matrix pencil whose smallest generalized eigenvalue is the uniform lowering
+of the entire shell.  Odd cycles remove scalar dark states because their
+signless graph Laplacians are positive.
+
+The exact identity does not close the construction.  If a fixed smooth room
+has area \(A\) and perimeter \(P\) and satisfies the two-term Dirichlet
+counting law, that law shows that the
+P\'olya-critical interval immediately below an energy \(E\) contains
+\[
+  \frac{P}{4\pi}\sqrt E+o(\sqrt E)
+\]
+eigenvalues.  Thus a one-mode gain, even one of order \(\sqrt E\), is
+irrelevant unless an \(O(\sqrt E)\)-dimensional boundary-trace frame is
+coercive at the same constant.  An optimistic four-port square-room model,
+relaxed all the way to the nonplanar graph \(K_5\), still misses the square's
+leading P\'olya slack for a definite family of critical directions.  A second
+collective idea, truncating very acute corners, is also quantified and shown
+to lose at the required rank-dependent scale under the available cutoff
+estimate.
+
+The remaining candidate is a two-level construction: first create a
+macroscopic, wavelength-scale resonant shell, for example by a line-graph or
+compact-localized-mode geometry; then couple that whole shell through an
+operator-valued non-bipartite port frame.  The collar formula reduces this
+proposal to a concrete finite matrix inequality and therefore to the exact
+rational Rayleigh--Ritz certificate already developed in the project corpus.
+The missing object is the geometry, not the certification principle.
+\end{abstract}
+
+\tableofcontents
+
+\section{Target, inheritance, and claim ledger}
+\label{sec:target}
+
+Let \(\Omega\subset\R^2\) be nonempty, bounded, and open.  Write
+\[
+  N_{\Omega,\leq}(E)=\#\{j:\lambda_j(\Omega)\leq E\}.
+\]
+A strict counterexample is equivalently a pair \((\Omega,E)\) satisfying
+\begin{equation}
+  N_{\Omega,\leq}(E)>\frac{|\Omega|E}{4\pi},
+  \label{eq:counting-violation}
+\end{equation}
+or an index \(k\) satisfying
+\begin{equation}
+  |\Omega|\lambda_k(\Omega)<4\pi k.
+  \label{eq:eigenvalue-violation}
+\end{equation}
+All proposed constructions below aim at a strict inequality.  Consequently,
+energies may be moved away from spectral jumps whenever needed.
+
+\subsection{What is inherited}
+
+The active project corpus is a flat sequence of standalone documents.  The
+present note is a new root and does not replace the canonical owners of the
+earlier arguments.  In particular, it uses the following results without
+re-proving them.
+\begin{enumerate}
+  \item The periodic formulation: a strict violation of the integrated
+        density-of-states inequality for a planar periodic Dirichlet medium
+        produces a bounded planar counterexample after a large truncation.
+  \item The occupied-zone criterion and the square-root Lipschitz bound for
+        Bloch bands, which turn a periodic candidate into a finite
+        quasimomentum certificate.
+  \item The exact evaluation-rank obstruction and the heuristic nodal-hole
+        rank tax, with its suppressed cutoff costs and Weyl approximation
+        retained as explicit limitations.
+  \item The exact rational conforming certificate: for a rational polygon
+        and a rational finite-element trial space, positive definiteness of
+        the projected P\'olya matrix proves a strict counterexample by the
+        min--max principle.
+\end{enumerate}
+The current literature continues to treat the general planar conjecture as
+open.  Positive results now include disks, sectors, concentric annuli, and
+several quantitative or \(\varepsilon\)-loss statements
+\cite{FLPSAnnuli,JiangLin}.  Recent shape-optimization computations provide
+useful negative screens but no proof of the universal statement and no
+certified counterexample \cite{Thakur}.
+
+\subsection{Claims developed here}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.29\textwidth}
+                  >{\raggedright\arraybackslash}p{0.15\textwidth}
+                  >{\raggedright\arraybackslash}p{0.48\textwidth}}
+\toprule
+Statement & Status & Content \\
+\midrule
+\endfirsthead
+\toprule Statement & Status & Content \\
+\midrule
+\endhead
+Obstacle-efficiency identity
+& \StatusProved
+& A periodic violation is equivalent to requiring that the state loss caused
+  by the obstacles be smaller than the removed area's free phase-space share.
+  In particular, zero-area periodic cracks cannot violate P\'olya. \\
+
+Scalar collar identity
+& \StatusProved
+& Opening one Dirichlet seam lowers the Helmholtz action by the explicit
+  positive factor \(F_{E,h}(\mu)|A+B|^2\) in each tangential channel. \\
+
+Operator-valued collar identity
+& \StatusProved
+& Functional calculus of the tangential Laplacian gives an exact positive
+  boundary operator on a two-dimensional rectangular collar. \\
+
+Mass derivative
+& \StatusProved
+& The energy derivative of the action gain, with endpoint traces fixed, is
+  exactly the joined-minus-separated \(L^2\)-mass. \\
+
+Odd-cycle brightness
+& \StatusProved
+& The scalar collar gain is a signless graph-Laplacian form.  It is coercive
+  exactly when the relevant adjacency component is non-bipartite. \\
+
+Critical Weyl window
+& \StatusProved
+& Under the two-term Weyl law, the spectral interval that must be moved below
+  the P\'olya threshold has dimension \(P\sqrt E/(4\pi)+o(\sqrt E)\). \\
+
+Optimistic \(K_5\) square benchmark
+& \StatusConditional
+& Within the exact single-shell collar model, and even after relaxing planar
+  embeddability, the most symmetric four-port design misses the square's
+  leading P\'olya slack for a definite critical direction. \\
+
+Acute-corner collective cutoff
+& \StatusProved
+& All low-energy functions are simultaneously small near an acute Dirichlet
+  corner, but the resulting uniform cutoff estimate loses at the scale needed
+  to beat the \(O(E^{-1/2})\) relative Weyl slack. \\
+
+Rank-complete port expander
+& \StatusGap
+& No planar geometry has been found whose exact collar matrix is coercive on
+  the entire \(O(\sqrt E)\)-dimensional critical shell with a constant larger
+  than the room's P\'olya slack. \\
+
+Counterexample
+& \StatusGap
+& No domain satisfying \eqref{eq:counting-violation} is produced. \\
+\bottomrule
+\end{longtable}
+
+\section{Area bookkeeping before any band design}
+\label{sec:bookkeeping}
+
+The periodic route is useful only if the spectral cost of the obstacles is
+smaller than their area benefit.  This can be stated without asymptotics.
+
+Let \(\cO\subset\R^2\) be \(\Z^2\)-periodic and impose Dirichlet conditions
+on its physical boundary.  Let
+\[
+  a=|\cO\cap(0,1)^2|
+\]
+and let \(\cN_{\cO}(E)\) be the integrated density of states per unit cell.
+Define the loss relative to the free plane by
+\begin{equation}
+  \delta_{\cO}(E):=\frac{E}{4\pi}-\cN_{\cO}(E).
+  \label{eq:obstacle-loss}
+\end{equation}
+
+\begin{proposition}[Obstacle-efficiency identity]
+\label{prop:obstacle-efficiency}
+For every such periodic Dirichlet medium,
+\begin{equation}
+  \delta_{\cO}(E)\geq0.
+  \label{eq:loss-positive}
+\end{equation}
+Moreover,
+\begin{equation}
+  \cN_{\cO}(E)>\frac{aE}{4\pi}
+  \quad\Longleftrightarrow\quad
+  \delta_{\cO}(E)<\frac{(1-a)E}{4\pi}.
+  \label{eq:efficiency-equivalence}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Intersect \(\cO\) with a large square \(Q_L=(0,L)^2\), impose Dirichlet
+conditions also on \(\partial Q_L\), and call the resulting domain
+\(\Omega_L\).  Since \(\Omega_L\subset Q_L\), domain monotonicity gives
+\[
+  N_{\Omega_L,\leq}(E)\leq N_{Q_L,\leq}(E).
+\]
+Divide by \(L^2\), use the finite-volume limit for the left side and the free
+Weyl law for the square on the right, and let \(L\to\infty\).  This proves
+\eqref{eq:loss-positive}.  The equivalence \eqref{eq:efficiency-equivalence}
+is the identity
+\[
+  \cN_{\cO}(E)-\frac{aE}{4\pi}
+  =\frac{(1-a)E}{4\pi}-\delta_{\cO}(E).
+\]
+\end{proof}
+
+Thus the obstacle must remove fewer states than the free phase-space budget of
+the removed material.  Merely making the obstacle small is not enough: a
+subwavelength Dirichlet hole has a capacitary cost much larger than its area,
+as recorded in the preceding periodic attempt.
+
+\begin{corollary}[Zero-area cracks cannot work]
+\label{cor:zero-area}
+If \(a=1\), then
+\[
+  \cN_{\cO}(E)\leq\frac{aE}{4\pi}
+\]
+for every \(E\).  In particular, a periodic network obtained from the plane
+by inserting only zero-area Dirichlet seams cannot yield a counterexample.
+\end{corollary}
+
+There is also a bounded version.  If \(D\) satisfies P\'olya, \(K\subset D\)
+has Lebesgue measure zero, and \(\Omega=D\setminus K\) is open, then
+\[
+  H_0^1(\Omega)\subset H_0^1(D),
+  \qquad |\Omega|=|D|,
+\]
+so \(\lambda_k(\Omega)\geq\lambda_k(D)\geq4\pi k/|\Omega|\).  Zero area does
+not mean zero spectral effect, but it cannot improve on an already safe
+container.
+
+\begin{remark}[Why collars remain relevant]
+Corollary~\ref{cor:zero-area} does not say that opening an internal seam has a
+small effect.  A seam can have positive \(H^1\)-capacity and opening it can
+lower eigenvalues by order \(\sqrt E\).  The point is instead that a periodic
+seam design with no positive-area obstacles is globally dominated by the free
+plane.  A viable periodic construction must combine interface lowering with a
+strict obstacle-efficiency gain in \eqref{eq:efficiency-equivalence}.
+\end{remark}
+
+\section{Exact elimination of a Dirichlet seam}
+\label{sec:collar}
+
+This section replaces the conjectural small-window matrix of the previous
+attempt by an exact calculation.  The geometry is elementary, but the result
+is operator-valued and therefore applies simultaneously to all tangential
+channels.
+
+\subsection{One-dimensional channel}
+
+For \(h>0\), an energy parameter \(E\), and a tangential energy \(\mu\geq0\),
+set
+\[
+  \cJ_{E,\mu}(v)
+  :=\int_{-h}^{h}\bigl(|v'(x)|^2+(\mu-E)|v(x)|^2\bigr)\dd x.
+\]
+Fix endpoint values \(v(-h)=A\), \(v(h)=B\).  Let \(v_{\rm join}\) be the
+critical point of \(\cJ_{E,\mu}\) on the full interval.  Let
+\(v_{\rm sep}\) be the pair of critical points on \((-h,0)\) and \((0,h)\)
+with the additional Dirichlet condition \(v(0)=0\).  The latter is the
+configuration before the seam is opened.
+
+\begin{theorem}[Exact scalar collar gain]
+\label{thm:scalar-collar}
+Assume
+\begin{equation}
+  2h\sqrt E<\pi.
+  \label{eq:nonresonance}
+\end{equation}
+Then
+\begin{equation}
+  \cJ_{E,\mu}(v_{\rm sep})-\cJ_{E,\mu}(v_{\rm join})
+  =F_{E,h}(\mu)|A+B|^2,
+  \label{eq:scalar-gain}
+\end{equation}
+where
+\begin{equation}
+ F_{E,h}(\mu)=
+ \begin{cases}
+ \displaystyle\frac{\sqrt{E-\mu}}
+ {\sin\!\bigl(2h\sqrt{E-\mu}\bigr)},&\mu<E,\\[1.2ex]
+ \displaystyle\frac1{2h},&\mu=E,\\[1.2ex]
+ \displaystyle\frac{\sqrt{\mu-E}}
+ {\sinh\!\bigl(2h\sqrt{\mu-E}\bigr)},&\mu>E.
+ \end{cases}
+ \label{eq:F-definition}
+\end{equation}
+In particular, \(F_{E,h}(\mu)>0\) for every \(\mu\geq0\).
+\end{theorem}
+
+\begin{proof}
+First suppose \(\mu<E\) and put \(\kappa=\sqrt{E-\mu}\).  Integration by
+parts on solutions of \(v''+\kappa^2v=0\) gives the endpoint action.  For the
+separated configuration,
+\begin{equation}
+  \cJ_{E,\mu}(v_{\rm sep})
+  =\kappa\cot(\kappa h)(|A|^2+|B|^2).
+  \label{eq:sep-action}
+\end{equation}
+For the joined configuration,
+\begin{equation}
+  \cJ_{E,\mu}(v_{\rm join})
+  =\frac{\kappa}{\sin(2\kappa h)}
+   \left(
+     \cos(2\kappa h)(|A|^2+|B|^2)
+     -2\Rea(A\overline B)
+   \right).
+  \label{eq:join-action}
+\end{equation}
+The elementary identity
+\[
+  \cot t-\cot(2t)=\frac1{\sin(2t)}
+\]
+turns the difference of \eqref{eq:sep-action} and
+\eqref{eq:join-action} into
+\[
+  \frac{\kappa}{\sin(2\kappa h)}
+  \bigl(|A|^2+|B|^2+2\Rea(A\overline B)\bigr),
+\]
+which is \eqref{eq:scalar-gain}.  Condition \eqref{eq:nonresonance} makes
+\(0<2\kappa h<\pi\), so the coefficient is positive.
+
+If \(\mu>E\), put \(\gamma=\sqrt{\mu-E}\) and replace trigonometric
+functions by hyperbolic functions.  The identity
+\[
+  \coth t-\coth(2t)=\frac1{\sinh(2t)}
+\]
+gives the third line of \eqref{eq:F-definition}.  At \(\mu=E\), both
+interpolants are affine and direct calculation gives
+\(|A+B|^2/(2h)\).
+\end{proof}
+
+If the endpoint values are written as
+\(A=a\sin(\kappa h)\), \(B=b\sin(\kappa h)\), then the propagating formula
+becomes
+\begin{equation}
+  \cJ_{E,\mu}(v_{\rm sep})-\cJ_{E,\mu}(v_{\rm join})
+  =\frac{\kappa\tan(\kappa h)}2|a+b|^2.
+  \label{eq:amplitude-gain}
+\end{equation}
+This is the signless, rather than signed, coupling.  The antisymmetric
+combination \(a=-b\) already vanishes at the seam and therefore gains nothing.
+
+\subsection{The operator-valued formula}
+
+Let \(Y\) be a bounded Lipschitz interval or, more generally, let \(A_Y\) be
+a nonnegative self-adjoint operator with compact resolvent on a Hilbert space
+\(\cH_Y\).  On
+\[
+  \cH=L^2((-h,h);\cH_Y)
+\]
+consider the action
+\begin{equation}
+  \cJ_E(u)
+  =\int_{-h}^{h}
+   \left(
+     \norm{\partial_xu(x)}_{\cH_Y}^2
+     +\ip{A_Yu(x)}{u(x)}_{\cH_Y}
+     -E\norm{u(x)}_{\cH_Y}^2
+   \right)\dd x.
+  \label{eq:operator-action}
+\end{equation}
+For a rectangular planar collar, \(A_Y\) is the Dirichlet Laplacian in the
+tangential variable.
+
+\begin{theorem}[Exact operator collar gain]
+\label{thm:operator-collar}
+Assume \eqref{eq:nonresonance}.  For smooth endpoint traces
+\(g_-,g_+\in\cH_Y\), let \(u_{\rm join}\) and \(u_{\rm sep}\) be the joined
+and separated critical points of \eqref{eq:operator-action}.  Then
+\begin{equation}
+  \cJ_E(u_{\rm sep})-\cJ_E(u_{\rm join})
+  =\ip{F_{E,h}(A_Y)(g_-+g_+)}{g_-+g_+}_{\cH_Y}.
+  \label{eq:operator-gain}
+\end{equation}
+The right side is nonnegative and vanishes precisely on the channelwise dark
+combination \(g_-+g_+=0\).
+\end{theorem}
+
+\begin{proof}
+Expand \(g_-\), \(g_+\), and the two critical points in an orthonormal
+eigenbasis of \(A_Y\).  The action is the orthogonal sum of the scalar
+actions in Theorem~\ref{thm:scalar-collar}.  Summing
+\eqref{eq:scalar-gain} over the tangential spectrum is exactly the functional
+calculus expression \eqref{eq:operator-gain}.
+\end{proof}
+
+The formula is exact for a finite collar; no small-window or high-energy
+limit is being taken.  Small-window asymptotics remain useful for more general
+geometries \cite{BorisovPankrashkin,BorisovWindows}, but they are not needed
+for this local rectangular elimination.
+
+\subsection{The mass correction is the energy derivative}
+
+The action identity alone measures \(q[u]-E\norm{u}^2\).  To convert it into
+an actual Rayleigh quotient for a degenerate shell one also needs the mass of
+the joined interpolant.  It is already encoded in the same function.
+
+\begin{proposition}[Exact mass derivative]
+\label{prop:mass-derivative}
+Hold \(h\), \(A_Y\), and the endpoint traces \(g_\pm\) fixed.  Put
+\[
+  G(E):=\ip{F_{E,h}(A_Y)(g_-+g_+)}{g_-+g_+}.
+\]
+Then
+\begin{equation}
+  G'(E)=\norm{u_{\rm join}}_{L^2}^2
+        -\norm{u_{\rm sep}}_{L^2}^2.
+  \label{eq:mass-derivative}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At a critical point, differentiating the stationary value of
+\(\cJ_E\) with respect to \(E\) produces only the explicit derivative of the
+action:
+\[
+  \frac{\dd}{\dd E}\cJ_E(u_E)=-\norm{u_E}_{L^2}^2.
+\]
+Apply this once to the separated and once to the joined critical point and
+differentiate
+\(G(E)=\cJ_E(u_{\rm sep})-\cJ_E(u_{\rm join})\).
+\end{proof}
+
+Suppose now that several congruent rooms carry the same normalized
+eigenfunction of eigenvalue \(E\), and that disjoint collars are opened
+between them.  For a coefficient vector \(a\), let \(\cG_E[a]\) be the sum
+of the collar gains \eqref{eq:operator-gain}.  Keeping the room eigenfunctions
+outside the collars and using the joined interpolants inside gives a trial
+function \(U_a\) satisfying
+\begin{align}
+  \int_\Omega|\nabla U_a|^2-E\int_\Omega|U_a|^2
+  &=-\cG_E[a],
+  \label{eq:cluster-action}\\
+  \norm{U_a}_{L^2(\Omega)}^2
+  &=\norm{a}^2+\partial_E\cG_E[a].
+  \label{eq:cluster-mass}
+\end{align}
+Consequently,
+\begin{equation}
+  \mathcal R[U_a]
+  =E-\frac{\cG_E[a]}
+  {\norm{a}^2+\partial_E\cG_E[a]}.
+  \label{eq:exact-cluster-quotient}
+\end{equation}
+All quantities in \eqref{eq:exact-cluster-quotient} are finite-dimensional
+quadratic forms once the boundary traces of the room eigenspace are known.
+
+\begin{warning}[One shell is not the ordered spectrum]
+Formula \eqref{eq:exact-cluster-quotient} is exact on a degenerate room
+shell.  It does not by itself prove that the resulting trial functions occupy
+the required ordered indices.  Lower room modes, cross terms with modified
+collars, and every room eigenvalue between the P\'olya threshold and \(E\)
+must be included in the final trial matrix.  Ignoring these modes is the same
+rank error that invalidates a one-eigenfunction nodal-hole construction.
+\end{warning}
+
+\section{Graph frustration and exact shell lowering}
+\label{sec:graphs}
+
+When one scalar boundary channel is shared by several copies of a room, the
+collar gain is a signless graph form.
+
+Let \(G=(V,\mathcal E_G)\) be a finite graph.  If every edge has the same
+positive channel weight \(w\), then
+\begin{equation}
+  \cG_E[a]=w\sum_{\{i,j\}\in\mathcal E_G}|a_i+a_j|^2
+  =w\,a^*Q_Ga,
+  \label{eq:signless-form}
+\end{equation}
+where \(Q_G=D_G+A_G\) is the signless graph Laplacian.
+
+\begin{proposition}[Dark states and bipartiteness]
+\label{prop:bipartite}
+For a connected graph \(G\), the form in \eqref{eq:signless-form} is positive
+definite if and only if \(G\) is non-bipartite.
+\end{proposition}
+
+\begin{proof}
+The form vanishes exactly when \(a_i=-a_j\) on every edge.  A nonzero such
+assignment exists exactly when signs can be chosen consistently on the two
+parts of a bipartition.
+\end{proof}
+
+For the odd cycle \(C_{2\ell+1}\), the eigenvalues of \(Q_{C_{2\ell+1}}\)
+are
+\[
+  2+2\cos\frac{2\pi j}{2\ell+1},
+  \qquad 0\leq j\leq2\ell,
+\]
+so
+\begin{equation}
+  \lambda_{\min}(Q_{C_{2\ell+1}})
+  =4\sin^2\frac{\pi}{2(2\ell+1)}.
+  \label{eq:odd-cycle-gap}
+\end{equation}
+For a triangle this lower bound is \(1\).  In contrast, every even cycle has
+an exact alternating dark state.
+
+The same algebra underlies the triangular Bloch identity from the preceding
+periodic attempt:
+\[
+ |1+e^{iq_1}|^2+|1+e^{iq_2}|^2+|1+e^{i(q_1-q_2)}|^2
+ =3+|1+e^{iq_1}+e^{iq_2}|^2\geq3.
+\]
+Finite odd cycles and triangular Bloch phases are two versions of the same
+frustration principle.
+
+\subsection{A precise finite-shell criterion}
+
+Let a room \(D\) have area \(A\), and suppose \(E\) is an eigenvalue with
+eigenspace \(\cE_E\).  For \(m\geq1\), put
+\begin{equation}
+  T_m=\frac{4\pi m}{A}.
+  \label{eq:room-threshold}
+\end{equation}
+Take \(n\) congruent copies, open a prescribed collection of disjoint
+collars, and let \(\cG_E\) be the exact gain form on
+\(\cE_E^{\oplus n}\).  By Proposition~\ref{prop:mass-derivative}, define
+\begin{equation}
+  \gamma_E
+  :=\inf_{0\neq u\in\cE_E^{\oplus n}}
+  \frac{\cG_E[u]}
+  {\norm{u}^2+\partial_E\cG_E[u]}.
+  \label{eq:generalized-gain}
+\end{equation}
+The denominator is the exact mass of the joined trial function.
+
+\begin{proposition}[Uniform lowering of a degenerate shell]
+\label{prop:shell-lowering}
+Every joined trial function generated from \(\cE_E^{\oplus n}\) has Rayleigh
+quotient at most \(E-\gamma_E\).  In particular, the entire shell lies below
+\(T_m\) whenever
+\begin{equation}
+  \gamma_E>E-T_m.
+  \label{eq:shell-target}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+This is \eqref{eq:exact-cluster-quotient}, followed by the definition of
+\(\gamma_E\).
+\end{proof}
+
+To turn Proposition~\ref{prop:shell-lowering} into an ordered eigenvalue
+statement, form the full finite trial space consisting of all lower room modes
+and the joined shell.  Let \(K\) and \(M\) be its exact stiffness and mass
+matrices.  The sufficient condition is
+\begin{equation}
+  T_mM-K\succ0.
+  \label{eq:full-shell-matrix}
+\end{equation}
+If \eqref{eq:full-shell-matrix} holds on \(nm\) trial directions, then
+\(\lambda_{nm}<T_m=4\pi nm/(nA)\), provided the opening changes no area.
+For a positive-area bridge or obstacle correction, replace \(nA\) by the
+exact final area.  This is the analytic collar version of the rational
+certificate in the project corpus.
+
+A convenient special case occurs when:
+\begin{enumerate}
+  \item \(E\) occupies the last \(r\) room indices
+        \(m-r+1,\dots,m\);
+  \item \(\lambda_{m-r}<T_m<E\);
+  \item the joined shell is orthogonal to the lower zero-extended room modes
+        for the form \(q-T_m\norm{\cdot}^2\);
+  \item \eqref{eq:shell-target} holds on all \(nr\) shell directions.
+\end{enumerate}
+Then the lower block and shell block are both negative and
+\eqref{eq:full-shell-matrix} follows.  Without the orthogonality in condition 3, one
+must check the finite Schur complement; it cannot be discarded by a
+branchwise argument.
+
+\section{The P\'olya-critical Weyl window}
+\label{sec:weyl-window}
+
+The collar formula explains how to lower a shell.  The two-term Weyl law
+explains how large that shell must be.
+
+Let \(D\) be a fixed smooth planar domain of area \(A\) and perimeter \(P\),
+and assume the two-term Dirichlet counting law \cite{Ivrii}
+\begin{equation}
+  N_D(E)=\frac{A}{4\pi}E-\frac{P}{4\pi}\sqrt E+o(\sqrt E).
+  \label{eq:two-term-weyl}
+\end{equation}
+Choose energies away from jumps and put
+\[
+  m(E)=N_D(E),
+  \qquad
+  T_E=\frac{4\pi m(E)}{A}.
+\]
+
+\begin{theorem}[Size of the critical window]
+\label{thm:critical-window}
+As \(E\to\infty\),
+\begin{align}
+  E-T_E
+  &=\frac{P}{A}\sqrt E+o(\sqrt E),
+  \label{eq:critical-depth}\\
+  N_D(E)-N_D(T_E)
+  &=\frac{P}{4\pi}\sqrt E+o(\sqrt E).
+  \label{eq:critical-dimension}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The first identity follows immediately from \eqref{eq:two-term-weyl}:
+\[
+ T_E=\frac{4\pi}{A}N_D(E)
+ =E-\frac{P}{A}\sqrt E+o(\sqrt E).
+\]
+For the second, apply \eqref{eq:two-term-weyl} at \(E\) and at \(T_E\):
+\begin{align*}
+ N_D(E)-N_D(T_E)
+ &=\frac{A}{4\pi}(E-T_E)
+   -\frac{P}{4\pi}(\sqrt E-\sqrt{T_E})
+   +o(\sqrt E).
+\end{align*}
+The first term is \(P\sqrt E/(4\pi)+o(\sqrt E)\), while
+\(\sqrt E-\sqrt{T_E}=O(1)\).  This gives
+\eqref{eq:critical-dimension}.
+\end{proof}
+
+Equation \eqref{eq:critical-dimension} is the decisive rank constraint.  At
+rank \(m(E)\), all room modes in \((T_E,E]\) must be brought below the
+threshold.  Their number is of boundary order, not \(O(1)\).  Thus a fixed
+simple eigenvalue, a fixed finite multiplicity, or a finite graph frame cannot
+by itself settle a high-rank construction.
+
+For the unit square,
+\[
+  E=\pi^2R^2,
+  \qquad
+  N_{(0,1)^2}(E)=\frac\pi4R^2-R+o(R).
+\]
+Hence
+\begin{equation}
+  E-T_E=4\pi R+o(R),
+  \qquad
+  N(E)-N(T_E)=R+o(R).
+  \label{eq:square-window}
+\end{equation}
+A successful square-room construction must therefore lower approximately
+\(R\) independent product modes by an amount of order \(R\), uniformly over
+their boundary directions.
+
+\section{Exact square channels and a relaxed four-port benchmark}
+\label{sec:square}
+
+The square makes the collar gain explicit.  It also shows why a very strong
+one-mode effect can coexist with failure on the full critical window.
+
+Let
+\[
+  Q=(0,1)^2,
+  \qquad
+  u_{p,q}(x,y)=2\sin(p\pi x)\sin(q\pi y),
+  \qquad
+  E_{p,q}=\pi^2(p^2+q^2).
+\]
+The modes are \(L^2\)-normalized.  Open a vertical seam using collars of
+depth \(h\).  In the tangential channel \(\sqrt2\sin(q\pi y)\), the inner
+trace of \(u_{p,q}\) is \(\sqrt2\sin(p\pi h)\).  Theorem
+\ref{thm:scalar-collar} therefore gives the exact edge weight
+\begin{equation}
+  w_p(h)=p\pi\tan(p\pi h).
+  \label{eq:square-weight}
+\end{equation}
+Thus a paired vertical seam contributes
+\[
+  w_p(h)|a_i+a_j|^2.
+\]
+A horizontal seam contributes \(w_q(h)|a_i+a_j|^2\).
+
+\subsection{The one-mode false positive}
+
+Put \(R=\sqrt{p^2+q^2}\) and choose
+\[
+  h=\frac{\theta}{\pi R},
+  \qquad 0<\theta<\frac\pi2.
+\]
+If \(p/R\to1\), then a symmetric pair of rooms gains
+\[
+  2w_p(h)=2\pi R\tan\theta+o(R).
+\]
+By \eqref{eq:square-window}, this exceeds the square's leading P\'olya slack
+\(4\pi R\) as soon as \(\tan\theta>2\).  This looks compelling if only the
+symmetric branch is followed.
+
+The antisymmetric pair is exactly dark, however.  Replacing the pair by an
+odd cycle removes that scalar dark state, but it still addresses only one
+normal direction and one room mode.  The remaining \(R+o(R)\) critical modes
+have different ratios \(p/R\) and \(q/R\).  The one-mode calculation is
+therefore a genuine action gain and simultaneously a false ordered-spectrum
+argument.
+
+\subsection{An optimistic K5 relaxation}
+
+To test how far four square ports can be pushed, ignore planar embeddability
+and connect five abstract rooms by \(K_5\).  Decompose its edges on
+\(\Z/5\Z\) into the two Hamiltonian cycles with steps \(\pm1\) and \(\pm2\).
+Use the first cycle for the two vertical ports and the second for the two
+horizontal ports.  Let \(Q_1,Q_2\) be the two signless cycle Laplacians.
+Their Fourier eigenvalues on the four nonconstant characters are
+\[
+  (\beta,\alpha),(\alpha,\beta),
+  \qquad
+  \alpha=\frac{3-\sqrt5}{2},
+  \quad
+  \beta=\frac{3+\sqrt5}{2},
+\]
+with each pair repeated twice.  Hence
+\begin{equation}
+  \lambda_{\min}(w_xQ_1+w_yQ_2)
+  =\alpha\max(w_x,w_y)+\beta\min(w_x,w_y).
+  \label{eq:K5-min}
+\end{equation}
+The constant character has the larger eigenvalue \(4(w_x+w_y)\).
+
+Let
+\[
+  x=\frac pR,
+  \qquad y=\frac qR,
+  \qquad x^2+y^2=1.
+\]
+Even allowing independently optimized collar depths
+\(h_x=\theta_x/(\pi R)\), \(h_y=\theta_y/(\pi R)\), with
+\(0<\theta_x,\theta_y<\pi/2\), the leading generalized gain in units of
+\(\pi R\) is bounded above by
+\begin{equation}
+  \Phi(x,y)
+  =\alpha\max\bigl(x\tan(\theta_xx),y\tan(\theta_yy)\bigr)
+   +\beta\min\bigl(x\tan(\theta_xx),y\tan(\theta_yy)\bigr).
+  \label{eq:Phi-definition}
+\end{equation}
+The mass correction from Proposition~\ref{prop:mass-derivative} is
+\(O(R^{-1})\) for fixed \(\theta_x,\theta_y<\pi/2\), so it does not change
+this leading coefficient.
+
+\begin{proposition}[The relaxed \(K_5\) benchmark misses a critical direction]
+\label{prop:K5-fails}
+For every \(0<\theta_x,\theta_y<\pi/2\),
+\begin{equation}
+  \inf_{x^2+y^2=1,\ x,y\geq0}\Phi(x,y)
+  \leq
+  3\sqrt3\,\alpha+\frac\beta2
+  <4.
+  \label{eq:K5-bound}
+\end{equation}
+Consequently, for integer modes with
+\[
+  \frac pR\longrightarrow\frac12,
+  \qquad
+  \frac qR\longrightarrow\frac{\sqrt3}{2},
+\]
+the leading collar lowering in this optimistic model is strictly smaller
+than the square's required gap \(4\pi R+o(R)\).
+\end{proposition}
+
+\begin{proof}
+Choose \(x=1/2\), \(y=\sqrt3/2\).  Regardless of the ordering of the two weights, their minimum is at most
+the \(x\)-weight and their maximum is bounded by the larger of the two
+individual upper bounds.  First,
+\[
+  x\tan(\theta_xx)
+  \leq\frac12\tan\frac\pi4=\frac12.
+\]
+Also
+\[
+  y\tan(\theta_yy)
+  \leq\frac{\sqrt3}{2}\tan\frac{\pi\sqrt3}{4}
+  <3\sqrt3.
+\]
+The last inequality follows from \(\pi\sqrt3/4<7/5\) and
+\(\tan(7/5)<6\).  For completeness, the latter follows from
+\(333/106<\pi\): if \(d=\pi/2-7/5\), then
+\[
+  d>\frac{181}{1060},
+  \qquad
+  \cos\frac75=\sin d>d-\frac{d^3}{6}>\frac16.
+\]
+Thus \(\tan(7/5)<6\).  Substitution into \eqref{eq:Phi-definition} gives
+the first inequality in \eqref{eq:K5-bound}.  Finally,
+\(\sqrt3<7/4\), \(\alpha<2/5\), and \(\beta<21/8\) give
+\[
+  3\sqrt3\,\alpha+\frac\beta2
+  <\frac{21}{10}+\frac{21}{16}
+  =\frac{273}{80}<4.
+\]
+\end{proof}
+
+The graph \(K_5\) is nonplanar, and the model also grants optimally aligned
+full-side traces while suppressing corner-routing constraints.  It is
+therefore a relaxation, not a realizable candidate.  Its failure does not
+rule out all four-port geometries, but it shows that scalar graph frustration
+alone does not automatically pay the square's boundary-order debt.  The
+missing resource must be operator-valued mixing across the tangential modes,
+not merely a larger scalar signless gap.
+
+\section{A second collective route: acute-corner truncation}
+\label{sec:corner}
+
+Nodal holes fail collectively because point evaluations on a large spectral
+subspace are generically independent.  A Dirichlet corner is different: every
+function in \(H_0^1\) vanishes on both sides, so one obtains a uniform
+subspace estimate rather than a one-eigenfunction zero.  This is worth testing
+quantitatively.
+
+Assume that a neighborhood of a convex corner of \(\Omega\) is the sector
+\[
+  S_{\alpha,2\rho}
+  =\{(r,\vartheta):0<r<2\rho,\ 0<\vartheta<\alpha\},
+  \qquad 0<\alpha<\pi.
+\]
+Let \(\chi(r)\) vanish for \(r\leq\rho\), equal one for \(r\geq2\rho\), and
+satisfy \(|\chi'|\leq2/\rho\).
+
+\begin{lemma}[Uniform mass suppression at an acute corner]
+\label{lem:corner-mass}
+For every \(u\in H_0^1(\Omega)\),
+\begin{equation}
+  \int_{S_{\alpha,2\rho}}|u|^2
+  \leq\frac{4\alpha^2\rho^2}{\pi^2}
+       \int_{S_{\alpha,2\rho}}|\nabla u|^2.
+  \label{eq:corner-mass}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each fixed \(r\), the function \(\vartheta\mapsto u(r,\vartheta)\)
+vanishes at \(0\) and \(\alpha\).  The one-dimensional Poincar\'e inequality
+gives
+\[
+  \int_0^\alpha|u(r,\vartheta)|^2\dd\vartheta
+  \leq\frac{\alpha^2}{\pi^2}
+       \int_0^\alpha|\partial_\vartheta u(r,\vartheta)|^2\dd\vartheta.
+\]
+Multiply by \(r\), integrate in \(r\), and use \(r^2\leq4\rho^2\) to
+compare the right side with the angular part
+\(r^{-2}|\partial_\vartheta u|^2\) of the Dirichlet energy.
+\end{proof}
+
+\begin{proposition}[Finite-rank corner cutoff]
+\label{prop:corner-cutoff}
+Let \(V_E\) be a spectral subspace of \(\Omega\) on which
+\[
+  \int_\Omega|\nabla u|^2\leq E\int_\Omega|u|^2.
+\]
+For every \(\eta>0\) and every \(u\in V_E\),
+\begin{align}
+  \int_\Omega|\nabla(\chi u)|^2
+  &\leq
+  \left(
+    1+\eta+\frac{16(1+\eta^{-1})\alpha^2}{\pi^2}
+  \right)
+  \int_\Omega|\nabla u|^2,
+  \label{eq:corner-energy}\\
+  \int_\Omega|\chi u|^2
+  &\geq
+  \left(1-\frac{4E\alpha^2\rho^2}{\pi^2}\right)
+  \int_\Omega|u|^2.
+  \label{eq:corner-norm}
+\end{align}
+If the factor in \eqref{eq:corner-norm} is positive, multiplication by
+\(\chi\) is injective on \(V_E\) and gives a trial space on the domain with
+the corner tip removed.
+\end{proposition}
+
+\begin{proof}
+Use
+\[
+ |\nabla(\chi u)|^2
+ \leq(1+\eta)\chi^2|\nabla u|^2
+ +(1+\eta^{-1})|\nabla\chi|^2|u|^2,
+\]
+then \(|\nabla\chi|\leq2/\rho\) and Lemma~\ref{lem:corner-mass}.  This gives
+\eqref{eq:corner-energy}.  Inequality \eqref{eq:corner-norm} follows by
+subtracting the mass in \(S_{\alpha,2\rho}\) and applying the spectral
+energy bound.
+\end{proof}
+
+The area removed by truncating the exact tip \(r<\rho\) is
+\begin{equation}
+  \delta A=\frac{\alpha\rho^2}{2}.
+  \label{eq:corner-area}
+\end{equation}
+Optimizing the numerator in \eqref{eq:corner-energy} by taking
+\(\eta=4\alpha/\pi\) gives
+\begin{equation}
+  1+\frac{8\alpha}{\pi}+\frac{16\alpha^2}{\pi^2}.
+  \label{eq:corner-optimized}
+\end{equation}
+Thus the cutoff argument is genuinely collective, but it has a scale
+conflict.  To make the denominator loss in \eqref{eq:corner-norm} smaller
+than the relative area gain \(O(\alpha\rho^2)\), this estimate requires
+\[
+  E\alpha^2\rho^2\ll\alpha\rho^2,
+  \qquad\text{hence}\qquad E\alpha\ll1.
+\]
+Then the area gain is \(o(E^{-1})\) for \(\rho=O(1)\), far below the
+\(E^{-1/2}\) relative correction that must be overcome in the two-term Weyl
+regime.  This does not prove that every acute-corner construction fails; it
+identifies the exact obstruction in the direct uniform-cutoff method.
+
+\section{The remaining design: a rank-complete port expander}
+\label{sec:remaining}
+
+The calculations above separate three requirements that a genuine
+counterexample mechanism must satisfy simultaneously.
+
+\begin{enumerate}
+  \item \textbf{Area efficiency.}
+        In a periodic design, the obstacle loss must satisfy
+        \(\delta_{\cO}(E)<(1-a)E/(4\pi)\).  Zero-area seam networks and dilute
+        holes fail for opposite reasons.
+  \item \textbf{Uniform interface brightness.}
+        The exact collar gain must have no dark vector.  At the scalar level
+        this requires non-bipartite frustration.  For a large shell it
+        requires an operator-valued frame bound.
+  \item \textbf{Rank completion.}
+        The frame must control the entire room spectral window of dimension
+        \(P\sqrt E/(4\pi)+o(\sqrt E)\), together with its cross terms against
+        the lower modes in the full matrix \eqref{eq:full-shell-matrix}.
+\end{enumerate}
+
+The scalar graph form \eqref{eq:signless-form} should therefore be replaced by
+\begin{equation}
+  \cG_E[U]
+  =\sum_{e}
+   \ip{F_{E,h_e}(A_e)
+   \bigl(T_{e,i}U_i+S_eT_{e,j}U_j\bigr)}
+   {T_{e,i}U_i+S_eT_{e,j}U_j},
+  \label{eq:operator-port-frame}
+\end{equation}
+where:
+\begin{itemize}
+  \item \(U_i\) belongs to the full critical room window;
+  \item \(T_{e,i}\) is the trace at the inner cut of port \(e\);
+  \item \(S_e\) records the tangential identification, reflection, and room
+        orientation;
+  \item \(F_{E,h_e}(A_e)\) is the exact positive collar weight.
+\end{itemize}
+The desired inequality is a generalized frame estimate
+\begin{equation}
+  \cG_E[U]
+  \geq
+  \left(\frac{P}{A}+\varepsilon\right)\sqrt E
+  \left(\norm{U}^2+\partial_E\cG_E[U]\right)
+  \label{eq:rank-complete-frame}
+\end{equation}
+on the critical window, after the full lower-mode Schur complement is
+included.  The coefficient \(P/A\) is forced by
+\eqref{eq:critical-depth}; an unspecified positive frame constant is not
+enough.
+
+\begin{attempt}[Two-level, or double-frustrated, resonator]
+\label{attempt:double-frustrated}
+First construct a wavelength-scale room whose spectrum has an
+\(r_E\asymp\sqrt E\)-dimensional nearly flat shell immediately above its
+P\'olya threshold.  A finite line-graph or kagome-type resonator is a natural
+discrete model because compact localized modes create macroscopic flat
+multiplicity.  Ordinary thin graph limits are excluded by the transverse
+Dirichlet cost; the cells must remain at wavelength scale.
+
+Second, couple this whole shell through several geometrically distinct collar
+systems.  Their trace operators should behave as a noncommutative expander:
+no vector in the shell should be approximately antisymmetric for all port
+identifications.  In matrix language, the sum in
+\eqref{eq:operator-port-frame} should dominate the identity with the sharp
+constant in \eqref{eq:rank-complete-frame}.
+\end{attempt}
+
+This imports two ideas from different fields:
+\begin{itemize}
+  \item flat-band multiplicity and compact localized states from line-graph
+        spectral theory;
+  \item expander/frame coercivity from finite-dimensional operator theory.
+\end{itemize}
+The exact collar theorem is the continuum interface between them.  The
+construction remains open because planarity, boundary routing, area loss, and
+the sharp constant must all be satisfied at once.
+
+\begin{gap}[Rank-complete planar realization]
+\label{gap:rank-complete}
+Construct a family of rational polygonal planar domains, or periodic rational
+cells, together with energies \(E_R\to\infty\), such that:
+\begin{enumerate}
+  \item the isolated room has a critical spectral window of the required
+        dimension \(\asymp\sqrt{E_R}\);
+  \item the exact collar matrix \eqref{eq:operator-port-frame}, including the
+        mass derivative and lower-mode Schur complement, satisfies
+        \eqref{eq:rank-complete-frame};
+  \item the positive-area obstacle or bridge budget preserves a strict
+        P\'olya margin.
+\end{enumerate}
+A solution of this finite geometric design problem would produce a bounded
+counterexample by the periodic truncation theorem or directly by the rational
+Rayleigh--Ritz certificate.
+\end{gap}
+
+\section{Exact certification endpoint}
+\label{sec:certificate}
+
+The exact finite certification principle is stated and proved in
+\texttt{10\_counterexample\_search\_plan.tex}, which is its canonical owner.
+This note introduces no new certification argument.  Once a rational polygon,
+a rank, and a rational conforming trial space are found, apply that certificate
+to the exact area, mass and stiffness matrices, rational lower bound for \(\pi\),
+and exact positive pivots.  The collar identity can be used to design and
+precondition the trial space, while the final check depends only on those finite
+data.
+
+\section{Assessment}
+\label{sec:assessment}
+
+No counterexample has been obtained.  The continuation nevertheless changes
+the status of the near-contact route in several useful ways.
+
+\begin{enumerate}
+  \item \textbf{The local coupling is exact.}
+        The boundary correction is not merely a small-window heuristic: on a
+        rectangular collar it is the positive operator
+        \(F_{E,h}(A_Y)\), and its energy derivative is exactly the mass
+        correction.
+  \item \textbf{Odd cycles solve only the scalar dark-state problem.}
+        They do not solve the ordered-rank problem.  The latter requires a
+        frame on a boundary-order spectral window.
+  \item \textbf{The relevant window has been counted.}
+        A fixed smooth room satisfying \eqref{eq:two-term-weyl} contributes
+        \(P\sqrt E/(4\pi)+o(\sqrt E)\) modes above its P\'olya threshold.
+        Any construction controlling fewer directions is asymptotically
+        incomplete.
+  \item \textbf{A generous four-port benchmark still fails.}
+        Even a nonplanar \(K_5\) relaxation does not pay the square's leading
+        slack uniformly over critical directions.  Tangential operator
+        mixing, rather than scalar graph degree, is the missing resource.
+  \item \textbf{Collective corner vanishing has the wrong direct scale.}
+        It bypasses generic evaluation rank, but the uniform cutoff estimate
+        forces the corner angle to be too small for its area gain to compete
+        with the Weyl boundary term.
+  \item \textbf{The remaining proposal is sharply finite.}
+        Build a macroscopic resonant shell, then prove the exact
+        operator-valued port-frame matrix is positive beyond the coefficient
+        \(P/A\).  Any strict numerical candidate can be promoted to an exact
+        rational certificate.
+\end{enumerate}
+
+The obstruction is therefore no longer ``derive the window interaction.''
+That interaction is explicit.  The open problem is to realize a planar,
+area-efficient boundary code whose exact collar form is coercive on the full
+critical shell.  This is the point at which the present attempt stops.
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G.~P\'olya,
+\emph{On the eigenvalues of vibrating membranes},
+Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433.
+
+\bibitem{FLPSAnnuli}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), no.~2, e70425;
+arXiv:2505.21737.
+
+\bibitem{JiangLin}
+R.~Jiang and F.~H.~Lin,
+\emph{P\'olya's conjecture up to $\varepsilon$-loss and quantitative estimates
+for the remainder of Weyl's law},
+arXiv:2507.04307, version of 28 May 2026.
+
+\bibitem{Thakur}
+A.~Thakur,
+\emph{A new level set formulation for improved Dirichlet eigenvalue
+minimizers},
+arXiv:2606.07979 (2026).
+
+\bibitem{BorisovPankrashkin}
+D.~I.~Borisov and K.~V.~Pankrashkin,
+\emph{Gap opening and split band edges in waveguides coupled by a periodic
+system of small windows},
+Math. Notes \textbf{93} (2013), 660--675;
+arXiv:1203.0201.
+
+\bibitem{BorisovWindows}
+D.~I.~Borisov,
+\emph{On band spectrum of Schr\"odinger operator in periodic system of domains
+coupled by small windows},
+Russian J. Math. Phys. \textbf{22} (2015), 153--160;
+arXiv:1312.7534.
+
+\bibitem{Ivrii}
+V.~Ivrii,
+\emph{Microlocal Analysis and Precise Spectral Asymptotics},
+Springer Monographs in Mathematics, Springer, Berlin, 1998.
+
+\end{thebibliography}
+
+\end{document}

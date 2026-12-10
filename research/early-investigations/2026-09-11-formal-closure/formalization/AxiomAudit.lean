@@ -1,0 +1,18 @@
+import Polya.IntegratedAVP
+
+#print axioms Polya.IntegratedAVP.integrable_rayleigh
+#print axioms Polya.IntegratedAVP.integrable_positive_rayleigh
+#print axioms Polya.IntegratedAVP.integral_positive_rayleigh_le
+#print axioms Polya.IntegratedAVP.integral_frame_avp
+#print axioms Polya.IntegratedAVP.norm_toLp_two_sq
+#print axioms Polya.IntegratedAVP.integral_L2_frame_avp
+#print axioms Polya.IntegratedAVP.integral_L2_norm_frame_avp
+#print axioms Polya.IntegratedAVP.integral_spectral_majorant
+#print axioms Polya.IntegratedAVP.regularizedDensity_fderiv_apply
+#print axioms Polya.IntegratedAVP.regularizedDensity_directional_bound
+#print axioms Polya.IntegratedAVP.aestronglyMeasurable_regularizedDensity_directional
+#print axioms Polya.IntegratedAVP.integral_regularizedDensity_directional_bound
+#print axioms Polya.IntegratedAVP.modulationCoefficient_eq_schwartz_fourier
+#print axioms Polya.IntegratedAVP.integral_modulationCoefficient_norm_sq
+#print axioms Polya.IntegratedAVP.schwartz_modulation_frame_bound
+#print axioms Polya.IntegratedAVP.integral_schwartz_modulation_avp

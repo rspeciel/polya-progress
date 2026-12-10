@@ -1,0 +1,152 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+}\makeatother
+\begin{document}
+\hypertarget{eccentric-annulus-finite-element-counterexample-search}{%
+\section{Eccentric-annulus finite-element counterexample search}\label{eccentric-annulus-finite-element-counterexample-search}}
+
+Investigation begun 14 October 2026. This is the broad finite-element part of the requested eccentric-annulus search. Independent conformal calculations, finer finalist checks, and the separated concentric baseline are recorded in neighboring investigations. These coarse values are intended for screening; stable refined comparisons should be used for individual final values.
+
+\hypertarget{result-and-exact-scope}{%
+\subsection{Result and exact scope}\label{result-and-exact-scope}}
+
+No counterexample candidate was found in 289 successfully computed geometries out of 289 geometries scheduled for numerical computation. Six additional prescribed r=0.999 configurations were excluded analytically at every rank through 1024, uniformly over all relative displacements, and were not computed. There were 0 failed solves. Each successful solve requested 320 ordered trial eigenvalues; the reported search compares ranks 1--256, for 73,984 geometry--rank comparisons and 92,480 retained trial eigenvalues.
+
+The normalized domain is \(\Omega_{r,d}=B(0,1)\setminus\overline{B((d,0),r)}\), with \(0<r<1\), \(0\le d<1-r\), and \(\eta=d/(1-r)\). The diagnostic is \(R_k=(1-r^2)\lambda_k/(4k)\); a counterexample requires \(R_k<1\). The normalization uses the exact circular area \(\pi(1-r^2)\), not the smaller polygonal mesh area.
+
+The smallest nonconcentric broad-mesh value is \textbf{R=1.0564380296 at r=0.1, η=0.15, k=255}, or 5.64380\% above Pólya. For the same radius, the concentric minimum through rank 256 is 1.0540044991. These are values at a fixed rank budget: the unrestricted infimum over ranks is not a useful closeness statistic, since Weyl asymptotics approach 1.
+
+Above the supplied small-hole cutoff 0.1437762132, the closest sampled nonconcentric broad-mesh value is \textbf{R=1.0593753004 at r=0.175, η=0.05, k=249}. Failure of that small-hole sufficient condition is not evidence of a counterexample.
+
+At 8 sampled radii, some eccentric broad-mesh minimum beats the corresponding separated concentric minimum through rank 256. Thus displacement does not have a uniform unfavorable effect on this finite-rank closeness statistic. It also lowers many individual eigenvalues. Neither observation implies a violation.
+
+The retained guard ranks 257--320 were also checked for a subthreshold trial value. The smallest ratio among every retained value is 1.0499897692, at r0.05\_eta0, rank 278; these extra values are not included in the fixed-rank-cap comparison table.
+
+\hypertarget{parameters-and-method}{%
+\subsection{Parameters and method}\label{parameters-and-method}}
+
+The main grid uses radii 0.05, 0.10, 0.145, 0.175, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.925, 0.95, 0.975, 0.99, and relative displacements η=0, 0.05, 0.15, 0.30, 0.45, 0.60, 0.75, 0.85, 0.93, 0.97, 0.99. Priority probes add η=0.25, 0.50, 0.95 at six representative radii. Near-contact probes use η=0.999 and 0.9999 at r=0.145, 0.35, 0.50, 0.70, 0.90, 0.975. Thin probes originally prescribe r=0.995, 0.999 and η=0, 0.30, 0.60, 0.85, 0.95, 0.99; the six r=0.999 probes were replaced by the stronger uniform analytic exclusion below. Duplicate points are removed. The exact list is in computations/candidates.json.
+
+The solver uses conforming quadratic finite elements on an inscribed outer polygon with a circumscribed polygonal hole. The maximum triangle area is 0.0008(1−r²), boundary level 0. Original circular geometry, polygonal geometry, meshes, ordered trial values, residuals, and library versions are retained. Three single-threaded independent shards were used. They were interrupted and resumed once to replace the r=0.999 calculations by the analytic exclusion; completed receipts were preserved and in-progress calculations were rerun. No eigenvectors were retained because no candidate approached a possible violation closely enough to require a trial-span certificate.
+
+In exact arithmetic these trial spaces yield upper bounds for the circular-domain eigenvalues. The present arithmetic is floating point. Values above one cannot exclude a continuum counterexample, even if eigenpair residuals are small. Requesting 320 modes while reporting 256 is only a precaution against known sparse-eigensolver omissions of clustered modes; it does not certify complete enumeration of the lowest spectrum.
+
+\hypertarget{analytic-replacement-for-r0999}{%
+\subsection{Analytic replacement for r=0.999}\label{analytic-replacement-for-r0999}}
+
+Write \(h=1-r\). In polar coordinates about the hole center, each radial interval has length at most \(h+d\), and \(r\le\rho\le1+d\). One-dimensional Dirichlet Poincaré on each ray, followed by integration in angle, gives \(\lambda_1\ge[r/(1+d)]\pi^2/(h+d)^2\). The nonnegative angular energy can be discarded. Density extends this inequality to the Dirichlet form domain. Since \(d<h\), every eigenvalue satisfies
+
+\[R_k\ge\frac{\pi^2r(1+r)}{16(2-r)(1-r)k}.\]
+
+For \(r=999/1000\) and \(k\le1024\), even the crude rigorous inequality \(\pi>3\) gives \(R_k>17973009/16400384>1\). This is a proved exclusion for every \(0\le\eta<1\), stronger than the six planned samples, and does not use a numerical eigenvalue approximation. The exact rational comparison is retained in computations/analytically\_excluded.json. The bound does not provide an all-rank theorem.
+
+\hypertarget{matched-radius-comparison-through-rank-256}{%
+\subsection{Matched-radius comparison through rank 256}\label{matched-radius-comparison-through-rank-256}}
+
+Let \(\mathcal E_r\) be the finite set of sampled positive relative displacements at radius \(r\). The final column is \((\min_{\eta\in\mathcal E_r,\ k\le256}R_k(r,\eta)-1)/(\min_{k\le256}R_k(r,0)-1)\). A value below 1 means the sampled eccentric shape is closer than the concentric annulus of the same radius. The numerator uses coarse FEM and the denominator separated Bessel roots, so small apparent disadvantages can be discretization error.
+
+\begin{longtable}{@{}rrrrrr@{}}
+\toprule
+r & best η\textgreater0 & k & FEM R & concentric minimum R & relative gap\tabularnewline
+\midrule
+\endhead
+0.05 & 0.05 & 246 & 1.05653919 & 1.05613232 & 1.00725\tabularnewline
+0.1 & 0.15 & 255 & 1.05643803 & 1.05400450 & 1.04506\tabularnewline
+0.145 & 0.05 & 251 & 1.06129312 & 1.06105429 & 1.00391\tabularnewline
+0.175 & 0.05 & 249 & 1.05937530 & 1.06117640 & 0.97056\tabularnewline
+0.2 & 0.15 & 245 & 1.06613573 & 1.05945759 & 1.11232\tabularnewline
+0.25 & 0.15 & 256 & 1.07249485 & 1.06834041 & 1.06079\tabularnewline
+0.3 & 0.15 & 230 & 1.07714920 & 1.06949568 & 1.11013\tabularnewline
+0.35 & 0.9999 & 256 & 1.08303490 & 1.07657807 & 1.08432\tabularnewline
+0.4 & 0.99 & 242 & 1.08904168 & 1.08704543 & 1.02293\tabularnewline
+0.45 & 0.05 & 246 & 1.09309178 & 1.08672662 & 1.07339\tabularnewline
+0.5 & 0.99 & 256 & 1.09769917 & 1.10188382 & 0.95893\tabularnewline
+0.55 & 0.99 & 243 & 1.11070203 & 1.10951150 & 1.01087\tabularnewline
+0.6 & 0.99 & 256 & 1.11612881 & 1.10949652 & 1.06057\tabularnewline
+0.65 & 0.99 & 253 & 1.12884223 & 1.12942663 & 0.99548\tabularnewline
+0.7 & 0.999 & 256 & 1.13845566 & 1.13582527 & 1.01937\tabularnewline
+0.75 & 0.99 & 252 & 1.16001202 & 1.15640717 & 1.02305\tabularnewline
+0.8 & 0.99 & 251 & 1.17924503 & 1.18272061 & 0.98098\tabularnewline
+0.85 & 0.99 & 256 & 1.20851696 & 1.20843653 & 1.00039\tabularnewline
+0.9 & 0.9999 & 256 & 1.25981327 & 1.27877262 & 0.93199\tabularnewline
+0.925 & 0.99 & 255 & 1.30762497 & 1.29146146 & 1.05546\tabularnewline
+0.95 & 0.99 & 255 & 1.39280619 & 1.54363409 & 0.72256\tabularnewline
+0.975 & 0.9999 & 255 & 1.57452607 & 1.56450307 & 1.01776\tabularnewline
+0.99 & 0.99 & 256 & 2.04282752 & 2.23962491 & 0.84124\tabularnewline
+0.995 & 0.99 & 256 & 2.36936658 & 4.00607488 & 0.45553\tabularnewline
+\bottomrule
+\end{longtable}
+
+The CSV additionally compares the same radius and same rank, records the strongest individual eigenvalue decrease, and records the smallest ratio among ranks left unresolved by the neighboring disk-subtraction screen whenever a matching-radius screen is available. The screen itself uses floating Bessel counts and is not upgraded here into an interval certificate.
+
+Among matched disk-screen residual ranks through 256, the smallest broad FEM ratio is 1.1411822946 at r=0.65, η=0.97, k=220.
+
+\hypertarget{checks-and-limits}{%
+\subsection{Checks and limits}\label{checks-and-limits}}
+
+The separately implemented saved-mesh replay checked 289 meshes: every triangle lies inside the outer disk and outside the removed disk to floating precision; polygonal and triangle areas agree; original-area normalization, ordering, positivity, array/receipt identity, and recorded residual thresholds agree. The largest recorded relative eigenpair residual is 4.61e-13. No outward-rounded arithmetic or matrix-inertia certificate was performed.
+
+All available concentric grid controls were compared with the full separated spectrum including angular multiplicity. The maximum relative errors through rank 256 were 0.49\% at r=0.4, 2.17\% at r=0.8, 4.19\% at r=0.9, 6.84\% at r=0.95, 10.40\% at r=0.99, and 15.85\% at r=0.995. Full per-radius errors are in computations/concentric\_controls.json. Thin controls have larger geometric error because the boundary polygon construction pays for separation rather than prescribing a uniform relative spectral tolerance. Near-contact polygons automatically use many more boundary sides: for example, at r=0.995 the polygonal area loss is 6.02\% for η=0 but only 0.0623\% for η=0.99. These control errors cannot be transferred as rigorous error bars to eccentric geometries. A small residual controls the discrete eigenpair equation, not mesh error. The independent refined calculations should be used for final quantitative comparisons.
+
+The parameter grid and rank cutoff are finite. Apart from the explicit ray-Poincaré exclusion, there is no parameter-box cover, validated continuum spectral exclusion for the computed grid, or uniform high-frequency exclusion here. In particular, the thin limit can move informative ranks far beyond 256. Near-tangency and concentric samples check limiting behavior but do not certify neighborhoods.
+
+\hypertarget{reproduction-and-retained-artifacts}{%
+\subsection{Reproduction and retained artifacts}\label{reproduction-and-retained-artifacts}}
+
+Install the versions in computations/requirements.txt in a separate Python environment. From the project root, run the following with a new output directory; the script resumes any IDs already recorded in that directory:
+
+\begin{verbatim}
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -B research/eccentric-annuli/2026-10-14-eccentric-annuli-fem-search/computations/search.py --output /absolute/path/to/fresh-output
+\end{verbatim}
+
+Optional -\/-shards 3 -\/-shard 0 (or 1 or 2) splits that same fixed list; simultaneous shards must share the chosen output directory. The imported canonical solver is ../../circular-holes/2026-10-14-high-perimeter-circular-search/computations/circular\_fem.py; its SHA-256 and environment versions are in the environment receipts. computations/summarize.py rebuilds the local tables from retained outputs and neighboring baseline arrays; computations/check\_artifacts.py repeats the mesh/normalization diagnostics; computations/write\_report.py regenerates this report.
+
+Durable outputs: computations/data/\emph{.npz (meshes, spectra, ratios, residuals, free-degree indices); computations/data/}results.jsonl (complete geometry and computation receipts); computations/search\_shard\emph{.log; computations/environment}.json; computations/candidates.json; computations/analytically\_excluded.json; computations/summary.json; computations/spectral\_summary.csv; computations/artifact\_audit.json; computations/concentric\_controls.json. No shared project documents were modified.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: search eccentric circular annuli for R\_k\textless1 and compare finite-rank proximity with concentric annuli of the same radius.
+\item
+  Status: open; finite floating search found no violating trial value. The ray-Poincaré argument proves the all-displacement exclusion at r=0.999 through rank 1024. Eccentricity can improve finite-rank proximity at some radii.
+\item
+  Hypotheses, conventions, and domain or data regime: unit outer disk, one strictly interior circular hole, Friedrichs Dirichlet spectrum with multiplicity; parameters and rank limits above.
+\item
+  Inputs read and canonical dependencies: project README and relevant strategy/failure/source-map entries; eccentric-annuli roadmap parameter, screening, and numerical-certificate sections; complete canonical circular\_fem.py; its independent prefix-guard code and search README; neighboring separated concentric arrays and disk-screen receipts.
+\item
+  Established result or first unresolved implication: recorded finite trial spectra and matched-radius comparisons. No implication from all sampled R\textgreater1 to continuum Pólya is available.
+\item
+  Attempts ruled out, with the precise obstruction: using conforming upper values as lower bounds; assuming small residuals or extra guard modes prove spectral completeness; treating fixed-rank lowering or a failed disk screen as a counterexample.
+\item
+  Files created or changed: this investigation directory only, with the retained outputs and reproduction scripts listed above.
+\item
+  Numerical evidence and unavailable material: every successful geometry has a mesh, 320 ordered returned eigenvalues, residuals and normalization. No interval data or eigenvector trial-span certificate was needed or produced.
+\item
+  Checks actually completed and their limits: saved-mesh containment and area replay, all retained-array consistency checks, residual/mass-orthogonality checks during assembly, and concentric comparisons; floating numerical diagnostics, separately from the elementary ray-Poincaré proof.
+\item
+  Next decisive calculation or lemma: refine the strongest same-radius improvements and examine high-rank disk-screen residual cases at r near 1 using independently structured spectra or rigorous lower/count bounds. A negative search can become an exclusion only with validated spectral bounds and parameter/rank coverage.
+\end{itemize}
+
+\end{document}

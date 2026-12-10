@@ -1,0 +1,725 @@
+% Created: 2026-10-02
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; doppler_frames.tex
+% Doppler-shifted modulation frames and an improved unrestricted coefficient.
+% Standalone exposition; the finite scalar certificate is specified in Section 5
+% and verified by the companion programs listed there.
+\documentclass[11pt,reqno]{amsart}
+
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\CSTAR}{3.066742656}
+\newcommand{\CSTARFRAC}{2198486384640/\allowbreak 716879970431}
+\newcommand{\RMAX}{13/2}
+\newcommand{\DELTA}{1/4096}
+\newcommand{\CEXACT}{716879970431/549755813888}
+\newcommand{\CERTFILE}{certificate/doppler\_certificate.json}
+\newcommand{\CERTSHAa}{d393ca93a9dfb37786d0386edc7a6896}
+\newcommand{\CERTSHAb}{309f2dd901606d91bdd85a220313b2a7}
+
+\title{Doppler-shifted modulation frames and a Dirichlet eigenvalue bound}
+\author{}
+\date{2 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\DeclareUnicodeCharacter{2078}{\ensuremath{^{\mathrm{8}}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{\mathrm{1}}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2225}{\ensuremath{\parallel}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2272}{\ensuremath{\lesssim}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+}\makeatother
+\begin{document}
+
+\begin{abstract}
+For every nonempty bounded open set $\Omega\subset\R^2$ and every $k\ge1$ we prove
+$\lambda_k(\Omega)\ge c_\ast\,\pi k/|\Omega|$ with $c_\ast=\CSTAR\ldots$, where
+$\lambda_k$ are the Friedrichs Dirichlet eigenvalues.
+The new ingredient is a one-parameter family of orthogonal systems built from the
+eigenfunctions: for every real $\kappa$, the modulated functions
+$e^{ib\,\theta\cdot x}u_j$ with $b^2-2\kappa b=\lambda_j$ are mutually orthogonal in the
+Dirichlet inner product. They are the eigenvectors of the pencil
+$H-2b(p_\theta-\kappa)$, a Galilean (``Doppler'') shift of the zero-shift modulation
+frame. Bessel's inequality for these systems gives Fourier inequalities which, in the
+flat case, coincide with the joint function--gradient cap but remain linear for
+every eigenvalue distribution. The final scalar step is a rational certificate checked by
+two independent outward-rounded programs.
+\end{abstract}
+
+\maketitle
+
+\section{The result}
+
+Let $\Omega\subset\R^2$ be nonempty, bounded and open, $A=|\Omega|$, and let
+$0<\lambda_1\le\lambda_2\le\cdots$ be the eigenvalues of the Friedrichs Dirichlet
+Laplacian $H=-\Delta^D_\Omega$ (form domain $H^1_0(\Omega)$), counted with multiplicity.
+No regularity, connectedness or topology assumption is made. Zero extension into a
+containing rectangle gives Poincar\'e's inequality and compactness of
+$H^1_0(\Omega)\hookrightarrow L^2(\Omega)$; fix a real orthonormal eigenbasis $(u_j)$.
+
+\begin{theorem}\label{thm:main}
+For every such $\Omega$ and every $k\ge1$,
+\[
+  \lambda_k(\Omega)\ \ge\ c_\ast\,\frac{\pi k}{|\Omega|},\qquad
+  c_\ast=\frac{4\rho}{C}=\CSTARFRAC=\CSTAR\ldots,
+\]
+where $C$ and $\rho$ are the exact rationals of Lemma~\ref{lem:certificate}.
+\end{theorem}
+
+The previously recorded coefficient in the project was $3.011904759\ldots$; the
+original modulation-frame method has the flat-case ceiling $4\pi/B\approx3.0943\pi$.
+The Doppler-shifted frames raise that ceiling to exactly $8\pi/y\approx3.1836\pi$, where
+$y=2\log(1+y)$ (Proposition~\ref{prop:flat}).
+
+Complex inner products are linear in the first variable. The unitary Fourier transform
+of a zero-extended function is $\widehat u(\xi)=(2\pi)^{-1}\int e^{-ix\cdot\xi}u(x)\dd x$,
+and $M=A/(4\pi^2)$. For $\theta\in S^1$ write $x_\theta=\theta\cdot x$ and
+$p_\theta=-i\theta\cdot\nabla$, which is symmetric on $H_0^1(\Omega;\C)$.
+
+\section{Doppler-shifted frames}
+
+\begin{lemma}[Doppler orthogonality]\label{lem:doppler}
+Fix $\theta\in S^1$ and $\kappa\in\R$. For $j\ge1$ and $\sigma\in\{+1,-1\}$ put
+\[
+  b_j^\sigma=\kappa+\sigma\sqrt{\kappa^2+\lambda_j},\qquad
+  w_j^\sigma=e^{ib_j^\sigma x_\theta}u_j .
+\]
+Then $w_j^\sigma\in H_0^1(\Omega;\C)$ and
+\[
+  \ip{\nabla w_j^\sigma}{\nabla w_l^{\sigma'}}
+  =\delta_{jl}\delta_{\sigma\sigma'}\bigl(\lambda_j+(b_j^\sigma)^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Multiplication by $e^{ibx_\theta}$ preserves $C_c^\infty(\Omega)$ and is bounded in the
+$H^1$ norm on a bounded set, so it preserves $H_0^1(\Omega;\C)$.
+Let $u=u_j$, $b=b_j^\sigma$, $w=e^{ibx_\theta}u$. For $\varphi\in H_0^1(\Omega;\C)$ put
+$\psi=e^{-ibx_\theta}\varphi$. The product rule and
+$\ip{u}{\partial_\theta\psi}=-\ip{\partial_\theta u}{\psi}$ (density of $C_c^\infty$) give
+\[
+  \ip{\nabla w}{\nabla\varphi}
+  =\ip{\nabla u}{\nabla\psi}-2ib\ip{\partial_\theta u}{\psi}+b^2\ip{u}{\psi}
+  =(\lambda_j+b^2)\ip{u}{\psi}+2b\ip{p_\theta u}{\psi},
+\]
+while $\ip{(p_\theta-\kappa)w}{\varphi}=\ip{p_\theta u}{\psi}+(b-\kappa)\ip{u}{\psi}$.
+Since $b^2-2\kappa b=\lambda_j$, we have $\lambda_j+b^2=2b(b-\kappa)$, hence
+\begin{equation}\label{eq:pencil}
+  \ip{\nabla w}{\nabla\varphi}=2b\,\ip{(p_\theta-\kappa)w}{\varphi}
+  \qquad(\varphi\in H_0^1(\Omega;\C)).
+\end{equation}
+Let $w'=w_l^{\sigma'}$ with parameter $b'$. Applying \eqref{eq:pencil} to $(w,w')$ and to
+$(w',w)$, and using symmetry of $p_\theta-\kappa$,
+\[
+  2b\ip{(p_\theta-\kappa)w}{w'}=\ip{\nabla w}{\nabla w'}
+  =\overline{\ip{\nabla w'}{\nabla w}}=2b'\ip{(p_\theta-\kappa)w}{w'} .
+\]
+If $b\ne b'$ this forces $\ip{(p_\theta-\kappa)w}{w'}=0$ and then
+$\ip{\nabla w}{\nabla w'}=0$. If $b=b'$, then $\lambda_l=b^2-2\kappa b=\lambda_j$, and
+$\sigma=\sigma'$ because $b_j^+>\kappa>b_j^-$. In that case
+$\ip{(p_\theta-\kappa)w}{w'}=\ip{p_\theta u_j}{u_l}+(b-\kappa)\delta_{jl}$.
+The coordinate commutator gives $\ip{p_\theta u_j}{u_l}=0$ when $\lambda_j=\lambda_l$:
+indeed $x_\theta u_j\in H_0^1$, and testing the weak eigenvalue equations with
+$x_\theta u_l$ and $x_\theta u_j$ and subtracting yields
+$(\lambda_l-\lambda_j)\ip{x_\theta u_j}{u_l}=-2\ip{\partial_\theta u_j}{u_l}$.
+Therefore $\ip{\nabla w}{\nabla w'}=2b(b-\kappa)\delta_{jl}=(\lambda_j+b^2)\delta_{jl}$.
+\end{proof}
+
+\begin{lemma}[Doppler Bessel inequality]\label{lem:bessel}
+For all $\xi\in\R^2$, $\theta\in S^1$, $\kappa\in\R$ and every finite set $J$,
+\begin{equation}\label{eq:dbessel}
+  \sum_{j\in J}\sum_{\sigma=\pm}
+  \frac{|\xi|^2\,|\widehat u_j(\xi-b_j^\sigma\theta)|^2}{\lambda_j+(b_j^\sigma)^2}\le M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $D=\partial_1+i\partial_2$. For $v,v'\in H^1_0(\Omega;\C)$, zero extension and
+Plancherel give $\ip{Dv}{Dv'}=\ip{\nabla v}{\nabla v'}$, because the symbol of $D$ is
+$i\xi_1-\xi_2$, of modulus $|\xi|$. By Lemma~\ref{lem:doppler} the vectors
+$Dw_j^\sigma/(\lambda_j+(b_j^\sigma)^2)^{1/2}$ are orthonormal in $L^2(\Omega)$. Apply
+Bessel's inequality to $e_\xi=(2\pi)^{-1}e^{ix\cdot\xi}$ on $\Omega$, whose squared norm
+is $M$. Since $Dw$ has bounded support, $\ip{Dw}{e_\xi}=(i\xi_1-\xi_2)\widehat w(\xi)$
+pointwise, and $\widehat{w_j^\sigma}(\xi)=\widehat u_j(\xi-b_j^\sigma\theta)$.
+\end{proof}
+
+\begin{remark}\label{rem:family}
+(1) For $\kappa=0$, $b=\pm\sqrt{\lambda_j}$ and \eqref{eq:dbessel} is the zero-shift
+modulation-frame inequality. As $\kappa\to+\infty$,
+$b_j^-=-\lambda_j/(\kappa+\sqrt{\kappa^2+\lambda_j})\to0$ and $b_j^+\to\infty$, and
+\eqref{eq:dbessel} tends to the gradient Bessel inequality
+$\sum_j|\xi|^2|\widehat u_j(\xi)|^2/\lambda_j\le M$.
+
+(2) More generally, for $T\ge0$ the pencil $(H+T)-2b(p_\theta-\kappa)$ gives the
+orthogonal systems $e^{ibx_\theta}u_j$ with $b^2-2\kappa b=\lambda_j+T$, and the
+embedding $v\mapsto(Dv,\sqrt T v)$ gives
+$\sum(|\xi|^2+T)|\widehat u_j(\xi-b\theta)|^2/(\lambda_j+T+b^2)\le M$. The case
+$\kappa=0$, $T=t$ is the multishift frame of the project synthesis. Both forms
+$\ip{(H+T)\cdot}{\cdot}$ and $\ip{(p_\theta-\kappa)\cdot}{\cdot}$ are diagonal on the
+pencil eigenvectors. Their positive combinations whose symbol is a nonnegative quadratic
+polynomial, which are exactly the cases in which Bessel's inequality against plane waves
+applies directly, reduce after a common modulation to members of this two-parameter
+family. In all numerical optimizations recorded here the slice $T=0$ carries the whole
+gain.
+
+(3) The system $\{w_j^\sigma\}$ is complete in $H_0^1(\Omega)$: the pencil eigenvectors
+are exactly the eigenvectors of the compact injective operator
+$H^{-1/2}(p_\theta-\kappa)H^{-1/2}$. Consequently the left side of \eqref{eq:dbessel},
+summed over all $j$, equals the squared norm of the projection of $e_\xi$ onto
+$\overline{DH^1_0(\Omega)}$, that is, $M$ minus the squared norm of its projection onto
+the $L^2$ functions annihilated by $\partial_1-i\partial_2$. In particular the complete
+sum does not depend on $\kappa$ or $\theta$. This identity is not used below.
+\end{remark}
+
+\section{Scalar reduction}
+
+Fix $k$, let $E=\lambda_k$ and $m=\#\{j:\lambda_j\le E\}\ge k$. Put $Q=AE/(4\pi)$,
+$s_j=\sqrt{\lambda_j/E}\in(0,1]$ for $j\le m$, and, with
+$\omega(\alpha)=(\cos\alpha,\sin\alpha)$,
+\[
+  f_j(q)=\frac1{2\pi M}\int_0^{2\pi}|\widehat u_j(\sqrt E\,q\,\omega(\alpha))|^2\dd\alpha .
+\]
+Ordinary Bessel and Plancherel give, exactly as in the project synthesis,
+\begin{equation}\label{eq:basic}
+  \sum_{j\le m}f_j(q)\le1,\qquad
+  \int_0^\infty2qf_j\dd q=\frac1Q,\qquad\int_0^\infty2q^3f_j\dd q=\frac{s_j^2}Q .
+\end{equation}
+For $\kappa\in\R$ write $\beta_j^\pm=\kappa\pm\sqrt{\kappa^2+s_j^2}$. Taking
+$\xi=\sqrt E\,r\,\omega(\alpha)$, $\theta=\omega(\alpha)$ and the parameter $\sqrt E\kappa$
+in \eqref{eq:dbessel}, and averaging over $\alpha$ (replace $\alpha$ by $\alpha+\pi$ when
+$r-\beta<0$), we obtain the \emph{Doppler caps}
+\begin{equation}\label{eq:caps}
+  \sum_{j\le m}\sum_{\sigma=\pm}
+  \frac{r^2 f_j(|r-\beta_j^\sigma|)}{s_j^2+(\beta_j^\sigma)^2}\le1
+  \qquad(r\ge0,\ \kappa\in\R).
+\end{equation}
+
+For $\kappa\in\R$ and a nonnegative bounded compactly supported $W$ on $[0,\infty)$ define,
+for $q>0$ and $0<s\le1$,
+\[
+  a=\sqrt{\kappa^2+s^2},\quad B=a+\kappa,\quad B'=a-\kappa,\quad g(r)=r^3W(r),
+\]
+\begin{equation}\label{eq:kernel}
+  K_{\kappa,W}(q,s)=\frac{g(q+B)+g(B-q)\mathbf 1_{q<B}}{2qaB}
+  +\frac{g(q-B')\mathbf 1_{q>B'}}{2qaB'} .
+\end{equation}
+Here $B,B'>0$, $BB'=s^2$, $B+B'=2a$, $s^2+B^2=2aB$ and $s^2+B'^2=2aB'$.
+
+\begin{lemma}\label{lem:integrate}
+$\displaystyle\sum_{j\le m}\int_0^\infty2qf_j(q)K_{\kappa,W}(q,s_j)\dd q\le\int_0^\infty2rW(r)\dd r.$
+\end{lemma}
+
+\begin{proof}
+Multiply \eqref{eq:caps} by $2rW(r)\ge0$ and integrate over $r\ge0$ (Tonelli). In the
+$\beta^+=B$ term substitute $q=|r-B|$, with preimages $r=B+q$ $(q\ge0)$ and $r=B-q$
+$(0<q\le B)$, where $g(0)=0$ at the endpoint $q=B$; in the $\beta^-=-B'$ term substitute $q=r+B'$, with preimage $r=q-B'$
+$(q>B')$. All Jacobians have modulus one, and the denominators are $2aB$ and $2aB'$.
+\end{proof}
+
+\begin{proposition}\label{prop:reduction}
+Let $\mathcal K\subset\R$ be finite, $V\ge0$ and $W_\kappa\ge0$ $(\kappa\in\mathcal K)$
+bounded with compact support, $\mu$ bounded and $\rho>0$, such that
+\begin{equation}\label{eq:dual}
+  V(q)+\sum_{\kappa\in\mathcal K}K_{\kappa,W_\kappa}(q,s)+\mu(s)(q^2-s^2)\ \ge\ \rho
+  \qquad(q>0,\ 0<s\le1).
+\end{equation}
+Put $C=\int_0^\infty2q\bigl(V(q)+\sum_\kappa W_\kappa(q)\bigr)\dd q$. Then
+$\lambda_k(\Omega)\ge 4\pi\rho k/(CA)$ for every $\Omega$ and $k$.
+\end{proposition}
+
+\begin{proof}
+Integrate the first inequality of \eqref{eq:basic} against $2qV$ and add
+Lemma~\ref{lem:integrate} for every $\kappa\in\mathcal K$. The left side is at least
+$\sum_j\int2qf_j(\rho+\mu(s_j)(s_j^2-q^2))\dd q=\rho m/Q$, because the two moments in
+\eqref{eq:basic} make each $\mu$ term vanish (absolutely convergent). Hence
+$k\le m\le CQ/\rho=CAE/(4\pi\rho)$.
+\end{proof}
+
+\section{The flat class}
+
+\begin{proposition}\label{prop:flat}
+Let $f\ge0$ on $[0,\infty)$ satisfy $\int2q(1+q^2)f\dd q<\infty$, $f\le1$, $\int2q(q^2-1)f\dd q=0$ and the caps
+\eqref{eq:caps} with the single ratio $s=1$ for every $\kappa\in\R$ and $r\ge0$. Then
+$\int_0^\infty2qf\dd q\le y/2$, where $y>0$ solves $y=2\log(1+y)$, and equality holds for
+$f_0(q)=(1+q^2)^{-1}\mathbf 1_{[0,\sqrt y]}(q)$.
+\end{proposition}
+
+\begin{proof}
+With $s=1$ we have $BB'=1$. Given $q>0$, take $\kappa=(q^{-1}-q)/2$, so that $B=1/q$,
+and $r=B+q$ in \eqref{eq:caps}; dropping the second term gives
+$(B+q)^2f(q)/(1+B^2)=(1+q^2)f(q)\le1$. With $w(q)=(y-q^2)/(y-1)$ the centered moment gives
+$\int2qf=\int2qwf\le\int_0^{\sqrt y}2qw(q)(1+q^2)^{-1}\dd q
+=((y+1)\log(1+y)-y)/(y-1)=y/2$.
+
+For the witness, the identities
+\[
+  (1+B^2)(1+(r-B)^2)=r^2+X^2,\quad (1+B'^2)(1+(r+B')^2)=r^2+Y^2,
+\]
+with $X=1+B^2-Br=B(2a-r)$ and $Y=1+B'^2+B'r=B'(2a+r)$, show that each single term of
+\eqref{eq:caps} is at most one. When both terms are active the cap equals
+$r^2/(r^2+X^2)+r^2/(r^2+Y^2)$, which is at most one iff $r^2\le|XY|=|4a^2-r^2|$; this holds
+when $r^2\le2a^2$. Both terms are active only if $r+B'\le\sqrt y<1.586$. For $\kappa<0$
+this gives $r<0.586<\sqrt2\le\sqrt2a$. For $\kappa\ge0$ put $t=a+\kappa\ge1$; then
+$a=(t+t^{-1})/2$, $B'=t^{-1}$, and
+$\sqrt2a+B'=t/\sqrt2+(1+1/\sqrt2)/t\ge2\sqrt{1/2+1/\sqrt2}>2.19$, so again $r<\sqrt2a$.
+Finally $f_0\le1$ and $\int2q(q^2-1)f_0=0$ by the definition of $y$.
+\end{proof}
+
+Thus the flat optimum of the Doppler class equals that of the joint
+function--gradient frame, $y/2=1.2564312\ldots$, whereas the shifted caps of the
+original multishift frame alone admit the larger flat mass $B=1.2927113\ldots$. The
+witness $f_0$ also satisfies every original shifted cap (project record of
+10 September 2026), so $y/2$ is the flat optimum of the union of both families. Unlike
+the joint frame, the inequalities \eqref{eq:caps} are linear in the profiles and hold for
+every eigenvalue distribution, whereas the joint-frame trace inequality loses a term
+of order $\sqrt{1-r}$ away from flat cuts, $r$ being the mean of $s_j^2$.
+
+\section{The certificate}\label{sec:certificate}
+
+\begin{lemma}[Certified scalar inequality]\label{lem:certificate}
+Let $\mathcal K=\{j/8:\ -28\le j\le28\}$. There are nonnegative continuous piecewise
+linear $V,W_\kappa$ with knots $i/32$, vanishing on $[\RMAX,\infty)$, and a continuous
+piecewise linear $\mu$ on $[0,1]$ with knots $i/32$, all with knot values in
+$2^{-30}\mathbb Z$, such that \eqref{eq:dual} holds with $\rho=1-\delta$, $\delta=\DELTA$, and
+\[
+  C=\CEXACT .
+\]
+\end{lemma}
+
+The knot values are stored in the companion file \texttt{\CERTFILE}. The cost is an exact
+integer computation: for a spline with knot numerators $N_i$ on knots $i/32$,
+$\int2rW=\frac{1}{3072\cdot2^{30}}\sum_i\bigl((3i+1)N_i+(3i+2)N_{i+1}\bigr)$.
+
+\begin{proof}[Verification]
+Since $V,W_\kappa\ge0$, all kernels are nonnegative, and $\mu\ge\mu_{\min}>0$ on the knots
+(hence everywhere), \eqref{eq:dual} holds for $q\ge q_{\mathrm{big}}$ whenever
+$\mu_{\min}(q_{\mathrm{big}}^2-1)-1\ge-\delta$. On $(0,q_{\mathrm{big}}]\times(0,1]$ the
+inequality is proved by bisection into boxes $[q_0,q_1]\times[s_0,s_1]$ and the following
+lower bound, evaluated with outward rounding after every floating-point operation.
+$V$ and $\mu$ are bounded by their values at the box endpoints and interior knots.
+$a$, $B$, $B'$ are increasing in $s$, so they are enclosed by their values at $s_0,s_1$.
+Each denominator is bounded above by its value at $(q_1,s_1)$. The argument of each $g$
+lies in an interval computed from the enclosures, and an indicator term is retained only
+when it is present throughout the box. On each knot segment where $W>0$,
+$(\log g)''=-3r^{-2}-(W'/W)^2<0$, so the minimum of $g$ over an interval is attained at
+its endpoints or at interior knots. The product $\mu(s)(q^2-s^2)$ is bounded below by the
+minimum of the four corner products of the enclosures of $\mu$ and $q^2-s^2$.
+A box is accepted when the resulting lower bound is at least $-\delta$. For the
+certificate, $\mu_{\min}>0.5282$ and $q_{\mathrm{big}}=55/32$, so
+$\mu_{\min}(q_{\mathrm{big}}^2-1)-1>0.032$.
+\end{proof}
+
+The data file has SHA-256 checksum
+\begin{center}\small\texttt{\CERTSHAa\CERTSHAb}.\end{center}
+Three separately written implementations ran the complete covering: a vectorized Python
+program and a C++ program implementing the scheme above, and a third C++ program, written
+from the statement of this lemma during an independent audit, which encloses $B$ and $B'$
+through $BB'=s^2$ and bounds $g$ on $[r_0,r_1]$ by $r_0^3\min W$ (no log-concavity). None
+imposes a positive cutoff in $q$ or $s$. Their receipts are listed in the companion
+\texttt{RESULT.md}; the third program also proves \eqref{eq:dual} with
+$\delta=51/262144$, so the minimum of the left side minus one lies in
+$[-1.946\cdot10^{-4},-1.890\cdot10^{-4}]$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Proposition~\ref{prop:reduction} with Lemma~\ref{lem:certificate}.
+\end{proof}
+
+\section{What the scalar problem shows}
+
+The scalar problem behind Proposition~\ref{prop:reduction} is a linear program in the
+profiles $f_j$. Numerical solutions of its discretizations (sampled constraints, hence
+slightly optimistic) give the following values of the maximal $m/Q$:
+for the original multishift caps with twenty shifts, about $1.3228$ (coefficient
+$\approx3.024$); with the Doppler caps for $\kappa\in\frac18\mathbb Z\cap[-\frac52,\frac52]$,
+about $1.3056$ (coefficient $\approx3.064$); for $\kappa\in\frac18\mathbb Z\cap[-\frac72,\frac72]$,
+about $1.3040$ (coefficient $\approx3.068$), essentially the certified value. Directional caps with $\theta$ not parallel to $\xi$ add
+nothing in these tests. The worst profiles have most of their mass in an exactly flat top
+cluster ($s=1$) whose radial profile is spread over $0\le q\lesssim1.45$, with the lower
+eigenfunctions concentrated near their own shells $q\approx s_j$. Their mean of $s_j^2$
+is about $0.85$, so neither the commutator bound $m/Q\le(4r-1)/(2r)$ of the two-thirds
+paper nor the joint-frame positive-part trace is active there.
+
+Heuristically, a spread top cluster consists of ground-state-like eigenfunctions living
+on separate chambers; the Faber--Krahn inequality would then force each chamber to have
+area at least $\pi j_{0,1}^2/E$, so such a cluster could carry at most about
+$4/j_{0,1}^2\approx0.69$ of $Q$. No inequality of the
+Fourier--Bessel type used here sees this isoperimetric effect: already for $k=1$ these
+inequalities cannot prove $\lambda_1\ge4\pi/A$. The scalar problem quantifies what a
+\emph{spectral-window Faber--Krahn bound}
+$N(E)-N(\sigma^2E)\le\vartheta\,AE/(4\pi)$ would give. With $\vartheta=0.69$ added to the
+Doppler problem (sampled, $\kappa\in\frac14\mathbb Z\cap[-\frac52,\frac52]$), the maximal
+coefficient becomes about $3.114$, $3.144$, $3.172$ and $3.212$ for
+$\sigma=0.95,0.9,0.8,0.75$, against $3.072$ without the constraint; for $\sigma=0.75$
+and $\vartheta=0.5$ it is about $3.72$. Capping only the exactly flat mass is
+ineffective, because the cluster then moves just below $E$. An explicit window bound with
+some $\vartheta<1.02$ is therefore the most direct route to further progress.
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{doppler-shifted-modulation-frames-unrestricted-coefficient-raised-to-3066742656}{%
+\section{Doppler-shifted modulation frames: unrestricted coefficient raised to 3.066742656}\label{doppler-shifted-modulation-frames-unrestricted-coefficient-raised-to-3066742656}}
+
+2 October 2026. The objective is to improve the recorded unrestricted coefficient 3.011904759\ldots{} (26 September) by a new mechanism. 
+
+\hypertarget{result-and-scope}{%
+\subsection{Result and scope}\label{result-and-scope}}
+
+For every nonempty bounded open set Ω ⊂ ℝ², with A = \textbar Ω\textbar, and every k ≥ 1,
+
+\[
+\boxed{\lambda_k(\Omega)\ \ge\ c_*\,\frac{\pi k}{A},\qquad c_*=\frac{4\rho}{C}=2198486384640/716879970431=3.066742656\ldots}
+\]
+
+Equivalently N\_≤(E) ≤ (C/ρ)·AE/(4π) for every E \textgreater{} 0. No connectedness, regularity, convexity or topology assumption is used. Multiplicities are included.
+
+\textbf{Status:} proved, computer-assisted. The analytic part is written out completely below and in \texttt{doppler\_frames.tex}. The finite scalar inequality was verified on its full domain by three separately written outward-rounded programs. An independent audit (a separate model instance working from the TeX statement, with its own code) re-derived every analytic step, found no error, and wrote the third verifier. No human referee has checked it yet, no Lean proof is claimed, and no literature-priority claim is made.
+
+Previous recorded value: 64405182087168/21383538733075 = 3.011904759596654\ldots. Improvement: 0.054837897.
+
+\hypertarget{1-the-new-ingredient-doppler-shifted-frames}{%
+\subsection{1. The new ingredient: Doppler-shifted frames}\label{1-the-new-ingredient-doppler-shifted-frames}}
+
+Notation follows the synthesis: H = −Δ\_Ω\^{}D (Friedrichs), (u\_j) a real orthonormal eigenbasis, p\_θ = −iθ·∇, x\_θ = θ·x, unitary Fourier transform after zero extension, M = A/(4π²).
+
+\textbf{Lemma 1 (Doppler orthogonality).} Fix θ ∈ S¹ and κ ∈ ℝ. For each j and σ = ±1 let b\_j\^{}σ = κ + σ√(κ² + λ\_j), the two roots of b² − 2κb = λ\_j, and w\_j\^{}σ = e\^{}\{i b\_j\^{}σ x\_θ\} u\_j. Then
+
+⟨∇w\_j\^{}σ, ∇w\_l\^{}\{σ'\}⟩ = δ\_\{jl\} δ\_\{σσ'\} (λ\_j + (b\_j\^{}σ)²).
+
+\emph{Proof.} For φ ∈ H\_0\^{}1(Ω;ℂ) and ψ = e\^{}\{−ibx\_θ\}φ, the weak eigenvalue equation and one integration by parts give ⟨∇w, ∇φ⟩ = (λ\_j + b²)⟨u,ψ⟩ + 2b⟨p\_θu, ψ⟩, while ⟨(p\_θ−κ)w, φ⟩ = ⟨p\_θu,ψ⟩ + (b−κ)⟨u,ψ⟩. Since λ\_j + b² = 2b(b−κ), every w\_j\^{}σ satisfies the weak pencil equation ⟨∇w,∇φ⟩ = 2b⟨(p\_θ−κ)w, φ⟩. Symmetry of p\_θ−κ gives (b−b')⟨(p\_θ−κ)w,w'⟩ = 0, hence Dirichlet orthogonality for distinct parameters. Equal parameters force equal eigenvalues and the same sign (b\^{}+ \textgreater{} κ \textgreater{} b\^{}−); then the coordinate commutator (λ\_l−λ\_j)⟨x\_θu\_j,u\_l⟩ = −2⟨∂\_θu\_j,u\_l⟩ kills the momentum matrix inside the eigenspace. ∎
+
+These are the eigenvectors of the operator pencil H − 2b(p\_θ − κ): a Galilean ("Doppler") shift of the zero-shift modulation pencil H − 2b p\_θ of the synthesis. Each eigenfunction receives the two momenta at which a free wave, observed in a frame moving with velocity 2κ, has energy λ\_j.
+
+\textbf{Lemma 2 (Doppler Bessel inequality).} For all ξ, θ, κ and every finite index set,
+
+Σ\_j Σ\_± \textbar ξ\textbar² \textbar û\_j(ξ − b\_j\^{}± θ)\textbar² / (λ\_j + (b\_j\^{}±)²) ≤ M.
+
+\emph{Proof.} D = ∂\_1 + i∂\_2 is an isometry from the Dirichlet form into L²(Ω); apply Bessel's inequality to the orthonormal vectors D w\_j\^{}±/√(λ\_j + b²) and the plane wave (2π)\textsuperscript{\{-1\}e}\{ix·ξ\} on Ω. ∎
+
+Remarks (proofs in \texttt{doppler\_frames.tex}, Remark 3):
+
+\begin{itemize}
+\tightlist
+\item
+  κ = 0 is the zero-shift multishift frame; κ → ∞ gives the gradient Bessel inequality Σ\_j\textbar ξ\textbar²\textbar û\_j(ξ)\textbar²/λ\_j ≤ M.
+\item
+  With a shift T ≥ 0 the pencil (H+T) − 2b(p\_θ−κ) gives the two-parameter family b² − 2κb = λ\_j + T, containing the synthesis's multishift (κ = 0). Both forms ⟨(H+T)·,·⟩ and ⟨(p\_θ−κ)·,·⟩ are diagonal on the pencil eigenvectors; their positive combinations with nonnegative quadratic symbol (the cases where plane-wave Bessel applies directly) reduce, after a common modulation, to members of this family. In all optimizations below the slice T = 0 carries the gain.
+\item
+  The system \{w\_j\^{}±\} is complete; the full sum over all j equals M minus the squared norm of the projection of the plane wave onto the antiholomorphic Bergman space, independently of κ and θ.
+\end{itemize}
+
+\hypertarget{2-scalar-reduction}{%
+\subsection{2. Scalar reduction}\label{2-scalar-reduction}}
+
+With E = λ\_k, the complete cut m = N\_≤(E) ≥ k, Q = AE/(4π), s\_j = √(λ\_j/E) and the angular Fourier profiles f\_j of the synthesis, ordinary Bessel and Plancherel give Σ\_j f\_j ≤ 1, ∫2q f\_j = 1/Q, ∫2q³ f\_j = s\_j²/Q. Lemma 2 with ξ ∥ θ and angular averaging gives the \textbf{Doppler caps}
+
+Σ\_j Σ\_± r² f\_j(\textbar r − β\_j\^{}±\textbar) / (s\_j² + (β\_j\^{}±)²) ≤ 1, β\_j\^{}± = κ ± √(κ² + s\_j²), r ≥ 0, κ ∈ ℝ.
+
+Integrating a cap against 2rW(r) dr gives the kernel (a = √(κ²+s²), B = a+κ, B' = a−κ, g(r) = r³W(r))
+
+\textbf{Proposition.} If V ≥ 0, W\_κ ≥ 0, μ bounded and ρ \textgreater{} 0 satisfy V(q) + Σ\_κ K\_\{κ,W\_κ\}(q,s) + μ(s)(q² − s²) ≥ ρ for all q \textgreater{} 0, 0 \textless{} s ≤ 1, then λ\_k ≥ 4πρk/(CA) with C = ∫2q(V + Σ\_κ W\_κ). (The moments cancel the μ term; integrate the ordinary cap against 2qV.)
+
+\hypertarget{3-exact-flat-optimum-and-the-new-method-ceiling}{%
+\subsection{3. Exact flat optimum and the new method ceiling}\label{3-exact-flat-optimum-and-the-new-method-ceiling}}
+
+In the flat class (all s\_j = 1), the caps at κ = (q\^{}\{-1\} − q)/2, r = q\^{}\{-1\} + q give (1+q²)f(q) ≤ 1, and the centered moment then bounds the mass by y/2, y = 2log(1+y). The profile f\_0 = (1+q²)\^{}\{-1\}1\_\{{[}0,√y{]}\} satisfies every Doppler cap: with BB' = 1 the identities (1+B²)(1+(r−B)²) = r² + B²(2a−r)² and (1+B'²)(1+(r+B')²) = r² + B'²(2a+r)² reduce the two-term case to r² ≤ 4a² − r², which holds whenever both terms are active. Hence:
+
+\begin{itemize}
+\tightlist
+\item
+  the flat optimum of the Doppler class is exactly \textbf{y/2 = 1.2564312086\ldots{}} (the joint function--gradient constant), against \textbf{B = 1.2927113916\ldots{}} for the original shifted caps;
+\item
+  the flat ceiling of the method rises from 4π/B ≈ 3.0943π to \textbf{8π/y ≈ 3.1836π}.
+\end{itemize}
+
+The Doppler caps thus recover the joint-frame flat cap, but as linear inequalities valid for every eigenvalue distribution; the joint-frame trace inequality degrades away from flatness by √(1 − r).
+
+\hypertarget{4-the-certificate}{%
+\subsection{4. The certificate}\label{4-the-certificate}}
+
+\begin{itemize}
+\tightlist
+\item
+  κ ∈ \{j/8 : −28 ≤ j ≤ 28\} (57 Doppler families, aligned direction).
+\item
+  V, W\_κ: nonnegative piecewise linear, knots i/32, vanishing beyond 13/2; μ: piecewise linear on {[}0,1{]}, knots i/32, μ ≥ 0.528295. All knot values are integers/2\^{}30 (file \texttt{certificate/doppler\_certificate.json}).
+\item
+  Exact cost C = 716879970431/549755813888 ≈ 1.303997069828.
+\item
+  Verified: R(q,s) := V + Σ K + μ(q² − s²) − 1 ≥ −δ with δ = 1/4096 on (0, q\_big{]} × (0, 1{]}, q\_big = 55/32; for q ≥ q\_big, R ≥ μ\_min(q\_big² − 1) − 1 ≥ −δ because all kernels are nonnegative.
+\item
+  ρ = 1 − δ; c\_* = 4ρ/C.
+\end{itemize}
+
+Verification method: bisection of {[}0,q\_big{]}×{[}0,1{]} into boxes; on each box an outward-rounded lower bound (every floating operation followed by a step to the adjacent double). V and μ are bounded by endpoint and interior-knot values; a, B, B' are monotone in s; denominators are bounded at (q\_max, s\_max); indicator terms are kept only when present throughout the box; on each knot segment with W \textgreater{} 0, (log g)'' = −3/r² − (W'/W)² \textless{} 0, so min g is at interval endpoints or interior knots; the μ term uses the four corner products. A box is accepted when its bound is ≥ −δ.
+
+Receipts (\texttt{receipts/}):
+
+\begin{longtable}{@{}lllll@{}}
+\toprule
+Program & Boxes inspected & Accepted leaves & Max depth & Time\tabularnewline
+\midrule
+\endhead
+\texttt{verify.py} (numpy, vectorized) & 33122060 & 16561910 & 27 & 1724 s\tabularnewline
+\texttt{verify2.cpp} (independent C++) & 33121434 & 16562477 & 26 & 658 s\tabularnewline
+\texttt{audit\_verify.cpp} (audit, different enclosures) & 34881226 & 17441493 & 27 & 501 s\tabularnewline
+\bottomrule
+\end{longtable}
+
+The first two programs share the bounding scheme above but no code. The audit verifier encloses B and B′ through BB′ = s² and bounds g on {[}r₀, r₁{]} by r₀³·min W (no log-concavity). It also proves R ≥ −51/262144, and R(57/56, √22185/224) = −1.8905·10\ensuremath{^{\mathrm{-4}}} in 60-digit arithmetic, so min R ∈ {[}−1.9455, −1.8905{]}·10\ensuremath{^{\mathrm{-4}}}. The margin is thin: any edit to the data needs a full re-verification.
+
+Construction (for transparency; the verified object is the data file): \texttt{python3\ refine2.py\ certE\ 28\ 8\ 0.3333333333333333\ 40} (stopped after round 13), then \texttt{python3\ polish.py\ certE\_r13.json\ certE\_pol.json}.
+
+\hypertarget{5-what-the-scalar-linear-program-shows}{%
+\subsection{5. What the scalar linear program shows}\label{5-what-the-scalar-linear-program-shows}}
+
+Primal and dual discretizations of the scalar problem (constraints sampled, so slightly optimistic):
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Constraint family\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+max m/Q\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+coefficient 4/(m/Q)\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Li--Yau (ordinary Bessel + moments)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+2.000\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+2.000\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Original multishift, 8 shifts of the certificate\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1.3254\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+3.018\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Original multishift, 20 shifts\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1.3228\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+3.024\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Doppler, κ ∈ (1/8)ℤ ∩ {[}−2.5, 2.5{]} (cutting-plane converged)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1.3056\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+3.064\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Doppler, κ ∈ (1/8)ℤ ∩ {[}−3.5, 3.5{]} (cutting-plane converged; the certificate)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1.3040\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+3.068\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Flat class, original shifted caps (exact)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+B = 1.29271\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+3.0943\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Flat class, Doppler caps (exact)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+y/2 = 1.25643\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+3.1836\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Findings:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Worst configurations.} Most of the mass sits in an exactly flat top cluster (s = 1, about 1.02 of the 1.30) whose radial Fourier profile is spread over 0 ≤ q ≲ 1.45 at height ≈ 0.4--0.6; the remaining eigenfunctions concentrate near their own shells q ≈ s\_j and saturate ordinary Bessel at low q. The mean of s\_j² is ≈ 0.85.
+\item
+  \textbf{Inactive additions.} Directional caps (θ not parallel to ξ) change nothing. The joint-frame positive-part trace and the commutator bound m/Q ≤ (4r − 1)/(2r) of the two-thirds paper are inactive at r ≈ 0.85. Treating the top cluster as an exact eigenspace (so that \{u\_j, Du\_j/√E\} is orthonormal there) lowers the optimum only from 1.3047 to 1.3039. Four-dimensional lifting (multishift on Ω×Ω) gives pair constraints that are far from active (0.64 at the worst profile); the lifting Ω × (0, L), L → ∞, reproduces exactly the T ≥ 0, κ ∈ ℝ family above.
+\item
+  \textbf{Physical gap (heuristic).} A spread top cluster is ground-state-like; if its eigenfunctions live on separate chambers, Faber--Krahn forces each chamber to have area at least πj²\_\{0,1\}/E, so such a cluster could carry at most about 4/j²\_\{0,1\} ≈ 0.69 of Q, not 1.02. No inequality of the Fourier--Bessel kind sees this: in the flat class the Fourier constraints already permit y/2 \textgreater{} 1, while physical flat clusters stay below 0.69.
+\end{enumerate}
+
+\hypertarget{6-checks-performed}{%
+\subsection{6. Checks performed}\label{6-checks-performed}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Analytic:} Lemmas 1--2, the scalar reduction, the kernel change of variables and the flat optimum were derived and re-checked line by line by the author of this report, including arbitrary-open-set domains (only the weak form on H\_0\^{}1, density of C\_c\^{}∞, zero extension and Plancherel are used), multiplicities (equal-parameter case) and both signs.
+\item
+  \textbf{Numerical, actual domain:} on the square (0,π)², 300 random (ξ, θ, κ, E) tests of Lemma 2 give a maximal normalized left side 0.882 ≤ 1. At fixed ξ = (2.3, 1.1), θ = e₁, the truncated full sums (normalized by M) increase with the cutoff toward a common limit, as the completeness identity predicts: 0.6871, 0.6800, 0.6863 for κ = 0, 1, 4 with λ\_j ≤ 6400, and 0.6874 for κ = −2 with λ\_j ≤ 1600; the convergence in the cutoff is slow. End-to-end at E = 40 (26 eigenvalues, m/Q = 0.828): moments reproduced, max Σf\_j = 0.878, max Doppler cap = 0.880, and Σ\_j∫2qf\_j(V + ΣK) = 0.883 ≤ C, ≥ ρm/Q.
+\item
+  \textbf{Certificate:} three separately written complete coverings, receipts in \texttt{receipts/}; exact recomputation of C and c\_* with rational arithmetic.
+\item
+  \textbf{Audit:} Lemmas 1--2 (including degenerate eigenvalues on the square, off-diagonal Gram entries ≤ 3·10\ensuremath{^{\mathrm{-15}}}), the moment relations, the kernel change of variables (40 random cases, relative error ≤ 2·10\ensuremath{^{\mathrm{-11}}}; deliberately wrong kernels are detected), Propositions 6--7 (3.2·10⁸ (κ, r) pairs for the witness) and the verifier code were checked independently; \textasciitilde16M sample points and 5,121 local searches found min R = −1.8905·10\ensuremath{^{\mathrm{-4}}}.
+\end{itemize}
+
+\hypertarget{7-remaining-gap-and-next-decisive-test}{%
+\subsection{7. Remaining gap and next decisive test}\label{7-remaining-gap-and-next-decisive-test}}
+
+The method's ceiling is now governed by flat or nearly flat top clusters with spread Fourier profiles. The next gain requires a quantitative isoperimetric input for spectral clusters. The scalar LP quantifies what such an input would buy. Add to the Doppler LP (κ ∈ (1/4)ℤ ∩ {[}−2.5, 2.5{]}, sampled) the single hypothetical constraint
+
+\#\{ j : λ\_j ∈ {[}σ²E, E{]} \} ≤ θ · AE/(4π)
+
+(a \emph{spectral-window Faber--Krahn bound}); θ = 4/j²\_\{0,1\} ≈ 0.69 is the density of disjoint disks with λ\_1 = E, the largest window density found in the examples considered here:
+
+\begin{longtable}{@{}llll@{}}
+\toprule
+window σ² ≤ λ/E ≤ 1 & θ = 0.9 & θ = 0.69 & θ = 0.5\tabularnewline
+\midrule
+\endhead
+σ = 0.95 & --- & 3.114 & ---\tabularnewline
+σ = 0.90 & --- & 3.144 & ---\tabularnewline
+σ = 0.80 & --- & 3.172 & ---\tabularnewline
+σ = 0.75 & 3.093 & 3.212 & 3.723\tabularnewline
+\bottomrule
+\end{longtable}
+
+(coefficients 4/(m/Q); no window constraint: 3.072 in the same discretization). Capping only the exactly-flat mass is ineffective (3.127 at θ = 0.69), because the cluster then moves just below E; the window form is essential.
+
+\textbf{Decisive test:} prove, or refute on an actual domain, a window bound N(E) − N(σ²E) ≤ θ·AE/(4π) with some θ \textless{} 1.02 for one fixed σ \textless{} 1, uniformly over bounded open sets. A counterexample would have to pack more than about 0.69·Q eigenvalues into a narrow band below E. The project's planar disjointization theorem treats the special case in which the whole initial spectrum lies in such a window (λ\_1/λ\_m → 1), with no explicit rate; a window bound must also allow eigenvalues below the window. Any explicit version feeds directly into the present linear program.
+
+\hypertarget{files}{%
+\subsection{Files}\label{files}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Path\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Role\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{RESULT.md}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+this report\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{doppler\_frames.tex}, \texttt{doppler\_frames.pdf}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+standalone exposition of the proof\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{certificate/doppler\_certificate.json}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+rational certificate (integers / 2\^{}30), SHA-256 \texttt{d393ca93a9dfb37786d0386edc7a6896309f2dd901606d91bdd85a220313b2a7}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{certificate/doppler\_certificate.txt}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+the same data in the input format of \texttt{verify2.cpp}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{code/verify.py}, \texttt{code/verify2.cpp}, \texttt{code/dump\_cert.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+rigorous verifiers and converter\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{code/audit\_verify.cpp}, \texttt{code/audit\_to\_txt.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+third verifier (audit) and its converter\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{code/dop.py}, \texttt{code/make\_cert.py}, \texttt{code/refine2.py}, \texttt{code/polish.py}, \texttt{code/fasteval.py}, \texttt{code/finalize.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+dual LP, cutting-plane construction, exact constants\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{code/lp2.py}, \texttt{code/fk\_test.py}, \texttt{code/fk\_test2.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+primal LP and window-FK diagnostics of Sections 5 and 7\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{code/test\_square.py}, \texttt{code/endtoend\_square.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+actual-domain checks of Section 6\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{receipts/}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+verifier outputs\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{SHA256SUMS}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+checksums of all files above\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Reproduce: \texttt{cd\ code\ \&\&\ python3\ verify.py\ ../certificate/doppler\_certificate.json\ 0.000244140625} (≈30 min); \texttt{g++\ -O2\ -std=c++17\ -frounding-math\ -fno-fast-math\ -o\ verify2\ verify2.cpp\ \&\&\ ./verify2\ ../certificate/doppler\_certificate.txt\ 1\ 4096\ 110\ 64} (≈12 min).
+
+\end{document}

@@ -1,0 +1,682 @@
+% Created: 2026-11-27
+% Edited: 2026-11-27
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\D}{\mathbb D}
+\title{Disk bounds for random subspaces and uniformity over site assignments}
+\author{}\date{27 November 2026}
+\begin{document}
+\maketitle
+For finite sites $a_1,\ldots,a_N\in\C$, with repetitions allowed,
+and an isometry $T:\C^m\to\C^N$ with range $V$, set
+\[
+ F(z)=T^*\diag(|z-a_i|^2)T,\qquad
+ I_E(T)=\int_{\C} n_-(F(z)-EI_m)\,dA(z),\qquad
+ e_k(T)=\max_{|z|\le1}\lambda_k(F(z)).
+\]
+The negative index is strict and the eigenvalues are in increasing order
+with multiplicity. At $k/m\le10^{-24}$, a complex Haar $m$-plane
+satisfies $e_k\ge k/m$ with high probability at every ambient aspect
+ratio. For an array fixed in advance the failure probability is at most
+$3\exp(-\sqrt{km}/6)$ (Theorem~\ref{th:disk}). A single random plane
+works simultaneously for every assignment of the sites with failure
+probability at most $2\exp(-\sqrt{km}/150)$
+(Theorem~\ref{th:all-arrays}). The estimates uniform over assignments
+also give explicit deterministic subspaces that satisfy the sharp
+bound at every rank.
+
+For the integrated count, Theorems~\ref{th:haar} and~\ref{th:universal}
+give $I_E(T)\le\pi mE$ simultaneously for every $E>0$ with high
+probability for sufficiently small $m/N$, for an array chosen
+independently of the subspace. Proposition~\ref{prop:var} computes
+the first variation at the other endpoint $m/N\to1$.
+The \href{2026-11-27-unit-disk-compression.tex}{prescribed-rank reduction}
+requires $e_n\ge(1-o(1))/n$ for \emph{every} $n^2$-dimensional plane.
+
+\section{A deterministic condition}
+Fix a center $c\in\C$ and write $a_i-c=x_i+iy_i$. Set
+\[
+ X=T^*\diag(x_i)T,\quad Y=T^*\diag(y_i)T,\quad
+ B=T^*\diag(x_i^2+y_i^2)T,\quad
+ w=\max_{|\omega|=1}\|\omega_1X+\omega_2Y\|
+\]
+with $\omega\in\R^2$, and put $s=\lambda_{\min}(B)$, $S=\|B\|$.
+
+\begin{proposition}\label{prop:det}
+If $s\ge2w\sqrt S$, then $I_E(T)\le\pi mE$ for every $E>0$.
+\end{proposition}
+\begin{proof}
+Compression gives $X^2+Y^2\le B$, since inserting $TT^*\le I$
+between the coordinate multiplications reduces their sum of squares.
+Likewise $w^2\le S$ by squaring a single directional moment. At
+$z=c+r\omega$ one has $F(z)\ge(r^2-2wr+s)I_m$. For $r\le\sqrt S$ the
+right side is at least $r^2I_m$. For $r\ge\sqrt S$ its scalar coefficient
+is increasing and at least $S$. Thus for $E\le S$ the occupied set
+lies inside the disk of squared radius $E$ about $c$.
+
+For $E>S$ use the
+\href{2026-11-24-matrix-area-and-periodic-obstacles.tex}{quadratic-pencil
+area identity, Proposition 3.1}, at the center $c$. It gives
+\[
+ I_E(T)=\pi\tr(EI_m-B+X^2+Y^2)\le\pi mE .
+\]
+The identity is stated for the inclusive count. Its difference from the
+strict count is supported on the zero set of the nonzero polynomial
+$\det(F(z)-EI_m)$, which has planar measure zero.
+\end{proof}
+
+\begin{proposition}\label{prop:relative}
+For any Hermitian $X,Y,B$ with $X^2+Y^2\le B/4$, the pencil
+$F(c+r\omega)=r^2I-2rX_\omega+B$, $X_\omega=\omega_1 X+\omega_2 Y$,
+satisfies
+\[
+ I_E\le \pi E\,\operatorname{rank}\mathbf 1_{[0,4E]}(B)
+ \qquad(E>0).
+\]
+\end{proposition}
+\begin{proof}
+Put $\varepsilon=1/4$. Since $X_\omega^2+X_{\omega^\perp}^2=X^2+Y^2$,
+for a unit vector of second moment $b=\langle Bu,u\rangle$ the form
+is at least $r^2-2r\sqrt{\varepsilon b}+b$. Completing the square in
+$\sqrt b$ shows that only $r^2<E/(1-\varepsilon)$ can contribute.
+Set $P=\mathbf1_{[0,4E]}(B)$ and $Q=I-P$. Completing the same square
+in $r$ gives $Q(F-E)Q\ge(1-\varepsilon)B_Q-EQ\ge2EQ$
+on $\operatorname{ran}Q$, where subscripts denote compression.
+The negative index on the full space therefore equals that of the
+Schur complement on $\operatorname{ran}P$. The term subtracted in
+that complement satisfies, for all contributing $r$,
+\[
+ 4r^2P X_\omega Q (Q(F-E)Q)^{-1} Q X_\omega P
+ \le \frac{4\varepsilon}{2(1-\varepsilon)}B_P
+ = \tfrac23 B_P .
+\]
+Here $P X_\omega Q X_\omega P\le P X_\omega^2P\le \varepsilon B_P$.
+Consequently the original index is bounded pointwise by that of
+$r^2I_P-2r(X_\omega)_P+B_P/4-EI_P$, also when the original count
+is zero. Empty blocks are omitted. Since $B_P/4\le EI_P$, the
+high-energy identity (or its limit from above) bounds the integrated
+strict count of the latter by
+\[
+ \pi\tr(EI_P-B_P/4+X_P^2+Y_P^2)\le \pi E\,\operatorname{rank} P.
+\]
+The last inequality uses $X_P^2+Y_P^2\le\varepsilon B_P$.
+\end{proof}
+
+\section{A uniformly random complex subspace}
+Use the empirical center $c=N^{-1}\sum_i a_i$ and define
+\[
+ v=\frac1N\sum_i|a_i-c|^2,\qquad R=\max_i|a_i-c|.
+\]
+If $R=0$, one has $I_E(T)=\pi mE$ for every subspace.
+
+\begin{theorem}\label{th:haar}
+Suppose $R>0$ and $m/N\le v/(8000R^2)$. For a Haar-distributed complex
+$m$-plane independent of the sites,
+\[
+ \Pr\{ I_E(T)\le\pi mE \text{ for every }E>0\}
+ \ \ge\ 1-8\exp[-Nv/(1600R^2)].
+\]
+On the same event, for each $1\le k\le m$,
+$\max_{|z|\le1}\lambda_k(F(z))\ge k/m$, with eigenvalues in increasing order.
+\end{theorem}
+\begin{proof}
+Let $G$ be an $N$-by-$m$ matrix of independent complex Gaussian entries
+with density $\pi^{-1}e^{-|z|^2}$. Set $A=G^*G/N$ and
+$T=N^{-1/2}GA^{-1/2}$. Almost surely $G$ has full column rank, and left
+unitary invariance gives the uniform law on the Grassmannian. Write
+$D(b)=N^{-1}G^*\diag(b_i)G$ for real $b_i$. For a fixed unit
+$u\in\C^m$, the random variables $|(Gu)_i|^2$ are independent
+exponentials of mean one. Put $\bar b=N^{-1}\sum b_i$,
+$v_b=N^{-1}\sum b_i^2$ and $L_b=\max_i |b_i|$. For $t>0$ and $L_b>0$,
+\begin{equation}\label{eq:bern}
+ \Pr\{|\langle D(b)u,u\rangle-\bar b|\ge t\}
+ \le 2\exp\!\left[-\frac{Nt^2}{2(v_b+L_b t)}\right].
+\end{equation}
+Indeed for a mean-one exponential $\xi$,
+$\log\mathbb E e^{d(\xi-1)}=-d-\log(1-d)\le d^2/[2(1-|d|)]$
+for $|d|<1$. Apply Markov's inequality to both tails with coefficient
+$t/(v_b+L_b t)$ multiplying each $b_i$. Zero coefficients throughout
+give a deterministic matrix.
+
+A $1/4$-net of the complex unit sphere has at most $9^{2m}$ points
+by disjoint Euclidean balls of radius $1/8$ in the real ball of
+radius $9/8$. The norm of any Hermitian matrix is at most twice the
+largest absolute quadratic form on this net, by approximating a unit
+extremal eigenvector. Use \eqref{eq:bern} for the following four arrays
+with their indicated scalar thresholds:
+\[
+\begin{array}{c|ccc}
+ b_i&t&v_b\text{ upper bound}&L_b\text{ upper bound}\\ \hline
+ 1 &1/8&1&1\\
+ |a_i-c|^2 &v/8&R^2v&R^2\\
+ x_i,\ y_i&\sqrt v/20&v&R
+\end{array}
+\]
+In each row the exponent in \eqref{eq:bern} is at least $Nv/(840R^2)$:
+for the last row use $v+R\sqrt v/20\le21R^2/20$.
+Taking a union bound, with probability at least
+$1-8\exp(2m\log9-Nv/(840R^2))$ one has
+\[
+ \|A-I_m\|\le\tfrac14,\qquad
+ \|D(|a-c|^2)-vI_m\|\le v/4,\qquad
+ \max(\|D(x)\|,\|D(y)\|)\le \sqrt v/10 .
+\]
+The exceptional probability is at most that in the theorem since
+$1/840-2\log(9)/8000>1/1600$. Conjugation by $A^{-1/2}$ gives
+$s\ge3v/5$, $S\le5v/3$, and $w\le(2\sqrt2/15)\sqrt v$.
+In particular $2w\sqrt S\le(4/15)\sqrt{10/3}\,v<3v/5$.
+Proposition~\ref{prop:det} applies simultaneously at all energies.
+If the disk claim failed, an energy strictly between the maximum
+and $k/m$ would give strict count at least $k$ throughout the unit
+disk, contradicting $I_E(T)\le\pi mE$.
+\end{proof}
+
+The aspect ratio $m/N$ compares the subspace and ambient dimensions.
+The P\'olya reduction concerns $k/m$. In particular the theorem
+applies at $k=n$, $m=n^2$ along arrays meeting its hypotheses, while
+imposing no condition on the counting index for any such array.
+
+\begin{theorem}\label{th:universal}
+For any finite deterministic array of complex sites and
+$1\le m\le N/200000$, a uniformly random complex $m$-plane satisfies
+$I_E(T)\le\pi mE$ for all $E>0$, simultaneously, with probability at
+least $1-8e^{-N/100000}$. On this event the unit-disk bound holds at
+every counting index. The probability is uniform over fixed arrays
+chosen independently of the random subspace.
+\end{theorem}
+\begin{proof}
+Put $j=\lceil N/32\rceil$ and $p=j/N$. Since $N\ge200000$ we have
+$1/32\le p\le1/30$. Among the subsets of $N-j$ indices choose $K$
+minimizing the sum of the squared distances of its sites to their
+own barycenter. Let $c$ be this barycenter, $J$ the complement, and
+$R_K=\max_{i\in K}|a_i-c|$. Every $i\in J$ has
+$|a_i-c|\ge R_K$: otherwise exchanging that point for a farthest
+member of $K$ decreases the cost at fixed $c$, and taking the new
+barycenter can only decrease it further. These choices involve only
+the deterministic array. Put $x_i+iy_i=a_i-c$.
+
+Use the same Gaussian matrix $G$, Gram matrix $A$ and diagonal
+compressions $D$ as above. Apply \eqref{eq:bern} on the $1/4$-net to
+$1$, $\mathbf1_J$, $x\mathbf1_K$, $y\mathbf1_K$ with respective
+thresholds $1/8$, $p/8$, $\sqrt p R_K/20$, $\sqrt p R_K/20$. The
+last two arrays have mean zero. When $R_K=0$ they vanish
+identically. Otherwise their second moments are at most $R_K^2$ and
+their largest absolute entries at most $R_K$. The exponent in
+\eqref{eq:bern} is therefore at least
+\[
+ \frac{Np}{800(1+\sqrt p/20)}\ge \frac{Np}{820}.
+\]
+The first two exponents are $N/144$ and $Np/144$. Set
+$\delta=8\exp(2m\log 9-Np/820)$. The bounds on $m/N$ and $p$ give
+$\delta\le8e^{-N/100000}$. Except on an event of probability at most $\delta$,
+\[
+ \|A-I\|\le1/4,\quad
+ \|D(\mathbf1_J)-pI\|\le p/4,\quad
+ \max(\|D(x\mathbf1_K)\|,\|D(y\mathbf1_K)\|)\le\sqrt p R_K/10 .
+\]
+Conjugation by $A^{-1/2}$ puts the actual compressed projection
+$W_J=T^*\diag(\mathbf1_J)T$ between $(3p/5)I$ and $(5p/3)I$.
+It bounds each compressed coordinate on $K$ in norm by
+$2\sqrt p R_K/15$.
+
+Write $X=X_K+X_J$, $Y=Y_K+Y_J$, splitting the diagonal coordinates
+before compression. The tail contributes to the second moment, so
+$B\ge R_K^2 W_J\ge (3p/5) R_K^2 I$. In the direct sum of two
+copies of $\C^m$ this gives
+\[
+ \|(X_K u,Y_Ku)\|
+ \le \tfrac{2\sqrt{10/3}}{15}\sqrt{\langle Bu,u\rangle}.
+\]
+For the tail, $\|T^*\diag(\mathbf1_J)\|^2=\|W_J\|\le5p/3$. Apply
+this map to the two coordinate products $\diag(x)Tu,\diag(y)Tu$
+to obtain
+\[
+ \|(X_J u,Y_Ju)\|\le\sqrt{5p/3}\sqrt{\langle Bu,u\rangle}.
+\]
+Their sum has coefficient at most $2\sqrt{10/3}/15+1/\sqrt{18}<1/2$,
+which gives $X^2+Y^2\le B/4$. Proposition~\ref{prop:relative}
+and the disk implication in Theorem~\ref{th:haar} give the assertions.
+\end{proof}
+
+\section{Small counting fractions at every ambient aspect ratio}
+Write $q=N-m$.
+
+\begin{proposition}\label{prop:kernel}
+For $q>0$, let $\delta=q/N$ and $L=1+\log(8/\delta)$. For every fixed
+site array there exists a deterministic $|z|\le1$ such that a Haar
+$m$-plane satisfies
+\[
+ \Pr\{\lambda_1(F(z))\ge\delta/(2\cdot10^8L)\}\ge1-3e^{-q/2}.
+\]
+\end{proposition}
+\begin{proof}
+Put $r^2=\delta/8$. Average over $z$ uniformly distributed on the unit
+disk. The expected number of sites in $B(z,r)$ is at most $Nr^2=q/8$.
+For each $a_i$, the fraction of the disk with $|z-a_i|^{-2}>s$ is
+at most $\min(1,1/s)$. Integrating over $0<s<r^{-2}$ gives
+\[
+ \mathbb E_z\sum_i \min(r^{-2},|z-a_i|^{-2})\le NL .
+\]
+Two applications of Markov's inequality give a common $z$ such that
+$J=\{i:|z-a_i|<r\}$ has $j=|J|\le q/2$, and
+$\sum_{i\notin J}|z-a_i|^{-2}\le4NL$.
+
+Realize the random plane as the kernel of a standard complex Gaussian
+$q$-by-$N$ matrix $H$, which has full row rank almost surely.
+For $j>0$, outside an event of probability at most $2e^{-q/2}$,
+\begin{equation}\label{eq:smallball}
+ \|H_J u\|\ge (\sqrt q/512)\|u\| \qquad(u\in\C^j),
+\end{equation}
+where $H_J$ retains the columns indexed by $J$. Here are explicit
+estimates. For each fixed unit vector the squared norm of its image
+is the sum of $q$ independent mean-one exponentials. Its probability
+of exceeding $9q$ is at most $(2e^{-9/2})^q$. A $1/2$-net of size
+$5^{2j}$ gives $\|H_J\|\le6\sqrt q$, except with probability at
+most $e^{-q/2}$. With $a=1/512$, the probability at a fixed unit
+vector of squared norm at most $4a^2q$ is at most $(4ea^2)^q$,
+by the exponential Markov bound for the negative Laplace transform
+at parameter $(4a^2)^{-1}$. A net of radius $a/6$ has at most
+$(13/a)^{2j}\le (13/a)^q$ points. The probability that a net point
+has norm at most $2a\sqrt q$ is at most $(52ea)^q\le e^{-q}$.
+Approximate arbitrary unit vectors on the event $\|H_J\|\le6\sqrt q$
+to obtain \eqref{eq:smallball}.
+
+For $i\notin J$ set $b_i=|z-a_i|^{-2}$. Then
+$b_i\le r^{-2}$ and $\sum b_i\le4NL$. Write
+$H_O=H_{J^c}$, and $Z=H_O\diag(\sqrt{b_i})$. For a fixed unit
+$y\in\C^q$, $\|Z^*y\|^2$ is a sum of independent exponentials
+weighted by $b_i$. At $\theta=r^2/2=q/(16N)$ its log moment
+generating function is at most $2\theta\sum b_i$, since
+$-\log(1-\theta b_i)\le2\theta b_i$. Therefore the probability
+that $\|Z^*y\|^2>2\sum b_i+12q/\theta$ is at most $e^{-12q}$.
+The $1/4$-net bound on the Hermitian matrix $ZZ^*$ yields
+\[
+ \|Z\|^2\le 4\sum b_i+24q/\theta\le 400 NL
+\]
+except with probability at most $9^{2q}e^{-12q}\le e^{-q}$.
+
+On the two good events write a vector in $\ker H$ as $(u,w)$ in
+the coordinates $J,J^c$ and set $\mathcal E=\sum_i|z-a_i|^2
+|(u,w)_i|^2$. The relation $H_Ju=-H_Ow$ gives
+\[
+ \|u\|^2\le (512^2/q)\|Z\|^2\mathcal E,\qquad
+ \|w\|^2\le r^{-2}\mathcal E.
+\]
+The first inequality is automatic if $J$ is empty. Adding gives
+$\|(u,w)\|^2\le(400\cdot512^2+8)L\mathcal E/\delta$, which proves
+the claimed gap.
+\end{proof}
+
+\begin{theorem}\label{th:disk}
+For every deterministic array, every $1\le k\le m\le N$ with
+$t=k/m\le10^{-24}$, and a Haar $m$-plane independent of the sites,
+\[
+ \Pr\{e_k(T)\ge k/m\}\ \ge\ 1-3\exp[-\sqrt{km}/6].
+\]
+Consequently the exact disk inequality holds with probability tending
+to one along every sequence $k/m\to0$, uniformly over the arrays
+and with no restriction on $m/N$. This includes $k\to\infty$ and
+the prescribed pairs $k=n$, $m=n^2$.
+\end{theorem}
+\begin{proof}
+The \href{2026-11-27-thin-codimension-disk-compression.tex}{deterministic
+boundary-covering theorem} gives $e_k(T)\ge k/m$ for every subspace
+when $m\ge9k$ and $q\le\sqrt{km}/3+k/4$. For sites outside the unit
+disk, projecting them onto it decreases the form there and hence
+transfers this lower bound to the original sites. In particular we
+are done when $q\le\sqrt{km}/3$.
+
+Otherwise $\delta=q/(m+q)>\sqrt t/(3+\sqrt t)\ge\sqrt t/4$, so
+Proposition~\ref{prop:kernel} gives
+\[
+ e_k(T)\ge e_1(T)\ge
+ \frac{\sqrt t}{8\cdot10^8(1+\log(32/\sqrt t))}
+ \ge t
+\]
+except with probability $3e^{-q/2}\le3e^{-\sqrt{km}/6}$.
+The last inequality follows because $x(1+\log(32/x))$ increases
+for $0<x\le1$ and at $x=10^{-12}$ is less than $33\cdot10^{-12}$.
+The error probability in the theorem tends to zero since $k\ge1$
+and $m\to\infty$ whenever $k/m\to0$.
+\end{proof}
+
+\section{Reference probabilities and restricted subspaces}
+For any Hermitian weights $W_i\ge0$ on $\C^m$ with $\sum_i W_i=I$,
+write $w_i(v)=\langle v,W_iv\rangle$ for unit $v$ and
+$Q_z(v)=\sum_i|a_i-z|^2w_i(v)$. Continue to write $e_k$ for the
+maximum of the $k$-th eigenvalue on the closed unit disk.
+For a compression to $V\subset\C^N$, $w_i(v)=|v_i|^2$ in the ambient
+coordinates. Throughout this and the next two sections the estimates
+hold for all site assignments on the same weights.
+Let $p=(p_i)$ be any probability on the labels and let $L\subset\C^m$
+have codimension at most $k-1$. Write
+\[
+ c(p,L)=\min_{\substack{v\in L\\\|v\|=1}}
+             \sum_i\sqrt{p_iw_i(v)},\qquad
+ C(p,L)=\max_{\substack{v\in L\\\|v\|=1}}\sum_i\frac{w_i(v)^2}{p_i}.
+\]
+Use $0/0=0$ and positive numerator over zero equal to $+\infty$.
+The first quantity is in $[0,1]$ by Cauchy--Schwarz.
+
+\begin{theorem}\label{th:spread}
+Simultaneously for every site array, every $p,L$ as above gives
+\[
+ e_k\ \ge\ \frac{c(p,L)^2}{16(1+\log(16/c(p,L)^2))},
+ \qquad e_k\ \ge\ \frac4{9C(p,L)} .
+\]
+The first lower bound is interpreted as zero at $c(p,L)=0$.
+\end{theorem}
+\begin{proof}
+Set $c=c(p,L)>0$ and $r=c/4$. Average over uniform $z$ in the unit disk.
+For $J=\{i:|z-a_i|<r\}$ one has $\mathbb E p(J)\le r^2$.
+The tail distribution of $|z-a_i|^{-2}$ is at most $\min(1,1/s)$ at
+level $s$. Integrating this bound up to $r^{-2}$ and summing with
+weights $p_i$ gives
+\[
+ \mathbb E\sum_i p_i\min(r^{-2},|z-a_i|^{-2})
+ \le 1+\log(r^{-2}).
+\]
+By Markov's inequality there is a common $z$ where both upper
+bounds hold with factor four. For any unit $v\in L$, split the
+fidelity sum between $J$ and its complement. Cauchy--Schwarz on
+the two pieces yields
+\[
+ c\le \sqrt{p(J)}+
+   \Big(\sum_{i\notin J}p_i|z-a_i|^{-2}\Big)^{1/2}\sqrt{Q_z(v)}
+ \le c/2+2\sqrt{(1+\log(16/c^2))Q_z(v)} .
+\]
+The lower bound holds on $L$ and hence for the $k$-th eigenvalue.
+
+For the second estimate take $C=C(p,L)<\infty$ and $T>0$.
+For every site the normalized disk average of
+$(1-|z-a_i|^2/T)_+^2$ is at most $T/3$, by integration over the
+whole plane. Choose $z$ where the $p$-weighted sum is at most $T/3$.
+For all unit $v\in L$ at this point,
+\[
+ 1=\sum_i w_i(v)\le Q_z(v)/T+
+       \sum_i w_i(v)(1-|z-a_i|^2/T)_+
+ \le Q_z(v)/T+\sqrt{CT/3}.
+\]
+Set $T=4/(3C)$ and apply min--max again.
+\end{proof}
+
+The first estimate is also an inverse test. For a failure $e_k<t$,
+with $0<t=k/m\le1$, one necessarily has
+\[
+ c(p,L)^2\le16t(1+\log(16/t))
+ \quad\text{for every admissible }p,L .
+\]
+Indeed the assertion is immediate when $c^2\le t$ and follows from
+the theorem otherwise. Successively taking orthogonal complements
+yields $k$ orthonormal vectors with this small squared fidelity to a
+given reference distribution. This need for directions concentrated
+on labels is compatible with classical diagonal measurements.
+
+\section{A single random plane for all site arrays}
+\begin{theorem}\label{th:all-arrays}
+Let $V$ be a complex Haar $m$-plane in $\C^N$.
+For $1\le k\le m\le N$ and $t=k/m\le10^{-24}$,
+\[
+ \Pr_V\{ e_k(V;a_1,\ldots,a_N)\ge t
+             \text{ for every } (a_1,\ldots,a_N)\in\C^N\}
+       \ge 1-2\exp(-\sqrt{km}/150).
+\]
+\end{theorem}
+Theorem~\ref{th:disk} has a smaller exceptional probability for an
+array fixed in advance. Here the good event concerns only the subspace.
+
+\begin{lemma}\label{lem:width}
+Write $q=N-m>0$, $\delta=q/N$, $D=1+\log(1/\delta)$.
+If $q\ge2^{14}D$, then, except with probability $2e^{-q/50}$,
+\[
+       \|x\|_1^2 \ge \frac{\delta N}{2^{18}D}\|x\|_2^2
+       \qquad (x\in V).
+\]
+\end{lemma}
+\begin{proof}
+Realize $V$ as the kernel of a $q$-by-$N$ matrix $G$ of independent
+standard complex Gaussian entries normalized by $\mathbb E|G_{ij}|^2=1$.
+Right unitary invariance and almost sure full row rank give the Haar
+law. Put $s=\lfloor q/(2^{14}D)\rfloor\ge1$.
+For each fixed unit vector $x$, $\|Gx\|^2$ is a sum of $q$
+independent mean-one exponential variables. Their positive and
+negative exponential moments give
+\[
+ \Pr\{|\|Gx\|^2/q-1|>1/4\}\le 2e^{-q/40}.
+\]
+Indeed the two rate functions are $1/4-\log(5/4)>1/40$ and
+$-1/4-\log(3/4)>1/40$. On each coordinate space on $2s$ indices
+take a $1/4$-net on the complex unit sphere of size at most $9^{4s}$
+by volume packing. There are at most $(eN/(2s))^{2s}$ supports.
+The log of the total cardinality is at most
+\[
+ 2s(\log(eN/(2s))+2\log9)
+ \le \frac{q}{2^{13}D}\big(D+13\log2+\log D+2\log9\big)
+ \le q/200 .
+\]
+For the middle inequality use monotonicity of
+$u\mapsto u(\log(eN/u)+2\log9)$ up to $N$ and $2s\le q/(2^{13}D)$.
+An operator-norm estimate for a Hermitian quadratic form on a
+$1/4$-net loses at most a factor two, by comparing a norm-maximizing
+unit vector with its nearest net point. Applying this to $G^*G/q-I$
+on each support shows, with the stated probability, that
+\[
+ q\|y\|^2/2\le\|Gy\|^2\le3q\|y\|^2/2
+ \quad\text{for every vector on at most $2s$ indices}.
+\]
+For $x\in\ker G$ order its entries by decreasing modulus and divide
+them into consecutive sets $J_0,J_1,\ldots$ of $s$ entries (the
+last may be shorter). Then
+$\sum_{\ell\ge2}\|x_{J_\ell}\|_2\le\|x_{J_0^c}\|_1/\sqrt s$.
+The equality $Gx_{J_0\cup J_1}=-\sum_{\ell\ge2}Gx_{J_\ell}$
+and the displayed restricted norm bounds imply
+$\|x\|_2\le(\sqrt3+1)\|x\|_1/\sqrt s$.
+Finally $s\ge q/(2^{15}D)$ and $(\sqrt3+1)^2<8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:all-arrays}]
+If $q\le\sqrt{km}/3$, the
+\href{2026-11-27-thin-codimension-disk-compression.tex}{deterministic
+perimeter theorem} gives $e_k\ge t$ since $m\ge9k$. Radial projection
+of any exterior sites onto the disk only decreases all forms there,
+so this also covers sites in the whole plane.
+Otherwise set $x=\sqrt t$ and $D'=1+\log(4/x)$.
+We have $\delta>x/(3+x)\ge x/4$, $D\le D'$, and
+$q>k/(3x)\ge1/(3x)\ge2^{14}D'$. The last inequality follows at
+$x=10^{-12}$ and persists below it because $xD'$ is increasing.
+By Lemma~\ref{lem:width}, with the stated exception, take uniform $p_i=1/N$,
+$L=V$, and $K=2^{18}$ to obtain $c(p,V)^2\ge x/(4KD')$.
+Theorem~\ref{th:spread} gives, for every array,
+\[
+ e_k\ge e_1\ge
+ \frac{x}{64KD'(1+\log(64KD'/x))}
+ \ge \frac{x}{1280K(D')^2}\ge x^2 .
+\]
+Here $1+\log(64KD'/x)=D'+\log(16K)+\log D'\le20D'$.
+The function $x(D')^2$ is increasing on $(0,10^{-12}]$, and at the
+right endpoint $1280Kx(D')^2<1$ (use $D'<31$).
+Since $q>\sqrt{km}/3$, the probability estimate follows.
+\end{proof}
+
+\section{Explicit subspaces from quadratic phases}
+Let $d$ be an odd prime power, choose a nontrivial additive character
+$\chi$ on $\F_d$, and give $\C^d$ the coordinate basis indexed by
+$x\in\F_d$. Besides this basis, take the $d$ orthonormal bases whose
+vectors, for fixed $a$ and variable $b\in\F_d$, are
+\[
+ B_{a,b}(x)=d^{-1/2}\chi(ax^2+bx).
+\]
+Orthogonality for each $a$ follows by summing the characters in $x$.
+The analysis map $T$ from all $d+1$ bases, divided by $\sqrt{d+1}$,
+is an isometry into $\C^{d(d+1)}$.
+
+\begin{corollary}
+Every subspace $V\subset\operatorname{ran}T$ of positive dimension $m$
+satisfies $e_k\ge k/m$ for all $1\le k\le m$, simultaneously for all
+assignments of sites. In particular one may take $m=n^2$, $k=n$ with any
+integer $n$ by choosing $d\ge n^2$.
+\end{corollary}
+\begin{proof}
+For unit $u\in\C^d$, the sum of fourth powers of the coefficients
+over all $d+1$ bases is $2$. In the sum over $a,b$ the character
+orthogonality conditions after expansion are $x+y=v+w$ and
+$x^2+y^2=v^2+w^2$. In odd characteristic these imply $xy=vw$,
+so the two unordered pairs with multiplicity coincide. The two
+permutation terms each sum to one, and the diagonal contributes
+$\sum_x|u(x)|^4$ twice and must be subtracted once. The coordinate
+basis restores exactly this term. Consequently for each unit
+$v\in\operatorname{ran}T$,
+\[
+ \sum_i |v_i|^4=2/(d+1)^2.
+\]
+Use uniform $p$ in Theorem~\ref{th:spread} on the whole $V$. This gives
+$C=2d/(d+1)$ and $e_1\ge2(d+1)/(9d)>2/9$. For $k/m>1/9$ the
+\href{2026-11-27-boundary-compression.tex}{universal boundary and
+center theorem} gives $e_k\ge k/m$. These ranges cover all $k$;
+projecting exterior sites onto the disk justifies that theorem for
+arbitrary site assignments as before.
+\end{proof}
+
+\section{The first variation near full dimension}
+Fix distinct sites $b_1,\ldots,b_\ell$, each repeated $N_j$ times,
+with $\sum_j N_j=N$ and $N_j/N\to p_j>0$. Let $q=N-m\ge1$ and
+$q/N\to0$. For a fixed $E>0$ define, off the boundary circles,
+\[
+ g_E(z)=\sum_{j=1}^{\ell}\frac{p_j}{|z-b_j|^2-E},\qquad
+ L_E=|\{z:g_E(z)<0\}|.
+\]
+\begin{proposition}\label{prop:var}
+For a Haar-distributed $m$-plane and the fixed sites above,
+\[
+ \frac{I_E(T)}{\pi mE}
+ =1+\frac qm\left[1-\frac{L_E}{\pi E}+o_{L^1}(1)\right].
+\]
+\end{proposition}
+\begin{proof}
+Let $U$ be an isometry onto the orthogonal complement of the
+$m$-plane. At a point $z$ off the circles put
+$D=\diag(|z-a_i|^2-E)$. Where $U^*D^{-1}U$ is invertible,
+\[
+ n_-(D)-n_-(T^*DT)=n_-(U^*D^{-1}U).
+\]
+Indeed $\operatorname{ran}T$ and $\operatorname{ran}(D^{-1}U)$
+are orthogonal for the form of $D$, and the second restriction is
+congruent to $U^*D^{-1}U$. Invertibility makes their sum direct and
+exhaustive. At every $z$ interlacing bounds the left side between zero
+and $q$.
+
+Fix $z$ off the circles with $g_E(z)\ne0$. Realize the complementary
+$q$-plane by a Gaussian matrix as above. Apply \eqref{eq:bern} and
+the same net bound to its Gram matrix and the bounded real diagonal
+entries of $D^{-1}$. At each fixed positive tolerance the failure
+probability tends to zero since $q=o(N)$ and these entries take only
+finitely many fixed values. Their empirical mean tends to $g_E(z)$.
+Normalizing the Gram matrix thus gives
+$\|U^*D^{-1}U-g_E(z)I_q\|\to0$ in probability, so with probability
+tending to one the lost index divided by $q$ equals
+$\mathbf1_{\{g_E(z)<0\}}$. The exceptional $z$ form a planar null
+set, since $g_E$ is rational in the real coordinates and positive
+near infinity. Both loss fractions are bounded by the indicator of the
+union of the finitely many closed $E$-disks (squared radius $E$).
+Dominated convergence after expectation yields $L^1$ convergence of
+the integrated loss divided by $q$ to $L_E$. The full diagonal area is
+$N\pi E$, giving the formula.
+\end{proof}
+
+The sign of the first correction at four general sites is exactly the
+\href{2026-11-24-matrix-area-and-periodic-obstacles.tex}{open scalar
+inverse-form area comparison}. The estimate for small $m/N$ bypasses
+this question by controlling the ordinary moments of the retained
+subspace.
+
+For four sites, the
+\href{2026-11-27-concentrating-weights-and-four-site-compactness.tex}
+{compactness theorem for the scalar inverse form} excludes degeneration
+of the weights or pairwise distances in any strict violation at unit energy.
+
+\paragraph{Literature check.}
+F.~Mezzadri, \href{https://arxiv.org/abs/math-ph/0609050}{\emph{How
+to generate random matrices from the classical compact groups}},
+Section~5, Theorem~1, derives Haar measure from a square complex
+Gaussian matrix by equivariant orthogonalization. The rectangular
+polar construction here uses the same invariance on the Grassmannian.
+The moment concentration estimate and the resulting area bounds
+are proved directly, using the indicated project area identity.
+
+The restricted-norm argument is the standard compressed-sensing
+mechanism of E.~Cand\`es, J.~Romberg and T.~Tao,
+\href{https://arxiv.org/abs/math/0503066}{\emph{Stable signal recovery
+from incomplete and inaccurate measurements}}. We prove the required
+complex Gaussian tail and the kernel inequality with explicit constants.
+The finite-field bases come from W.~K.~Wootters and B.~D.~Fields,
+\href{https://doi.org/10.1016/0003-4916(89)90322-9}{\emph{Optimal
+state-determination by mutually unbiased measurements}}, Ann.\ Physics
+191 (1989), 363--381. Their construction supplies the measurement;
+the fourth moment and disk estimates are calculated here.
+
+\section*{Handoff}
+\raggedright
+\begin{description}
+\item[Objective and exact claim.] Establish sharp integrated-area and
+disk bounds on random subspaces, distinguish fixed from arbitrary site
+assignments, and compute the first variation near full dimension.
+\item[Status.] The displayed theorems, propositions, kernel-width lemma
+and quadratic-basis corollary have analytic proofs. The disk bound for
+all subspaces at the prescribed ranks remains open.
+\item[Hypotheses, conventions, and domain or data regime.] Finite
+planar arrays, strict negative index, positive energy and complex Haar
+measure. The all-energy results fix the array before choosing the plane.
+Theorem~\ref{th:all-arrays} allows the sites to depend on the plane.
+The first variation fixes the sites and energy; the quadratic-basis
+construction uses odd characteristic.
+\item[Inputs read and canonical dependencies.] The unit-disk reduction,
+thin-codimension and boundary estimates, high-energy pencil identity,
+scalar inverse comparison, project strategy and failed-route registers,
+and primary sources above.
+\item[Established result or first unresolved implication.] For a fixed
+array all energies obey the sharp area bound with the stated probabilities
+when $m/N\le1/200000$ or $m/N\le v/(8000R^2)$ with $R>0$. The sharp
+disk bound holds with probability tending to one when $k/m\to0$, even
+simultaneously over site assignments. The deterministic criteria restrict
+the possible directions in a violating subspace but do not exclude one.
+\item[Attempts ruled out, with the precise obstruction.] A disk
+failure forces small fidelity to each reference probability in every
+subspace of codimension at most $k-1$. On the complete coordinate space
+and for uniform $p$ one already has $c(p,V)=1/\sqrt m$, although disk
+averaging gives the sharp bound there. Near full dimension the
+coefficient of $q/m$ is $1-L_E/(\pi E)$, whose sign remains open
+for four general sites.
+\item[Files created or changed.] This run combines the empirical-moment
+and uniform-site-array investigations of 27 November 2026.
+\item[Numerical evidence and unavailable material.] The arguments
+are analytic. No numerical certificate enters them.
+\item[Checks actually completed and their limits.] The empirical-moment
+investigation records independent audits of its four propositions and
+three theorems, assuming the high-energy identity and the indicated
+thin-codimension estimate. The uniform-site-array investigation records
+a separate statement-and-proof audit of the deterministic criteria,
+simultaneous Haar theorem and finite-field corollary, assuming the
+two cited disk bounds. In consolidating them, the quantifiers,
+concentration thresholds, net sizes, Schur complements, min--max
+implications and finite-field fourth moment were checked against the
+two arguments. The merged source compiled twice.
+\item[Next decisive calculation or lemma.] For the all-subspace disk
+bound, compare the total dimension of low-fidelity directions with the
+overlap of their measurement supports. For the near-full-dimension area
+expansion, determine the sign of the scalar inverse loss for four
+interior sites and positive weights.
+\end{description}
+\end{document}

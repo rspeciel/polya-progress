@@ -1,0 +1,644 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+
+\hypersetup{pdftitle={Fourier and Riesz Endpoint Obstructions},pdfauthor={Working research notes}}
+\title{Fourier and Riesz Endpoint Obstructions\\
+\large Exact reductions, optimal losses, and abstract countermodels}
+\author{Working research notes}
+\date{Consolidated 8 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document combines the related standalone notes listed in its parts. It preserves their mathematical arguments, hypotheses, countermodels, and open steps. The full planar Dirichlet P\'olya conjecture remains open.
+\end{abstract}
+
+\tableofcontents
+
+\part{Riesz and heat endpoint reductions}
+\label{part:note03}
+
+\paragraph{Scope.}
+The counting conjecture is exactly equivalent to sharp semiclassical Riesz bounds
+along any sequence of positive orders tending to zero.  This makes the endpoint
+route conceptually precise.  However, one fixed order gives an unavoidable factor
+\((1+1/\gamma)^\gamma>1\), heat domination gives the factor \(e\), and an explicit
+positive atomic spectrum satisfies the sharp heat inequality and every sharp Riesz
+inequality of order at least one while violating the counting bound.  Thus smoothing
+alone cannot reach the endpoint; some property specific to Dirichlet spectra is
+required.
+
+\section{Riesz means and the exact endpoint}
+
+Fix a bounded open \(\Omega\subset\R^2\), set
+\[
+  C=\frac{|\Omega|}{4\pi},
+  \qquad N(E)=\#\{j:\lambda_j<E\},
+\]
+and, for \(\gamma>0\), define
+\[
+  R_\gamma(E)=\sum_j(E-\lambda_j)_+^\gamma.
+\]
+The sharp semiclassical Riesz inequality in dimension two is
+\begin{equation}
+  R_\gamma(E)\leq \frac{C}{\gamma+1}E^{\gamma+1}.
+  \label{note03:eq:sharp-riesz}
+\end{equation}
+
+\begin{proposition}[Endpoint equivalence]
+The following are equivalent.
+\begin{enumerate}
+  \item \(N(E)\leq CE\) for every \(E>0\).
+  \item Equation~\eqref{note03:eq:sharp-riesz} holds for every \(\gamma>0\) and every
+        \(E>0\).
+  \item There is a sequence \(\gamma_n\downarrow0\) for which
+        \eqref{note03:eq:sharp-riesz} holds for every \(n\) and every \(E>0\).
+\end{enumerate}
+More generally, in (3) the right side may be multiplied by \(K_n\), provided
+\(\limsup_nK_n\leq1\).
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+The layer-cake identity gives
+\begin{equation}
+  R_\gamma(E)
+  =\gamma\int_0^E(E-t)^{\gamma-1}N(t)\,dt.
+  \label{note03:eq:layer-cake}
+\end{equation}
+Thus \(N(t)\leq Ct\) implies
+\[
+  R_\gamma(E)
+  \leq C\gamma\int_0^E(E-t)^{\gamma-1}t\,dt
+  =\frac{C}{\gamma+1}E^{\gamma+1}.
+\]
+Conversely, for fixed \(E\) only finitely many summands are nonzero, and hence
+\[
+  \lim_{n\to\infty}R_{\gamma_n}(E)=N(E).
+\]
+The proposed right side tends to \(CE\); the same conclusion holds with factors
+\(K_n\) having \(\limsup K_n\leq1\).
+\end{proof}
+
+The Berezin--Li--Yau inequality supplies \eqref{note03:eq:sharp-riesz} at
+\(\gamma=1\) for arbitrary finite-area domains \cite{Berezin1972,LiYau}.  The
+Aizenman--Lieb lifting argument propagates a sharp bound from an order \(\gamma\) to
+larger orders, not to smaller ones \cite{AizenmanLieb}.  The proposition isolates the
+needed progress: a sequence of sharp orders must approach zero.
+
+\section{The optimal loss from one exponent}
+
+\begin{proposition}[Best counting consequence of one sharp Riesz bound]
+If \eqref{note03:eq:sharp-riesz} holds at one \(\gamma>0\), then
+\begin{equation}
+  N(E)\leq q_\gamma CE,
+  \qquad
+  q_\gamma=\left(1+\frac1\gamma\right)^\gamma.
+  \label{note03:eq:qgamma}
+\end{equation}
+The factor \(q_\gamma\) is optimal if no information beyond the single Riesz
+inequality is used.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+For \(T>E\),
+\[
+  N(E)(T-E)^\gamma\leq R_\gamma(T)
+  \leq \frac{C}{\gamma+1}T^{\gamma+1}.
+\]
+The right side after division by \((T-E)^\gamma\) is minimized at
+\(T=(\gamma+1)E\), giving \eqref{note03:eq:qgamma}.
+
+For sharpness, consider the positive atomic measure \(M\delta_{\lambda_0}\).
+The least constant \(C\) for which its order-\(\gamma\) inequality holds for every
+\(T\) is
+\[
+  C=\frac{M}{q_\gamma\lambda_0}.
+\]
+Indeed, the maximum of
+\((T-\lambda_0)^\gamma/T^{\gamma+1}\) occurs at
+\(T=(\gamma+1)\lambda_0\).  For \(E\downarrow\lambda_0\) from above,
+\[
+  \frac{N(E)}{CE}\longrightarrow q_\gamma.
+\]
+This is an abstract measure, not a domain spectrum; it proves optimality of the
+formal inference only.
+\end{proof}
+
+In particular, order one yields the Li--Yau factor two, and even a small fixed
+positive order remains strictly short.  Frank--Larson prove that, in each dimension,
+there is some exponent below one for which the sharp inequality holds uniformly on
+bounded convex domains \cite{FrankLarsonConvex}.  Their planar critical exponent is
+zero exactly if convex planar P\'olya is true.  The result is therefore genuine
+endpoint progress, but it does not supply the required sequence
+\(\gamma_n\downarrow0\).
+
+\section{Heat domination and complete monotonicity}
+
+Let
+\[
+  Z(t)=\sum_j e^{-t\lambda_j},
+  \qquad
+  H(t)=\frac Ct-Z(t).
+\]
+P\'olya implies \(H(t)\geq0\) for all \(t>0\).  The converse does not hold.
+
+\begin{proposition}[Optimal heat loss]
+The heat inequality \(Z(t)\leq C/t\) implies only
+\[
+  N(E)\leq eCE
+\]
+by positive Laplace-kernel arguments, and the factor \(e\) is optimal within that
+class of arguments.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Since \(N(E)e^{-tE}\leq Z(t)\), one obtains
+\(N(E)\leq Ce^{tE}/t\), whose minimum occurs at \(t=E^{-1}\).
+
+More generally, let \(w\) be a positive measure and suppose
+\(K(\lambda)=\int e^{-t\lambda}\,dw(t)\geq1\) on \([0,E]\).  Then
+\[
+  N(E)\leq\int Z(t)\,dw(t)
+  \leq C\int\frac{dw(t)}t.
+\]
+The constraint is weakest at \(\lambda=E\).  Since
+\[
+  \frac{t^{-1}}{e^{-tE}}=\frac{e^{tE}}t\geq eE,
+\]
+integration gives \(\int t^{-1}dw(t)\geq eE\).  Equality is approached by a point
+mass at \(t=E^{-1}\).
+\end{proof}
+
+There is nevertheless an exact heat reformulation which shows what extra sign
+information would suffice.
+
+\begin{proposition}[Complete-monotonicity reformulation]
+P\'olya is equivalent to complete monotonicity of \(H(t)/t\) on \((0,\infty)\).
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Integration by parts yields
+\begin{equation}
+  \frac{H(t)}t
+  =\int_0^\infty e^{-tE}\bigl(CE-N(E)\bigr)\,dE.
+  \label{note03:eq:heat-defect-transform}
+\end{equation}
+If P\'olya holds, the integrand is nonnegative, so its Laplace transform is
+completely monotone.  Conversely, Bernstein's theorem represents a completely
+monotone \(H(t)/t\) as the Laplace transform of a positive measure.  Uniqueness of
+Laplace transforms of locally finite measures of exponential order, applied to
+\eqref{note03:eq:heat-defect-transform}, shows that
+\((CE-N(E))\,dE\) is positive.  Hence \(CE-N(E)\geq0\) almost everywhere.
+Because \(N\) is a locally finite staircase, a strict negative value would persist
+on a one-sided interval; thus the inequality holds at every energy.
+\end{proof}
+
+Complete monotonicity is much stronger than the scalar inequality \(H\geq0\).
+It requires the alternating signs of all derivatives and is essentially another
+encoding of the endpoint problem, not a proof of it.
+
+\section{A single countermodel to both smoothing routes}
+
+The next construction determines exactly what heat and high-order Riesz information
+fail to see.
+
+\begin{proposition}[Abstract atomic obstruction]
+There is a positive discrete measure \(\mu\) on \((0,\infty)\) such that, with
+semiclassical constant \(C=1\),
+\begin{align*}
+  Z_\mu(t)&\leq \frac1t &&(t>0),\\
+  R_{\sigma,\mu}(E)&\leq\frac{E^{\sigma+1}}{\sigma+1}
+      &&(E>0,\ \sigma\geq1),
+\end{align*}
+and \(N_\mu(E)=E+O(1)\), but \(N_\mu(E)>E\) on a nonempty interval.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Choose an integer \(a\geq1\), start from
+\(\mu_0=\sum_{n\geq1}\delta_n\), and set
+\[
+  \mu=\mu_0-\delta_a+2\delta_{a+1/2}-\delta_{a+1}.
+\]
+This is positive: it moves the two unit atoms at \(a,a+1\) to a double atom at
+their midpoint.  The heat-trace change is
+\[
+  Z_\mu(t)-Z_{\mu_0}(t)
+  =-e^{-at}\bigl(1-e^{-t/2}\bigr)^2\leq0.
+\]
+Also \(Z_{\mu_0}(t)=(e^t-1)^{-1}\leq t^{-1}\).
+
+For \(\sigma\geq1\), the function
+\(x\mapsto(E-x)_+^\sigma\) is convex.  Its midpoint inequality gives
+\[
+  -f(a)+2f(a+1/2)-f(a+1)\leq0.
+\]
+Moreover, monotone integral comparison yields
+\[
+  R_{\sigma,\mu_0}(E)
+  =\sum_{n\geq1}(E-n)_+^\sigma
+  \leq\int_0^E(E-x)^\sigma\,dx
+  =\frac{E^{\sigma+1}}{\sigma+1}.
+\]
+Thus all the asserted transformed inequalities hold.  On the other hand, for
+\(a+\tfrac12<E<a+1\),
+\[
+  N_\mu(E)=a+1>E.
+\]
+Only finitely many atoms were changed, so \(N_\mu(E)=E+O(1)\).
+\end{proof}
+
+\begin{warning}
+The measure \(\mu\) is not claimed to be a Dirichlet spectrum.  The conclusion is
+precisely limited: heat domination, all sharp Riesz bounds for
+\(\sigma\geq1\), and Weyl growth do not logically imply the counting inequality.
+Any successful endpoint proof must use additional spectral or geometric structure.
+\end{warning}
+
+\section{Riesz deficits and the first remaining step}
+
+Define
+\[
+  D_\gamma(E)=\frac{C}{\gamma+1}E^{\gamma+1}-R_\gamma(E).
+\]
+A direct Laplace transform gives
+\begin{equation}
+  \int_0^\infty e^{-tE}D_\gamma(E)\,dE
+  =\Gamma(\gamma+1)t^{-\gamma-1}H(t).
+  \label{note03:eq:deficit-hierarchy}
+\end{equation}
+Thus the entire family of Riesz deficits is generated by one heat deficit after
+fractional integration.  Two-term asymptotics for every fixed \(\gamma>0\), now
+available on Lipschitz domains \cite{FrankLarsonRieszAsymptotics}, do not by
+themselves give estimates uniform enough as \(\gamma\downarrow0\).
+
+\begin{gap}[Endpoint rigidity]
+Find a property of planar Dirichlet spectra which either
+\begin{enumerate}
+  \item gives sharp Riesz bounds for a sequence \(\gamma_n\downarrow0\), or
+  \item forces \(H(t)/t\) to be completely monotone,
+\end{enumerate}
+and which excludes the midpoint-clustering mechanism in the atomic countermodel.
+Neither heat positivity nor the known high-order Riesz hierarchy supplies this
+property.
+\end{gap}
+
+\firstgap{The first unsupported implication in the Riesz route is the passage from
+sharp inequalities at exponents bounded away from zero to any sequence of sharp
+inequalities tending to zero.  Positive-kernel interpolation only moves in the
+opposite direction.}
+
+\part{Fourier subspaces and the endpoint defect}
+\label{part:note04}
+
+\paragraph{Scope.}
+The standard Fourier proof of Berezin--Li--Yau is reconstructed without hiding its
+endpoint loss.  Scalar phase-space occupancy and the kinetic-energy matrix give only
+\(N(E)\leq |\Omega|E/(2\pi)\), exactly twice the conjectured value.  An explicit
+abstract Fourier subspace saturates every retained constraint, so rearranging the
+same scalar information cannot remove the factor.  A second tempting route,
+pointwise domination of the local spectral projector by the free density, is false
+on a square.  The exact order-one defect formula shows that P\'olya asks for
+monotonicity, whereas Berezin--Li--Yau gives only positivity.
+
+\section{Fourier normalization and Bessel occupancy}
+
+Extend every \(u\in H_0^1(\Omega)\) by zero to \(\R^2\), and use the unitary
+normalization
+\[
+  \widehat u(\xi)=\frac1{2\pi}\int_{\R^2}e^{-ix\cdot\xi}u(x)\,dx.
+\]
+If \(u_j\) is an \(L^2\)-normalized Dirichlet eigenfunction, then
+\[
+  \int_{\R^2}|\widehat u_j(\xi)|^2\,d\xi=1,
+  \qquad
+  \int_{\R^2}|\xi|^2|\widehat u_j(\xi)|^2\,d\xi=\lambda_j.
+\]
+
+For any finite orthonormal family \(u_1,\ldots,u_m\subset L^2(\Omega)\), Bessel's
+inequality applied to the restricted plane wave gives
+\begin{equation}
+  F_m(\xi):=\sum_{j=1}^m|\widehat u_j(\xi)|^2
+  \leq c_\Omega:=\frac{|\Omega|}{4\pi^2}.
+  \label{note04:eq:bessel-cap}
+\end{equation}
+This is the full scalar phase-space occupancy constraint used below.
+
+\section{What the scalar bathtub principle proves}
+
+\begin{proposition}[Exact output of mass, cap, and energy]
+For every bounded planar domain,
+\begin{equation}
+  N(E)\leq\frac{|\Omega|}{2\pi}E,
+  \label{note04:eq:factor-two}
+\end{equation}
+where \(N(E)=\#\{j:\lambda_j<E\}\).
+This argument is exactly a factor two short of P\'olya.
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Put \(m=N(E)\) and use the first \(m\) eigenfunctions.  The bathtub principle says
+that among densities \(0\leq F\leq c_\Omega\) of mass \(m\), the moment
+\(\int|\xi|^2F\) is minimized by filling a centered disk.  If its radius is \(R\),
+then \(c_\Omega\pi R^2=m\), and hence
+\[
+  \sum_{j=1}^m\lambda_j
+  =\int_{\R^2}|\xi|^2F_m(\xi)\,d\xi
+  \geq c_\Omega\frac{\pi R^4}{2}
+  =\frac{2\pi}{|\Omega|}m^2.
+\]
+Since every one of the first \(m\) eigenvalues is below \(E\), the left side is
+strictly less than \(mE\).  Thus \(m<|\Omega|E/(2\pi)\).
+\end{proof}
+
+This is the Li--Yau averaged-eigenvalue mechanism \cite{LiYau}.  Its constant is
+asymptotically sharp for the sum of the first \(m\) eigenvalues, so no uniform factor
+two improvement of the displayed sum bound is possible.
+
+\section{The factor two is sharp under the retained constraints}
+
+The preceding proof scalarizes an entire subspace.  One might hope that retaining
+the full kinetic-energy matrix would help.  The next model shows that even this is
+not enough unless one also imposes the special analytic structure forced by support
+in \(\Omega\).
+
+\begin{proposition}[Abstract matrix-saturating subspace]
+Fix \(c,E>0\) such that \(k=2\pi cE\) is an integer.  There are orthonormal functions
+\(f_1,\ldots,f_k\in L^2(\R^2)\) satisfying
+\begin{align}
+  \sum_{j=1}^k|\widehat f_j(\xi)|^2&\leq c,
+       \label{note04:eq:model-cap}\\
+  \int_{\R^2}|\xi|^2\widehat f_i(\xi)
+        \overline{\widehat f_j(\xi)}\,d\xi&=E\delta_{ij}.
+       \label{note04:eq:model-matrix}
+\end{align}
+Thus with \(c=|\Omega|/(4\pi^2)\), these constraints permit
+\(k=|\Omega|E/(2\pi)\).
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+Let \(R^2=2E\) and divide the disk \(B_R\) into \(k\) angular sectors
+\(S_1,\ldots,S_k\) of equal angle.  Its area is \(2\pi E=k/c\), so each sector has
+area \(1/c\).  Set
+\[
+  \widehat f_j=\sqrt c\,\one_{S_j}.
+\]
+Disjointness and the sector areas give orthonormality and
+\eqref{note04:eq:model-cap}.  Rotational symmetry gives the same radial moment on every
+sector; the mean of \(|\xi|^2\) on \(B_R\) is \(R^2/2=E\).  This proves
+\eqref{note04:eq:model-matrix}.
+\end{proof}
+
+The inverse Fourier transforms in this construction are not supported in a bounded
+set.  Indeed, a Fourier transform of a compactly supported \(L^2\) function extends
+to an entire function of exponential type, whereas
+\(\one_{S_j}\) has jump discontinuities.  The construction therefore does not
+model a Dirichlet spectral subspace.  It identifies the discarded information:
+Paley--Wiener analyticity, together with the common physical-space support of the
+whole subspace.
+
+\section{The sharp Riesz proof and its first invalid line below one}
+
+For \(\gamma\geq1\) and \(\lambda_j<E\), Plancherel and Jensen's inequality give
+\begin{align*}
+  (E-\lambda_j)^\gamma
+  &\leq
+  \left(\int_{\R^2}(E-|\xi|^2)_+
+               |\widehat u_j(\xi)|^2\,d\xi\right)^\gamma\\
+  &\leq
+  \int_{\R^2}(E-|\xi|^2)_+^\gamma
+               |\widehat u_j(\xi)|^2\,d\xi.
+\end{align*}
+Summing and using \eqref{note04:eq:bessel-cap} yields
+\[
+  R_\gamma(E)
+  \leq c_\Omega\int_{\R^2}(E-|\xi|^2)_+^\gamma\,d\xi
+  =\frac{|\Omega|}{4\pi(\gamma+1)}E^{\gamma+1}.
+\]
+
+\status{\StatusProved}
+For \(0<\gamma<1\), the second displayed inequality reverses because
+\(s\mapsto s^\gamma\) is concave.  This is the first invalid step, not a technical
+issue at \(\gamma=0\).  Any endpoint argument must replace Jensen by a genuinely
+new subspace estimate.
+
+\section{The exact order-one defect}
+
+Let
+\[
+  F_E(\xi)=\sum_{\lambda_j<E}|\widehat u_j(\xi)|^2,
+  \qquad c=c_\Omega,
+\]
+and define the Berezin deficit
+\[
+  D_1(E)=\frac{|\Omega|}{8\pi}E^2-R_1(E).
+\]
+
+\begin{proposition}[Two nonnegative pieces and an endpoint derivative]
+For every \(E>0\),
+\begin{align}
+  D_1(E)
+  ={}&\int_{|\xi|^2<E}(E-|\xi|^2)\bigl(c-F_E(\xi)\bigr)\,d\xi
+  \notag\\
+  &+\int_{|\xi|^2\geq E}(|\xi|^2-E)F_E(\xi)\,d\xi.
+  \label{note04:eq:exact-defect}
+\end{align}
+Both terms are nonnegative.  Away from the spectrum,
+\begin{equation}
+  D_1'(E)=\frac{|\Omega|}{4\pi}E-N(E).
+  \label{note04:eq:defect-derivative}
+\end{equation}
+Consequently P\'olya is equivalent to monotonicity of \(D_1\).
+\end{proposition}
+
+\status{\StatusProved}
+\begin{proof}
+The semiclassical term is
+\(c\int_{|\xi|^2<E}(E-|\xi|^2)\,d\xi\).  Subtract
+\[
+  R_1(E)=\int_{\R^2}(E-|\xi|^2)F_E(\xi)\,d\xi
+\]
+and split at the Fermi circle to obtain \eqref{note04:eq:exact-defect}.  Nonnegativity
+follows from \eqref{note04:eq:bessel-cap}.  Differentiating between eigenvalues gives
+\eqref{note04:eq:defect-derivative}.  The deficit is locally absolutely continuous, so
+nonnegativity of this derivative almost everywhere is equivalent to monotonicity;
+the staircase structure then restores the endpoint values.
+\end{proof}
+
+Berezin--Li--Yau proves \(D_1(E)\geq0\).  P\'olya asks for the strictly stronger
+statement that this nonnegative function never decreases.  Formula
+\eqref{note04:eq:exact-defect} suggests tracking phase-space mass as the Fermi circle moves,
+but neither nonnegative term is separately monotone.
+
+\section{A tempting local inequality is false}
+
+One possible way to prove \eqref{note04:eq:defect-derivative} would be the pointwise bound
+\[
+  \sum_{\lambda_j<E}|u_j(x)|^2\leq\frac{E}{4\pi}.
+  \tag{false}
+\]
+It already fails on a square.  For \(\Omega=(0,\pi)^2\), the normalized first
+eigenfunction is
+\[
+  u_{11}(x,y)=\frac2\pi\sin x\sin y,
+  \qquad \lambda_{11}=2.
+\]
+At \(E=4\) and \(x=y=\pi/2\), the spectral projector below \(E\) equals
+\[
+  |u_{11}(\pi/2,\pi/2)|^2=\frac4{\pi^2}>
+  \frac1\pi=\frac{E}{4\pi}.
+\]
+Thus local oscillation cannot be suppressed by free-density domination.
+
+\section{First remaining step}
+
+\begin{gap}[A Paley--Wiener subspace inequality]
+The abstract sector construction must be excluded using the fact that all
+\(\widehat u_j\) lie in the same Paley--Wiener space associated with \(\Omega\).
+A useful new inequality would have to control how a finite-dimensional projection
+can concentrate simultaneously in frequency and in the common spatial support, at
+the scale of individual spectral jumps.  Scalar occupancy, the kinetic matrix, and
+pointwise local projector bounds do not provide it.
+\end{gap}
+
+\firstgap{The first invalid step in the established Fourier proof occurs exactly
+when Jensen is applied with \(0<\gamma<1\).  The first missing replacement is an
+operator- or subspace-level estimate exploiting common compact support; rearranging
+the Bessel cap cannot suffice because the sector model saturates it.}
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G. P\'olya,
+On the eigenvalues of vibrating membranes,
+\emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+
+\bibitem{LiYau}
+P. Li and S.-T. Yau,
+On the Schr\"odinger equation and the eigenvalue problem,
+\emph{Comm. Math. Phys.} \textbf{88} (1983), 309--318.
+
+\bibitem{Berezin1972}
+F. A. Berezin,
+Convex functions of operators,
+\emph{Mat. Sb. (N.S.)} \textbf{88(130)} (1972), 268--276;
+English translation in \emph{Math. USSR-Sb.} \textbf{17} (1972), 269--277.
+
+\bibitem{AizenmanLieb}
+M. Aizenman and E. H. Lieb,
+On semi-classical bounds for eigenvalues of Schr\"odinger operators,
+\emph{Phys. Lett. A} \textbf{66} (1978), 427--429.
+
+\bibitem{Ivrii}
+V. Ya. Ivrii,
+Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator
+on manifolds with boundary,
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), 98--106.
+
+\bibitem{Bucur2012}
+D. Bucur,
+Minimization of the \(k\)-th eigenvalue of the Dirichlet Laplacian,
+\emph{Arch. Ration. Mech. Anal.} \textbf{206} (2012), 1073--1083.
+
+\bibitem{WolfKeller}
+S. A. Wolf and J. B. Keller,
+Range of the first two eigenvalues of the Laplacian,
+\emph{Proc. Roy. Soc. London Ser. A} \textbf{447} (1994), 397--412.
+
+\bibitem{FLPSballs}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Euclidean balls,
+\emph{Invent. Math.} \textbf{234} (2023), 129--169.
+
+\bibitem{FLPSannuli}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70425.
+
+\bibitem{FrankLarsonConvex}
+R. L. Frank and S. Larson,
+Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains,
+\emph{Comm. Pure Appl. Math.} \textbf{79} (2026), 762--822.
+
+\bibitem{FrankLarsonRieszAsymptotics}
+R. L. Frank and S. Larson,
+Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz domains,
+\emph{Invent. Math.} \textbf{241} (2025), 999--1079.
+
+\bibitem{JiangLin}
+R. Jiang and F. Lin,
+P\'olya's conjecture up to \(\varepsilon\)-loss and quantitative estimates for
+the remainder of Weyl's law,
+\emph{Comm. Pure Appl. Math.} (2026), e70058.
+
+\bibitem{ChangWang}
+H.-C. Chang and L.-C. Wang,
+A simple proof of Thue's theorem on circle packing,
+\href{https://arxiv.org/abs/1009.4322}{arXiv:1009.4322}, 2010.
+
+\bibitem{GuoMiaoWangZhan}
+J. Guo, C. Miao, W. Wang, and G. Zhan,
+Improvement of P\'olya's conjecture for balls and cylinders,
+\href{https://arxiv.org/abs/2511.17050}{arXiv:2511.17050v2}, 2025.
+
+\end{thebibliography}
+\end{document}

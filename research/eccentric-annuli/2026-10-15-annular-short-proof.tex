@@ -1,0 +1,227 @@
+% Created: 2026-10-15
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{A short proof of Dirichlet P\'olya for circular annuli}
+\date{15 October 2026}
+\begin{document}
+\maketitle
+
+The annular theorem of Filonov, Levitin, Polterovich and Sher~\cite{FLPS}
+admits a proof using logarithmic radius, a scalar energy identity, Sturm
+oscillation and a finite Blaschke product. The argument below specializes
+the shifted-moment mechanism in the project's supplied annular notes and
+replaces their half-line spectral comparison by a Wronskian sign argument.
+
+\begin{theorem}
+Let $A_{a,b}=\{x\in\mathbb R^2:a<|x|<b\}$, where $0<a<b$.
+For the Dirichlet Laplacian, with eigenvalues repeated according to
+multiplicity,
+\[
+ N_{\le}(E):=\#\{k:\lambda_k(A_{a,b})\le E\}
+ <\frac{E(b^2-a^2)}4\qquad(E>0).
+\]
+Consequently $|A_{a,b}|\lambda_k(A_{a,b})>4\pi k$ for every $k\ge1$.
+\end{theorem}
+
+\begin{proof}
+Fix $E>0$, and set $\alpha=\log a$, $\beta=\log b$ and $V(t)=Ee^{2t}$.
+Under $r=e^t$, with $v(t,\theta)=u(e^t\cos\theta,e^t\sin\theta)$,
+\begin{equation}\label{eq:form}
+ \int_{A_{a,b}}(|\nabla u|^2-E|u|^2)\,dx
+ =\int_\alpha^\beta\int_0^{2\pi}
+ (|v_t|^2+|v_\theta|^2-V|v|^2)\,d\theta\,dt.
+\end{equation}
+This invertible change of form domains preserves the negative index and
+nullity. Let the nonpositive Dirichlet eigenvalues of
+$H=-d^2/dt^2-V$ on $(\alpha,\beta)$ be
+$-\kappa_1^2<\cdots<-\kappa_M^2\le0$, with
+$\kappa_1>\cdots>\kappa_M\ge0$. Fourier decomposition in $\theta$ gives
+\begin{equation}\label{eq:count}
+ N_{\le}(E)=\sum_{j=1}^M(2\lfloor\kappa_j\rfloor+1)
+ \le\sum_{j=1}^M(2\kappa_j+1).
+\end{equation}
+In particular, a zero eigenvalue of $H$ is included. If $M=0$, the theorem
+is immediate; henceforth suppose $M\ge1$.
+
+\smallskip
+\noindent\emph{A contractive characteristic function.}
+For $z\in\mathbb C$, solve
+\begin{equation}\label{eq:ode}
+ w_z''+2zw_z'+Vw_z=0,\qquad w_z(\alpha)=1,\quad w_z'(\alpha)=0,
+ \qquad D(z)=w_z(\beta).
+\end{equation}
+The function $D$ is entire and real on the real axis. Since $V'=2V$,
+\begin{equation}\label{eq:energy}
+ \frac d{dt}\left(|w_z|^2+\frac{|w_z'|^2}{V}\right)
+ =-(4\re z+2)\frac{|w_z'|^2}{V}.
+\end{equation}
+The expression in parentheses starts at $1$, so $|w_z(t)|\le1$ and
+$|D(z)|\le1$ whenever $\re z\ge-1/2$.
+For real $R>0$, integrating~\eqref{eq:ode} twice gives
+\begin{equation}\label{eq:volterra}
+ w_R(t)=1-\frac1{2R}\int_\alpha^t
+ (1-e^{-2R(t-s)})V(s)w_R(s)\,ds.
+\end{equation}
+Thus $w_R\to1$ uniformly, and dominated convergence yields
+\begin{equation}\label{eq:infinity}
+ L:=\lim_{R\to\infty}R(1-D(R))
+ =\frac12\int_\alpha^\beta V(t)\,dt
+ =\frac{E(b^2-a^2)}4.
+\end{equation}
+
+\smallskip
+\noindent\emph{Zeros lying beyond the Dirichlet parameters.}
+Let $s_j$ solve
+$s_j''+(V-\kappa_j^2)s_j=0$ with
+$s_j(\alpha)=0$, $s_j'(\alpha)=1$.
+Then $s_j(\beta)=0$, and Sturm oscillation gives
+$\sgn s_j'(\beta)=(-1)^j$.
+The function $h_j(t)=e^{\kappa_j(t-\alpha)}w_{\kappa_j}(t)$ solves
+the same equation. Its Wronskian with $s_j$ satisfies
+\[
+ s_jh_j'-s_j'h_j=-1,
+ \qquad
+ D(\kappa_j)=\frac{e^{-\kappa_j(\beta-\alpha)}}{s_j'(\beta)}.
+\]
+Therefore $\sgn D(\kappa_j)=(-1)^j$.
+Together with $D(R)\to1$, these alternating signs give distinct real zeros
+\begin{equation}\label{eq:interlacing}
+ \xi_1>\kappa_1,\qquad
+ \kappa_j<\xi_j<\kappa_{j-1}\quad(2\le j\le M).
+\end{equation}
+In particular every $\xi_j>\kappa_j\ge0$, including when $\kappa_M=0$.
+
+\smallskip
+\noindent\emph{A finite zero bound.}
+For a positive zero $\xi$ of a holomorphic function bounded by $1$ on
+$\re z>-1/2$, Schwarz's lemma shows that division by
+\[
+ b_\xi(z)=\frac{z-\xi}{z+\xi+1}
+\]
+leaves a holomorphic function bounded by $1$ on that half-plane.
+Indeed, $b_\xi$ maps the half-plane conformally to the disk and sends
+$\xi$ to zero. Applying this successively to the selected zeros of $D$
+gives, for sufficiently large real $R$,
+\[
+ |D(R)|\le\prod_{j=1}^M\frac{R-\xi_j}{R+\xi_j+1}.
+\]
+Since $D(R)>0$ for large $R$, subtracting from $1$, multiplying by $R$
+and using~\eqref{eq:infinity} yields
+\begin{equation}\label{eq:zero-budget}
+ \sum_{j=1}^M(2\xi_j+1)\le L=\frac{E(b^2-a^2)}4.
+\end{equation}
+Finally,~\eqref{eq:count}, \eqref{eq:interlacing}
+and~\eqref{eq:zero-budget} give
+\[
+ N_{\le}(E)\le\sum_j(2\kappa_j+1)
+ <\sum_j(2\xi_j+1)\le\frac{E(b^2-a^2)}4.
+\]
+At $E=\lambda_k(A_{a,b})$, $N_{\le}(E)\ge k$, proving the assertion.
+\end{proof}
+
+The shift by $1/2$ has a precise role: the boundary of the contractive
+half-plane is $\re z=-1/2$, so a positive zero $\xi$ costs $2\xi+1$ in
+\eqref{eq:zero-budget}. This is exactly the elementary angular bound in
+\eqref{eq:count}. The proof uses no Bessel-function estimates, parameter
+decomposition, numerical certificate or simply connected P\'olya theorem.
+
+\begin{thebibliography}{1}
+\bibitem{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J.~London Math.~Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2}.
+\end{thebibliography}
+
+\clearpage
+\section*{Audit record and handoff}
+
+\noindent\textbf{Objective and exact claim.}
+Give a simpler proof of strict Dirichlet P\'olya for every concentric
+circular annulus, including the inclusive count at eigenvalues.
+
+\smallskip
+\noindent\textbf{Status.}
+Proved by the complete scalar argument above, checked analytically in this
+investigation. This is an internal mathematical review, not a formal proof
+certificate or a literature-priority claim.
+
+\smallskip
+\noindent\textbf{Hypotheses and conventions.}
+$0<a<b<\infty$, $E>0$, Friedrichs Dirichlet Laplacian, ordinary planar
+area, and all multiplicities. Radial eigenvalues are nonpositive, including
+zero; angular eigenvalues are $m^2$, $m\in\mathbb Z$.
+
+\smallskip
+\begingroup\raggedright
+\noindent\textbf{Inputs and canonical dependencies.}
+The complete supplied source
+\texttt{annuli\_logarithmic\_radius.tex}, its incorporation report, and the
+scalar moment and strict annular sections of
+\texttt{polya\_doubly\_connected.tex}. These are in the research directory
+dated 14 October 2026 and named \texttt{hole-continuations}.
+Project guidance, the October 12 annular report and its shifted-trace audit,
+and the current eccentric-annulus report supplied context and scope.
+Theorem~1.1 and the proof architecture in Sections~1.3 and~8
+of~\cite{FLPS} were checked against the primary source on 15 October 2026.
+No theorem from that paper is used in the proof above.
+\par\endgroup
+
+\smallskip
+\noindent\textbf{Established result and contribution.}
+The supplied contractivity and finite-zero mechanism is valid. The
+Wronskian/Sturm argument~\eqref{eq:interlacing} removes the supplied
+half-line extension and strict min--max argument while preserving strictness
+and the zero-radial endpoint. It also gives a shorter scalar proof of the
+more general supplied bound
+\[
+ \sum_{\mu_j\le0}(\sqrt{-\mu_j}+c)
+ <\frac14\int_\alpha^\beta V,
+ \qquad V>0,\quad V'\ge4cV,\quad c\ge0,
+\]
+by replacing $2$ with $V'/V$ in~\eqref{eq:energy} and using the factors
+$(z-\xi)/(z+\xi+2c)$. Here $V\in C^1([\alpha,\beta])$ and $\mu_j$ are
+the Dirichlet eigenvalues of $-d^2/dt^2-V$.
+
+\smallskip
+\noindent\textbf{Attempts ruled out and remaining scope.}
+The zeros of $D$ are not the interval Dirichlet parameters; the strict
+interlacing is essential. Omitting the radial zero eigenvalue would miss
+an inclusive-count contribution. The logarithmic map preserves form
+inertia, not the unweighted $L^2$ norm. No eccentric-annulus or general
+doubly connected theorem follows from scalar separation.
+
+\smallskip
+\noindent\textbf{Files created or changed.}
+Only \texttt{annular\_short\_proof.tex} and its PDF were created, in the
+research directory dated 15 October 2026 and named
+\texttt{annular-short-proof}.
+
+
+\smallskip
+\noindent\textbf{Checks completed and their limits.}
+The ODE identity, uniform Volterra limit, Wronskian sign, Sturm indexing,
+finite Blaschke division, form inertia, multiplicities and zero endpoint
+were independently rederived and cross-checked. No numerical evidence is
+needed; no spectrum computation, certificate replay or Lean build was
+performed. Agreement between independent model checks is not a proof
+certificate. Compilation is a separate document-integrity check.
+
+\smallskip
+\noindent\textbf{Next decisive test.}
+For extension beyond concentric annuli, seek a replacement for the
+contractive scalar identity that retains angular coupling and its finite
+area coefficient. Simply inserting the transverse Laplacian into the
+matrix potential destroys the positivity used in the supplied energy
+identity; scalar separation alone does not address that problem.
+
+\end{document}

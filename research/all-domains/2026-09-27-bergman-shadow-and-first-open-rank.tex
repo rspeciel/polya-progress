@@ -1,0 +1,336 @@
+% Created: 2026-09-27
+% Edited: 2026-10-05, 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+}\makeatother
+\begin{document}
+\hypertarget{bergman-shadow-law-an-area-free-sufficient-criterion-and-the-first-open-rank}{%
+\section{Bergman shadow law, an area-free sufficient criterion, and the first open rank}\label{bergman-shadow-law-an-area-free-sufficient-criterion-and-the-first-open-rank}}
+
+27 September 2026. Status: \textbf{no proof of the full conjecture and no counterexample; the unrestricted coefficient is unchanged} (\(c_*=3.011904759596654\ldots\), multiplying \(\pi k/|\Omega|\)).
+
+This bounded investigation was requested as an attempt on the full planar Dirichlet conjecture using the project corpus and new ideas. It did not prove the conjecture. It records five new items, each with its evidence type:
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Result\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Status\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Independent proof of the area-trace identity \(\sum_j h_j=\lvert\Omega\rvert/\pi\) for bounded simply connected domains (and disjoint unions of them), by conformal transplantation and an exact series identity\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{proved} (Section 2)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Semiclassical law for the unused shadow: \(\mathcal R_k\sim\frac{8}{3\pi^2}\lvert\partial\Omega\rvert\lambda_k^{-1/2}\). The shadow carries a fraction \(8/(3\pi)\approx0.849\) of the two-term Pólya margin\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{heuristic derivation + numerical confirmation on five domains} (Section 3)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+On actual domains (unit square and unit disk), \(\sum_{j\le k}h_j<4k/\lambda_k\) at non-split ranks throughout the tested range, including high ranks. Every argument of the form \(A/\pi\ge\sum_{j\le k}h_j\ge\Phi(\lambda_1,\dots,\lambda_k)\) therefore fails there\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{obstruction, converged floating-point evidence} (Section 3.3)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Area-free sufficient criterion (C\(_B\)): \(\mathcal R_k\ge2k\bigl(\lambda_k^{-1}-(4\overline\lambda_k-\lambda_k)^{-1}\bigr)\) implies Pólya at rank \(k\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{implication proved; criterion itself open}, satisfied on every tested domain with asymptotic margin \(8/\pi\) (Section 4)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact reduction of the first open rank \(\lambda_3\) to a two-partition rigidity statement for near-Krahn--Szegő domains\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{reduction proved; remaining lemma open} (Section 5)\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Conventions follow \href{../../README.md}{README.md}. Throughout, \(D=\partial_x-i\partial_y\) as in the elementary two-thirds paper (\texttt{Polya/two\_thirds\_polya\_final.tex}), \(P\) is the orthogonal projection of \(L^2(\Omega)\) onto the holomorphic Bergman space, and for a real orthonormal eigenbasis \((u_j)\) \[
+h_j=\frac{4}{\lambda_j}\|Pu_j\|^2,\qquad
+\operatorname{cut}_k=\sum_{j\le k}h_j,\qquad
+\mathcal R_k=\sum_{j>k}h_j,\qquad
+\overline\lambda_k=\frac1k\sum_{j\le k}\lambda_j .
+\] Indeed \(1-\sum_i|\langle u_j,e_i\rangle|^2=\|Pu_j\|^2\), because the closed span of \(e_i=Du_i/\sqrt{\lambda_i}\) is \(\overline{D H_0^1(\Omega)}\), whose orthogonal complement is \(\ker\partial_{\bar z}\). So \(h_j\) is the defect of the two-thirds paper, and \(\mathcal R_k\) is the unused shadow of \href{2026-09-11-note-24-coordinate-tails-and-local-model-obstruction.tex}{Note 24}, equation \texttt{eq:shadow}, in the conjugate convention. A cut at \(k\) is \textbf{non-split} if \(\lambda_k<\lambda_{k+1}\); then \(\operatorname{cut}_k\) is basis independent.
+
+The two structural facts used below are already in the corpus: \[
+\frac{A}{\pi}\ \ge\ \sum_{j\ge1}h_j=\operatorname{cut}_k+\mathcal R_k,
+\qquad
+\operatorname{cut}_k\ \ge\ 2k\Bigl(\frac1{\lambda_k}+\frac1{4\overline\lambda_k-\lambda_k}\Bigr).
+\tag{0}
+\] The first is Lemma 3 (the area estimate) of the two-thirds paper (elementary, all bounded open sets); equality is the AFJP identity imported in Note 12. The second is the cut argument of the same paper.
+
+\hypertarget{1-what-this-investigation-changes-and-what-it-does-not}{%
+\subsection{1. What this investigation changes and what it does not}\label{1-what-this-investigation-changes-and-what-it-does-not}}
+
+The 8π/3 argument, and Note 24's retained-tail refinement, use \(\operatorname{cut}_k\) and discard or only partially retain \(\mathcal R_k\). \href{../overview/failed-approaches.tex}{F-24-02} records that the constant/torsion part of the shadow cannot close the disk. Sections 3--4 measure the \textbf{complete} shadow on actual domains, identify its leading-order law, and show that it is not optional: without it the cut architecture cannot reach \(4\pi\) at high rank, even on a square. The result is a sharper target (a domain-uniform lower bound for the shadow), not a proof. Section 5 opens a separate, finite-rank track that no existing investigation addresses.
+
+\hypertarget{2-the-area-trace-identity-for-simply-connected-domains}{%
+\subsection{2. The area-trace identity for simply connected domains}\label{2-the-area-trace-identity-for-simply-connected-domains}}
+
+\textbf{Proposition 1.} Let \(\Omega\) be a bounded simply connected planar domain and \(G_\Omega=H^{-1}\) its Dirichlet Green operator. Then \[
+\operatorname{Tr}(PG_\Omega P)=\frac{|\Omega|}{4\pi},\qquad\text{equivalently}\qquad \sum_{j\ge1}h_j=\frac{|\Omega|}{\pi}.
+\] By additivity the same holds for every finite or countable disjoint union of such domains.
+
+\emph{Proof.} Let \(f:\mathbb D\to\Omega\) be a Riemann map and \((\psi_n)\) an orthonormal basis of the Bergman space \(A^2(\mathbb D)\). Then \(\phi_n=(\psi_n\circ f^{-1})\,(f^{-1})'\) is an orthonormal basis of \(A^2(\Omega)\). Fix \(\phi=\phi_n\), \(\psi=\psi_n\), let \(w=G_\Omega\phi\in H_0^1(\Omega)\) and \(W=w\circ f\). Conformal invariance of the Dirichlet integral identifies \(H_0^1(\Omega)\) with \(H_0^1(\mathbb D)\), and for \(V=v\circ f\), \[
+\int_{\mathbb D}\nabla W\cdot\overline{\nabla V}=\int_\Omega\phi\,\bar v=\int_{\mathbb D}\overline{f'}\,\psi\,\overline V ,
+\] because \((\phi\circ f)|f'|^2=\overline{f'}\psi\). Hence \(W=G_{\mathbb D}(\overline{f'}\psi)\) and \[
+\langle G_\Omega\phi,\phi\rangle_\Omega=\int_\Omega w\bar\phi=\int_{\mathbb D}W\,\bar\psi\,f'=\langle G_{\mathbb D}(\overline{f'}\psi),\overline{f'}\psi\rangle .
+\] Summing over \(n\), \(\operatorname{Tr}(PG_\Omega P)=Q(f')\), where for \(g\in A^2(\mathbb D)\) \[
+Q(g)=\sum_n\langle G_{\mathbb D}(\bar g\psi_n),\bar g\psi_n\rangle .
+\] It remains to show \(Q(g)=\|g\|^2/(4\pi)\); then \(Q(f')=|\Omega|/(4\pi)\).
+
+\emph{Monomials.} Take \(\psi_m=\sqrt{(m+1)/\pi}\,z^m\) and \(g=z^p\). The function \(\bar z^pz^m=r^{m+p}e^{i\ell\theta}\), \(\ell=m-p\), is mapped by \(G_{\mathbb D}\) to \(\bigl(r^{|\ell|}-r^{q+2}\bigr)e^{i\ell\theta}/\bigl((q+2)^2-\ell^2\bigr)\), \(q=m+p\). Integration gives \[
+\langle G_{\mathbb D}(\bar z^pz^m),\bar z^pz^m\rangle=\frac{\pi}{(q+2)\,(q+2+|\ell|)^2}=\frac{\pi}{4(m+p+2)(\max(m,p)+1)^2}.
+\] Therefore \(Q(z^p)=\frac14S(p)\), with \[
+S(p)=\sum_{m<p}\frac{m+1}{(m+p+2)(p+1)^2}+\sum_{m\ge p}\frac1{(m+p+2)(m+1)} .
+\] The second sum telescopes to \((p+1)^{-1}\sum_{i=p+1}^{2p+1}i^{-1}\). Writing \((m+1)/(m+p+2)=1-(p+1)/(m+p+2)\) in the first sum gives \(p-(p+1)\sum_{i=p+2}^{2p+1}i^{-1}\). Hence \((p+1)^2S(p)=p+1\), so \(S(p)=1/(p+1)\) and \(Q(z^p)=1/(4(p+1))=\|z^p\|^2/(4\pi)\). The identity was also checked in exact rational arithmetic for \(0\le p<60\).
+
+\emph{Polynomials.} The disk Green operator preserves angular frequency. For \(p\ne p'\), the functions \(\bar z^p\psi_m\) and \(\bar z^{p'}\psi_m\) have different frequencies, so cross terms vanish. Thus \(Q(g)=\|g\|^2/(4\pi)\) for every polynomial \(g\).
+
+\emph{All of \(A^2(\mathbb D)\).} Each summand \(g\mapsto\langle G(\bar g\psi_n),\bar g\psi_n\rangle=\sup_{v\in C_c^\infty}\bigl(2\operatorname{Re}\langle\bar g\psi_n,v\rangle-\|\nabla v\|^2\bigr)\) is lower semicontinuous under \(L^2\) convergence of \(g\), and \(Q^{1/2}\) is a seminorm (a Hilbert--Schmidt norm of a map linear in \(\bar g\)). If \(g_N\) are the Taylor polynomials of \(g\), Fatou's lemma gives \(Q(g-g_N)\le\liminf_MQ(g_M-g_N)=\|g-g_N\|^2/(4\pi)\to0\). The triangle inequality for \(Q^{1/2}\) then gives \(Q(g)=\lim Q(g_N)=\|g\|^2/(4\pi)\). \(\square\)
+
+\textbf{Scope.} This covers bounded simply connected domains and their disjoint unions. Multiply connected domains are not covered. A concentric annulus with inner radius \(3/10\) is consistent with the general AFJP identity to \(10^{-6}\), after adding the semiclassical tail of Section 3 (\texttt{annulus.py}). The 8π/3 theorem needs only the inequality in (0), which the two-thirds paper proves by Fourier analysis. Proposition 1 is an audit aid for computations that use equality: Note 24 records that the AFJP source could not be retrieved during that investigation.
+
+\hypertarget{3-the-shadow-law-and-the-anatomy-of-the-puxf3lya-margin}{%
+\subsection{3. The shadow law and the anatomy of the Pólya margin}\label{3-the-shadow-law-and-the-anatomy-of-the-puxf3lya-margin}}
+
+\hypertarget{31-derivation-heuristic}{%
+\subsubsection{3.1 Derivation (heuristic)}\label{31-derivation-heuristic}}
+
+Near a smooth boundary point, model \(\Omega\) by the half-plane \(\{y>0\}\). The holomorphic Bergman space is spanned by \(e^{i\xi x}\sqrt{2\xi}\,e^{-\xi y}\), \(\xi>0\). The Dirichlet generalized eigenfunctions are \(e^{i\xi x}\sqrt{2/\pi}\,\sin(\eta y)\), with energy \(\xi^2+\eta^2\). Their overlap is \(\sqrt{2/\pi}\sqrt{2\xi}\,\eta/(\xi^2+\eta^2)\). Per unit boundary length, \[
+\sum_{\lambda_j\le\lambda}\|Pu_j\|^2
+\approx\frac{|\partial\Omega|}{2\pi}\int_{\substack{\xi,\eta>0\\ \xi^2+\eta^2<\lambda}}\frac{4\xi\eta^2}{\pi(\xi^2+\eta^2)^2}\,d\eta\,d\xi
+=\frac{2}{3\pi^2}\,|\partial\Omega|\sqrt\lambda ,
+\] using polar coordinates and \(\int_0^{\pi/2}\cos\varphi\sin^2\varphi\,d\varphi=1/3\). Bulk holomorphic functions contribute \(O(1)\). Summing \(4\|Pu_j\|^2/\lambda_j\) above \(\lambda_k\) gives the \textbf{shadow law} \[
+\mathcal R_k=\frac{8}{3\pi^2}\,\frac{|\partial\Omega|}{\sqrt{\lambda_k}}+o\bigl(\lambda_k^{-1/2}\bigr),\qquad \frac{8}{3\pi^2}=0.270190\ldots .
+\tag{1}
+\] This is a heuristic derivation for piecewise smooth boundaries, not a theorem. Its numerical confirmation is below.
+
+\hypertarget{32-numerical-confirmation}{%
+\subsubsection{3.2 Numerical confirmation}\label{32-numerical-confirmation}}
+
+Data: the unit disk uses exact formulas and Bessel zeros (\(h=16/j_{0,s}^4\), and \(8(n+1)/j_{n,s}^4\) for each real state with \(n\ge1\); these agree with Note 24). Rectangles use \(\|Pu_j\|^2\) from Arnoldi-orthonormalized holomorphic polynomials on a Gauss--Legendre grid; degrees 90 and 150 agree to seven digits through rank 300. The annulus uses exact Bessel cross-products and Laurent monomials, including \(z^{-1}\). \(\mathcal R_k=A/\pi-\operatorname{cut}_k\) uses Proposition 1 for simply connected domains. For the annulus it uses the directly summed tail plus (1) beyond \(\lambda=30000\). Values of \(\sqrt{\lambda_k}\,\mathcal R_k/|\partial\Omega|\) over the upper half of the computed non-split ranks:
+
+\begin{longtable}{@{}llll@{}}
+\toprule
+Domain & ranks & mean & range\tabularnewline
+\midrule
+\endhead
+unit disk & 2000--4000 & 0.270 & {[}0.270, 0.271{]}\tabularnewline
+unit square & 200--400 & 0.270 & {[}0.268, 0.272{]}\tabularnewline
+\(1\times\sqrt2\) rectangle & 200--400 & 0.270 & {[}0.268, 0.272{]}\tabularnewline
+\(1\times2\) rectangle & 200--400 & 0.270 & {[}0.268, 0.272{]}\tabularnewline
+annulus \(0.3<r<1\) & 1700--3357 & 0.2702 & {[}0.2696, 0.2707{]}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Closure checks, meaning truncated \(\sum h_j\) plus the tail predicted by (1), compared with \(A/\pi\): disk \(1.0000022\) vs \(1\); square \(0.318283\) vs \(0.318310\); \(1\times2\) rectangle \(0.636630\) vs \(0.636620\); annulus \(0.909999\) vs \(0.910000\).
+
+\hypertarget{33-anatomy-of-the-margin-and-an-obstruction}{%
+\subsubsection{3.3 Anatomy of the margin, and an obstruction}\label{33-anatomy-of-the-margin-and-an-obstruction}}
+
+By the two-term Weyl law, the Pólya margin in these units is \(A/\pi-4k/\lambda_k\approx|\partial\Omega|/(\pi\sqrt{\lambda_k})\). By (1), the shadow carries the fraction \[
+\frac{8/(3\pi^2)}{1/\pi}=\frac{8}{3\pi}\approx0.849
+\] of it. The cut carries only the remaining \((3\pi-8)/(3\pi^2)\approx0.048\) per unit perimeter on average, and this excess fluctuates in sign:
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+Domain & non-split ranks tested & ranks with \(\operatorname{cut}_k<4k/\lambda_k\)\tabularnewline
+\midrule
+\endhead
+unit disk & \(k\le4000\) & 6\% of all; 10 of 1006 in (2000, 4000{]}\tabularnewline
+unit square & \(k\le400\) & 50 in total, including \(k=281,306,318,369\)\tabularnewline
+\(1\times\sqrt2\), \(1\times2\) rectangles & \(k\le400\) & 17\%, 14\%\tabularnewline
+annulus \(0.3<r<1\) & \(k\le3357\) & 67 of 1691\tabularnewline
+\bottomrule
+\end{longtable}
+
+At \(k=1\) this is automatic, because \(h_1=4\|Pu_1\|^2/\lambda_1<4/\lambda_1\). The new point is its persistence at high rank on a tiling domain. At the displayed square ranks, \(\sqrt{\lambda_k}(\operatorname{cut}_k-4k/\lambda_k)\in[-0.10,-0.03]\), while the Pólya margin is about \(1.0\) in the same units. The cut sums change by less than \(10^{-7}\) between polynomial degrees 90 and 150, far below the differences of order \(10^{-3}\).
+
+\textbf{Obstruction (scope: actual domains, the displayed ranks).} No inequality \(\operatorname{cut}_k\ge\Phi(\lambda_1,\dots,\lambda_k)\) with \(\Phi\ge4k/\lambda_k\) holds at these ranks. Consequently, any proof of Pólya through the chain \(A/\pi\ge\operatorname{cut}_k\ge\Phi\) must fail there, however the spectral lower bound \(\Phi\) is improved. The two-thirds argument and Note 12 are of this form. Note 24's retained-tail theorem keeps only a torsion part of \(\mathcal R_k\), and F-24-02 records the analogous shortfall for that part on the disk. The shadow must enter quantitatively. The evidence is converged floating-point computation, not an interval certificate. A rigorous version would need certified \(\|Pu_j\|^2\) at one such rank; the square at \(k=281\) is the natural candidate.
+
+\hypertarget{4-an-area-free-sufficient-criterion}{%
+\subsection{4. An area-free sufficient criterion}\label{4-an-area-free-sufficient-criterion}}
+
+\textbf{Proposition 2.} For every nonempty bounded open \(\Omega\subset\mathbb R^2\) and every \(k\ge1\), if \[
+\mathcal R_k\ \ge\ 2k\Bigl(\frac1{\lambda_k}-\frac1{4\overline\lambda_k-\lambda_k}\Bigr),
+\tag{C\(_B\)}
+\] then \(\lambda_k\ge4\pi k/|\Omega|\).
+
+\emph{Proof.} By (0), \(A/\pi\ge\operatorname{cut}_k+\mathcal R_k\ge2k\bigl(\lambda_k^{-1}+(4\overline\lambda_k-\lambda_k)^{-1}\bigr)+\mathcal R_k\ge4k/\lambda_k\). \(\square\)
+
+(C\(_B\)) contains no area. It is invariant under dilation and under replication by disjoint copies, as a statement equivalent to Pólya through Colbois--El Soufi must be. Under the two-term Weyl law \(N(\lambda)\approx\frac{|\Omega|}{4\pi}\lambda-\frac{|\partial\Omega|}{4\pi}\sqrt\lambda\), \[
+\overline\lambda_k=\tfrac12\lambda_k+\frac{|\partial\Omega|}{6|\Omega|}\sqrt{\lambda_k}+\ldots,\qquad
+4\overline\lambda_k-\lambda_k=\lambda_k+\frac{2|\partial\Omega|}{3|\Omega|}\sqrt{\lambda_k}+\ldots .
+\] The right side of (C\(_B\)) is therefore \(\approx|\partial\Omega|/(3\pi\sqrt{\lambda_k})\). By (1), the asymptotic ratio of the two sides is \[
+\frac{8/(3\pi^2)}{1/(3\pi)}=\frac8\pi\approx2.55 .
+\]
+
+\textbf{Tests} (all satisfy (C\(_B\)); the ratios are \(\mathcal R_k/\text{right side}\), or the ratio of the left side of Proposition 2's chain to \(4k/\lambda_k\) for unions):
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Domain family\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+ranks\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+minimum\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+unit disk\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+all non-split \(k\le4000\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(\mathcal R_k/\mathrm{RHS}\ge1.41\); oscillates around 2.5 at high rank\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+rectangles with aspect ratios \(1,\sqrt2,2,3,5\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(k\le300\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+chain ratio \(\ge1.024\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(1\times10\) rectangle\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(k\le200\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+chain ratio \(\ge1.063\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+annulus \(0.3<r<1\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(k\le3357\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+chain ratio \(\ge1.009\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+3000 random unions of 2--6 disk sizes with multiplicities up to 30\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+trusted ranks\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+chain ratio \(\ge1.008\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+unit square plus \(n\le200\) equal disks, radii 0.02--0.4\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+trusted ranks\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+chain ratio \(\ge1.021\)\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The chain ratios tend to one at high rank for each fixed domain, as the Pólya ratio does. The informative quantity is \(\mathcal R_k/\mathrm{RHS}\), which stays near \(8/\pi\).
+
+\textbf{Status.} (C\(_B\)) is open and stronger than Pólya. No counterexample was found. A proof would need a domain-uniform lower bound for boundary Bergman leakage above the cut. The half-plane computation of Section 3.1 is the local mechanism, and the required constant is about 39\% of the one it produces. Any such bound must be robust for rough, disconnected and multiply connected sets, where \(|\partial\Omega|\) may be infinite. It should then help rather than hurt, because more boundary means more shadow. This is a direction, not an argument.
+
+\hypertarget{5-the-first-open-rank-qqmath00184qq}{%
+\subsection{5. The first open rank \(\lambda_3\)}\label{5-the-first-open-rank-qqmath00184qq}}
+
+The \href{../overview/note-01-state-of-the-art.tex}{state-of-the-art note} records that only \(k=1,2\) are settled universally, by Faber--Krahn and Krahn--Szegő. Write \(j=j_{0,1}\) (\(j^2=5.78318596\ldots\)) and \(\delta(G)=\lambda_1(G)|G|/(\pi j^2)-1\ge0\) for the Faber--Krahn deficit. The Pólya value is \(12\pi=37.6991\ldots\). Krahn--Szegő gives \(\lambda_3|\Omega|\ge\lambda_2|\Omega|\ge2\pi j^2=36.3368\ldots\), so the gap is a factor \(12/(2j^2)=1.03749\). The disk has \(\lambda_3|\Omega|=\pi j_{1,1}^2=46.1248\), which is \(22.3\%\) above \(12\pi\). Numerical shape optimization in the literature indicates that the disk minimizes \(\lambda_3\); that is not used here.
+
+\textbf{Theorem 3 (reduction).} Suppose some nonempty bounded open planar set satisfies \(\lambda_3|\Omega|<12\pi\). Then there is a connected polygonal domain \(\Omega'\) with \(\lambda_3(\Omega')|\Omega'|<12\pi\) such that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\lambda_2(\Omega')|\Omega'|\in[2\pi j^2,12\pi)\);
+\item
+  every real eigenfunction for \(\lambda_2\) or for \(\lambda_3\) has exactly two nodal domains \(G_\pm\);
+\item
+  for each such eigenfunction, \(|G_\pm|/|\Omega'|\in(j^2/12,\,1-j^2/12)=(0.481932,\,0.518068)\) and \(\delta(G_+)+\delta(G_-)<12/j^2-2=0.0749808\);
+\item
+  the nodal partition of a \(\lambda_2\)-eigenfunction differs from that of any orthogonal \(\lambda_3\)-eigenfunction.
+\end{enumerate}
+
+\emph{Proof.} The dyadic inner approximations of \href{../overview/strategy.tex}{STRATEGY.md} have \(\lambda_3\downarrow\) and area \(\uparrow\), so a strict violation persists on a finite union of closed-dyadic-square interiors. Every boundary point is Wiener-regular there, so eigenfunctions are continuous up to the boundary, and positive or negative parts restricted to nodal domains lie in \(H_0^1\) of those domains.
+
+If the first three eigenvalues are not all carried by one component, each component \(C\) carries \(n_C\le2\) of them with \(\lambda_{n_C}(C)\le\lambda_3\). Faber--Krahn (\(n_C=1\)) and Krahn--Szegő (\(n_C=2\)) give \(|C|\ge n_C\pi j^2/\lambda_3\), so \(|\Omega|\ge3\pi j^2/\lambda_3\), and \(\lambda_3|\Omega|\ge54.5>12\pi\), a contradiction. Hence one component \(\Omega'\) carries \(\lambda_1,\lambda_2,\lambda_3\), and \(\lambda_3(\Omega')|\Omega'|\le\lambda_3(\Omega)|\Omega|<12\pi\).
+
+On connected \(\Omega'\), \(\lambda_1\) is simple and \(u_1>0\), so a real eigenfunction \(u\) for \(\lambda_2\) or \(\lambda_3\) is orthogonal to \(u_1\) and changes sign. Courant allows at most three nodal domains. With three, each nodal domain \(G_i\) has \(\lambda_1(G_i)=\lambda_3\). Faber--Krahn then gives \(\lambda_3|\Omega'|\ge3\pi j^2\), a contradiction; this proves item 2. For two nodal domains, the nodal set is null, so \[
+\lambda|\Omega'|=\lambda_1(G_+)|G_+|+\lambda_1(G_-)|G_-|=\pi j^2\bigl(2+\delta(G_+)+\delta(G_-)\bigr)<12\pi .
+\] Also \(|G_\pm|\ge\pi j^2/\lambda>j^2|\Omega'|/12\). This proves item 3; item 1 is Krahn--Szegő.
+
+For item 4, suppose \(u_2\perp u_3\) have the same nodal domains \(G_\pm\). On \(G_+\), each is a positive or negative multiple of the ground state of \(G_+\), with eigenvalues \(\lambda_1(G_+)=\lambda_2=\lambda_3\). Hence \(v=u_3-cu_2\) lies in the \(\lambda_2\)-eigenspace and vanishes on the open set \(G_+\) for the appropriate \(c\). Unique continuation gives \(v\equiv0\), contradicting orthogonality. \(\square\)
+
+\textbf{Remaining lemma (open).} Exclude item 4 under the deficit budget of item 3. The purely geometric version, "two distinct two-partitions with small total deficit cannot coexist", is \textbf{false}: moving the interface of a near-optimal partition slightly changes both deficits only slightly. The eigenfunctions must enter. One route is:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  use a quantitative Hong--Krahn--Szegő stability estimate with \textbf{explicit} constants in the \(3.75\%\) window, so that \(\Omega'\) is \(L^1\)-close to two equal disks and each partition is close to the pair of disks;
+\item
+  use explicit ground-state stability to force \(u_3\approx\pm u_2\), contradicting orthogonality.
+\end{enumerate}
+
+Currently available sharp stability constants are not explicit. This is a finite-rank problem, independent of the unrestricted-coefficient machinery. Neither the cut inequality nor the \(c_*\) coefficient can reach it: at \(k=3\), the cut bound needs \(\lambda_1+\lambda_2<6\pi/|\Omega|\), which Faber--Krahn forbids, and \(3c_*\pi=9.04\pi<12\pi\).
+
+\hypertarget{6-other-ideas-screened-this-session}{%
+\subsection{6. Other ideas screened this session}\label{6-other-ideas-screened-this-session}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Lattice analogue.} Discrete Pólya with the \(\mathbb Z^2\) integrated density of states is false at a quarter of the band. The plus pentomino has Dirichlet graph-Laplacian eigenvalue exactly \(2\), while \(5\,\mathrm{IDS}_{\mathbb Z^2}(2)=0.92391<1\); the count is \(1>5\,\mathrm{IDS}(E)\) for \(2\le E\le2.05\). A discretize-and-induct route must therefore work at vanishing relative energy, where it is the continuum problem.
+\item
+  \textbf{Approximate superadditivity of \(a_k=\lambda_k^*/k\).} By Colbois--El Soufi, \(\lim a_k=\inf a_k\). A bisection inequality \(a_k\le a_{2k}(1+\epsilon_k)\) with summable errors would give \(\lim a_k\ge a_k\prod_i(1+\epsilon_{2^ik})^{-1}\). But cutting costs boundary-order losses \(\asymp k^{-1/2}\), the same order as the quantity being proved. Starting from \(a_1=\pi j^2\) would require the cumulative loss to equal \(1-4/j^2=30.8\%\) exactly. This only rephrases the asymptotics. Retired.
+\item
+  \textbf{Fourier-energy coupling.} The distributions \(m_j(s)\) of \(|\widehat{u_j}|^2\) in \(s=|\xi|^2\) satisfy \(\int m_j=1\), \(\int s\,m_j=\lambda_j\) and \(\sum_jm_j\equiv|\Omega|/4\pi\). This is a martingale coupling, and Berezin--Li--Yau is exactly the resulting convex-order domination. Pólya is the non-convex test \(1_{s<E}\), and abstract martingale couplings allow the factor-two loss. This restates F-04-01; no new constraint was found. For the disk, \(m_{n,s}(\sigma)=j_{n,s}^2J_n(\sqrt\sigma)^2/(\sigma-j_{n,s}^2)^2\) exactly.
+\end{itemize}
+
+\hypertarget{7-verification-and-handoff}{%
+\subsection{7. Verification and handoff}\label{7-verification-and-handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective:} prove the full conjecture; failing that, find new mechanisms not covered by the failure register and test them decisively.
+\item
+  \textbf{Status:} Propositions 1 and 2 and Theorem 3 are proved as written. The shadow law (1) is heuristic, with numerical confirmation. The cut-sum obstruction and all (C\(_B\)) tests are converged floating-point diagnostics. The remaining \(\lambda_3\) lemma and (C\(_B\)) are open. The full conjecture is open.
+\item
+  \textbf{Checks performed:} exact rational verification of \(S(p)=1/(p+1)\) for \(p<60\) plus the algebraic proof. Closure of \(\sum h_j\) against \(A/\pi\) on four domains. Polynomial-degree convergence of rectangle projections. Degenerate cuts excluded. Cross-check of disk shadow entries against Note 24. The derivations were re-checked by the author of this report. \textbf{No independent audit} was performed; Proposition 1 and Theorem 3 should receive one before any use as proof inputs.
+\item
+  \textbf{Limits:} no interval certification; no Lean; no new large-domain spectral solves beyond rectangles and radial domains; no thin-margin candidate from the counterexample track was tested.
+\item
+  \textbf{Files:} this report; \texttt{receipts/receipts.txt}, the full script output; scripts \texttt{disk\_spectrum.py}, \texttt{bergman\_tail\_disk.py}, \texttt{bergman\_union.py}, \texttt{bergman\_union\_search.py}, \texttt{bergman\_rect.py}, \texttt{cb\_rect.py}, \texttt{cut\_vs\_polya.py}, \texttt{anatomy.py}, \texttt{annulus.py}, \texttt{afjp\_checks.py}, \texttt{cb\_square\_disks.py}, \texttt{discrete\_plus.py}. Requirements: Python 3, numpy, scipy.
+\item
+  \textbf{Next decisive test:} evaluate (C\(_B\)) on domains whose Pólya margin is thin: the one-hole periodic candidate near its sampled maximum 0.989, and the F-DEN-02 rank-530 square-plus-disks example. Both have margins far below the smooth-boundary \(|\partial\Omega|/(\pi\sqrt\lambda)\). If (C\(_B\)) fails there, retire it and record the failure. If it holds, attempt a domain-uniform shadow lower bound through the half-plane mechanism of Section 3.1. The first obstruction to check is the fixed-width annulus family of F-END-12, where boundary length per unit area is large.
+\end{itemize}
+
+\end{document}

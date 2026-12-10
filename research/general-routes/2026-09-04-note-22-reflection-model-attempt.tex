@@ -1,0 +1,259 @@
+% Created: 2026-09-04
+% Edited: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\title{The Single-Reflection Attempt at Planar Dirichlet P\'olya\\
+\large A positive geometric model and a refuted spectral comparison}
+\author{Working research notes}
+\date{4 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The half-plane spectral projector suggests a geometric model for the
+Dirichlet counting function based only on distance to the boundary.  For
+every bounded convex planar domain we prove that this model lies between
+zero and the Weyl term, and that its heat transform dominates the actual
+Dirichlet heat trace.  This would prove P\'olya if the model dominated the
+counting function.  An explicit calculation on the unit square disproves
+that comparison.  The failure occurs despite positivity of both spectral
+measures and an exact heat inequality at every time.  This note develops
+the boundary model itself; the general heat-endpoint and local-density
+obstructions remain owned by files 03 and 04.
+\end{abstract}
+
+\section{Target and the proposed comparison}
+
+Let $\Omega\subset\R^2$ be nonempty, bounded, open, and convex, with area
+$A$, and let $N_{<}(E)$ count its Friedrichs Dirichlet eigenvalues strictly
+below $E$.  Set
+\[
+ d(x)=\operatorname{dist}(x,\partial\Omega),\qquad k=\sqrt E,
+ \qquad W(E)=\frac{AE}{4\pi}.
+\]
+Convexity is an explicit restriction of this attempt, not a reduction of the
+general conjecture.  Write $J_0,J_1$ for Bessel functions of the first kind.
+Define
+\begin{align}
+ B_\Omega(k)&=\frac{k^2}{4\pi}\int_\Omega
+       \frac{J_1(2kd(x))}{kd(x)}\dd x,\label{eq:B}\\
+ M_\Omega(E)&=W(E)-B_\Omega(\sqrt E),\label{eq:M}
+\end{align}
+with the quotient interpreted continuously as $1$ at zero.
+The attempted proof has two steps:
+\[
+ N_{<}(E)\ \stackrel{?}{\leq}\ M_\Omega(E)
+ \ \leq\ \frac{AE}{4\pi}.
+\]
+The second inequality is proved below.  The first is false even on a square.
+
+\section{Why this is the exact half-plane model}
+
+The free spectral projection onto frequencies $|\xi|<k$ has kernel
+\[
+ e_0(k;x,y)=\frac1{(2\pi)^2}\int_{|\xi|<k}
+ e^{i\xi\cdot(x-y)}\dd\xi
+ =\frac{kJ_1(k|x-y|)}{2\pi|x-y|}.
+\]
+The value at $x=y$ is $k^2/(4\pi)$.  Odd reflection across the boundary of
+a half-plane $H$ gives its Dirichlet spectral kernel
+$e_H(k;x,y)=e_0(k;x,y)-e_0(k;x,y^*)$.  At a point at distance $d$ from the
+boundary this becomes
+\begin{equation}\label{eq:halfplane}
+ e_H(k;x,x)=\frac{k^2}{4\pi}
+ \left(1-\frac{J_1(2kd)}{kd}\right).
+\end{equation}
+Thus $M_\Omega$ integrates the exact half-plane density using the nearest
+boundary distance at each point.  No assertion identifies it with the
+spectral density of a bounded domain.
+
+\begin{proposition}[Positive model spectral measure]\label{prop:measure}
+For any bounded open planar set, convex or not, $M_\Omega(0)=0$ and
+\begin{equation}\label{eq:derivative}
+ M_\Omega'(E)=\frac1{4\pi}\int_\Omega
+       \bigl(1-J_0(2\sqrt E\,d(x))\bigr)\dd x\geq0.
+\end{equation}
+In particular $M_\Omega(E)\geq0$.
+\end{proposition}
+\begin{proof}
+Differentiating $sJ_1(s)$ gives $sJ_0(s)$, and hence
+\[
+ \frac{\dd}{\dd E}\left[
+ \frac{\sqrt E}{d}J_1(2d\sqrt E)\right]=J_0(2d\sqrt E).
+\]
+This proves the formula, including its continuous value at $d=0$.
+Differentiation under the integral is allowed on compact energy intervals
+because $d$ is bounded.  The circular integral representation
+\[
+ J_0(s)=\frac1{2\pi}\int_0^{2\pi}\cos(s\cos\theta)\dd\theta
+\]
+implies $J_0(s)\leq1$.
+\end{proof}
+
+\section{A positive representation of the convex boundary deficit}
+
+Let $r_\Omega$ be the inradius and set
+\[
+ \Omega_r=\{x\in\Omega:d(x)>r\},\qquad
+ P(r)=\operatorname{Per}(\Omega_r),\quad 0<r<r_\Omega.
+\]
+Inner parallel sets are convex and nested.  Their perimeters are
+nonincreasing: the Cauchy formula expresses the perimeter of a planar convex
+body as the integral of its projection widths, and inclusion decreases each
+width.  The coarea formula for the distance function, whose gradient has
+length one almost everywhere in $\Omega$, gives
+\begin{equation}\label{eq:coarea}
+ \int_\Omega f(d(x))\dd x=\int_0^{r_\Omega}f(r)P(r)\dd r.
+\end{equation}
+These assertions also hold for convex polygons; smoothness is unnecessary.
+
+Extend $h(r)=P(r)/r$ by zero for $r\geq r_\Omega$, using a monotone
+representative, and let $\mu=-\dd h$ be its positive Stieltjes measure on
+$(0,\infty)$.  A possible jump at the inradius is included in $\mu$.
+
+\begin{theorem}[Positive deficit formula]\label{thm:positive}
+For every bounded open convex planar domain and every $k>0$,
+\begin{equation}\label{eq:positive}
+ B_\Omega(k)=\frac1{8\pi}\int_{(0,\infty)}
+           \bigl(1-J_0(2kr)\bigr)\dd\mu(r)\geq0.
+\end{equation}
+Consequently $0\leq M_\Omega(E)\leq AE/(4\pi)$ for all $E\geq0$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:coarea},
+\[
+ B_\Omega(k)=\frac{k}{4\pi}\int_0^\infty h(r)J_1(2kr)\dd r.
+\]
+Use $\frac{\dd}{\dd r}(1-J_0(2kr))=2kJ_1(2kr)$ and integrate by parts
+in the Stieltjes sense.  At infinity $h=0$; at zero the boundary term
+vanishes, since $h(r)\leq P(0)/r$ and $1-J_0(2kr)=O(r^2)$.
+The resulting integral is finite.  For example its integral over $(0,a)$
+is bounded by a constant times $\int_{(0,a)}r^2\dd\mu(r)$, which is
+finite by integration by parts and $h(r)=O(r^{-1})$.  This proves
+\eqref{eq:positive}.  Its sign follows from $J_0\leq1$; combine with
+Proposition~\ref{prop:measure}.
+\end{proof}
+
+\section{The corresponding heat comparison is actually true}
+
+Let $Z_\Omega(t)=\sum_j e^{-t\lambda_j(\Omega)}$.
+
+\begin{proposition}[Exact heat domination]\label{prop:heat}
+For every bounded convex planar domain and $t>0$,
+\begin{equation}\label{eq:heat}
+ Z_\Omega(t)\leq\frac1{4\pi t}\int_\Omega
+       \left(1-e^{-d(x)^2/t}\right)\dd x
+       =\int_0^\infty e^{-tE}M_\Omega'(E)\dd E.
+\end{equation}
+\end{proposition}
+\begin{proof}
+At $x\in\Omega$ choose a nearest supporting line, at distance $d(x)$,
+and let $H_x$ be its half-plane containing $\Omega$.  Domain monotonicity
+of the killed heat kernel gives
+\[
+ K_\Omega(t;x,x)\leq K_{H_x}(t;x,x)
+ =\frac1{4\pi t}\left(1-e^{-d(x)^2/t}\right).
+\]
+One justification for monotonicity is the Brownian-bridge representation:
+the event that the bridge stays in $\Omega$ is contained in the event that
+it stays in $H_x$.  The half-plane formula follows by odd reflection of
+the Gaussian kernel.  Integrate in $x$.
+For the equality, insert \eqref{eq:derivative} and use
+\[
+ \int_0^\infty e^{-tE}J_0(2d\sqrt E)\dd E
+ =\frac1t e^{-d^2/t}.
+\]
+This identity follows by integrating the power series of $J_0$;
+the series of absolute integrals is $t^{-1}e^{d^2/t}<\infty$.
+\end{proof}
+
+\section{The counting comparison fails: an exact square test}
+
+The unit-square test below uses no floating-point computation and no
+asymptotic remainder.
+
+\begin{lemma}[A global elementary Bessel bound]\label{lem:bessel}
+For every real $s$,
+\[
+ \frac{J_1(2s)}s\geq1-\frac{s^2}{2},
+\]
+with value $1$ at zero.
+\end{lemma}
+\begin{proof}
+The normalized disk Fourier transform gives
+\[
+ \frac{J_1(2s)}s=\frac2\pi\int_{-1}^1
+ \sqrt{1-v^2}\cos(2sv)\dd v.
+\]
+Use $\cos y\geq1-y^2/2$ and
+$(2/\pi)\int_{-1}^1v^2\sqrt{1-v^2}\dd v=1/4$.
+\end{proof}
+
+\begin{proposition}[Refuted comparison]\label{prop:square}
+For $Q=(0,1)^2$,
+\[
+ N_{<,Q}(20)=1> M_Q(20),
+ \qquad M_Q(20)\leq\frac{25}{12\pi}<1.
+\]
+Thus $N_{<}\leq M_\Omega$ is false within the convex class.
+\end{proposition}
+\begin{proof}
+The first two distinct Dirichlet levels are $2\pi^2$ and $5\pi^2$.
+The elementary bounds $3<\pi<22/7$ give $2\pi^2<20<5\pi^2$.
+For the unit square, \eqref{eq:coarea} has $P(r)=4(1-2r)$ on
+$0<r<1/2$, so
+\[
+ \int_Q d(x)^2\dd x=4\int_0^{1/2}r^2(1-2r)\dd r=\frac1{24}.
+\]
+By Lemma~\ref{lem:bessel} and \eqref{eq:M}, for every $E\geq0$,
+\[
+ M_Q(E)\leq\frac{E^2}{8\pi}\int_Qd(x)^2\dd x
+           =\frac{E^2}{192\pi}.
+\]
+At $E=20$ this is $25/(12\pi)<1$.
+\end{proof}
+
+Both sides of the true heat inequality \eqref{eq:heat} are Laplace
+transforms of positive spectral measures.  Nevertheless the corresponding
+cumulative measures have the reverse ordering at $E=20$.  Positivity of
+the measures does not repair the failure of order preservation under
+inverse Laplace transformation.  In geometric terms, the nearest-boundary
+model omits interactions among different boundary pieces and cannot follow
+individual spectral jumps.
+
+\section{What remains viable, and what this attempt establishes}
+
+Define the exact discrepancy
+\[
+ \mathcal E_\Omega(E)=N_{<}(E)-M_\Omega(E).
+\]
+The square proves that $\mathcal E_\Omega\leq0$ is the wrong target.
+The remaining sufficient estimate is
+\begin{equation}\label{eq:remaining}
+ \mathcal E_\Omega(E)\leq B_\Omega(\sqrt E),
+\end{equation}
+which is exactly P\'olya after substitution.  The content of the attempt
+is the positive geometric representation \eqref{eq:positive}, not a proof
+of \eqref{eq:remaining}.  A successful continuation must bound the
+positive oscillations of $\mathcal E_\Omega$ by that geometric budget,
+including the low and intermediate energies.  A heat bound or an unsigned
+asymptotic remainder does not accomplish this.
+
+\textbf{Status.} The positive model formula, heat comparison, and square
+obstruction are proved above.  The required signed discrepancy estimate
+is open.  There is no improvement here of the universal eigenvalue
+constant in file 12, and no proof of the convex or general conjecture.
+No novelty claim is made for the elementary half-plane or heat formulas.
+
+\end{document}

@@ -1,0 +1,740 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; circular_reduction.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Open target}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{Circular counterexamples to planar Dirichlet P\'olya\\[3pt]
+\large Finite reduction, hole filling, and a perimeter-penalized minimizer}
+\author{}
+\date{14 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+Any counterexample to planar Dirichlet P\'olya yields a counterexample
+which is a disc minus finitely many pairwise disjoint closed interior discs.
+Among this class one may first minimize the number of holes. Literal
+minimum-radius counterexamples do not exist, because a strict violation
+persists under a small shrink. Instead, at one fixed witnessing rank, we
+minimize the area--eigenvalue product plus a small multiple of the total
+hole perimeter on a compact box of shrinking radii. The minimizer retains
+a quantitative strict violation, has positive radii, and satisfies a
+global comparison inequality. Its first-order conditions admit a single
+positive semidefinite eigenfunction density valid on every hole, including
+multiple eigenvalues and active radius constraints. These are reductions
+and necessary conditions; no contradiction or proof of unrestricted
+P\'olya is obtained.
+\end{abstract}
+
+\section{Conventions and the exact reduction}
+
+For a nonempty bounded open $G\subset\R^2$, let $\lambda_j(G)$ be the
+eigenvalues of the Friedrichs Dirichlet Laplacian, in nondecreasing order
+and with multiplicity. The target is the weak inequality
+\begin{equation}\label{eq:polya}
+ |G|\lambda_j(G)\geq4\pi j\qquad(j\geq1).
+\end{equation}
+No regularity or connectedness is assumed for this target. We use
+\[
+ N_G(E)=\#\{j:\lambda_j(G)\leq E\},\qquad
+ S_G(E)=N_G(E)-\frac{|G|E}{4\pi},\qquad d_G(E)=-S_G(E).
+\]
+Thus \eqref{eq:polya} is equivalent to $S_G(E)\leq0$ for all $E>0$.
+A counterexample always means a \emph{strict failure} of
+\eqref{eq:polya}, at some finite rank, or equivalently a positive surplus
+at some energy. Strict P\'olya is a different, stronger assertion.
+
+Write $\D=B(0,1)$. A \emph{circular domain} here means
+\begin{equation}\label{eq:circular}
+ \Omega=\D\setminus\bigcup_{i=1}^{m}\overline{B(c_i,r_i)},
+ \qquad r_i>0,
+\end{equation}
+where the closed inner discs are pairwise disjoint and compactly contained
+in $\D$. The case $m=0$ is allowed. In particular, these domains are smooth
+and connected. Translation and dilation of the outer disc leave
+$|\Omega|\lambda_j(\Omega)$ invariant.
+
+\begin{lemma}[Smooth inner exhaustion]\label{lem:exhaustion}
+Every nonempty bounded open $G$ admits increasing smooth open sets
+$U_n\Subset G$ such that
+\[
+ |U_n|\uparrow|G|,\qquad
+ \lambda_j(U_n)\downarrow\lambda_j(G)\quad\hbox{for each fixed }j.
+\]
+The $U_n$ may have several components.
+\end{lemma}
+\begin{proof}
+Choose compact sets exhausting $G$. Inductively choose a compactly
+supported smooth function in $G$ equal to one near the next compact set
+and near $\overline{U_{n-1}}$, and take a regular superlevel set with level
+in $(0,1)$. This gives smooth $U_n$ containing $\overline{U_{n-1}}$ and
+eventually every compact subset of $G$. Consequently their union is $G$
+and their areas increase to $|G|$.
+
+Extension by zero identifies their form domains with increasing subspaces
+of $H^1_0(G)$, with dense union: every compactly supported smooth function
+on $G$ belongs to one of them. Domain monotonicity gives a decreasing
+sequence of eigenvalues bounded below by $\lambda_j(G)$. Approximate a
+$j$-dimensional trial space for $\lambda_j(G)$ by compactly supported
+smooth functions, keeping its Gram matrix nonsingular. The resulting
+trial space lies in some $H^1_0(U_n)$ and has maximum Rayleigh quotient
+arbitrarily close to $\lambda_j(G)$. Min--max gives the reverse limiting
+inequality.
+\end{proof}
+
+\begin{lemma}[Finite disc packing in measure]\label{lem:packing}
+If $V\subset\R^2$ is bounded and open, there is an increasing sequence
+$K_n$ of finite unions of pairwise disjoint closed discs compactly
+contained in $V$ such that $|V\setminus K_n|\to0$.
+\end{lemma}
+\begin{proof}
+In any nonempty residual open set $W\subset V$, choose finitely many
+squares from a sufficiently fine square grid, with closures in $W$ and
+disjoint interiors, whose total area exceeds $3|W|/4$. Such grids exhaust
+$W$ in measure as their mesh decreases. In each selected square place
+the concentric disc of radius one third of its side. Their closures are
+pairwise disjoint, including across adjacent squares, and lie in $W$.
+Their total area exceeds $(\pi/12)|W|>|W|/4$. Repeat in the open residual
+set after removing the finitely many closed discs already selected.
+At each stage at least one quarter of the residual area is removed,
+and later closed discs remain disjoint from all earlier ones. The residual
+area therefore tends to zero geometrically.
+\end{proof}
+
+\begin{theorem}[Circular reduction and strict transfer]\label{thm:reduction}
+Weak planar Dirichlet P\'olya for all nonempty bounded open sets is
+equivalent to \eqref{eq:polya} for all circular domains
+\eqref{eq:circular}. More precisely, any strict violation on an arbitrary
+bounded open set transfers to a circular domain at the same eigenvalue
+index. There is no uniform restriction on the number of holes, their
+radii, their mutual gaps, or their distances to the outer boundary.
+\end{theorem}
+\begin{proof}
+Suppose $|G|\lambda_j(G)<4\pi j$. By
+Lemma~\ref{lem:exhaustion}, there is a smooth $U\Subset G$ with
+$|U|\lambda_j(U)<4\pi j$. Choose an open disc $D$ with
+$\overline U\subset D$, and apply Lemma~\ref{lem:packing} to
+$V=D\setminus\overline U$. Put $G_n=D\setminus K_n$. These are discs
+with finitely many disjoint closed interior discs removed, and $U\subset
+G_n$. Since the smooth boundary of $U$ has measure zero,
+$|G_n|\to|U|$. Hence
+\[
+ |G_n|\lambda_j(G_n)\leq |G_n|\lambda_j(U)<4\pi j
+\]
+for all sufficiently large finite $n$. Normalize the outer disc by a
+translation and dilation. This preserves the violating index and the
+area--eigenvalue product. The implication proves the claimed equivalence
+by contraposition; the converse implication is immediate.
+\end{proof}
+
+The outer packing step uses only domain monotonicity and area convergence.
+It needs no spectral convergence of $G_n$ to $U$. The preliminary smooth
+inner exhaustion is essential: directly packing the interior of the
+complement of an arbitrary open set can miss a positive-measure boundary.
+
+\section{Finite descent and the exact patching budget}
+
+The disc satisfies strict Dirichlet P\'olya
+\cite[Theorem~1.2]{FLPS}. Thus, if a counterexample exists, the nonempty
+set of possible circular hole counts has a smallest member $m\geq1$.
+Fixing this integer requires no geometric compactness. For any circular
+counterexample with this minimal $m$, every single-hole filling
+\[
+ \Omega^{(i)}=\D\setminus\bigcup_{\ell\ne i}
+                    \overline{B(c_\ell,r_\ell)}
+\]
+satisfies weak P\'olya at every rank and every energy.
+
+\begin{target}[Existential filling]\label{target:filling}
+Every circular counterexample has at least one single-hole filling which
+is still a counterexample. The violating eigenvalue index or energy may
+change after filling.
+\end{target}
+
+This target, if proved, would give finite descent to the disc and hence
+prove \eqref{eq:polya} in full. Equivalently, it suffices to show that a
+circular domain satisfies P\'olya whenever \emph{all} its single-hole
+fillings satisfy P\'olya. Requiring every filling to preserve a violation,
+or requiring the original witness to survive, would be stronger than
+necessary. Producing any circular counterexample with fewer holes would
+also suffice for descent, even without literal filling.
+
+At a witnessing energy $E$, put $S=S_\Omega(E)>0$,
+$a_i=\pi r_i^2$, and
+$L_i=N_{\Omega^{(i)}}(E)-N_\Omega(E)$. Then
+\begin{equation}\label{eq:patch}
+ S_{\Omega^{(i)}}(E)=S+L_i-\frac{a_iE}{4\pi}.
+\end{equation}
+This is an endpoint-exact identity with the $\leq$ counting convention;
+no nonresonance assumption is used. The original witness survives
+precisely when $L_i>a_iE/(4\pi)-S$. Dirichlet bracketing on the interface
+$\partial B(c_i,r_i)$ gives
+$L_i\geq N_{B(c_i,r_i)}(E)$. Thus
+\begin{equation}\label{eq:screen}
+ d_{B(c_i,r_i)}(E)<S
+\end{equation}
+is a sufficient patching criterion. A minimal-hole counterexample must
+instead satisfy, for every witnessing energy and every $i$,
+\begin{equation}\label{eq:minimal-patch}
+ N_{B(c_i,r_i)}(E)\leq L_i
+ \leq\frac{a_iE}{4\pi}-S,
+ \qquad d_{B(c_i,r_i)}(E)\geq S>0.
+\end{equation}
+These simultaneous constraints do not by themselves yield a contradiction.
+
+\paragraph{Individual patch gains need not add.}
+Take two disjoint positive-radius closed discs $\overline B_1,
+\overline B_2\Subset\D$ and put $\Omega=\D\setminus
+(\overline B_1\cup\overline B_2)$. Strict domain monotonicity of the
+first Dirichlet eigenvalue gives
+$\lambda_1(\D\setminus\overline B_i)>\lambda_1(\D)$ for $i=1,2$.
+Choose
+\[
+ \lambda_1(\D)<E<
+ \min\{\lambda_2(\D),\lambda_1(\D\setminus\overline B_1),
+                         \lambda_1(\D\setminus\overline B_2)\}.
+\]
+Then $N_\Omega(E)=N_{\Omega^{(1)}}(E)=N_{\Omega^{(2)}}(E)=0$,
+whereas $N_\D(E)=1$. Thus $L_1+L_2=0$ although filling both holes
+recovers one mode. The discs can be chosen in the sufficiently small-hole
+regime of \cite[Remark~1.4]{TW}, so that $\Omega$ itself satisfies
+P\'olya at every rank. This is a nonadditivity example, not a
+counterexample to the counterexample-conditional filling target.
+
+\section{Shrinking radii and compactness at a fixed rank}
+
+Fix centers $c_i$ and positive radii $R_i$ satisfying the strict separation
+conditions in \eqref{eq:circular}. Consider the compact parameter box
+\begin{equation}\label{eq:box}
+ \mathcal K=\prod_{i=1}^m[0,R_i],\qquad
+ \Omega_r=\D\setminus\bigcup_{\{i:r_i>0\}}\overline{B(c_i,r_i)}.
+\end{equation}
+A zero radius means that the hole is absent. Removing the corresponding
+point instead would give the same Dirichlet form domain and spectrum,
+as the following proof also shows. Put
+\begin{equation}\label{eq:area-perimeter}
+ A(r)=\pi-\pi\sum_i r_i^2,\qquad
+ P(r)=2\pi\sum_i r_i.
+\end{equation}
+Thus $P$ is the total \emph{inner} perimeter. The outer perimeter is fixed,
+and $A(r)\geq A(R)>0$ throughout the box. No hole can collide with another
+or with the outer boundary in this family.
+
+\begin{lemma}[Continuity including vanishing holes]\label{lem:continuity}
+For every fixed $j$, the function $r\mapsto\lambda_j(\Omega_r)$ is
+continuous on $\mathcal K$.
+\end{lemma}
+\begin{proof}
+Let $r^{(n)}\to r$. For the lower limiting inequality, extend the first
+$j$ orthonormal eigenfunctions of $\Omega_{r^{(n)}}$ by zero to $\D$.
+Their energies are uniformly bounded, since every such domain contains
+$\Omega_R$. After passage to a subsequence, these functions converge
+weakly in $H^1_0(\D)$ and strongly in $L^2(\D)$ to $j$ orthonormal
+functions. Each limit vanishes almost everywhere on each positive-radius
+limiting disc: every compact subset of its interior lies in the
+corresponding removed disc for all sufficiently large $n$. The limiting
+domain has smooth boundary, so the zero-extension characterization of
+$H^1_0$ places these limits in $H^1_0(\Omega_r)$. There is no condition at
+an absent zero-radius hole. Weak lower semicontinuity applied to every
+linear combination, followed by min--max, gives
+\[
+ \lambda_j(\Omega_r)\leq\liminf_n\lambda_j(\Omega_{r^{(n)}}).
+\]
+
+For the upper limiting inequality, first choose a finite-dimensional
+space of smooth compactly supported functions on $\Omega_r$ whose
+maximum Rayleigh quotient approximates $\lambda_j(\Omega_r)$. Positive
+limiting holes cause no difficulty: the support has positive distance
+from their boundaries, so these trial functions avoid their perturbed
+discs for all large $n$.
+
+For an index with $r_i=0$ and $a_n=r_i^{(n)}>0$, let
+$b_n=\sqrt{a_n}$ for all sufficiently large $n$, and use the radial
+cutoff, centered at $c_i$,
+\[
+ \chi_n(x)=
+ \begin{cases}
+  0,&|x-c_i|\leq a_n,\\
+  \displaystyle\frac{\log(|x-c_i|/a_n)}{\log(b_n/a_n)},
+       &a_n<|x-c_i|<b_n,\\
+  1,&|x-c_i|\geq b_n.
+ \end{cases}
+\]
+For $a_n=0$ use $\chi_n=1$. Direct integration gives
+\[
+ \int_{\R^2}|\nabla\chi_n|^2\dd x
+   =\frac{2\pi}{\log(b_n/a_n)}\longrightarrow0,
+ \qquad |\{\chi_n\ne1\}|\leq\pi b_n^2\longrightarrow0.
+\]
+Multiplication by this cutoff converges to the identity in $H^1$ on each
+of the smooth trial functions. The same holds for the product of the
+finitely many cutoffs. The modified functions belong to
+$H^1_0(\Omega_{r^{(n)}})$, their Gram and energy matrices converge to the
+original ones, and their span has the same dimension for large $n$.
+Min--max proves the upper limiting inequality. The identical cutoff
+argument shows that removing any of the finitely many zero-radius points
+does not change $H^1_0$.
+\end{proof}
+
+\begin{proposition}[There is no literal minimum-radius strict counterexample]
+\label{prop:no-minimum}
+If $A(r)\lambda_k(\Omega_r)<4\pi k$ and every $r_i>0$, then each one of
+the radii can be decreased by a sufficiently small positive amount while
+retaining a strict violation at the same rank. They can also all be
+decreased simultaneously by sufficiently small amounts. Consequently a
+strictly coordinate-increasing radius functional, such as $P$ or the
+total hole area, has no minimum on the strict-counterexample set with
+that positive hole count.
+\end{proposition}
+\begin{proof}
+The strict inequality is open in the radius parameters by
+Lemma~\ref{lem:continuity}. Shrinking preserves all geometric separation
+conditions, and sufficiently small changes leave all radii positive.
+\end{proof}
+
+Small-hole stability does not change this open-set obstruction.
+Tang--Wang \cite[Remark~1.4]{TW} explain that a fixed smooth simply
+connected domain has a positive spectral remainder sufficient to retain
+strict P\'olya after removing sufficiently small holes. This does not
+assert a minimum inside the strict-counterexample set, nor a uniform
+choice of stability constants across varying or already perforated
+parent domains and degenerating configurations. The fixed-parent
+small-hole conclusion is an all-rank assertion. The compact construction
+below requires
+only continuity at one fixed rank. Indeed, even domain monotonicity and
+strict P\'olya for the disc give the fixed-rank necessary bound
+\[
+ \pi\sum_i r_i^2>
+ \pi-\frac{4\pi k}{\lambda_k(\D)}>0
+ \quad\hbox{whenever }A(r)\lambda_k(\Omega_r)<4\pi k.
+\]
+No bound uniform in $k$ is inferred from this observation.
+
+\section{A perimeter penalty that retains a strict violation}
+
+Assume that a counterexample exists. Choose a circular counterexample
+with the smallest possible number $m$ of holes, and write it as
+$\Omega_R$ in \eqref{eq:box}. Fix a witnessing rank $k$, and set
+\begin{equation}\label{eq:initial-data}
+ \lambda_0=\lambda_k(\Omega_R),\qquad
+ \Delta_0=4\pi k-A(R)\lambda_0>0,\qquad P_0=P(R)>0,
+ \qquad \tau=\frac{\Delta_0}{2P_0}>0.
+\end{equation}
+Consider the continuous functional
+\begin{equation}\label{eq:functional}
+ \mathcal F(r)=A(r)\lambda_k(\Omega_r)+\tau P(r),
+ \qquad r\in\mathcal K.
+\end{equation}
+The outer radius is fixed at one throughout; the perimeter penalty is
+used only in this normalized family.
+
+\begin{theorem}[A compact variational representative]\label{thm:minimizer}
+The functional \eqref{eq:functional} has a global minimizer $r^*$ in
+$\mathcal K$. Every component of $r^*$ is positive. With
+$\Omega_* =\Omega_{r^*}$, $A_*=A(r^*)$, $P_*=P(r^*)$, and
+$\lambda=\lambda_k(\Omega_*)$, it satisfies
+\begin{equation}\label{eq:retained-gap}
+ 4\pi k-A_*\lambda
+ \geq\frac{\Delta_0}{2}+\tau P_*>\frac{\Delta_0}{2}.
+\end{equation}
+It is therefore still a counterexample with the same minimal hole count.
+Every single-hole filling of $\Omega_*$ satisfies full-spectrum weak
+P\'olya. Moreover, for every $\rho\in\mathcal K$,
+\begin{equation}\label{eq:global-comparison-k}
+ A(\rho)\lambda_k(\Omega_\rho)
+ \geq A_*\lambda+\tau\bigl(P_*-P(\rho)\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Compactness and Lemma~\ref{lem:continuity} give a minimizer. The choice
+of $\tau$ gives
+\[
+ \mathcal F(r^*)\leq\mathcal F(R)
+   =4\pi k-\frac{\Delta_0}{2}.
+\]
+This proves \eqref{eq:retained-gap} with the nonnegative term $\tau P_*$
+retained. If some radius vanished, deleting the absent holes would give
+a circular counterexample with fewer than $m$ holes, contrary to the
+definition of $m$. Thus all radii, and hence $P_*$, are positive. The
+single-hole filling assertion follows from the same minimality of $m$.
+Finally \eqref{eq:global-comparison-k} is exactly the global minimizing
+inequality with the penalty moved to the other side.
+\end{proof}
+
+In particular, every nontrivial shrink $0\leq\rho\leq r^*$ increases the
+area--eigenvalue product by at least the saved perimeter times $\tau$:
+\[
+ A(\rho)\lambda_k(\Omega_\rho)-A_*\lambda
+ \geq\tau\bigl(P_*-P(\rho)\bigr)>0.
+\]
+It need not remove the entire strict violation. This does not conflict
+with Proposition~\ref{prop:no-minimum}: the minimized quantity includes
+the spectral cost, not just the sizes of the holes.
+
+\section{First-order conditions, including multiplicity}
+
+The normal $\nu$ points out of $\Omega_*$, hence into each hole.
+Increasing $r_i$ at speed one gives normal velocity $-1$ on the $i$th
+circle. For a simple eigenvalue with $\norm{u}_{L^2(\Omega_*)}=1$,
+Hadamard's formula therefore has the sign
+\begin{equation}\label{eq:hadamard-simple}
+ \partial_{r_i}\lambda=\int_{\partial B(c_i,r_i^*)}
+                                  |\partial_\nu u|^2\dd s.
+\end{equation}
+At an upper cap $r_i^*=R_i$, only inward radius variations are necessarily
+available. The corresponding minimizing condition is
+$\partial_{r_i}\mathcal F\leq0$. If $r_i^*<R_i$, both signs are available
+and equality holds. Thus in the simple case
+\begin{equation}\label{eq:simple-flux}
+ A_*\int_{\partial B(c_i,r_i^*)}|\partial_\nu u|^2\dd s
+ \leq2\pi(r_i^*\lambda-\tau),
+\end{equation}
+with equality for every uncapped radius. In particular this is a
+circle-average condition, not a pointwise constant-normal-derivative
+condition.
+
+Here is a complete formulation that does not assume simplicity. For
+readability write $r_i=r_i^*$ in the remainder of this section.
+
+\begin{theorem}[One common eigenfunction density]\label{thm:density}
+Let $K\geq k$ be the last index of the eigenvalue cluster containing
+$\lambda_k(\Omega_*)=\lambda$. The same $r^*$ globally minimizes
+$A(r)\lambda_K(\Omega_r)+\tau P(r)$ on $\mathcal K$, and is a strict
+counterexample at rank $K$. There is a real orthonormal basis
+$u_1,\ldots,u_q$ of the $\lambda$-eigenspace and numbers
+$\alpha_a\geq0$, $\sum_a\alpha_a=1$, such that the single nonnegative
+boundary density
+\begin{equation}\label{eq:density}
+ q_\partial(x)=\sum_{a=1}^q\alpha_a|\partial_\nu u_a(x)|^2
+\end{equation}
+satisfies, for every hole,
+\begin{equation}\label{eq:common-flux}
+ A_*\int_{\partial B(c_i,r_i)}q_\partial\dd s
+ \leq2\pi(r_i\lambda-\tau),
+ \qquad\hbox{with equality if }r_i<R_i.
+\end{equation}
+In particular every radius satisfies the quantitative lower bound
+\begin{equation}\label{eq:radius-lower}
+ r_i>\frac{\tau}{\lambda}\geq\frac{\tau}{\lambda_0}.
+\end{equation}
+The global comparison \eqref{eq:global-comparison-k} also holds with $k$
+replaced by $K$.
+\end{theorem}
+\begin{proof}
+For every parameter $r$, $\lambda_K(\Omega_r)\geq\lambda_k(\Omega_r)$,
+with equality at $r^*$. Thus
+\[
+ A(r)\lambda_K(\Omega_r)+\tau P(r)
+ \geq\mathcal F(r)\geq\mathcal F(r^*)
+ =A_*\lambda_K(\Omega_*)+\tau P_*.
+\]
+This proves the minimizing and global-comparison assertions. Also
+$A_*\lambda<4\pi k\leq4\pi K$, so the rank replacement preserves a
+strict violation. It is used only after the fixed-rank compact
+minimization; no optimization over unbounded ranks is performed.
+
+Choose an arbitrary real orthonormal basis $v_1,\ldots,v_q$ of the
+$\lambda$-eigenspace. Define real symmetric matrices
+\begin{equation}\label{eq:gram}
+ (M_i)_{ab}=\int_{\partial B(c_i,r_i)}
+                    \partial_\nu v_a\,\partial_\nu v_b\dd s.
+\end{equation}
+For a radius velocity $w=(w_i)$, the matrix governing first-order
+splitting of the eigenvalue cluster is $\sum_iw_iM_i$. To see the sign
+and entries, differentiate the Dirichlet boundary condition along a
+smooth domain deformation: the Eulerian boundary derivative satisfies
+$v'=-V_\nu\partial_\nu v$, and Green's identity on the eigenspace gives
+the matrix $-\int_{\partial\Omega_*}V_\nu
+\partial_\nu v_a\partial_\nu v_b\dd s$. On the $i$th hole,
+$V_\nu=-w_i$, yielding \eqref{eq:gram}. Pulling back to a fixed smooth
+domain gives analytic forms for a fixed straight radius direction, so
+the cluster eigenvalues have first derivatives equal to the eigenvalues
+of this matrix. Because $K$ is the last index of the cluster, its
+right directional derivative is the \emph{largest} of these eigenvalues.
+
+Let $I_{\rm cap}=\{i:r_i=R_i\}$ and $I_{\rm free}$ be its complement.
+All radii are positive. The feasible velocity cone is therefore
+\[
+ T=\{w\in\R^m:w_i\leq0\ (i\in I_{\rm cap})\},
+\]
+with no restrictions on the free coordinates. Put
+\[
+ H_i=A_*M_i-2\pi(r_i\lambda-\tau)I_q.
+\]
+The directional derivative of the minimizing functional is
+\begin{equation}\label{eq:directional}
+ D^+\bigl(A\lambda_K+\tau P\bigr)(r^*)[w]
+ =\lambda_{\max}\!\left(\sum_iw_iH_i\right)
+ =\max_{Q\succeq0,\,\tr Q=1}\sum_iw_i\tr(QH_i)\geq0
+ \quad(w\in T).
+\end{equation}
+The area derivative $-2\pi\sum_i r_iw_i$ and perimeter derivative
+$2\pi\sum_iw_i$ account for the scalar part of $H_i$.
+
+For completeness, the same matrix $Q$ can be chosen for all circles.
+Consider the compact convex set
+\[
+ C=\{(\tr(QH_i))_{i=1}^m:Q\succeq0,\ \tr Q=1\}
+\]
+and the closed convex cone
+\[
+ C_0=\{g\in\R^m:g_i=0\ (i\in I_{\rm free}),\quad
+                         g_i\leq0\ (i\in I_{\rm cap})\}.
+\]
+If these sets were disjoint, strict separation of a compact convex set
+from a closed convex set would give a vector $w$ such that
+\[
+ \sup_{g\in C}w\cdot g<\inf_{h\in C_0}w\cdot h.
+\]
+Because $C_0$ is a cone containing zero, the right side can be finite
+only when $w_i\leq0$ on the capped coordinates, in which case it equals
+zero. Thus $w\in T$ and the displayed inequality contradicts
+\eqref{eq:directional}. Consequently some $Q\succeq0$, $\tr Q=1$, has
+\[
+ A_*\tr(QM_i)\leq2\pi(r_i\lambda-\tau),
+ \quad\hbox{with equality for }i\in I_{\rm free}.
+\]
+Diagonalize this $Q$ by an orthogonal change of eigenbasis. Its eigenvalues
+are the weights $\alpha_a$, and this gives \eqref{eq:density} and
+\eqref{eq:common-flux}.
+
+Each $M_i$ is positive definite. Indeed, a nonzero coefficient vector
+would otherwise give a nonzero eigenfunction with both zero Dirichlet
+trace and zero normal derivative on that entire circle. Extend it by
+zero into the disc. Its vanishing Cauchy data make this extension a weak
+solution of the same constant-coefficient elliptic equation across the
+circle; unique continuation forces it to vanish on the connected
+domain, a contradiction. Hence $\tr(QM_i)>0$ for every positive
+semidefinite trace-one $Q$. The right side of \eqref{eq:common-flux} is
+therefore strictly positive, giving $r_i>\tau/\lambda$. Finally
+$\Omega_R\subset\Omega_*$ implies $\lambda\leq\lambda_0$, proving
+\eqref{eq:radius-lower}.
+\end{proof}
+
+The density in \eqref{eq:density} is common to every circle. Choosing a
+different minimizing eigenfunction independently for each hole would be
+weaker and would not justify the simultaneous conditions above.
+
+\section{What this representative does and does not resolve}
+
+\begin{target}[Exclude the variational representative]\label{target:variational}
+Rule out the following simultaneous configuration: a minimal-hole
+circular counterexample $\Omega_*$; a witnessing cluster-ending rank
+$K$; a positive $\tau$ and separated fixed-center radius caps $R_i\geq r_i$;
+the global comparison
+\[
+ A(\rho)\lambda_K(\Omega_\rho)
+ \geq A_*\lambda_K(\Omega_*)+\tau(P_*-P(\rho))
+ \qquad(\rho\in\mathcal K);
+\]
+and the common-density conditions \eqref{eq:common-flux}, together with
+full-spectrum P\'olya on every single-hole filling.
+\end{target}
+
+Theorems~\ref{thm:reduction}, \ref{thm:minimizer}, and
+\ref{thm:density} show that any counterexample produces such a
+representative. Thus excluding this class would prove unrestricted
+P\'olya. The first unresolved step is an estimate exploiting the
+simultaneous parent-domain hypotheses and the coupled eigenfunction
+density that contradicts the global comparison or its first-order
+consequences. Circle geometry alone does not supply that estimate.
+
+For example, a concrete sufficient contradiction would be to show that,
+for every positive semidefinite trace-one density on the witnessing
+eigenspace, some inner circle satisfies
+\[
+ A_*\int_{\partial B(c_i,r_i)}q_\partial\dd s
+ >2\pi(r_i\lambda-\tau).
+\]
+More generally, failure of the full common-density conditions, including
+the equalities at uncapped radii, is equivalent to the existence of a
+feasible radius direction making $A\lambda_K+\tau P$ decrease to first
+order, by the separation argument and \eqref{eq:directional}. Failure of
+just the upper inequalities is a stronger sufficient condition and gives
+a direction using only shrinking radii. Neither failure is established
+here.
+
+\paragraph{Limits of the minimization.}
+The compact box is chosen from one hypothetical counterexample. Its
+separation constants are not uniform over all circular domains. The
+radius caps may be active, so equalities on every circle cannot be
+assumed; the minimizer may even be the original point $R$. No actual
+decrease of any radius is guaranteed. Centers and the outer boundary
+were not varied: there is no
+free-center stationarity, translation balance, or pointwise Bernoulli
+condition. No uniform estimate over large ranks, collision limits, or
+varying hole counts follows from the fixed-rank compactness argument.
+The lower radius bound depends on the original violation and its rank;
+it is not a universal geometric exclusion threshold.
+
+\paragraph{Other possible objectives.}
+Minimizing total perimeter subject to a fixed closed margin
+$A\lambda_k\leq4\pi k-\varepsilon$, with $0<\varepsilon<\Delta_0$,
+also gives a nonempty compact minimization problem,
+but introduces an active spectral constraint. Minimizing $A\lambda_k$
+alone gives a strict counterexample and weaker boundary inequalities,
+without the positive $\tau/r_i$ term. The area penalty
+$A\lambda_k+\eta(\pi-A)$ is equally compact for a sufficiently small
+positive $\eta$, but its first-order bound is only
+$A\int q_\partial\leq2\pi r_i(\lambda-\eta)$ and does not directly give
+an individual positive lower radius. The perimeter penalty is used here
+because it preserves a quantitative strict margin and gives that extra
+radius information without constraining the counterexample set itself.
+
+\paragraph{Verification boundary.}
+The geometric reduction, compactness, retained-margin argument, global
+comparison, and common-density separation proof are supplied in full
+above. Their analytic inputs are the variational characterization of
+Dirichlet eigenvalues, smooth-domain Hadamard perturbation, and elliptic
+unique continuation. The disc theorem and Tang--Wang's small-hole remark
+are external inputs with the precise roles indicated; the latter is
+context, not a premise of the compact optimization. No new domain
+counterexample, all-domain proof, numerical certificate, or formal
+verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169, Theorem~1.2.
+\url{https://arxiv.org/html/2203.07696v4}.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+arXiv:2610.13139v1 (2026), Theorem~1.2 and Remark~1.4.
+\url{https://arxiv.org/html/2610.13139v1}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{circular-domains-and-penalized-hole-shrinking}{%
+\section{Circular domains and penalized hole shrinking}\label{circular-domains-and-penalized-hole-shrinking}}
+
+14 October 2026.
+
+\textbf{Both proof and counterexample investigations may be restricted to a disk minus finitely many pairwise disjoint closed interior disks.} Proving weak Pólya for every domain in this class proves it for every nonempty bounded open planar set. If the conjecture is false, a strict counterexample exists in this class. The reduction and the conditional extremal construction below are proved in the note; the full conjecture remains open.
+
+\hypertarget{exact-class-and-scope}{%
+\subsection{Exact class and scope}\label{exact-class-and-scope}}
+
+After translation and scaling, the sufficient class is \[
+\Omega=\mathbb D\setminus\bigcup_{i=1}^m\overline{B(c_i,r_i)},\qquad
+|c_i|+r_i<1,\quad |c_i-c_j|>r_i+r_j,\quad r_i>0,
+\] with arbitrary finite \(m\), including \(m=0\). Eigenvalues are those of the Friedrichs Dirichlet Laplacian, counted with multiplicity, and the target is \(|\Omega|\lambda_k\ge4\pi k\). A counterexample means strict failure of this weak bound. No uniform restriction on hole number, radius, gap, distance to the outer boundary or spectral rank is justified. These domains are smooth and connected, but the equivalent target still includes disconnected and irregular bounded open sets.
+
+The reduction first uses smooth inner exhaustion, which preserves a strict violation at a fixed rank. It then fills the complement of a smooth approximant inside a containing disk by finite disjoint disk packings in measure. The resulting circular domain contains the approximant, has area arbitrarily close to it, and has no larger eigenvalues. A sufficiently fine finite packing therefore preserves the violation. The proof uses no spectral convergence for this second approximation and no conformal invariance. The preliminary smooth approximation is needed to avoid a positive-area boundary. A proof of the weak bound passes through these limits; strictness is not claimed to pass.
+
+\hypertarget{filling-and-shrinking-consequences}{%
+\subsection{Filling and shrinking consequences}\label{filling-and-shrinking-consequences}}
+
+If a counterexample exists, choose one with the globally smallest number of circular holes. The known disk theorem gives \(m\ge1\). Every single-hole filling of such a domain satisfies Pólya at \textbf{every} rank and energy. It would therefore suffice to prove that every circular counterexample has some filling that remains a counterexample, allowing the witnessing rank or energy to change. Producing any circular counterexample with fewer holes would also suffice. Neither descent statement is established.
+
+For closed counts, a witnessing surplus \(S=N_\Omega(E)-|\Omega|E/(4\pi)>0\) changes under filling hole \(B_i\) by the exact identity \[
+S_{\Omega^{(i)}}(E)=S+L_i-|B_i|E/(4\pi),\qquad
+L_i=N_{\Omega^{(i)}}(E)-N_\Omega(E)\ge N_{B_i}(E).
+\] Thus the disk deficit \(d_{B_i}(E)<S\) suffices to preserve that witness. A minimal-hole counterexample instead has \(d_{B_i}(E)\ge S\) for every hole at every witnessing energy. Individual restoration gains do not add: a mode may return only when several holes are filled. The note's two-hole example demonstrates this obstruction on a domain satisfying Pólya, so it does not refute the conditional descent statement.
+
+Literal minimum-radius strict counterexamples do not exist: a sufficiently small shrink preserves any strict failure by continuity. Small-hole stability for a fixed smooth parent does not turn this open counterexample set into a compact minimizing class. In particular, an equality configuration reached by shrinking need not remain a counterexample. The \href{https://arxiv.org/html/2610.13139v1}{Tang--Wang preprint, Remark 1.4} supplies fixed-parent small-hole context, not the compactness premise of the construction below.
+
+\hypertarget{an-attained-perimeter-penalized-representative}{%
+\subsection{An attained perimeter-penalized representative}\label{an-attained-perimeter-penalized-representative}}
+
+Fix the centers and original radii \(R_i\) of a minimal-hole counterexample and a witnessing rank \(k\). Set \[
+A(r)=\pi-\pi\sum_i r_i^2,\quad P(r)=2\pi\sum_i r_i,
+\quad\Delta_0=4\pi k-A(R)\lambda_k(\Omega_R)>0,
+\quad\tau=\frac{\Delta_0}{2P(R)}>0.
+\] On the compact box \(0\le r_i\le R_i\), omit zero-radius holes and minimize \[
+F_\tau(r)=A(r)\lambda_k(\Omega_r)+\tau P(r).
+\] The note proves fixed-rank continuity throughout the box using logarithmic cutoffs at disappearing point holes. Every minimizer \(r^*\) retains the strict gap \[
+4\pi k-A_*\lambda\ge\Delta_0/2+\tau P_*>0.
+\] Minimal hole number therefore excludes zero radii. All original positive clearances persist under shrinking, so this is an actual smooth circular counterexample. It satisfies the global comparison \[
+A(s)\lambda_k(\Omega_s)-A_*\lambda
+\ge\tau\bigl(P_*-P(s)\bigr)
+\quad\text{for every }0\le s_i\le R_i.
+\]
+
+For multiplicity, one may replace \(k\) by the last index \(K\) of its active eigenvalue cluster: the same point is still a global minimizer for \(A\lambda_K+\tau P\), still violates Pólya, and satisfies the same global comparison. A single mixed state from the full eigenspace gives a boundary density \(q=\sum_a\theta_a|\partial_\nu u_a|^2\), with orthonormal eigenfunctions, \(\theta_a\ge0\) and \(\sum_a\theta_a=1\), satisfying simultaneously \[
+A_*\int_{\partial B(c_i,r_i^*)}q\,ds
+\le2\pi(r_i^*\lambda-\tau),\qquad
+r_i^*>\frac{\tau}{\lambda}\ge\frac{\tau}{\lambda_k(\Omega_R)}.
+\] Equality holds at each radius below its cap; only the inequality is justified at a cap. The note derives the common density by convex separation of the full Hadamard matrices and proves strict positivity by boundary Cauchy uniqueness. It does not choose a separate eigenfunction for each hole or assume a simple eigenvalue.
+
+These are necessary conditions under variations of the radii with centers fixed. They give neither free-center stationarity nor a pointwise Bernoulli law. The lower radius bound depends on the original witness; no uniform rank or geometry bound follows. The note also compares closed-margin minimization, the unpenalized area--eigenvalue product and a hole-area penalty. Perimeter is useful here because its first variation gives an individual positive radius bound.
+
+\hypertarget{remaining-mathematical-question}{%
+\subsection{Remaining mathematical question}\label{remaining-mathematical-question}}
+
+Every hypothetical counterexample yields the representative just described, whose single-hole fillings all satisfy full Pólya. It remains to show that these facts are incompatible. A concrete sufficient next step is a rank-sensitive bound on the common eigenspace density that violates one of the simultaneous necessary conditions, or a finite shrinking competitor contradicting the global comparison. Small boundary flux near nodal sets is possible, so a low-flux statement alone is not a contradiction. The earlier \href{../general-routes/2026-10-12-proof-roadmap.tex}{collective-obstacle roadmap} remains a complementary route.
+
+\hypertarget{provenance-and-verification}{%
+\subsection{Provenance and verification}\label{provenance-and-verification}}
+
+The methods include deletion inheritance, the outer-disk class, reverse filling with descent in hole number, and shrinking/variational selection. This record develops those suggestions into the finite-packing proof and the compact perimeter-penalized construction. It supersedes the roadmap as the owner of the complete circular reduction and its shrinking successor, while preserving the roadmap's separate exterior discussion.
+
+The complete source received the primary reader's mathematical review and two additional bounded reviews. Checks covered arbitrary-open approximation, closed-count endpoints, vanishing-hole continuity, retained margin, cap signs, cluster-ending rank replacement, the common positive semidefinite density, and the strict lower radius bound. Minor clarifications distinguish the stronger all-density inequality test from the full necessary conditions, state feasibility of the closed-margin alternative, and identify the derivative convention. No internal gap was identified in these stated reductions. Model agreement is not a proof certificate; the written arguments are the evidence.
+
+The cited primary pages were checked for \href{https://arxiv.org/html/2203.07696v4}{Filonov--Levitin--Polterovich--Sher, Theorem 1.2} and \href{https://arxiv.org/html/2610.13139v1}{Tang--Wang, Theorem 1.2 and Remark 1.4}. The former supplies the disk base case; the latter is context only. No general literature survey or novelty claim is made. There was no numerical spectral experiment, interval certification or Lean build.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: record an exact sufficient class for both proof and counterexample work on weak planar Dirichlet Pólya, and select an attained extremal counterexample conditional on existence.
+\item
+  Status: \textbf{proved reductions and necessary conditions}; \textbf{conditional existence of the extremal representative} if a counterexample exists; \textbf{open} extremal exclusion and unrestricted conjecture.
+\item
+  Hypotheses, conventions, and domain or data regime: arbitrary bounded open target; normalized disk with finitely many positively separated closed disk holes in the reduced class; Friedrichs Dirichlet eigenvalues with multiplicity and closed counts. Radius optimization fixes centers, caps and a witnessing rank before selecting a minimizer.
+\item
+  Inputs read and canonical dependencies: current project guides and evidence boundaries; the \href{../general-routes/2026-10-12-proof-roadmap.tex}{roadmap and its 14 October revision}; the cited disk theorem and fixed-parent small-hole remark. The complete current argument is in circular\_reduction.tex.
+\item
+  Established result or first unresolved implication: every strict counterexample yields a minimal-hole, perimeter-penalized circular counterexample with a positive retained gap, global comparison and simultaneous common-density boundary conditions; no contradiction with the full-spectrum inequalities on its filled domains has been derived.
+\item
+  Attempts ruled out, with the precise obstruction: literal radius minimization fails because strict violations form an open set; restoration gains need not add; caps preclude universal equalities; independent per-hole eigenfunction choices do not supply the common-density condition; fixed-parent small-hole stability does not provide uniform control of arbitrary degenerating configurations.
+
+\item
+  Numerical evidence and unavailable material: no new numerical data; the task is analytic and documentary, with no missing computational companion required for its reductions.
+\item
+  Checks actually completed and their limits: complete source reading and bounded internal mathematical reviews; primary-source hypothesis checks. Build and document-integrity checks are recorded below. These checks do not establish the open filling or extremal-exclusion lemma.
+\item
+  Next decisive calculation or lemma: use the full-spectrum Pólya bounds on all single-hole fillings to force failure of the common-density conditions or produce a shrinking competitor with smaller penalized objective.
+\end{itemize}
+
+\hypertarget{build-and-document-checks}{%
+\subsection{Build and document checks}\label{build-and-document-checks}}
+
+Three fresh pdfLaTeX passes with shell escape disabled produced the nine-page PDF. The final log had no errors, unresolved references or citations, missing glyphs, or overfull/underfull boxes. The sole warning concerned disabled shell escape. The temporary build directory and auxiliary files were removed; no detailed visual inspection was requested or performed.
+
+All 833 relative file-link targets across the eleven new or updated Markdown records were checked and exist; the three newly introduced cross-document section anchors were also checked. The investigation directory contains only this report, the TeX source and the PDF. \texttt{git\ diff\ -\/-check} passed. These document checks are separate from the bounded mathematical reviews and do not establish the open extremal-exclusion statement.
+
+\end{document}

@@ -1,0 +1,2212 @@
+% Created: 2026-10-19
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; ROUND_HOLES.md; finite_epsilon_polya.tex; finite_epsilon_polya_resolvent.tex; finite_epsilon_polya_round_holes.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Finite certificates for approximate planar Polya},pdfauthor={}}
+\newcommand{\Q}{\mathbb Q}
+\hypersetup{pdftitle={Finite tests for planar Polya on discs with round holes},pdfauthor={}}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+}\makeatother
+\begin{document}
+\title{Finite certificates for approximate planar Pólya}
+\author{}\date{}
+\maketitle
+% ==== Part 1: finite_epsilon_polya.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Finite certificates for approximate planar P\'olya\\
+\large A self-contained reduction to rational polygons and finite matrices}\addcontentsline{toc}{section}{Finite certificates for approximate planar P\'olya\\
+\large A self-contained reduction to rational polygons and finite matrices}
+\begin{abstract}
+For every prescribed rational $\varepsilon>0$, we construct a terminating
+finite procedure which either certifies the universal planar Dirichlet
+bound with coefficient $4-\varepsilon$, or produces a genuine counterexample
+to P\'olya's conjecture with coefficient $4$. In particular, if P\'olya is
+true, every specified coefficient below $4$ admits such a finite certificate.
+The proof localizes a hypothetical violation, replaces its occupied
+spectral space by functions on an explicitly bounded rational grid, and
+constructs rigorous two-sided eigenvalue enclosures on the resulting
+finite polygon family. A conservative construction gives ranks
+$O(d^{-3})$ and at most $2^{C d^{-8}}$ patterns for a relative deficit $d$.
+All geometric and spectral approximation arguments needed for this
+reduction are included. The construction does not assume connectedness,
+boundary regularity, a bound on holes, or any instance of P\'olya.
+No finite enumeration is carried out here. Passing the finite check is
+still required to obtain an unconditional new numerical coefficient;
+the exact endpoint $4$ is not established.
+\end{abstract}
+\tableofcontents
+
+\section{The exact claim and the finite check}
+
+For a nonempty bounded open set $D\subset\R^2$, let $H_D$ be the
+positive Friedrichs Dirichlet Laplacian. Its quadratic form is
+$\int_D|\nabla u|^2$ on $H_0^1(D)$, the closure of $C_c^\infty(D)$
+in $H^1(D)$. List its positive eigenvalues with multiplicity as
+$\lambda_1(D)\le\lambda_2(D)\le\cdots$, and put
+\[
+ p(D,k)=\frac{|D|\lambda_k(D)}{4\pi k},\qquad
+ N_D(E)=\#\{k:\lambda_k(D)\le E\}.
+\]
+Area is Lebesgue measure; counts include the endpoint. Planar Dirichlet
+P\'olya is the assertion $p(D,k)\ge1$ for every such $D$ and $k\ge1$.
+
+\begin{theorem}[Terminating finite alternative]\label{thm:main}
+For each rational $0<d<1/2$, there is an explicit terminating algorithm
+returning one of the following certificates:
+\begin{enumerate}
+\item a proof that
+\begin{equation}\label{eq:approxpolya}
+ |D|\lambda_k(D)>4\pi(1-d)k
+ \quad\text{for every nonempty bounded open }D\subset\R^2,
+ \quad k\ge1;
+\end{equation}
+\item a rational orthogonal polygon $P$, an integer $m\ge1$, and a
+rigorous upper bound proving $|P|\lambda_m(P)<4\pi m$.
+\end{enumerate}
+The algorithm tests at most $2^{2^{57}d^{-8}}$ polygonal patterns and
+only ranks $m\le\lceil108d^{-3}\rceil$ on each pattern. These are
+cardinality and rank bounds, not bounds on arithmetic running time.
+\end{theorem}
+
+\begin{corollary}[The coefficient $4-\varepsilon$]\label{cor:epsilon}
+Given a rational $\varepsilon>0$, choose a rational
+$0<d<\min\{\varepsilon/4,1/2\}$ and perform the finite check in
+Theorem~\ref{thm:main}. A successful first output proves
+\[
+ \lambda_k(D)>(4-\varepsilon)\frac{\pi k}{|D|}
+ \quad\text{for every }D,k.
+\]
+If P\'olya is true, the algorithm necessarily returns this successful
+output. The same existence statement holds for every real
+$\varepsilon>0$, by choosing a smaller positive rational tolerance.
+\end{corollary}
+
+The corollary is conditional only in its guarantee of a successful
+output. The finite implication from a passing certificate to the
+universal inequality is unconditional. A counterexample returned by
+the other branch need not violate the weaker coefficient
+$4-\varepsilon$. No claim is made that the first branch has already
+been executed, or that it must occur without assuming P\'olya.
+
+Here is the complete finite check, whose ingredients are proved below.
+For the chosen $d$, set
+\begin{equation}\label{eq:parameters}
+ q=d/12,\qquad \alpha=q^2/128,\qquad
+ B_d=\lceil40d^{-3/2}\rceil,\qquad
+ J_d=\lceil108d^{-3}\rceil.
+\end{equation}
+Choose a dyadic number $\ell_d=2^{-a}$ satisfying
+\begin{equation}\label{eq:mesh}
+ 2^{-14}q^{5/2}<\ell_d\le2^{-13}q^{5/2}.
+\end{equation}
+All these choices are effective using rational comparisons, squaring
+when necessary. Divide $[0,B_d]^2$ into grid cells of side $\ell_d$.
+For every nonempty subset of these cells, expand each selected cell
+concentrically to an open square of side $3\ell_d/2$ and take their
+union. Call the resulting finite family $\mathcal G_d$.
+
+\begin{enumerate}
+\item For every $P\in\mathcal G_d$ and $1\le m\le J_d$, obtain
+rational bounds
+\begin{equation}\label{eq:productinterval}
+ l_{P,m}\le p(P,m)\le u_{P,m},\qquad
+ u_{P,m}-l_{P,m}<d/8.
+\end{equation}
+\item If any $u_{P,m}<1$, return its counterexample certificate.
+\item Otherwise, retain the complete table of intervals. It certifies
+$l_{P,m}>1-d/8>1-d/4$ for every tested pair. The geometric reduction
+in Theorem~\ref{thm:finitefamily} then proves \eqref{eq:approxpolya}.
+\end{enumerate}
+The comparison with $1$ is between rational numbers. Even if an exact
+normalized eigenvalue equals $1$, the procedure needs no equality oracle.
+
+\section{Analytic setting and the occupied amplitude}
+
+We use the standard Sobolev chain rule, the compact embedding of
+$H_0^1(D)$ into $L^2(D)$ for bounded $D$, and the min--max principle.
+Compactness follows by zero extension into a containing rectangle and
+Rellich compactness there. The same extension and the rectangle
+Poincar\'e inequality give positivity of the eigenvalues.
+Every calculation below is on the actual Dirichlet form domain; no
+regularity of $\partial D$ is assumed. Real orthonormal eigenfunctions
+may be chosen because the form is real.
+
+Fix eigenfunctions $u_1,\ldots,u_n$ with eigenvalues at most $E>0$.
+Extend them by zero to $\R^2$, and define their occupied amplitude
+\[
+ R=\left(\sum_{j=1}^n u_j^2\right)^{1/2}.
+\]
+The function $R$ measures the whole selected spectral space, rather
+than any individual eigenfunction.
+
+\begin{lemma}[A global subsolution]\label{lem:subsolution}
+One has
+\begin{equation}\label{eq:subsolution}
+ R\in H^1(\R^2),\qquad \int R^2=n,
+ \qquad\int|\nabla R|^2\le En,
+ \qquad-\Delta R\le ER\quad\text{in distributions on }\R^2.
+\end{equation}
+If $\sqrt E\,\ell\le1$, then at almost every $x\in\R^2$,
+\begin{equation}\label{eq:mean}
+ R(x)\le\frac{3e}{2\pi\ell^2}\int_{B(x,\ell)}R.
+\end{equation}
+Also, for every $\beta>0$,
+\begin{equation}\label{eq:lowenergy}
+ \int_{\{R<\beta\}}|\nabla R|^2
+ \le E\beta\sqrt{n|D|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The chain rule gives $|\nabla R|^2\le\sum_j|\nabla u_j|^2$ and
+$R\in H_0^1(D)$ before zero extension. This proves the first three
+claims. To verify the global distributional inequality, fix
+$0\le\varphi\in C_c^\infty(\R^2)$ and put
+$R_s=(R^2+s^2)^{1/2}$. Test the weak equation for $u_j$ with
+$\varphi u_j/R_s$, and sum over $j$. The tests belong to $H_0^1(D)$:
+for fixed $s>0$ the vector map $u\mapsto u_j/(|u|^2+s^2)^{1/2}$
+is Lipschitz and vanishes at zero. The summed left side is
+\[
+ \int\frac R{R_s}\nabla R\cdot\nabla\varphi
+ +\int\frac\varphi{R_s}
+ \left(\sum_j|\nabla u_j|^2
+       -\frac{R^2}{R_s^2}|\nabla R|^2\right).
+\]
+The second integral is nonnegative, and the right side is at most
+$E\int\varphi R^2/R_s$. Let $s\downarrow0$. Dominated convergence,
+together with $\nabla R=0$ almost everywhere on $\{R=0\}$, gives
+$\int\nabla R\cdot\nabla\varphi\le E\int R\varphi$.
+The test function need not vanish on $\partial D$, so this proves the
+claimed inequality for the zero extension on the whole plane.
+
+The distribution $F(x,z)=e^{\sqrt E z}R(x)$ is subharmonic on
+$\R^3$. Its ball mean-value inequality follows first after positive
+mollification, and then at Lebesgue points by passage to the limit.
+Integrating in $z$ over a ball of radius $\ell$ gives
+\[
+ R(x)\le\frac{3e^{\sqrt E\ell}}{2\pi\ell^2}
+                      \int_{B(x,\ell)}R,
+\]
+which implies \eqref{eq:mean}.
+
+Finally test the distributional subsolution with $\min(R,\beta)$.
+This is justified by nonnegative smooth approximation in $H^1$;
+the function has bounded support, and both sides of the weak inequality
+are continuous in that norm. The chain rule gives
+\[
+ \int_{\{R<\beta\}}|\nabla R|^2
+ \le E\int R\min(R,\beta)
+ \le E\beta\int_D R
+ \le E\beta\sqrt{n|D|}.
+\]
+\end{proof}
+
+\section{A cutoff with explicitly paid rank loss}
+
+For $\alpha>0$, let $\chi$ be zero where $R\le\alpha$, linear from
+zero to one where $\alpha<R<2\alpha$, and one where $R\ge2\alpha$.
+On $X=\operatorname{span}\{u_1,\ldots,u_n\}$ consider the positive
+quadratic form
+\[
+ M[v]=\int\left[(1-\chi^2)+E^{-1}|\nabla\chi|^2\right]|v|^2.
+\]
+It defines a positive $n\times n$ matrix in the chosen orthonormal basis.
+
+\begin{lemma}[Finite-space cutoff]\label{lem:cutoff}
+The trace of this matrix satisfies
+\begin{equation}\label{eq:cutofftrace}
+ T:=\Tr M\le4\alpha^2|D|+8\alpha\sqrt{n|D|}.
+\end{equation}
+Suppose an open set $V$ satisfies $\chi u_j\in H_0^1(V)$ for all $j$.
+For $0<t<1$, there is an integer $0\le r\le T/t$ such that, if $r<n$,
+\begin{equation}\label{eq:cutoffspectrum}
+ \lambda_{n-r}(V)\le\frac E{1-t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mass part of the trace is at most $4\alpha^2|D|$.
+On the transition set, $R^2\le4\alpha^2$ and
+$|\nabla\chi|^2=\alpha^{-2}|\nabla R|^2$. Its gradient part is
+therefore at most
+$4E^{-1}\int_{\{R<2\alpha\}}|\nabla R|^2$.
+Apply \eqref{eq:lowenergy} to obtain \eqref{eq:cutofftrace}.
+
+Let $r$ be the number of eigenvalues of $M$ greater than $t$.
+Positivity gives $r\le T/t$. On their orthogonal complement $X_0$,
+of dimension $n-r$, one has $M[v]\le t\norm v_2^2$.
+For a unit vector $v\in X_0$, put
+\[
+ b=\int(1-\chi^2)|v|^2,\qquad
+ g=E^{-1}\int|\nabla\chi|^2|v|^2.
+\]
+Then $b+g\le t$ and $\norm{\chi v}_2^2=1-b>0$.
+The products $\chi v$ and $\chi^2v$ are admissible Sobolev functions:
+the maps from the finite vector $(u_1,\ldots,u_n)$ defining them are
+Lipschitz and vanish at zero. Testing the equation for $v$ with
+$\chi^2v$ gives the exact identity
+\[
+ \int|\nabla(\chi v)|^2
+ =\langle H_Dv,\chi^2v\rangle
+     +\int|\nabla\chi|^2|v|^2
+ \le E(1+g),
+\]
+because $\norm{H_Dv}_2\le E$ and $\norm{\chi^2v}_2\le1$.
+Consequently
+\[
+ \frac{\int|\nabla(\chi v)|^2}{\norm{\chi v}_2^2}
+ \le E\frac{1+g}{1-b}\le\frac E{1-t}.
+\]
+Multiplication by $\chi$ is injective on $X_0$, so min--max proves
+\eqref{eq:cutoffspectrum}. This argument retains the full matrix
+of cross terms and does not assume that the cutoff commutes with $H_D$.
+\end{proof}
+
+\section{Replacing arbitrary geometry by a finite grid}
+
+Partition the plane into cells $C_z=\ell(z+(0,1)^2)$,
+$z\in\mathbb Z^2$. A cell is \emph{active} when
+$\esssup_{C_z}R>\alpha$. Let $S_z$ be its concentric open square
+of side $3\ell/2$, and define
+\[
+ P_{\ell,\alpha}=\bigcup_{C_z\ \mathrm{active}}S_z.
+\]
+Only finitely many cells are active because $D$ is bounded.
+
+\begin{lemma}[Added area and admissibility]\label{lem:grid}
+If $\sqrt E\,\ell\le1$, then
+\begin{equation}\label{eq:overhang}
+ |P_{\ell,\alpha}\setminus D|
+ \le2^{14}\ell^2\alpha^{-2}En.
+\end{equation}
+The amplitude cutoff in Lemma~\ref{lem:cutoff} satisfies
+$\chi u_j\in H_0^1(P_{\ell,\alpha})$ for every $j$.
+If nonempty, $P_{\ell,\alpha}$ has finitely many bounded Lipschitz
+orthogonal polygonal components with positive separation.
+When the grid origin and $\ell$ are rational, all vertices and the
+area are rational.
+\end{lemma}
+\begin{proof}
+For each active cell $C$, choose a Lebesgue point $x\in C$ such that
+$R(x)>\alpha$ and \eqref{eq:mean} holds. Let $Q=4C$, the concentric
+square of side $4\ell$, and let $m_Q$ be the mean of $R$ on $Q$.
+Since $B(x,\ell)\subset Q$, the mean inequality gives
+\[
+ m_Q\ge\frac{\pi\alpha}{24e}.
+\]
+The square Poincar\'e inequality is
+\[
+ \int_Q|R-m_Q|^2\le\frac{16\ell^2}{\pi^2}
+                                  \int_Q|\nabla R|^2.
+\]
+For completeness, its constant follows by expanding a smooth function
+in the cosine basis of a square of side $4\ell$: every nonconstant
+mode has Neumann eigenvalue at least $\pi^2/(16\ell^2)$.
+Density extends the inequality to $H^1(Q)$.
+
+The zero extension of $R$ vanishes almost everywhere off $D$.
+Since $S_C\subset Q$, it follows that
+\[
+ |S_C\setminus D|
+ \le\frac{9216e^2}{\pi^4}\ell^2\alpha^{-2}
+                                 \int_Q|\nabla R|^2.
+\]
+The squares $4C$ have overlap multiplicity at most $16$ almost
+everywhere. Sum the missing areas and use \eqref{eq:subsolution}.
+The coefficient obeys
+$147456e^2/\pi^4<2^{14}$, using $e<3$ and $\pi>3$.
+This proves \eqref{eq:overhang}.
+
+Every $\chi u_j$ is an $H^1(\R^2)$ function and vanishes almost
+everywhere outside the union of the closed active cells. This union
+is compact and has distance at least $\ell/4$ from the complement
+of $P_{\ell,\alpha}$. Mollification with sufficiently small support
+therefore approximates $\chi u_j$ by smooth functions compactly
+supported in $P_{\ell,\alpha}$.
+
+The left and right sides of expanded squares lie respectively in
+$\ell(\mathbb Z-1/4)$ and $\ell(\mathbb Z+1/4)$; the analogous
+statement holds for bottom and top sides. Opposing sides cannot
+coincide. Two such squares whose closures meet overlap in their
+interiors, and no boundary pinch occurs. Each component is thus a
+Lipschitz orthogonal polygon, with angles $90^\circ$ or $270^\circ$.
+Distinct components have positive separation. Rationality of vertices
+and area follows from the finite rectangular arrangement.
+\end{proof}
+
+This geometric construction is used only in an existence proof.
+The finite algorithm never needs to find the occupied eigenfunctions
+of an unknown counterexample: it enumerates \emph{all} subsets of the
+bounded grid, including the subset whose existence the argument proves.
+
+\section{Localization to a bounded box without losing rank}
+
+\begin{lemma}[Overlapping Dirichlet localization]\label{lem:localize}
+For a bounded open $D$, $w>0$, and $L>2w$, there is a bounded open
+set $Z$ formed from separated translates of finitely many pieces of
+$D$, each contained in a square of side $L+2w$, such that
+\begin{equation}\label{eq:ims}
+ |Z|\le(1+2w/L)^2|D|,
+ \qquad\lambda_j(Z)\le\lambda_j(D)+\frac{\pi^2}{8w^2}
+ \quad(j\ge1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a partition of unity by squares in one dimension,
+$\sum_a\theta_a^2=1$, where $\theta_a$ is supported in
+$[aL-w,(a+1)L+w]$. On an overlap $[aL-w,aL+w]$ use
+\[
+ \theta_{a-1}(x)=\cos\frac{\pi(x-aL+w)}{4w},\qquad
+ \theta_a(x)=\sin\frac{\pi(x-aL+w)}{4w}.
+\]
+Between overlaps the single nonzero function is one. Then
+$\sum_a|\theta_a'|^2\le\pi^2/(16w^2)$.
+The two-dimensional products $\phi_{ab}(x,y)=\theta_a(x)\theta_b(y)$
+satisfy
+\[
+ \sum_{a,b}\phi_{ab}^2=1,\qquad
+ \sum_{a,b}|\nabla\phi_{ab}|^2\le\frac{\pi^2}{8w^2}=:s.
+\]
+For $u\in H_0^1(D)$, the map $u\mapsto(\phi_{ab}u)_{a,b}$ is an
+isometry into the $L^2$ direct sum of the square-intersection pieces.
+Each product belongs to the corresponding Dirichlet form domain by
+approximation; the factors vanish on the boundary of their supporting
+open squares. More explicitly, first approximate $u$ by smooth functions
+compactly supported in $D$, and then cut each partition factor off inside
+its square. Its linear vanishing at the square boundary makes the
+resulting $H^1$ error tend to zero. Mollification completes approximation
+inside the intersection. Direct expansion gives the IMS identity
+\[
+ \sum_{a,b}\int|\nabla(\phi_{ab}u)|^2
+ =\int_D|\nabla u|^2+
+   \int_D\sum_{a,b}|\nabla\phi_{ab}|^2|u|^2
+ \le\int_D|\nabla u|^2+s\norm u_2^2.
+\]
+Min--max on each initial spectral space proves the eigenvalue bound
+for the direct sum.
+
+Average independent translations of the grid in its two coordinates.
+The average multiplicity of the supporting squares at each point is
+$(1+2w/L)^2$. Some translate therefore has total intersection area
+at most this factor times $|D|$. Only finitely many squares meet $D$.
+Translate their intersections apart to realize the direct sum as a
+bounded open set $Z$. This proves \eqref{eq:ims}; the copied overlap
+area has been included explicitly.
+\end{proof}
+
+\begin{lemma}[Bounded box and rank for a fixed deficit]\label{lem:box}
+If $0<d<1/2$ and $p(D,k)\le1-d$, there is a bounded open set $U$
+and an integer $j$ satisfying
+\begin{equation}\label{eq:boxdata}
+ \lambda_j(U)=1,\quad |U|\le4\pi(1-d/2)j,\quad
+ j\le J_d,\quad U\subset(0,B_d)^2,
+\end{equation}
+with $B_d,J_d$ as in \eqref{eq:parameters}. The set $U$ may be
+disconnected.
+\end{lemma}
+\begin{proof}
+Dilation by $\sqrt{\lambda_k(D)}$ makes $\lambda_k(D)=1$ without
+changing $p(D,k)$. Apply Lemma~\ref{lem:localize} with
+\[
+ w=\frac{\pi\sqrt3}{2\sqrt d},\qquad
+ L=6\pi\sqrt3\,d^{-3/2},\qquad E_*=1+d/6.
+\]
+Then $2w/L=s=d/6$, where $s=\pi^2/(8w^2)$, and
+$N_Z(E_*)\ge k$. Therefore
+\[
+ \frac{|Z|E_*}{4\pi N_Z(E_*)}
+ \le(1-d)(1+d/6)^3<1-d/2.
+\]
+The last inequality follows by expansion:
+$(1-d/2)-(1-d)(1+d/6)^3
+=5d^2/12+17d^3/216+d^4/216>0$.
+
+Area and count add over the finitely many separated pieces of $Z$.
+At least one piece $U_0$ has $j=N_{U_0}(E_*)\ge1$ and
+$|U_0|E_*\le4\pi(1-d/2)j$.
+It lies in a square of side
+$S=6\pi\sqrt3(1+d/6)d^{-3/2}$.
+The square spectrum gives
+\[
+ j\le N_{(0,S)^2}(E_*)\le\frac{S^2E_*}{4\pi}
+ =27\pi(1+d/6)^3d^{-3}<108d^{-3}.
+\]
+To justify the middle inequality, associate every counted positive
+lattice point $(m,n)$ with $(m-1,m]\times(n-1,n]$; these disjoint
+unit squares lie inside the same first-quadrant disk.
+
+Dilate $U_0$ by $\sqrt{\lambda_j(U_0)}$. Its new selected eigenvalue
+is one, its area is at most $4\pi(1-d/2)j$, and its containing square
+has side at most
+$S\sqrt{E_*}<40d^{-3/2}$.
+Translate it strictly into $(0,B_d)^2$.
+The numerical constants follow from $d<1/2$ and $\pi<22/7$:
+$27\pi(13/12)^3<108$ and
+$6\pi\sqrt3(13/12)^{3/2}<40$.
+\end{proof}
+
+\section{The explicit finite-family reduction}
+
+\begin{theorem}[Detection of every fixed positive deficit]
+\label{thm:finitefamily}
+Use \eqref{eq:parameters}--\eqref{eq:mesh} and the family
+$\mathcal G_d$ defined in Section~1. If any bounded open $D$ and rank
+$k$ satisfy $p(D,k)\le1-d$, then some $P\in\mathcal G_d$ and
+$1\le m\le J_d$ satisfy
+\begin{equation}\label{eq:polygondeficit}
+ p(P,m)<1-d/4.
+\end{equation}
+Moreover $\#\mathcal G_d\le2^{2^{57}d^{-8}}$.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:box} to obtain $U,j$ with \eqref{eq:boxdata}.
+Apply the active-grid construction to the first $j$ eigenfunctions
+on $U$, at energy $E=1$, amplitude $\alpha=q^2/128$ and mesh
+$\ell=\ell_d$. The small-scale condition $\ell\le1$ holds.
+Only cells of the grid in $[0,B_d]^2$ can be active, so its polygon
+$P$ belongs to $\mathcal G_d$ once nonemptiness is established.
+
+For $\alpha\le1$ and $|U|\le4\pi j$, the trace estimate gives
+\[
+ T\le(16\pi+16\sqrt\pi)\alpha j<80\alpha j<q^2j.
+\]
+The elementary bound $16\pi+16\sqrt\pi<80$ follows from
+$\pi<22/7$ and $\sqrt\pi<9/5$.
+Take $t=q$ in Lemma~\ref{lem:cutoff}. At most $r\le qj$ directions
+are discarded, so $m=j-r$ is a positive integer. Admissibility is
+provided by Lemma~\ref{lem:grid}, which also shows that $P$ is
+nonempty. We obtain
+\[
+ \lambda_m(P)\le(1-q)^{-1},\qquad m\ge(1-q)j.
+\]
+The added-area estimate and the chosen mesh give
+\[
+ |P\setminus U|
+ \le2^{14}\ell_d^2\alpha^{-2}j
+ \le4qj<4\pi qj.
+\]
+Since $d/2=6q$, we conclude
+\[
+ \frac{|P|\lambda_m(P)}{4\pi m}
+ \le\frac{1-5q}{(1-q)^2}<1-3q=1-d/4.
+\]
+The last strict inequality is
+$(1-3q)(1-q)^2-(1-5q)=q^2(7-3q)>0$.
+Notice that both the loss of rank and the increase in eigenvalue
+have been charged; domain monotonicity alone would not suffice.
+
+There are $(B_d/\ell_d)^2$ cells. Thus the number of nonempty
+subsets is at most $2^{(B_d/\ell_d)^2}-1$. Since
+$B_d\le41d^{-3/2}$ and $\ell_d>2^{-14}(d/12)^{5/2}$,
+\[
+ (B_d/\ell_d)^2
+ <41^2\,2^{28}\,12^5d^{-8}<2^{57}d^{-8}.
+\]
+This proves the cardinality bound.
+\end{proof}
+
+The deliberately conservative exponent $d^{-8}$ comes from the elementary
+square Poincar\'e estimate. Improving it would reduce the number of
+patterns, but is unnecessary for finiteness or termination. There is
+no compactness argument hiding an unknown mesh: every parameter of
+the family has been specified before its spectra are computed.
+
+\section{Computable two-sided polygonal eigenvalue bounds}
+
+It remains to show that the finite spectral tasks in
+\eqref{eq:productinterval} can actually be completed. Upper Ritz
+bounds alone would not prove a universal lower inequality.
+
+\begin{lemma}[Spectral enclosures]\label{lem:enclosures}
+Let $P$ be any nonempty polygon in $\mathcal G_d$, let $m\ge1$, and
+let $\tau>0$ be rational. A finite procedure returns rational numbers
+$a\le\lambda_m(P)\le b$ with $b-a<\tau$.
+\end{lemma}
+\begin{proof}
+We construct convergent, certified lower and upper bounds separately.
+
+\paragraph{Lower bounds by a finite barrier.}
+Choose a rational rectangle $B$ containing $\overline P$ in its
+interior. For integers $M\ge1$, consider on $H_0^1(B)$ the form
+\[
+ h_M[u]=\int_B|\nabla u|^2+M\int_{B\setminus P}|u|^2,
+ \qquad H_M=-\Delta_B+M\one_{B\setminus P}.
+\]
+Then
+\begin{equation}\label{eq:barrierlimit}
+ \lambda_m(H_M)\uparrow\lambda_m(P)\quad(M\to\infty).
+\end{equation}
+Here is the form argument. Zero-extended functions in $H_0^1(P)$
+give the upper bound $\lambda_m(H_M)\le\lambda_m(P)$, and the
+eigenvalues increase with $M$. Choose the first $m$ normalized
+eigenfunctions along a sequence $M\to\infty$. Their energies in
+$H_0^1(B)$ are bounded by $\lambda_m(P)$, and their mass outside
+$P$ is $O(M^{-1})$. Compactness gives, along a subsequence, weak
+$H^1$ and strong $L^2$ limits that remain orthonormal and vanish
+almost everywhere off $P$. For a Lipschitz polygon such functions
+are exactly the zero extensions of $H_0^1(P)$ functions: the trace
+from the exterior is zero and the Sobolev traces from the two sides
+agree. Weak lower semicontinuity and min--max on their span give
+the reverse limiting inequality. This proves \eqref{eq:barrierlimit},
+including multiplicities and disconnected polygons.
+
+Let $\Pi_N$ project onto the first $N$ explicit Dirichlet sine modes
+of $B$, and set
+\[
+ A_N=\Pi_N H_M\Pi_N,
+ \qquad \Lambda_N=\lambda_{N+1}(B).
+\]
+First obtain a rational $E_0>\lambda_m(P)$. This is elementary:
+place $m$ disjoint rational squares inside one constituent square
+of $P$ and use their first Dirichlet modes as trial functions, with
+$\pi<4$ to obtain a rational upper bound.
+For $N\ge m$ and $\Lambda_N>E_0$, put
+$\delta=M^2/(\Lambda_N-E_0)$.
+Writing $v=p+q$ with $p=\Pi_Nv$, orthogonality of the box energy
+and the bound on the potential cross term give
+\[
+ h_M[v]\ge\langle A_Np,p\rangle+\Lambda_N\norm q_2^2
+                         -2M\norm p_2\norm q_2
+ \ge\langle(A_N-\delta I)p,p\rangle+E_0\norm q_2^2.
+\]
+Thus min--max yields the explicit lower bound
+\begin{equation}\label{eq:boxlower}
+ \min\{E_0,\lambda_m(A_N)-\delta\}
+ \le\lambda_m(H_M)\le\lambda_m(P).
+\end{equation}
+For fixed $M$, the sine spaces are form dense in $H_0^1(B)$, so
+$\lambda_m(A_N)\downarrow\lambda_m(H_M)$, while $\delta\to0$.
+Then \eqref{eq:barrierlimit} shows that these lower bounds approach
+$\lambda_m(P)$ arbitrarily closely as $M,N$ are increased.
+
+\paragraph{Finite arithmetic for the lower bounds.}
+The box eigenvalues are $\pi^2$ times rational numbers and can be
+ordered effectively, including ties. The entries of $A_N$ consist
+of these diagonal eigenvalues and integrals of products of sine
+modes over finitely many rational rectangles. They admit rational
+enclosures of arbitrarily small width by elementary convergent
+series for sine, cosine, and $\pi$.
+
+More explicitly, choose a rational lower bound
+$\Lambda_N^-\le\Lambda_N$ with $\Lambda_N^->E_0$ and a rational
+symmetric matrix $S$ with entrywise error at most $\eta$ from $A_N$.
+Then $\norm{S-A_N}\le N\eta$. If exact rational matrix inertia
+certifies $b_N\le\lambda_m(S)$, the rational number
+\begin{equation}\label{eq:rationallower}
+ \min\left\{E_0,
+ b_N-N\eta-\frac{M^2}{\Lambda_N^--E_0}\right\}
+\end{equation}
+is a certified lower bound for $\lambda_m(P)$.
+Inertia may be computed by exact symmetric elimination or polynomial
+root isolation. Rational endpoints can always be chosen away from
+the finitely many matrix eigenvalues; no eigenvalue simplicity is
+required. Bisection or root isolation makes $b_N$ approach
+$\lambda_m(S)$ to any prescribed rational accuracy.
+
+\paragraph{Upper bounds by conforming trial functions.}
+Triangulate $P$ with rational vertices and use continuous piecewise
+affine functions with zero boundary values. Their stiffness and mass
+matrices $K$ and $G$ are rational, with $G$ positive definite after
+dependent or boundary degrees of freedom are removed.
+The $m$th generalized Ritz eigenvalue of $(K,G)$ is an upper bound
+for $\lambda_m(P)$. Rational upper enclosures are certified by the
+inertia of $K-bG$. Nested shape-regular refinements give dense trial
+spaces in $H_0^1(P)$, so their indexed upper bounds converge to
+$\lambda_m(P)$. Density follows by first approximating by smooth
+compactly supported functions and then interpolating those functions
+on sufficiently fine triangulations.
+
+\paragraph{Termination.}
+Dovetail the barrier height $M$, box cutoff $N$, triangulation
+refinement and arithmetic precision: for example, at stage $s$ run
+every combination with indices at most $s$ to precision $2^{-s}$,
+retaining the greatest certified lower bound and least certified
+upper bound obtained. Skip combinations with $N<m$ or without
+$\Lambda_N^->E_0$, and skip trial triangulations whose Dirichlet
+finite-element space has dimension less than $m$.
+Every stage has finitely many operations.
+The convergence just proved ensures that eventually the two bounds
+have width less than $\tau$. No a priori rate of barrier convergence
+is needed, since their rational difference is a computable stopping
+criterion.
+\end{proof}
+
+\begin{corollary}[Product enclosures]\label{cor:product}
+For every tested $(P,m)$, rational intervals satisfying
+\eqref{eq:productinterval} can be obtained in finitely many operations.
+\end{corollary}
+\begin{proof}
+The area of $P$ is an exactly computable positive rational number.
+Combine Lemma~\ref{lem:enclosures} with positive rational enclosures
+of $\pi$, refining both until the interval for
+$|P|\lambda_m(P)/(4\pi m)$ has width less than $d/8$.
+All quantities involved are finite and the interval width tends to
+zero, so this stopping condition is reached.
+\end{proof}
+
+\section{Termination and correctness of the full check}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The family $\mathcal G_d$ is finite and effectively enumerable,
+and the rank limit $J_d$ is explicit. Corollary~\ref{cor:product}
+completes every entry of the finite table in finite time.
+If any rational upper endpoint is below one, it supplies the
+claimed strict counterexample.
+
+Otherwise $u_{P,m}\ge1$ for every pair. The interval width condition
+implies
+\[
+ p(P,m)\ge l_{P,m}>u_{P,m}-d/8\ge1-d/8>1-d/4.
+\]
+A bounded open $D$ with $p(D,k)\le1-d$ would contradict this table
+by Theorem~\ref{thm:finitefamily}. Hence all $p(D,k)>1-d$, proving
+\eqref{eq:approxpolya}. The pattern and rank bounds were proved in
+Theorem~\ref{thm:finitefamily} and Lemma~\ref{lem:box}.
+\end{proof}
+
+For a completed run, a reproducible certificate should contain:
+\begin{enumerate}
+\item the rational input $d$, the integers $B_d,J_d$, the dyadic
+mesh, and the exact finite grid-subset enumeration convention;
+\item for each tested pair, the rational product interval and its
+supporting finite matrix bounds, including the barrier tail and
+entry-error bounds for every lower endpoint;
+\item either a designated strict counterexample interval, or the
+complete table with a check that every prescribed pair occurs and
+every lower endpoint is greater than $1-d/4$.
+\end{enumerate}
+Finite matrix positivity, completeness of a finite table, and the
+rational inequalities can then be checked independently. The analytic
+reduction in this document remains a mathematical dependency of any
+such certificate; a file checksum or successful program execution
+alone does not verify that dependency.
+
+\section{What this establishes, and the endpoint it leaves open}
+
+For each specified positive tolerance, the logical gap between an
+infinite class of domains and a finite certification problem has been
+removed. The construction treats arbitrary rough or disconnected
+domains directly. It uses neither a universal hole bound nor a
+simply connected case of P\'olya. The spectral cutoff, box size,
+geometric resolution and enclosure precision are all specified.
+
+The theorem does \emph{not} establish the successful outcome for any
+particular new coefficient. Under P\'olya that outcome is guaranteed;
+without P\'olya the procedure may instead discover a counterexample.
+Running it successively for $d=2^{-n}$, $n\ge2$, eventually discovers
+a counterexample if one exists. If P\'olya is true, it produces
+successively stronger universal inequalities, with no stopping rule
+for certifying the exact endpoint from this sequence alone.
+
+The scalar infimum
+\[
+ \mu_{\rm P}=\inf_{D,k}p(D,k)
+\]
+need not be separated from one by a known positive gap if it is below
+one. For example, a further theorem providing a specified $d_*>0$
+such that every failure forces a witness with $p(D,k)\le1-d_*$
+would make one fixed-margin check sufficient for the full conjecture.
+No such gap theorem is assumed or proved here. Nothing in this
+discussion asserts that P\'olya is undecidable.
+
+\paragraph{Handoff.}
+The precise result for a reader continuing this investigation is
+Theorem~\ref{thm:main}, with its conditional coefficient corollary.
+The full proof of the finite reduction and the constructive spectral
+enclosure procedure is above; no other manuscript, data file or local
+code is required to read or compile this document. The analytical
+foundations used are the standard Sobolev chain and trace theorems,
+Rellich compactness, the min--max principle, and elementary
+subharmonic mean value and square Fourier expansions. No polygon
+family has been enumerated and no new spectral coefficient has been
+certified here. The next implementation task is to construct and
+independently verify the rational lower-enclosure and upper-Ritz
+certificate machinery on a small polygon, before attempting any
+large family. The next task toward the exact endpoint is a new
+uniform sharp inequality or a proved gap principle.
+
+% ==== Part 2: finite_epsilon_polya_round_holes.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Finite tests for planar P\'olya\\on discs with round holes}\addcontentsline{toc}{section}{Finite tests for planar P\'olya\\on discs with round holes}
+\begin{abstract}
+Planar Dirichlet P\'olya is equivalent to its restriction to the unit
+disc with finitely many disjoint closed rational discs removed.
+For each rational $0<d<1/2$, we construct a finite family of these
+domains such that a violation of the coefficient $4\pi(1-d)$ on any
+bounded open set forces a strict violation of $4\pi$ in the family.
+There are fewer than $2^{210000d^{-5}}$ domains and fewer than
+$50d^{-3}$ eigenvalue ranks to check. The sharper constants are
+$50000\pi^2/(\sqrt3\,\kappa^2)=209719.5753\ldots$ and
+$125\pi/8=49.08738\ldots$, where $\tan\kappa=2\kappa$,
+$0<\kappa<\pi/2$. The main estimate uses the energy of truncated
+ordinary torsion, a sharp radial Poincar\'e inequality, and a hexagonal
+partition. Rational circle geometry admits certified spectral
+enclosures, so the finite alternative terminates. No spectral table
+is evaluated here.
+\end{abstract}
+
+\section{The round-hole formulation}
+
+For a nonempty bounded open set $D\subset\R^2$, let $H_D$ be the
+Friedrichs Dirichlet Laplacian with form domain $H_0^1(D)$. Write
+its eigenvalues with multiplicity as $\lambda_k(D)$, use
+$\N=\{1,2,\ldots\}$, and put
+\[
+ p(D,k)=\frac{|D|\lambda_k(D)}{4\pi k},\qquad
+ N_D(E)=\#\{k:\lambda_k(D)\le E\}.
+\]
+Zero extension into a containing square gives positivity and compact
+resolvent. No regularity or connectedness of $D$ is assumed.
+P\'olya's conjecture is $p(D,k)\ge1$ for every $D,k$.
+
+Let $\mathcal C$ be the class of domains
+\begin{equation}\label{p2-eq:circleclass}
+ C=B(0,1)\setminus\bigcup_{\nu=1}^h\overline{B(a_\nu,r_\nu)},
+ \qquad a_\nu\in\Q^2,\quad r_\nu\in\Q_{>0},
+\end{equation}
+where $h\ge0$, the closed holes are pairwise disjoint, and each lies
+strictly inside $B(0,1)$. Every such domain is connected and has smooth
+boundary. All its boundary components are circles. The holes need
+not be concentric or have equal radii. The disc and concentric annuli
+are already known cases of P\'olya~\cite{p2-balls,p2-annuli}.
+
+\begin{theorem}[Finite tests on round-hole domains]\label{p2-thm:main}
+For every rational $0<d<1/2$, one can effectively construct a finite
+family $\mathcal C_d\subset\mathcal C$ and an integer $J_d$ with
+\begin{equation}\label{p2-eq:mainbounds}
+ \#\mathcal C_d<2^{A d^{-5}},\qquad
+ J_d<\frac{125\pi}{8}d^{-3}<50d^{-3},\qquad
+ A=\frac{50000\pi^2}{\sqrt3\,\kappa^2}<210000,
+\end{equation}
+where $\kappa\in(0,\pi/2)$ is the unique solution of
+$\tan\kappa=2\kappa$. Set $q=d/(5-2d)$. If
+$p(D,k)\le1-d$ for any bounded open $D$ and any $k$, then
+\begin{equation}\label{p2-eq:detection}
+ p(C,j)<1-\frac{q^2}{2}
+ \quad\text{for some }C\in\mathcal C_d,\quad 1\le j\le J_d.
+\end{equation}
+Consequently, a terminating finite algorithm returns either a
+certificate of
+\begin{equation}\label{p2-eq:universal}
+ |D|\lambda_k(D)>4\pi(1-d)k\qquad\text{for every }D,k,
+\end{equation}
+or a domain $C\in\mathcal C$ and rank $j\le J_d$ with a certified
+strict inequality $|C|\lambda_j(C)<4\pi j$.
+\end{theorem}
+
+The bounds in \eqref{p2-eq:mainbounds} count domains and spectral ranks.
+They do not bound the number of holes by these same quantities, or
+the arithmetic running time. The construction below gives a finite,
+computable bound on the number of holes as well.
+
+The qualitative reduction to round holes is much shorter than the
+quantitative theorem. We give it first.
+
+\begin{lemma}[Packing in measure]\label{p2-lem:packing}
+Every bounded open set $O\subset\R^2$ can be covered, except for
+arbitrarily small area, by finitely many pairwise disjoint closed discs
+with rational centers and radii, all compactly contained in $O$.
+For the finite polygon-and-circle regions used below, the packing
+can be constructed effectively.
+\end{lemma}
+\begin{proof}
+The empty set needs no discs. Otherwise,
+choose finitely many dyadic squares with disjoint interiors and
+closures in $O$, whose total area exceeds $|O|/2$. In each square
+of side $h$ insert the concentric closed disc of radius $h/4$.
+These discs remove more than $\pi|O|/32>3|O|/32$ of the area.
+Repeat in the open remainder. After $n$ stages the remaining area
+is less than $(29/32)^n|O|$, so finitely many stages suffice.
+
+For a region bounded by finitely many algebraic polygonal segments
+and rational circles, square containment is decided by exact
+algebraic comparisons. Inner and outer dyadic rectangle sums give
+rational area enclosures with gap tending to zero, since the boundary
+is a finite union of segments and circles. Enumerate finer dyadic
+grids and refine rational area enclosures until the strict half-area
+inequality is certified. This terminates by inner approximation of
+open sets. All later regions have the same effective description.
+\end{proof}
+
+\begin{proposition}[Exact reduction]\label{p2-prop:exact}
+For each fixed $k\ge1$,
+\[
+ \inf_{D\text{ bounded, open, nonempty}}p(D,k)
+ =\inf_{C\in\mathcal C}p(C,k).
+\]
+In particular, P\'olya for $\mathcal C$ is equivalent to planar
+Dirichlet P\'olya in full generality.
+\end{proposition}
+\begin{proof}
+Fix $D,k$ and $\varepsilon>0$. The form-core property gives a
+$k$-dimensional subspace $X\subset C_c^\infty(D)$ whose maximum
+Rayleigh quotient is at most $\lambda_k(D)+\varepsilon$.
+Let $K\Subset D$ be the union of the supports of a basis of $X$.
+Choose a rational disc $B$ containing $K$ compactly and apply
+Lemma~\ref{p2-lem:packing} to $B\setminus K$. The remaining round-hole
+domain $C$ contains $K$ compactly and satisfies
+\[
+ |C|<|K|+\varepsilon\le |D|+\varepsilon,
+ \qquad \lambda_k(C)\le\lambda_k(D)+\varepsilon.
+\]
+A rational translation and dilation normalize the outer disc to
+$B(0,1)$ and preserve $p$. Let $\varepsilon\downarrow0$. The reverse
+inequality follows from inclusion of classes.
+\end{proof}
+
+The rest of the paper makes this reduction uniform: a single finite
+list will work for every possible violation of a prescribed size.
+All Sobolev functions and inverse operators are extended by zero
+when domains are compared.
+
+\section{Localization into the unit square}
+
+\begin{lemma}\label{p2-lem:localization}
+Let $0<q<1/2$ and $0<d<1$. If $p(D,k)\le1-d$, there are
+an open set $U\subset(0,1)^2$ and $j\ge1$ such that
+\begin{equation}\label{p2-eq:localized}
+ \lambda_j(U)\le E:=\frac{\pi^2}{2q^3},\qquad
+ \frac{|U|E}{4\pi j}\le\frac{1-d}{(1-q)^3},\qquad
+ j\le J(q):=\#\left\{(m,n)\in\N^2:m^2+n^2\le\frac1{2q^3}\right\}.
+\end{equation}
+Moreover $J(q)\le\pi/(8q^3)$.
+\end{lemma}
+\begin{proof}
+Dilate $D$ so that $\lambda_k(D)=1$. Set
+\[
+ t=\frac q{1-q},\qquad w=\frac\pi{\sqrt{8t}},\qquad
+ L=\frac{2w}{t},\qquad S=L+2w.
+\]
+In one dimension use a partition $\sum_a\theta_a^2=1$ supported in
+$[aL-w,(a+1)L+w]$. On the overlap $[aL-w,aL+w]$ put
+\[
+ \theta_{a-1}(x)=\cos\frac{\pi(x-aL+w)}{4w},\qquad
+ \theta_a(x)=\sin\frac{\pi(x-aL+w)}{4w};
+\]
+between overlaps the sole nonzero factor is one. The tensor products
+$\phi_{ab}(x,y)=\theta_a(x)\theta_b(y)$ are supported in the closures
+of open squares $Q_{ab}$ of side $S$ and satisfy
+\[
+ \sum\phi_{ab}^2=1,\qquad
+ \sum|\nabla\phi_{ab}|^2\le\frac{\pi^2}{8w^2}=t.
+\]
+For $u\in H_0^1(D)$, $\phi_{ab}u\in H_0^1(D\cap Q_{ab})$:
+approximate $u$ by compactly supported smooth functions and cut the
+partition factor off near the square sides, where it vanishes linearly.
+The IMS identity and min--max on the first $k$ eigenfunctions give
+\[
+ \sum_{a,b}N_{D\cap Q_{ab}}(1+t)\ge k.
+\]
+Averaging the grid translation over $[0,L]^2$ selects one with
+\[
+ \sum_{a,b}|D\cap Q_{ab}|\le(1+t)^2|D|.
+\]
+Hence some intersection $U_0$, with $j=N_{U_0}(1+t)\ge1$, obeys
+\[
+ \frac{|U_0|(1+t)}{4\pi j}\le(1-d)(1+t)^3.
+\]
+Translate its containing square to $(0,S)^2$ and divide lengths by
+$S$. The resulting $U$ satisfies the first two assertions because
+$S^2(1+t)=\pi^2/(2q^3)$. Domain monotonicity and the unit-square
+spectrum give $j\le J(q)$. Assigning to each counted positive lattice
+point $(m,n)$ the rectangle $(m-1,m]\times(n-1,n]$ inside the same
+quadrant disc gives $J(q)\le\pi/(8q^3)$.
+\end{proof}
+
+\section{Torsion controls the replacement}
+
+\subsection{A spectral cutoff with no rank loss}
+
+For a bounded open $U$, its ordinary torsion function is
+$w=H_U^{-1}\one$. It is nonnegative, smooth in $U$, and bounded by
+the torsion of a containing disc. The weak equation yields
+\begin{equation}\label{p2-eq:capenergy}
+ z=w\wedge\beta\quad\Longrightarrow\quad
+ \int_{\R^2}|\nabla z|^2=\int_U z\le\beta|U|
+ \qquad(\beta>0).
+\end{equation}
+The use of this truncated energy is the source of the exponent
+$d^{-5}$ in the number of cells.
+
+\begin{lemma}[Torsion cutoff]\label{p2-lem:cutoff}
+Suppose $\lambda_j(U)\le E$, $0<r<1$, and $C$ is bounded and open.
+If a compact set $K\Subset C$ satisfies $w\le r/E$ almost everywhere
+outside $K$, then
+\[
+ \lambda_j(C)\le\frac E{1-r}.
+\]
+\end{lemma}
+\begin{proof}
+Set $a=r/E$, $V=U\cap C$, and $w_V=H_V^{-1}\one$, with the zero
+operator understood if $V$ is empty. Weak comparison gives
+$0\le w_V\le w$. The function
+$\psi=(w-w_V-a)_+\in H_0^1(U)$ vanishes almost everywhere outside
+$K$. Choose a smooth cutoff supported in $C$ and equal to one near
+$K$; multiplying $H_0^1(U)$ approximants by it shows
+$\psi\in H_0^1(V)$. Subtracting the torsion equations and testing
+with $\psi$ gives $\int|\nabla\psi|^2=0$. Thus
+$0\le w-w_V\le a$.
+
+The operator $T=H_U^{-1}-H_V^{-1}$ on $L^2(U)$ is selfadjoint and
+positivity preserving, and $0\le T\one\le a$. For bounded real $f$,
+positivity applied to $(f-t)^2$ for every rational $t$ gives
+$|Tf|^2\le(T\one)T(f^2)$ almost everywhere. Hence
+\[
+ \norm{Tf}_2^2\le a\langle T\one,f^2\rangle
+ \le a^2\norm f_2^2,
+ \qquad\text{so}\qquad \norm T_{2\to2}\le a.
+\]
+Compact-operator min--max gives the $j$th inverse eigenvalue on $V$
+the lower bound $1/E-a=(1-r)/E>0$. In particular $V$ is nonempty,
+and $\lambda_j(C)\le\lambda_j(V)\le E/(1-r)$.
+\end{proof}
+
+\subsection{A sharp local inequality}
+
+The zero extension of torsion satisfies $-\Delta w\le1$ on $\R^2$.
+Indeed, for $0\le\varphi\in C_c^\infty(\R^2)$ the admissible test
+$\varphi w/(w+\varepsilon)$ in its weak equation gives
+\[
+ \int\frac{w}{w+\varepsilon}\nabla w\cdot\nabla\varphi
+ \le\int_U\varphi\frac{w}{w+\varepsilon}\le\int\varphi.
+\]
+Let $\varepsilon\downarrow0$, using $\nabla w=0$ almost everywhere
+on $\{w=0\}$. The subharmonic circle-mean inequality therefore gives,
+for $x\in U$ and almost every radius $r>0$,
+\begin{equation}\label{p2-eq:circlemean}
+ \frac{1}{2\pi r}\int_{\partial B(x,r)}w\ge w(x)-\frac{r^2}{4}.
+\end{equation}
+It follows first by positive mollification and then by passage to
+the limit in circular traces.
+
+\begin{lemma}[Radial Poincar\'e inequality]\label{p2-lem:radial}
+Let $\kappa\in(0,\pi/2)$ solve $\tan\kappa=2\kappa$.
+If a real-valued $f\in H^1(B(0,R))$ vanishes near the origin and its trace has a
+zero on almost every concentric circle, then
+\begin{equation}\label{p2-eq:radial}
+ \int_{B(0,R)}f^2\le\frac{R^2}{\kappa^2}
+                         \int_{B(0,R)}|\nabla f|^2.
+\end{equation}
+The constant is sharp for this class.
+\end{lemma}
+\begin{proof}
+Put $F(r)=\norm{f(r,\cdot)}_{L^2(0,2\pi)}$. Cutting a circle at a
+zero and applying the interval Dirichlet inequality gives
+$\int|f_\theta|^2\ge\tfrac14\int|f|^2$. Radial norm contraction
+then gives
+\[
+ \int_{B(0,R)}|\nabla f|^2
+ \ge\int_0^R\left(r|F'|^2+\frac{F^2}{4r}\right)\,dr.
+\]
+The positive function $\phi(r)=r^{-1/2}\sin(\kappa r/R)$ satisfies
+$\phi'(R)=0$ and
+$-(r\phi')'+\phi/(4r)=(\kappa^2/R^2)r\phi$.
+Integration by parts gives the exact identity
+\[
+ \int_0^R\left(r|F'|^2+\frac{F^2}{4r}
+                    -\frac{\kappa^2}{R^2}rF^2\right)\,dr
+ =\int_0^R r\phi^2\left|(F/\phi)'\right|^2\,dr\ge0.
+\]
+There is no boundary term: $F$ vanishes near zero and $\phi'(R)=0$.
+This proves \eqref{p2-eq:radial}. The function
+$\phi(r)\sin(\theta/2)$, cut off in a shrinking neighborhood of the
+origin, approaches equality in $H^1$.
+\end{proof}
+
+If $w(x)>a$ and $\beta=a-R^2/4>0$, put $z=w\wedge\beta$ and
+$f=\beta-z$. By \eqref{p2-eq:circlemean}, $z$ reaches $\beta$ on almost
+every circle centered at $x$ of radius at most $R$. Also $f$ vanishes
+near $x$. Since $w=0$ almost everywhere off $U$, the lemma gives
+\begin{equation}\label{p2-eq:localexcess}
+ \beta^2|A\setminus U|
+ \le\frac{R^2}{\kappa^2}\int_{B(x,R)}|\nabla z|^2
+ \quad\text{whenever }A\subset\overline{B(x,R)},
+\end{equation}
+where the circle boundary has no effect on area.
+
+\subsection{Hexagonal cells and overlap twelve}
+
+Use regular hexagons of side and circumradius $s$, with vertices
+\[
+ (0,\pm s),\quad(\pm\sqrt3s/2,\pm s/2),
+\]
+and center lattice
+\[
+ c_{mn}=\bigl(\sqrt3s(m+n/2),\,3sn/2\bigr),\qquad (m,n)\in\mathbb Z^2.
+\]
+Their area is $3\sqrt3s^2/2$ and their diameter is $2s$.
+Intersect them with $Q=[0,1]^2$ and retain the closed cells
+$Q_1,\ldots,Q_M$ with nonempty interior. These partition $Q$ up
+to their edges.
+
+\begin{lemma}\label{p2-lem:overlap}
+For arbitrary choices $x_i\in Q_i$, the open balls $B(x_i,2s)$
+overlap at most twelve times.
+\end{lemma}
+\begin{proof}
+Color a parent hexagon by $m-n$ modulo three. Each color's centers
+form a triangular lattice of spacing $3s$. If $y\in B(x_i,2s)$,
+its parent center belongs to $B(y,3s)$.
+
+An open disc whose radius equals the spacing of a triangular lattice
+contains at most four lattice points. To see this, scale the spacing
+to one and take a nearest lattice point to the disc center $y$ as
+the origin. Then $|y|\le1/\sqrt3$. Beyond the six nearest neighbors,
+every lattice point has norm at least $\sqrt3$, hence distance at
+least $2/\sqrt3>1$ from $y$. The six neighbors form three opposite
+pairs $\pm v$, with $|v|=1$. Both members of a pair cannot lie in
+$B(y,1)$, since
+\[
+ |y-v|^2+|y+v|^2=2+2|y|^2\ge2.
+\]
+There are therefore at most four points per color, and twelve in all.
+\end{proof}
+
+\begin{lemma}[Cell replacement]\label{p2-lem:cells}
+Let $U\subset(0,1)^2$ and let $a>s^2$. Select $Q_i$ when
+$\esssup_{Q_i}w>a$, and let $K$ be the union of the selected closed
+cells. Then $w\le a$ almost everywhere outside $K$, and
+\begin{equation}\label{p2-eq:cellarea}
+ |K\setminus U|\le
+ \frac{48s^2}{\kappa^2(a-s^2)}|U|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In each selected cell choose $x_i\in U\cap\operatorname{int}Q_i$
+with $w(x_i)>a$.
+Apply \eqref{p2-eq:localexcess} with $R=2s$, $A=Q_i$, and
+$\beta=a-s^2$. Sum, use overlap twelve, and then
+\eqref{p2-eq:capenergy}:
+\[
+ \beta^2|K\setminus U|
+ \le\frac{48s^2}{\kappa^2}\int|\nabla(w\wedge\beta)|^2
+ \le\frac{48s^2\beta}{\kappa^2}|U|.
+\]
+The assertion outside $K$ follows from the selection rule.
+\end{proof}
+
+\section{One finite family of discs with holes}
+
+Fix the following parameters throughout this section:
+\begin{equation}\label{p2-eq:parameters}
+ q=\frac d{5-2d}\in(0,1/8),\qquad
+ E=\frac{\pi^2}{2q^3},\qquad
+ \gamma=\frac{48}{\kappa^2},\qquad
+ X=\sqrt{\frac{E(\gamma+q)}{q^2}}.
+\end{equation}
+Choose an integer $n$ with $X<n<X+2$ and set $s=1/n$.
+This is effective without an equality test for a computable real:
+first find a rational $u$ with $X<u<X+1$, and take
+$n=\lfloor u\rfloor+1$. The strict bounds on $u$ are certified by
+refining rational enclosures of $X$. The root $\kappa$ is computable
+by searching for arbitrarily short rational intervals with certified
+opposite signs, using trigonometric series. The algebraic vertices of the clipped hexagons make their
+finite enumeration exact.
+
+Taking $a=q/E$ in Lemma~\ref{p2-lem:cells}, the choice $n>X$ gives
+\begin{equation}\label{p2-eq:relativearea}
+ |K\setminus U|<q|U|.
+\end{equation}
+Indeed, $s^2<q^2/[E(\gamma+q)]$ is exactly the strict inequality
+needed in \eqref{p2-eq:cellarea}.
+
+\subsection{A master packing and its masks}
+
+Let $B=B((1/2,1/2),1)$, so $Q\Subset B$. Independently pack each
+$\operatorname{int}Q_i$ and the open region $B\setminus Q$ with
+rational closed discs using Lemma~\ref{p2-lem:packing}. Choose the
+packings so that the total uncovered area in $B$ is less than $q^5$.
+For example, assign tolerance $q^5/(M+1)$ to each of the $M+1$
+regions. Use the global rational dyadic grid in each region; translating
+a rational packing by an irrational lattice vector would not preserve
+rational centers.
+
+For each subset $I\subset\{1,\ldots,M\}$, form $C_I$ from $B$ by
+removing all discs packed outside $Q$ and all discs packed in cells
+whose indices are not in $I$. The closed holes are pairwise disjoint
+and lie strictly inside $B$. For
+$K_I=\bigcup_{i\in I}Q_i$, we have
+\begin{equation}\label{p2-eq:mask}
+ K_I\Subset C_I,\qquad |C_I\setminus K_I|<q^5.
+\end{equation}
+Each $C_I$ is a nonempty connected domain with circular boundary.
+Translate by $(-1/2,-1/2)$ to place it in $\mathcal C$, and let
+$\mathcal C_d$ be the resulting family. It has at most $2^M$ members.
+The construction depends only on $d$, not on any hypothetical $D$.
+
+\subsection{Detection and the strict margin}
+
+If $p(D,k)\le1-d$, apply Lemma~\ref{p2-lem:localization} with the
+parameters \eqref{p2-eq:parameters}. Select the torsion cells for this
+$U$ and take the corresponding mask $C$. Equations
+\eqref{p2-eq:relativearea}--\eqref{p2-eq:mask} and Lemma~\ref{p2-lem:cutoff}
+give, before the harmless final translation,
+\[
+ |C|<(1+q)|U|+q^5,
+ \qquad \lambda_j(C)\le\frac E{1-q}.
+\]
+It follows that
+\begin{equation}\label{p2-eq:rawdeficit}
+ p(C,j)<
+ \frac{(1-d)(1+q)}{(1-q)^4}
+ +\frac{\pi q^2}{8(1-q)}
+ =\frac{(1-3q)(1+q)}{(1+2q)(1-q)^4}
+ +\frac{\pi q^2}{8(1-q)}.
+\end{equation}
+The packing term used only $j\ge1$ and $Eq^5=\pi^2q^2/2$.
+For $D_q=(1+2q)(1-q)^4$, subtracting the right side from one gives
+\[
+ \frac{q^2}{D_q}
+ \left[1+8q-7q^2+2q^3
+       -\frac\pi8(1+2q)(1-q)^3\right].
+\]
+Here $0<D_q<1$, $(1+2q)(1-q)^3<1$, and
+$8q-7q^2+2q^3>0$. The gap is therefore greater than
+$(1-\pi/8)q^2>q^2/2$. This proves \eqref{p2-eq:detection}.
+
+\subsection{Counting the domains and ranks}
+
+The parent hexagons of the clipped cells have disjoint interiors
+and lie in $[-2s,1+2s]^2$. Consequently
+\begin{equation}\label{p2-eq:exactM}
+ M\le\frac{2(n+4)^2}{3\sqrt3}.
+\end{equation}
+This and the exact square count $J_d=J(q)$ in
+\eqref{p2-eq:localized} are sharper than the uniform bounds.
+
+To absorb cell boundaries and integer rounding without increasing
+the leading constant, put
+\[
+ Y=\pi\sqrt{\frac\gamma2}\,q^{-5/2}(1+q)^{5/2}.
+\]
+Since $\gamma>1$, Bernoulli's inequality and
+$\sqrt{1+t}\le1+t/2$ give
+\[
+ \begin{split}
+ Y-X
+ &\ge\pi\sqrt{\frac\gamma2}\,q^{-3/2}
+       \left(\frac52-\frac1{2\gamma}\right)\\
+ &>\pi\sqrt{2\gamma}\,q^{-3/2}>6.
+ \end{split}
+\]
+Thus $n+4<X+6<Y$, and \eqref{p2-eq:exactM} yields
+\[
+ M<\frac{16\pi^2}{\sqrt3\,\kappa^2}
+                  q^{-5}(1+q)^5
+ <\frac{50000\pi^2}{\sqrt3\,\kappa^2}d^{-5},
+\]
+because $d=5q/(1+2q)$. Also
+\begin{equation}\label{p2-eq:exactJ}
+ J_d\le\frac\pi{8q^3}
+ =\frac{\pi(5-2d)^3}{8d^3}
+ <\frac{125\pi}{8}d^{-3}.
+\end{equation}
+These prove \eqref{p2-eq:mainbounds}. For an elementary check of the
+rounding $A<210000$, use
+$\kappa>233/200$, $\pi<3927/1250$, and $\sqrt3>433/250$;
+they give $A<209929$. The bound on $\kappa$ follows by alternating
+Taylor bounds showing $2x\cos x-\sin x>0$ at $x=233/200$.
+
+The torsion function is used only to prove existence of a suitable
+mask. The algorithm enumerates every mask and never needs access
+to a hypothetical counterexample or its torsion.
+
+\section{Certified spectra and the terminating algorithm}
+
+\begin{lemma}\label{p2-lem:enclosures}
+For $C\in\mathcal C$, $m\ge1$, and rational $\tau>0$, a finite
+procedure returns rational $a\le\lambda_m(C)\le b$ with
+$b-a<\tau$.
+\end{lemma}
+\begin{proof}
+After an integer translation, enclose $\overline C$ strictly in an
+integer square $B_0=(0,L)^2$. For integers $s\ge1$ consider
+\[
+ h_s[u]=\int_{B_0}|\nabla u|^2
+          +s\int_{B_0\setminus C}|u|^2,\qquad u\in H_0^1(B_0),
+ \quad H_s=-\Delta_{B_0}+s\one_{B_0\setminus C}.
+\]
+Then
+\begin{equation}\label{p2-eq:barrierlimit}
+ \lambda_m(H_s)\uparrow\lambda_m(C).
+\end{equation}
+Min--max gives monotonicity and the upper bound. The first $m$
+orthonormal eigenfunctions have bounded $H_0^1(B_0)$ norms and mass
+off $C$ tending to zero. A subsequence converges weakly in $H^1$
+and strongly in $L^2$ to orthonormal functions vanishing off $C$.
+Since $C$ has smooth boundary, these are zero extensions of
+$H_0^1(C)$ functions. Lower semicontinuity on every linear combination
+and min--max give the reverse limiting inequality, also at multiple
+eigenvalues.
+
+\paragraph{Finite lower bounds.}
+Let $\Pi_s$ project onto the box sine modes whose two indices are
+at most $Ls^2$, and let $A_s=\Pi_sH_s\Pi_s$ on its range.
+Every complementary mode has energy greater than $2s^3$.
+Writing $u=p+v$, $p=\Pi_su$, and applying
+$2s\norm p_2\norm v_2\le s^{-1}\norm p_2^2+s^3\norm v_2^2$,
+we obtain
+\[
+ h_s[u]\ge\langle(A_s-s^{-1}I)p,p\rangle+s^3\norm v_2^2.
+\]
+When $\dim\operatorname{ran}\Pi_s\ge m$, min--max gives
+\[
+ \min\{\lambda_m(A_s)-s^{-1},s^3\}
+ \le\lambda_m(H_s)\le\lambda_m(C).
+\]
+The entries of $A_s$ admit arbitrarily accurate rational enclosures.
+For their circle-indicator integrals, subdivide the box into rational
+rectangles, classify rectangles inside or outside the circles by
+squared-distance comparisons, and bound the remaining rectangles
+using a uniform bound on the sine products. Their total area tends
+to zero, since the boundary is a finite union of circles. On the
+classified rectangles use elementary trigonometric integration and
+certified series for sine, cosine, and $\pi$.
+
+An entrywise error $\eta$ in an $N\times N$ symmetric matrix gives
+operator error at most $N\eta$. Rational matrix inertia or polynomial
+root isolation therefore gives a rational $a_s$ with
+$\lambda_m(A_s)-s^{-1}\le a_s\le\lambda_m(A_s)$.
+Then
+\[
+ l_s=\min\{a_s-s^{-1},s^3\}\le\lambda_m(C),
+\]
+and $l_s\to\lambda_m(C)$, because Ritz min--max gives
+\[
+ l_s\ge\min\{\lambda_m(H_s)-2s^{-1},s^3\}
+\]
+and \eqref{p2-eq:barrierlimit} applies.
+
+\paragraph{Finite upper bounds.}
+Uniformly refine a rational triangulation of $B_0$. Retain the
+continuous piecewise affine nodal hats whose closed supports lie
+strictly inside $C$. This condition is decidable from the rational
+circle data. These give conforming nested trial spaces dense in
+$H_0^1(C)$: first approximate by $C_c^\infty(C)$, then interpolate
+on sufficiently fine meshes. Their mass and stiffness matrices are
+rational. Rational upper enclosures of the $m$th Ritz eigenvalues,
+with arithmetic error tending to zero, give $u_s\downarrow
+\lambda_m(C)$ after taking running minima. No triangulation of a
+circular boundary is required.
+
+Skip stages where either trial space has dimension below $m$ and
+stop when $u_s-l_s<\tau$. Every stage is finite and convergence
+ensures termination. No equality test for a limiting eigenvalue is
+used.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{p2-thm:main}]
+Construct the master packing and enumerate all masks. For every
+$C\in\mathcal C_d$ and $1\le m\le J_d$, compute a rational enclosure
+$[l_{C,m},u_{C,m}]$ of $p(C,m)$ of width less than $q^2/4$.
+This follows from Lemma~\ref{p2-lem:enclosures}; in fact the area factor
+is especially simple:
+\begin{equation}\label{p2-eq:rationalproduct}
+ |C|=\pi\left(1-\sum_\nu r_\nu^2\right),\qquad
+ p(C,m)=\frac{1-\sum_\nu r_\nu^2}{4m}\lambda_m(C).
+\end{equation}
+Thus the multiplier of the eigenvalue is rational.
+
+If any $u_{C,m}<1$, return that strict counterexample certificate.
+Otherwise every lower endpoint satisfies
+\[
+ l_{C,m}>u_{C,m}-q^2/4\ge1-q^2/4>1-q^2/2.
+\]
+The complete table therefore rules out \eqref{p2-eq:detection}, and
+hence rules out $p(D,k)\le1-d$ for every $D,k$. This proves
+\eqref{p2-eq:universal}. The rational geometry, mask enumeration, finite
+matrix enclosures, and supporting integration-error bounds form an
+independently checkable finite certificate.
+\end{proof}
+
+For any rational $\varepsilon>0$, choose
+$0<d<\min\{\varepsilon/4,1/2\}$. The theorem then either certifies
+$\lambda_k(D)>(4-\varepsilon)\pi k/|D|$ universally or returns
+a counterexample to P\'olya. Running it for $d=2^{-n}$, $n\ge2$,
+eventually finds a counterexample if one exists. If P\'olya is true,
+every run certifies its weaker bound. This supplies no finite stopping
+criterion for the exact endpoint, and no such spectral computation
+has been carried out here.
+
+\section{What has been optimized}
+
+The leading coefficient $A$ uses the optimal small-$d$ allocation
+for the localization and cell estimates proved here. No claim of
+optimality among all possible finite reductions is made.
+
+\paragraph{Localization.}
+Allow an overlap fraction $h=2w/L$ and an IMS error
+$t=\pi^2/(8w^2)$. The amplification of $p$ is
+$K=(1+h)^2(1+t)$, and the energy after rescaling the support square
+to unit side is
+\[
+ E=\frac{\pi^2}{2}\frac{K}{h^2t}.
+\]
+At fixed $K$, maximizing $h^2t$ gives $h=t=K^{1/3}-1$, precisely
+the choice in Lemma~\ref{p2-lem:localization}. The sine/cosine transition
+also minimizes its largest angular speed over a fixed overlap width.
+
+\paragraph{Torsion and geometry.}
+The cap identity \eqref{p2-eq:capenergy} replaces an estimate involving
+the full torsion energy and saves one power of $d^{-1}$ in the cell
+count. The constant $\kappa^{-2}$ in the local radial inequality is
+sharp. A shifted inverse $(H_U+t)^{-1}$, $t>0$, gives no larger
+admissible cutoff for the same target spectral bound: the difference
+$1/(E+t)-1/(E'+t)$ decreases with $t$ when $E'>E$.
+Hexagons combine area $3\sqrt3s^2/2$ with the overlap bound twelve.
+
+\paragraph{Allocation of the small error.}
+Allow distinct parameters: localization $q$, torsion cutoff $r/E$,
+and relative area excess $b$. The same argument uses
+\[
+ s^2<\frac{rb}{E(\gamma+b)},\qquad
+ p(C,j)<\frac{(1-d)(1+b)}{(1-q)^3(1-r)}
+          +\frac{E\eta}{4\pi(1-r)},
+\]
+where the master-packing residue $\eta>0$ can be arbitrarily small.
+To first order, feasibility requires
+$3q+r+b\le d$. The leading cell count is
+\[
+ \frac{\pi^2\gamma}{3\sqrt3}\,\frac1{q^3rb}.
+\]
+The product $q^3rb$ is maximized under that budget by
+$q=r=b=d/5$, by weighted AM--GM. This yields exactly
+$A=50000\pi^2/(\sqrt3\,\kappa^2)$.
+Our rational choice $q=d/(5-2d)$ has this asymptotic allocation and
+also leaves the explicit margin $q^2/2$.
+
+For an individual $d$, unequal parameters and finer integer rounding
+can shorten the actual list further. Equations \eqref{p2-eq:exactM}
+and \eqref{p2-eq:exactJ}, or direct enumeration of the clipped cells,
+should be used instead of the rounded uniform constants when making
+such a list. These lower-order refinements do not reduce the leading
+constant just derived.
+
+\begin{thebibliography}{9}
+\bibitem{p2-balls}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169.
+\href{https://doi.org/10.1007/s00222-023-01198-1}{doi:10.1007/s00222-023-01198-1}.
+
+\bibitem{p2-annuli}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. Lond. Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\end{thebibliography}
+
+% ==== Part 3: finite_epsilon_polya_resolvent.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Finite certificates for approximate planar P\'olya}\addcontentsline{toc}{section}{Finite certificates for approximate planar P\'olya}
+\begin{abstract}
+For every rational $0<d<1/2$, a terminating finite procedure either
+certifies the universal planar Dirichlet bound with coefficient
+$4\pi(1-d)$ or produces a rational polygonal counterexample to
+P\'olya's conjecture. The proof localizes a hypothetical violation
+and replaces its domain by a bounded grid pattern. The scalar solution
+of $(-\Delta+1)w=1$ controls this replacement through a maximum
+principle and a resolvent estimate, with no loss of spectral rank.
+The procedure tests at most $2^{2^{36}d^{-6}}$ patterns and ranks
+at most $\lceil108d^{-3}\rceil$. No regularity or connectedness of
+the original domain is assumed. No finite check is executed here.
+\end{abstract}
+
+\section{The finite alternative}
+
+For a nonempty bounded open set $D\subset\R^2$, let $H_D$ be the
+positive Friedrichs Dirichlet Laplacian, with form domain $H_0^1(D)$.
+Write its eigenvalues, with multiplicity, as
+$0<\lambda_1(D)\le\lambda_2(D)\le\cdots$, and set
+\[
+ p(D,k)=\frac{|D|\lambda_k(D)}{4\pi k},\qquad
+ N_D(E)=\#\{k:\lambda_k(D)\le E\}.
+\]
+Zero extension into a containing rectangle gives positivity and compact
+resolvent, even for rough $D$. P\'olya's conjecture is $p(D,k)\ge1$
+for every $D,k$.
+
+\begin{theorem}[Terminating finite alternative]\label{p3-thm:main}
+For every rational $0<d<1/2$, an explicit terminating algorithm returns
+either
+\begin{enumerate}
+\item a certificate that
+\begin{equation}\label{p3-eq:approxpolya}
+ |D|\lambda_k(D)>4\pi(1-d)k
+ \quad\text{for every nonempty bounded open }D\subset\R^2
+ \text{ and every }k\ge1;
+\end{equation}
+\item a bounded rational orthogonal polygonal open set $P$, possibly
+disconnected, and an integer $m\ge1$, with a certified upper bound
+proving $|P|\lambda_m(P)<4\pi m$.
+\end{enumerate}
+It tests at most $2^{2^{36}d^{-6}}$ patterns and only ranks
+$m\le\lceil108d^{-3}\rceil$. These bound the number of tests,
+not their arithmetic running time.
+\end{theorem}
+
+\begin{corollary}\label{p3-cor:epsilon}
+For every prescribed rational $\varepsilon>0$, a terminating procedure
+either certifies
+\[
+ \lambda_k(D)>(4-\varepsilon)\frac{\pi k}{|D|}
+ \quad\text{for every }D,k,
+\]
+or returns a counterexample to P\'olya. If P\'olya is true, the first
+outcome necessarily occurs.
+\end{corollary}
+\begin{proof}
+Choose a rational $0<d<\min\{\varepsilon/4,1/2\}$ and apply the theorem.
+\end{proof}
+
+The proof has three steps: localization, uniform polygonal approximation,
+and certified finite spectral computation. All Sobolev functions below
+are extended by zero when domains are compared.
+
+\section{Localization}
+
+Set
+\begin{equation}\label{p3-eq:boxparameters}
+ B_d=\lceil40d^{-3/2}\rceil,\qquad
+ J_d=\lceil108d^{-3}\rceil.
+\end{equation}
+
+\begin{lemma}\label{p3-lem:box}
+If $p(D,k)\le1-d$, there are a bounded open set $U\subset(0,B_d)^2$
+and an integer $1\le j\le J_d$ such that
+\begin{equation}\label{p3-eq:boxdata}
+ \lambda_j(U)\le1,\qquad |U|\le4\pi(1-d/2)j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Dilate so that $\lambda_k(D)=1$. Put
+\[
+ w=\frac{\pi\sqrt3}{2\sqrt d},\qquad
+ L=6\pi\sqrt3\,d^{-3/2},\qquad E_*=1+d/6.
+\]
+In one dimension choose $\sum_a\theta_a^2=1$, with $\theta_a$
+supported in $[aL-w,(a+1)L+w]$. On each overlap use
+\[
+ \theta_{a-1}(x)=\cos\frac{\pi(x-aL+w)}{4w},\qquad
+ \theta_a(x)=\sin\frac{\pi(x-aL+w)}{4w};
+\]
+between overlaps the sole nonzero factor is one. The tensor products
+$\phi_{ab}(x,y)=\theta_a(x)\theta_b(y)$, supported in the closures of
+open squares $Q_{ab}$ of side $L+2w$, satisfy
+\[
+ \sum_{a,b}\phi_{ab}^2=1,\qquad
+ \sum_{a,b}|\nabla\phi_{ab}|^2\le\frac{\pi^2}{8w^2}=d/6.
+\]
+For $u\in H_0^1(D)$, each $\phi_{ab}u$ belongs to
+$H_0^1(D\cap Q_{ab})$: approximate $u$ by compactly supported smooth
+functions, then cut the partition factor off near the square boundary,
+using its linear vanishing there. The IMS identity and min--max on
+the first $k$ eigenfunctions therefore give
+\[
+ \sum_{a,b}N_{D\cap Q_{ab}}(E_*)\ge k.
+\]
+Only finitely many intersections are nonempty. Averaging the grid
+translation over $[0,L]^2$ chooses one for which
+\[
+ \sum_{a,b}|D\cap Q_{ab}|\le(1+2w/L)^2|D|
+ =(1+d/6)^2|D|.
+\]
+Consequently some intersection $U_0$, with $j=N_{U_0}(E_*)\ge1$,
+satisfies
+\[
+ \frac{|U_0|E_*}{4\pi j}
+ \le(1-d)(1+d/6)^3<1-d/2.
+\]
+The last gap is $5d^2/12+17d^3/216+d^4/216>0$.
+
+The piece lies in a square of side
+$S=6\pi\sqrt3(1+d/6)d^{-3/2}$. The square spectrum gives
+\[
+ j\le N_{(0,S)^2}(E_*)\le\frac{S^2E_*}{4\pi}
+ =27\pi(1+d/6)^3d^{-3}<108d^{-3}.
+\]
+For the middle inequality, assign each counted positive lattice point
+$(a,b)$ the unit square $(a-1,a]\times(b-1,b]$, contained in the
+same quadrant disk. Now dilate $U_0$ by $\sqrt{E_*}$. This gives
+\eqref{p3-eq:boxdata}, and the containing square has side
+$S\sqrt{E_*}<40d^{-3/2}$, so it translates strictly into $(0,B_d)^2$.
+The two numerical bounds follow from $d<1/2$ and $\pi<22/7$.
+\end{proof}
+
+\section{Uniform polygonal approximation}
+
+The following lemma replaces a low-energy domain without changing the
+selected eigenvalue index.
+
+\begin{lemma}\label{p3-lem:grid}
+Let $U$ be bounded and open, with $\lambda_j(U)\le1$. Suppose
+$0<\alpha<1/2$ and $\ell^2\le4\alpha$. On any square grid of side
+$\ell$, one can select finitely many cells so that the union $P$ of
+their concentric open squares of side $3\ell/2$ is nonempty and
+\begin{equation}\label{p3-eq:gridbounds}
+ |P\setminus U|\le2^{10}\ell^2\alpha^{-2}|U|,\qquad
+ \lambda_j(P)\le\frac{1+2\alpha}{1-2\alpha}.
+\end{equation}
+Only cells meeting $U$ are selected. The components of $P$ are
+Lipschitz orthogonal polygons with positive separation; rational grids
+give rational vertices and area.
+\end{lemma}
+\begin{proof}
+Let $w=(H_U+1)^{-1}\one$. The weak maximum principle and the equation
+tested with $w$ give
+\begin{equation}\label{p3-eq:torsion}
+ 0\le w\le1,\qquad
+ \int|\nabla w|^2=\int_Uw(1-w)\le |U|/4.
+\end{equation}
+Its zero extension satisfies $-\Delta w\le1$ on $\R^2$.
+Indeed, for $0\le\varphi\in C_c^\infty(\R^2)$, the admissible test
+$\varphi w/(w+s)$ yields
+\[
+ \int\frac{w}{w+s}\nabla w\cdot\nabla\varphi
+ \le\int_U(1-w)\varphi\frac{w}{w+s}\le\int\varphi.
+\]
+Let $s\downarrow0$, using $\nabla w=0$ almost everywhere on $\{w=0\}$.
+The subharmonic mean inequality applied to
+$w(y)+|y-x|^2/4$ now gives, at almost every $x$,
+\begin{equation}\label{p3-eq:mean}
+ w(x)\le\frac1{\pi\ell^2}\int_{B(x,\ell)}w+\frac{\ell^2}{8}.
+\end{equation}
+This follows for distributional subsolutions by positive mollification.
+
+Select a cell $C$ when $\esssup_Cw>\alpha$, and denote its expanded
+square by $S_C$. There are finitely many selected cells. For each one,
+choose a Lebesgue point $x\in C$ with $w(x)>\alpha$ and
+\eqref{p3-eq:mean}. Since $B(x,\ell)\subset4C$ and $\ell^2\le4\alpha$,
+the mean $m_C$ of $w$ on $4C$ satisfies $m_C\ge\pi\alpha/32$.
+The square Poincar\'e inequality gives
+\[
+ |S_C\setminus U|\,m_C^2
+ \le\int_{4C}|w-m_C|^2
+ \le\frac{16\ell^2}{\pi^2}\int_{4C}|\nabla w|^2.
+\]
+Its constant is the reciprocal of the first positive Neumann eigenvalue
+of the square, as seen by cosine expansion. The squares $4C$ have
+overlap at most $16$ almost everywhere. Thus \eqref{p3-eq:torsion} gives
+\[
+ |P\setminus U|
+ \le\frac{2^{18}}{\pi^4}\ell^2\alpha^{-2}\int|\nabla w|^2
+ \le\frac{2^{16}}{\pi^4}\ell^2\alpha^{-2}|U|
+ <2^{10}\ell^2\alpha^{-2}|U|.
+\]
+
+For the spectral estimate, put $V=U\cap P$ and
+$w_V=(H_V+1)^{-1}\one$, with the zero operator understood if $V$ is
+empty. Domain comparison gives $0\le w_V\le w$. The function
+$\psi=(w-w_V-\alpha)_+$ lies in $H_0^1(U)$ and vanishes outside
+the union of the closed selected cells. This union is compactly
+contained in $P$, at distance at least $\ell/4$ from $P^c$.
+Multiplying approximants in $C_c^\infty(U)$ by a smooth cutoff
+supported in $P$ therefore proves $\psi\in H_0^1(V)$.
+Subtracting the equations and testing with $\psi$ gives
+\[
+ 0=\int|\nabla\psi|^2+\int\psi^2+\alpha\int\psi,
+ \qquad\text{hence}\qquad 0\le w-w_V\le\alpha.
+\]
+
+On $L^2(U)$ consider the zero-extended resolvent difference
+\[
+ T=(H_U+1)^{-1}-(H_V+1)^{-1}.
+\]
+It is selfadjoint and positivity preserving by the weak comparison
+principle, and $0\le T\one\le\alpha$. For bounded real $f$, positivity
+applied to $(f-t)^2$ for all rational $t$ yields
+$|Tf|^2\le(T\one)T(f^2)$. Integrating and using selfadjointness,
+\[
+ \norm{Tf}_2^2\le\alpha\langle T\one,f^2\rangle
+ \le\alpha^2\norm f_2^2.
+\]
+Thus $\norm T_{2\to2}\le\alpha$. Compact-operator min--max gives
+for the $j$th resolvent eigenvalue on $V$ the lower bound
+\[
+ \frac1{1+\lambda_j(U)}-\alpha\ge\frac12-\alpha>0.
+\]
+In particular $V$ is nonempty, and
+\[
+ \lambda_j(P)\le\lambda_j(V)
+ \le\frac{1+2\alpha}{1-2\alpha}.
+\]
+
+Finally, opposite sides of the expanded squares lie on disjoint
+families of grid lines: in either coordinate they are
+$\ell(\mathbb Z-1/4)$ and $\ell(\mathbb Z+1/4)$, up to translation.
+Any two squares whose closures meet overlap in their interiors.
+Thus no boundary pinch occurs, and every component is a Lipschitz
+orthogonal polygon. Distinct components have positive separation.
+Rationality follows from the finite rectangular arrangement.
+\end{proof}
+
+Fix
+\begin{equation}\label{p3-eq:parameters}
+ q=d/12,\qquad \alpha=q/2,
+ \qquad 2^{-7}q^{3/2}<\ell_d\le2^{-6}q^{3/2},
+\end{equation}
+where $\ell_d$ is dyadic. These choices are effective by rational
+comparisons after squaring. Divide $[0,B_d]^2$ into cells of side
+$\ell_d$. Let $\mathcal G_d$ consist of all nonempty unions obtained
+by expanding a subset of these cells concentrically to side $3\ell_d/2$.
+
+\begin{theorem}[Finite detection]\label{p3-thm:finitefamily}
+If $p(D,k)\le1-d$, then some $P\in\mathcal G_d$ and
+$1\le j\le J_d$ satisfy
+\begin{equation}\label{p3-eq:polygondeficit}
+ p(P,j)<1-d/4.
+\end{equation}
+Moreover $\#\mathcal G_d\le2^{2^{36}d^{-6}}$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{p3-lem:box}, then Lemma~\ref{p3-lem:grid}. The parameters
+satisfy $\ell_d^2\le4\alpha$ and
+$2^{10}\ell_d^2\alpha^{-2}\le q$, so the resulting $P\in\mathcal G_d$
+satisfies
+\[
+ |P|\le(1+q)|U|,\qquad
+ \lambda_j(P)\le\frac{1+q}{1-q}.
+\]
+Consequently
+\[
+ p(P,j)\le(1-6q)\frac{(1+q)^2}{1-q}<1-3q=1-d/4,
+\]
+since $(1-3q)(1-q)-(1-6q)(1+q)^2=14q^2+6q^3>0$.
+Finally the number of grid cells satisfies
+\[
+ (B_d/\ell_d)^2
+ <41^2\,2^{14}\,12^3d^{-6}<2^{36}d^{-6},
+\]
+and every pattern is a subset of these cells.
+\end{proof}
+
+The scalar function is used only to prove that a suitable pattern
+exists. The algorithm enumerates all patterns; it does not need to
+recover a hypothetical counterexample or solve its equation.
+
+\section{Certified spectral computation}
+
+\begin{lemma}\label{p3-lem:enclosures}
+For $P\in\mathcal G_d$, $m\ge1$, and rational $\tau>0$, a finite
+procedure returns rational $a\le\lambda_m(P)\le b$ with $b-a<\tau$.
+\end{lemma}
+\begin{proof}
+After an integer translation, choose an integer square $B=(0,L)^2$
+containing $\overline P$ in its interior. For $s=1,2,\ldots$, consider on $H_0^1(B)$
+\[
+ h_s[u]=\int_B|\nabla u|^2+s\int_{B\setminus P}|u|^2,
+ \qquad H_s=-\Delta_B+s\one_{B\setminus P}.
+\]
+Then
+\begin{equation}\label{p3-eq:barrierlimit}
+ \lambda_m(H_s)\uparrow\lambda_m(P).
+\end{equation}
+Indeed, min--max gives monotonicity and the upper bound. The first
+$m$ orthonormal eigenfunctions have uniformly bounded $H_0^1(B)$
+norms and mass outside $P$ tending to zero. Along a subsequence they
+converge weakly in $H^1$ and strongly in $L^2$ to orthonormal functions
+vanishing off $P$. Since $P$ is Lipschitz, the trace theorem identifies
+these with zero extensions of $H_0^1(P)$ functions. Lower semicontinuity
+on every linear combination and min--max give the reverse limiting
+inequality. This also covers multiplicities and disconnected $P$.
+
+\paragraph{Lower bounds.}
+Let $\Pi_s$ project onto the sine modes of $B$ whose two indices
+are at most $Ls^2$, and let $A_s=\Pi_sH_s\Pi_s$ on its range.
+Every complementary mode has energy greater than $2s^3$.
+Writing $u=p+q$ with $p=\Pi_su$, and using
+$2s\norm p_2\norm q_2\le s^{-1}\norm p_2^2+s^3\norm q_2^2$, gives
+\[
+ h_s[u]\ge\langle A_sp,p\rangle+2s^3\norm q_2^2
+                  -2s\norm p_2\norm q_2
+ \ge\langle(A_s-s^{-1}I)p,p\rangle+s^3\norm q_2^2.
+\]
+For $\dim\operatorname{ran}\Pi_s\ge m$, min--max therefore gives
+\[
+ \min\{\lambda_m(A_s)-s^{-1},s^3\}
+ \le\lambda_m(H_s)\le\lambda_m(P).
+\]
+The matrix entries are sine integrals over rational rectangles and
+have arbitrarily accurate rational enclosures. An entrywise error
+$\eta$ in an $N\times N$ symmetric matrix gives operator error
+at most $N\eta$. Rational matrix inertia or polynomial root isolation
+thus produces $a_s$ with
+$\lambda_m(A_s)-s^{-1}\le a_s\le\lambda_m(A_s)$.
+The rational lower bound
+\[
+ l_s=\min\{a_s-s^{-1},s^3\}\le\lambda_m(P)
+\]
+converges to $\lambda_m(P)$: Ritz min--max gives
+$\lambda_m(A_s)\ge\lambda_m(H_s)$, so
+$l_s\ge\min\{\lambda_m(H_s)-2s^{-1},s^3\}$, and
+\eqref{p3-eq:barrierlimit} applies.
+
+\paragraph{Upper bounds and termination.}
+Triangulate $P$ with rational vertices and use continuous piecewise
+affine functions vanishing on the boundary. Uniform refinements give
+nested trial spaces dense in $H_0^1(P)$: first approximate by smooth
+compactly supported functions, then interpolate. Their stiffness and
+mass matrices are rational, and exact matrix inertia gives rational
+upper enclosures of their $m$th Ritz eigenvalues. At refinement $s$,
+choose the arithmetic error at most $s^{-1}$; the resulting bounds
+$u_s$ converge to $\lambda_m(P)$ from above. Skip stages where either
+finite space has dimension below $m$, and stop when $u_s-l_s<\tau$.
+Every stage is finite and convergence ensures termination.
+The elementary series for sine, cosine and $\pi$ provide all required
+entry enclosures; no equality test for a limiting eigenvalue is used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p3-thm:main}]
+Enumerate $\mathcal G_d$ and, for every $1\le m\le J_d$, compute a
+rational enclosure $[l_{P,m},u_{P,m}]$ of $p(P,m)$ of width less
+than $d/8$. Lemma~\ref{p3-lem:enclosures}, the rational area of $P$,
+and rational enclosures of $\pi$ make each computation terminate.
+If any $u_{P,m}<1$, return that counterexample certificate.
+Otherwise every lower endpoint satisfies
+\[
+ l_{P,m}>u_{P,m}-d/8\ge1-d/8>1-d/4.
+\]
+The complete table then excludes $p(D,k)\le1-d$ by
+Theorem~\ref{p3-thm:finitefamily}, proving \eqref{p3-eq:approxpolya}.
+The table, its supporting finite matrix and entry-error bounds, and
+the grid enumeration constitute a finite independently checkable
+certificate. The pattern and rank bounds were proved above.
+\end{proof}
+
+The theorem supplies a finite alternative, not a proof that the
+universal-bound branch succeeds for a new coefficient. A returned
+counterexample need only violate the exact coefficient $4\pi$.
+Running the procedure for $d=2^{-n}$, $n\ge2$, eventually finds a
+counterexample if one exists. If P\'olya is true, every run certifies
+the corresponding weaker inequality; the sequence alone provides
+no finite stopping criterion for the exact endpoint.
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\hypertarget{finite-certificates-for-approximate-planar-puxf3lya}{%
+\section{Finite certificates for approximate planar Pólya}\label{finite-certificates-for-approximate-planar-puxf3lya}}
+
+\hypertarget{new-round-hole-finite-family--integrated-later-on-19-october-2026}{%
+\subsection{New round-hole finite family --- integrated later on 19 October 2026}\label{new-round-hole-finite-family--integrated-later-on-19-october-2026}}
+
+The new 10-page round-hole proof, standalone TeX and \protect\hyperlink{f-round-holes-md}{complete six-section accounting} are distinct successors to both polygonal arguments below. Ordinary torsion and truncated energy, a sharp radial Poincaré inequality, clipped hexagons with overlap twelve, and rational master-packing masks give fewer than \texttt{2\^{}(210000\ d\ensuremath{^{\mathrm{-5}}})} rational round-hole domains and fewer than \texttt{50d\ensuremath{^{\mathrm{-3}}}} ranks to test. The explicit detection margin is \texttt{q²/2}, \texttt{q=d/(5−2d)}. These are counts of domains and ranks, not runtime or the same numerical bound on holes; leading-constant optimization is limited to the source's stated estimates and first-order budget.
+
+The source is unchanged, with descriptive filename \texttt{finite\_epsilon\_polya\_round\_holes.tex}. The two existing sources/PDFs and their original arithmetic/build records are preserved. None of the three proofs or the broader multiscale continuation is replaced by a summary. The earlier integration/preparation records below retain their chronological scopes.
+
+The new source received complete reading and bounded consistency checks, not a full independent analytic audit. A \href{2026-10-19-finite-epsilon-check/computations/check_round_hole_constants.py}{separate exact checker} and \href{2026-10-19-finite-epsilon-check/computations/round-hole-constants.json}{receipt} check the displayed constant rounding and detection polynomial. The \href{2026-10-19-finite-epsilon-check/computations/finite_epsilon_polya_round_holes_build.json}{new build receipt} records three scratch passes and ten pages, with no unresolved references, missing glyphs or box warnings. No finite spectral table was run and no new universal coefficient or counterexample certified. The \href{../circular-holes/2026-10-19-two-hole-deficit-handoff.tex}{two-hole deficit handoff} is a separate untested sufficient comparison and does not follow from this finite-family reduction. Integration identity/link/cleanup checks are recorded in \texttt{research/finite-tests/2026-10-19-finite-epsilon-check/computations/round-hole-integration.json}.
+
+\hypertarget{integration-of-the-shorter-resolvent-proof--19-october-2026}{%
+\subsection{Integration of the shorter resolvent proof --- 19 October 2026}\label{integration-of-the-shorter-resolvent-proof--19-october-2026}}
+
+The additional intake manuscript is now finite\_epsilon\_polya\_resolvent.tex, with a six-page PDF. Its source is byte-identical to \texttt{finite\_epsilon\_polya.tex}. The existing expanded source, 11-page PDF, original build receipt and arithmetic records remain unchanged. The two complete proofs are not duplicates and neither is replaced by a summary.
+
+\begin{longtable}{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+Source and role\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Grid replacement\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Explicit family bound\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Selected rank\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+New short resolvent proof\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Scalar \texttt{w=(H\_U+1)\ensuremath{^{\mathrm{-1}}}1}, maximum principle and an \texttt{L²} resolvent-distance bound; preserves the localized rank.\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+At most \texttt{2\^{}(2\^{}36\ d\ensuremath{^{\mathrm{-6}}})} patterns.\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+At most \texttt{ceil(108d\ensuremath{^{\mathrm{-3}}})}, with no loss in the grid step.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Expanded self-contained proof\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Occupied-amplitude cutoff and a full finite cross-term matrix; pays rank loss, added area and energy increase.\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+At most \texttt{2\^{}(2\^{}57\ d\ensuremath{^{\mathrm{-8}}})} patterns.\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+At most the same rank cap, with explicit grid rank loss.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Both state a terminating \textbf{finite alternative}, not a new unconditional numerical Pólya coefficient: for rational \texttt{0\textless{}d\textless{}1/2}, a completed run either certifies \texttt{\textbar{}D\textbar{}λ\_k\textgreater{}4π(1−d)k} for every nonempty bounded open planar set and rank, or returns a rational polygonal counterexample to full Pólya. A successful universal-bound output is guaranteed if Pólya is true; success at a new tolerance has not been tested. Neither proof assumes regularity, connectedness, a bound on holes, a circular reduction or a simply connected theorem. Counts and ranks include multiplicities and endpoints.
+
+\hypertarget{complete-comparison-and-retained-content}{%
+\subsubsection{Complete comparison and retained content}\label{complete-comparison-and-retained-content}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Short source section\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Distinct argument and relationship to the expanded proof\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+1. Finite alternative\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Complete two-outcome statement, explicit cardinality/rank bounds, \texttt{4−ε} corollary and no claim that the successful branch has run. The expanded source spells out the finite table and this conditional guarantee in more detail.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+2. Localization\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Full IMS construction with copied overlap area, square lattice count, bounded box and finite rank, including rough/disconnected domains. The short proof normalizes with \texttt{sqrt(E\_*)} to obtain \texttt{λ\_j≤1}; the expanded proof uses the actual localized eigenvalue to normalize to equality. Both are sufficient.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+3. Uniform polygonal approximation\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+New screened-torsion maximum principle, global distributional/mean bound, active-cell area estimate, compact support inside expanded squares, and \texttt{0≤w\_U−w\_(U∩P)≤α}. Positivity preservation and selfadjointness give an \texttt{L²} resolvent difference at most \texttt{α}, transferring the same indexed eigenvalue. With \texttt{α=q/2}, \texttt{q=d/12} and mesh of order \texttt{q\^{}(3/2)}, this gives the stated \texttt{d\ensuremath{^{\mathrm{-6}}}} family. This is absent from the expanded occupied-amplitude proof; its \texttt{d\ensuremath{^{\mathrm{-8}}}} estimate is a different, more conservative construction. Polygon regularity, nonemptiness and exact deficit margins are retained in full.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+4. Spectral enclosures and termination\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Full increasing exterior-barrier limit, a diagonal sequence of box sine compressions, explicit tail correction, rational entry/inertia bounds, upper conforming Ritz bounds, insufficient-dimension skips and a rational stopping test. The expanded proof instead develops independently dovetailed barrier height, cutoff, triangulation and precision, including an explicit rational high-mode bound. Both proofs retain these details rather than treating Ritz upper bounds as lower certificates.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The \href{../circular-holes/2026-10-19-circular-proof-roadmaps.tex\#f-multiscale-continuations-md}{multiscale continuation} remains the broader owner of cross-rank selection, regularity, arbitrary-cluster replacement and computability. Its supplied \texttt{d\ensuremath{^{\mathrm{-6}}}} family uses sharper sublevel-energy geometry. The short proof reaches that exponent by a different scalar full-rank resolvent comparison; the expanded proof gives a simpler conservative amplitude-based alternative. These separate mechanisms and constants must not be combined as if one checker certified all of them.
+
+\hypertarget{checks-completed-during-this-integration}{%
+\subsubsection{Checks completed during this integration}\label{checks-completed-during-this-integration}}
+
+Both complete sources, their full diff, the existing report/checker/output and relevant multiscale ownership record were read. Bounded checks covered the torsion maximum principle and zero extension, intersection-domain admissibility, positive resolvent comparison and same-rank min--max, dyadic grid cardinality, inclusive/multiple ranks, barrier limits, finite-section tail signs and the positive-margin stopping argument. No concrete unsupported implication was found in that bounded review. This is not an independent full proof audit of every analytic input, a formal theorem certificate or a completed finite spectral check.
+
+The original constant checker was replayed and matched its saved JSON exactly. A separate \href{2026-10-19-finite-epsilon-check/computations/check_resolvent_constants.py}{resolvent constant checker} and \href{2026-10-19-finite-epsilon-check/computations/resolvent-constant-checks.json}{receipt} check the short proof's area coefficient, pattern count and final margin polynomial by exact rational arithmetic. These are finite arithmetic checks; they do not verify the resolvent argument or enclose any PDE eigenvalue. Neither checker writes its saved output during a normal invocation.
+
+The new source passed three scratch-directory pdfLaTeX runs with shell escape disabled. The \href{2026-10-19-finite-epsilon-check/computations/resolvent-build.json}{new build receipt} records six pages and no undefined references/citations, duplicate labels, missing glyphs or overfull/underfull boxes. No detailed rendered-page inspection was performed. Original source/PDF/checker/receipt identities were checked without rebuilding or overwriting them. Source labels, local links and final preservation checks are recorded in \href{2026-10-19-finite-epsilon-check/computations/integration.json}{integration.json}. The persistent intake folder and README remain; no mathematical source or unique content was discarded.
+
+\hypertarget{integration-handoff}{%
+\subsubsection{Integration handoff}\label{integration-handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: incorporate the additional finite-epsilon proof and its distinct scalar-resolvent construction beside the expanded standalone proof and supporting package.
+\item
+  Status: supplied analytic finite alternatives with complete reading and bounded consistency checks; no finite polygon family was enumerated, no new universal coefficient certified and exact Pólya remains open.
+\item
+  Hypotheses, conventions, and domain or data regime: nonempty bounded open planar sets, Friedrichs Dirichlet eigenvalues including multiplicity, inclusive counts, rational \texttt{0\textless{}d\textless{}1/2}; enumerated polygons have rational vertices and separated Lipschitz components.
+\item
+  Inputs read and canonical dependencies: both complete sources, exact full diff, original report/build/checker/output, and the multiscale continuation ownership record. Both TeX sources are standalone and contain their complete nonstandard arguments.
+\item
+  Established result or first unresolved implication: both proofs give an explicit finite alternative; no successful universal-bound table has been produced. The source's successful-branch guarantee under Pólya is not an unconditional new coefficient.
+\item
+  Attempts ruled out, with the precise obstruction: upper Ritz bounds alone cannot certify a lower inequality; exact equality need not be decidable; positive margins and convergent two-sided bounds supply termination. Repeating successful approximations gives no finite stopping criterion at coefficient four.
+\item
+  Files created or changed: this receiving section, relocated resolvent source, its PDF and build/arithmetic/integration records, central routing guides and handoff. Original expanded source/PDF/checker/build records are preserved unchanged.
+\item
+  Numerical evidence and unavailable material: only exact finite arithmetic and document compilation were performed; no spectra, polygon enumeration or unavailable companion is needed by the written proofs.
+\item
+  Checks actually completed and their limits: complete comparison, bounded mathematical review, exact arithmetic, source identity and three-pass build; structural checks are distinct from formal or full analytic certification and a finite Pólya run.
+\item
+  Next decisive calculation or lemma: implement and independently certify lower-barrier and upper-Ritz enclosures on one small rational polygon before attempting a family; exact coefficient four still needs a sharp uniform argument or a proved positive witness-gap principle.
+\end{itemize}
+
+\hypertarget{original-expanded-document-preparation-record}{%
+\subsection{Original expanded-document preparation record}\label{original-expanded-document-preparation-record}}
+
+Prepared 19 October 2026.
+
+The requested handoff document is finite\_epsilon\_polya.tex, with an 11-page PDF. The TeX source is standalone: it imports no local source, figure, bibliography, data or code. This report and the computation receipt are not dependencies of the document.
+
+For every rational relative deficit \texttt{0\ \textless{}\ d\ \textless{}\ 1/2}, the document proves a terminating finite alternative:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  certify \texttt{\textbar{}D\textbar{}\ λ\_k(D)\ \textgreater{}\ 4π(1-d)k} for every nonempty bounded open planar domain and every positive rank; or
+\item
+  produce a strict counterexample to full Pólya on a rational orthogonal polygonal domain.
+\end{enumerate}
+
+For a requested positive \texttt{ε}, choose rational \texttt{0\ \textless{}\ d\ \textless{}\ min(ε/4,\ 1/2)}. The first outcome proves a coefficient stronger than \texttt{4-ε}. If Pólya is true, this outcome is guaranteed. No finite family was enumerated here, no new universal coefficient was certified, and no unconditional guarantee of a successful check is asserted.
+
+\hypertarget{proof-and-scope}{%
+\subsection{Proof and scope}\label{proof-and-scope}}
+
+The proof works directly on arbitrary bounded open sets, without a circular-domain reduction or an assumed simply connected theorem. An explicit IMS partition bounds the size of a potential witness and its relevant rank. A cutoff based on the amplitude of its occupied spectral space pays for both rank loss and energy increase. An active grid then gives a rational polygonal witness. The conservative square Poincaré estimate yields at most \texttt{2\^{}(2\^{}57\ d\^{}-8)} patterns and ranks at most \texttt{ceil(108\ d\^{}-3)}.
+
+The document also proves effective two-sided eigenvalue approximation on the finite polygon family. Lower bounds use a finite exterior potential, box sine-mode compression, an explicit tail correction, and exact rational matrix certificates. Upper bounds use conforming rational trial spaces. Dovetailing terminates because both bounds converge; no convergence rate or equality oracle is assumed.
+
+This presentation deliberately uses the elementary grid argument. Its larger family replaces the sharper geometric bound in the continuation manuscript with a shorter proof whose dependencies are all included.
+
+\hypertarget{verification-performed}{%
+\subsection{Verification performed}\label{verification-performed}}
+
+\begin{itemize}
+\tightlist
+\item
+  Read and checked the complete argument used, including arbitrary-boundary form-domain admissibility, the occupied-amplitude subsolution, cutoff cross terms, IMS overlap area, square counting, polygon regularity, barrier convergence, spectral-tail correction and termination.
+\item
+  Two independent model reviews read the entire new source. Neither identified an unresolved implication. Their clarification requests were incorporated: intersection-domain approximation, skipping trial spaces with insufficient dimension, and removal of an unused asymptotic assertion. These reviews are ordinary mathematical review, not formal certification.
+\item
+  Checked the displayed constant comparisons and polynomial identities in exact rational arithmetic. The retained \href{2026-10-19-finite-epsilon-check/computations/check_constants.py}{checker} and \href{2026-10-19-finite-epsilon-check/computations/constant-checks.json}{output} cover only these arithmetic claims.
+\item
+  Compiled the isolated source with pdfLaTeX, shell escape disabled, for three passes. The PDF has 11 pages, no undefined references, no overfull or underfull boxes, and no project-file dependency. The only warning concerns disabled shell escape for the unused \texttt{epstopdf} facility. Fingerprints and build details are in \href{2026-10-19-finite-epsilon-check/build-receipt.json}{build-receipt.json}.
+\item
+  Checked source label uniqueness and reference resolution. No detailed rendered-page inspection, Lean verification, spectral-family enumeration or eigenvalue certification was performed.
+\end{itemize}
+
+The constant checker can be reproduced with Python 3 and its standard library. The TeX source can be compiled independently with pdfLaTeX and standard LaTeX packages; three passes settle the contents and cross-references. Compilation verifies document production, not the theorem.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} A self-contained written proof of the terminating finite alternative above, and its consequence for any prescribed coefficient \texttt{4-ε} conditional on a passing check.
+\item
+  \textbf{Status:} Proved in the written analytic argument and reviewed as described; the success of any particular new finite check is untested. Full Pólya remains unresolved by this work.
+\item
+  \textbf{Hypotheses, conventions, and domain or data regime:} Nonempty bounded open subsets of the plane; positive Friedrichs Dirichlet Laplacian; eigenvalues ordered with multiplicity; counts include the energy endpoint. Neither connectedness nor boundary regularity is imposed on the initial domain. Rational input deficit; finite polygons have rational vertices and Lipschitz boundary components.
+\item
+  \textbf{Inputs read and canonical dependencies:} the amplitude, localization, finite-grid and computability arguments in \texttt{../../circular-holes/2026-10-19-circular-proof-roadmaps/multiscale/multiscale\_continuation.tex}. The new TeX document contains every nonstandard lemma used and has no dependency on those project files. Its standard foundations are Sobolev chain/trace facts, Rellich compactness, min--max, subharmonic mean values and elementary Fourier expansions.
+\item
+  \textbf{Established result or first unresolved implication:} The finite reduction and terminating spectral-enclosure construction are supplied in full. The remaining task for an unconditional coefficient is an actual passing finite certificate; the construction itself does not ensure that outcome without Pólya.
+\item
+  \textbf{Attempts ruled out, with the precise obstruction:} Upper Ritz bounds alone cannot certify a universal lower inequality. Exact endpoint comparisons cannot be assumed decidable; the proof instead uses explicit separated margins. An infinite sequence of successful approximate checks has no finite stopping rule for exact Pólya. No claim of undecidability is made.
+\item
+  \textbf{Files created or changed:} Only this new investigation directory: the standalone \texttt{.tex}, its PDF, this report, \texttt{build-receipt.json}, and \texttt{research/finite-tests/2026-10-19-finite-epsilon-check/computations/check\_constants.py} with its JSON output. Existing research and canonical status files were not changed.
+\item
+  \textbf{Numerical evidence and unavailable material:} No numerical spectra or continuum spectral certificates were generated. All new computation is exact rational verification of constants, plus document compilation. No unavailable input is required by the proof.
+\item
+  \textbf{Checks actually completed and their limits:} As listed above. Model agreement, arithmetic checks, hashes and a successful build are not formal theorem certificates or a completed Pólya check.
+\item
+  \textbf{Next decisive calculation or lemma:} Implement and independently certify both spectral-enclosure directions on a small rational polygon. For the exact endpoint, a further sharp uniform argument or a proved positive witness-gap theorem is still needed.
+\end{itemize}
+
+\protect\hypertarget{f-round-holes-md}{}{}
+
+\emph{Originally \texttt{ROUND\_HOLES.md} in the run folder.}
+
+\hypertarget{round-hole-finite-epsilon-reduction-integration-review}{%
+\subsection{Round-hole finite-epsilon reduction: integration review}\label{round-hole-finite-epsilon-reduction-integration-review}}
+
+Prepared 19 October 2026. This records a complete reading and bounded mathematical comparison of the supplied 692-line manuscript, not a complete proof audit or an executed finite spectral check.
+
+
+\hypertarget{exact-claim-and-hypotheses}{%
+\subsubsection{Exact claim and hypotheses}\label{exact-claim-and-hypotheses}}
+
+For every nonempty bounded open planar set \(D\), use the Friedrichs Dirichlet Laplacian on \(H_0^1(D)\), eigenvalues with multiplicity, inclusive counting \(N_D(E)=\#\{k:\lambda_k(D)\le E\}\), and
+
+\[
+p(D,k)=\frac{|D|\lambda_k(D)}{4\pi k}.
+\]
+
+The input need not be connected or regular. The output class consists of the unit disc with finitely many pairwise disjoint closed discs removed, each strictly inside the outer disc, with rational centers and positive rational radii. These output domains are connected and have smooth circular boundary; the hole count is not fixed.
+
+The manuscript claims, first, equality of the fixed-rank infima over all input domains and this round-hole class. Second, for rational \(0<d<1/2\), put
+
+\[
+q=\frac d{5-2d}\in(0,1/8),\qquad
+\tan\kappa=2\kappa,\quad 0<\kappa<\pi/2,\qquad
+A=\frac{50000\pi^2}{\sqrt3\,\kappa^2}.
+\]
+
+It constructs a finite family \(\mathcal C_d\) and an integer \(J_d\) satisfying
+
+\[
+\#\mathcal C_d<2^{A d^{-5}}<2^{210000d^{-5}},\qquad
+J_d<\frac{125\pi}{8}d^{-3}<50d^{-3}.
+\]
+
+If \(p(D,k)\le1-d\) for any input domain and rank, then some family member and \(1\le j\le J_d\) satisfy \(p(C,j)<1-q^2/2\). Consequently a terminating finite spectral procedure returns either the universal strict bound \(p(D,k)>1-d\), or a certified strict counterexample \(p(C,j)<1\) to Pólya. The cardinality bounds count domains and ranks, not arithmetic operations or the number of holes. The packing construction supplies a finite computable hole count without claiming the same numerical bound for it.
+
+\hypertarget{complete-section-accounting}{%
+\subsubsection{Complete section accounting}\label{complete-section-accounting}}
+
+\hypertarget{1-the-round-hole-formulation}{%
+\paragraph{1. The round-hole formulation}\label{1-the-round-hole-formulation}}
+
+This section defines the target and output class, states the quantitative alternative, and proves a qualitative exact reduction at every fixed rank. Its packing-in-measure lemma repeatedly inserts rational closed discs into finitely many interior dyadic squares, reducing the remaining area by a fixed fraction. For the algebraic polygon-and-circle regions subsequently used, exact containment comparisons and convergent area enclosures make the packing effective.
+
+The fixed-rank reduction keeps a compactly supported smooth trial space for the original domain. Packing the complement of its compact support inside a rational outer disc preserves that trial space and makes the remaining area arbitrarily close to the support area. Rational translation and dilation normalize the outer disc. The qualitative argument does not require the compact support's complement to have an effective geometric description. This is distinct material absent from the two retained polygon reductions.
+
+\hypertarget{2-localization-into-the-unit-square}{%
+\paragraph{2. Localization into the unit square}\label{2-localization-into-the-unit-square}}
+
+The IMS partition uses sine/cosine overlaps with \(t=q/(1-q)\), averages copied intersection areas over translations, and selects a full-count intersection. The product factors belong to the intersection's Dirichlet form domain by approximation and cutoff near the square sides. After rescaling, the selected open set \(U\subset(0,1)^2\) and rank \(j\) satisfy
+
+\[
+\lambda_j(U)\le E=\frac{\pi^2}{2q^3},\qquad
+\frac{|U|E}{4\pi j}\le\frac{1-d}{(1-q)^3},\qquad
+j\le J(q)=\#\{(m,n)\in\mathbb N^2:m^2+n^2\le1/(2q^3)\}.
+\]
+
+The lattice rectangles give \(J(q)\le\pi/(8q^3)\). This is a refined parameter allocation and normalization of the shared localization mechanism; it is not a new assumption of connectedness, simplicity, or boundary regularity.
+
+\hypertarget{3-torsion-controls-the-replacement}{%
+\paragraph{3. Torsion controls the replacement}\label{3-torsion-controls-the-replacement}}
+
+The new scalar construction uses ordinary torsion \(w=H_U^{-1}1\), rather than occupied amplitude or the shifted inverse. Testing with \(w\wedge\beta\) gives the truncated-energy identity and bound
+
+\[
+\int|\nabla(w\wedge\beta)|^2=\int_U(w\wedge\beta)\le\beta|U|.
+\]
+
+If \(w\le r/E\) outside a compact subset of an output domain, comparison on the intersection gives an inverse difference \(T\) with \(0\le T1\le r/E\). Positivity preservation and selfadjointness yield its \(L^2\) norm bound. Compact-operator min-\/-max then gives \(\lambda_j(C)\le E/(1-r)\), preserving the entire selected rank.
+
+The zero extension satisfies \(-\Delta w\le1\). Circular means, together with a radial Poincaré inequality, turn a torsion-active cell into an area-excess estimate. The radial constant \(\kappa^{-2}\) is sharp for the stated function class: real \(H^1\) functions vanishing near the center and having a trace zero on almost every concentric circle. The proof uses the angular interval inequality, radial norm contraction, and a ground-state identity with \(r^{-1/2}\sin(\kappa r/R)\); cutoff approximants establish sharpness.
+
+Clipped regular hexagons of circumradius \(s\) partition the unit square. A three-color triangular-lattice argument bounds overlap of the chosen radius-\(2s\) balls by twelve. Summing the local estimate and using truncated energy gives
+
+\[
+|K\setminus U|\le\frac{48s^2}{\kappa^2(a-s^2)}|U|\qquad(a>s^2).
+\]
+
+Truncated energy, the radial estimate, and this hexagonal accounting are substantive new proofs. Sharpness of the radial constant alone does not establish sharpness of the assembled geometric estimate.
+
+\hypertarget{4-one-finite-family-of-discs-with-holes}{%
+\paragraph{4. One finite family of discs with holes}\label{4-one-finite-family-of-discs-with-holes}}
+
+Set \(\gamma=48/\kappa^2\), \(X=\sqrt{E(\gamma+q)/q^2}\), choose an effectively determined integer \(X<n<X+2\), and take \(s=1/n\). With \(a=q/E\), the active-cell union satisfies \(|K\setminus U|<q|U|\).
+
+A master packing places rational discs independently in every cell interior and in the region outside the unit square but inside a fixed rational outer disc. The total uncovered area is less than \(q^5\). Each binary cell mask removes the appropriate packing discs. Its selected closed-cell union lies compactly inside the resulting smooth connected domain, and the extra area beyond that union is less than \(q^5\). Global rational grids avoid irrational translations of the hexagonal lattice. The family is constructed from \(d\) alone; no hypothetical domain or torsion function is an algorithmic input.
+
+The resulting estimates are \(|C|<(1+q)|U|+q^5\) and \(\lambda_j(C)\le E/(1-q)\). Their combination gives the strict detection margin \(q^2/2\). The exact cell and rank counts are bounded by \(2(n+4)^2/(3\sqrt3)\) and \(J(q)\), respectively. The rounding argument absorbs cell boundaries and integer selection while retaining the stated leading constant \(A\).
+
+\hypertarget{5-certified-spectra-and-the-terminating-algorithm}{%
+\paragraph{5. Certified spectra and the terminating algorithm}\label{5-certified-spectra-and-the-terminating-algorithm}}
+
+Increasing exterior barriers on a containing square converge to the Dirichlet spectrum of the smooth round-hole domain, including multiplicities. The single-parameter sine compression and explicit complementary-mode bound follow the retained resolvent source's approach. Circle-indicator matrix entries are enclosed by rational rectangle classification, boundary-area control, and certified trigonometric integration. Entrywise errors are converted to operator errors before rational matrix eigenvalue enclosure.
+
+Upper bounds use rational piecewise-affine nodal hats with closed supports strictly inside the circular domain. Nested refinements are dense through compactly supported smooth approximation; no boundary-fitted circular mesh is required. Insufficient-dimensional stages are skipped. Converging lower and upper bounds terminate at any prescribed positive width.
+
+For normalized round-hole domains, \(p(C,m)=(1-\sum r_\nu^2)\lambda_m(C)/(4m)\), so its multiplier is rational. Enclosures narrower than \(q^2/4\) either certify an upper endpoint below one or exclude every possible detection value. No exact equality decision is required. This is a written certification algorithm, not a supplied implementation or evaluated table.
+
+\hypertarget{6-what-has-been-optimized}{%
+\paragraph{6. What has been optimized}\label{6-what-has-been-optimized}}
+
+At fixed IMS amplification, the specified overlap/error model is optimized by equal overlap and IMS parameters. The ordinary inverse permits the largest cutoff among the compared nonnegative shifted inverses for the same target spectral bound. The radial inequality is locally sharp.
+
+For the assembled estimates, the first-order budget is \(3q+r+b\le d\), and the leading cell count is proportional to \(1/(q^3rb)\). Weighted AM--GM gives \(q=r=b=d/5\), yielding the stated \(A\). This optimizes the leading constant within these estimates and this budget. It neither proves that overlap twelve or the full area estimate is sharp, nor that no other partition, localization or finite reduction can improve the constant or exponent. The manuscript explicitly makes no global optimality claim.
+
+\hypertarget{overlap-and-retention-of-earlier-proofs}{%
+\subsubsection{Overlap and retention of earlier proofs}\label{overlap-and-retention-of-earlier-proofs}}
+
+Retain all three complete finite-epsilon manuscripts:
+
+\begin{itemize}
+\tightlist
+\item
+  finite\_epsilon\_polya.tex gives the expanded occupied-amplitude argument, explicit cutoff rank loss, elementary \(d^{-8}\) polygon family with pattern bound \(2^{2^{57}d^{-8}}\), and detailed two-parameter matrix arithmetic and certificate specification. Its checker and historical receipts have that scope.
+\item
+  finite\_epsilon\_polya\_resolvent.tex gives the shorter shifted-resolvent/torsion argument, no selected-rank loss, and a different rational-polygon family bounded by \(2^{2^{36}d^{-6}}\). Its scalar comparison and diagonal spectral schedule overlap with parts of the new source, but its complete replacement argument remains distinct.
+\item
+  finite\_epsilon\_polya\_round\_holes.tex gives the fixed-rank round-hole equivalence, ordinary-torsion truncated energy, radial/hexagonal estimate, master-packing masks, and the new \(2^{A d^{-5}}\) family. These changes justify a distinct descriptive owner rather than replacement of an earlier complete proof.
+\end{itemize}
+
+The \href{../circular-holes/2026-10-19-circular-proof-roadmaps.tex}{multiscale continuation} obtains a \(d^{-6}\) polygon reduction through occupied amplitude, low-sublevel energy and barrier/capacity slicing, with stated pattern bound \(2^{2^{50}d^{-6}}\). It also contains broader multiscale reductions and handoff material. The common finite-alternative endpoint does not make these proof mechanisms duplicates. The new source improves the stated family bound without superseding all earlier content or inheriting their verification status.
+
+\hypertarget{checks-completed-and-evidence-limits}{%
+\subsubsection{Checks completed and evidence limits}\label{checks-completed-and-evidence-limits}}
+
+The reviewer read the entire incoming manuscript and, in the preceding comparison, the complete expanded and shifted-resolvent manuscripts, expanded RESULT/checker/receipt, and multiscale continuation. This review checked the argument's hypotheses, full-rank comparison, circle-trace use, hexagonal overlap, packing containment, detection algebra, counting bounds, and optimization scope at the source level.
+
+In particular:
+
+\begin{itemize}
+\tightlist
+\item
+  The inverse comparison uses positivity preservation and selfadjointness, not an unjustified inference from pointwise bounds to operator order. The compact support condition makes the intersection-domain test admissible even for rough input domains.
+\item
+  The circular-mean bound forces zeros of the radial test function on almost every circle, while interior smoothness makes it vanish near the chosen center. This matches the stated radial inequality's hypotheses.
+\item
+  The detection numerator is \(q^2[1+8q-7q^2+2q^3-(\pi/8)(1+2q)(1-q)^3]\), divided by \((1+2q)(1-q)^4<1\). Its gap exceeds \((1-\pi/8)q^2>q^2/2\).
+\item
+  The count reduces to \(M<A d^{-5}[(1+q)/(1+2q)]^5<A d^{-5}\); hence the strict domain bound follows. The supplied elementary bounds \(\kappa>233/200\), \(\pi<3927/1250\), and \(\sqrt3>433/250\) give \(A<209929<210000\). The rank bound is strict because \(5-2d<5\).
+\item
+  The barrier/compression squeeze does not require an unstated convergence rate or diagonal Ritz convergence theorem. The finite trial spaces eventually have sufficient dimension.
+\end{itemize}
+
+No concrete unsupported essential implication was identified in this bounded review. This finding is not a complete independent proof audit. No scripts, finite spectral checks, compilation, visual inspection, hash recomputation or external-source audits were performed by this reviewer for this intake. The background ball/annulus citations were not externally rechecked. Previous arithmetic receipts do not check the new radial, hexagonal, torsion or packing arguments. No universal numerical coefficient or endpoint theorem follows merely from writing, compiling or hashing the reduction.
+
+No essential companion is missing from the written reduction. An implementation and execution of the finite spectral certificate remain outstanding. Successive finite checks detect a counterexample eventually if one exists; they provide no finite stopping criterion establishing the exact endpoint when Pólya is true.
+
+\hypertarget{completed-integration-checks}{%
+\subsubsection{Completed integration checks}\label{completed-integration-checks}}
+
+
+Three scratch-directory pdfLaTeX passes produced the 10-page PDF. The \href{2026-10-19-finite-epsilon-check/computations/finite_epsilon_polya_round_holes_build.json}{build receipt} records both source/PDF hashes and final-log checks: no unresolved references/citations, missing glyphs or box warnings. No new TeX dependency was installed, no detailed visual inspection was performed, and no build auxiliaries were retained.
+
+The separate \href{2026-10-19-finite-epsilon-check/computations/check_round_hole_constants.py}{exact arithmetic checker} passed, with \href{2026-10-19-finite-epsilon-check/computations/round-hole-constants.json}{saved output}. Rational alternating Taylor bounds establish the displayed constant rounding, and exact polynomial arithmetic checks the detection numerator and its auxiliary factor. These finite checks do not verify the analytic torsion, radial, hexagonal, packing or spectral arguments. The \href{2026-10-19-finite-epsilon-check/computations/round-hole-integration.json}{integration receipt} records source preservation, reference/link checks and cleanup. No finite spectral table was executed and no coefficient improved.
+
+\hypertarget{handoff-1}{%
+\subsubsection{Handoff}\label{handoff-1}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate the distinct round-hole reduction; for rational \(0<d<1/2\), a finite family of fewer than \(2^{A d^{-5}}\) rational round-hole domains and ranks \(j<50d^{-3}\) detects every deficit \(p(D,k)\le1-d\) through \(p(C,j)<1-q^2/2\).
+\item
+  Status: supplied complete analytic reduction, completely read and subjected to the bounded checks above; no essential gap identified within that scope. Complete proof audit and finite spectral execution remain unperformed.
+\item
+  Hypotheses, conventions, and domain or data regime: arbitrary nonempty bounded open planar input; Friedrichs Dirichlet realization, multiplicities and inclusive counts; rational \(d\in(0,1/2)\); output has finitely many disjoint rational circular holes strictly inside the unit disc.
+\item
+  Inputs read and canonical dependencies: all six incoming sections; the two retained finite-epsilon sources and the expanded RESULT/checker/receipt; the complete multiscale continuation. Earlier proof and receipt status remains attached to its own owner.
+\item
+  Established result or first unresolved implication: the source supplies an explicit finite reduction with no concrete essential gap found in bounded checks. Obtaining a particular universal coefficient still requires an actual complete certified table; none is supplied here.
+\item
+  Attempts ruled out, with the precise obstruction: compilation, matching hashes, previous-source arithmetic receipts and the existence of a terminating alternative cannot substitute for the unevaluated spectral table or prove the Pólya endpoint. Local sharpness and the first-order allocation optimization do not establish global optimality of the reduction.
+\item
+  Files created or changed: this report, the byte-preserved source relocation, new PDF, exact constant checker and receipts; current central guides were updated. Earlier source/PDF/checker/receipt files remain unchanged.
+\item
+  Numerical evidence and unavailable material: exact finite arithmetic passed; no new spectral numerical evidence or finite implementation/table is supplied. No essential mathematical companion is missing from the written argument.
+\item
+  Checks actually completed and their limits: complete source reading and bounded comparisons above; exact constant arithmetic, compilation, references/links and cleanup checks. No finite spectral execution, external citation audit or full proof audit.
+\item
+  Next decisive calculation or lemma: implement one independently checkable two-sided spectral enclosure for a rational round-hole domain, including circle-integration errors and finite-dimensional tail bounds, before attempting a complete family table.
+\end{itemize}
+
+\end{document}

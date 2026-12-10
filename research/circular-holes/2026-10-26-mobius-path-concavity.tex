@@ -1,0 +1,2650 @@
+% Created: 2026-10-26
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; analytic_witness.md; boundary_escape.md; local-response/RESULT.md; spectral-functional/RESULT.md; structure/REPORT.md; structure/reciprocal_sum_obstruction.md; mobius_operator_trace_handoff.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{problem}[proposition]{Open problem}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\Mobius}{M\"obius}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_\Omega}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HS}{\mathfrak S_2}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={An analytic operator-trace route to planar Dirichlet Polya}}
+\title{An analytic operator-trace route to planar Dirichlet \Polya\\[4pt]
+\large A self-contained continuation handoff}
+\author{}
+\date{26 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The proposed strategy is to deform a disk with finitely many circular
+holes by disk automorphisms, use the known disk limit at both ends of a
+parameter path, and find a sharp spectral witness concave on its negative
+set. An explicit analytic operator trace detects every strict violation,
+remains regular at eigenvalue crossings, and has strictly positive boundary
+limits. Its complete second variation is available. The unresolved step
+is a geometric sign or descent estimate using a negative witness.
+This document includes the normalization, exact detection argument,
+second-variation calculations, a five-hole example with a simple strictly
+convex spectral minimum, an actual-domain obstruction for reciprocal sums,
+and the relevant Cauchy-operator structure. Neither a proof of unrestricted
+\Polya\ nor a domain counterexample has been obtained.
+\end{abstract}
+
+\paragraph{How to use this handoff.}
+The mathematical results presented as established below were previously
+checked and are accepted inputs for continuation. Their stated hypotheses
+and limitations are part of those inputs. This document consolidates that
+work; it does not report a new mathematical audit or new experiments.
+Begin with the trace in \eqref{eq:main-trace} and the unresolved sign in
+\eqref{eq:trace-hessian}. Sections~\ref{sec:fivehole}--\ref{sec:escape}
+explain the known obstructions and additional structure. The next task is
+specified in Section~\ref{sec:next}; repetition of prior checks is not a
+prerequisite for pursuing it.
+
+\tableofcontents
+
+\section{Target, sufficient domain class, and the two-sided path}
+\label{sec:setting}
+
+For a nonempty bounded open set $G\subset\R^2$, let
+$H_G=-\Delta_G^D$ be the positive Friedrichs Dirichlet Laplacian. Write
+$0<\lambda_1(G)\le\lambda_2(G)\le\cdots$ for its eigenvalues,
+including multiplicities, and $|G|$ for ordinary Euclidean area.
+The full target is
+\begin{equation}\label{eq:target}
+ |G|\lambda_k(G)\ge4\pi k\qquad(k\ge1).
+\end{equation}
+No connectedness, smoothness, or topological assumption is imposed on $G$.
+A counterexample means a strict failure at a finite rank.
+
+\subsection{The circular reduction}
+
+It suffices to prove \eqref{eq:target} for
+\begin{equation}\label{eq:circular}
+ \Omega=\D\setminus\bigcup_{\ell=1}^m
+                  \overline{B(c_\ell,r_\ell)},\qquad \D=B(0,1),
+\end{equation}
+where $m$ is finite, the radii are positive, and the closed holes are
+pairwise disjoint and compactly contained in $\D$. The case $m=0$ is
+allowed. Every such domain is smooth and connected. There is no uniform
+bound on hole number, radii, separation, or distance to the outer circle.
+
+Here is the reduction, including its direction of comparison. A strict
+violation on $G$ persists on a smooth inner approximation $U\Subset G$:
+smooth exhaustion gives $|U_n|\uparrow|G|$ and
+$\lambda_k(U_n)\downarrow\lambda_k(G)$. Enclose $\overline U$ in a
+disk $D$, and pack $D\setminus\overline U$ in measure by an increasing
+sequence $K_n$ of finite unions of separated closed interior disks.
+Such a packing is obtained by taking shrunken inscribed disks in finitely
+many interior grid squares, then repeating in the residual open set;
+each round removes a fixed positive fraction of its area. Put
+$G_n=D\setminus K_n$. Then $U\subset G_n$, $|G_n|\to|U|$, and
+\[
+ |G_n|\lambda_k(G_n)\le |G_n|\lambda_k(U)<4\pi k
+\]
+for some finite $n$. Translation and dilation normalize $D$ to $\D$.
+The violating rank is preserved. The packing step requires only area
+convergence and domain monotonicity, not spectral convergence of $G_n$.
+The preliminary smoothing avoids a possible positive-measure boundary of
+the original open set.
+
+\subsection{The automorphism orbit and its boundary}
+
+Fix one domain \eqref{eq:circular}. Up to a rotation, disk automorphisms
+are
+\begin{equation}\label{eq:automorphism}
+ \phi_a(z)=\frac{z+a}{1+\bar a z},\qquad |a|<1.
+\end{equation}
+Set
+\[
+ \Omega_a=\phi_a(\Omega),\qquad
+ A_a=|\Omega_a|,\qquad F_j(a)=A_a\lambda_j(\Omega_a).
+\]
+Rotations do not affect these quantities. The automorphisms preserve the
+circular domain class. Their ``extrema'' here mean the degenerating
+parameter boundary $|a|\to1$, not extremal elements of the group.
+
+For every fixed $j$,
+\begin{equation}\label{eq:disk-limit}
+ F_j(a)\longrightarrow \pi\lambda_j(\D)>4\pi j
+ \quad\text{as }|a|\to1,
+\end{equation}
+uniformly in approach direction. The strict disk inequality is the
+external input of Filonov--Levitin--Polterovich--Sher
+\cite[Theorem 1.2]{FLPS}; equivalently,
+$\#\{j:\lambda_j(\D)\le\Lambda\}<\Lambda/4$ for $\Lambda>0$.
+
+The geometric limit needs no small-hole capacity estimate. The compact
+obstacle set is contained in $\{|z|\le q\}$ for some $q<1$, and
+\[
+ 1-|\phi_a(z)|^2
+ =\frac{(1-|a|^2)(1-|z|^2)}{|1+\bar a z|^2}
+ \le\eta_a:=\frac{1-|a|^2}{(1-q)^2}
+\]
+on that set. Near the parameter boundary,
+\[
+ B(0,\sqrt{1-\eta_a})\subset\Omega_a\subset\D,
+\]
+so
+\begin{equation}\label{eq:sandwich}
+ \lambda_j(\D)\le\lambda_j(\Omega_a)
+ \le\frac{\lambda_j(\D)}{1-\eta_a},\qquad
+ \pi(1-\eta_a)\le A_a\le\pi.
+\end{equation}
+This proves \eqref{eq:disk-limit}. The case with no holes is immediate.
+The limit is for a fixed domain and rank; uniformity over all geometries
+or ranks is not asserted.
+
+\subsection{The valid concavity principle}
+
+Let $a:(-1,1)\to\D$ pass through a tested parameter and satisfy
+$|a(t)|\to1$ at both ends. If a continuous witness $h(t)$ has
+nonnegative endpoint limits and is concave on every component of
+$\{h<0\}$, it cannot be negative. Each negative component has zero
+endpoint values, and concavity puts its interior above the zero chord.
+Thus concavity is needed only while the witness is negative. For a
+$C^2$ witness, $h''\le0$ there suffices; strict negativity is unnecessary.
+
+The same statement for ordered eigenvalues must hold across crossings,
+not merely on separately chosen analytic eigenbranches. Parameterization
+also matters: a concave function on all of $\R$ with finite limits at
+both ends is constant. A finite interval avoids that obstruction.
+At a stationary point of a smooth witness $\Psi$,
+\begin{equation}\label{eq:acceleration}
+ \frac{\mathrm d^2}{\mathrm dt^2}\Psi(a(t))\bigg|_{t=0}
+ =D^2\Psi(a(0))[a'(0),a'(0)],
+\end{equation}
+so bending the path cannot repair its Hessian sign there.
+
+\section{The sharp analytic witness as an operator trace}
+\label{sec:trace}
+
+\subsection{A fixed Hilbert space and the exact normalization}
+
+Write $H=H_\Omega$, $A=|\Omega|$, and let $M_w$ denote multiplication
+by $w$ on $L^2(\Omega)$. Define
+\begin{equation}\label{eq:inverse}
+ J_a(z)=|\phi_a'(z)|^2
+       =\frac{(1-|a|^2)^2}{|1+\bar a z|^4},\qquad
+ A_a=\int_\Omega J_a\dd A,\qquad
+ S_a=H^{-1/2}M_{J_a/A_a}H^{-1/2}.
+\end{equation}
+Conformal invariance of planar Dirichlet energy identifies the positive
+eigenvalues of $S_a$, in decreasing order, as
+\begin{equation}\label{eq:mu}
+ \mu_j(S_a)=\frac1{F_j(a)}.
+\end{equation}
+Indeed, pullback of the Dirichlet eigenproblem gives
+$Hu=\lambda J_a u$ on the fixed form domain $H_0^1(\Omega)$.
+Conjugating the normalized mass by $H^{-1/2}$ gives \eqref{eq:mu}.
+The operators $S_a$ are positive, compact, and Hilbert--Schmidt.
+Locally in $a$ they depend real analytically in Hilbert--Schmidt norm;
+$H^{-1/2}\in\mathfrak S_4$ and $J_a/A_a$ is analytic in multiplier norm.
+
+Put $c=(4\pi)^{-1}$. The sharp target is exactly
+$\mu_j(S_a)\le c/j$ for every $j$. For $E>0$ and an even integer
+$p\ge2$, define
+\begin{equation}\label{eq:main-trace}
+ \boxed{\displaystyle
+ \Psi_{E,p}(a)=\frac{E}{4p\sin(\pi/p)}
+ -\Tr_{L^2(\Omega)}\!\left[(ES_a)^p
+                         \bigl(I+(ES_a)^p\bigr)^{-1}\right].}
+\end{equation}
+Here $E$ is a threshold for the area-normalized eigenvalues $F_j$,
+not the physical energy $\lambda_j$. Equivalently, on the moving domain,
+\begin{equation}\label{eq:moving-trace}
+ \Psi_{E,p}(a)=\frac{E}{4p\sin(\pi/p)}
+ -\Tr_{L^2(\Omega_a)}
+       \left[I+\left(\frac{A_aH_{\Omega_a}}{E}\right)^p\right]^{-1}.
+\end{equation}
+Both traces are the absolutely convergent scalar sum
+\begin{equation}\label{eq:trace-series}
+ \sum_{j=1}^\infty\frac1{1+(F_j(a)/E)^p}.
+\end{equation}
+The combined operator in \eqref{eq:main-trace} is trace class; one
+must not split it into a difference of two infinite traces involving $I$.
+
+\begin{proposition}\label{prop:witness}
+For one fixed circular domain, the family \eqref{eq:main-trace} has
+the following properties.
+\begin{enumerate}
+ \item At each parameter, all \Polya\ inequalities hold if and only if
+       $\Psi_{E,p}\ge0$ for every $E>0$ and every even $p\ge2$.
+ \item Every strict violation is detected by one finite pair $(E,p)$.
+ \item Each member is real analytic throughout the parameter disk,
+       including at eigenvalue crossings.
+ \item For fixed $(E,p)$, its limit as $|a|\to1$ is the strictly positive
+       corresponding disk value, uniformly in approach direction.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Layer cake and the exact constant}
+
+Set
+\[
+ f_{E,p}(t)=\frac{(Et)^p}{1+(Et)^p},\qquad
+ M_a(t)=\#\{j:\mu_j(S_a)>t\}.
+\]
+The strict counting convention is fixed here; values at the jump
+points do not affect the following integrals. The beta integral gives
+\begin{align}
+ c\int_0^\infty f_{E,p}(t)t^{-2}\dd t
+ &=cE\int_0^\infty\frac{x^{p-2}}{1+x^p}\dd x\notag\\
+ &=cE\frac{\pi}{p\sin(\pi/p)}
+ =\frac{E}{4p\sin(\pi/p)}.\label{eq:constant}
+\end{align}
+Layer cake and integration by parts therefore yield
+\begin{equation}\label{eq:layer-cake}
+ \Psi_{E,p}(a)=\int_0^\infty f_{E,p}'(t)
+              \left(\frac ct-M_a(t)\right)\dd t.
+\end{equation}
+The boundary terms vanish because $p>1$, and $S_a\in\HS$ ensures
+trace convergence. If \Polya\ holds, then $M_a(t)\le c/t$, proving
+the forward implication.
+
+For the converse, suppose $F_j(a)<4\pi j$. Let $K$ be the last index
+of the complete cluster containing $j$. Then
+$F_K<4\pi K$ and $F_K<F_{K+1}$. Choose
+\begin{equation}\label{eq:select-E}
+ F_K(a)<E<\min\{F_{K+1}(a),4\pi K\}.
+\end{equation}
+As even $p\to\infty$,
+\begin{equation}\label{eq:detect-limit}
+ \Psi_{E,p}(a)\longrightarrow\frac{E}{4\pi}-K<0.
+\end{equation}
+The finite occupied part tends to $K$. For every remaining index
+$E\mu_j<1$, and its summand is bounded by $(E\mu_j)^2$, a summable
+sequence independent of $p\ge2$. Hence one sufficiently large
+\emph{finite} even $p$ detects the original violation. No cluster is
+split and no rank is lost.
+
+\subsection{Analyticity and the positive boundary margin}
+
+The map $a\mapsto(ES_a)^p$ is analytic in trace norm for every integer
+$p\ge2$. Its product with $(I+(ES_a)^p)^{-1}$ remains trace-norm
+analytic; the inverse is locally operator-norm analytic and is positive
+and bounded by one at real parameters. This establishes analyticity
+without selecting individual eigenbranches.
+
+Near $|a|=1$, \eqref{eq:sandwich} and strict disk \Polya\ give
+\begin{equation}\label{eq:tail-bound}
+ \mu_j(S_a)\le\frac{2c}{j}.
+\end{equation}
+The tail of \eqref{eq:trace-series} is bounded by
+$\sum_j(2cE/j)^p$. Fixed-index convergence thus passes to the whole
+trace, uniformly in direction, and
+\begin{equation}\label{eq:positive-boundary}
+ \Psi_{E,p}(a)\longrightarrow
+ \frac{E}{4p\sin(\pi/p)}
+ -\sum_{j=1}^\infty
+       \frac1{1+(\pi\lambda_j(\D)/E)^p}
+ =:\Psi_{E,p}(\D)>0.
+\end{equation}
+The last sign follows from \eqref{eq:layer-cake}, since
+$M_\D(t)<c/t$ and $f_{E,p}'(t)>0$ for $t>0$.
+
+A negative member of this family has an attained interior global
+minimum. It cannot be constant negative on an open neighborhood:
+analytic continuation would make it constant on the connected parameter
+disk, contradicting \eqref{eq:positive-boundary}. Analyticity does not
+exclude a degenerate minimum with zero Hessian and a higher-order first
+variation. No uniformity in $p$, $E$, or geometry is required for finite
+detection; one selects a domain and then fixes a detecting pair.
+
+\section{Complete second-variation calculations}
+\label{sec:variation}
+
+\subsection{Normalized \Mobius\ mass derivatives}
+
+Let $\av h=A^{-1}\int_\Omega h\dd A$ and
+$\beta=\av z\in\R^2$. Identify $\C$ with $\R^2$, so
+$s_v(z)=v\cdot z=\operatorname{Re}(\bar v z)$. It is convenient to
+normalize the mass to average one:
+\[
+ \rho_a=\frac{J_a}{\av{J_a}}=\frac{AJ_a}{A_a},\qquad
+ S_a=A^{-1}H^{-1/2}M_{\rho_a}H^{-1/2}.
+\]
+For a straight path $a=tv$, direct expansion gives
+\begin{align}
+ J_{tv}'\big|_{t=0}&=-4s_v,\label{eq:Jprime}\\
+ J_{tv}''\big|_{t=0}
+ &=24s_v^2-4|v|^2|z|^2-4|v|^2.\label{eq:Jsecond}
+\end{align}
+Differentiating the quotient, including both area derivatives, gives
+\begin{align}
+ b_v:=\rho_{tv}'\big|_{t=0}
+ &=-4(s_v-\av{s_v}),\label{eq:bv}\\
+ c_v:=\rho_{tv}''\big|_{t=0}
+ &=24(s_v^2-\av{s_v^2})
+   -4|v|^2(|z|^2-\av{|z|^2})\notag\\
+ &\hspace{1cm}-32\av{s_v}(s_v-\av{s_v}).\label{eq:cv}
+\end{align}
+The final term in \eqref{eq:cv} is essential. The constant
+$-4|v|^2$ in \eqref{eq:Jsecond} cancels on normalization. Thus
+\begin{equation}\label{eq:operator-derivatives}
+ \mathsf B_v=S'_{tv}(0)=A^{-1}H^{-1/2}M_{b_v}H^{-1/2},\qquad
+ \mathsf C_v=S''_{tv}(0)=A^{-1}H^{-1/2}M_{c_v}H^{-1/2}.
+\end{equation}
+Both derivatives are Hilbert--Schmidt. For a path through zero with
+velocity $v$ and acceleration $w$, replace $c_v$ by $c_v+b_w$.
+The resulting scalar acceleration term vanishes at a stationary point
+of the trace witness. A different orbit base point can be treated by
+taking its image domain as the new fixed circular domain.
+
+\subsection{Trace differential and divided differences}
+
+For a path $S(t)$ that is $C^2$ in Hilbert--Schmidt norm, put
+$B=S'(0)$ and $C=S''(0)$, and use an orthonormal eigenbasis of $S(0)$,
+with eigenvalues $\mu_i$. Write $B_{ij}=\ip{e_i}{Be_j}$ and similarly
+for $C$. With $f=f_{E,p}$,
+\begin{align}
+ \Psi'_{E,p}(0)&=-\Tr\bigl(f'(S)B\bigr)
+               =-\sum_i f'(\mu_i)B_{ii},\label{eq:trace-gradient}\\
+ \Psi''_{E,p}(0)
+ &=-\Tr\bigl(f'(S)C+D f'(S)[B]B\bigr)\notag\\
+ &=-\sum_i f'(\mu_i)C_{ii}
+   -\sum_{i,j} f'{}^{[1]}(\mu_i,\mu_j)|B_{ij}|^2.
+ \label{eq:trace-hessian}
+\end{align}
+Here $D f'(S)[B]$ is the functional-calculus differential, whose matrix
+entries are $f'{}^{[1]}(\mu_i,\mu_j)B_{ij}$, and
+\begin{equation}\label{eq:divided-difference}
+ f'{}^{[1]}(x,y)=
+ \begin{cases}
+  \dfrac{f'(x)-f'(y)}{x-y},&x\ne y,\\[5pt]
+  f''(x),&x=y.
+ \end{cases}
+\end{equation}
+These expressions are invariant under a basis change within any full
+eigenvalue cluster. No ordered-eigenvalue differentiability is assumed.
+
+All sums in \eqref{eq:trace-hessian} converge absolutely.
+Since $f'(t)=O(t^{p-1})$ near zero, $f'(S)\in\HS$, and
+\[
+ \sum_i|f'(\mu_i)C_{ii}|
+       \le\norm{f'(S)}_2\norm C_2.
+\]
+On the bounded interval containing the spectrum,
+$|f'{}^{[1]}|\le\sup|f''|$, so the double sum is bounded in absolute
+value by $\sup|f''|\norm B_2^2$. Isolated-cluster resolvent
+differentiation followed by these bounds gives the infinite-dimensional
+formula while retaining all couplings to the complementary spectrum.
+
+The scalar derivatives are
+\begin{align}
+ f'(t)&=\frac{pE^pt^{p-1}}{(1+(Et)^p)^2},\label{eq:fprime}\\
+ f''(t)&=
+ \frac{pE^pt^{p-2}\bigl[(p-1)-(p+1)(Et)^p\bigr]}
+      {(1+(Et)^p)^3}.\label{eq:fsecond}
+\end{align}
+In particular, $f''$ changes sign at
+\begin{equation}\label{eq:inflection}
+ t_*=E^{-1}\left(\frac{p-1}{p+1}\right)^{1/p}.
+\end{equation}
+For the detecting choice \eqref{eq:select-E}, all occupied reciprocals
+satisfy $\mu_i\ge\mu_K>1/E>t_*$, whereas the remote tail is below
+$t_*$. Both scalar curvature regimes occur on the exact spectrum.
+Positivity, analyticity, and monotonicity of $f$ therefore do not by
+themselves determine the sign of \eqref{eq:trace-hessian}.
+
+At a stationary parameter, the exact first-order constraints are
+\begin{equation}\label{eq:stationarity}
+ \Tr\bigl(f'(S)\mathsf B_v\bigr)=0
+ \qquad\text{for every }v\in\R^2.
+\end{equation}
+The prospective estimate must use these constraints together with
+$\Psi_{E,p}<0$ and the actual multipliers \eqref{eq:bv}--\eqref{eq:cv}.
+Discarding either the normalization or the spectral tail changes the
+problem.
+
+\subsection{Simple eigenvalues and the inverse-gap obstruction}
+
+For comparison, let $\lambda=\lambda_k(\Omega)$ be simple with real
+normalized eigenfunction $u$, and let
+$R_k=(H-\lambda)^{-1}$ on $u^\perp$, zero on $u$. At a stationary
+point of $F_k$, its mass centroid satisfies $\int_\Omega zu^2=\beta$,
+and the exact response is
+\begin{equation}\label{eq:simple-hessian}
+ D^2F_k(0)[v,v]
+ =-A\lambda\int_\Omega c_vu^2\dd A
+  -2A\lambda^2\ip{b_vu}{R_kb_vu}.
+\end{equation}
+To obtain it, differentiate
+$AHu(a)=F_k(a)\rho_a u(a)$ with
+$\int\rho_a|u(a)|^2=1$. At stationarity,
+$u'=\lambda R_kb_vu$, and pairing the second derivative with $u$
+gives \eqref{eq:simple-hessian}. The reduced inverse is negative on
+lower modes and positive on upper modes. Small lower gaps therefore
+produce \emph{positive} curvature in $F_k$.
+
+For an isolated occupied space ending at a complete cluster,
+$\lambda_K<\lambda_{K+1}$, put
+\[
+ \mathcal R_K(a)=\sum_{i=1}^K\mu_i(S_a)=\sum_{i=1}^KF_i(a)^{-1}.
+\]
+The internal inverse-gap terms cancel exactly:
+\begin{equation}\label{eq:reciprocal-response}
+ D^2\mathcal R_K(0)[v,v]
+ =\frac1A\sum_{i\le K}\frac{\int_\Omega c_vu_i^2}{\lambda_i}
+  +\frac2A\sum_{i\le K,\ n>K}
+       \frac{|\ip{b_vu_i}{u_n}|^2}{\lambda_n-\lambda_i}.
+\end{equation}
+No individual stationarity is needed. Only the exterior gap is required,
+so the expression stays regular as internal gaps close. The first term
+still has no unconditional favorable sign; Section~\ref{sec:reciprocal}
+gives an actual-domain obstruction.
+
+\subsection{Available coordinate identities and their limit}
+
+The coordinate commutators yield
+\begin{align}
+ \sum_n(\lambda_n-\lambda_i)|\ip{x_a u_i}{u_n}|^2&=1,
+       \qquad x_a\in\{x,y\},\label{eq:first-moment}\\
+ \sum_n(\lambda_n-\lambda_i)^2
+   \bigl(|\ip{xu_i}{u_n}|^2+|\ip{yu_i}{u_n}|^2\bigr)
+       &=4\lambda_i.\label{eq:second-moment}
+\end{align}
+Summing the first identities over $i\le K$ cancels internal pairs and
+gives an exterior first-gap moment $2K$ for the two coordinates.
+These are positive-gap moments, whereas \eqref{eq:simple-hessian}
+contains inverse gaps. They have not supplied the missing sharp sign.
+
+One additional exact nonmagnetic constraint retains the two coordinates
+together. With $D_a=-i\partial_a$, a finite Dirichlet spectral projector
+$P$, and maps on $\Ran P$
+\[
+ L_a=PD_aP,\qquad R_a=(I-P)D_aP,
+\]
+one has
+\begin{equation}\label{eq:paired-identity}
+ [L_x,L_y]+R_x^*R_y-R_y^*R_x=0.
+\end{equation}
+This is a form identity: zero extension and Plancherel give
+$\ip{D_xu}{D_yv}=\ip{D_yu}{D_xv}$ for $u,v\in H_0^1(\Omega)$;
+decomposing both derivatives into occupied and exterior parts gives
+\eqref{eq:paired-identity}. It does not assert that the compressed
+momenta commute. No implication from this skew-Hermitian constraint to
+the sign of \eqref{eq:trace-hessian} has been established.
+
+\section{A simple strictly convex minimum on an explicit five-hole domain}
+\label{sec:fivehole}
+
+The following accepted analytic example rules out unconditional
+\Mobius\ concavity even at a simple stationary eigenvalue. It does not
+contradict \Polya\ and does not refute a theorem conditional on a deficit.
+
+Set
+\[
+ r=\sqrt2-1,\qquad d=2-\sqrt2=\sqrt2r,\qquad
+ \rho=3-2\sqrt2=r^2=d-r,
+\]
+and for $0<\varepsilon<\rho$ define
+\begin{equation}\label{eq:fivehole-domain}
+ \Omega_\varepsilon=\D\setminus\left(
+ \overline{B(0,\rho-\varepsilon)}\ \cup
+ \bigcup_{c\in\{d,-d,id,-id\}}
+              \overline{B(c,r-\varepsilon)}\right).
+\end{equation}
+These are smooth connected domains with dihedral symmetry $D_4$.
+
+\begin{theorem}\label{thm:fivehole}
+For all sufficiently small positive $\varepsilon$, the full spectrum
+satisfies
+\[
+ \lambda_1<\lambda_2=\lambda_3<\lambda_4<\lambda_5.
+\]
+The simple normalized eigenvalue
+$F_{4,\varepsilon}(a)=|\phi_a\Omega_\varepsilon|
+\lambda_4(\phi_a\Omega_\varepsilon)$ is stationary at zero, and
+\begin{equation}\label{eq:fivehole-hessian}
+ D_a^2F_{4,\varepsilon}(0)
+ =\frac{32A_\varepsilon\lambda_4^2m_\varepsilon^2}
+         {g_\varepsilon}I_2+O(1)\longrightarrow+\infty,
+\end{equation}
+where $A_\varepsilon=|\Omega_\varepsilon|$,
+$g_\varepsilon=\lambda_4-\lambda_2>0$ tends to zero, and
+$m_\varepsilon\to m>0$.
+The remainder is uniformly bounded. Nevertheless,
+$A_\varepsilon\lambda_1>16\pi$ for small $\varepsilon$, so all first
+four ranks satisfy \Polya\ strictly.
+\end{theorem}
+
+\subsection{Pockets, areas, and spectral separation}
+
+The contact identities
+\[
+ d+r=1,\qquad \sqrt2d=2r,\qquad \rho+r=d
+\]
+show that the limiting complement at $\varepsilon=0$ has eight
+components: four congruent outer pockets $P$ and four congruent inner
+pockets $Q$, one of each in every quadrant. The total contact set has
+twelve points. The central curvilinear square before removing the
+central hole has area $(4-\pi)\rho$, hence
+\begin{equation}\label{eq:pocket-areas}
+ |Q|=\frac{(4-\pi)\rho-\pi\rho^2}{4},\qquad
+ A_*=\pi(1-4r^2-\rho^2)=4(|P|+|Q|).
+\end{equation}
+One has $0<|Q|<\pi\rho^2$. The first-quadrant outer pocket contains
+$B((d,d),\rho)$: the identities $\sqrt2d+\rho=1$ and $d-r=\rho$
+give tangency to the outer circle and the two adjacent holes, while
+$\sqrt2d>2\rho$ separates it from the central hole. Let $j=j_{0,1}$
+be the first positive zero of the Bessel function $J_0$.
+Faber--Krahn and domain monotonicity give
+\begin{equation}\label{eq:pocket-separation}
+ \lambda_1(Q)\ge\frac{\pi j^2}{|Q|}
+ >\frac{j^2}{\rho^2}\ge\lambda_1(P)=:\mu.
+\end{equation}
+Thus the limiting first eigenvalue is exactly fourfold, with
+$\Lambda:=\lambda_5(\Omega_*)=
+\min\{\lambda_2(P),\lambda_1(Q)\}>\mu$.
+
+The zero-extended form domains $H_0^1(\Omega_\varepsilon)$ decrease
+to $H_0^1(\Omega_*)$. Away from the finite contact set, this follows
+from smooth-boundary trace characterization. Logarithmic cutoffs around
+the contact points have arbitrarily small Dirichlet energy; applying
+them first to bounded truncations removes the contacts in $H^1$.
+Min--max and compact embedding then give convergence of every ordered
+eigenvalue and of the isolated four-dimensional spectral projection.
+Also
+\[
+ A_\varepsilon=\pi\bigl[1-4(r-\varepsilon)^2
+                            -(\rho-\varepsilon)^2\bigr]\to A_*.
+\]
+No tunneling-rate estimate is used.
+
+\subsection{The full counting rank and the active couplings}
+
+Let $f_{\sigma,\tau}$ be the normalized positive ground state on the
+outer pocket in quadrant $(\sigma,\tau)$, extended by zero. The
+limiting parity basis is
+\[
+ f_{\alpha\beta}
+ =\frac12\sum_{\sigma,\tau=\pm1}
+       \sigma^\alpha\tau^\beta f_{\sigma,\tau},
+ \qquad\alpha,\beta\in\{0,1\},
+\]
+Here $\alpha=1$ means odd under $x\mapsto-x$, and $\beta=1$ means
+odd under $y\mapsto-y$.
+For small $\varepsilon$, there is one low eigenvalue in each parity
+sector. On the connected first-quadrant domain these are first mixed
+eigenvalues: physical boundaries are Dirichlet, while artificial axes
+are Dirichlet for odd parity and Neumann for even parity. They satisfy
+\[
+ \nu_{00}<\nu_{10}=\nu_{01}<\nu_{11}.
+\]
+Form inclusion gives the inequalities, diagonal reflection gives the
+equality, and strictness follows from boundary Cauchy uniqueness:
+equality upon adding a Dirichlet axial segment would give a ground state
+with both zero Dirichlet and Neumann data there. The isolated-band count
+therefore identifies $u_{11,\varepsilon}$ with the simple full-domain
+rank-four state, not merely a symmetry-restricted eigenvalue.
+
+Choose the normalized parity eigenfunctions with consistent signs so
+that they converge in $L^2$ to the displayed basis. For the positive
+first-quadrant pocket state $f$, set
+\begin{align}
+ m&=\int_Pxf^2=\int_Pyf^2>0,\notag\\
+ m_\varepsilon
+ &=\ip{xu_{11,\varepsilon}}{u_{01,\varepsilon}}
+  =\ip{yu_{11,\varepsilon}}{u_{10,\varepsilon}}
+  \longrightarrow m.\label{eq:couplings}
+\end{align}
+All other coordinate couplings of the \emph{active state} to the low
+band vanish by parity, including its couplings to $u_{00,\varepsilon}$.
+This does not assert vanishing of couplings between other band states.
+Both the geometric centroid and the centroid of $u_{11,\varepsilon}^2$
+are zero, proving stationarity.
+
+In \eqref{eq:simple-hessian}, the lower doublet contributes exactly
+\[
+ \frac{32A_\varepsilon\lambda_4^2m_\varepsilon^2}
+      {g_\varepsilon}|v|^2.
+\]
+The collapsing gap to the ground state contributes zero. For
+$\gamma=(\Lambda-\mu)/2>0$ and small $\varepsilon$, every upper gap
+is at least $\gamma$, so
+\[
+ 0\le\sum_{n\ge5}
+ \frac{|\ip{(v\cdot z)u_{11,\varepsilon}}{u_n}|^2}
+      {\lambda_n-\lambda_4}
+ \le\frac{|v|^2}{\gamma},\qquad
+ \left|\int c_vu_{11,\varepsilon}^2\right|\le28|v|^2.
+\]
+The remainder in \eqref{eq:fivehole-hessian} has quadratic-form norm
+at most
+\begin{equation}\label{eq:fivehole-remainder}
+ 28A_\varepsilon\lambda_4
+       +\frac{32A_\varepsilon\lambda_4^2}{\gamma},
+\end{equation}
+which is uniformly bounded because $A_\varepsilon\le\pi$ and
+$\lambda_4\le\mu$. This gives positive curvature in every nonzero
+direction.
+
+Finally, Faber--Krahn gives
+\[
+ \frac{A_*\mu}{16\pi}
+ \ge\frac{j_{0,1}^2}{4}
+       \left(1+\frac{|Q|}{|P|}\right)>1.
+\]
+Here $j_{0,1}>2$ follows directly from the alternating series:
+for $s=t^2/4\in[0,1]$,
+$J_0(t)\ge1-s+s^2/4-s^3/36>0$.
+All first four eigenvalues tend to $\mu$, giving the claimed strict
+\Polya\ inequalities. The sufficient small clearance was not made
+numerically effective. By \eqref{eq:acceleration}, no curved path with
+nonzero initial velocity makes this simple stationary eigenvalue locally
+concave. Its known disk endpoint values do not alter that fact.
+
+\section{Smooth cutoffs, local cancellation, and convexification}
+\label{sec:cutoffs}
+
+\subsection{An exact smooth family and its flat detecting tests}
+
+Let $f\in C^\infty([0,\infty))$ be nondecreasing, zero on
+$[0,\alpha]$, and one on $[\beta,\infty)$, with
+$0<\alpha<\beta$. The alternative family
+\begin{equation}\label{eq:smooth-witness}
+ W_f(a)=c\int_0^\infty f(t)t^{-2}\dd t-\Tr f(S_a)
+       =\int_0^\infty f'(t)\left(\frac ct-M_a(t)\right)\dd t
+\end{equation}
+is smooth across crossings, exactly detects all strict violations as a
+family, and has positive disk boundary values. At a violating complete
+cluster $K$, choose the transition inside
+\[
+ \bigl(\max\{c/K,\mu_{K+1}\},\mu_K\bigr).
+\]
+Then $\Tr f(S)=K$ and $c\int f'(t)/t\dd t<K$, so $W_f<0$.
+But the trace stays exactly $K$ in a parameter neighborhood: the
+detecting witness is locally constant and every derivative vanishes.
+The analytic rational family \eqref{eq:main-trace} avoids this exact
+flatness.
+
+Moving the transition onto the spectrum introduces both divided-difference
+signs. Choose $\mu_H>\beta$, $\mu_M\in(\alpha,\beta)$ with
+$q=f'(\mu_M)>0$, and $\mu_L<\alpha$. Then
+\[
+ f'{}^{[1]}(\mu_H,\mu_M)
+     =-\frac q{\mu_H-\mu_M}<0,\qquad
+ f'{}^{[1]}(\mu_M,\mu_L)
+     =\frac q{\mu_M-\mu_L}>0.
+\]
+On the positive matrix $\diag(\mu_H,\mu_M,\mu_L)$, an affine
+perturbation supported in either of these two symmetric off-diagonal
+pairs realizes the corresponding trace-curvature sign. These are
+abstract positive matrices, not circular-domain realizations. They rule
+out a sign argument based on positivity and functional calculus alone.
+
+There is a useful local cancellation. Start with a negative gap-supported
+test $f_0$, and choose another smooth increasing step $h$ with
+$h'=q>0$ on an interval containing all occupied reciprocals and $h'=0$
+on an interval containing the unoccupied spectrum. Smooth the remaining
+edges in the lower gap and above the top occupied eigenvalue. For small
+$\delta>0$, the convex blend $f=(1-\delta)f_0+\delta h$ still has
+$W_f<0$. Locally its trace is an affine function of
+$\sum_{i\le K}\mu_i(S_a)$, so its derivatives use
+\eqref{eq:reciprocal-response} and internal gaps cancel. This does not
+produce one concave witness along a complete path: reaching a transition
+edge introduces new terms. Choosing a new cutoff independently at each
+parameter establishes no concavity of one fixed functional.
+
+\subsection{Exactly what convexification loses}
+
+In dimension $n$, define
+\[
+ \mathcal K_n=\{X\succeq0:\mu_j(X)\le c/j,\ 1\le j\le n\},
+ \qquad H_k=\sum_{j=1}^k\frac1j.
+\]
+The accepted convex-hull identity is
+\begin{equation}\label{eq:convex-hull}
+ \operatorname{conv}(\mathcal K_n)
+ =\left\{X\succeq0:\sum_{j=1}^k\mu_j(X)\le cH_k,
+                         \ 1\le k\le n\right\}.
+\end{equation}
+Ky Fan convexity gives one inclusion. For the other, let $B$ be Hermitian
+with decreasing eigenvalues $b_j$, and put $b_j^+=\max\{b_j,0\}$ and
+$b_{n+1}^+=0$. Then any $X$ on the right satisfies
+\[
+ \Tr(BX)\le\Tr(B_+X)
+ \le c\sum_{k=1}^n(b_k^+-b_{k+1}^+)H_k
+ =c\sum_{j=1}^n\frac{b_j^+}{j}.
+\]
+The last support value is attained in $\mathcal K_n$ by alignment with
+$B$ and eigenvalues $c/j$ in its positive eigendirections, zero
+elsewhere. The support functions agree. In particular, averaging
+permutations of $\diag(c,c/2,\ldots,c/n)$ gives
+$(cH_n/n)I_n$, violating the last individual bound by the factor $H_n$.
+
+One fixed infinite-dimensional example also preserves the correct Weyl
+coefficient and passes every power-trace bound. Let
+\[
+ D=\diag\left(\frac c2,\frac c3,\frac c4,\ldots\right)
+ \quad\text{on }\ell^2,
+\]
+and average four unitary conjugates cyclically permuting the first four
+coordinates and fixing the tail. Every constituent has
+$\mu_j=c/(j+1)<c/j$ and $j\mu_j\to c$. Their average $\overline D$
+has
+\begin{equation}\label{eq:averaging}
+ \mu_1=\cdots=\mu_4
+ =\frac c4\left(\frac12+\frac13+\frac14+\frac15\right)
+ =\frac{77c}{240}>\frac c4,
+\end{equation}
+with unchanged tail. For every $p>1$, Jensen on this block gives
+\[
+ \Tr\overline D^{\,p}\le\Tr D^p
+   =c^p\sum_{j\ge1}(j+1)^{-p}<c^p\zeta(p).
+\]
+For every $s>0$, the same example and the convex function
+$\psi_s(t)=t^2/(t+s)$ give convergent bounds
+\[
+ \Tr\psi_s(\overline D)\le\Tr\psi_s(D)
+       \le\sum_{j\ge1}\psi_s(c/j).
+\]
+Thus all these power traces, or this full positive regularized-resolvent
+family, are insufficient to recover the individual-rank target.
+This is an operator obstruction, not a domain counterexample. It does
+not contradict the exactness of \eqref{eq:main-trace}, whose scalar
+functions have signed curvature.
+
+\section{Reciprocal sums fail unconditional subharmonicity on circular domains}
+\label{sec:reciprocal}
+
+The cancellation in \eqref{eq:reciprocal-response} does not imply
+$\Delta_a\mathcal R_K\ge0$. The existing calculation proves failure
+on connected circular domains, including arbitrarily large isolated
+complete-cluster ranks.
+
+\subsection{The exact two-disk calculation}
+
+First take
+\[
+ U=B(c_1,r_1)\,\dot\cup\,B(c_2,r_2)\Subset\D,\qquad
+ r_1>r_2>0,\qquad L=|c_1-c_2|>r_1+r_2.
+\]
+The image radii under \eqref{eq:automorphism} are
+\[
+ R_i(a)=\frac{(1-|a|^2)r_i}{D_i(a)},\qquad
+ D_i(a)=1+2\operatorname{Re}(\bar a c_i)
+                  +|a|^2(|c_i|^2-r_i^2).
+\]
+Put
+\[
+ p(a)=\frac{R_1(a)^2}{R_1(a)^2+R_2(a)^2},\quad
+ q(a)=\log\frac{R_1(a)^2}{R_2(a)^2},\quad
+ s=r_1^2+r_2^2,\quad d=r_1^2-r_2^2.
+\]
+At zero,
+$\nabla\log D_i=2c_i$ and $\Delta\log D_i=-4r_i^2$;
+the common $(1-|a|^2)^2$ factor cancels from the ratio. Consequently
+\[
+ \nabla q(0)=-4(c_1-c_2),\qquad \Delta q(0)=8d.
+\]
+Since $p=(1+e^{-q})^{-1}$ and $p(0)=r_1^2/s$,
+\begin{align}
+ \Delta p(0)
+ &=p(0)(1-p(0))\bigl[\Delta q(0)
+                      +(1-2p(0))|\nabla q(0)|^2\bigr]\notag\\
+ &=8p(0)(1-p(0))d\left(1-\frac{2L^2}{s}\right)<0.
+ \label{eq:two-disk-laplacian}
+\end{align}
+Disjointness gives $L^2>(r_1+r_2)^2>s$, proving the sign.
+Also $\nabla p(0)=-4p(0)(1-p(0))(c_1-c_2)\ne0$:
+this example is nonstationary.
+
+The unique ground eigenvalue belongs to the larger disk near zero, so
+\[
+ \mathcal R_1^U(a)=\frac{p(a)}{\pi j_{0,1}^2}.
+\]
+The explicit choice $c_1=-c_2=1/2$, $r_1=1/4$, $r_2=1/8$ gives
+\begin{equation}\label{eq:rational-two-disks}
+ \Delta p(0)=-\frac{369}{250},\qquad
+ \Delta\mathcal R_1^U(0)
+       =-\frac{369}{250\pi j_{0,1}^2}.
+\end{equation}
+More generally, take a disk cluster endpoint
+$\lambda_K(\D)<\lambda_{K+1}(\D)$ and choose
+$r_2^2/r_1^2<\lambda_1(\D)/\lambda_K(\D)$. Then all first $K$
+eigenvalues come from the larger disk near zero, and
+\[
+ \mathcal R_K^U(a)=
+ \left(\frac1\pi\sum_{j=1}^K\lambda_j(\D)^{-1}\right)p(a).
+\]
+There are arbitrarily large eligible $K$, and the Laplacian is negative
+for each of them with geometry chosen for that rank.
+
+\subsection{Transfer to finite connected circular domains}
+
+Pack $\D\setminus\overline U$ in measure by increasing finite unions
+$K_n$ of separated closed interior disks and put $\Omega_n=\D\setminus
+K_n$. Each $\Omega_n$ is connected and circular, contains $U$, and
+$|\Omega_n\setminus U|\to0$. On the common energy space
+$\mathcal E=H_0^1(\D)$ with the Dirichlet inner product,
+\[
+ H_0^1(\Omega_n)\downarrow H_0^1(U).
+\]
+An intersection element vanishes almost everywhere outside $\overline U$;
+the smooth boundary of $U$ gives its zero trace. No assertion that the
+measure-zero packing residual has zero capacity is used. The
+energy-orthogonal projections satisfy $P_n\to P_U$ strongly.
+
+Let $\iota:\mathcal E\to L^2(\D)$ be the compact inclusion and
+$C(a)=\iota^*M_{J_a}\iota$. The family and its derivatives are compact
+and continuous in operator norm. Area convergence and strong projection
+convergence therefore give, near zero,
+\begin{equation}\label{eq:packing-C2}
+ \frac{P_nC(a)P_n}{\int_{\Omega_n}J_a}
+ \longrightarrow
+ \frac{P_UC(a)P_U}{\int_UJ_a}
+ \quad\text{in }C^2\text{ operator norm}.
+\end{equation}
+Their nonzero eigenvalues are the respective normalized reciprocals.
+The first $K$ eigenvalues of the limit form an isolated cluster; its
+Riesz spectral projector and trace converge in $C^2$. Hence
+\[
+ \Delta\mathcal R_K^{\Omega_n}(0)
+          \longrightarrow\Delta\mathcal R_K^U(0)<0.
+\]
+A sufficiently large finite packing gives the stated circular example.
+No effective packing stage was specified. Negative Laplacian does not
+imply negative curvature in every direction, and the point is
+nonstationary. This result leaves a chosen path, a stationary-point
+statement, and a deficit-sensitive sign open. It proves no violation of
+\Polya; the disconnected limit itself satisfies the inequality
+componentwise by the disk theorem.
+
+\section{The projected Cauchy inverse and exact holomorphic structure}
+\label{sec:cauchy}
+
+Define
+\[
+ (C_\Omega f)(z)=\frac1\pi\int_\Omega\frac{f(w)}{z-w}\dd A(w),
+ \qquad T_\Omega=C_\Omega Q_\Omega,
+\]
+where $Q_\Omega$ is the orthogonal projection off the full
+antiholomorphic Bergman space
+\[
+ \mathcal A^2_-(\Omega)=
+ \{f\in L^2(\Omega):\partial f=0\text{ in distributions}\},
+ \qquad \partial=(\partial_x-i\partial_y)/2.
+\]
+With $\bar\partial=(\partial_x+i\partial_y)/2$, the accepted
+factorization and range identities are
+\begin{equation}\label{eq:cauchy-factorization}
+ \Ran Q_\Omega=\bar\partial H_0^1(\Omega),\qquad
+ T_\Omega\bar\partial u=u,\qquad
+ T_\Omega T_\Omega^*=4H^{-1}.
+\end{equation}
+In particular, $s_j(T_\Omega)=2/\sqrt{\lambda_j(\Omega)}$.
+The projection is onto the full range appropriate to zero Dirichlet
+trace on every boundary component. It cannot be dropped.
+
+To expose a holomorphic parameter, set
+\[
+ \psi_b(z)=\phi_{\bar b}(z)=\frac{z+\bar b}{1+bz},\qquad
+ g_b(z)=(1+bz)^{-2},\qquad \psi_b'=(1-|b|^2)g_b.
+\]
+The pullbacks from $L^2(\psi_b\Omega)$ to $L^2(\Omega)$
+\[
+ U_+f=\psi_b'(f\circ\psi_b),\qquad
+ U_-f=\overline{\psi_b'}(f\circ\psi_b)
+\]
+are unitary, and $U_-Q_{\psi_b\Omega}U_-^{-1}=Q_\Omega$.
+The exact covariance is
+\begin{equation}\label{eq:covariance}
+ U_+T_{\psi_b\Omega}U_-^{-1}
+       =(1-|b|^2)M_{g_b}T_\Omega.
+\end{equation}
+Indeed,
+\[
+ \frac{\psi_b'(w)}{\psi_b(z)-\psi_b(w)}
+       =\frac1{z-w}+\frac b{1+bw}.
+\]
+The extra constant term annihilates $\Ran Q_\Omega$, since
+$(1+\bar b\bar w)^{-1}$ is antiholomorphic. Multiplication by
+$\psi_b'(z)$ then gives \eqref{eq:covariance}.
+
+Let $\mathcal B(b)=M_{g_b}T_\Omega$ and
+$\mathcal A(b)=\int_\Omega|g_b|^2\dd A$. Then $\mathcal B$ is a
+holomorphic compact-operator family, and
+\begin{equation}\label{eq:holomorphic-witness}
+ \frac{\pi k\,s_k(\mathcal B(b))^2}{\mathcal A(b)}
+ =\frac{4\pi k}{|\psi_b\Omega|\lambda_k(\psi_b\Omega)}.
+\end{equation}
+The exact weak-Schatten witness is therefore
+\[
+ W_\Omega(b)=\frac\pi{\mathcal A(b)}
+                  \sup_{k\ge1}k\,s_k(\mathcal B(b))^2,
+ \qquad\text{\Polya}\ \Longleftrightarrow\ W_\Omega(b)\le1.
+\]
+Weyl asymptotics give $W_\Omega\ge1$ and equality on every \Polya\
+domain, including the disk. This supremum has no strict disk boundary
+margin. Fixed-rank limits cannot simply be interchanged with the
+supremum over all ranks.
+
+There is more structure than holomorphy alone. For a bounded holomorphic
+multiplier $h$ with bounded derivative,
+\begin{equation}\label{eq:module}
+ M_hT_\Omega=T_\Omega M_h\quad\text{on }\Ran Q_\Omega.
+\end{equation}
+This follows from $\bar\partial(hu)=h\bar\partial u$ and
+$hu\in H_0^1(\Omega)$. No sharp sign theorem from this module identity
+and \eqref{eq:paired-identity} has been obtained.
+
+\subsection{Area-normalized fixed states have both curvature signs}
+
+For $0\ne u\in H_0^1(\Omega)$ define
+\[
+ q_u(b)=\frac{\int_\Omega|g_b|^2|u|^2\dd A}
+                    {\int_\Omega|g_b|^2\dd A}.
+\]
+Up to the fixed factor $\norm{\bar\partial u}_2^{-2}$, this is the
+normalized squared output norm on the genuine source
+$\bar\partial u\in\Ran Q_\Omega$. For a probability measure $\nu$,
+write $\Var_\nu(z)=\int|z|^2\dd\nu-|\int z\dd\nu|^2$.
+With $\mu=\dd A/A$ and $\nu_u=|u|^2\dd A/\norm u_2^2$,
+\begin{equation}\label{eq:variance-curvature}
+ \Delta_b\log q_u(0)=16\bigl(\Var_{\nu_u}(z)-\Var_\mu(z)\bigr).
+\end{equation}
+The calculation is
+\[
+ \partial_b\partial_{\bar b}\log\int|g_b|^2w\dd A
+ =\Var_{|g_b|^2w\dd A/\int|g_b|^2w\dd A}
+                       \left(-\frac{2z}{1+bz}\right),
+\]
+applied to $w=|u|^2$ and $w=1$, with
+$\Delta_b=4\partial_b\partial_{\bar b}$.
+
+On $\D$, the states $u_n(z)=z^n(1-|z|^2)$ have zero centroid and
+\[
+ \Var_{\nu_{u_n}}(z)
+ =\frac{\int_0^1x^{n+1}(1-x)^2\dd x}
+        {\int_0^1x^n(1-x)^2\dd x}
+ =\frac{n+1}{n+4},\qquad \Var_\mu(z)=\frac12.
+\]
+Thus $\Delta\log q_{u_0}(0)=-4$ and
+$\Delta\log q_{u_4}(0)=2$. Rotational symmetry makes both Hessians
+scalar, giving a strict local maximum and minimum respectively.
+The fully optimized disk spectrum is constant along its orbit; varying
+the optimizing source compensates for this fixed-state curvature.
+
+\subsection{Holomorphy alone does not control the sharp weak quantity}
+
+The entire matrix family
+\[
+ B_0(z)=\begin{pmatrix}1&2z\\0&1\end{pmatrix}
+\]
+has singular values $s_\pm=\sqrt{1+|z|^2}\pm|z|$, since
+$B_0B_0^*$ has trace $2+4|z|^2$ and determinant one. Consequently
+\[
+ W_0(z)=\max\{s_+^2,2s_-^2\}
+       =2(\sqrt{1+|z|^2}-|z|)^2<2=W_0(0)
+\]
+for $0<|z|<(2^{1/4}-2^{-1/4})/2$. In particular, on $|z|=1/10$,
+\[
+ W_0(z)=\frac{102-2\sqrt{101}}{50}<2.
+\]
+This is a strict interior maximum for a holomorphic invertible matrix
+family. It rules out a general holomorphic maximum principle for this
+exact weak quantity. It is an abstract example, not a domain
+realization; the constrained multiplication and Cauchy-range structure
+could still exclude a maximum above threshold one on actual domains.
+Replacing the witness by a norm or an exterior-power quantity needs a
+separate lossless implication back to individual ranks.
+
+\section{Why fixed trial spaces disappear at the endpoints}
+\label{sec:escape}
+
+On fixed copies of $L^2(\Omega)$ define
+\[
+ K_a=A_a^{-1/2}M_{\phi_a'}T_\Omega,
+ \qquad S_a=H^{-1/2}M_{J_a/A_a}H^{-1/2}.
+\]
+The covariance and conformal pullback give
+\[
+ s_j(K_a)=\frac2{\sqrt{F_j(a)}},\qquad
+ \mu_j(S_a)=\frac1{F_j(a)}.
+\]
+Nevertheless, as $|a|\to1$,
+\begin{equation}\label{eq:strong-zero}
+ K_a\to0,\qquad K_a^*\to0,\qquad S_a\to0
+ \quad\text{strongly},
+\end{equation}
+uniformly in approach direction for each fixed input vector. At the
+same time, every fixed singular value or eigenvalue has a positive disk
+limit by \eqref{eq:disk-limit}. Convergence is not in operator norm.
+
+The key uniform estimate is, for $w\in H_0^1(\Omega)$,
+\begin{equation}\label{eq:weighted-energy}
+ \int_\Omega J_a|w|^2\dd A
+ \le\lambda_1(\D)^{-1}\int_\Omega|\nabla w|^2\dd A.
+\end{equation}
+It follows by conformal invariance of energy and disk Poincar\'e after
+zero extension from $\Omega_a$. Approximate a fixed $u\in H_0^1(\Omega)$
+in energy by a compactly supported smooth function. On its support
+$J_a\to0$ uniformly in approach direction; \eqref{eq:weighted-energy}
+controls the approximation error. Thus $\int J_a|u|^2\to0$.
+
+Since $T_\Omega v\in H_0^1(\Omega)$ and
+$\norm{\nabla T_\Omega v}_2^2=4\norm{Q_\Omega v}_2^2$,
+this proves $K_a\to0$ strongly and gives
+$\norm{K_a}^2\le4/(A_a\lambda_1(\D))$. For compactly supported
+outputs, the multiplier in
+$K_a^*=A_a^{-1/2}T_\Omega^*M_{\overline{\phi_a'}}$ tends uniformly
+to zero; density and the uniform norm bound prove strong adjoint
+convergence. For $S_a$, positivity, convergence of its quadratic forms,
+and $0\le S_a\le(A_a\lambda_1(\D))^{-1}I$ give strong convergence.
+
+For every fixed finite-rank orthogonal projection $P$,
+\begin{equation}\label{eq:compression}
+ \norm{K_aP}\to0,\qquad \norm{PK_a}\to0,\qquad
+ \norm{PS_aP}\to0.
+\end{equation}
+Likewise $E_a=\mathbf1_{[\eta,\infty)}(S_a)\to0$ strongly for
+$\eta>0$, since $\norm{E_av}^2\le\eta^{-1}\ip v{S_av}$.
+If $\eta<1/(\pi\lambda_j(\D))$, these projectors still have rank
+at least $j$ near the boundary. The occupied subspaces escape every
+fixed finite-dimensional space. Any finite representation used along
+a complete path must adapt its subspaces, dimension, or representation.
+
+\subsection{An exact disk calculation for a fixed smooth state}
+
+Take $u_0(z)=1-|z|^2$ on $\D$ and $t=|a|^2$. Angular integration
+and the expansion of $(1+\bar a z)^{-2}$ give
+\begin{align}
+ \frac1\pi\int_\D J_a|u_0|^2\dd A
+ &=2(1-t)^2\sum_{n=0}^\infty
+           \frac{n+1}{(n+2)(n+3)}t^n\notag\\
+ &=2(1-t)^2\frac{(t-2)\log(1-t)-2t}{t^3}.
+ \label{eq:fixed-state-rate}
+\end{align}
+The continuous value at zero is $1/3$. The two identities used are
+\[
+ \int_0^1s^n(1-s)^2\dd s
+       =\frac2{(n+1)(n+2)(n+3)},\qquad
+ \frac{n+1}{(n+2)(n+3)}=-\frac1{n+2}+\frac2{n+3}.
+\]
+As $t\uparrow1$, \eqref{eq:fixed-state-rate} is asymptotic to
+$2(1-t)^2\log(1/(1-t))$. Every fixed smooth Dirichlet state on a
+circular domain satisfies $|u(z)|\le C_u(1-|z|^2)$, using its zero
+outer trace and boundedness on the compact interior. Hence the same
+expression bounds its transported mass at order
+$(1-|a|^2)^2\log(1/(1-|a|^2))$. This rate is for fixed states,
+not for optimizing eigenfunctions.
+
+\section{The precise continuation task}
+\label{sec:next}
+
+The operative candidate is \eqref{eq:main-trace}, with one finite pair
+$(E,p)$ selected by \eqref{eq:select-E}--\eqref{eq:detect-limit} and
+then held fixed. It already provides exact detection, regularity through
+multiplicities, and a positive boundary margin. The missing assertion is
+geometric.
+
+\begin{problem}[Sufficient local descent statement]\label{prob:descent}
+For every fixed circular domain and every fixed $E>0$, even $p\ge2$,
+exclude a negative interior local minimum of $\Psi_{E,p}$. One
+sufficient, stronger conclusion would be a direction $v\ne0$ at every
+negative stationary point such that
+\begin{equation}\label{eq:missing-sign}
+ \Tr\bigl(f_{E,p}'(S)\mathsf C_v
+       +D f_{E,p}'(S)[\mathsf B_v]\mathsf B_v\bigr)>0,
+\end{equation}
+equivalently $D^2\Psi_{E,p}[v,v]<0$.
+Another rigorously established local descent, including a suitable
+higher-order argument at a degenerate point, would suffice.
+\end{problem}
+
+A solution would contradict the attained negative minimum supplied by
+Proposition~\ref{prop:witness}, and hence prove \eqref{eq:target} via
+the circular reduction. This sufficient statement has not been proved.
+Its formulation is a concrete analytic continuation target, not a claim
+that the difficulty of \Polya\ has been reduced in an established sense.
+
+The original alternative remains to construct a two-sided path through a
+negative point for which this \emph{same} witness is concave throughout
+each negative component. That would use the path principle of
+Section~\ref{sec:setting}. The following constraints are already known
+and should guide either route.
+\begin{enumerate}
+ \item Use the deficit $\Psi_{E,p}<0$ and the weighted stationarity
+       condition \eqref{eq:stationarity}. Unconditional concavity is
+       false even for simple eigenvalues of explicit circular domains.
+ \item Retain the complete normalized derivatives
+       \eqref{eq:bv}--\eqref{eq:operator-derivatives}, all occupied
+       multiplicities, and the infinite tail in \eqref{eq:trace-hessian}.
+       Both scalar curvature regimes occur; a sign from the head alone
+       is insufficient.
+ \item If using reciprocal-sum cancellation through a local cutoff
+       blend, control the transition terms when continuing along one
+       path. Unconditional reciprocal-sum subharmonicity is false on
+       the required circular class.
+ \item If using the holomorphic family, retain the full Cauchy
+       projection, the module relation \eqref{eq:module}, and any
+       applicable paired-coordinate constraints. Holomorphy and scalar
+       normalized-state estimates alone do not imply the sharp bound.
+ \item If using finite trial spaces along the path, allow adaptation
+       near the endpoints. Fixed spaces lose the entire nonzero disk
+       spectrum by \eqref{eq:compression}. Convex spectral norms or
+       power-trace estimates require an exact implication back to the
+       individual-rank target; the explicit averaging example defeats
+       the automatic implication.
+\end{enumerate}
+The next decisive calculation is to estimate the signed terms in
+\eqref{eq:trace-hessian} under a genuine negative witness and its
+stationarity constraints, using the geometric structure above, without
+changing $(E,p)$ or dropping the tail. No such estimate is currently
+available. A failure of this sufficient curvature strategy would not
+itself disprove \Polya.
+
+\section{Evidence carried forward and scope of this handoff}
+\label{sec:evidence}
+
+The established statements above are the existing analytic results,
+with bounded independent internal readings already completed for the
+main witness, covariance, convexification, five-hole example,
+reciprocal-sum transfer, and boundary escape. They are accepted for
+continuation. This consolidation adds no mathematical verification.
+The only external theorem needed specifically for the orbit endpoints
+is the strict disk result stated in Section~\ref{sec:setting}; standard
+min--max, Faber--Krahn, compact Sobolev embedding, and boundary Cauchy
+uniqueness are used in the displayed reductions and examples.
+
+Prior exact-arithmetic checks covered the contact identities in
+$\mathbb Q(\sqrt2)$, pocket areas, finite matrix examples, disk moments,
+and the coefficient $-369/250$ in \eqref{eq:rational-two-disks}.
+They did not compute or enclose any continuum PDE eigenvalues. The
+recorded outward-rounded area enclosures are
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Lower bound & Upper bound\\
+\midrule
+$|Q|$ & $0.013699890859$ & $0.013699890860$\\
+$\pi\rho^2$ & $0.092479853126$ & $0.092479853127$\\
+$|P|$ & $0.209566224804$ & $0.209566224805$\\
+$A_*$ & $0.893064462653$ & $0.893064462654$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These checks used rational arithmetic in $\mathbb Q(\sqrt2)$, rational
+enclosures of $\sqrt2$ from integer square roots, and the Machin identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with alternating-series bounds
+from forty terms. The displayed definitions and formulas specify the
+needed quantities completely; no external code or data file is required
+to continue the mathematics.
+
+No explicit small-clearance threshold in Theorem~\ref{thm:fivehole},
+effective finite packing stage in Section~\ref{sec:reciprocal},
+formal proof-assistant verification, or new literature-priority claim
+is supplied. These limitations do not change the accepted qualitative
+statements. There is no missing companion needed for the formulas or
+continuation task presented here.
+
+The final status is: the circular reduction, analytic trace witness and
+its derivative formulas, specified obstructions, Cauchy covariance, and
+endpoint escape are established inputs; the deficit-sensitive descent
+or path-concavity lemma and unrestricted planar Dirichlet \Polya\ remain
+open. The constructions refute the explicitly stated unconditional
+mechanisms, not the conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+arXiv:2203.07696, Theorem~1.2.
+\href{https://arxiv.org/html/2203.07696v4}{Public full text}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{two-sided-muxf6bius-paths-proof-attempt-and-exact-obstructions}{%
+\section{Two-sided Möbius paths: proof attempt and exact obstructions}\label{two-sided-muxf6bius-paths-proof-attempt-and-exact-obstructions}}
+
+Prepared 26 October 2026.
+
+\textbf{The full planar Dirichlet Pólya conjecture is not proved by this investigation.} The proposed path principle is sufficient, but neither the existing tools nor the new calculations below establish the necessary curvature sign in the presence of an actual Pólya violation. No domain counterexample is obtained.
+
+The investigation produces an explicit circular-domain obstruction even at a \textbf{simple} eigenvalue, an exact analytic family detecting all strict violations, a circular-domain obstruction to unconditional reciprocal-sum subharmonicity, a Möbius covariance retaining the full Dirichlet Cauchy projection, and a theorem explaining why fixed trial spaces lose the endpoint spectrum. These are analytic results with bounded internal cross-checks. Their exact scopes are distinguished below.
+
+\hypertarget{1-target-and-the-valid-path-principle}{%
+\subsection{1. Target and the valid path principle}\label{1-target-and-the-valid-path-principle}}
+
+The target is \[
+|G|\lambda_k(G)\ge4\pi k\qquad(k\ge1)
+\] for every nonempty bounded open planar set, with Friedrichs Dirichlet eigenvalues counted with multiplicity. The existing finite-packing reduction preserves any strict violation, at the same rank, on a disk minus finitely many positively separated closed interior disks. It imposes no uniform bound on hole number or geometry.
+
+For one such domain \(\Omega\), put \[
+\phi_a(z)=\frac{z+a}{1+\bar a z},\qquad
+F_k(a)=|\phi_a\Omega|\lambda_k(\phi_a\Omega).
+\] The existing concentric-disk sandwich gives, for each fixed \(k\), \[
+F_k(a)\to\pi\lambda_k(\mathbb D)>4\pi k
+\quad(|a|\to1),
+\] uniformly in direction. The strict disk inequality is the external input \href{https://arxiv.org/html/2203.07696v4\#Thmtheorem1.2}{Filonov--Levitin--Polterovich--Sher, Theorem 1.2}, checked in the preceding discussion. The sandwich and reduction were read in their complete original arguments; the external disk proof was not repeated.
+
+Suppose \(a:(-1,1)\to\mathbb D\) passes through the tested parameter and approaches \(|a|=1\) at both ends. A continuous witness \(h(t)\) with nonnegative endpoint limits cannot be negative if it is concave on each component of \(\{h<0\}\): each such component has endpoint values zero, while concavity puts its interior above its zero chord. Thus global concavity is unnecessary. Negative second derivatives of separate eigenbranches are insufficient at a crossing; concavity is required for the actual ordered witness.
+
+Parameterization matters. A nonconstant concave function on the entire real line cannot have finite limits at both ends. We use a finite parameter interval. At a stationary point, however, the second derivative along a path depends only on its tangent and the Hessian; acceleration cannot alter its sign.
+
+\hypertarget{2-an-actual-circular-domain-with-positive-curvature-in-every-direction}{%
+\subsection{2. An actual circular domain with positive curvature in every direction}\label{2-an-actual-circular-domain-with-positive-curvature-in-every-direction}}
+
+The complete self-contained proof is in \protect\hyperlink{f-local-response-result-md}{local-response/RESULT.md}.
+
+Set \[
+r=\sqrt2-1,\qquad d=2-\sqrt2,\qquad \rho=3-2\sqrt2.
+\] Remove the central disk of radius \(\rho-\varepsilon\) and four disks of radius \(r-\varepsilon\), centered at \(d,-d,id,-id\), from \(\mathbb D\). For sufficiently small positive \(\varepsilon\), this smooth connected five-hole domain has \[
+\lambda_1<\lambda_2=\lambda_3<\lambda_4<\lambda_5.
+\] The active eigenvalue \(\lambda_4\) is simple, its normalized Möbius value is stationary at zero, and \[
+D_a^2F_4(0)
+=\frac{32A_\varepsilon\lambda_4^2m_\varepsilon^2}
+{\lambda_4-\lambda_2}I_2+O(1)\longrightarrow+\infty,
+\] where \(m_\varepsilon\to m>0\) and the remainder is uniformly bounded. Every nonzero tangent direction therefore has positive second derivative. In particular, no path through this point can make \(F_4\) locally concave; allowing a curved path does not repair the sign. A path with zero initial speed also cannot be concave through a strict interior minimum unless it is locally constant.
+
+The proof uses an eight-pocket contact limit. Four outer pockets carry an isolated four-dimensional ground-state band; four smaller inner pockets have strictly higher ground energy. Mixed boundary ordering in one quadrant identifies the four full-domain ranks. Multiplication by \(x\) and \(y\) couples the top state to two lower states whose gaps close, producing the two positive inverse-gap terms. The full upper-spectrum contribution remains bounded.
+
+Crucially, \[
+A_\varepsilon\lambda_1>16\pi
+\] for sufficiently small \(\varepsilon\), so all first four ranks satisfy Pólya. This refutes unconditional concavity or unconditional negative curvature at simple stationary points. It leaves a curvature statement \textbf{conditional on a true Pólya deficit} open. No numerical clearance threshold is claimed.
+
+\hypertarget{3-smooth-witnesses-can-retain-the-sharp-counting-condition}{%
+\subsection{3. Smooth witnesses can retain the sharp counting condition}\label{3-smooth-witnesses-can-retain-the-sharp-counting-condition}}
+
+The full derivations are in \protect\hyperlink{f-spectral-functional-result-md}{spectral-functional/RESULT.md}.
+
+Let \(H=-\Delta_\Omega^D\), \(J_a=|\phi_a'|^2\), \(A_a=\int_\Omega J_a\), and \[
+S_a=H^{-1/2}M_{J_a/A_a}H^{-1/2},\qquad
+\mu_j(S_a)=\frac1{F_j(a)},\qquad c=\frac1{4\pi}.
+\] For every smooth nondecreasing step \(f\), zero near zero and one above a finite positive threshold, set \[
+W_f(a)=c\int_0^\infty f(t)t^{-2}\,dt-\operatorname{Tr}f(S_a).
+\] Then:
+
+\begin{itemize}
+\tightlist
+\item
+  Pólya at every rank is equivalent to \(W_f(a)\ge0\) for every such \(f\).
+\item
+  Every strict violation is detected by a single smooth test, retaining the whole active eigenvalue cluster.
+\item
+  Each \(W_f\) is smooth across eigenvalue crossings and has a strictly positive disk endpoint limit.
+\end{itemize}
+
+This resolves the multiplicity and sharpness requirements for a \textbf{family} of smooth witnesses. The missing issue is curvature. A detecting transition wholly inside a spectral gap makes \(W_f\) locally constant. If the transition meets the spectrum, the exact trace Hessian is \[
+\frac{d^2}{dt^2}\operatorname{Tr}f(S(t))
+=\sum_i f'(\mu_i)C_{ii}
+ +\sum_{i,j}\frac{f'(\mu_i)-f'(\mu_j)}{\mu_i-\mu_j}|B_{ij}|^2,
+\] with the diagonal divided difference interpreted as \(f''\), and \(B=S'(0)\), \(C=S''(0)\). The actual normalized Möbius derivatives are retained explicitly in the branch report. The two edges of every nontrivial smooth step give divided differences of opposite signs. Abstract positive-matrix examples realize both signs; no geometric sign theorem has been proved for actual circular domains.
+
+Convexification does not supply a lossless replacement. In finite dimension, the closed convex hull of \(\{\mu_j\le c/j\}\) is exactly the larger region \[
+\sum_{j=1}^k\mu_j\le c\sum_{j=1}^k\frac1j.
+\] One fixed positive compact countermodel, with the correct Weyl coefficient and a strict admissible spectrum before averaging, satisfies \textbf{all} Pólya-implied power-trace bounds and the indicated full positive regularized-resolvent family, yet violates the fourth individual bound. This is an operator obstruction, not a Euclidean-domain realization.
+
+\hypertarget{an-analytic-successor-that-avoids-the-flat-cutoff}{%
+\subsubsection{An analytic successor that avoids the flat cutoff}\label{an-analytic-successor-that-avoids-the-flat-cutoff}}
+
+The stronger concrete candidate is proved in \protect\hyperlink{f-analytic-witness-md}{analytic\_witness.md}. For \(E>0\) and even integer \(p\ge2\), define \[
+\boxed{\quad
+\Psi_{E,p}(a)=\frac{E}{4p\sin(\pi/p)}
+-\sum_{j=1}^{\infty}\frac1{1+(F_j(a)/E)^p}.
+\quad}
+\] This family is exactly equivalent to Pólya, detects every strict violation with a finite pair \((E,p)\), is real analytic through every crossing, and has strictly positive fixed-\((E,p)\) disk endpoint values. A negative member therefore has an attained interior minimum. Unlike the compact-step test, it cannot be constant negative on an open neighborhood.
+
+The threshold \(E\) refers to the area-normalized eigenvalues. If a complete cluster ends at \(K\) with \(F_K<4\pi K\), choose \[
+F_K<E<\min\{F_{K+1},4\pi K\}.
+\] Then \(\Psi_{E,p}\to E/(4\pi)-K<0\) as even \(p\to\infty\); one finite \(p\) suffices. The trace Hessian above remains valid with \(f(t)=(Et)^p/(1+(Et)^p)\), with all infinite sums absolutely convergent. Its scalar second derivative changes sign at \(Et=((p-1)/(p+1))^{1/p}\). The occupied spectrum and the remote tail lie in different sign regimes. This is the exact unresolved curvature issue; no sharp sign theorem is claimed.
+
+\hypertarget{the-reciprocal-sum-cancellation-also-has-a-domain-level-limit}{%
+\subsubsection{The reciprocal-sum cancellation also has a domain-level limit}\label{the-reciprocal-sum-cancellation-also-has-a-domain-level-limit}}
+
+The \protect\hyperlink{f-structure-reciprocal-sum-obstruction-md}{reciprocal-sum proof} refutes the unconditional sign \[
+\Delta_a\sum_{j\le K}F_j(a)^{-1}\ge0
+\] on connected circular domains, including arbitrarily large isolated complete-cluster ranks. For two unequal disjoint disks, the first suitable occupied sum is a positive multiple of their larger disk's Möbius area fraction \(p(a)\), and \[
+\Delta p(0)=8p(0)(1-p(0))(r_1^2-r_2^2)
+\left(1-\frac{2|c_1-c_2|^2}{r_1^2+r_2^2}\right)<0.
+\] Nested finite circular approximations preserve the strict sign through \(C^2\) convergence of the compact energy-space operators. This is an existence proof of actual circular examples; it does not specify a numerical packing stage. The point is nonstationary, so it refutes the universal Laplacian sign while leaving a directional or deficit-sensitive criterion open.
+
+\hypertarget{4-exact-holomorphic-structure-and-endpoint-escape}{%
+\subsection{4. Exact holomorphic structure and endpoint escape}\label{4-exact-holomorphic-structure-and-endpoint-escape}}
+
+The \protect\hyperlink{f-structure-report-md}{structure report} proves, with all holes included, \[
+U_+T_{\phi\Omega}U_-^{-1}=M_{\phi'}T_\Omega,
+\qquad T_\Omega=C_\Omega Q_\Omega.
+\] The extra rank-one term in the Möbius-transformed Cauchy kernel vanishes precisely through orthogonality to the full antiholomorphic Bergman space. With \(g_b(z)=(1+bz)^{-2}\), \[
+\frac{\pi k\,s_k(M_{g_b}T_\Omega)^2}{\int_\Omega|g_b|^2}
+=\frac{4\pi k}{|\phi_{\bar b}\Omega|\lambda_k(\phi_{\bar b}\Omega)}.
+\] Thus holomorphy is available without dropping the essential Dirichlet projection. Two direct calculations show why it does not automatically give the needed maximum principle: area-normalized norms of genuine fixed Dirichlet states have both curvature signs even on the disk, and the sharp weak-Schatten quantity has a strict interior maximum on an explicit holomorphic two-by-two matrix family. The latter is an abstract example.
+
+The supremum over all ranks equals one on every Pólya domain, including the disk, by Weyl asymptotics. It has no strict disk boundary margin. Fixed-rank limits alone do not justify taking the boundary limit through that supremum.
+
+The new \protect\hyperlink{f-boundary-escape-md}{boundary-escape theorem} gives another exact limitation. On fixed Hilbert spaces, \[
+K_a=A_a^{-1/2}M_{\phi_a'}T_\Omega\to0,
+\qquad K_a^*\to0,
+\qquad S_a\to0
+\] strongly as \(|a|\to1\), although every fixed singular value/eigenvalue has a positive disk limit. Every fixed finite input or output compression therefore vanishes. The optimizing subspaces escape every fixed finite-dimensional space. A fixed transported trial space cannot recover the endpoint spectrum; adaptive spaces remain possible.
+
+\hypertarget{5-verification-and-evidence-boundaries}{%
+\subsection{5. Verification and evidence boundaries}\label{5-verification-and-evidence-boundaries}}
+
+\begin{itemize}
+\tightlist
+\item
+  The complete arguments used from the circular reduction, Möbius roadmap, normalized response, projected Cauchy factorization, and their corrective successors were read. Existing supplied results outside this scope were not reaudited.
+\item
+  The new covariance, smooth-witness, convex-hull, and five-hole arguments received independent bounded mathematical reviews. The five-hole review corrected an overbroad sentence about coordinate couplings; only couplings of the active top state vanish in the claimed cases. The full Hessian proof is unaffected.
+\item
+  The boundary-escape proof received an independent check of its energy approximation, uniformity, strong-adjoint conclusion, and finite-compression implications. The explicit disk rate was then checked by its displayed convergent series. The analytic rational witness received an independent check of its exact constant, cluster endpoints, dominated limits, trace-norm analyticity, and absolute Hessian convergence. The reciprocal-sum sign and its full circular approximation proof were independently read and checked.
+\item
+  \href{2026-10-26-mobius-path-concavity/computations/check_exact.py}{computations/check\_exact.py} was executed with assertions enabled. Its \href{2026-10-26-mobius-path-concavity/computations/exact_checks.json}{receipt} records exact rational/quadratic-field checks of all five-hole contact identities, rigorous area inequalities using alternating-series bounds for \(\pi\), the operator averaging example, the holomorphic matrix comparison, disk moments, and the exact two-disk coefficient \(-369/250\). The inequalities \(0<|Q|<\pi\rho^2<|P|\) were verified. The circular approximation is an analytic proof, not an executed finite packing.
+\item
+  No continuum PDE eigenvalues were computed or enclosed, no allowable \(\varepsilon\) was numerically certified, and no Lean proof or external peer review is claimed. Agreement among readers is not a formal certificate. No literature-priority claim is made.
+\end{itemize}
+
+
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: try to prove full planar Dirichlet Pólya using a two-sided Möbius path and a sharp spectral witness concave on its negative set.
+\item
+  Status: \textbf{open} full conjecture and the deficit-sensitive path-curvature estimate; \textbf{proved internal analytic results} with bounded independent checks are the five-hole positive Hessian example, exact smooth and analytic witness families, the specified functional-calculus and actual reciprocal-sum obstructions, exact projected-Cauchy covariance, and boundary escape.
+\item
+  Hypotheses, conventions, and domain or data regime: arbitrary bounded open target; finite separated circular reduction; full Friedrichs eigenvalues with multiplicities; ordinary area; finite path parameter interval; abstract matrix examples are distinguished from actual-domain constructions.
+\item
+  Inputs read and canonical dependencies: \href{2026-10-14-circular-counterexample-reduction.tex}{circular reduction}; \href{2026-10-19-circular-proof-roadmaps.tex}{Möbius roadmap}, \href{2026-10-19-circular-proof-roadmaps.tex}{execution}, and \href{2026-10-19-circular-proof-roadmaps.tex}{continuation}, in their relevant complete arguments; Note 11's module identities in the structure branch; external strict disk theorem as identified above.
+\item
+  Established result or first unresolved implication: the explicit analytic \(\Psi_{E,p}\) has exact detection and positive endpoint limits, but its constrained geometric second derivatives have no established favorable sign under an actual deficit. Unconditional concavity fails even for a simple eigenvalue of an explicit circular domain.
+\item
+  Attempts ruled out, with the precise obstruction: simple-eigenvalue regularity and curved paths cannot remove the five-hole positive Hessian; gap-supported cutoffs are flat; general smooth steps have opposite-sign divided differences; convex spectral sums lose individual-rank information; reciprocal sums need not be subharmonic even on circular domains; holomorphy and scalar normalized curvature alone fail; fixed finite trial spaces lose the endpoint spectrum.
+\item
+  Files created or changed: this report; the three linked initial branch reports; structure/reciprocal\_sum\_obstruction.md; analytic\_witness.md; boundary\_escape.md; computations/check\_exact.py and its exact\_checks.json receipt. Only the new investigation directory was changed.
+\item
+  Numerical evidence and unavailable material: exact arithmetic checks only; no numerical PDE spectrum, no missing companion needed for the new arguments, no effective five-hole clearance threshold.
+\item
+  Checks actually completed and their limits: complete written derivations, bounded independent analytic reviews, exact arithmetic execution; no full conjecture proof, domain counterexample, exhaustive spectral certificate, or formal verification.
+\item
+  Next decisive calculation or lemma: for the explicit analytic \(\Psi_{E,p}\), estimate the negative divided-difference contribution using the full normalized Möbius derivatives and a true negative witness, without changing \(E,p\) or discarding the tail. A proposed alternative based on constant-derivative occupied cutoffs must quantify its transition terms along one common path; independently selecting a favorable cutoff at each point does not establish concavity.
+\end{itemize}
+
+\protect\hypertarget{f-analytic-witness-md}{}{}
+
+\emph{Originally \texttt{analytic\_witness.md} in the run folder.}
+
+\hypertarget{an-analytic-sharp-witness-for-the-muxf6bius-path}{%
+\subsection{An analytic sharp witness for the Möbius path}\label{an-analytic-sharp-witness-for-the-muxf6bius-path}}
+
+Prepared 26 October 2026. This supplies a concrete analytic family for the proposed argument. It removes eigenvalue-crossing singularities and the locally constant gap cutoffs of the first smoothing construction. \textbf{The required curvature inequality remains unproved.}
+
+Fix a finite separated circular domain \(\Omega\). Use \[
+F_j(a)=|\phi_a\Omega|\lambda_j(\phi_a\Omega),\qquad
+S_a=H^{-1/2}M_{J_a/A_a}H^{-1/2},\qquad
+\mu_j(S_a)=F_j(a)^{-1},
+\] with the conventions in the main report. Set \(c=(4\pi)^{-1}\). For \(E>0\) and an even integer \(p\ge2\), define \[
+\boxed{\quad
+\Psi_{E,p}(a)=\frac{E}{4p\sin(\pi/p)}
+-\operatorname{Tr}\left[(ES_a)^p\bigl(I+(ES_a)^p\bigr)^{-1}\right].
+\quad}
+\tag{1}
+\] Equivalently, \[
+\Psi_{E,p}(a)=\frac{E}{4p\sin(\pi/p)}
+-\sum_{j=1}^{\infty}\frac1{1+(F_j(a)/E)^p}.
+\] Here \(E\) is a threshold for the \textbf{area-normalized} eigenvalues, not the physical Laplace energy. Keeping that distinction avoids changing the target under the deformation.
+
+\hypertarget{exactness-analyticity-and-endpoint-sign}{%
+\subsubsection{Exactness, analyticity, and endpoint sign}\label{exactness-analyticity-and-endpoint-sign}}
+
+\textbf{Proposition.} The following statements hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At each fixed parameter, all Pólya inequalities are equivalent to \(\Psi_{E,p}\ge0\) for every \(E>0\) and every even \(p\ge2\).
+\item
+  Every strict violation is detected by one finite pair \((E,p)\).
+\item
+  For each fixed pair, \(\Psi_{E,p}\) is real analytic on the parameter disk, including at all eigenvalue crossings.
+\item
+  Its boundary limit is the strictly positive corresponding disk value, uniformly in approach direction.
+\end{enumerate}
+
+\textbf{Proof.} Put \[
+f_{E,p}(t)=\frac{(Et)^p}{1+(Et)^p},\qquad
+M_a(t)=\#\{j:\mu_j(S_a)>t\}.
+\] The elementary beta integral gives \[
+c\int_0^\infty f_{E,p}(t)t^{-2}\,dt
+=cE\int_0^\infty\frac{x^{p-2}}{1+x^p}\,dx
+=\frac{E}{4p\sin(\pi/p)}.
+\] Integration by parts and the layer-cake identity therefore give \[
+\Psi_{E,p}(a)=\int_0^\infty f_{E,p}'(t)
+\left(\frac c t-M_a(t)\right)dt.
+\tag{2}
+\] The boundary terms vanish because \(p>1\), and the traces converge because \(S_a\) is Hilbert--Schmidt. If Pólya holds, \(M_a(t)\le c/t\), proving nonnegativity.
+
+Conversely, if \(F_j(a)<4\pi j\), replace \(j\) by the last index \(K\) of its complete eigenvalue cluster. Then \(F_K(a)<4\pi K\) and \(F_K(a)<F_{K+1}(a)\). Choose \[
+F_K(a)<E<\min\{F_{K+1}(a),4\pi K\}.
+\tag{3}
+\] As even \(p\to\infty\), \[
+\Psi_{E,p}(a)\longrightarrow\frac E{4\pi}-K<0.
+\tag{4}
+\] Indeed the finite head tends to its exact count, while the tail with \(E\mu_j<1\) is dominated, uniformly over \(p\ge2\), by \((E\mu_j)^2\), a summable sequence. Thus a finite even \(p\) already detects the violation. No rank or cluster is lost.
+
+For analyticity, \(a\mapsto S_a\) is real analytic with values in the Hilbert--Schmidt class: \(H^{-1/2}\) belongs to Schatten class four and the normalized multiplier is analytic in operator norm locally. Thus \((ES_a)^p\) is analytic in trace norm for every integer \(p\ge2\). The inverse \((I+(ES_a)^p)^{-1}\) is locally analytic in operator norm; for real parameters it is positive and bounded by one. Taking its product with \((ES_a)^p\) and then its trace proves the assertion. Even integers are sufficient for (4); no fractional-power regularity is needed.
+
+For fixed \(E,p\), the disk sandwich gives fixed-index convergence and \(\mu_j(S_a)\le2c/j\) near the boundary. The tail is uniformly dominated by \((2cE/j)^p\). It follows that \[
+\Psi_{E,p}(a)\to\Psi_{E,p}(\mathbb D)>0.
+\tag{5}
+\] The strict sign follows from (2), the strict disk count \(M_{\mathbb D}(t)<c/t\), and \(f_{E,p}'(t)>0\) for every \(t>0\). Fixed-index convergence is uniform in approach direction, and the uniform tail bound gives the same uniformity in (5). ∎
+
+Thus a negative witness has an attained interior global minimum. Unlike a compactly supported transition wholly in a spectral gap, this analytic witness cannot be constant negative on an open set: analyticity would make it constant throughout the connected parameter disk, contradicting (5). This observation does \textbf{not} exclude a degenerate minimum with zero Hessian or a minimum whose first nonzero variation has order greater than two.
+
+The proof makes no uniform assertion in \(p\), \(E\), hole count, or geometry. It first selects one violating domain and then one finite detecting pair. That is sufficient for exclusion of all strict violations if the curvature theorem below can be proved.
+
+\hypertarget{the-exact-remaining-curvature}{%
+\subsubsection{The exact remaining curvature}\label{the-exact-remaining-curvature}}
+
+Along a twice differentiable parameter path, write \(B=S'(0)\), \(C=S''(0)\), and use an orthonormal eigenbasis for \(S(0)\). Then \[
+\Psi_{E,p}''(0)=
+-\sum_i f_{E,p}'(\mu_i)C_{ii}
+-\sum_{i,j}f_{E,p}'{}^{[1]}(\mu_i,\mu_j)|B_{ij}|^2.
+\tag{6}
+\] The divided difference is interpreted as \(f''\) on coincident eigenvalues. This formula is basis invariant on full clusters. The first sum converges absolutely by the Hilbert--Schmidt Cauchy--Schwarz inequality: \(f'(S)\) is Hilbert--Schmidt because \(f'(t)=O(t^{p-1})\) at zero, and \(C\) is Hilbert--Schmidt. The second sum is bounded absolutely by \(\sup|f''|\|B\|_2^2\). Isolated-cluster differentiation followed by these bounds justifies the infinite spectral sums.
+
+For a straight path \(a=tv\), the derivatives in (6) are exactly \[
+B=A^{-1}H^{-1/2}M_{b_v}H^{-1/2},\qquad
+C=A^{-1}H^{-1/2}M_{c_v}H^{-1/2},
+\] where \(A=|\Omega|\), \(s_v=v\cdot z\), and brackets denote uniform area averages: \[
+b_v=-4(s_v-\langle s_v\rangle),
+\] \[
+c_v=24(s_v^2-\langle s_v^2\rangle)
+-4|v|^2(|z|^2-\langle|z|^2\rangle)
+-32\langle s_v\rangle(s_v-\langle s_v\rangle).
+\tag{7}
+\] For acceleration \(w\), replace \(c_v\) by \(c_v+b_w\). At a stationary point of \(\Psi\), the resulting scalar acceleration term is zero.
+
+The scalar derivatives are explicit: \[
+f'(t)=\frac{pE^pt^{p-1}}{(1+(Et)^p)^2},
+\] \[
+f''(t)=\frac{pE^pt^{p-2}\bigl[(p-1)-(p+1)(Et)^p\bigr]}
+{(1+(Et)^p)^3}.
+\tag{8}
+\] They change curvature at \[
+t_*=E^{-1}\left(\frac{p-1}{p+1}\right)^{1/p}.
+\] For the detecting choice (3), the occupied eigenvalues satisfy \(\mu_j\ge\mu_K>1/E>t_*\), while the sufficiently remote tail lies below \(t_*\). Both scalar curvature regimes therefore occur on the actual spectrum. No sign of (6) follows from positivity or smoothness alone.
+
+\textbf{Unproved sufficient lemma.} For every fixed \(E,p\), every negative interior local minimum of \(\Psi_{E,p}\) has a direction \(v\ne0\) for which (6) is strictly negative, or another rigorously established local descent. Combined with (3)--(5), this would prove full Pólya. A global path whose witness is concave on its negative set would also suffice. This investigation proves neither statement.
+
+This is a concrete analytic candidate, not a claimed reduction in the difficulty of the conjecture. Its advantage over the original ordered eigenvalue is that all derivatives exist at crossings and the sharp counting implication is explicit. Its unresolved sign still contains the genuine geometric information.
+
+\hypertarget{a-local-cancellation-that-does-not-yet-patch-along-a-path}{%
+\subsubsection{A local cancellation that does not yet patch along a path}\label{a-local-cancellation-that-does-not-yet-patch-along-a-path}}
+
+The compact-step family allows a complementary local test. Start with a negative gap-supported step \(f_0\). Choose another smooth increasing step \(h\) whose derivative is a positive constant \(q\) on an interval containing all occupied reciprocal eigenvalues, and zero on an interval containing the unoccupied spectrum; smooth its edges in the intervening lower gap and above the top occupied value. For sufficiently small \(\delta>0\), \(f=(1-\delta)f_0+\delta h\) is still detecting. Near the base point its trace is an affine function of \[
+\sum_{j\le K}\mu_j(S_a),
+\] so all its local derivatives are proportional to those of the reciprocal Ky Fan sum. Internal inverse-gap terms cancel.
+
+This local maneuver does not produce a single concave functional along the complete path. When eigenvalues reach an edge of either transition, additional terms enter and the local formula changes. Moreover, \protect\hyperlink{f-structure-reciprocal-sum-obstruction-md}{the reciprocal-sum obstruction} shows that the unconditional favorable Laplacian sign fails on actual circular domains, including arbitrarily large complete-cluster ranks. Any successful continuation must control these transition contributions using an actual deficit; selecting a different cutoff independently at each point supplies no concavity argument.
+
+\hypertarget{handoff-1}{%
+\subsubsection{Handoff}\label{handoff-1}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: construct a globally analytic, cluster-safe family that witnesses sharp Pólya and has known positive Möbius endpoint values.
+\item
+  Status: \textbf{proved} exactness, finite detection, analyticity, endpoint positivity, and the displayed derivative identities; \textbf{open} the required deficit-sensitive curvature or descent lemma.
+\item
+  Hypotheses, conventions, and domain or data regime: one fixed finite separated circular domain; even integer \(p\ge2\); normalized threshold \(E>0\); all ranks and multiplicities retained.
+\item
+  Inputs read and canonical dependencies: normalized conformal mass family and disk endpoint argument; complete smooth-step proof and trace Hessian in the spectral-functional branch. The elementary beta integral supplies the explicit constant.
+\item
+  Established result or first unresolved implication: the candidate removes both crossings and exactly flat gap cutoffs, but (6) has no established geometric sign at a negative minimum.
+\item
+  Attempts ruled out, with the precise obstruction: neither analyticity, positivity, nor local reciprocal-sum cancellation proves the full-path curvature; both scalar curvature regimes occur on the exact spectrum.
+\item
+  Files created or changed: this report only.
+\item
+  Numerical evidence and unavailable material: no numerical spectral data or missing companion required.
+\item
+  Checks actually completed and their limits: independent analytic check of the constant, cluster endpoints, dominated limits, trace-norm analyticity and absolute Hessian convergence; no sharp sign proof or formal verification.
+\item
+  Next decisive calculation or lemma: estimate the negative divided-difference contribution in (6), using (7) and a true negative witness, without changing \(E,p\) or discarding the tail; any cutoff-patching argument must additionally pay its transition terms.
+\end{itemize}
+
+\protect\hypertarget{f-boundary-escape-md}{}{}
+
+\emph{Originally \texttt{boundary\_escape.md} in the run folder.}
+
+\hypertarget{fixed-trial-spaces-disappear-at-the-muxf6bius-endpoints}{%
+\subsection{Fixed trial spaces disappear at the Möbius endpoints}\label{fixed-trial-spaces-disappear-at-the-muxf6bius-endpoints}}
+
+Prepared 26 October 2026. This analytic result belongs to the requested path-concavity investigation. It concerns the exact Dirichlet family, including all holes. It does not prove or refute Pólya.
+
+Let \(\Omega\subset\mathbb D\) be a disk with finitely many separated closed interior disks removed. Write \(H=-\Delta_\Omega^D\), \(A_a=|\phi_a\Omega|\), \(J_a=|\phi_a'|^2\), and \[
+\phi_a(z)=\frac{z+a}{1+\bar a z},\qquad
+T=C_\Omega Q_\Omega,
+\] where \(Q_\Omega\) projects off the full antiholomorphic Bergman space. The already established Cauchy factorization gives \[
+T\bar\partial u=u\quad(u\in H_0^1(\Omega)),\qquad
+T=2H^{-1/2}V^*,\quad V^*V=I,\quad VV^*=Q_\Omega.
+\] Define operators on fixed copies of \(L^2(\Omega)\) by \[
+K_a=A_a^{-1/2}M_{\phi_a'}T,
+\qquad
+S_a=H^{-1/2}M_{J_a/A_a}H^{-1/2}.
+\] The covariance proved in \protect\hyperlink{f-structure-report-md}{the structure report} and conformal pullback give \[
+s_j(K_a)=\frac{2}{\sqrt{A_a\lambda_j(\phi_a\Omega)}},
+\qquad
+\mu_j(S_a)=\frac1{A_a\lambda_j(\phi_a\Omega)}.
+\]
+
+\textbf{Proposition.} As \(|a|\to1\), the operators \(K_a\), \(K_a^*\), and \(S_a\) converge strongly to zero, uniformly in the direction of approach for every fixed input vector. Nevertheless, for each fixed \(j\), \[
+s_j(K_a)\longrightarrow\frac2{\sqrt{\pi\lambda_j(\mathbb D)}}>0,
+\qquad
+\mu_j(S_a)\longrightarrow\frac1{\pi\lambda_j(\mathbb D)}>0.
+\] For every fixed finite-rank orthogonal projection \(P\), \[
+\|K_aP\|\to0,\qquad \|PK_a\|\to0,\qquad
+\|PS_aP\|\to0.
+\] These assertions are compatible: convergence is strong, not in operator norm, and the spectral subspaces move with the parameter.
+
+\textbf{Proof.} For every \(w\in H_0^1(\Omega)\), conformal invariance of Dirichlet energy, followed by the disk Poincaré inequality for its transformed zero extension, gives \[
+\int_\Omega J_a|w|^2
+\le\frac1{\lambda_1(\mathbb D)}\int_\Omega|\nabla w|^2.
+\tag{1}
+\] The constant is independent of \(a\). For a fixed \(u\in H_0^1(\Omega)\), approximate \(u\) in the energy norm by \(f\in C_c^\infty(\Omega)\). On the support of \(f\), contained in \(\{|z|\le q\}\) for some \(q<1\), \[
+J_a(z)\le\frac{(1-|a|^2)^2}{(1-q)^4}.
+\] Thus \(\int J_a|f|^2\to0\), uniformly in the direction of \(a\). Applying (1) to \(u-f\), and then letting the approximation error tend to zero, proves \[
+\int_\Omega J_a|u|^2\longrightarrow0.
+\tag{2}
+\]
+
+For \(v\in L^2(\Omega)\), take \(u=Tv\in H_0^1(\Omega)\). Since \(A_a\to\pi\), (2) proves \(K_av\to0\). Also \(\|\nabla Tv\|_2^2=4\|Q_\Omega v\|_2^2\), so (1) gives the uniform bound, near the parameter boundary, \[
+\|K_a\|^2\le\frac4{A_a\lambda_1(\mathbb D)}.
+\tag{3}
+\] For a compactly supported \(w\in L^2(\Omega)\), the multiplier \(\overline{\phi_a'}\) tends uniformly to zero on its support. Therefore \[
+K_a^*w=A_a^{-1/2}T^*M_{\overline{\phi_a'}}w\to0.
+\] Density of compactly supported functions and (3) extend the conclusion to every fixed output vector.
+
+To treat \(S_a\), put \(u=H^{-1/2}v\in H_0^1(\Omega)\). Equation (2) gives \(\langle v,S_av\rangle\to0\). The energy identity \(\|\nabla H^{-1/2}v\|_2=\|v\|_2\) and (1) give \[
+0\le S_a\le\frac1{A_a\lambda_1(\mathbb D)}I.
+\] Consequently \(\|S_av\|^2\le\|S_a\|\langle v,S_av\rangle\to0\). Strong convergence is uniform on the unit sphere of a fixed finite-dimensional space, proving the compression statements. The positive limits of individual singular values and eigenvalues are exactly the prior disk-sandwich endpoint theorem. ∎
+
+The same proof shows that, for each fixed \(\eta>0\), the spectral projections \(E_a=\mathbf1_{[\eta,\infty)}(S_a)\) converge strongly to zero: \[
+\|E_av\|^2\le\eta^{-1}\langle v,S_av\rangle\to0.
+\] If \(\eta<1/(\pi\lambda_j(\mathbb D))\), their ranks are at least \(j\) near the boundary. Thus nonzero limiting spectral information escapes every fixed finite-dimensional space.
+
+\hypertarget{a-quantitative-check-on-a-smooth-fixed-state}{%
+\subsubsection{A quantitative check on a smooth fixed state}\label{a-quantitative-check-on-a-smooth-fixed-state}}
+
+On the disk let \(u_0(z)=1-|z|^2\) and \(t=|a|^2\). Direct angular integration gives \[
+\frac1\pi\int_{\mathbb D}J_a|u_0|^2
+=2(1-t)^2\sum_{n=0}^\infty
+\frac{n+1}{(n+2)(n+3)}t^n
+=2(1-t)^2\frac{(t-2)\log(1-t)-2t}{t^3}.
+\tag{4}
+\] At \(t=0\), the continuous value is \(1/3\). To verify the series, expand \((1+\bar a z)^{-2}\), integrate the angular cross terms to zero, and use \(\int_0^1s^n(1-s)^2ds=2/[(n+1)(n+2)(n+3)]\). Summing \((n+1)/[(n+2)(n+3)]=-1/(n+2)+2/(n+3)\) gives the closed form.
+
+In particular, (4) is asymptotic to \[
+2(1-t)^2\log\frac1{1-t}\quad(t\uparrow1).
+\] On a fixed circular domain, every fixed smooth Dirichlet state satisfies \(|u(z)|\le C_u(1-|z|^2)\): use the zero outer trace in a smooth outer collar, and boundedness on its compact complement. Thus (4) bounds its normalized transported mass by \(O((1-|a|^2)^2\log(1/(1-|a|^2)))\), uniformly in direction. This rate concerns fixed states, not optimizing eigenfunctions.
+
+\hypertarget{implication-and-limits}{%
+\subsubsection{Implication and limits}\label{implication-and-limits}}
+
+A proof using a single transported finite trial space cannot recover the nonzero disk endpoint spectrum. Any finite-dimensional calculation spanning the complete path must allow its trial space, dimension, or representation to adapt near the endpoint. This does not prevent local finite certificates or the smooth spectral witnesses in \protect\hyperlink{f-spectral-functional-result-md}{the spectral-functional report}, whose occupied subspaces move with \(a\). It also does not allow interchange of the boundary limit with a supremum over all ranks.
+
+Inputs: the complete Cauchy factorization in the October 19 Möbius continuation; the complete disk-sandwich boundary proof in its roadmap; the new covariance derivation. The proof above was independently checked by a second reader. No PDE numerical experiment or formal proof assistant was used.
+
+\hypertarget{handoff-2}{%
+\subsubsection{Handoff}\label{handoff-2}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: determine whether fixed spectral/trial spaces can carry the proposed Möbius path to its known endpoints.
+\item
+  Status: \textbf{proved} strong-zero limits and finite-compression obstruction; full Pólya remains \textbf{open}.
+\item
+  Hypotheses, conventions, and domain or data regime: one fixed finite separated circular domain, full Dirichlet form domain and antiholomorphic Bergman projection; fixed-vector limits uniform in direction.
+\item
+  Inputs read and canonical dependencies: Cauchy factorization and disk-sandwich argument identified above; covariance in the structure report.
+\item
+  Established result or first unresolved implication: positive fixed-rank disk limits coexist with vanishing fixed trial spaces; no sharp counting estimate follows.
+\item
+  Attempts ruled out, with the precise obstruction: a fixed finite input or output space cannot reproduce the endpoint spectral values.
+\item
+  Files created or changed: this new report only.
+\item
+  Numerical evidence and unavailable material: no numerical spectral data or missing companion required.
+\item
+  Checks actually completed and their limits: analytic energy approximation, strong/strong-adjoint limits, finite-dimensional uniformity, and exact disk series; bounded independent analytic review, without formal verification.
+\item
+  Next decisive calculation or lemma: if using a finite representation along the path, construct an adaptive occupied space while retaining its exact counting rank and controlling the resulting curvature terms.
+\end{itemize}
+
+\protect\hypertarget{f-local-response-result-md}{}{}
+
+\emph{Originally \texttt{local-response/RESULT.md} in the run folder.}
+
+\hypertarget{a-simple-strictly-convex-muxf6bius-minimum-on-an-explicit-five-hole-domain}{%
+\subsection{A simple strictly convex Möbius minimum on an explicit five-hole domain}\label{a-simple-strictly-convex-muxf6bius-minimum-on-an-explicit-five-hole-domain}}
+
+Prepared 26 October 2026. This is a new analytic obstruction to an unconditional concavity or descent principle. It is \textbf{not} a counterexample to Pólya, and it does not refute an implication that uses an actual Pólya deficit.
+
+\hypertarget{exact-result}{%
+\subsubsection{Exact result}\label{exact-result}}
+
+Put
+
+For \(0<\varepsilon<\rho\), define the separated circular domain
+
+\[
+\Omega_\varepsilon=\mathbb D\setminus\left(
+\overline{B(0,\rho-\varepsilon)}\cup
+\bigcup_{c\in\{d,-d,id,-id\}}\overline{B(c,r-\varepsilon)}
+\right).
+\]
+
+Write \(A_\varepsilon=|\Omega_\varepsilon|\), and use all Friedrichs Dirichlet eigenvalues in increasing order, with multiplicities. Let
+
+\[
+\phi_a(z)=\frac{z+a}{1+\bar az},\qquad
+F_{4,\varepsilon}(a)=|\phi_a(\Omega_\varepsilon)|
+\lambda_4(\phi_a(\Omega_\varepsilon)).
+\]
+
+\textbf{Theorem.} For all sufficiently small positive \(\varepsilon\),
+
+\[
+\lambda_1<\lambda_2=\lambda_3<\lambda_4<\lambda_5,
+\]
+
+and \(\lambda_4\) is simple. The point \(a=0\) is stationary and its full two-dimensional Möbius Hessian is positive definite. In fact, for positive numbers \(m_\varepsilon\to m>0\) and \(g_\varepsilon=\lambda_4-\lambda_2\to0\),
+
+where the remainder is uniformly bounded as \(\varepsilon\downarrow0\). Thus its least Hessian eigenvalue tends to \(+\infty\). Nevertheless,
+
+\[
+A_\varepsilon\lambda_j(\Omega_\varepsilon)>4\pi j
+\qquad(1\le j\le4)
+\]
+
+for sufficiently small positive \(\varepsilon\).
+
+For each such fixed \(\varepsilon\), every \(C^2\) parameter path \(a(t)\) with \(a(0)=0\) and \(a'(0)\ne0\) has
+
+\[
+\frac{d^2}{dt^2}F_{4,\varepsilon}(a(t))\bigg|_{t=0}>0.
+\]
+
+The path acceleration cannot change this sign, because the first derivative vanishes. Both endpoint degenerations of any complete disk-automorphism geodesic still have the usual disk spectral limit.
+
+\hypertarget{geometry-and-limiting-components}{%
+\subsubsection{Geometry and limiting components}\label{geometry-and-limiting-components}}
+
+The identities
+
+\[
+d+r=1,\qquad \sqrt2d=2r,\qquad \rho+r=d
+\]
+
+show that, at \(\varepsilon=0\), neighboring cardinal holes are tangent, each is tangent to the outer circle, and the central hole is tangent to each cardinal hole. Shrinking all five hole radii by \(\varepsilon\) gives positive containment gap \(\varepsilon\) and pairwise gaps at least \(2\varepsilon\) for the pairs that meet at the limit. The domains are smooth, connected, and invariant under the dihedral group \(D_4\).
+
+The limiting open complement \(\Omega_*\) has eight components: four congruent outer pockets \(P\), one in each quadrant, and four congruent inner pockets \(Q\), also one in each quadrant. Their common boundaries meet only at the twelve contact points. In the first quadrant, the tangency of the holes centered at \((d,0)\) and \((0,d)\) separates the outer and inner pockets. The central disk removes the origin and separates the four inner pockets from one another.
+
+Before deleting the central disk, the central curvilinear square \(T\) has area
+
+\[
+|T|=2d^2-\pi r^2=(4-\pi)\rho.
+\]
+
+Indeed, the diamond of cardinal centers has area \(2d^2=4r^2\), and the four sectors facing its interior have total area \(\pi r^2\). The central disk lies in the closure of \(T\), touching its four sides at the axial nearest points. Consequently
+
+\[
+|Q|=\frac{(4-\pi)\rho-\pi\rho^2}{4}.
+\tag{2}
+\]
+
+This is positive: \(4-\pi-\pi\rho=4-\pi(1+\rho)>0\), for example by \(\pi<22/7\) and \(\rho<1/5\), which give \(\pi(1+\rho)<132/35<4\). Moreover,
+
+\[
+|Q|<\frac{(4-\pi)\rho}{4}<\pi\rho^2.
+\tag{3}
+\]
+
+For the last inequality, \(\pi>3\) and \(\rho>1/6\) give \(4-\pi<1<4\pi\rho\). The bounds \(1/6<\rho<1/5\) follow directly by squaring the positive rational comparisons with \(\sqrt2\).
+
+The outer first-quadrant pocket contains
+
+\[
+B((d,d),\rho)\subset P.
+\tag{4}
+\]
+
+For the outer circle, \(\sqrt2d+\rho=1\). For either adjacent cardinal hole, the distance from \((d,d)\) to its center is \(d=r+\rho\). Thus the open disk is internally tangent to the outer circle and externally tangent to those two holes. Its distances from the other cardinal hole centers are larger. It misses the central hole because \(\sqrt2d>2\rho\); explicitly, \(\sqrt2d-2\rho=2(3\sqrt2-4)>0\). The disk is in the outer component because its center is radially beyond the cardinal-hole tangency point.
+
+Let \(j=j_{0,1}\). Faber--Krahn and (3)--(4) give
+
+\[
+\lambda_1(Q)\ge\frac{\pi j^2}{|Q|}
+>\frac{j^2}{\rho^2}\ge\lambda_1(P)=:\mu.
+\tag{5}
+\]
+
+Each pocket is connected, so its first eigenvalue is simple. Hence the first four eigenvalues of \(\Omega_*\) are \(\mu\), and
+
+\[
+\Lambda:=\lambda_5(\Omega_*)
+=\min\{\lambda_2(P),\lambda_1(Q)\}>\mu.
+\tag{6}
+\]
+
+\hypertarget{convergence-through-the-contacts}{%
+\subsubsection{Convergence through the contacts}\label{convergence-through-the-contacts}}
+
+All form domains are extended by zero into \(H_0^1(\mathbb D)\). They decrease as \(\varepsilon\downarrow0\). Their intersection is exactly \(H_0^1(\Omega_*)\).
+
+Here is the point requiring care. A function in the intersection vanishes in the interiors of the five limiting holes. Away from the twelve tangency points, every boundary arc is smooth, and the ordinary zero-extension/trace characterization puts the function locally in the Dirichlet form domain of the corresponding limiting pocket. Let \(C\) be the finite contact set. There are logarithmic cutoffs \(\chi_n\), vanishing near \(C\), equal to one away from shrinking neighborhoods of \(C\), with \(\int|\nabla\chi_n|^2\to0\). For a bounded \(H^1\) function, multiplication by these cutoffs converges in \(H^1\): the gradient-of-cutoff term is bounded by its squared \(L^\infty\) norm times \(\int|\nabla\chi_n|^2\), and the remaining terms vanish by absolute continuity of the integral. For an arbitrary function, apply this argument first to its bounded truncations, which converge in \(H^1\). The cutoff functions have zero traces on the remaining smooth arcs and avoid every contact, so ordinary local approximation by smooth compactly supported functions applies. This proves membership in \(H_0^1(\Omega_*)\). The reverse inclusion follows from \(\Omega_*\subset\Omega_\varepsilon\).
+
+The min--max principle and compactness of \(H_0^1(\mathbb D)\hookrightarrow L^2(\mathbb D)\) now show
+
+\[
+\lambda_j(\Omega_\varepsilon)\longrightarrow\lambda_j(\Omega_*)
+\qquad(j\ge1).
+\tag{7}
+\]
+
+For completeness, the eigenvalues are monotone increasing toward finite limits bounded above by the limiting-domain eigenvalues. A subsequence of the first \(j\) orthonormal eigenfunctions converges weakly in \(H^1\) and strongly in \(L^2\). Each limit belongs to every fixed earlier form domain, and hence to their intersection. The limits remain orthonormal. The min--max principle on their limiting span gives the reverse bound and thus equality. The same argument for a whole isolated band gives norm convergence of its finite-dimensional \(L^2\) spectral projections. This proof uses no boundary regularity across a tangency and no tunneling-rate estimate.
+
+Area is explicit:
+
+\[
+A_\varepsilon=\pi\bigl[1-4(r-\varepsilon)^2-(\rho-\varepsilon)^2\bigr]
+\longrightarrow A_*=4(|P|+|Q|)>0.
+\tag{8}
+\]
+
+\hypertarget{full-rank-mixed-boundary-ordering-and-simplicity}{%
+\subsubsection{Full rank, mixed boundary ordering, and simplicity}\label{full-rank-mixed-boundary-ordering-and-simplicity}}
+
+The four limiting outer pockets are permuted by reflections in the axes. Let \(f_{\sigma,\tau}\) be their positive normalized ground states, extended by zero, with \(\sigma,\tau\in\{-1,1\}\) indicating the quadrant. The four vectors
+
+\[
+f_{\alpha\beta}=
+\frac12\sum_{\sigma,\tau=\pm1}
+\sigma^\alpha\tau^\beta f_{\sigma,\tau},
+\qquad \alpha,\beta\in\{0,1\},
+\tag{9}
+\]
+
+are an orthonormal parity basis for the limiting isolated four-dimensional band. The convention is that parity index 1 means odd across the corresponding axis. Projection convergence preserves its one-dimensional contribution in each parity sector for all sufficiently small positive \(\varepsilon\).
+
+Equivalently, restrict to the connected quadrant domain
+
+\[
+U_\varepsilon=\Omega_\varepsilon\cap\{x>0,y>0\}.
+\]
+
+It is the quarter disk with the central corner cut off and two mutually disjoint circular indentations attached to its straight sides; the positive gaps between the disks and the outer circle make it connected. Each parity sector is the Laplacian on \(U_\varepsilon\) with Dirichlet conditions on all physical circular boundaries, and a Dirichlet condition on an artificial axial boundary for odd reflection, or a Neumann condition for even reflection. The available axial segments have positive length: on each positive axis they include \((\rho-\varepsilon,\rho+\varepsilon)\) and \((1-\varepsilon,1)\).
+
+For small \(\varepsilon\), the one eigenvalue of the low band in each parity sector is its \textbf{first} mixed eigenvalue. Indeed, its limit is \(\mu\), while the limiting second eigenvalue in that same parity sector is bounded below by the positive gap in (6). Denote these four first mixed eigenvalues by \(\nu_{00},\nu_{10},\nu_{01},\nu_{11}\).
+
+Form inclusion and strictness give
+
+\[
+\nu_{00}<\nu_{10}=\nu_{01}<\nu_{11}.
+\tag{10}
+\]
+
+The middle equality follows from reflection across \(x=y\). To justify each strict inequality, adding a Dirichlet condition on a nonempty open axial segment restricts the form domain. If the two ground eigenvalues were equal, a normalized ground-state minimizer in the smaller form domain would also minimize on the larger form domain. It would therefore satisfy both zero trace and the natural zero Neumann condition on that open segment. Local reflection, elliptic regularity away from the segment endpoints, and boundary Cauchy uniqueness force this eigenfunction to vanish identically, a contradiction. First mixed eigenvalues are simple because \(U_\varepsilon\) is connected and positivity gives the usual simple ground state.
+
+The isolated-band count and (10) prove exactly
+
+\[
+\lambda_1=\nu_{00}<\lambda_2=\lambda_3=\nu_{10}=\nu_{01}
+<\lambda_4=\nu_{11}<\lambda_5.
+\tag{11}
+\]
+
+No symmetry sector has been used in place of the full counting rank: the active simple eigenvalue is rank four in the full domain.
+
+\hypertarget{coordinate-couplings-and-the-hessian}{%
+\subsubsection{Coordinate couplings and the Hessian}\label{coordinate-couplings-and-the-hessian}}
+
+Choose normalized real parity eigenfunctions \(u_{\alpha\beta,\varepsilon}\) with signs such that their zero extensions converge in \(L^2(\mathbb D)\) to (9). The reflection across \(x=y\) fixes \(u_{11,\varepsilon}\) and interchanges \(u_{10,\varepsilon}\) with \(u_{01,\varepsilon}\), with consistent signs. Let \(f=f_{+,+}\), and set
+
+\[
+m=\int_P x f^2=\int_P y f^2>0,
+\qquad
+m_\varepsilon=\langle xu_{11,\varepsilon},u_{01,\varepsilon}\rangle
+=\langle yu_{11,\varepsilon},u_{10,\varepsilon}\rangle.
+\tag{12}
+\]
+
+The equalities for \(m\) follow from the diagonal reflection symmetry of \(P\). It is positive because \(P\) lies in the positive quadrant and its ground state is nonzero. The four disjoint supports in (9) give exactly
+
+\[
+\langle xf_{11},f_{01}\rangle=m,
+\qquad \langle yf_{11},f_{10}\rangle=m.
+\]
+
+Boundedness of coordinate multiplication and strong \(L^2\) convergence imply \(m_\varepsilon\to m\). All other coordinate couplings of the active state \(u_{11,\varepsilon}\) to the four-dimensional band vanish by parity. Couplings between other pairs, such as \(\langle xu_{00,\varepsilon},u_{10,\varepsilon}\rangle\), need not vanish and are not used here. In particular,
+
+\[
+\langle xu_{11,\varepsilon},u_{00,\varepsilon}\rangle
+=\langle yu_{11,\varepsilon},u_{00,\varepsilon}\rangle=0.
+\tag{13}
+\]
+
+The geometric centroid is zero, and \(u_{11,\varepsilon}^2\) is even in both coordinates. Thus the normalized simple eigenvalue \(F_{4,\varepsilon}\) is stationary at zero. At a simple stationary eigenvalue \(\lambda=\lambda_4\), conformal pullback and twice differentiating the normalized mass equation give
+
+\[
+D^2F[v,v]=-A\lambda\int C_vu^2
+-32A\lambda^2\sum_{n\ne4}
+\frac{|\langle(v\cdot z)u,u_n\rangle|^2}{\lambda_n-\lambda},
+\tag{14}
+\]
+
+where, because the geometric centroid is zero,
+
+\[
+C_v=24\left((v\cdot z)^2-\frac1A\int_\Omega(v\cdot z)^2\right)
+-4|v|^2\left(|z|^2-\frac1A\int_\Omega|z|^2\right).
+\tag{15}
+\]
+
+One derivation, including the normalization and signs, is as follows. Put \(J_a=|\phi_a'|^2\), \(\rho_a=J_a/(A^{-1}\int J_a)\); the fixed-domain equation is \(AHu(a)=F(a)\rho_a u(a)\). At \(a=tv\), \(\rho'_0=-4v\cdot z\), \(\rho''_0=C_v\), and stationarity gives \(\langle u,u'\rangle=0\). If \(R=(H-\lambda)^{-1}\) on \(u^\perp\), differentiating once gives \(u'=\lambda R\rho'_0u\). Pairing the twice-differentiated equation with \(u\) yields \(F''=-A\lambda\langle C_vu,u\rangle-2A\lambda^2\langle\rho'_0u,R\rho'_0u\rangle\), which is (14). The whole series converges absolutely for each fixed \(\varepsilon>0\).
+
+Let \(g_\varepsilon=\lambda_4-\lambda_2>0\), which tends to zero by (7). Equations (12)--(13) show that the entire contribution of the first three eigenfunctions to (14) is
+
+\[
+\frac{32A_\varepsilon\lambda_4^2m_\varepsilon^2}
+{g_\varepsilon}|v|^2.
+\tag{16}
+\]
+
+There is no unfavorable omitted term from a collapsing gap to the ground state: its coordinate couplings vanish exactly.
+
+For the upper remainder choose
+
+\[
+c=\frac{\Lambda-\mu}{2}>0.
+\]
+
+For all sufficiently small \(\varepsilon\), (7) and \(\lambda_4\le\mu\) give \(\lambda_n-\lambda_4\ge c\) for every \(n\ge5\). Parseval and \(|z|<1\) imply
+
+\[
+0\le\sum_{n\ge5}
+\frac{|\langle(v\cdot z)u,u_n\rangle|^2}{\lambda_n-\lambda_4}
+\le\frac{|v|^2}{c}.
+\tag{17}
+\]
+
+Also \(|\int C_vu^2|\le28|v|^2\). Hence the remainder in (1), as a quadratic form, has absolute value at most
+
+\[
+\left(28A_\varepsilon\lambda_4+
+\frac{32A_\varepsilon\lambda_4^2}{c}\right)|v|^2,
+\tag{18}
+\]
+
+uniformly bounded because \(A_\varepsilon\le\pi\) and \(\lambda_4\le\mu\). The leading coefficient in (16) tends to \(+\infty\), proving (1) and positive definiteness. Since \(\lambda_4\) is simple, \(F_{4,\varepsilon}\) is smooth near zero; a positive definite Hessian gives a strict local minimum.
+
+\hypertarget{threshold-and-exact-limit-of-the-normalized-value}{%
+\subsubsection{Threshold and exact limit of the normalized value}\label{threshold-and-exact-limit-of-the-normalized-value}}
+
+The example stays above the relevant threshold. By Faber--Krahn,
+
+\[
+\frac{A_*\mu}{16\pi}
+=\frac{(|P|+|Q|)\mu}{4\pi}
+\ge\frac{j^2}{4}\left(1+\frac{|Q|}{|P|}\right)>1.
+\tag{19}
+\]
+
+Here \(j>2\) can be checked without decimal Bessel values. For \(0\le t\le2\), put \(s=t^2/4\in[0,1]\). The alternating series gives
+
+including \(s=1\), where the right side is \(2/9\). Thus \(j_{0,1}>2\). Since all first four eigenvalues converge to \(\mu\), (19) also gives \(A_\varepsilon\lambda_1>16\pi\) for sufficiently small \(\varepsilon\), and hence the stated inequalities at all ranks \(1\le j\le4\).
+
+The disk-automorphism endpoint statement is independent of the local positive Hessian. For each fixed positive \(\varepsilon\), all holes form a compact subset of \(\mathbb D\), and the concentric-disk sandwich proves \(F_{4,\varepsilon}(a)\to\pi\lambda_4(\mathbb D)\) uniformly in direction as \(|a|\to1\). Thus known positive endpoint values do not force an interior concavity or descent direction.
+
+\hypertarget{scope-and-relation-to-prior-arguments}{%
+\subsubsection{Scope and relation to prior arguments}\label{scope-and-relation-to-prior-arguments}}
+
+The October 19 execution already proves a three-hole strict conical minimum and a two-hole family with one divergent positive Hessian direction. It also prints diagnostic simple-eigenvalue examples with two positive directions. The new point here is an \textbf{explicit five-hole family with a simple full-domain rank-four eigenvalue and an analytic proof that the entire two-dimensional Hessian is positive definite}. No finite-element computation or assumed spectral ordering is used.
+
+Read dependencies: complete original Möbius roadmap; execution sections on strict cones, circular convergence, actual three-hole cones, exact simple matrix response, actual inverse-gap degeneration, supporting kernels and collective responses, and its complete independent boundary derivation and final missing theorem; the continuation's complete first-response/enlargement argument and its scope assessment. The proof above is self-contained once the standard min--max principle, Faber--Krahn, compact Sobolev embedding and elliptic Cauchy uniqueness are admitted. The normalized mass derivative is rederived here.
+
+Precise source pointers relative to the project root:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{research/circular-holes/2026-10-19-circular-proof-roadmaps.tex}, sections 3--6: endpoint limit, mass derivatives and simple/cluster response.
+\item
+  \texttt{research/circular-holes/2026-10-19-circular-proof-roadmaps.tex}, sections 2--5 and 9--10: circular approximation, actual three-hole cone, matrix Hessian, one-direction inverse-gap blowup, boundary verification and missing deficit-sensitive sign.
+\item
+  \texttt{research/circular-holes/2026-10-19-circular-proof-roadmaps.tex}, section 3: larger first-response space and why Möbius local minimality differs from unrestricted shape minimality.
+\end{itemize}
+
+No claim of literature novelty is made. No external source was newly used to assert a literature-dependent result; this is an internal analytic derivation. No new theorem about subthreshold configurations follows: an implication that explicitly uses \(A\lambda_k<4\pi k\) remains open. Nor does the example show that a switch to another spectral witness cannot work at an actual violating configuration.
+
+\hypertarget{handoff-3}{%
+\subsubsection{Handoff}\label{handoff-3}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: test whether two-sided Möbius paths and simple-eigenvalue curvature can supply unconditional descent; prove the explicit five-hole theorem (1).
+\item
+  Status: \textbf{proved analytic obstruction to unconditional concavity}, subject to independent audit; full planar Pólya and the deficit-sensitive local sign remain \textbf{open}.
+\item
+  Hypotheses, conventions, and domain or data regime: the displayed smooth five-hole circular domains, sufficiently small positive clearance; full Friedrichs spectrum with all multiplicities; active eigenvalue is simple rank four.
+\item
+  Inputs read and canonical dependencies: the Möbius sources identified above; complete proof and constants are reproduced here.
+\item
+  Established result or first unresolved implication: every nonzero Möbius direction has positive curvature at the displayed stationary eigenvalue; no relation is established between an actual Pólya deficit and exclusion of such a simple minimum.
+\item
+  Attempts ruled out, with the precise obstruction: unconditional concavity, unconditional existence of a negative Möbius Hessian direction at a simple stationary eigenvalue, and the idea that both favorable endpoint limits force a local descent path. Lower-mode coordinate couplings produce two independent positive inverse-gap terms.
+\item
+  Files created or changed: this report only; canonical sources are unchanged.
+\item
+  Numerical evidence and unavailable material: none used; no explicit allowable clearance threshold is evaluated, and no tunneling asymptotic or finite spectral certificate is claimed.
+\item
+  Checks actually completed and their limits: exact geometry, area, parity, mixed-boundary ordering, contact-capacity convergence, normalized-mass differentiation and uniform upper-tail estimate were derived analytically. No numerical run, formal proof assistant, TeX compilation or literature-priority search was performed.
+\item
+  Next decisive calculation or lemma: derive a bound using the actual deficit and the complete occupied spectrum that excludes the positive two-dimensional response; lower-rank Pólya inequalities without an active deficit do not control it.
+\end{itemize}
+
+\protect\hypertarget{f-spectral-functional-result-md}{}{}
+
+\emph{Originally \texttt{spectral-functional/RESULT.md} in the run folder.}
+
+\hypertarget{smooth-spectral-witnesses-and-the-curvature-lost-by-smoothing}{%
+\subsection{Smooth spectral witnesses and the curvature lost by smoothing}\label{smooth-spectral-witnesses-and-the-curvature-lost-by-smoothing}}
+
+Prepared 26 October 2026. This is a bounded analytic investigation of the proposed two-sided Möbius-path argument. It proves an exact family of smooth, cluster-invariant witnesses for Pólya and two obstructions to obtaining their required curvature from spectral functional calculus alone. It proves neither full Pólya nor a domain counterexample.
+
+\hypertarget{1-exact-normalized-inverse-and-the-desired-sign}{%
+\subsubsection{1. Exact normalized inverse and the desired sign}\label{1-exact-normalized-inverse-and-the-desired-sign}}
+
+Fix a finite separated circular domain
+
+\[
+\Omega=\mathbb D\setminus\bigcup_{i=1}^m\overline{B(c_i,r_i)},
+\qquad A=|\Omega|,
+\]
+
+with the positive Friedrichs Dirichlet Laplacian \(H\). Let
+
+\[
+\phi_a(z)=\frac{z+a}{1+\bar a z},\qquad
+J_a=|\phi_a'|^2,
+\quad A_a=\int_\Omega J_a,
+\quad
+T_a=H^{-1/2}\frac{J_a}{A_a}H^{-1/2}.
+\]
+
+Conformal invariance of two-dimensional Dirichlet energy and the min--max principle give the decreasing positive eigenvalues
+
+\[
+\mu_j(a)=\frac{1}{A_a\lambda_j(\phi_a\Omega)}.
+\]
+
+Put \(c=(4\pi)^{-1}\). Pólya is exactly \(\mu_j(a)\le c/j\) for all \(j\). The operators \(T_a\) are positive compact and Hilbert--Schmidt. Their dependence on \(a\) is real analytic on compact subsets of the parameter disc: multiplication by \(J_a/A_a\) is analytic in operator norm, and \(H^{-1/2}\) belongs to the Schatten class of order four.
+
+The already established orbit-boundary result gives
+
+\[
+\mu_j(a)\longrightarrow\mu_j^{\mathbb D}
+:=\frac{1}{\pi\lambda_j(\mathbb D)}<\frac{c}{j}
+\quad (|a|\to1)
+\]
+
+for every fixed \(j\). We use that result and the strict disc theorem as inputs; no new proof or computational audit of those inputs is claimed here.
+
+\hypertarget{2-a-lossless-smooth-family-exists}{%
+\subsubsection{2. A lossless smooth family exists}\label{2-a-lossless-smooth-family-exists}}
+
+Let \(f\in C^\infty([0,\infty))\) be nondecreasing, equal to zero on \([0,\alpha]\), and equal to one on \([\beta,\infty)\), where \(0<\alpha<\beta<\infty\). Define
+
+\[
+W_f(a)=c\int_0^\infty\frac{f(t)}{t^2}\,dt-\operatorname{Tr}f(T_a).
+\tag{2.1}
+\]
+
+The trace is finite because \(f\) vanishes near zero. It is smooth in \(a\), including at eigenvalue crossings. To justify this without choosing eigenbranches, locally choose a spectral cutoff below \(\alpha\), separated from the spectrum. Its finite spectral projector is analytic, and an analytic trivialization reduces the trace to a smooth invariant function of a finite Hermitian matrix. Smoothness of the latter follows by extending \(f\) to a compactly supported smooth function on a bounded interval containing that matrix spectrum and differentiating its Fourier functional calculus.
+
+\textbf{Proposition 2.1.} At a fixed parameter \(a\), Pólya at every rank is equivalent to \(W_f(a)\ge0\) for every smooth step \(f\) just described. Every strict violation is detected by one such test, without taking a limit.
+
+\textbf{Proof.} Write
+
+\[
+M_a(t)=\#\{j:\mu_j(a)>t\}.
+\]
+
+Tonelli's theorem and integration by parts give
+
+\[
+\operatorname{Tr}f(T_a)=\int_0^\infty f'(t)M_a(t)\,dt,
+\qquad
+\int_0^\infty f(t)t^{-2}\,dt
+=\int_0^\infty f'(t)t^{-1}\,dt.
+\]
+
+Hence
+
+\[
+W_f(a)=\int_0^\infty
+f'(t)\left(\frac{c}{t}-M_a(t)\right)dt.
+\tag{2.2}
+\]
+
+Pólya implies the integrand in parentheses is nonnegative. Conversely, suppose \(\mu_j(a)>c/j\), and let \(K\) be the last index of the full eigenvalue cluster containing \(j\). Then
+
+\[
+\mu_K(a)>c/K,
+\qquad \mu_{K+1}(a)<\mu_K(a).
+\]
+
+Choose \(\alpha<\beta\) strictly inside
+
+\[
+\bigl(\max\{c/K,\mu_{K+1}(a)\},\mu_K(a)\bigr).
+\]
+
+For any smooth step with transition in \((\alpha,\beta)\), \(\operatorname{Tr}f(T_a)=K\), while
+
+\[
+c\int_0^\infty\frac{f'(t)}{t}\,dt
+\le\frac{c}{\alpha}<K.
+\]
+
+Thus \(W_f(a)<0\). No cluster is split. The distinction between strict and inclusive counting is immaterial in the integral; the construction retains a strict margin. ∎
+
+For every nontrivial test \(f\), its disc value is strictly positive. Indeed, strict disc Pólya gives \(M_{\mathbb D}(t)<c/t\) for all \(t>0\), so (2.2) is strictly positive. Moreover,
+
+\[
+W_f(a)\longrightarrow W_f(\mathbb D)>0
+\quad (|a|\to1).
+\tag{2.3}
+\]
+
+For completeness, passage to the trace uses a uniform finite cutoff. The domain sandwich from the orbit-boundary proof gives \(A_a\to\pi\) and \(\lambda_j(\phi_a\Omega)\ge\lambda_j(\mathbb D)\). For \(a\) close to the boundary, strict disc Pólya therefore gives \(\mu_j(a)\le 2c/j\). Only finitely many indices can then lie above \(\alpha\), and fixed-index convergence proves (2.3).
+
+Consequently a two-sided path with concavity of \(W_f\) on its negative set would be a valid, cluster-safe proof mechanism. Smoothness itself can be obtained without sacrificing the sharp threshold.
+
+\hypertarget{3-the-exactly-detected-count-is-locally-flat}{%
+\subsubsection{3. The exactly detected count is locally flat}\label{3-the-exactly-detected-count-is-locally-flat}}
+
+The test chosen in the converse proof has its entire transition in a spectral gap. In a sufficiently small parameter neighborhood, no eigenvalue crosses either edge of that transition. Therefore
+
+\[
+\operatorname{Tr}f(T_a)\equiv K,
+\qquad W_f(a)\equiv
+c\int_0^\infty f(t)t^{-2}\,dt-K<0
+\tag{3.1}
+\]
+
+throughout that neighborhood. In particular all derivatives vanish there.
+
+This is a precise obstruction to extracting strict negative curvature from a sharp count with a smoothing transition inside a spectral gap. It is conditional on a violation only because no violating domain is known. It does not show that every detecting test is flat: one can instead put some transition weight on actual eigenvalues. The next calculation identifies the exact cost of doing that.
+
+\hypertarget{4-the-cluster-safe-curvature-has-both-signs}{%
+\subsubsection{4. The cluster-safe curvature has both signs}\label{4-the-cluster-safe-curvature-has-both-signs}}
+
+For a positive compact family \(T(t)\) that is twice continuously differentiable in operator norm, let \(B=T'(0)\), \(C=T''(0)\), and let \((\mu_i,e_i)\) be a full orthonormal spectral basis of \(T(0)\). Then
+
+\[
+\frac{d^2}{dt^2}\operatorname{Tr}f(T(t))\bigg|_{t=0}
+=\sum_i f'(\mu_i)\langle e_i,Ce_i\rangle
++\sum_{i,j} f'^{[1]}(\mu_i,\mu_j)
+|\langle e_i,Be_j\rangle|^2,
+\tag{4.1}
+\]
+
+where
+
+\[
+f'^{[1]}(x,y)=
+\begin{cases}
+\displaystyle\frac{f'(x)-f'(y)}{x-y},&x\ne y,\\[6pt]
+f''(x),&x=y.
+\end{cases}
+\]
+
+One proves (4.1) first for a finite Hermitian matrix with simple spectrum by differentiating its eigenvalues; the two terms from each unordered pair combine into the displayed divided difference. For the compact-operator formula, isolate the finitely many eigenvalue clusters in or near the transition region by Riesz contours. Differentiating their resolvent projectors gives the full reduced resolvent, including coupling to every eigenspace outside the selected clusters. Thus this argument retains off-block terms: a moving finite-projector trivialization alone would not permit simply deleting the complementary spectrum. Sum the cluster trace responses and combine paired terms into the divided differences in (4.1). There are only finitely many indices for which \(f'(\mu_i)\ne0\). Outside those rows and columns the off-diagonal divided differences vanish; for a fixed retained eigenvalue, the denominator is bounded away from zero outside its own isolated cluster, and the remaining sums converge by square summability of matrix rows. Inside a multiple eigenvalue the coefficient is \(f''(\mu)\), obtained either by finite-dimensional differentiation or by continuity of the divided difference. The resulting full-block expression is basis invariant. This also explains why operator-norm \(C^2\) regularity suffices: only finitely many isolated spectral clusters are differentiated, with norm-bounded reduced resolvents and summable coupling rows.
+
+For the actual Möbius family, take a straight parameter path \(a=tv\), write \(s_v=v\cdot z\), \(b_v=A^{-1}\int_\Omega s_v\), and let angle brackets denote area averages. The complete normalized mass derivatives are
+
+\[
+B_v=-4(s_v-b_v),
+\]
+
+\[
+C_v=24(s_v^2-\langle s_v^2\rangle)
+-4|v|^2(|z|^2-\langle|z|^2\rangle)
+-32b_v(s_v-b_v).
+\]
+
+Thus the operator derivatives entering (4.1) are exactly
+
+\[
+B=A^{-1}H^{-1/2}B_vH^{-1/2},
+\qquad C=A^{-1}H^{-1/2}C_vH^{-1/2}.
+\tag{4.2}
+\]
+
+Along a curved path with acceleration \(w\), replace \(C_v\) by \(C_v+B_w\). No area derivative has been discarded. Formula (4.1), with its sign reversed, is the Hessian of \(W_f\).
+
+Every nontrivial smooth step has \(f'\ge0\), with \(f'\) equal to zero on both sides of its transition and positive somewhere inside. Choose three positive numbers \(\mu_H>\beta\), \(\mu_M\in(\alpha,\beta)\) with \(p=f'(\mu_M)>0\), and \(\mu_L<\alpha\). Then
+
+\[
+f'^{[1]}(\mu_H,\mu_M)=\frac{-p}{\mu_H-\mu_M}<0,
+\qquad
+f'^{[1]}(\mu_M,\mu_L)=\frac{p}{\mu_M-\mu_L}>0.
+\tag{4.3}
+\]
+
+These are genuine curvature signs on positive matrices: take \(T(0)=\operatorname{diag}(\mu_H,\mu_M,\mu_L)\), \(C=0\), and let \(B\) have only one of the two indicated symmetric off-diagonal pairs. The affine path remains positive for sufficiently small parameters. Its trace curvature is negative for the first pair and positive for the second. Hence no nontrivial smooth step trace is universally convex or universally concave, even on positive affine matrix paths.
+
+This is an algebraic obstruction, \textbf{not} a circular-domain counterexample. Actual Möbius derivatives satisfy (4.2), and may have additional sign-producing geometric constraints. What fails is obtaining the required sign from spectral functional calculus and positivity alone. Sharp smoothing creates two transition edges, and their divided differences contribute opposite signs.
+
+\hypertarget{5-exact-convexification-loses-the-individual-rank-target}{%
+\subsubsection{5. Exact convexification loses the individual-rank target}\label{5-exact-convexification-loses-the-individual-rank-target}}
+
+There is a second precise reason why passing to convex spectral sums cannot be assumed lossless. In dimension \(n\), let
+
+\textbf{Proposition 5.1.} Its closed convex hull is exactly
+
+\[
+\operatorname{conv}(\mathcal K_n)
+=\left\{X\succeq0:
+\sum_{j=1}^k\mu_j(X)\le cH_k,
+\quad 1\le k\le n\right\}.
+\tag{5.1}
+\]
+
+\textbf{Proof.} Each Ky Fan sum is convex, so the inclusion from left to right follows immediately. For the reverse inclusion compare support functions. Let \(B\) be any Hermitian matrix, with decreasing eigenvalues \(b_1\ge\cdots\ge b_n\). Write \(b_j^+=\max(b_j,0)\) and \(b_{n+1}^+=0\). The positive part has the spectral decomposition
+
+\[
+B_+=\sum_{k=1}^n(b_k^+-b_{k+1}^+)P_k,
+\]
+
+where \(P_k\) is the projection onto its first \(k\) eigenvectors. For any matrix in the right side of (5.1),
+
+\[
+\begin{aligned}
+\operatorname{Tr}(BX)
+&\le\operatorname{Tr}(B_+X)\\
+&\le\sum_{k=1}^n(b_k^+-b_{k+1}^+)
+\sum_{j=1}^k\mu_j(X)\\
+&\le c\sum_{k=1}^n(b_k^+-b_{k+1}^+)H_k
+=c\sum_{j=1}^n\frac{b_j^+}{j}.
+\end{aligned}
+\]
+
+Equality in this support bound is achieved by a member of \(\mathcal K_n\): align its eigenvectors with those of \(B\), choose \(\mu_j=c/j\) for positive \(b_j\), and choose zero otherwise. Thus the two compact convex sets have identical support functions and are equal by finite-dimensional separation. ∎
+
+In particular, averaging all coordinate permutations of
+
+\[
+\operatorname{diag}(c,c/2,\ldots,c/n)
+\]
+
+produces \((cH_n/n)I_n\). Every summand satisfies the individual bounds; the average violates the last one by the factor \(H_n\). Any convex acceptance region containing all matrices satisfying Pólya must therefore admit such violations. Equivalently, a globally concave scalar witness nonnegative on all of \(\mathcal K_n\) cannot be negative on every violating matrix.
+
+The obstruction persists for compact operators with the correct Weyl coefficient and strict constituent bounds. On \(\ell^2\), take
+
+\[
+D=\operatorname{diag}\left(\frac{c}{2},\frac{c}{3},\frac{c}{4},\ldots\right).
+\]
+
+Average four unitary conjugates that cyclically permute its first four coordinates and leave the rest fixed. Every constituent has \(\mu_j=c/(j+1)<c/j\) and \(j\mu_j\to c\). The average has
+
+\[
+\mu_1=\cdots=\mu_4
+=\frac{c}{4}\left(\frac12+\frac13+\frac14+\frac15\right)
+=\frac{77c}{240}>\frac c4,
+\]
+
+and its tail is unchanged. Thus neither strict constituent inequalities nor the correct Weyl asymptotic repair convexification. These remain abstract operators, not asserted Euclidean Dirichlet inverses.
+
+The same exact example simultaneously defeats every power-trace bound obtained from the individual Pólya bounds. For every \(p>1\), scalar Jensen on the averaged four-coordinate block gives
+
+\[
+\operatorname{Tr}\overline D^{\,p}
+\le\operatorname{Tr}D^p
+=c^p\sum_{j=1}^\infty(j+1)^{-p}
+<c^p\zeta(p),
+\]
+
+although \(\mu_4(\overline D)>c/4\). Thus even the entire family of sharp Pólya-implied Schatten power bounds, for all \(p>1\), is not an equivalent target. Likewise, for every \(s>0\), the convex function \(\psi_s(x)=x^2/(x+s)\) satisfies
+
+\[
+\operatorname{Tr}\psi_s(\overline D)
+\le\operatorname{Tr}\psi_s(D)
+\le\sum_{j=1}^\infty\psi_s(c/j),
+\]
+
+with convergent traces. Hence the full positive regularized-resolvent family of these upper bounds also fails to recover the individual-rank target. These conclusions use the one fixed explicit example, rather than choosing a different spectrum for each test.
+
+\hypertarget{6-decision-and-next-test}{%
+\subsubsection{6. Decision and next test}\label{6-decision-and-next-test}}
+
+The smooth-functional route is not blocked by eigenvalue multiplicity or by a necessary smoothing loss: (2.1) is an exact smooth family with positive boundary limits. Its straightforward curvature argument fails at a specific point. A transition in a genuine spectral gap detects the violation exactly but is locally constant; moving the transition onto eigenvalues introduces the signed divided differences (4.3). Passing to convex Ky Fan bounds instead changes the target exactly as quantified in (5.1).
+
+The informative remaining test is therefore geometric: for a negative test \(W_f\), with the transition deliberately meeting the spectrum, can the constrained derivatives (4.2), its weighted stationarity condition, and the actual deficit force a direction with \(W_f''<0\)? Positivity of \(T_a\), cancellation of internal cluster denominators, or general convex functional calculus does not answer it. No such geometric inequality is proved here.
+
+\hypertarget{handoff-4}{%
+\subsubsection{Handoff}\label{handoff-4}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: find a smooth cluster-safe spectral witness for sharp all-rank Pólya under Möbius deformation, and determine whether standard smoothing or convexification supplies the needed path curvature.
+\item
+  Status: \textbf{proved} exact smooth witness family, local flatness of gap transitions, signed-divided-difference obstruction, and finite-dimensional convex-hull identity; \textbf{open} favorable curvature for the actual Möbius family and full Pólya.
+\item
+  Hypotheses, conventions, and domain or data regime: finite positively separated circular domain for the geometric family; positive Friedrichs Dirichlet Laplacian, multiplicities retained; ordinary area; normalized inverse eigenvalues \(\mu_j=1/(A\lambda_j)\), \(c=1/(4\pi)\). Matrix countermodels are explicitly outside the asserted domain class.
+\item
+  Inputs read and canonical dependencies: complete relevant arguments in \texttt{mobius\_roadmap.tex} Sections 4--7; \texttt{mobius\_execution.tex} Section 8, including the reciprocal Ky Fan response; \texttt{mobius\_continuation.tex} Section 5 and Appendix A, including positive trace-smoothing barriers. The prior orbit-boundary limit and strict disc theorem are inputs. This report does not repeat their audits.
+\item
+  Established result or first unresolved implication: a strict violation has a negative smooth witness with positive two-sided boundary limits; no favorable curvature estimate for (4.1) under the constrained geometric derivatives (4.2) has been obtained.
+\item
+  Attempts ruled out, with the precise obstruction: smoothing entirely within a spectral gap is locally flat; monotone smooth steps have divided differences of both signs; convexifying the individual weak-Schatten bounds yields the larger Ky Fan region (5.1), even with a Weyl tail.
+\item
+  Files created or changed: only this report in its separate \texttt{spectral-functional/} investigation directory. No canonical source or shared status file changed.
+\item
+  Numerical evidence and unavailable material: none; all countermodels and calculations are exact. No numerical companion is required.
+\item
+  Checks actually completed and their limits: complete analytic derivations and exact rational examples; no computation, spectral enclosure, Lean verification, TeX build, or external novelty search. No actual circular counterexample is constructed.
+\item
+  Next decisive calculation or lemma: use the explicit normalized Möbius derivatives in (4.2) to control the signed Hessian (4.1) for a negative smooth test whose transition meets the spectrum; a proof must retain the test's original negative margin and one common geometric path.
+\end{itemize}
+
+\protect\hypertarget{f-structure-report-md}{}{}
+
+\emph{Originally \texttt{structure/REPORT.md} in the run folder.}
+
+\hypertarget{muxf6bius-covariance-of-the-projected-cauchy-inverse-and-two-curvature-obstructions}{%
+\subsection{Möbius covariance of the projected Cauchy inverse and two curvature obstructions}\label{muxf6bius-covariance-of-the-projected-cauchy-inverse-and-two-curvature-obstructions}}
+
+Prepared 26 October 2026. This is a branch of the requested Möbius-path investigation. The full planar Dirichlet Pólya conjecture is \textbf{not proved} here. The results below are exact analytic calculations, not numerical evidence and not a novelty claim.
+
+\hypertarget{1-exact-operator-family-on-a-fixed-domain}{%
+\subsubsection{1. Exact operator family on a fixed domain}\label{1-exact-operator-family-on-a-fixed-domain}}
+
+Let \(\Omega\subset\mathbb D\) be a circular domain with finitely many strictly separated interior circular holes. The operator calculations also apply to arbitrary bounded open subsets of the disk. Set \[
+T_\Omega=C_\Omega Q_\Omega,\qquad
+(C_\Omega f)(z)=\frac1\pi\int_\Omega\frac{f(w)}{z-w}\,dA(w),
+\] where \(Q_\Omega\) is the orthogonal projection off the full antiholomorphic Bergman space. The canonical factorization, proved in the cited continuation, is \[
+T_\Omega T_\Omega^*=4(-\Delta_\Omega^D)^{-1},\qquad
+s_k(T_\Omega)=2/\sqrt{\lambda_k(\Omega)}.
+\] For clarity, \(\bar\partial=(\partial_x+i\partial_y)/2\), and \(T_\Omega\bar\partial u=u\) for \(u\in H_0^1(\Omega)\). The source range is \(\operatorname{Ran}\bar\partial=\operatorname{Ran}Q_\Omega\).
+
+Parameterize the disk automorphisms by \[
+\phi_b(z)=\frac{z+\bar b}{1+bz},\qquad
+c_b=1-|b|^2,\qquad g_b(z)=(1+bz)^{-2},\qquad
+\phi_b'=c_b g_b.
+\] The conjugation of the parameter is chosen so that \(g_b\) is holomorphic in \(b\). Define two unitary pullbacks from \(L^2(\phi_b\Omega)\) to \(L^2(\Omega)\): \[
+(U_+f)(z)=\phi_b'(z)f(\phi_b(z)),\qquad
+(U_-f)(z)=\overline{\phi_b'(z)}f(\phi_b(z)).
+\] Their unitarity follows from the conformal Jacobian. Antiholomorphicity and the inverse change of variables give \[
+U_-Q_{\phi_b\Omega}U_-^{-1}=Q_\Omega.
+\]
+
+\textbf{Proposition.} The exact covariance is \[
+\boxed{\quad U_+T_{\phi_b\Omega}U_-^{-1}
+       =M_{\phi_b'}T_\Omega=c_bM_{g_b}T_\Omega.\quad}
+\]
+
+\textbf{Proof.} For \(f\in\operatorname{Ran}Q_\Omega\), change variables \(\zeta=\phi_b(w)\) in the Cauchy integral. The pulled-back kernel is \[
+\frac{\phi_b'(w)}{\phi_b(z)-\phi_b(w)}
+ =\frac{1+bz}{(1+bw)(z-w)}
+ =\frac1{z-w}+\frac b{1+bw}.
+\] The second term contributes the constant \[
+\frac b\pi\int_\Omega\frac{f(w)}{1+bw}\,dA(w)=0,
+\] because \((1+\bar b\bar w)^{-1}\) belongs to the antiholomorphic Bergman space and \(f\) is orthogonal to that space. Multiplication by \(\phi_b'(z)\) from \(U_+\) gives the formula. Applying this calculation to \(Q_\Omega f\) proves the operator identity on all of \(L^2(\Omega)\). The Cauchy integral and the multipliers are bounded, so the calculation extends by density. ∎
+
+Put \[
+B(b)=M_{g_b}T_\Omega,\qquad A(b)=\int_\Omega|g_b|^2\,dA.
+\] The map \(b\mapsto B(b)\) is holomorphic with values in the compact operators, locally in operator norm. Since \(|\phi_b\Omega|=c_b^2 A(b)\), covariance gives \[
+\boxed{\quad
+\frac{\pi k\,s_k(B(b))^2}{A(b)}
+ =\frac{4\pi k}{|\phi_b\Omega|\lambda_k(\phi_b\Omega)}.
+\quad}
+\] Thus the exact Pólya witness is the normalized weak-Schatten quantity \[
+W_\Omega(b)=\frac\pi{A(b)}\sup_{k\ge1} k\,s_k(B(b))^2.
+\] Pólya on the orbit is exactly \(W_\Omega(b)\le1\) for all \(b\). This representation preserves the full Dirichlet range condition; it does not discard \(Q_\Omega\).
+
+The holomorphic module identity \(M_hT_\Omega=T_\Omega M_h\) on \(\operatorname{Ran}Q_\Omega\), for holomorphic multipliers \(h\) with bounded derivative, is already present in Note 11. Indeed \(h\bar\partial u=\bar\partial(hu)\), and \(hu\in H_0^1\). Consequently the multiplier family retains more structure than a general holomorphic compact-operator family. The obstructions below specify what holomorphy and normalization alone cannot supply.
+
+\hypertarget{2-area-normalization-has-indefinite-projective-curvature-on-actual-dirichlet-states}{%
+\subsubsection{2. Area normalization has indefinite projective curvature on actual Dirichlet states}\label{2-area-normalization-has-indefinite-projective-curvature-on-actual-dirichlet-states}}
+
+Fix a nonzero \(u\in H_0^1(\Omega)\) and set \[
+q_u(b)=\frac{\int_\Omega |g_b|^2|u|^2\,dA}
+                 {\int_\Omega |g_b|^2\,dA}.
+\] This is, up to the fixed factor \(\|\bar\partial u\|_2^{-2}\), the squared normalized output norm of the actual operator \(B(b)\) on the fixed source \(v=\bar\partial u\in\operatorname{Ran}Q_\Omega\).
+
+For a probability measure \(\nu\) on \(\Omega\), write \(\operatorname{Var}_\nu(z)=\int|z|^2\,d\nu-|\int z\,d\nu|^2\). Let \(\mu\) be normalized area measure and \(\nu_u=|u|^2dA/\|u\|_2^2\). Then \[
+\boxed{\quad \Delta_b\log q_u(0)
+ =16\bigl(\operatorname{Var}_{\nu_u}(z)-\operatorname{Var}_{\mu}(z)\bigr).
+\quad}
+\] Here \(\Delta_b=\partial_{\Re b}^2+\partial_{\Im b}^2\).
+
+\textbf{Proof.} For any nonnegative weight \(w\not\equiv0\), put \(I_w(b)=\int|g_b|^2w\). As \(g_b\) is holomorphic and nonvanishing, \[
+\partial_b\partial_{\bar b}\log I_w(b)
+ =\operatorname{Var}_{|g_b|^2w/I_w(b)}\left(-\frac{2z}{1+bz}\right).
+\] This follows directly by differentiating the integral twice; the cross term subtracts the squared mean. Subtract the cases \(w=|u|^2\) and \(w=1\), then use \(\Delta_b=4\partial_b\partial_{\bar b}\). ∎
+
+This curvature has both signs even on the unit disk, with the genuine Cauchy projection retained. Take \[
+u_n(z)=z^n(1-|z|^2),\qquad n\ge0.
+\] These are nonzero elements of \(H_0^1(\mathbb D)\). Their squared moduli are radial, so their centroids vanish, and elementary beta integrals give \[
+\operatorname{Var}_{\nu_{u_n}}(z)
+=\frac{\int_0^1 x^{n+1}(1-x)^2\,dx}
+       {\int_0^1 x^n(1-x)^2\,dx}
+=\frac{n+1}{n+4},
+\qquad \operatorname{Var}_{\mu}(z)=\frac12.
+\] Therefore \[
+\Delta\log q_{u_0}(0)=-4,\qquad
+\Delta\log q_{u_4}(0)=2.
+\] Rotational invariance makes both Hessians scalar. Hence \(q_{u_0}\) has a strict local maximum at zero, while \(q_{u_4}\) has a strict local minimum there. Explicitly, \[
+\frac{q_{u_n}(b)}{q_{u_n}(0)}
+=1+4\left(\frac{n+1}{n+4}-\frac12\right)|b|^2+O(|b|^4).
+\]
+
+\textbf{Scope.} This rules out universal normalized subharmonicity for individual transported Dirichlet states, including a proof that first applies a scalar maximum principle to each fixed source and then optimizes. It does not rule out a spectral principle after the source subspace is allowed to vary. Indeed \(\phi_b\mathbb D=\mathbb D\), so every normalized singular value of the full disk operator is constant: optimization compensates exactly for the indefinite fixed-state curvature. No Pólya violation is involved.
+
+\hypertarget{3-the-sharp-weak-schatten-witness-has-no-general-holomorphic-maximum-principle}{%
+\subsubsection{3. The sharp weak-Schatten witness has no general holomorphic maximum principle}\label{3-the-sharp-weak-schatten-witness-has-no-general-holomorphic-maximum-principle}}
+
+Consider the entire two-by-two matrix family \[
+B_0(z)=\begin{pmatrix}1&2z\\0&1\end{pmatrix}.
+\] Its singular values are \[
+s_\pm(z)=\sqrt{1+|z|^2}\pm|z|.
+\] To check this, \(B_0B_0^*\) has trace \(2+4|z|^2\) and determinant one; its two eigenvalues are \((\sqrt{1+|z|^2}\pm|z|)^2\). The exact squared weak-Schatten quantity is \[
+W_0(z)=\sup_{k=1,2}k\,s_k(B_0(z))^2
+      =\max\{s_+(z)^2,2s_-(z)^2\}.
+\] For \[
+0<|z|<r_*:=\frac{2^{1/4}-2^{-1/4}}2,
+\] the second branch dominates and \[
+W_0(z)=2(\sqrt{1+|z|^2}-|z|)^2<2=W_0(0).
+\] Thus \(W_0\) has a strict radial local maximum, although \(B_0\) is holomorphic and invertible. For example on \(|z|=1/10\), \[
+W_0(z)=\frac{102-2\sqrt{101}}{50}<2.
+\] Neither \(W_0\) nor \(\log W_0\) is subharmonic. Replacing the weak quantity by a Banach ideal norm, or by an exterior-power norm, changes the sharp spectral information and requires a separate lossless implication back to the individual Pólya inequalities.
+
+\textbf{Scope.} This is an abstract matrix obstruction, not a planar-domain realization. It proves that holomorphy by itself cannot yield the needed exact weak-Schatten maximum principle. The special multiplication, Cauchy-range, and paired derivative constraints of actual domains might still exclude such a maximum \textbf{above the normalized threshold one}. No such exclusion is proved here.
+
+\hypertarget{4-what-remains-for-the-proposed-path-argument}{%
+\subsubsection{4. What remains for the proposed path argument}\label{4-what-remains-for-the-proposed-path-argument}}
+
+The covariance gives a concrete operator formulation of the proposed method: find a two-sided parameter path and a sharp witness built from \(M_{(1+bz)^{-2}}T_\Omega\) whose concavity/maximum-principle sign survives division by \(A(b)\) and the ordering of the singular values. The two calculations show two separate failures of automatic arguments:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Normalized scalar output norms have indefinite curvature even for the genuine projected disk Cauchy inverse.
+\item
+  The exact weak-Schatten spectral quantity can have downward cusps and strict interior maxima even before area normalization, for holomorphic matrix families.
+\end{enumerate}
+
+The missing estimate therefore has to use actual-domain constraints and the true Pólya deficit. An arbitrary holomorphic operator theorem or a fixed-state curvature theorem cannot supply it. This is a mechanism obstruction, not a disproof of the requested strategy or of Pólya.
+
+\hypertarget{inputs-and-checks}{%
+\subsubsection{Inputs and checks}\label{inputs-and-checks}}
+
+\begin{itemize}
+\tightlist
+\item
+  Read the complete Cauchy factorization and disk projection counterexample in \texttt{research/circular-holes/2026-10-19-circular-proof-roadmaps.tex}, section ``The exact nonmagnetic constraint in complex form''.
+\item
+  Read the normalized fixed-domain mass and simple Hessian arguments in \texttt{research/circular-holes/2026-10-19-circular-proof-roadmaps.tex}, and the collective reciprocal response in \texttt{mobius\_execution.tex}.
+\item
+  Read the restricted-Cauchy, hyponormal, and module-intertwining arguments in \texttt{research/general-routes/2026-09-10-note-11-beurling-hankel-grunsky-attempt.tex}. Their structural claims retain their existing owners and evidence boundaries.
+\item
+  The covariance, projective curvature, beta-integral examples, and matrix singular-value calculation above were derived directly in this investigation. No numerical eigenvalue computation, interval certificate, Lean build, or new literature theorem is used.
+\end{itemize}
+
+\hypertarget{handoff-5}{%
+\subsubsection{Handoff}\label{handoff-5}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: test a holomorphic/operator route to a two-sided Möbius-path proof of the full planar Dirichlet Pólya inequality.
+\item
+  Status: \textbf{proved operator covariance and specified curvature obstructions; open sharp deficit-sensitive maximum principle and full conjecture}.
+\item
+  Hypotheses, conventions, and domain or data regime: Friedrichs Dirichlet Laplacian; full antiholomorphic Bergman projection; circular domains for the orbit endpoint argument, arbitrary bounded open subsets of the disk for covariance; singular values decreasing with multiplicity.
+\item
+  Inputs read and canonical dependencies: listed above; the pre-existing factorization and module relation are not claimed as new.
+\item
+  Established result or first unresolved implication: covariance identifies the exact normalized weak-Schatten witness; neither holomorphy nor scalar normalized curvature provides its required sign.
+\item
+  Attempts ruled out, with the precise obstruction: fixed-source normalized subharmonicity fails on explicit disk Dirichlet states; an unnormalized general holomorphic weak-Schatten maximum principle fails for an explicit two-by-two family.
+\item
+  Files created or changed: this report only, under the new investigation directory; no canonical file changed.
+\item
+  Numerical evidence and unavailable material: none required or used.
+\item
+  Checks actually completed and their limits: direct exact kernel, unitary, differentiation, beta-integral and matrix calculations; no audit of unrelated project theorems.
+\item
+  Next decisive calculation or lemma: prove a deficit-sensitive maximum principle for the exact normalized weak-Schatten witness using the full Cauchy-range/module and paired-derivative constraints, or find a new sharp witness whose spectral ordering avoids the demonstrated cusp obstruction.
+\end{itemize}
+
+\protect\hypertarget{f-structure-reciprocal-sum-obstruction-md}{}{}
+
+\emph{Originally \texttt{structure/reciprocal\_sum\_obstruction.md} in the run folder.}
+
+\hypertarget{reciprocal-ky-fan-sums-need-not-be-subharmonic-on-circular-muxf6bius-orbits}{%
+\subsection{Reciprocal Ky Fan sums need not be subharmonic on circular Möbius orbits}\label{reciprocal-ky-fan-sums-need-not-be-subharmonic-on-circular-muxf6bius-orbits}}
+
+Prepared 26 October 2026 during the Möbius-path investigation. This note proves an actual-domain obstruction to the proposed unconditional sign \[
+\Delta_a\sum_{j=1}^K\frac1{|\phi_a\Omega|\lambda_j(\phi_a\Omega)}\ge0.
+\] It applies to connected circular domains with finitely many strictly separated holes, at arbitrarily large complete-cluster ranks. It does \textbf{not} rule out a direction of positive second derivative, a path with favorable curvature, or a sign conditional on a true Pólya violation. The constructed point is generally nonstationary.
+
+\hypertarget{1-an-exact-two-disk-calculation}{%
+\subsubsection{1. An exact two-disk calculation}\label{1-an-exact-two-disk-calculation}}
+
+Let \[
+U=B(c_1,r_1)\,\dot\cup\,B(c_2,r_2)\Subset\mathbb D,
+\qquad r_1>r_2>0,
+\qquad L:=|c_1-c_2|>r_1+r_2.
+\] Write \[
+\phi_a(z)=\frac{z+a}{1+\bar a z},\qquad a\in\mathbb D.
+\] The image of the i-th component is a disk of radius \[
+R_i(a)=\frac{(1-|a|^2)r_i}{D_i(a)},\qquad
+D_i(a)=1+2\operatorname{Re}(\bar a c_i)
+          +|a|^2(|c_i|^2-r_i^2).
+\] This follows either by substituting the inverse Möbius map in the equation of the circle, or from the usual image-radius formula; all denominators are positive in a neighborhood of zero.
+
+Set \[
+p(a)=\frac{R_1(a)^2}{R_1(a)^2+R_2(a)^2},
+\qquad q(a)=\log\frac{R_1(a)^2}{R_2(a)^2},
+\qquad s=r_1^2+r_2^2,\quad d=r_1^2-r_2^2>0.
+\] Then \(p=(1+e^{-q})^{-1}\) and \(p(0)=r_1^2/s\). Identify the complex parameter with its two real coordinates. At zero, \[
+\nabla\log D_i=2c_i,\qquad
+\Delta\log D_i=4(|c_i|^2-r_i^2)-4|c_i|^2=-4r_i^2.
+\] The common factor \((1-|a|^2)^2\) cancels in the radius ratio. Therefore \[
+\nabla q(0)=-4(c_1-c_2),\qquad
+\Delta q(0)=8d.
+\] Differentiating the logistic function gives \[
+\begin{aligned}
+\Delta p(0)
+&=p(0)(1-p(0))\bigl[\Delta q(0)+(1-2p(0))|\nabla q(0)|^2\bigr]\\
+&=\boxed{\;8p(0)(1-p(0))d
+              \left(1-\frac{2L^2}{s}\right).\;}
+\end{aligned}\tag{1}
+\] Because the disks are disjoint, \(L^2>(r_1+r_2)^2>s\). Hence \[
+\Delta p(0)<0.
+\tag{2}
+\] Also \(\nabla p(0)=-4p(0)(1-p(0))(c_1-c_2)\ne0\). The point is not stationary; the assertion concerns the ordinary Euclidean parameter Laplacian.
+
+The larger disk carries the unique ground eigenvalue at \(a=0\), and continues to do so nearby. If \(j_{0,1}^2=\lambda_1(\mathbb D)\), then \[
+S_1^U(a):=\frac1{|\phi_aU|\lambda_1(\phi_aU)}
+=\frac{p(a)}{\pi j_{0,1}^2}.
+\] Thus \(\Delta S_1^U(0)<0\).
+
+For a fully explicit example, choose \[
+c_1=\tfrac12,\quad c_2=-\tfrac12,
+\qquad r_1=\tfrac14,\quad r_2=\tfrac18.
+\] Here \(p(0)=4/5\), \(d=3/64\), \(s=5/64\), and \(L=1\). Equation (1) gives exactly \[
+\Delta p(0)=-\frac{369}{250},\qquad
+\boxed{\quad\Delta S_1^U(0)=-\frac{369}{250\pi j_{0,1}^2}<0.\quad}
+\tag{3}
+\] No approximate Bessel zero is used.
+
+\hypertarget{2-the-same-sign-at-arbitrarily-large-ranks}{%
+\subsubsection{2. The same sign at arbitrarily large ranks}\label{2-the-same-sign-at-arbitrarily-large-ranks}}
+
+Let \(K\) end a complete unit-disk eigenvalue cluster: \[
+\lambda_K(\mathbb D)<\lambda_{K+1}(\mathbb D).
+\] There are arbitrarily large such \(K\), since the disk spectrum is discrete with finite multiplicities. Choose the second radius so small that \[
+\frac{r_2^2}{r_1^2}
+<\frac{\lambda_1(\mathbb D)}{\lambda_K(\mathbb D)}.
+\tag{4}
+\] The centers and \(r_1\) can first be fixed with ample separation and containment; shrinking \(r_2\) preserves these conditions. At zero, all first \(K\) eigenvalues of \(U\) then come from the larger disk, with a strict gap after rank \(K\). The same ordering persists near zero.
+
+The exact reciprocal Ky Fan sum is consequently \[
+\begin{aligned}
+S_K^U(a)
+&:=\sum_{j=1}^K\frac1{|\phi_aU|\lambda_j(\phi_aU)}\\
+&=\left(\frac1\pi\sum_{j=1}^K\frac1{\lambda_j(\mathbb D)}\right)p(a).
+\end{aligned}
+\tag{5}
+\] Its Laplacian at zero is strictly negative by (1). Internal multiplicities cause no problem: the whole first-\(K\) spectral subspace is isolated, and its reciprocal trace is smooth.
+
+\hypertarget{3-transfer-to-a-disk-minus-finitely-many-disks}{%
+\subsubsection{3. Transfer to a disk minus finitely many disks}\label{3-transfer-to-a-disk-minus-finitely-many-disks}}
+
+The disconnected two-disk domain is used only to perform the explicit calculation. We now transfer the strict sign to actual connected circular domains in the prescribed sufficient class.
+
+\hypertarget{finite-packing-and-the-limit-energy-space}{%
+\paragraph{Finite packing and the limit energy space}\label{finite-packing-and-the-limit-energy-space}}
+
+Pack \(\mathbb D\setminus\overline U\) by an increasing sequence \(K_n\) of finite unions of pairwise disjoint closed disks strictly contained in this open set, such that \[
+|\mathbb D\setminus(\overline U\cup K_n)|\longrightarrow0.
+\] Such a packing can be constructed by placing finitely many shrunken inscribed disks in interior grid squares, removing those disks, and repeating. At each stage one removes a fixed positive fraction of the residual area. Each finite collection has positive separation and positive distance to the outer circle and to \(\overline U\).
+
+Put \[
+\Omega_n=\mathbb D\setminus K_n.
+\] Each \(\Omega_n\) is a connected disk with finitely many strictly separated closed interior disks removed. Moreover \(\Omega_n\supset U\), the domains decrease with \(n\), and \(|\Omega_n\setminus U|\to0\).
+
+Use the common Hilbert space \[
+\mathcal E=H_0^1(\mathbb D),\qquad
+\langle u,v\rangle_{\mathcal E}=\int_{\mathbb D}\nabla\bar u\cdot\nabla v.
+\] Identify \(\mathcal E_n=H_0^1(\Omega_n)\) and \(\mathcal E_U=H_0^1(U)\) with their zero extensions in \(\mathcal E\). These are closed subspaces, and \[
+\mathcal E_n\downarrow\mathcal E_U.
+\tag{6}
+\] To justify the intersection, a member of every \(\mathcal E_n\) vanishes almost everywhere on every \(K_n\), hence almost everywhere outside \(\overline U\). Since \(U\) is a finite union of smooth disks, its restriction has zero trace on \(\partial U\) and belongs to \(H_0^1(U)\). Conversely, \(\mathcal E_U\subset\mathcal E_n\) follows from \(U\subset\Omega_n\). No claim that the measure-zero residual set has zero capacity is used.
+
+Let \(P_n\) and \(P\) be the corresponding energy-orthogonal projections. Equation (6) implies \[
+P_n\longrightarrow P\quad\text{strongly on }\mathcal E.
+\tag{7}
+\]
+
+\hypertarget{convergence-of-the-complete-two-parameter-hessian}{%
+\paragraph{Convergence of the complete two-parameter Hessian}\label{convergence-of-the-complete-two-parameter-hessian}}
+
+Let \(\iota:\mathcal E\to L^2(\mathbb D)\) be the compact inclusion, and set \[
+J_a=|\phi_a'|^2,\qquad C(a)=\iota^*M_{J_a}\iota,
+\qquad A_n(a)=\int_{\Omega_n}J_a,\qquad A_U(a)=\int_UJ_a.
+\] On a fixed small closed parameter neighborhood of zero, \(J_a\) and all its derivatives of any prescribed finite order are uniformly bounded on \(\mathbb D\). Thus \(C(a)\) is smooth in operator norm, with compact derivatives, and \[
+A_n\longrightarrow A_U\quad\text{in }C^2
+\tag{8}
+\] because the integrals of every derivative over \(\Omega_n\setminus U\) tend uniformly to zero. Also \(A_U\) is bounded away from zero on this neighborhood.
+
+For every compact operator \(C\), strong convergence (7) and uniform boundedness of the projections imply \[
+\|P_nCP_n-PCP\|\longrightarrow0.
+\] Apply this to \(C(a)\) and its first and second derivatives. The convergence is uniform in the chosen parameter neighborhood, since these compact operators depend continuously on a compact parameter set. Combining with (8) gives \[
+L_n(a):=\frac{P_nC(a)P_n}{A_n(a)}
+\longrightarrow
+L_U(a):=\frac{PC(a)P}{A_U(a)}
+\quad\text{in }C^2\text{ operator norm}.
+\tag{9}
+\] The nonzero eigenvalues of \(L_n(a)\), in decreasing order, are exactly \[
+\frac1{|\phi_a\Omega_n|\lambda_j(\phi_a\Omega_n)}.
+\] Indeed, on \(\mathcal E_n\) the generalized eigenproblem is the pulled-back Dirichlet energy form against mass \(J_a/A_n(a)\); conformal invariance identifies its reciprocal eigenvalues with the displayed quantities. The analogous statement holds for \(L_U\).
+
+The strict gap after the first \(K\) eigenvalues of \(U\) persists for small \(a\) and large \(n\). A Riesz contour enclosing precisely those \(K\) positive eigenvalues gives an isolated finite spectral projector. Resolvent differentiation and (9), or a finite-dimensional trivialization of that isolated projector, show that the sum of these eigenvalues converges in \(C^2\). Therefore \[
+\Delta_a S_K^{\Omega_n}(0)
+\longrightarrow\Delta_a S_K^U(0)<0.
+\tag{10}
+\] For all sufficiently large finite \(n\), the left side is strictly negative.
+
+\textbf{Conclusion.} There exist connected circular domains \(\Omega\) with finitely many strictly separated holes for which \[
+\Delta_a\sum_{j=1}^K
+\frac1{|\phi_a\Omega|\lambda_j(\phi_a\Omega)}\Big|_{a=0}<0.
+\] This holds at \(K=1\) and at arbitrarily large complete disk-cluster ranks \(K\), with geometry chosen for the rank. The proof is qualitative: it supplies no explicit sufficient packing stage or fully specified finite-hole numerical example.
+
+\hypertarget{4-implication-and-limitation-for-the-proposed-proof}{%
+\subsubsection{4. Implication and limitation for the proposed proof}\label{4-implication-and-limitation-for-the-proposed-proof}}
+
+The reciprocal sum removes internal inverse-gap singularities, but that cancellation does not make its Möbius Laplacian nonnegative on all circular domains. The exact two-disk area fraction and the compact approximation above provide a domain-level counterexample to that unconditional assertion.
+
+A negative Laplacian does not imply negative second derivative in every direction. The explicit limiting point has nonzero first derivative. Consequently this result does not exclude a specially chosen path, an acceleration term, a statement only at stationary points, or a sign conditioned on a genuine sharp Pólya deficit. It also does not show that Pólya fails on any of the approximating domains. For the disconnected limit, Pólya follows componentwise from the disk theorem; no conjectural spectral violation is used in constructing the curvature obstruction.
+
+\hypertarget{handoff-6}{%
+\subsubsection{Handoff}\label{handoff-6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: test whether reciprocal Ky Fan sums provide unconditional subharmonic witnesses on circular Möbius families.
+\item
+  Status: \textbf{refuted} unconditional subharmonicity by an actual-domain existence proof; \textbf{open} deficit-sensitive curvature and the full Pólya conjecture.
+\item
+  Hypotheses, conventions, and domain or data regime: positive Friedrichs Dirichlet eigenvalues, ordinary area, multiplicities counted; Euclidean Laplacian in the two real Möbius parameters; first \(K\) modes form an isolated full cluster.
+\item
+  Inputs read and canonical dependencies: the project Möbius radius and normalized inverse formulations; the finite circular packing reduction; the complete reciprocal-response formula in \texttt{mobius\_execution.tex}. The new sign calculation and its energy-projection transfer are proved in full here.
+\item
+  Established result or first unresolved implication: the claimed positive Laplacian fails on finite circular domains even after internal cluster denominators cancel; no positive sign under a true deficit is obtained.
+\item
+  Attempts ruled out, with the precise obstruction: unconditional reciprocal Ky Fan subharmonicity fails because Möbius area redistribution between two unequal separated disks has the explicit negative curvature (1), retained by finite circular approximation.
+\item
+  Files created or changed: this note only; no canonical file changed.
+\item
+  Numerical evidence and unavailable material: none; no numerical Bessel zero, mesh, spectrum, or interval certificate is used. The finite packing stage is not quantified.
+\item
+  Checks actually completed and their limits: exact radius/logistic differentiation, exact rational example, energy-space intersection and compact-operator \(C^2\) convergence. No external novelty claim or proof audit of unrelated results.
+\item
+  Next decisive calculation or lemma: test a deficit-sensitive curvature estimate at a stationary negative smooth witness, retaining its original negative margin and the full constrained Möbius derivatives.
+\end{itemize}
+
+\end{document}

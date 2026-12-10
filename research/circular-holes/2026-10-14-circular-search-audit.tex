@@ -1,0 +1,244 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-08, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\hypertarget{circular-domain-search-audit--14-october-2026}{%
+\section{Circular-domain search audit --- 14 October 2026}\label{circular-domain-search-audit--14-october-2026}}
+
+The audit found a \textbf{spectral-list completeness failure} in a tightly packed 19-hole case: requesting 160 eigenpairs omitted members of a nearly degenerate cluster, despite small residuals and good mass orthogonality. Same-mesh 320- and 480-mode runs agree and repair the tested prefix. This materially changes the apparent quality of that candidate and an associated shrinking experiment.
+
+No normalization, boundary-condition, or polygon-containment defect was found in the checked scope. Two separated annulus controls agree with the expected upper-bound direction. These remain floating-point numerical checks, not certified spectral inequalities or certified enumerations of the lowest finite-element eigenvalues.
+
+\hypertarget{inputs-and-method}{%
+\subsection{Inputs and method}\label{inputs-and-method}}
+
+The implementation under review is \href{2026-10-14-high-perimeter-circular-search/computations/circular_fem.py}{circular\_fem.py}. It uses conforming quadratic triangular elements, a polygon inscribed in the unit outer circle, and polygons circumscribed about the circular holes. The area used in the Pólya comparison is the original circular-domain area, not the smaller mesh area.
+
+Read-only source review checked:
+
+\begin{itemize}
+\tightlist
+\item
+  Circumscribed-hole construction and sufficient separation of the hole polygons; the per-hole radial enlargement is at most one sixteenth of the minimum circular gap.
+\item
+  Elimination of every outer and inner boundary degree of freedom, including quadratic edge nodes.
+\item
+  Quadrature of order four, sufficient for the degree-four mass integrands and degree-two stiffness integrands.
+\item
+  Normalization \texttt{(1\ -\ sum(r\_i**2))\ *\ lambda\_k\ /\ (4*k)} and shift-invert targeting of the lowest positive generalized finite-element eigenvalues. The later cluster check below demonstrates that the requested list need not contain every lowest eigenvalue.
+\item
+  The need to reuse \texttt{-\/-mesh} only with its original geometry: that input path does not independently verify the supplied circle parameters.
+\end{itemize}
+
+The original centroid checks alone would not establish triangle containment. The independent \href{2026-10-14-circular-search-audit/audit.py}{audit script} instead checks the minimum distance from \textbf{each retained triangle} to \textbf{each hole center}, including the center-inside-triangle case, and checks every vertex lies within the outer disc. It also checks boundary-edge incidence and reconstructs the complete excluded quadratic boundary degrees of freedom.
+
+\hypertarget{numerical-checks-completed}{%
+\subsection{Numerical checks completed}\label{numerical-checks-completed}}
+
+The independent geometry replay passed for the three smallest-ratio broad-search records present at the time of the audit:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{two\_s0.90\_q0.50\_g0.06\_y0.00};
+\item
+  \texttt{irregular3\_t14};
+\item
+  \texttt{two\_s0.97\_q0.42\_g0.06\_y0.00};
+\end{itemize}
+
+and for the maximum-perimeter record \texttt{hex\_l3\_p0.98\_a0.00}, with 37 holes. Their smallest computed triangle-to-hole clearance was greater than \texttt{1.38e-12}, consistent with the intentional tiny inflation of each circumscribed polygon. These floating clearances are not interval enclosures.
+
+For annuli with inner radii \texttt{0.35} and \texttt{0.6}, the first 80 eigenvalues were independently computed from zeros in \texttt{q} of
+
+\[
+J_m(q)Y_m(rq)-Y_m(q)J_m(rq),
+\]
+
+with multiplicity two for positive angular order. Root scans with spacings \texttt{0.08} and \texttt{0.053} were compared. The finite-element runs used maximum triangle area \texttt{0.0018} and boundary level \texttt{1}.
+
+\begin{longtable}{@{}lrr@{}}
+\toprule
+\begin{minipage}[b]{0.25\columnwidth}\raggedright
+Inner radius\strut
+\end{minipage} & \begin{minipage}[b]{0.33\columnwidth}\raggedleft
+Minimum relative FE/reference error\strut
+\end{minipage} & \begin{minipage}[b]{0.33\columnwidth}\raggedleft
+Maximum relative FE/reference error\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+0.35\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.0001774832\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.001921031\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+0.6\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.0006300619\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.004463942\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+All errors have the upper-bound sign expected from the variational construction. The Bessel root scans are numerical controls rather than an interval-certified root enumeration. The finite-element routine is the implementation under review; only the separated reference spectrum and mesh-containment replay are independent.
+
+The complete results, spectra, and geometry receipts are in \href{2026-10-14-circular-search-audit/audit_results.json}{audit\_results.json}. The two control meshes and finite-element spectra are retained in \texttt{data/annulus\_r0.35.npz} and \texttt{data/annulus\_r0.6.npz}.
+
+\hypertarget{cluster-omission-and-guard-band-replay}{%
+\subsection{Cluster omission and guard-band replay}\label{cluster-omission-and-guard-band-replay}}
+
+The original perimeter-screen mesh for \texttt{hex\_l2\_p0.98\_a0.00} is identical, vertex by vertex and triangle by triangle, to the original mesh in the adaptive shrinking experiment. Reusing it without remeshing or changing any Dirichlet degrees of freedom gives:
+
+\begin{longtable}{@{}lrr@{}}
+\toprule
+\begin{minipage}[b]{0.25\columnwidth}\raggedright
+Quantity\strut
+\end{minipage} & \begin{minipage}[b]{0.33\columnwidth}\raggedleft
+Original request of 160 modes\strut
+\end{minipage} & \begin{minipage}[b]{0.33\columnwidth}\raggedleft
+Same mesh, request of 480 modes\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Returned eigenvalue at position 139\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+3750.569265\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+3526.692050\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Normalized ratio at position 150\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+1.784058726\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+1.639109693\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Minimum normalized ratio among first 160 positions\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+1.781640970, at 138\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+1.639109693, at 150\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The 320- and 480-mode requests agree in their first \textbf{320} values to relative discrepancy \texttt{1.22e-14}. Both return 15 values near \texttt{3526.69204962}, at positions 136--150; the original request returned only three before jumping to a higher value. The maximum relative discrepancy between the original and guarded first 160 values is \texttt{0.081401}.
+
+The refined 512-mode run gives ratio \texttt{1.624075067} at position 150. Thus the change from \texttt{1.784058726} to \texttt{1.639109693} occurs on the \textbf{same mesh}, while the further change to \texttt{1.624075067} is associated with changing the polygon boundary and mesh. They must not be attributed together to spatial discretization error. In particular, the original coarse shrinking comparison that appeared to improve the ratio to approximately \texttt{1.64630} is overturned by the original geometry's guarded value \texttt{1.63911}.
+
+For the 37-hole configuration \texttt{hex\_l3\_p0.98\_a0.00}, a 480-mode same-mesh request agrees with the original first 160 values to relative discrepancy \texttt{6.67e-15}. Its tested prefix minimum remains \texttt{1.985123010} at position 126; the refined mesh gives \texttt{1.972529705} there. No omission was observed in that tested prefix.
+
+The replay is implemented in \href{2026-10-14-circular-search-audit/cluster_replay.py}{cluster\_replay.py}, with \href{2026-10-14-circular-search-audit/cluster_audit_results.json}{combined receipts}, full 320/480-mode JSON receipts, meshes and spectra, and the 320-mode 19-hole eigenvectors retained beside this report. Running \texttt{cluster\_replay.py\ -\/-rerun} recomputes these three same-mesh controls; without that flag it verifies and compares their saved outputs.
+
+Small residuals, mass orthogonality, and agreement of two guard sizes do \textbf{not} prove spectral completeness. The first 512 lists are also unverified in this respect. The underlying conforming trial spaces still provide a variational route to a positive witness: omitting low modes makes the available subspace less efficient rather than establishing a false continuum exclusion. Floating numerical signs would still require certification. Future optimization should use guard bands and a block eigensolver or an independent eigenvalue-count check for clustered spectra.
+
+\hypertarget{extended-stored-record-and-refined-mesh-audit}{%
+\subsection{Extended stored-record and refined-mesh audit}\label{extended-stored-record-and-refined-mesh-audit}}
+
+\href{2026-10-14-circular-search-audit/followup_audit.py}{followup\_audit.py} checks all available broad, perimeter, high-rank and many-hole records for the requested stored-array lengths, positivity and ordering, normalization, best-position summaries, exact agreement between JSON and \texttt{.npz} arrays, and saved residual thresholds. It records source-file hashes so each result names its actual input snapshot. These are \textbf{stored-record consistency checks}, not a check that all lower finite-element modes were returned.
+
+The final stored-record snapshot contains 66 preliminary records, all 601 main perimeter records, eight high-rank records, all 12 many-hole records, and both final 640-mode refinements. All these stored-record checks passed. The main sweep has 207 records with inner/outer perimeter ratio at least two, 40 with ratio at least three, and three with ratio at least five; its largest ratio is \texttt{5.142893982808021}.
+
+The script independently replays full triangle-circle containment and boundary elimination for all eight high-rank meshes, both final 640-mode meshes, and the largest-perimeter 127-hole mesh. All passed. It also verifies that the 61- and 127-hole 256/512-mode comparisons use identical meshes and degrees of freedom: their maximum relative prefix changes are \texttt{1.29e-14} and \texttt{1.23e-14} respectively.
+
+The two final runs request 640 modes and report only the first 512, leaving 128 extra returned modes:
+
+\begin{longtable}{@{}lrrrr@{}}
+\toprule
+\begin{minipage}[b]{0.14\columnwidth}\raggedright
+Geometry\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+Inner/outer perimeter ratio\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+Reported position\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+Reported ratio\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+Reported trial-count deficit\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{ring5\_f0.55\_o0.95\_a0.00}\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.018027747\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+501\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.100085173\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+50.14267158\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{ring12\_f0.98\_o0.95\_a0.00}\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+2.417910646\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+471\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.178699838\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+84.16762366\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+These extra modes improve discovery reliability but do not certify completeness. followup\_results.json records batch sizes, geometry checks, fixed-position comparisons and input hashes. Its raw stored-record summaries also contain the 640-value minima; these are distinct from the intentionally restricted 512-value reports above. Original raw 160-mode spectra are retained without silently replacing the cluster-sensitive values.
+
+\hypertarget{reproduction}{%
+\subsection{Reproduction}\label{reproduction}}
+
+From the repository root, run \texttt{audit.py} in an environment containing NumPy, SciPy, scikit-fem and triangle. The run used the temporary environment a temporary Python environment. The script reads the broad-search records, selects their current best three and maximum-perimeter case, performs the geometry replay, and reruns both annulus controls. The selected IDs can change if the broad-search receipt is extended.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: audit the new conforming circular-domain discovery solver and test it against separated annulus spectra.
+\item
+  Status: numerical audit completed; spectral-list omission found and reproduced on a fixed 19-hole mesh; no geometry/normalization defect found in the checked scope; no interval certificate.
+\item
+  Hypotheses, conventions, and domain or data regime: unit outer disc, finitely many strictly disjoint interior circular holes, Dirichlet boundary conditions, complete ordered ranks with angular multiplicities retained in the reference.
+\item
+  Inputs read and canonical dependencies: the new circular finite-element solver and its broad-search saved meshes; standard separated annulus determinant evaluated directly.
+\item
+  Established result or first unresolved implication: residuals and orthogonality do not ensure that single-vector ARPACK returned every low clustered mode. Guard-band agreement is numerical evidence, not a completeness certificate.
+\item
+  Attempts ruled out, with the precise obstruction: an apparent coarse 19-hole shrinking improvement disappears when omitted modes of the unchanged starting mesh are recovered; no continuum family is excluded.
+\item
+  Files created or changed: this report, the initial audit script/receipts, extended record/geometry audit, cluster replay script/receipts and saved spectral data; no shared project documents edited.
+\item
+  Numerical evidence and unavailable material: 160 annular reference comparisons, selected broad and refined geometry checks, complete stored-record consistency checks for the hashed snapshots, three same-mesh guard-band solves.
+\item
+  Checks actually completed and their limits: source review, selected-mesh circle containment and boundary elimination, Bessel controls, saved-array consistency and clustered-spectrum reruns; no mathematical enumeration of the entire low spectrum, rigorous rounding control, or Lean verification.
+\item
+  Next decisive calculation or lemma: validate clustered low-mode enumeration with a block method or independent count; if a negative normalized deficit appears, certify the finite-dimensional trial-subspace inequality and exact geometry containment.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,862 @@
+% Created: 2026-09-11
+% Edited: 2026-09-20, 2026-09-26, 2026-11-19
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{gap}[theorem]{Open step}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{sourceblue}{RGB}{35,75,145}
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusSource}{\textcolor{sourceblue}{\textsc{Imported proved input}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\hypersetup{
+  pdftitle={Extensions of the factor-three-halves oscillator transport bound},
+  pdfauthor={Working research notes}
+}
+
+\title{Extensions of the Factor-\(3/2\) Oscillator Transport Bound\\
+\large Refined spectral averages, sharp scalar obstructions, and holomorphic weights}
+\author{Working research notes}
+\date{9 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The canonical proof of
+\[
+  \lambda_m(\Omega)\geq \frac{8\pi}{3}\frac{m}{|\Omega|}
+\]
+is contained in \path{research/all-domains/2026-09-11-note-12-three-halves-polya-bound.tex}.  This companion contains
+only the material not owned by that proof: a refined inequality involving the
+spectral average, its closure using counting lower bounds, sharpness of the
+scalar transport relaxation, divergence of
+the naive third moment, the holomorphic multiplier hierarchy, and the remaining
+matrix and clustering routes.  No proof of the full planar Dirichlet P\'olya
+conjecture is claimed.
+\end{abstract}
+
+\tableofcontents
+
+\section{Imported current and the refined inequality}
+
+Let \(A=|\Omega|\), let
+\(0<\lambda_1\leq\lambda_2\leq\cdots\) be the Dirichlet spectrum, and put
+\[
+  \overline\lambda_m=\frac1m\sum_{b=1}^m\lambda_b.
+\]
+For a real eigenbasis define
+\[
+  z_{ab}=\int_\Omega z\,u_au_b\,\dd A,\qquad
+  J_{ba}=(\lambda_a-\lambda_b)|z_{ab}|^2\quad (b<a).
+\]
+The canonical factor-\(3/2\) proof establishes the area trace
+\begin{equation}
+  \Tr[T^*,T]=\frac A\pi,
+  \label{eq:area-trace}
+\end{equation}
+for \(T=M_z|_{\cR}\), \(\cR=\Ran(2\partial_{\bar z}|_{H^1_0})\), together
+with the crossing laws
+\begin{equation}
+  \sum_{b\leq m<a}J_{ba}=2m,\qquad
+  \sum_{b\leq m<a}(\lambda_a+\lambda_b)J_{ba}
+  =8\sum_{b=1}^m\lambda_b.
+  \label{eq:imported-cut-laws}
+\end{equation}
+These formulas are imported here without a second proof.
+
+\begin{lemma}[Reciprocal endpoint inequality]
+\label{lem:reciprocal}
+If \(0<x\leq L\leq y\), then
+\[
+  \frac1x+\frac1y\geq\frac1L+\frac1{x+y-L}.
+\]
+\end{lemma}
+
+\begin{proof}
+The difference is
+\[
+  \frac{(L-x)(y-L)(x+y)}{Lxy(x+y-L)}\geq0.
+\]
+\end{proof}
+
+\begin{theorem}[Refined oscillator-transport inequality]
+\label{thm:refined}
+For every bounded open \(\Omega\subset\R^2\) and every \(m\geq1\),
+\begin{equation}
+  \boxed{
+  \frac A\pi\geq
+  2m\left(
+    \frac1{\lambda_m}
+    +\frac1{4\overline\lambda_m-\lambda_m}
+  \right).}
+  \label{eq:refined}
+\end{equation}
+In particular, \(4\overline\lambda_m-\lambda_m>0\).
+\end{theorem}
+
+\status{\StatusProved\ using the AFJP area-trace input verified in the canonical theorem.}
+
+\begin{proof}
+Normalize the crossing current in \eqref{eq:imported-cut-laws} to a probability
+measure and let \((X,Y)\) denote its endpoint pair.  Then
+\[
+  0<X\leq L:=\lambda_m\leq Y,\qquad
+  \mathbb E(X+Y)=4\overline\lambda_m,
+\]
+and finite-cut cancellation gives
+\[
+  \Tr(P_m[T^*,T]P_m)
+  =2m\,\mathbb E\left(\frac1X+\frac1Y\right).
+\]
+Positivity, \eqref{eq:area-trace}, the reciprocal endpoint inequality, and
+Jensen's inequality for \(s\mapsto(s-L)^{-1}\) yield
+\[
+  \frac A\pi
+  \geq2m\left(
+  \frac1L+\frac1{\mathbb E(X+Y)-L}
+  \right),
+\]
+which is \eqref{eq:refined}.  The denominator is positive on the crossing
+support.  The imported area trace and cut laws hold directly on arbitrary
+bounded open sets, as proved in the canonical theorem.
+\end{proof}
+
+\begin{corollary}[Spectral-average criterion]
+\label{cor:average-criterion}
+If \(\overline\lambda_m\leq\lambda_m/2\), then
+\[
+  \lambda_m\geq\frac{4\pi m}{A}.
+\]
+\end{corollary}
+
+\begin{proof}
+Under the hypothesis the two reciprocal terms in \eqref{eq:refined} are each
+at least \(1/\lambda_m\).
+\end{proof}
+
+\paragraph{Expository additions, 26 September 2026.}
+The supplied two-thirds expositions express \eqref{eq:refined} in normalized
+form.  Writing \(r=\overline\lambda_m/\lambda_m\), one obtains
+\begin{equation}\label{eq:normalized-refined}
+  \frac{A\lambda_m}{4\pi m}\geq\frac{2r}{4r-1},
+  \qquad \frac14<r\leq1.
+\end{equation}
+Since the right side decreases with \(r\), the condition \(r\leq3/4\)
+gives \(\lambda_m\geq3\pi m/A\), while \(r\leq1/2\) gives
+Corollary~\ref{cor:average-criterion}.  At \(r=1\), the deterministic
+endpoint pair \((X,Y)=(\lambda_m,3\lambda_m)\), with total crossing weight
+\(2m\), saturates the scalar inequalities.  This is the scalar relaxation
+treated in Section~\ref{sec:sharpness}; no realization by a planar domain
+is asserted.
+
+The simplified exposition also gives a separate-means proof of
+\eqref{eq:refined}.  With the probability measure used above, put
+\(a=\mathbb EX\), \(b=\mathbb EY\), and \(L=\lambda_m\).  Then
+\[
+  0<a\leq L\leq b,\qquad
+  a+b=4\overline\lambda_m>L,\qquad
+  ab\leq L(a+b-L).
+\]
+The last inequality is \((L-a)(b-L)\geq0\).  Jensen, or weighted
+Cauchy--Schwarz applied separately to the two endpoints, gives
+\begin{align}
+  \frac{A}{2\pi m}
+  &\geq\mathbb E\left(\frac1X+\frac1Y\right)
+   \geq\frac1a+\frac1b\notag\\
+  &=\frac{a+b}{ab}
+   \geq\frac1L+\frac1{4\overline\lambda_m-L}.
+   \label{eq:separate-means-refinement}
+\end{align}
+These additions preserve alternative presentations of the existing
+refinement.  The elementary cutoff argument incorporated in Section 4 of
+\path{research/all-domains/2026-09-11-note-12-three-halves-polya-bound.tex} supplies the
+required cut upper bound without AFJP.  It does not replace the exact trace
+identity \eqref{eq:area-trace}, and its incorporation does not redate the
+historical verification above or constitute a new independent proof audit.
+
+\begin{lemma}[Imported cut laws]
+\label{lem:cut-laws}
+The two identities in \eqref{eq:imported-cut-laws} hold.
+\end{lemma}
+
+\subsection{Counting-deficit closure and comparison with Wang--Xie}
+\label{subsec:counting-closure}
+
+\paragraph{Addition, 20 September 2026.}
+Wang--Xie~\cite[Section~5]{WangXie2026} retain the spectral deficit by
+integrating a counting lower bound, truncated at the rank minus one.  We apply
+that construction to Theorem~\ref{thm:refined} and compare the resulting root
+with their Fourier-envelope root.  Their planar volume-only coefficient and
+zero-mean Fourier cap coincide with those already recorded in Note~02; the
+comparison below concerns the additional counting input.  The capped-count
+construction is an external input with its elementary proof reproduced here;
+the oscillator closure and comparison are deductions from the present note.
+No literature-priority claim is made.
+
+Throughout this subsection, \(\Omega\) is nonempty, bounded and open, with
+no regularity or connectedness assumption.  Fix \(k\geq1\) and write
+\[
+ W=\frac{4\pi k}{A},\qquad S_k=\sum_{j=1}^k\lambda_j,\qquad
+ N_<(t)=\#\{j:\lambda_j<t\},\qquad
+ R_1(L)=\sum_{j\geq1}(L-\lambda_j)_+.
+\]
+
+\begin{lemma}[Capped counting deficit]
+\label{lem:capped-deficit}
+Let \(\nu:(0,\infty)\to[0,\infty)\) be measurable and satisfy
+\(\nu(t)\leq N_<(t)\) almost everywhere.  Set
+\begin{equation}
+ q_k(t)=\min\{k-1,\nu(t)\},\qquad
+ J_k(L)=\int_0^Lq_k(t)\dd t.
+ \label{eq:capped-deficit}
+\end{equation}
+Then \(J_k\) is nondecreasing and \((k-1)\)-Lipschitz, and
+\begin{equation}
+ R_1(L)=\int_0^L N_<(t)\dd t,\qquad
+ S_k=k\lambda_k-R_1(\lambda_k)
+ \leq k\lambda_k-J_k(\lambda_k).
+ \label{eq:count-deficit-identity}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrate \((L-\lambda_j)_+=\int_0^L\mathbf1_{\{\lambda_j<t\}}\dd t\)
+and use Tonelli's theorem.  At \(L=\lambda_k\), all terms with \(j>k\)
+vanish, including when \(\lambda_k\) is multiple.  Since
+\(q_k\leq N_<\) almost everywhere, \(J_k\leq R_1\).  The bound
+\(0\leq q_k\leq k-1\) proves the stated regularity.  Below the true
+\(\lambda_k\), the truncation loses no available counting information:
+\(N_<(t)\leq k-1\) for \(t\leq\lambda_k\).
+\end{proof}
+
+\begin{theorem}[Oscillator closure with a counting lower bound]
+\label{thm:oscillator-counting-root}
+For \(J_k\) as in Lemma~\ref{lem:capped-deficit}, the equation
+\begin{equation}
+ H_k(L):=\frac{kL^2}{4L-2W}+J_k(L)-kL=0,
+ \qquad W/2<L<W,
+ \label{eq:oscillator-counting-root}
+\end{equation}
+has a unique solution \(r_k\), and
+\begin{equation}
+ \lambda_k\geq r_k,\qquad \frac{2W}{3}\leq r_k<W.
+ \label{eq:oscillator-root-bounds}
+\end{equation}
+Equality \(r_k=2W/3\) holds exactly when \(J_k(2W/3)=0\).
+For every \(B\in(W/2,W)\),
+\begin{equation}
+ r_k>B
+ \quad\Longleftrightarrow\quad
+ J_k(B)>kB-\frac{kB^2}{4B-2W}.
+ \label{eq:oscillator-root-comparison}
+\end{equation}
+Increasing the counting lower bound cannot decrease \(r_k\).
+\end{theorem}
+
+\begin{proof}
+Writing \(L=\lambda_k\), Theorem~\ref{thm:refined} gives
+\[
+ \frac2W\geq\frac1L+\frac1{4S_k/k-L}.
+\]
+The second term is positive.  Therefore \(L>W/2\), and rearranging yields
+\begin{equation}
+ S_k\geq\frac{kL^2}{4L-2W}.
+ \label{eq:oscillator-moment-function}
+\end{equation}
+On \((W/2,W)\) this last rational function has derivative
+\[
+ \frac{4kL(L-W)}{(4L-2W)^2}<0.
+\]
+Consequently, for \(W/2<L_1<L_2<W\),
+\[
+ H_k(L_2)-H_k(L_1)\leq-(L_2-L_1)<0.
+\]
+The residual is continuous and tends to \(+\infty\) as \(L\downarrow W/2\).
+
+We verify the other endpoint, including strictness.  For any \(L>0\), let
+\(m=N_<(L)\) and \(F_m=\sum_{j=1}^m|\widehat u_j|^2\), using the unitary
+planar Fourier transform and \(F_0=0\).  Plancherel and Bessel give
+\[
+ R_1(L)=\int_{\R^2}(L-|\xi|^2)F_m(\xi)\dd\xi
+ \leq\frac{A}{4\pi^2}\int_{|\xi|^2<L}(L-|\xi|^2)\dd\xi
+ =\frac{AL^2}{8\pi}.
+\]
+This inequality is strict.  If \(m=0\), this is immediate.  Otherwise,
+equality \(F_m(0)=A/(4\pi^2)\) in Bessel would put the constant function
+in the span of \(u_1,\ldots,u_m\).  Such a finite combination has zero weak
+gradient only if all its coefficients vanish, by energy orthogonality and
+\(\lambda_j>0\), a contradiction.  Since the eigenfunctions belong to
+\(L^1(\Omega)\), \(F_m\) is continuous; the strict cap at the origin
+therefore makes the displayed integral bound strict.  Thus
+\begin{equation}
+ J_k(L)\leq R_1(L)<\frac{AL^2}{8\pi},\qquad L>0.
+ \label{eq:strict-deficit-endpoint}
+\end{equation}
+In particular, \(H_k(W)=J_k(W)-kW/2<0\), interpreting \(H_k\) continuously
+at \(W\).  The unique root exists, and
+\(H_k(2W/3)=J_k(2W/3)\geq0\) gives the lower endpoint and its equality
+criterion.  If \(\lambda_k<W\), equations
+\eqref{eq:count-deficit-identity} and \eqref{eq:oscillator-moment-function}
+give \(H_k(\lambda_k)\leq0\), so \(\lambda_k\geq r_k\).
+If \(\lambda_k\geq W\), the same conclusion is immediate.
+The remaining assertions follow by comparing signs of the strictly
+decreasing residuals.
+\end{proof}
+
+\begin{proposition}[Strict comparison with the Fourier-envelope closure]
+\label{prop:wang-xie-comparison}
+For the same \(\Omega,k,\nu\), the root \(r_k\) in
+Theorem~\ref{thm:oscillator-counting-root} is strictly larger than the
+hybrid root of Wang--Xie~\cite[Theorem~5.3]{WangXie2026}.
+\end{proposition}
+
+\begin{proof}
+Their Lemma~5.2 gives the planar envelope moment
+\[
+ \mathcal M_k(L)=\frac{kL^2}{W}
+ \left(e^{W/L-1}-\frac12\right),\qquad 0<L<W,
+\]
+and \(\mathcal M_k(L)=kW/2\) for \(L\geq W\).  Their hybrid root \(\ell_k\)
+solves \(\mathcal M_k(L)+J_k(L)-kL=0\).  It lies in
+\([c_2W,W)\), where \(c_2=1/L_*>1/2\) is the Note~02 coefficient;
+the upper endpoint also follows from \eqref{eq:strict-deficit-endpoint}.
+For \(W/2<L<W\), put \(z=W/L-1\in(0,1)\).  Direct subtraction gives
+\begin{equation}
+ \frac{kL^2}{4L-2W}-\mathcal M_k(L)
+ =\frac{kL^2}{W}\left(\frac1{1-z}-e^z\right)>0,
+ \label{eq:oscillator-fourier-gap}
+\end{equation}
+because \(-\log(1-z)>z\).  Hence \(H_k(\ell_k)>0\), proving
+\(r_k>\ell_k\).
+\end{proof}
+
+\begin{remark}[Certified inputs and the current coefficient]
+\label{rem:counting-input-threshold}
+If certified upper bounds \(\lambda_j\leq U_j\) are available for
+\(1\leq j\leq m\leq k-1\), then
+\[
+ \nu(t)=\#\{1\leq j\leq m:U_j<t\},\qquad
+ J_k(L)=\sum_{j=1}^m(L-U_j)_+
+\]
+are admissible.  Interior Dirichlet subdomains give another counting lower
+bound by zero extension; maxima of valid lower counts remain valid.
+Eigenvalue lower bounds do not supply this deficit in the required direction.
+
+For comparison with the unrestricted coefficient recorded in the
+12 September multishift audit, set
+\[
+ \beta=\frac{3214783021056}{4276707746615}
+ =0.751695746243238\ldots .
+\]
+That audit, owned by
+\path{research/all-domains/2026-09-12-multishift-verification.tex}, records
+\(\lambda_k>\beta W\); it is not repeated here.  Equation
+\eqref{eq:oscillator-root-comparison} gives the exact test
+\begin{equation}
+ r_k>\beta W
+ \quad\Longleftrightarrow\quad
+ \frac{J_k(\beta W)}{kW}>
+ \frac{\beta(3\beta-2)}{4\beta-2}
+ =0.190456131198136\ldots .
+ \label{eq:current-coefficient-threshold}
+\end{equation}
+The rational expression is the threshold; its decimal is only an
+approximation.  With a certified lower enclosure of \(J_k(B)\), a
+nonnegative lower enclosure of \(H_k(B)\) certifies \(\lambda_k\geq B\).
+A floating-point root alone is not a certificate.
+\end{remark}
+
+\begin{remark}[Scope and endpoint obstruction]
+For \(k=1\), \(J_1=0\) and \(r_1=2W/3\).  At every rank,
+\eqref{eq:strict-deficit-endpoint} forces \(r_k<W\), even for the exact
+counting input \(\nu=N_<\).  Thus improving the counting input alone in
+this closure cannot attain the P\'olya value.  The construction supplies
+domain-dependent improvements when its sign test passes; no larger
+unrestricted area-only coefficient is asserted.
+\end{remark}
+
+\section{Sharpness of the scalar transport relaxation}
+\label{sec:sharpness}
+
+The factor \(3/2\) is not caused by a careless estimate in the last line of the
+proof.  It is the exact constant allowed by the scalar finite-cut data.
+
+\begin{proposition}[Sharp scalar cut minimization]
+\label{prop:scalar-sharp}
+Fix \(L>0\) and \(r\in(1/4,1]\).  Among probability measures on
+\[
+  \{(x,y):0<x\leq L\leq y\}
+\]
+with \(\mathbb E(x+y)=4rL\), the minimum of
+\(\mathbb E(x^{-1}+y^{-1})\) is
+\begin{equation}
+  \frac1L+\frac1{(4r-1)L}.
+  \label{eq:scalar-minimum}
+\end{equation}
+For \(r\geq1/2\), equality is attained by the deterministic pair
+\[
+  (x,y)=\bigl(L,(4r-1)L\bigr);
+\]
+for \(r\leq1/2\), the endpoints are reversed.  The weakest resulting bound
+occurs at \(r=1\) and is \(4/(3L)\).
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:reciprocal} and Jensen give the lower bound.  The displayed
+pairs satisfy the endpoint constraints and give equality.  The right side of
+\eqref{eq:scalar-minimum} decreases with \(r\), so its minimum on
+\((1/4,1]\) is \(4/(3L)\).
+\end{proof}
+
+A stronger obstruction appears if one propagates the current through all
+higher levels.  The following is an abstract oscillator table, not the spectrum
+of a planar domain.  Its role is to identify exactly which information is still
+missing.
+
+\begin{proposition}[A graded oscillator ladder saturating \(3/2\)]
+\label{prop:ladder}
+Fix \(L>0\).  For \(n\geq0\), introduce a level
+\begin{equation}
+  \Lambda_n=\frac{(n+1)(n+2)}2L
+  \label{eq:ladder-level}
+\end{equation}
+with multiplicity
+\begin{equation}
+  d_n=2n+3.
+  \label{eq:ladder-multiplicity}
+\end{equation}
+Connect only adjacent levels.  Put total current
+\begin{equation}
+  F_n=2(n+1)(n+3)
+  \label{eq:ladder-current}
+\end{equation}
+from level \(n\) to level \(n+1\), distributed uniformly among all pairs of
+vertices in those levels.  If
+\(|z_{ab}|^2=J_{ab}/(\Lambda_{n+1}-\Lambda_n)\) on an adjacent edge and is
+zero otherwise, then every vertex satisfies the formal sum rules
+\begin{align}
+  \sum_a(\lambda_a-\lambda_b)|z_{ab}|^2&=2,
+  \label{eq:ladder-TRK}\\
+  \sum_a(\lambda_a-\lambda_b)^2|z_{ab}|^2&=4\lambda_b.
+  \label{eq:ladder-Bethe}
+\end{align}
+Moreover, the weighted flux through every complete level cut is
+\begin{equation}
+  F_n\left(\frac1{\Lambda_n}+\frac1{\Lambda_{n+1}}\right)
+  =\frac8L.
+  \label{eq:ladder-flux}
+\end{equation}
+Thus the scalar diagonal self-commutator increment is nonnegative: it is
+\(8/L\) on the first level and zero thereafter.  The counting function obeys
+\begin{equation}
+  \sum_{k=0}^n d_k=(n+1)(n+3)
+  \sim \frac{2}{L}\Lambda_n.
+  \label{eq:ladder-Weyl}
+\end{equation}
+If the total trace is declared to be \(8/L\), its Weyl coefficient is therefore
+exactly the planar coefficient dictated by that trace.  Nevertheless, the
+first level has three states at energy \(L\), while its Weyl budget is two.
+The factor \(3/2\) is saturated.
+\end{proposition}
+
+\begin{proof}
+Let \(F_{-1}=0\).  At a vertex in level \(n\), the outgoing minus incoming
+current is
+\[
+  \frac{F_n-F_{n-1}}{d_n}
+  =\frac{2(2n+3)}{2n+3}=2.
+\]
+Since
+\(\Lambda_{n+1}-\Lambda_n=(n+2)L\), its total incident spectral length is
+\begin{align*}
+  \frac{(n+2)LF_n+(n+1)LF_{n-1}}{d_n}
+  &=\frac{2L(n+1)(n+2)(2n+3)}{2n+3}\\
+  &=4\Lambda_n.
+\end{align*}
+This proves \eqref{eq:ladder-TRK}--\eqref{eq:ladder-Bethe}.  Direct substitution
+gives \eqref{eq:ladder-flux}, and summing the arithmetic progression
+\((d_k)\) gives \eqref{eq:ladder-Weyl}.
+\end{proof}
+
+\begin{warning}[Meaning of the ladder]
+The ladder is a consistent table of eigenvalues and oscillator-strength
+moduli, with the correct scalar conservation laws and Weyl growth.  It is not
+shown to arise from two commuting Euclidean coordinate multipliers, from a
+positive full self-commutator matrix, or from a planar boundary value problem.
+Accordingly, it does not threaten P\'olya's conjecture.  It proves instead that
+the missing argument must use information discarded by the scalar current:
+off-diagonal matrix positivity, the joint algebra of \(x\) and \(y\), the
+Bergman module, or geometric localization.
+\end{warning}
+
+\section{Why a third oscillator moment is not freely available}
+\label{sec:third-moment}
+
+\paragraph{Continuation, 5 September 2026.}
+Note 24 extends the divergence theorem below to arbitrary bounded open
+sets by zero extension and supplies quantitative finite-tail estimates.
+The original smooth-boundary proof is retained here.
+
+A natural response to Proposition~\ref{prop:ladder} is to add another moment.
+For Dirichlet eigenfunctions this fails at the boundary.
+
+\begin{proposition}[Divergence of the naive third moment]
+\label{prop:third-diverges}
+Let \(\Omega\) be smooth and \(u_b\not\equiv0\) a Dirichlet eigenfunction.
+Then
+\begin{equation}
+  \sum_{a=1}^{\infty}
+  \lambda_a(\lambda_a-\lambda_b)^2|z_{ab}|^2=+\infty.
+  \label{eq:weighted-third-diverges}
+\end{equation}
+Consequently, the positive tail of the formal third oscillator moment
+\begin{equation}
+  \sum_a(\lambda_a-\lambda_b)^3|z_{ab}|^2
+  \label{eq:third-formal}
+\end{equation}
+diverges.
+\end{proposition}
+
+\begin{proof}
+The identity
+\[
+  (-\Delta_D-\lambda_b)(zu_b)=-2Du_b
+\]
+shows that the Dirichlet coefficients of \(Du_b\) are, up to the factor
+\(-1/2\), \((\lambda_a-\lambda_b)z_{ab}\).  By the spectral characterization
+of the Dirichlet form domain,
+\eqref{eq:weighted-third-diverges} would be finite exactly if
+\(Du_b\in H^1_0(\Omega)\).
+
+On the boundary, the tangential derivative of \(u_b\) vanishes and
+\[
+  Du_b=(\nu_x+i\nu_y)\partial_\nu u_b.
+\]
+If its trace vanished, both the Dirichlet and Neumann data of \(u_b\) would
+vanish on \(\partial\Omega\), forcing \(u_b\equiv0\) by boundary unique
+continuation.  Thus \(Du_b\notin H^1_0(\Omega)\), proving
+\eqref{eq:weighted-third-diverges}.  Since \(\lambda_a-\lambda_b\) is
+comparable to \(\lambda_a\) for large \(a\), the positive tail of
+\eqref{eq:third-formal} also diverges.
+\end{proof}
+
+This is the oscillator-strength version of the boundary distribution already
+encountered by the second complex-derivative route in the supplied corpus.
+Any higher-moment continuation must adjoin an explicit boundary channel or
+renormalize the divergent tail; one cannot simply append a third scalar
+constraint.
+
+\section{The full holomorphic multiplier hierarchy}
+\label{sec:holomorphic}
+
+The coordinate \(p(z)=z\) is only the first member of an exact hierarchy.
+Let \(p\) be holomorphic on a neighborhood of \(\overline\Omega\), put
+\[
+  g=p',\qquad w=|g|^2,
+\]
+and define
+\[
+  T_p=M_p|_{\cR}.
+\]
+The Bergman--Hankel trace formula gives
+\begin{equation}
+  \Tr[T_p^*,T_p]=\frac1\pi\int_\Omega w\dd A.
+  \label{eq:weighted-trace}
+\end{equation}
+For the first \(m\) eigenfunctions, set
+\begin{equation}
+  \rho_m=\sum_{b=1}^m u_b^2,
+  \qquad
+  \tau_m=\sum_{b=1}^m|\nabla u_b|^2,
+  \qquad
+  \eta_m=\sum_{b=1}^m\lambda_bu_b^2.
+  \label{eq:densities}
+\end{equation}
+
+\begin{theorem}[Weighted holomorphic transport inequality]
+\label{thm:weighted}
+Let
+\begin{align}
+  W[g]&=\int_\Omega |g|^2\dd A,
+  \label{eq:W}\\
+  R_m[g]&=\int_\Omega \rho_m|g|^2\dd A,
+  \label{eq:R}\\
+  Q_m[g]&=\int_\Omega\rho_m|g'|^2\dd A
+          +\int_\Omega\eta_m|g|^2\dd A.
+  \label{eq:Q}
+\end{align}
+For every admissible \(g=p'\) with \(R_m[g]>0\),
+\begin{equation}
+  \boxed{
+  \frac{W[g]}{\pi}
+  \geq
+  2R_m[g]\left(
+    \frac1{\lambda_m}
+    +\frac1{4Q_m[g]/R_m[g]-\lambda_m}
+  \right).}
+  \label{eq:weighted-main}
+\end{equation}
+The second denominator is positive.  Moreover,
+\begin{equation}
+  Q_m[g]
+  =\frac12\int_\Omega(\tau_m+\eta_m)|g|^2\dd A.
+  \label{eq:Q-Toeplitz}
+\end{equation}
+\end{theorem}
+
+\status{\StatusProved}
+
+\begin{proof}
+Put
+\[
+  p_{ab}=\int_\Omega p\,u_au_b\dd A.
+\]
+The matrix of \(T_p\) is
+\(\sqrt{\lambda_a/\lambda_b}\,p_{ab}\).  The corresponding sum rules are
+\begin{align*}
+  \sum_a(\lambda_a-\lambda_b)|p_{ab}|^2
+  &=2\int_\Omega w u_b^2\dd A,\\
+  \sum_a(\lambda_a-\lambda_b)^2|p_{ab}|^2
+  &=4\int_\Omega w|\nabla u_b|^2\dd A.
+\end{align*}
+The first follows from the quadratic-form commutator identity and
+\(|\nabla p|^2=2|p'|^2\).  For the second, use
+\[
+  (-\Delta_D-\lambda_b)(pu_b)=-2gDu_b.
+\]
+Repeating the cut cancellation from Lemma~\ref{lem:cut-laws} gives weighted
+crossing current of total mass
+\[
+  2R_m[g]
+\]
+and weighted endpoint sum
+\[
+  4\int_\Omega w(\tau_m+\eta_m)\dd A.
+\]
+After normalization, the mean of \(X+Y\) is therefore
+\[
+  2\frac{\int w(\tau_m+\eta_m)}{R_m[g]}.
+\]
+The proof of Theorem~\ref{thm:refined}, with
+\eqref{eq:weighted-trace} in place of \eqref{eq:area-trace}, yields
+\begin{equation}
+  \frac{W[g]}\pi
+  \geq2R_m[g]\left[
+  \frac1{\lambda_m}
+  +\frac1{2\frac{\int w(\tau_m+\eta_m)}{R_m[g]}-\lambda_m}
+  \right].
+  \label{eq:weighted-preQ}
+\end{equation}
+
+It remains to identify the local energy without assuming boundary regularity.
+The identity
+\[
+  \Delta\rho_m=2(\tau_m-\eta_m)
+\]
+holds distributionally.  To use it without boundary traces,
+test the weak eigenfunction equation for each real \(u_b\) with
+\(|g|^2u_b\in H^1_0(\Omega)\).  Since
+\(u_b^2\in W^{1,1}_0(\Omega)\), integration by parts against the smooth
+weight and \(\Delta|g|^2=4|g'|^2\) give, after summing,
+\[
+  \int_\Omega|g|^2(\tau_m-\eta_m)\dd A
+  =2\int_\Omega\rho_m|g'|^2\dd A.
+\]
+Therefore
+\[
+  \int_\Omega |g|^2(\tau_m+\eta_m)\dd A
+  =2Q_m[g],
+\]
+which proves \eqref{eq:Q-Toeplitz} and converts
+\eqref{eq:weighted-preQ} into \eqref{eq:weighted-main}.
+\end{proof}
+
+\begin{corollary}[Exact holomorphic balancing criterion]
+\label{cor:balancing}
+P\'olya's inequality at rank \(m\) follows if there exists an admissible
+holomorphic \(g\) with \(R_m[g]>0\) such that
+\begin{equation}
+  \boxed{
+  \frac{R_m[g]}{W[g]}
+  \left(
+    1+\frac{\lambda_m}{4Q_m[g]/R_m[g]-\lambda_m}
+  \right)
+  \geq\frac{2m}{A}.}
+  \label{eq:balancing}
+\end{equation}
+A simpler sufficient pair of conditions is
+\begin{equation}
+  \frac{R_m[g]}{W[g]}\geq\frac mA,
+  \qquad
+  \frac{Q_m[g]}{R_m[g]}\leq\frac{\lambda_m}{2}.
+  \label{eq:simple-balancing}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The inequality is homogeneous in \(g\), so rescale it to make \(W[g]=A\).
+Then \eqref{eq:balancing} and Theorem~\ref{thm:weighted} give
+\(A/\pi\geq4m/\lambda_m\).  Under \eqref{eq:simple-balancing}, the first
+factor is at least \(m/A\) and the parenthesis is at least two.
+\end{proof}
+
+\begin{remark}[Constant multiplier]
+For \(g\equiv1\), one has
+\[
+  \frac{R_m[g]}{W[g]}=\frac mA,
+  \qquad
+  \frac{Q_m[g]}{R_m[g]}=\overline\lambda_m.
+\]
+Thus Corollary~\ref{cor:average-criterion} is exactly the constant member of
+the holomorphic hierarchy.
+\end{remark}
+
+\begin{warning}[The balancing problem is nontrivial]
+The simple condition \eqref{eq:simple-balancing} cannot be the whole proof.  For
+\(m=1\), \(\eta_1=\lambda_1\rho_1\), so
+\(Q_1[g]/R_1[g]\geq\lambda_1\) for every \(g\), whereas P\'olya at the first
+rank is much weaker than the Faber--Krahn inequality.  More generally, \(|g|^2\) is subharmonic and
+cannot be treated as an arbitrary positive localization weight.  The usable
+statement is the exact tradeoff \eqref{eq:balancing}, potentially combined
+with a separate low-rank or clustered-spectrum argument.
+\end{warning}
+
+\section{Selected continuations}
+\label{sec:next}
+
+The calculation above narrows the problem to two mechanisms that are not
+captured by the scalar ladder.
+
+\subsection{Matrix enhancement of the transport current}
+
+The current \(J_{ab}\) retains only the moduli \(|z_{ab}|\).  It discards:
+\begin{enumerate}
+  \item positivity of the full matrix \([T^*,T]\), rather than merely its
+        diagonal and trace;
+  \item the phases and simultaneous algebra of the two real coordinate matrices;
+  \item the forced module relation for the canonical inverse
+        \(\cC T=M_z\cC\);
+  \item the entire polarized holomorphic shadow hierarchy.
+\end{enumerate}
+Note 24 proves that the ladder in Proposition~\ref{prop:ladder} cannot
+satisfy the polarized Bethe identity: its nearest-level realization is
+inconsistent already on three levels.  Excluding this particular scalar
+model does not supply the quantitative trace estimate needed for actual
+coordinate matrices, whose long transitions must be retained.
+
+\begin{gap}[Planar matrix transport inequality]
+Find a basis-free inequality involving a finite spectral projection \(P\), the
+pair of coordinate matrices, and the positive self-commutator \([T^*,T]\),
+which improves the scalar reciprocal bound precisely when
+\(\overline\lambda_m>\lambda_m/2\).  The inequality must use off-diagonal
+positivity or coordinate commutation; any statement depending only on the two
+scalar sum rules is blocked by Proposition~\ref{prop:ladder}.
+\end{gap}
+
+\subsection{Cluster-to-partition alternative}
+
+The complementary regime
+\(\overline\lambda_m>\lambda_m/2\) says that a substantial portion of the first
+\(m\) eigenvalues lies close to the Fermi level.  Disjoint unions of comparable
+cells exhibit exactly this behavior, and Faber--Krahn gives a strict margin over
+P\'olya on a union of equal disks.  Thin-neck constructions show that a connected
+domain can approximate the same spectrum.
+
+\begin{gap}[Quantitative spectral clustering implies partition]
+Prove that if
+\(\overline\lambda_m>\lambda_m/2\) by a quantitatively significant amount,
+then the low spectral subspace admits enough spatially localized, almost
+disjoint states to produce a partition \(\Omega_1,\ldots,\Omega_q\) with a
+controlled Rayleigh quotient on each cell.  A Faber--Krahn estimate on the cells
+should then recover the missing factor between \(8\pi/3\) and \(4\pi\).
+The obstruction is to obtain localization from spectral concentration without
+assuming an a priori neck decomposition.
+\end{gap}
+
+\subsection{Boundary-renormalized higher moments}
+
+Proposition~\ref{prop:third-diverges} explains why the next commutator moment is
+not an interior scalar identity.  The two-component trace-free Hessian
+completion in file 09 shows how a second derivative can be repaired by
+adjoining a boundary channel.  This is distinct from the scalar chiral module
+in file 14, whose proposed isometry and normal extension are refuted in file 19.
+The natural continuation is therefore not the divergent series
+\eqref{eq:third-formal}, but a renormalized matrix moment whose boundary part is
+positive and whose trace is geometrically controlled.  Whether such a moment
+rules out the ladder is a concrete calculation.
+
+
+\section{Audited status}
+
+The continuation in Note 26 proves that the holomorphic balancing
+criterion cannot be met even for a disk ground state, or at the complete
+ground-state cluster of arbitrarily many equal disjoint disks. This
+refutes a universal existence claim for balancing weights, not the
+weighted inequality or its sufficient implication. Note 26 also records
+a valid first variation. Note 24 excludes every nearest-level realization
+of the full polarized Bethe algebra, correcting the local-model
+interpretation in Note 16.
+
+The exact conclusions retained in this companion are the refined inequality,
+its counting-deficit closure, the sharp scalar relaxation, the abstract ladder
+obstruction, the divergence of
+the naive third moment, and the weighted holomorphic transport inequality.
+The weighted theorem is asserted only when \(R_m[g]>0\); without that condition
+its displayed ratios can be undefined on disconnected domains.  The matrix
+transport inequality, the cluster-to-partition principle, and every
+boundary-renormalized higher-moment closure remain open.
+
+Correction history is recorded in
+\path{research/overview/argument-audit.tex}.
+
+The 20 September addition in Section~\ref{subsec:counting-closure} derives
+the stronger counting-deficit root and its comparison with Wang--Xie from the
+existing unweighted refined inequality.  Its proof does not re-audit the
+external AFJP trace theorem or the multishift certificate.  The strict
+endpoint obstruction is part of the addition, not a claim to solve P\'olya.
+
+\begin{thebibliography}{9}
+
+\bibitem{WangXie2026}
+Y.~Wang and H.~Xie,
+\emph{Toward P\'olya's Conjecture: Improving the Individual Li--Yau Bound
+via Energy Orthogonality},
+\href{https://arxiv.org/abs/2609.17219v1}{arXiv:2609.17219v1} (2026),
+especially Section~5.
+
+\end{thebibliography}
+
+\end{document}

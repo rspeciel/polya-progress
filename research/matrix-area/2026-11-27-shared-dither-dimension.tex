@@ -1,0 +1,165 @@
+% Created: 2026-11-27
+% Edited: 2026-11-27
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\title{The dimension required by two shifted square grids}
+\author{}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+
+For a fixed shift, nearest-point rounding on a periodic $q$ by $q$ grid
+uses $q^2$ reconstruction points. If the encoder and decoder share a
+random shift, the reconstruction law averages over several grids while
+the message still takes only $q^2$ values. We compute the dimension
+needed to realize one such law by a single positive operator-valued
+measure, with the law prescribed on every vector in a $k$-dimensional
+subspace at each input.
+
+\section{The rounding law}
+
+Use normalized area and the product flat metric on
+$\T^2=(\mathbb R/\mathbb Z)^2$. Let $q\ge2$, $h=1/q$, and write
+$u_i=ih$, $w_i=(i+\tfrac12)h$ modulo one for $i\in\mathbb Z/q\mathbb Z$.
+In each coordinate independently, select either $U=\{u_i\}$ or $W=\{w_i\}$
+with probability $1/2$, then round to the nearest point in that grid.
+At a midpoint choose the next grid point in the increasing orientation,
+including across $0$. The two possible outputs on the half-open intervals
+are respectively
+\[
+ [u_i,w_i):\ \{u_i,w_i\},\qquad
+ [w_i,u_{i+1}):\ \{w_i,u_{i+1}\}.
+\]
+Indeed, shifted-grid rounding switches from $w_{i-1}$ to $w_i$ at $u_i$,
+and unshifted-grid rounding from $u_i$ to $u_{i+1}$ at $w_i$.
+These pairs are the distinct edges of the cycle on the $2q$ alternating
+vertices in $X=U\cup W$. For $q=2$ they give the four distinct edges of
+a square. Thus every ordered pair of edges $(e,f)$ occurs on a rectangle
+of area $h^2/4$. Its law $\nu_z$ gives mass $1/4$ to each point of
+$e\times f$. The output determines both shifts since $U$ and $W$ are
+disjoint.
+
+\begin{theorem}\label{th:dim}
+Let $k\ge1$. The minimum complex dimension of a Hilbert space $H$
+supporting a single normalized positive operator-valued measure $M$
+on $\T^2$ with the following property is
+\[
+                         \dim H=k(2q-1)^2.
+\]
+For each input $z$ there is a $k$-plane $S_z\subset H$ such that
+for every unit vector $v\in S_z$ and every Borel set $B\subset\T^2$,
+\[
+                       \langle v,M(B)v\rangle=\nu_z(B).
+\]
+The same minimum applies when the property is required for almost every
+input. It even suffices to require it at one input in each open rounding
+rectangle.
+\end{theorem}
+
+\begin{proof}
+Write $M_{ab}=M(\{(a,b)\})$. In each open cell choose a subspace
+$S_{ef}$ witnessing the property at one of its inputs. By homogeneity
+and positivity, for $v\in S_{ef}$,
+\[
+ \|M_{ab}^{1/2}v\|^2=
+ \begin{cases}
+ \|v\|^2/4,&(a,b)\in e\times f,\\
+ 0,&(a,b)\in X^2\setminus(e\times f).
+ \end{cases}
+\]
+This formula uses the atoms of $M$ and permits arbitrary additional
+outcomes. Each open cell has positive area, so almost-everywhere
+realization supplies all the chosen subspaces.
+
+Delete one edge in each coordinate cycle, leaving spanning paths with
+vertices $a_0,\ldots,a_L$ and $b_0,\ldots,b_L$, where $L=2q-1$.
+Write $e_i=\{a_{i-1},a_i\}$ and $f_j=\{b_{j-1},b_j\}$.
+The $L^2$ spaces $S_{e_i f_j}$ are in direct sum.
+Indeed, in a nontrivial relation $\sum_{i,j}v_{ij}=0$, with
+$v_{ij}\in S_{e_i f_j}$, take the lexicographically first nonzero term.
+Apply $M_{a_{i-1},b_{j-1}}^{1/2}$. The only selected horizontal edges
+incident to $a_{i-1}$ have indices $i$ or $i-1$, omitting index zero;
+the same holds vertically for $j$ or $j-1$. All other terms vanish
+under this operator or have earlier indices and were already zero.
+The remaining image has norm $\|v_{ij}\|/2>0$, a contradiction.
+This proves $\dim H\ge kL^2$.
+
+For attainment let $\delta_a$, $a\in X$, be the standard basis of
+$\C^X$. For every cycle edge $e=\{a,b\}$ take
+$g_e=(\delta_a+\delta_b)/\sqrt2$ and let $V$ be their span.
+An element of $V^\perp$ has opposite values at the endpoints of
+every edge, so connectivity and alternation give $\dim V^\perp=1$.
+On $H=V\otimes V\otimes\C^k$ compress the coordinate projections
+of $\C^X\otimes\C^X\otimes\C^k$ onto the first two vertex labels.
+These effects sum to the identity on $H$ and define an atomic $M$.
+Every unit vector of
+$\operatorname{span}\{g_e\otimes g_f\}\otimes\C^k$
+gives precisely the four probabilities above. The half-open convention
+assigns one such space to every input, including ties.
+\end{proof}
+
+\section{Comparison at small rank fraction}
+
+On a half-cell, at distance $s\in[0,h/2]$ from its left endpoint,
+the expected squared one-coordinate error is
+$\big(s^2+(h/2-s)^2\big)/2$. Its maximum is $h^2/8$, attained at
+cell endpoints. Adding coordinates gives worst expected squared error
+$E=1/(4q^2)$. The disk conjecture scaled to a disk of unit area has
+benchmark $k/(\pi m)$ in dimension $m$. We use this number for a
+comparison on the unit-area torus. Counting only $m_0=kq^2$ dimensions
+would give $E/(k/(\pi m_0))=\pi/4$. Exact realization by one measure
+requires dimension $m_*=k(2q-1)^2$, for which
+\[
+ \frac{m_*}{m_0}=(2-1/q)^2,\qquad
+ \frac{E}{k/(\pi m_*)}=\frac{\pi}{4}(2-1/q)^2.
+\]
+These ratios tend to $4$ and $\pi$, uniformly in $k$. In particular the
+dimension cost persists along every choice $q,k\to\infty$, when both
+$k/m_0$ and $k/m_*$ tend to zero. This calculation concerns reproduction
+of the entire rounding law. The eigenvalue problem only requires control
+of squared error and permits other outcome distributions.
+
+\paragraph{Literature check.}
+R.~Zamir and M.~Feder study randomized lattice quantization with dither
+in \emph{On universal quantization by randomized uniform/lattice
+quantizers}, IEEE Trans.\ Inform.\ Theory \textbf{38} (1992), 428--436,
+\href{https://doi.org/10.1109/18.119699}{doi:10.1109/18.119699}.
+Their paper supplies the classical context. The finite-shift law and
+the common-measure dimension calculation here are derived above.
+
+\section*{Handoff}
+\begin{description}
+\item[Objective and exact claim.] Determine the minimum dimension of a
+single measure realizing the two-shift product law on $k$-planes.
+\item[Status.] Proved by the direct-sum bound and explicit compression.
+\item[Hypotheses, conventions, and domain or data regime.]
+$q\ge2$, $k\ge1$, unit flat square torus, independent uniform shifts
+in each coordinate, and deterministic forward tie breaking.
+\item[Inputs read and canonical dependencies.] The
+\href{2026-11-27-unit-disk-compression.tex}{unit-disk compression note}
+gives the scaled disk benchmark and the prescribed-rank reduction.
+Zamir--Feder provides the classical reference.
+\item[Established result or first unresolved implication.]
+The minimum is $k(2q-1)^2$, also for almost-everywhere realization.
+\item[Attempts ruled out, with the precise obstruction.]
+Charging only $kq^2$ dimensions misses a family of $(2q-1)^2$
+independent $k$-planes forced by the exact point probabilities.
+\item[Files created or changed.] This standalone note.
+\item[Numerical evidence and unavailable material.] The bounds are exact
+and require no numerical input.
+\item[Checks actually completed and their limits.] The interval
+transitions, wraparound, four-cycle case, square-root test, normalization
+and tensor dimensions were checked algebraically. A fresh independent
+audit verified both dimension bounds, including almost-everywhere
+realization, and the worst expected squared error.
+\item[Next decisive calculation or lemma.] To address general disk
+compressions one needs control under a squared-error bound alone.
+\end{description}
+\end{document}

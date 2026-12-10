@@ -1,0 +1,365 @@
+% Created: 2026-11-24
+% Edited: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sone}{\mathfrak S_1}
+\newcommand{\Nle}{N_{\le}}
+\newcommand{\Nlt}{N_{<}}
+\newtheorem{proposition}{Proposition}
+\title{Planar Dirichlet P\'olya via boundary transport:\\
+ coupled determinants and obstructions}
+\author{}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the scalar contractive-function proof of the Dirichlet P\'olya inequality for concentric annuli to a class of coupled first-order systems. Holomorphicity gives an exact factorization of the conformally pulled-back Helmholtz equation of the appropriate type. A relative determinant retains the sharp area coefficient under finite angular truncation, but its required zero-counting estimate remains open. We also give an abstract unitary realization of the exact annular count and two obstructions to extending the ordinary boundary holonomy to domains with holes. These results do not prove the full planar conjecture.
+\end{abstract}
+
+\section{Objective and status}
+
+For a bounded nonempty open set $\Omega\subset\R^2$, let $\lambda_j(\Omega)$ denote the Friedrichs Dirichlet eigenvalues, with multiplicity. The objective is
+\begin{equation}\label{eq:polya}
+  \Nle(\Omega,E):=\#\{j:\lambda_j(\Omega)\le E\}
+  \le \frac{E|\Omega|}{4\pi},\qquad E>0.
+\end{equation}
+We use the conventions of the preceding handoff \cite{handoff}: $E=k^2$, clockwise unitary phases, and inclusive counts. Its reduction to finite circular configurations is retained. Indeed, a strict violation persists on a smooth inner approximation by form-domain exhaustion. Enclosing the approximation in a disk and packing its complement by finitely many disjoint closed disks produces containing circular domains with areas approaching that of the approximation. Domain monotonicity and dilation transfer the violation. Thus it suffices to prove \eqref{eq:polya} on a disk with an arbitrary finite collection of disjoint closed interior disks removed.
+
+The simply connected boundary-holonomy argument of Tang--Wang \cite{tw} combines a positive rank-one curvature formula with a Dirichlet spectral comparison. On domains with holes these two properties need not survive together: the ordinary relative holonomy has the correct area lift but can undercount the spectrum, as shown in the handoff. Concentric annuli already satisfy strict P\'olya \cite{annuli}; the purpose of the annular calculations below is to identify a mechanism that might survive angular coupling.
+
+\section{A matrix-valued contractive-function theorem}
+
+\begin{proposition}\label{prop:matrix}
+Let $A\in\operatorname{Herm}(n)$, $B\in\operatorname{Herm}(m)$, and let $G:[\alpha,\beta]\to\C^{m\times n}$ be continuous, where $n,m\ge1$ and $\alpha<\beta$. For $\zeta\in\C$ solve
+\begin{equation}\label{eq:system}
+ \frac{d}{dt}\begin{pmatrix}X_\zeta\\Y_\zeta\end{pmatrix}
+ =\begin{pmatrix}\zeta I+A&G^*\\-G&-\zeta I-B\end{pmatrix}
+ \begin{pmatrix}X_\zeta\\Y_\zeta\end{pmatrix},
+ \qquad X_\zeta(\alpha)=I,\quad Y_\zeta(\alpha)=0.
+\end{equation}
+Set $c=\min\sigma(A)+\min\sigma(B)$ and
+\[
+ d(\zeta)=e^{-(\beta-\alpha)(n\zeta+\Tr A)}\det X_\zeta(\beta).
+\]
+Then $d$ is entire and
+\begin{equation}\label{eq:schur}
+ |d(\zeta)|\le1\quad (\Re\zeta\ge-c/2),\qquad
+ \lim_{R\to+\infty}R(1-d(R))=\frac12\int_\alpha^\beta\Tr(G^*G)\,dt.
+\end{equation}
+Consequently, its zeros $\zeta_j$ in $\Re\zeta>-c/2$, counted with multiplicity, satisfy
+\begin{equation}\label{eq:bl}
+ \sum_j(2\Re\zeta_j+c)\le\frac12\int_\alpha^\beta\Tr(G^*G)\,dt.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Analytic dependence of the fundamental matrix on $\zeta$ gives entireness. The Hermitian part of the generator in \eqref{eq:system} is
+\[
+ \begin{pmatrix}\Re\zeta I+A&0\\0&-\Re\zeta I-B\end{pmatrix}.
+\]
+In the indicated half-plane every eigenvalue of the first block is at least every eigenvalue of the second. Hence on the $n$th exterior power the largest eigenvalue of the Hermitian part of the induced generator is $n\Re\zeta+\Tr A$. The evolving volume of the initial $n$-frame is bounded by $e^{(t-\alpha)(n\Re\zeta+\Tr A)}$. Projection onto the first block does not increase volume, proving contractivity.
+
+For the asymptotic, write $\widetilde X_R=e^{-R(t-\alpha)}X_R$ and $\widetilde Y_R=e^{-R(t-\alpha)}Y_R$. Then
+\[
+ \widetilde X_R'=A\widetilde X_R+G^*\widetilde Y_R,
+ \qquad
+ \widetilde Y_R'=-(2RI+B)\widetilde Y_R-G\widetilde X_R.
+\]
+Variation of constants, followed by Gronwall's inequality, gives uniformly on the interval
+\[
+ \widetilde Y_R=O(R^{-1}),\qquad
+ \widetilde X_R=e^{(t-\alpha)A}+O(R^{-1}).
+\]
+Indeed, the integral kernel of the second equation has $L^1$ norm $O(R^{-1})$, so its contribution to the first equation can be absorbed for large $R$. The exponential approximate identity gives
+\[
+ R\widetilde Y_R(t)\longrightarrow-\tfrac12G(t)e^{(t-\alpha)A}
+ \quad(t>\alpha),
+\]
+with a uniform bound. Dominated convergence in the first equation yields
+\[
+ e^{-(\beta-\alpha)A}\widetilde X_R(\beta)
+ =I-\frac1{2R}\int_\alpha^\beta
+ e^{-(t-\alpha)A}G^*Ge^{(t-\alpha)A}\,dt+o(R^{-1}).
+\]
+Taking determinants and using cyclicity of the trace gives \eqref{eq:schur}.
+
+For any finite multiset of zeros in the open half-plane, divide $d$ by the corresponding Blaschke factors
+\[
+ b_{\zeta_j}(\zeta)=\frac{\zeta-\zeta_j}{\zeta+\overline{\zeta_j}+c}.
+\]
+The quotient is contractive, by the finite Blaschke division property of bounded analytic functions. On the positive real axis,
+\[
+ b_{\zeta_j}(R)=1-\frac{2\Re\zeta_j+c}{R}+O(R^{-2}).
+\]
+Comparing the first-order coefficient of the quotient with its bound by one proves \eqref{eq:bl} for this finite multiset. Taking the supremum proves the assertion.
+\end{proof}
+
+\section{The coupled Helmholtz equation}
+
+Suppose that $G$ is differentiable and satisfies
+\begin{equation}\label{eq:compat}
+ G'=BG-GA.
+\end{equation}
+Differentiating the first equation of \eqref{eq:system} and using $(G^*)'=G^*B-AG^*$ cancels all terms involving $Y_\zeta$. Thus
+\begin{equation}\label{eq:second}
+ -X_\zeta''+\big((A+\zeta I)^2-G^*G\big)X_\zeta=0,
+ \qquad X_\zeta'(\alpha)=A+\zeta I.
+\end{equation}
+In particular, $d(\zeta)=0$ if and only if there is a nonzero solution of the corresponding second-order equation with
+\[
+ u'(\alpha)=(A+\zeta I)u(\alpha),\qquad u(\beta)=0.
+\]
+This assertion is about the existence of a solution; no equality of algebraic and geometric multiplicities for arbitrary complex parameters is needed here.
+
+Now let $\Omega=F(A_{a,b})$ be a conformally parametrized annulus, $A_{a,b}=\{a<|z|<b\}$, $t=\log r$, and $D=-i\partial_\vartheta$. Put
+\[
+ g(t,\vartheta)=ke^{t+i\vartheta}F'(e^{t+i\vartheta}),\qquad G=M_g.
+\]
+The pulled-back Helmholtz equation is
+\[
+ (-\partial_t^2+D^2-|g|^2)u=0.
+\]
+Holomorphicity implies $\partial_tg=Dg$, so formally $G'=DG-GD$ on smooth functions. This gives the coupled first-order system
+\begin{equation}\label{eq:formal}
+ \frac{d}{dt}\begin{pmatrix}u\\v\end{pmatrix}
+ =\begin{pmatrix}D+\zeta&G^*\\-G&-D-\zeta\end{pmatrix}
+ \begin{pmatrix}u\\v\end{pmatrix}.
+\end{equation}
+At $\zeta=0$, elimination recovers the physical Helmholtz equation. Since $D$ is unbounded in both directions, \eqref{eq:formal} is a formal differential identity, not a claim of a bounded evolution on the full angular Hilbert space. Finite-dimensional compatible truncations are described in Section~\ref{sec:relative}.
+
+\section{Exact phase realization on concentric annuli}
+
+The scalar proof in \cite{handoff} is the case $A=0$, $B=1$, $G(t)=ke^t$ of Proposition~\ref{prop:matrix}. Here $I=(\alpha,\beta)=(\log a,\log b)$. Let $\ell_j(E)$ be the eigenvalues of $-\partial_t^2-Ee^{2t}$ with Dirichlet conditions at both endpoints, and $\mu_j(E)$ the eigenvalues with Neumann condition at $\alpha$ and Dirichlet condition at $\beta$. Strict interlacing gives $\mu_j(E)<\ell_j(E)$. Set $\nu_j(E)=\sqrt{(-\ell_j(E))_+}$. Angular separation gives
+\begin{equation}\label{eq:count}
+ \Nle(A_{a,b},E)=\sum_{\ell_j(E)\le0}(1+2\lfloor\nu_j(E)\rfloor).
+\end{equation}
+
+For real $\zeta\ge0$, the zeros of the scalar determinant correspond to the zero eigenvalues of the Robin--Dirichlet problem with form
+\[
+ \int_I\big(|u'|^2+(\zeta^2-Ee^{2t})|u|^2\big)\,dt
+ +\zeta|u(\alpha)|^2,
+ \qquad u(\beta)=0.
+\]
+Its eigenvalues are continuous and strictly increasing in $\zeta\ge0$, and tend to infinity. Each index with $\mu_j(E)<0$ therefore defines a unique positive zero parameter $\xi_j(E)$. These parameters are distinct by simplicity of the one-dimensional eigenvalues. Strict interlacing of the Robin--Dirichlet and Dirichlet--Dirichlet problems at fixed $\zeta$ gives $\xi_j(E)>\nu_j(E)$ when $\ell_j(E)\le0$; for $\ell_j(E)>0$ this is immediate. Proposition~\ref{prop:matrix} gives
+\begin{equation}\label{eq:annbudget}
+ \sum_{\mu_j(E)<0}(1+2\xi_j(E))\le
+ \frac E2\int_\alpha^\beta e^{2t}\,dt=\frac{E|A_{a,b}|}{4\pi}.
+\end{equation}
+Together with \eqref{eq:count}, this proves strict annular P\'olya for $E>0$ (if the physical count vanishes, strictness is automatic).
+
+\subsection{A trace-class unitary with the exact completed-turn count}
+
+Define continuous phase variables
+\[
+ p_j(E)=\begin{cases}
+ 0,&\mu_j(E)\ge0,\\[3pt]
+ \displaystyle\frac{-\mu_j(E)}{-\mu_j(E)+\ell_j(E)},&\mu_j(E)<0<\ell_j(E),\\[7pt]
+ \displaystyle 1+\frac{\nu_j(E)}{1+\nu_j(E)}
+ \frac{\xi_j(E)-\nu_j(E)}{1+\xi_j(E)-\nu_j(E)},&\ell_j(E)\le0.
+ \end{cases}
+\]
+Continuity at the transition points follows from strict interlacing and continuous dependence of the Robin eigenvalues and their positive zero parameters. On compact energy intervals only finitely many $p_j$ or $\nu_j$ are nonzero. By construction,
+\[
+ \lfloor p_j(E)\rfloor=\mathbf1_{\{\ell_j(E)\le0\}},\qquad
+ p_j(E)+2\nu_j(E)<1+2\xi_j(E)\quad(\mu_j(E)<0).
+\]
+For the second inequality in the last case, use that the fractional term in $p_j$ is strictly less than $\xi_j-\nu_j$. Thus the remaining budget
+\[
+ R(E)=\frac{E|A_{a,b}|}{4\pi}-\sum_j(p_j(E)+2\nu_j(E))
+\]
+is nonnegative by \eqref{eq:annbudget}. Set $q=R/(1+R)$, so $\sum_{n\ge1}q^n=R$ and $0\le q^n<1$. On a fixed Hilbert space define
+\begin{equation}\label{eq:unitary}
+ U(E)=\bigoplus_{j\ge1}\operatorname{diag}
+ (e^{-2\pi i p_j(E)},e^{-2\pi i\nu_j(E)},e^{-2\pi i\nu_j(E)})
+ \ \oplus\ \operatorname{diag}_{n\ge1}(e^{-2\pi i q(E)^n}).
+\end{equation}
+The path is trace-norm continuous as a perturbation of the identity: the first part is locally finite, and the residual series is locally dominated by a summable geometric sequence. Also $U(0)=I$. Its Fredholm determinant has continuous clockwise lift
+\[
+ T(E)=2\pi\left(\sum_j(p_j+2\nu_j)+R\right)=\frac{E|A_{a,b}|}{2}.
+\]
+Write the clockwise branch sum $\Phi_+$ using angles in $[0,2\pi)$, with zero assigned to $1$, and $M(U,T)=(T-\Phi_+)/2\pi$. The residual angles are summable and approach zero from the clockwise side. The other angles arise from only finitely many active channels locally. Taking the integer parts of the lifted phases in \eqref{eq:unitary} gives
+\begin{equation}\label{eq:exactturn}
+ M(U(E),E|A_{a,b}|/2)=\sum_j(\lfloor p_j(E)\rfloor+2\lfloor\nu_j(E)\rfloor)=\Nle(A_{a,b},E).
+\end{equation}
+The energy path can equivalently be used along dilation by replacing $E$ by $r^2E$, $0\le r\le1$.
+
+This satisfies the three abstract phase tests of \cite{handoff}, including the correct multiplicities at resonances. It is not a local boundary ODE and is constructed after proving the annular inequality. In particular it does not constitute an independent transport proof or provide a positive generator for the full path.
+
+\section{Momentum-space holonomy: the Bergman and Hardy shifts}
+
+Let $M$ be multiplication by $z$ on the Bergman space $A^2(\Omega)$ of a smooth bounded planar domain. The standard planar self-commutator trace identity for this operator is
+\[
+ C=[M^*,M]\ge0,\qquad \Tr C=\frac{|\Omega|}{\pi}.
+\]
+Positivity also follows directly by viewing $M$ as the restriction of the normal multiplication operator on $L^2(\Omega)$. We take the trace identity as an input here; the counterexample below only requires the explicit commutator on the disk, where the identity follows immediately from the weights.
+
+Define a constant skew-adjoint connection in a momentum plane by
+\[
+ \mathcal A(X)=XM^*-\overline X M,
+ \qquad [\mathcal A(X),\mathcal A(Y)]=2i\Im(\overline X Y)C.
+\]
+Along concentric circles in this plane, use radial transport to normalize the based holonomy $U_r$. The usual curvature variation formula, with the clockwise phase convention of \cite{handoff}, gives
+\[
+ L_r=iU_r^*U_r'=2r\int_0^{2\pi}\Psi_r(\vartheta)^*C\Psi_r(\vartheta)\,d\vartheta\ge0,
+\]
+where $\Psi_r$ is the unitary evolution to the corresponding boundary point. In particular,
+\begin{equation}\label{eq:momentum}
+ \int_0^{k/2}\Tr L_r\,dr=2\pi(k/2)^2\Tr C=\frac{E|\Omega|}{2},\qquad
+ \int_0^{k/2}\|L_r\|\,dr\le2\pi(k/2)^2\|C\|.
+\end{equation}
+The trace identity is topology-independent, and the Bergman space includes holomorphic functions singular in the holes. Nevertheless this holonomy fails the spectral comparison even on the disk.
+
+\subsection{The disk obstruction}
+
+On the unit disk the normalized monomial basis gives the weights
+\[
+ Me_n=\sqrt{\frac{n+1}{n+2}}\,e_{n+1},\qquad
+ Ce_n=\frac{1}{(n+1)(n+2)}e_n.
+\]
+Thus $\Tr C=1$ and $\|C\|=1/2$. By \eqref{eq:momentum}, the total possible clockwise phase displacement is bounded by $\pi E/4$. At $E=6$ this is $3\pi/2<2\pi$. Positivity of the generator and this norm-length bound imply that there are no completed turns. This is the standard phase-length estimate for a positive unitary evolution: each continuously lifted phase has speed bounded by $\|L_r\|$, and phases emerging from the essential point $1$ start at zero. Equivalently, one can first approximate the positive trace-class generator in trace norm by finite-rank compressions and pass to the limit away from the cut, using the uniform gap from $2\pi$.
+
+On the other hand, $\lambda_1(\D)<6$: the Rayleigh quotient of $1-|z|^2$ is $6$, and this trial function is not an eigenfunction. Therefore
+\[
+ M(U_{\sqrt6/2},3\pi)=0<\Nlt(\D,6).
+\]
+The correct trace coefficient is insufficient to ensure the required spectral flow. The Bergman commutator distributes the trace among too many directions to force even the first physical crossing.
+
+\subsection{The two-boundary Hardy space}
+
+On $A_{a,1}$ consider the Hardy space with equal normalized arclength weights on the two boundary circles, i.e. the completion of Laurent polynomials for the squared norm
+\[
+ \int_{S^1}|f(e^{i\vartheta})|^2\,d\sigma+
+ \int_{S^1}|f(ae^{i\vartheta})|^2\,d\sigma.
+\]
+In the normalized Laurent basis, coordinate multiplication is the bilateral weighted shift
+\[
+ w_n^2=\frac{1+a^{2n+2}}{1+a^{2n}},\qquad n\in\mathbb Z.
+\]
+Its commutator is diagonal with entries $w_n^2-w_{n-1}^2\ge0$, and telescoping gives
+\[
+ \Tr C=1-a^2,\qquad \|C\|=\frac{(1-a^2)^2}{2(1+a^2)}\le\frac12.
+\]
+For the norm, write $s=a^2$ and note that the diagonal entries are
+\[
+ \frac{(1-s)^2s^{n-1}}{(1+s^{n-1})(1+s^n)}
+ =\frac{(1-s)^2}{s^{1-n}+1+s+s^n}.
+\]
+The denominator is minimized at the integers $n=0,1$. Thus the same momentum-space construction has the exact annular area lift but no completed turns at $E=6$. As $a\downarrow0$, $\lambda_1(A_{a,1})\to\lambda_1(\D)<6$ by the logarithmic cutoff approximation (a point has zero $H^1$ capacity in the plane). It follows that the construction fails for all sufficiently small holes, despite retaining the Laurent channels.
+
+\section{An obstruction to constant-diagonal Helmholtz kernels}
+
+\begin{proposition}\label{prop:kernel}
+Let $\Omega\subset\R^2$ be connected and open, $E\ge0$, and $\mathcal H$ a Hilbert space. Suppose $F\in C^\infty(\Omega;\mathcal H)$ satisfies $(\Delta+E)F=0$ and $\|F(x)\|_{\mathcal H}^2=C$ is constant. Then $F$ extends to an entire Hilbert-valued Helmholtz solution on $\R^2$.
+\end{proposition}
+
+\begin{proof}
+For $n\ge0$ put
+\[
+ Q_n(x)=\sum_{j_1,\ldots,j_n=1}^2
+ \|\partial_{j_1}\cdots\partial_{j_n}F(x)\|_{\mathcal H}^2.
+\]
+Every derivative of $F$ satisfies the same Helmholtz equation, hence $\Delta Q_n=2Q_{n+1}-2EQ_n$. Since $Q_0=C$, induction gives $Q_n=CE^n$. By Cauchy--Schwarz,
+\[
+ \|D_v^nF(x)\|_{\mathcal H}\le\sqrt C E^{n/2}|v|^n.
+\]
+The Taylor series at any interior point therefore converges on the whole plane. It agrees locally with $F$ by the integral Taylor remainder estimate on a small interior ball; termwise differentiation gives the Helmholtz equation globally. Unique continuation, applied to scalar components, gives agreement throughout $\Omega$.
+\end{proof}
+
+Suppose a positive Helmholtz reproducing kernel has the form
+\[
+ K(x,y)=\sum_j u_j(x)\overline{u_j(y)},\qquad K(x,x)=1,
+\]
+with $F=(u_j)_j$ locally smooth as a Hilbert-valued Helmholtz solution. Proposition~\ref{prop:kernel} implies that all solutions represented by the kernel extend across every bounded hole. Such a space cannot contain the singular $Y_m$ channels of the concentric annulus.
+
+Thus a positive Hilbert-space observation model, a constant diagonal observation kernel, and genuinely hole-singular Helmholtz states are incompatible. No particular derivative ladder or shift model is needed for this obstruction. It does not rule out a position-dependent metric, an observation field that does not itself solve Helmholtz, or a nonlocal trace cancellation.
+
+\section{Relative determinants and the sharp area coefficient}\label{sec:relative}
+
+The natural trace in Proposition~\ref{prop:matrix} is too large in ordinary angular truncations. A relative trace removes this excess at the level of the first asymptotic coefficient.
+
+First suppose $g$ is a finite Laurent polynomial in $e^{t+i\vartheta}$ with nonempty frequency support $J\subset\mathbb Z$ (the zero case is trivial). Work with normalized angular measure. For $n\ge1$, let $P_n$ project onto angular orders $0,\ldots,n-1$, and let $Q_n$ project onto the frequency set $\{0,\ldots,n-1\}+J$. Here $Q_n$ denotes an angular projection, unrelated to the quantities in the preceding proof. Let
+\[
+ A_n=D|_{\operatorname{ran}P_n},\quad B_n=D|_{\operatorname{ran}Q_n},\quad G_n=Q_nM_gP_n.
+\]
+Since $M_g\operatorname{ran}P_n\subset\operatorname{ran}Q_n$, this is an exact multiplication truncation. It satisfies
+\[
+ G_n'=B_nG_n-G_nA_n,\qquad G_n^*G_n=P_nM_{|g|^2}P_n|_{\operatorname{ran}P_n}.
+\]
+In particular the scalar second-order problem \eqref{eq:second} becomes the exact Galerkin compression of the shifted Helmholtz equation to the chosen angular subspace. Its trace is
+\[
+ \Tr(G_n^*G_n)=n\int_{S^1}|g|^2\,d\sigma.
+\]
+Consequently,
+\begin{equation}\label{eq:excess}
+ \frac12\int_\alpha^\beta\Tr(G_n^*G_n)\,dt
+ =n\frac{E|\Omega|}{4\pi}
+\end{equation}
+when $g=ke^{t+i\vartheta}F'(e^{t+i\vartheta})$. For a general finite Laurent polynomial the right-hand side is interpreted as $n\mathcal B$, where $\mathcal B=\frac12\int\!\int|g|^2\,d\sigma\,dt$. For an actual conformal factor the equality with the area follows from the conformal change of variables. Smooth circular annuli admit conformal parametrizations extending past the boundaries, so Laurent truncations can approximate their factors uniformly; the estimates here do not establish the requisite infinite-dimensional limit.
+
+\subsection{Deleting the lowest angular mode}
+
+Let $d_n(\zeta)$ denote the determinant of Proposition~\ref{prop:matrix} for this truncation, and set $d_0=1$. Removing the lowest input frequency and shifting all remaining frequencies down by one gives the $(n-1)$-mode construction with parameter $\zeta+1$: multiplication by $g$ commutes with angular shifts. The output frequency set is chosen anew as the sum of the remaining input set and $J$; unused output modes do not affect the compressed equation. This suggests the relative determinant
+\begin{equation}\label{eq:rel}
+ \mathcal D_n(\zeta)=\frac{d_n(\zeta)}{d_{n-1}(\zeta+1)}.
+\end{equation}
+The large-parameter formula gives
+\[
+ d_n(R)=1-\frac{n\mathcal B}{R}+o(R^{-1}),\qquad
+ d_{n-1}(R+1)=1-\frac{(n-1)\mathcal B}{R}+o(R^{-1}).
+\]
+Hence
+\begin{equation}\label{eq:sharp}
+ \boxed{\lim_{R\to\infty}R(1-\mathcal D_n(R))=\mathcal B.}
+\end{equation}
+For the conformal factor, $\mathcal B=E|\Omega|/(4\pi)$, independently of $n$. In the concentric case $g=ke^{t+i\vartheta}$, angular channels decouple and
+\[
+ d_n(\zeta)=\prod_{m=0}^{n-1}d_1(\zeta+m),\qquad \mathcal D_n=d_1.
+\]
+This identifies a telescoping mechanism behind the scalar annular estimate.
+
+\subsection{The unresolved zero-counting problem}
+
+In general the quotient \eqref{eq:rel} is meromorphic, not necessarily contractive. A denominator zero can introduce a pole unless cancellation is proved. Separate Schur bounds on $d_n$ and $d_{n-1}$ do not give an upper bound for their quotient.
+
+Write $c=\min J$ for the present nonnegative input truncation. Both determinants in \eqref{eq:rel} are bounded by one on $\Re\zeta\ge-c/2$, since the shifted denominator is evaluated further to the right. A candidate relative estimate, not proved here, is
+\begin{equation}\label{eq:open}
+ \sum_{\zeta\in Z(d_n)}(2\Re\zeta+c)
+ -\sum_{\zeta\in Z(d_{n-1}(\,\cdot+1))}(2\Re\zeta+c)
+ \ \le\ \mathcal B,
+\end{equation}
+where each zero multiset is restricted to $\Re\zeta>-c/2$. Each separate sum is finite by Proposition~\ref{prop:matrix}; for the shifted denominator its weights are smaller than the corresponding unshifted weights. In the concentric case $c=1$ and \eqref{eq:open} reduces to the scalar Blaschke estimate. In a general Laurent truncation $c$ need not equal $1$ and can be negative. The boundary of the half-plane can therefore exclude even the physical parameter $\zeta=0$. This is a further obstruction, distinct from meromorphicity.
+
+The sharp coefficient \eqref{eq:sharp} alone does not imply \eqref{eq:open}. For example, in a factorization into Blaschke and zero-free factors, the difference of zero-free contributions would also need a sign. An appropriate relative boundary-modulus estimate, or another factorization preserving the same coefficient, is needed. No such estimate is established here.
+
+Moreover, even \eqref{eq:open} would not suffice to prove the P\'olya inequality. One must derive a spectral comparison that retains both signs of the angular momentum and their coupling, including correct physical multiplicities. Restriction to nonnegative angular orders alone does not provide this. The passage to arbitrary angular coupling and the extension to more than one hole are also unresolved.
+
+\section{Conclusions and next problem}
+
+The annular construction \eqref{eq:unitary} passes the abstract phase tests but is spectral rather than geometric. The Bergman and two-boundary Hardy momentum holonomies preserve the area lift and fail the physical count. Proposition~\ref{prop:kernel} rules out a broad class of constant-norm observation models for singular hole channels.
+
+The principal new analytic result is Proposition~\ref{prop:matrix}, together with the compatible Helmholtz factorization \eqref{eq:compat}. The relative determinant calculation \eqref{eq:sharp} shows how a finite angular trace can telescope to the sharp area coefficient in the presence of coupling. The first decisive open problem is to obtain an effective relative zero-counting estimate and a spectral comparison for the coupled annular system, without excluding the negative angular modes. A successful construction must eventually handle arbitrary finite circular configurations, not just concentric annuli. The full conjecture remains open in this note.
+
+\begin{thebibliography}{9}
+\bibitem{handoff}
+\emph{Full planar Dirichlet P\'olya via boundary transport}, research handoff, 24 November 2026.
+\bibitem{annuli}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\bibitem{tw}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains}, preprint,
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1056 @@
+% Created: 2026-10-15
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; trace_filters_hodge_modulation.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Unresolved target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\nuF}{\frac{\dd p}{(2\pi)^2}}
+\newcommand{\Rot}{\mathcal J}
+\newcommand{\Hil}{\mathcal H}
+\title{Sharp trace filters and a complete Hodge--modulation block}
+\author{}
+\date{15 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{\mathrm{1}}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+We develop two parts of the product--modulation program for the planar
+Dirichlet Laplacian. First, an exact Fourier remainder identity proves the
+sharp phase-space trace bound for
+$f_{r,q}(s)=(1+s^r)^{-q}$ whenever
+$r>1$ and $1/r<q\le 1/(r-1)$. The proof reduces to H\"older's inequality
+on a two-point probability space. This range is optimal within a precisely
+specified class of spectrum-independent scalar certificates, even when all
+nonnegative real resolvent shifts are allowed. Second, we couple the
+inverse-energy Fourier defect to eigenfunction currents by a positive
+matrix kernel. On a connected domain, currents anchored at the first
+eigenfunction, together with their quarter-turn rotations, recover the
+entire harmonic-field defect through monotone finite Gram projections.
+The resulting reconstruction is exact, but supplies no geometry-uniform
+truncation rate. The signed compensation estimate needed for the counting
+endpoint is stated explicitly and is not proved here.
+\end{abstract}
+
+\section{Scope and the main trace theorem}
+Let $D\subset\R^2$ be nonempty and bounded, let $A=|D|$, and let
+$H_D=-\Delta_D$ be the Friedrichs Dirichlet Laplacian. Its eigenvalues,
+with multiplicity, are denoted by $\lambda_j$, and its real orthonormal
+eigenfunctions by $u_j$. The trace results below hold for every bounded
+open $D$. For the current-completion arguments we work on smooth bounded
+domains; connectedness is imposed only where a single anchor is used.
+No spectral simplicity or gap assumption is made.
+
+The notation for products, modulation and Jacobians follows the supplied
+roadmap~\cite{Roadmap}. The first result substantially enlarges the
+quadratic-resolvent calculation from the preceding investigation.
+
+\begin{theorem}[Sharp power-filter traces]\label{thm:trace}
+Suppose
+\begin{equation}\label{eq:range}
+ r>1,\qquad \frac1r<q\le\frac1{r-1}.
+\end{equation}
+Then, for every bounded open planar $D$ and every $E>0$,
+\begin{equation}\label{eq:trace}
+ \boxed{\quad
+ \Tr\bigl(1+(H_D/E)^r\bigr)^{-q}
+ <\frac{AE}{4\pi}\,c_{r,q},\qquad
+ c_{r,q}=\frac1r\,\mathrm B\!\left(\frac1r,q-\frac1r\right).
+ \quad}
+\end{equation}
+The coefficient $c_{r,q}/(4\pi)$ is optimal, including when the domain
+class is restricted to smooth bounded domains.
+\end{theorem}
+Here $\mathrm B$ is Euler's beta function. The endpoint $r=2,q=1$ gives
+\begin{equation}\label{eq:quadratic-trace}
+ \Tr\frac{E^2}{E^2+H_D^2}<\frac{AE}{8}.
+\end{equation}
+Other examples are $(r,q)=(3/2,2)$ and $(3,1/2)$. For the original
+filters $f_m(s)=(1+s^m)^{-1}$, the theorem reaches precisely
+$1<m\le2$, not the unbounded sequence of integers required for sharp
+counting. These are trace theorems, not individual \Polya\ bounds.
+
+\section{Two Fourier frames and an exact defect identity}
+\subsection{The normalized frame and its inverse-energy companion}
+Use the plus Fourier convention
+\[
+ b_j(p)=\int_D e^{ip\cdot x}u_j(x)\dd x,
+ \qquad \widehat{\partial_\alpha f}=-ip_\alpha\widehat f,
+ \qquad s=|p|^2.
+\]
+Zero extensions of $H_0^1(D)$ functions belong to $H^1(\R^2)$.
+Completeness and Plancherel give
+\begin{equation}\label{eq:frames}
+ \sum_j|b_j(p)|^2=A,\qquad
+ \int|b_j|^2\,\nuF=1,\qquad
+ \int s|b_j|^2\,\nuF=\lambda_j.
+\end{equation}
+The constant-cap bathtub argument also gives
+\begin{equation}\label{eq:li-yau}
+ \sum_{j\le k}\lambda_j\ge\frac{2\pi k^2}{A},\qquad
+ \lambda_j\ge\frac{2\pi j}{A}.
+\end{equation}
+Indeed, $\sum_{j\le k}|b_j|^2\le A$, its mass is $k$, and the disk
+filled to height $A$ minimizes its first $s$-moment. This is the
+planar Fourier proof of the Li--Yau bound~\cite{LiYau}.
+
+The vector fields $\nabla u_j/\sqrt{\lambda_j}$ are orthonormal in
+$L^2(D;\mathbb C^2)$. Bessel's inequality against
+$e^{ip\cdot x}p/|p|$ therefore gives
+\begin{equation}\label{eq:inverse-frame}
+ s\sum_j\frac{|b_j(p)|^2}{\lambda_j}\le A.
+\end{equation}
+All sums here are over the full spectrum. The integration by parts
+uses only $u_j\in H_0^1(D)$. This is the weighted form of the
+energy-orthogonality estimate in Wang--Xie~\cite[Proposition 3.1]{WX};
+the argument above supplies the exact normalization used here.
+
+Set
+\begin{equation}\label{eq:h}
+ h(p)=A-s\sum_j\frac{|b_j(p)|^2}{\lambda_j}\ge0.
+\end{equation}
+This quantity is not an independent slack variable. If
+\[
+ v_p=e^{ip\cdot x}-sH_D^{-1}(e^{ip\cdot x}),
+\]
+then $v_p$ is weakly harmonic, $v_p-e^{ip\cdot x}\in H_0^1(D)$, and
+\begin{equation}\label{eq:h-harmonic}
+ \int_D|\nabla v_p|^2=s\,h(p).
+\end{equation}
+To check this, test $H_D^{-1}(e^{ip\cdot x})$ against the weak equation
+$-\Delta e^{ip\cdot x}=s e^{ip\cdot x}$ and expand the energy.
+The plane wave is an $L^2$ source for the inverse operator, not a
+Dirichlet form-domain vector.
+
+\subsection{A defect identity valid beyond the positive range}
+For the rest of this section take $r>1$, $q>1/r$, and put
+\begin{align}
+ f_{r,q}(a)&=(1+a^r)^{-q}, &
+ d&=rq-1>0,\\
+ w_{r,q}(s)&=\frac{s^r}{(1+s^r)^{q+1}}, &
+ c(a)&=\frac{d\,a^{r-1}}{(1+a^r)^{q+1}}.\nonumber
+\end{align}
+Define the scalar remainder
+\begin{equation}\label{eq:kernel}
+ R_{r,q}(a,s)=
+ \frac{1+s^{r+1}/a}{(1+s^r)^{q+1}}
+ +\frac{d\,a^{r-1}}{(1+a^r)^{q+1}}(s-a)
+ -\frac1{(1+a^r)^q}.
+\end{equation}
+The notation from the preceding quadratic calculation is recovered by
+$r_m=R_{m,1}$ and $w_m=w_{m,1}$.
+
+\begin{proposition}[Exact trace defect]\label{prop:defect}
+At energy $E=1$,
+\begin{equation}\label{eq:defect}
+ \boxed{\quad
+ \frac{A}{4\pi}c_{r,q}-\Tr f_{r,q}(H_D)
+ =\int w_{r,q}(s)h(p)\,\nuF
+  +\sum_j\int R_{r,q}(\lambda_j,s)|b_j(p)|^2\,\nuF.
+ \quad}
+\end{equation}
+All terms and rearrangements are absolutely convergent. The identity
+holds without the upper restriction on $q$ in~\eqref{eq:range}.
+\end{proposition}
+\begin{proof}
+Integrate~\eqref{eq:kernel} against $|b_j|^2$. The term
+$c(\lambda_j)(s-\lambda_j)$ integrates to zero by~\eqref{eq:frames}.
+After summing, add $\int w_{r,q}h$. The inverse-energy contributions
+cancel, leaving
+\[
+ A\int\frac{1+s^r}{(1+s^r)^{q+1}}\,\nuF
+ -\Tr f_{r,q}(H_D).
+\]
+Polar coordinates give
+$\int f_{r,q}(|p|^2)\,\nuF=(4\pi)^{-1}c_{r,q}$.
+
+For convergence, $rq>1$ and~\eqref{eq:li-yau} imply
+$\sum_j f_{r,q}(\lambda_j)<\infty$. Moreover,
+\[
+ \int|s-\lambda_j||b_j|^2\,\nuF\le2\lambda_j,
+ \qquad
+ \lambda_j c(\lambda_j)\le d\,f_{r,q}(\lambda_j).
+\]
+Thus the canceled first-moment terms are absolutely summable.
+The other positive terms are bounded, after summation, by
+$A\int f_{r,q}(s)\,\nuF$, using~\eqref{eq:inverse-frame}.
+No second Fourier moment is used.
+\end{proof}
+
+\section{Positivity from H\"older, and sharpness}
+\begin{lemma}[The two-point inequality]\label{lem:positive}
+Under~\eqref{eq:range}, $R_{r,q}(a,s)\ge0$ for $a>0$ and $s\ge0$.
+Equality holds exactly when $s=a$.
+\end{lemma}
+\begin{proof}
+On a two-point probability space with masses
+$1/(1+a^r)$ and $a^r/(1+a^r)$, let $X$ take the values $1$ and $s/a$.
+Write $M_t=\mathbb E X^t$ and $\mu=\mathbb E X$. A direct substitution
+in~\eqref{eq:kernel} gives the exact relation
+\begin{equation}\label{eq:moment-remainder}
+ \frac{R_{r,q}(a,s)}{f_{r,q}(a)}
+ =\frac{M_{r+1}}{M_r^{q+1}}-1+d(\mu-1).
+\end{equation}
+H\"older's inequality, followed by Jensen's inequality, gives
+\[
+ M_r\le M_{r+1}^{(r-1)/r}\mu^{1/r},\qquad M_r\ge\mu^r.
+\]
+Since $1/(r-1)-q\ge0$, it follows that
+\begin{align*}
+ \frac{M_{r+1}}{M_r^{q+1}}
+ &\ge M_r^{1/(r-1)-q}\mu^{-1/(r-1)}\\
+ &\ge\mu^{1-rq}=\mu^{-d}.
+\end{align*}
+Finally, the strictly convex function $t\mapsto t^{-d}$ satisfies
+\[
+ \mu^{-d}-1+d(\mu-1)\ge0,
+\]
+with equality only at $\mu=1$. Here
+$\mu=(1+a^{r-1}s)/(1+a^r)$, so $\mu=1$ is equivalent to $s=a$.
+The argument also applies when $s=0$, since $\mu$ and $M_r$ remain positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace}]
+At $E=1$, Proposition~\ref{prop:defect} and
+Lemma~\ref{lem:positive} prove the inequality. It is strict because,
+for any $j$, the nonzero $L^2$ function $b_j$ cannot be supported on
+the measure-zero circle $|p|^2=\lambda_j$. Dilation of the domain
+by $\sqrt E$ gives the assertion at arbitrary $E$.
+
+For optimality, take $Q_L=(0,L)^2$. Monotone integrable radial
+Riemann sums give
+\begin{align*}
+ \lim_{L\to\infty}\frac1{L^2}\Tr f_{r,q}(H_{Q_L})
+ &=\frac1{\pi^2}\int_{(0,\infty)^2}f_{r,q}(x^2+y^2)\dd x\dd y\\
+ &=\frac{c_{r,q}}{4\pi}.
+\end{align*}
+The tails are uniformly controlled by $f_{r,q}(s)=O(s^{-rq})$ with
+$rq>1$. For each fixed square, smooth inner approximation and
+min--max give convergence of every eigenvalue. The traces converge
+by domination by the trace on the square. Hence the coefficient
+cannot be decreased even on smooth domains.
+\end{proof}
+
+\subsection{A simpler quadratic identity}
+For $r=2,q=1$, the remainder has the particularly economical factorization
+\begin{equation}\label{eq:quadratic-squares}
+ \boxed{\quad
+ R_{2,1}(a,s)=\frac{(s-a)^2}{1+as}
+ \left[\frac{a^2}{(1+a^2)^2}
+       +\frac{s}{a(1+s^2)^2}\right].
+ \quad}
+\end{equation}
+This replaces the longer polynomial sum-of-squares expansion.
+It can also be read directly from the proof: for a two-point variable,
+$M_3M_1-M_2^2$ is an explicit nonnegative square, and
+$\mu^{-1}-1+(\mu-1)=(\mu-1)^2/\mu$.
+Consequently,
+\begin{align}\label{eq:quadratic-defect}
+ \frac A8-\Tr(1+H_D^2)^{-1}
+ ={}&\int\frac{s^2}{(1+s^2)^2}h(p)\,\nuF\nonumber\\
+ &+\sum_j\int\frac{(s-\lambda_j)^2}{1+\lambda_j s}
+ \left[\frac{\lambda_j^2}{(1+\lambda_j^2)^2}
+       +\frac{s}{\lambda_j(1+s^2)^2}\right]
+ |b_j(p)|^2\,\nuF.
+\end{align}
+Both terms are genuine remainders on the same Fourier data.
+
+\subsection{Nonnegative spectral shifts}
+The trace theorem also permits a nonnegative real shift:
+\begin{corollary}\label{cor:shift}
+Under~\eqref{eq:range}, for $\tau\ge0$ and $E>0$,
+\begin{equation}\label{eq:shift-trace}
+ \Tr\bigl(1+((H_D+\tau)/E)^r\bigr)^{-q}
+ <\frac{AE}{4\pi}\int_{\tau/E}^{\infty}(1+s^r)^{-q}\dd s.
+\end{equation}
+In particular,
+\[
+ \Tr\frac{E^2}{E^2+(H_D+\tau)^2}
+ <\frac{AE}{4\pi}\left(\frac\pi2-\arctan\frac\tau E\right).
+\]
+\end{corollary}
+\begin{proof}
+Apply Bessel's inequality to the orthonormal family on the left and
+the vector on the right:
+\[
+ \frac{(\nabla u_j,\sqrt\tau\,u_j)}{\sqrt{\lambda_j+\tau}},
+ \qquad
+ \frac{(\nabla e^{ip\cdot x},\sqrt\tau\,e^{ip\cdot x})}
+      {\sqrt{|p|^2+\tau}}.
+\]
+The result is
+\begin{equation}\label{eq:shift-frame}
+ (|p|^2+\tau)\sum_j\frac{|b_j(p)|^2}{\lambda_j+\tau}\le A.
+\end{equation}
+Apply the same identity and scalar inequality with
+$a=(\lambda_j+\tau)/E$ and $s=(|p|^2+\tau)/E$.
+The first-moment cancellation is unchanged, while the free radial
+integral starts at $\tau/E$.
+\end{proof}
+Positive mixtures of the established filters inherit their trace
+inequalities by Tonelli whenever the free integral is finite.
+This closure operation is not a method for recovering arbitrary
+sharper cutoffs.
+
+\section{The exact boundary of the scalar method}
+It is important to distinguish failure of a certificate class from
+failure of a spectral inequality. We now determine the boundary for
+the power filters within a class that includes all nonnegative
+real-shift inverse-energy bounds.
+
+Let $f:(0,\infty)\to[0,\infty)$ be continuously differentiable.
+Consider a spectrum-independent pointwise certificate
+\begin{equation}\label{eq:scalar-certificate}
+ f(a)\le U(s)+\int_{[0,\infty)}\frac{\dd\sigma_s(t)}{a+t}
+                +c(a)(s-a),\qquad a,s>0,
+\end{equation}
+where $U(s)\ge0$ and $\sigma_s$ is a nonnegative measure. Require the
+sharp pointwise free cost
+\begin{equation}\label{eq:sharp-cost}
+ U(s)+\int_{[0,\infty)}\frac{\dd\sigma_s(t)}{s+t}=f(s).
+\end{equation}
+All displayed integrals are assumed finite. The unshifted two-frame
+ansatz is the special case $\sigma_s=V(s)\delta_0$.
+The word ``spectrum-independent'' means that the same $U,\sigma_s,c$
+work for every $a>0$; dependence on other eigenvalues, products, or
+matrix correlations is not included.
+
+This really is the sharp-cost class. Setting $a=s$ in a pointwise
+majorization first gives a cost at least $f(s)$. If its free integral
+is exactly $\int f$, then the cost equals $f$ almost everywhere;
+for continuous costs it equals $f$ everywhere.
+
+\begin{proposition}[Necessary scalar inequalities]\label{prop:necessary}
+If~\eqref{eq:scalar-certificate}--\eqref{eq:sharp-cost} hold, then
+\begin{equation}\label{eq:slope-bounds}
+ -f'(a)-\frac{f(a)}a\le c(a)\le-f'(a).
+\end{equation}
+In particular, for $s>a$,
+\begin{equation}\label{eq:necessary-global}
+ \boxed{\qquad
+ f(a)\le\frac{s}{a}f(s)-(s-a)f'(a).
+ \qquad}
+\end{equation}
+If $f(0+)<\infty$, one also has
+\begin{equation}\label{eq:log-slope}
+ -a f'(a)\le f(0+).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $s<a$, nonnegativity and~\eqref{eq:sharp-cost} give
+\[
+ U(s)+\int\frac{\dd\sigma_s(t)}{a+t}\le f(s).
+\]
+Let $s\uparrow a$ in~\eqref{eq:scalar-certificate} to obtain
+$c(a)\le-f'(a)$. For $s>a$, the elementary inequality
+$(s+t)/(a+t)\le s/a$ gives
+\[
+ U(s)+\int\frac{\dd\sigma_s(t)}{a+t}\le\frac{s}{a}f(s).
+\]
+Letting $s\downarrow a$ gives the other bound in~\eqref{eq:slope-bounds};
+using $c(a)\le-f'(a)$ gives~\eqref{eq:necessary-global}.
+Finally, let $s\downarrow0$ in the first upper bound and use the lower
+bound for $c(a)$:
+\[
+ f(a)\le f(0+)-a c(a)\le f(0+)+a f'(a)+f(a).
+\]
+This proves~\eqref{eq:log-slope}. No regularity of $\sigma_s$ is needed.
+\end{proof}
+
+\begin{theorem}[Sharp scalar range for the power filters]\label{thm:no-go}
+Fix $r>1$ and $q>1/r$. The filter $f_{r,q}$ has a certificate of the
+form~\eqref{eq:scalar-certificate}--\eqref{eq:sharp-cost} if and only if
+\[
+ q\le\frac1{r-1}.
+\]
+Thus allowing every nonnegative real resolvent shift does not enlarge
+the range established by Lemma~\ref{lem:positive}.
+\end{theorem}
+\begin{proof}
+In the stated range, take
+\[
+ U(s)=\frac1{(1+s^r)^{q+1}},\qquad
+ \sigma_s=\frac{s^{r+1}}{(1+s^r)^{q+1}}\delta_0,
+\]
+with $c$ from Section~2; Lemma~\ref{lem:positive} gives the certificate.
+
+Conversely, suppose $q>1/(r-1)$. Choose
+\[
+ \frac1{rq-1}<\beta<r-1,
+\]
+which is possible precisely because of this strict inequality.
+Put $s=a^{-\beta}$ in~\eqref{eq:necessary-global} and let $a\downarrow0$.
+Since
+\[
+ f_{r,q}(a)\longrightarrow1,\quad
+ \frac{s}{a}f_{r,q}(s)=O\!\left(a^{\beta(rq-1)-1}\right),\quad
+ -(s-a)f_{r,q}'(a)=O\!\left(a^{r-1-\beta}\right),
+\]
+the left side tends to one and the right side tends to zero, a
+contradiction.
+\end{proof}
+
+For the original integer filters, an exact low-order failure is
+\begin{equation}\label{eq:m3-failure}
+ R_{3,1}\!\left(\frac13,3\right)=-\frac5{49}.
+\end{equation}
+The theorem explains why replacing this particular scalar kernel by
+other nonnegative scalar resolvent weights cannot repair the problem.
+It does \emph{not} disprove the sharp trace bound for $m>2$.
+
+\begin{corollary}[Other cutoff barriers]\label{cor:cutoff-barriers}
+A family of decreasing filters with such sharp scalar certificates, normalized by
+$f(0+)\le C$, is uniformly Lipschitz in logarithmic energy:
+\[
+ 0\le f(a)-f(b)\le C\log(b/a),\qquad 0<a<b.
+\]
+Consequently, with a uniform $C$, it cannot converge pointwise away
+from $1$ to $\mathbf1_{(0,1)}$.
+Nor can a sharp scalar certificate of this class prove the Riesz filter
+$(1-a)_+^\gamma$ for $0<\gamma<1$.
+\end{corollary}
+\begin{proof}
+Integrate~\eqref{eq:log-slope}. A jump of size one across arbitrarily
+nearby positive energies contradicts the resulting bound. For the
+Riesz filter, the slope argument is local at $a$ and therefore applies
+at every $a<1$, despite the lack of differentiability at $1$.
+Now $-a f'(a)=\gamma a(1-a)^{\gamma-1}$ is unbounded as
+$a\uparrow1$, whereas $f(0+)=1$.
+\end{proof}
+The bounded normalization in the first assertion is essential to its
+statement. None of these obstructions rules out matrix certificates
+using multiplication, modulation, and Jacobian correlations.
+
+\section{Currents and their harmonic-field remainder}
+We now retain those matrix correlations. In this and the following
+sections $D$ is smooth and bounded. All Hilbert-space inner products
+are linear in the first argument. Let
+\[
+ \Rot=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ \nabla^\perp=\Rot\nabla.
+\]
+The two closed subspaces $\nabla H_0^1(D)$ and
+$\nabla^\perp H_0^1(D)$ are orthogonal in $L^2(D;\mathbb C^2)$.
+Let $Q$ be the orthogonal projection onto their orthogonal complement
+\begin{equation}\label{eq:harmonic-space}
+ \Hil=\{w\in L^2(D;\mathbb C^2):\operatorname{div}w=
+                         \operatorname{curl}w=0\text{ in }D\}.
+\end{equation}
+The projection commutes with $\Rot$. The space $\Hil$ is not merely a
+finite-dimensional space of periods around holes: it is already
+infinite-dimensional on a disk.
+
+For $i<j$, retain the roadmap's notation
+\begin{align*}
+ c_{ij\ell}&=\int_Du_i u_j u_\ell,&
+ \beta_{ij\ell}&=\int_D\Jac(u_i,u_j)u_\ell,\\
+ M_{ij}(p)&=\widehat{u_i u_j}(p),&
+ B_{ij}(p)&=\widehat{\Jac(u_i,u_j)}(p),
+\end{align*}
+and put
+\[
+ F_{ij}=\frac12(u_i\nabla u_j-u_j\nabla u_i),\qquad
+ g_{ij}=\frac{\lambda_i-\lambda_j}{2}.
+\]
+Their zero extensions satisfy, distributionally on the whole plane,
+\begin{equation}\label{eq:current-differentials}
+ \operatorname{div}F_{ij}=g_{ij}u_i u_j,\qquad
+ \operatorname{curl}F_{ij}=\Jac(u_i,u_j).
+\end{equation}
+There is no boundary distribution: the two Dirichlet eigenvalue
+equations may be tested against $u_j\phi$ and $u_i\phi$ and subtracted;
+the curl formula is the product rule for zero extensions.
+
+Index a finite family of these currents by pairs $a=(i,j)$. Write
+\begin{align}\label{eq:current-matrices}
+ K_{ij,k\ell}&=\langle F_{ij},F_{k\ell}\rangle
+              =\tfrac14(L_{i\ell,jk}-L_{ik,j\ell}),\nonumber\\
+ L_{ij,k\ell}&=\int_D\nabla(u_i u_j)\cdot\nabla(u_k u_\ell),\nonumber\\
+ (T_D)_{ij,k\ell}&=\sum_r\frac{c_{ijr}c_{k\ell r}}{\lambda_r},\qquad
+ (W_D)_{ij,k\ell}=\sum_r\frac{\beta_{ijr}\beta_{k\ell r}}{\lambda_r}.
+\end{align}
+Here $g$ denotes the diagonal matrix of the numbers $g_{ij}$. Projection
+onto the two gradient families gives the exact identity
+\begin{equation}\label{eq:residual-matrix}
+ \boxed{\qquad
+ \mathsf R:=K-gT_Dg-W_D
+ =\bigl(\langle QF_a,QF_b\rangle\bigr)_{a,b}\succeq0.
+ \qquad}
+\end{equation}
+Indeed, the corresponding coefficients of $F_{ij}$ are
+$-g_{ij}c_{ijr}/\sqrt{\lambda_r}$ and
+$-\beta_{ijr}/\sqrt{\lambda_r}$.
+
+For comparison, the whole-plane Hodge equality is
+\[
+ K=\Phi+W_{\R^2},\qquad
+ \Phi_{ab}=g_a g_b\int\frac{M_a\overline{M_b}}{|p|^2}\,\nuF,
+ \quad
+ (W_{\R^2})_{ab}=\int\frac{B_a\overline{B_b}}{|p|^2}\,\nuF.
+\]
+It follows by longitudinal/transverse Fourier decomposition of
+$F_a$. Off-diagonal products have mean zero, so the Coulomb integrals
+are finite. These formulas also explain how the same first product
+moments and negative Jacobian moments enter both Hodge descriptions.
+
+\section{The coupled positive kernel}
+For $p\ne0$, write $e_1(p)=p/|p|$, $e_2(p)=p^\perp/|p|$, and set
+\[
+ X_{p,\alpha}=e^{-ip\cdot x}e_\alpha(p),\qquad \alpha=1,2.
+\]
+The two projected plane waves have Gram matrix
+\begin{equation}\label{eq:plane-gram}
+ \bigl(\langle QX_{p,\alpha},QX_{p,\beta}\rangle\bigr)_{\alpha,\beta}
+ =h(p)I_2.
+\end{equation}
+For each current define
+\begin{align}\label{eq:Z}
+ Z_{ij,1}(p)
+ &=\frac{i g_{ij}}{|p|}
+   \left(M_{ij}(p)-|p|^2\sum_r\frac{c_{ijr}b_r(p)}{\lambda_r}\right),\nonumber\\
+ Z_{ij,2}(p)
+ &=\frac{i}{|p|}
+   \left(B_{ij}(p)-|p|^2\sum_r\frac{\beta_{ijr}b_r(p)}{\lambda_r}\right).
+\end{align}
+Weighted Cauchy--Schwarz proves absolute convergence of these sums.
+
+\begin{proposition}[Hodge--modulation Gram block]\label{prop:block}
+The entries of $Z$ are
+$Z_{a,\alpha}(p)=\langle QF_a,QX_{p,\alpha}\rangle$, and
+\begin{equation}\label{eq:block}
+ \boxed{\qquad
+ \begin{pmatrix}h(p)I_2&Z(p)^*\\Z(p)&\mathsf R\end{pmatrix}\succeq0.
+ \qquad}
+\end{equation}
+Furthermore,
+\begin{equation}\label{eq:Z-parseval}
+ \int Z(p)Z(p)^*\,\nuF=\mathsf R.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Integration by parts shows that $X_{p,1}$ has gradient coefficients
+$i|p|\overline{b_r(p)}/\sqrt{\lambda_r}$ and zero rotated-gradient
+coefficients. The roles are reversed for $X_{p,2}$. This proves
+\eqref{eq:plane-gram}.
+The Fourier transforms of~\eqref{eq:current-differentials} give
+\[
+ \widehat F_{ij}(p)\cdot e_1(p)=\frac{i g_{ij}}{|p|}M_{ij}(p),\qquad
+ \widehat F_{ij}(p)\cdot e_2(p)=\frac{i}{|p|}B_{ij}(p).
+\]
+Subtracting the two gradient projections gives~\eqref{eq:Z}, so
+\eqref{eq:block} is a Gram matrix.
+Finally, $Z_{a,\alpha}$ is the $e_\alpha(p)$ component of the Fourier
+transform of the zero extension of $QF_a$. Summing the two components
+and applying Plancherel proves~\eqref{eq:Z-parseval}. No Dirichlet energy
+is assigned to $QF_a$.
+\end{proof}
+
+\subsection{Different momenta belong to one kernel}
+Let $O(p)$ have columns $e_1(p),e_2(p)$, and let
+$m_D(\xi)=\widehat{1_D}(\xi)$. The full plane-wave kernel is
+\begin{equation}\label{eq:momentum-kernel}
+ \begin{split}
+ \mathfrak H(p,q)
+ &:=(\langle QX_{p,\alpha},QX_{q,\beta}\rangle)_{\alpha,\beta}\\
+ &=m_D(q-p)O(p)^TO(q)
+   -|p||q|\sum_r\frac{\overline{b_r(p)}b_r(q)}{\lambda_r}I_2.
+ \end{split}
+\end{equation}
+For any finite list of nonzero momenta, the matrix with blocks
+$\mathfrak H(p,q)$, augmented by the same current rows $Z(p)$ and
+current Gram $\mathsf R$, is positive. Thus separate pointwise copies
+of~\eqref{eq:block} omit genuine consistency conditions.
+The Fourier transform $m_D$ is itself tied to the common unit:
+$m_D(p)=\sum_r a_r b_r(p)$ with $a_r=\int_Du_r$.
+
+As a simple consequence, projection onto the two constant vector
+fields yields
+\begin{equation}\label{eq:constant-remainder}
+ h(p)\ge\frac{|m_D(p)|^2}{A}.
+\end{equation}
+Combined with~\eqref{eq:defect}, this gives a geometric positive
+remainder in every proved trace inequality. The same zero-mean
+refinement appears at the level of the energy cap in
+\cite[Remark 3.3]{WX}. It is not asserted to have a useful
+geometry-independent lower bound.
+
+\subsection{Finite projections do not discard tails}
+Let $Q_T$ be the complement of the gradients and rotated gradients
+with spectral indices $r\le T$. Replace every inverse spectral sum
+in $h,\mathsf R,Z,\mathfrak H$ by that same finite set, while keeping
+$K,M,B$ and $m_D$ as their actual full quantities. The resulting
+blocks remain positive: they are the Gram matrices obtained from
+$Q_T$, not approximations with their tails set to zero.
+Moreover,
+\[
+ Q_T\longrightarrow Q\ \text{strongly},\qquad
+ h_T\downarrow h,\qquad \mathsf R_T\downarrow\mathsf R,
+ \qquad Z_T\longrightarrow Z.
+\]
+If $K$ is reconstructed through product moments, its common positive
+tail must still be retained. Truncating $K$ independently would no
+longer have this Gram interpretation.
+
+\section{A single anchor and rotations recover the whole defect}
+Assume now that $D$ is connected and smooth. Fix the positive ground
+state $u_1$ and put
+\[
+ Y_j=QF_{1j},\qquad j\ge2.
+\]
+
+\begin{theorem}[Single-anchor completeness]\label{thm:anchor-complete}
+The closed complex linear span of
+\begin{equation}\label{eq:anchor-family}
+ \{Y_j,\Rot Y_j:j\ge2\}
+\end{equation}
+is $\Hil$. More precisely, for every $w\in\Hil$,
+\begin{equation}\label{eq:anchor-parseval}
+ \boxed{\quad
+ \sum_{j\ge2}\left(|\langle w,Y_j\rangle|^2
+                  +|\langle w,\Rot Y_j\rangle|^2\right)
+ =\int_D|\nabla u_1|^2|w|^2.
+ \quad}
+\end{equation}
+Equivalently, the positive operator associated with this Bessel family is
+$Q\,|\nabla u_1|^2Q$, restricted to $\Hil$.
+\end{theorem}
+\begin{proof}
+The exact product decomposition gives
+\begin{equation}\label{eq:anchor-current}
+ QF_{1j}=-Q(u_j\nabla u_1),
+\end{equation}
+since $F_{1j}=\frac12\nabla(u_1u_j)-u_j\nabla u_1$ and
+$u_1u_j\in H_0^1(D)$. As $Q$ commutes with $\Rot$,
+Parseval in the eigenfunction basis gives
+\[
+ \sum_{j\ge1}|\langle w,QF_{1j}\rangle|^2
+     =\int_D|w\cdot\nabla u_1|^2,
+\]
+and the rotated version gives the same identity with
+$\nabla u_1$ replaced by $\Rot\nabla u_1$. Their sum is
+\eqref{eq:anchor-parseval}. Smooth boundedness makes
+$\nabla u_1\in L^\infty(D)$, so the pairings are in $L^2$ and these
+Parseval identities are justified. The omitted $j=1$ terms vanish
+because $Q(u_1\nabla u_1)=0$.
+
+If $w$ is orthogonal to~\eqref{eq:anchor-family}, then
+$|\nabla u_1|\,|w|=0$ almost everywhere. The eigenfunction $u_1$ is
+real analytic in the interior and is not constant on the connected
+domain. At least one of its first derivatives is a nonzero analytic
+function; its zero set has measure zero. Hence $w=0$.
+\end{proof}
+
+The assertion is qualitative completeness, not a claim that the associated
+operator has a domain-independent positive lower bound. One anchor
+may be chosen on each connected component. For the counting problem
+there are at most $k$ active components at a rank-$k$ cut, and a
+violating disconnected domain has a violating component. Thus the
+connected reduction does not weaken the intended counting theorem.
+
+\subsection{The rotated Gram uses the same product--Jacobian data}
+For $j,\ell\in\{2,\ldots,N\}$, let $\mathsf R$ now be the Gram of
+$Y_j$ and define the real skew-symmetric matrix
+\[
+ \mathsf C_{j\ell}=\langle Y_j,\Rot Y_\ell\rangle,
+ \qquad \mathsf C^T=-\mathsf C.
+\]
+Its entries are explicit in the existing variables. With
+$g_j=(\lambda_1-\lambda_j)/2$,
+\begin{equation}\label{eq:rotated-cross}
+ \begin{split}
+ \mathsf C_{j\ell}
+ ={}&-\frac12\sum_t c_{11t}\beta_{j\ell t}
+     +g_j\sum_t\frac{c_{1jt}\beta_{1\ell t}}{\lambda_t}\\
+    &-g_\ell\sum_t\frac{\beta_{1jt}c_{1\ell t}}{\lambda_t}.
+ \end{split}
+\end{equation}
+To check the first term, integration by parts gives
+\[
+ \int_D F_{1j}\cdot\Rot F_{1\ell}
+   =-\frac12\int_D u_1^2\Jac(u_j,u_\ell).
+\]
+Subtracting the gradient and rotated-gradient projections gives the
+last two terms in~\eqref{eq:rotated-cross}. The unweighted $c\beta$
+series is absolutely convergent by first-product/negative-Jacobian
+Cauchy--Schwarz; the inverse-weighted series are no worse. Thus the
+rotations introduce no higher positive product moment.
+
+The Gram matrix and the plane-wave coupling of the doubled family are
+\begin{equation}\label{eq:doubled}
+ \widetilde{\mathsf R}_N=
+ \begin{pmatrix}\mathsf R&\mathsf C\\-\mathsf C&\mathsf R\end{pmatrix},
+ \qquad
+ \widetilde Z_N(p)=\begin{pmatrix}Z(p)\\-Z(p)\Rot\end{pmatrix}.
+\end{equation}
+Here $Z$ uses the pairs $(1,j)$, $2\le j\le N$, and the $2\times2$
+rotation in the last formula acts on polarization columns. Consequently
+\begin{equation}\label{eq:doubled-block}
+ \begin{pmatrix}h(p)I_2&\widetilde Z_N(p)^*\\
+ \widetilde Z_N(p)&\widetilde{\mathsf R}_N\end{pmatrix}\succeq0.
+\end{equation}
+This is a block with $2(N-1)$ current vectors, rather than all
+$N(N-1)/2$ pair currents. Repeated eigenvalues and singular current
+Grams are allowed.
+
+\subsection{Monotone Schur reconstruction}
+Let $\dagger$ denote the Moore--Penrose inverse and set
+\begin{equation}\label{eq:schur}
+ S_N(p)=\widetilde Z_N(p)^*\widetilde{\mathsf R}_N^{\dagger}
+                                      \widetilde Z_N(p).
+\end{equation}
+The Gram identity ensures that the columns of $\widetilde Z_N$ lie
+in the range of $\widetilde{\mathsf R}_N$.
+
+\begin{theorem}[Exact reconstruction of the harmonic defect]\label{thm:reconstruct}
+On a connected smooth bounded domain,
+\begin{equation}\label{eq:schur-limit}
+ 0\preceq S_N(p)\preceq S_{N+1}(p)\preceq h(p)I_2,
+ \qquad S_N(p)\longrightarrow h(p)I_2
+ \quad(p\ne0).
+\end{equation}
+For every nonnegative weight $w(|p|^2)$ integrable against $d\nu(p)$,
+\begin{equation}\label{eq:weighted-reconstruction}
+ \boxed{\quad
+ \int w(|p|^2)h(p)\,\nuF
+ =\lim_{N\to\infty}\frac12\int w(|p|^2)\Tr S_N(p)\,\nuF.
+ \quad}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $\Pi_N$ project onto the span of $Y_j,\Rot Y_j$, $2\le j\le N$.
+The matrix in~\eqref{eq:schur} is exactly the Gram of
+$\Pi_NX_{p,1}$ and $\Pi_NX_{p,2}$. Nested orthogonal projections give
+monotonicity. Theorem~\ref{thm:anchor-complete} gives
+$\Pi_N\to Q$ strongly, hence~\eqref{eq:schur-limit}.
+Take half the trace and apply monotone convergence. The limiting
+integral is finite because $h\le A$.
+\end{proof}
+The diagonal entries of $S_N$ are equal, but its off-diagonal entries
+need not vanish before the limit; treating it as a scalar matrix at
+finite $N$ would discard information.
+For fixed $N$, the computable regularization
+\[
+ \widetilde Z_N^*(\widetilde{\mathsf R}_N+\eta I)^{-1}\widetilde Z_N,
+ \qquad \eta>0,
+\]
+is a positive lower approximation to $S_N$ and increases to it as
+$\eta\downarrow0$. This assertion uses the range condition; the
+unregularized and regularized inverses are not ordered on the whole
+space when the Gram is singular.
+
+The same construction recovers the multi-momentum kernel:
+\[
+ \widetilde Z_N(p)^*\widetilde{\mathsf R}_N^\dagger\widetilde Z_N(q)
+ \longrightarrow\mathfrak H(p,q).
+\]
+Thus the harmonic block is fully determined by the anchored currents
+and their rotations, rather than being an independently assignable
+positive remainder.
+
+\section{What still separates these results from counting}
+\subsection{The signed compensation problem}
+For integer $m\ge2$, put
+\[
+ f_m(s)=\frac1{1+s^m},\qquad
+ c_m=\int_0^\infty f_m(s)\dd s
+ =\frac{\pi/m}{\sin(\pi/m)},\qquad r_m=R_{m,1}.
+\]
+Write $r_{m,+}=\max(r_m,0)$ and $r_{m,-}=\max(-r_m,0)$.
+Proposition~\ref{prop:defect} shows that the sharp rational trace
+bound is equivalent to the following signed estimate.
+
+\begin{target}[Compensation beyond the scalar range]\label{target:compensation}
+For every smooth bounded planar $D$, prove, for an unbounded sequence
+of integers $m$,
+\begin{equation}\label{eq:compensation}
+ \begin{split}
+ \sum_j\int r_{m,-}(\lambda_j,|p|^2)|b_j(p)|^2\,\nuF
+ \le{}&\int w_m(|p|^2)h(p)\,\nuF\\
+     &+\sum_j\int r_{m,+}(\lambda_j,|p|^2)|b_j(p)|^2\,\nuF.
+ \end{split}
+\end{equation}
+\end{target}
+For $m=2$ the left side is zero. For $m>2$ it is not, and
+Theorem~\ref{thm:no-go} excludes a whole class of scalar repairs.
+Theorem~\ref{thm:reconstruct} expresses the first term on the right
+as the monotone limit of explicit current contractions. It does not
+compare that term with the left side.
+
+More concretely, replacing the first term on the right by
+$\frac12\int w_m\Tr S_N$ gives a sufficient finite-current
+inequality. If that inequality were proved with error at most
+$\varepsilon k$ for every normalized occupied cut of rank $k$,
+with the necessary parameter quantifiers, then
+\eqref{eq:defect} would give an approximate endpoint trace bound.
+No such estimate is established here. Qualitative completeness of
+$\Pi_N$ is not a proof of it.
+
+\subsection{The tail budget and the remaining quantitative obstruction}
+For an occupied family $u_1,\ldots,u_k$ with $\lambda_i\le E$, set
+\[
+ \rho=\sum_{i\le k}u_i^2,\qquad
+ \sigma=\sum_{i\le k}\lambda_i u_i^2,\qquad
+ G=\int_D|\nabla\rho|^2.
+\]
+Heat domination gives $\rho\le\ee E/(4\pi)$, and the exact current
+trace identity from the common system is
+\begin{equation}\label{eq:current-budget}
+ \Tr K=\frac14\int_D\rho\sigma-\frac3{16}G
+ \le\frac{\ee E^2k}{16\pi}.
+\end{equation}
+For completeness, expand
+$\sum_{i<j}|u_i\nabla u_j-u_j\nabla u_i|^2
+=\rho\sum_i|\nabla u_i|^2-|\nabla\rho|^2/4$,
+and test the eigenvalue equations against $u_i\rho$ to obtain
+$\int\rho\sum_i|\nabla u_i|^2=\int\rho\sigma-G/2$.
+The product trace similarly satisfies
+\[
+ \sum_{i,j\le k}\int_D|\nabla(u_i u_j)|^2
+ =2\int_D\rho\sigma-G/2\le\frac{\ee E^2k}{2\pi}.
+\]
+It follows that the common matrix measure with atoms
+\[
+ z_t=\bigl(\sqrt{\lambda_t}(c_{ijt})_{i,j\le k},
+                 (\beta_{ijt}/\sqrt{\lambda_t})_{i<j\le k}\bigr)^T
+\]
+has total trace at most $9\ee E^2k/(16\pi)$. The extra entries
+\eqref{eq:rotated-cross} are contractions of these same blocks,
+with weights $1$ or $1/\lambda_t$; they do not require new divergent
+positive moments. For an anchored subfamily inside the cut,
+\[
+ \Tr\widetilde{\mathsf R}\le2\Tr K
+ \le\frac{\ee E^2k}{8\pi}.
+\]
+Thus bounded-kernel approximation remains controllable at a scale
+linear in the occupied rank.
+
+There is nevertheless a specific mismatch. The exact reconstruction
+in Theorem~\ref{thm:reconstruct} uses exterior current partners $u_j$ with
+arbitrarily high eigenvalues. The rank-linear budget for a fixed
+occupied cut does not automatically pay for this enlarged family,
+and the theorem gives no uniform bound, in terms of the occupied rank
+and a prescribed cutoff, for the error
+\[
+ \int w_m\left(h-\tfrac12\Tr S_N\right)\,\nuF.
+\]
+Moreover, the Moore--Penrose inverse need not be uniformly controlled near singular
+current Grams. A quantitative argument must handle these issues
+without dividing by eigenvalue gaps or silently dropping exterior
+mass. Even after such control, the sign in~\eqref{eq:compensation}
+would remain a substantive inequality to prove.
+
+\subsection{Why the missing estimate would be enough}
+If~\eqref{eq:compensation} were proved along $m\to\infty$, then
+\[
+ \Tr f_m(H_D/E)\le\frac{AE}{4\pi}c_m
+\]
+would hold at every $E>0$. For $E$ outside the spectrum,
+$f_m(\lambda_j/E)$ tends to the sharp indicator. Above $E$, the terms
+are dominated by $f_2(\lambda_j/E)$, whose sum is finite by
+\eqref{eq:li-yau}; below $E$ there are only finitely many terms.
+Since $c_m\to1$, dominated convergence would give
+$N_{\le}(E)\le AE/(4\pi)$. Approaching an eigenvalue from above
+recovers the inclusive endpoint with all multiplicities. Component
+additivity and smooth inner exhaustion then give the inequality for
+all bounded open planar domains.
+
+The proved trace family itself does not make this passage possible.
+For example, optimizing the individual consequence of
+\eqref{eq:quadratic-trace} gives only $A\lambda_k>4k$, weaker than
+$A\lambda_k\ge2\pi k$ from~\eqref{eq:li-yau}. Increasing the power
+$r$ while remaining in~\eqref{eq:range} forces a sufficiently slow
+tail; it does not produce the desired family $f_m$ with $q=1$.
+
+\section*{Verification and status}
+The companion file \texttt{trace\_filters\_checks.py} verifies the exact
+quadratic identity~\eqref{eq:quadratic-squares}, the negative rational
+value~\eqref{eq:m3-failure}, and the sign convention in the raw anchored
+rotational pairing. It also performs high-precision checks of the
+H\"older lower bound, compares the doubled and multi-momentum square
+blocks with their direct finite Gram constructions, and retains the
+square and cylinder checks from the preceding implementation. Numerical checks
+are regression tests, not proofs of positivity on a continuum.
+
+Theorems~\ref{thm:trace}, \ref{thm:no-go}, \ref{thm:anchor-complete}
+and~\ref{thm:reconstruct} are proved above. The signed estimate
+\eqref{eq:compensation}, a geometry-uniform rate for the current
+reconstruction, and full \Polya\ counting are not proved. The original
+roadmap and the preceding implementation are left unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{LiYau}
+P. Li and S.-T. Yau,
+\emph{On the Schr\"odinger equation and the eigenvalue problem},
+Comm. Math. Phys. \textbf{88} (1983), 309--318.
+\href{https://doi.org/10.1007/BF01213210}{doi:10.1007/BF01213210}.
+
+\bibitem{WX}
+Y. Wang and H. Xie,
+\emph{Toward P\'olya's conjecture: improving the individual Li--Yau bound
+via energy orthogonality}, arXiv:2609.17219v1 (2026).
+\href{https://arxiv.org/html/2609.17219v1}{Primary manuscript}.
+Proposition 3.1 and Remark 3.3 are the specific comparisons used here;
+the necessary estimates are reproved with the present conventions.
+
+\bibitem{Roadmap}
+\emph{A roadmap to full planar Dirichlet P\'olya: global modulation,
+compensated Jacobians, and a common Hodge identity},
+working document supplied for this investigation, 14 October 2026,
+\texttt{product\_modulation\_roadmap.tex}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{sharp-trace-filters-and-hodgemodulation-completion}{%
+\section{Sharp trace filters and Hodge--modulation completion}\label{sharp-trace-filters-and-hodgemodulation-completion}}
+
+Integrated 15 October 2026. Source · PDF.
+
+\textbf{Supplied analytic results; full counting remains open.} The new manuscript proves a sharp family of smoothed trace inequalities and a qualitative reconstruction of the harmonic Fourier defect from anchored eigenfunction currents. Neither the signed estimate needed beyond the scalar range nor a uniform finite-reconstruction rate is supplied. The strongest recorded unrestricted eigenvalue coefficient is unchanged.
+
+\hypertarget{source-accounting-and-predecessor-ownership}{%
+\subsection{Source accounting and predecessor ownership}\label{source-accounting-and-predecessor-ownership}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Intake file\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Outcome\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{trace\_filters\_hodge\_modulation.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained completely here, with only the font-portability change described below. Its complete arguments and bibliography remain the mathematical owner.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{product\_modulation\_roadmap.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Removed as a verified byte-identical duplicate of the existing \href{2026-10-14-product-modulation-roadmap.tex}{canonical roadmap}. The canonical source, 21-page PDF, report and original verification receipt remain unchanged.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+
+The \href{2026-10-14-product-modulation-roadmap.tex}{roadmap report} owns the whole-plane current identity \texttt{K=Φ+W\_(R²)}, the intrinsic inequality \texttt{0≤W\_D≤W\_(R²)≤K}, and the shared first-product/negative-Jacobian measure with trace at most \texttt{9eE²k/(16π)}. It also owns the exact reductions and three open completion mechanisms: arbitrarily accurate positive endpoint duals, the sharp rational trace family, and parameterized finite-certificate termination. Its original source review and build belong to 14 October and were not repeated as new certificates here.
+
+The \href{2026-10-14-product-bootstrap.tex}{product-bootstrap investigation} remains the owner of the measure-scaling and intrinsic-cylinder obstructions, boundary moment thresholds, unbounded second-product-moment example, exact mixed-boost calculation, and compensated Jacobian precursor. The roadmap deliberately uses first product and negative Jacobian moments rather than assuming a uniform higher-moment budget. Its common compactified tails may carry mass at spectral infinity; bounded total mass does not justify dropping that mass.
+
+\hypertarget{complete-contribution-map}{%
+\subsection{Complete contribution map}\label{complete-contribution-map}}
+
+\textbf{Sections 1--3: a sharp trace theorem.} For every nonempty bounded open planar \texttt{D}, \texttt{A=\textbar{}D\textbar{}}, Friedrichs Dirichlet Laplacian \texttt{H\_D}, and \texttt{E\textgreater{}0}, the source gives \[
+\operatorname{Tr}\bigl(1+(H_D/E)^r\bigr)^{-q}
+<\frac{AE}{4\pi}\,c_{r,q},\qquad
+c_{r,q}=\frac1r\mathrm B\!\left(\frac1r,q-\frac1r\right),
+\quad r>1,\quad\frac1r<q\le\frac1{r-1}.
+\] The constant is sharp in the phase-space trace sense, including on smooth domains. No connectedness, simplicity or spectral-gap condition is imposed on this theorem. The proof uses the complete normalized Fourier frame, its inverse-energy companion, an absolutely convergent exact defect identity, and a two-point Hölder inequality. The defect identity itself remains valid for every \texttt{q\textgreater{}1/r}, including the range where its scalar remainder changes sign. The source also includes an exact quadratic sum-of-squares identity, nonnegative spectral shifts and mixtures.
+
+At \texttt{(r,q)=(2,1)}, the result is \texttt{Tr\ E²/(E²+H\_D²)\textless{}AE/8}. Its optimized individual-eigenvalue consequence is only \texttt{Aλ\_k\textgreater{}4k}, weaker than Li--Yau. For the roadmap filters \texttt{f\_m(s)=(1+s\^{}m)\^{}(-1)}, the theorem covers only \texttt{1\textless{}m≤2}; it does not give the unbounded integer sequence needed for sharp counting.
+
+\textbf{Section 4: the exact scope of the scalar obstruction.} Within the specified spectrum-independent scalar certificate class, even allowing all nonnegative real resolvent shifts, the upper restriction \texttt{q≤1/(r−1)} is necessary. The exact example \texttt{R\_(3,1)(1/3,3)=−5/49} exhibits the first integer failure. The associated logarithmic slope bound excludes uniformly normalized sharp-cutoff approximations and Riesz powers between zero and one in that class. This refutes a method, not the trace inequality outside the range and not Pólya. Coupled matrix certificates remain possible.
+
+\textbf{Section 5: an exact harmonic remainder.} On a smooth bounded domain, let \texttt{Q} project onto vector fields with both divergence and curl zero. For \texttt{F\_ij=(u\_i∇u\_j−u\_j∇u\_i)/2}, \texttt{g\_ij=(λ\_i−λ\_j)/2}, and the product/Jacobian Grams defined in the source, \[
+\mathsf R=K-gT_Dg-W_D
+=\bigl(\langle QF_a,QF_b\rangle\bigr)_{a,b}\succeq0.
+\] The whole-plane decomposition and the intrinsic projection use the same Fourier/product/Jacobian data. This harmonic-field space is already infinite-dimensional on a disk; it is not just the space of periods around holes.
+
+\textbf{Section 6: the coupled positive kernel.} With plus Fourier coefficients \texttt{b\_j(p)=∫\_D\ e\^{}(ip·x)u\_j} and \texttt{s=\textbar{}p\textbar{}²}, the inverse-energy defect is \[
+h(p)=A-s\sum_j|b_j(p)|^2/\lambda_j\ge0.
+\] Projected plane waves have Gram \texttt{h(p)I₂}. Their pairings with the currents give the exact positive block \[
+\begin{pmatrix}h(p)I_2&Z(p)^*\\Z(p)&\mathsf R\end{pmatrix}\succeq0,
+\qquad\int Z(p)Z(p)^*\frac{dp}{(2\pi)^2}=\mathsf R.
+\] Different momenta belong to one jointly positive kernel. The unit fixes its remaining domain-Fourier terms; they are not independent slack variables. Finite projections retain the full omitted-mode remainder, and the constant-vector projection supplies \texttt{h(p)≥\textbar{}widehat(1\_D)(p)\textbar{}²/A}.
+
+\textbf{Section 7: one anchor and rotations are qualitatively complete.} On a connected smooth bounded domain, the family \texttt{QF\_(1j)} and its quarter-turn rotations, for \texttt{j≥2}, is complete in the harmonic-field space. The exact Parseval weight is \texttt{\textbar{}∇u₁\textbar{}²}; no domain-independent lower bound for that weight is claimed. The rotated Gram is expressed using the same first-product/negative-Jacobian data. Finite Gram projections, with the Moore--Penrose inverse and its required range condition, give \[
+0\preceq S_N(p)\preceq S_{N+1}(p)\preceq h(p)I_2,
+\qquad S_N(p)\longrightarrow h(p)I_2.
+\] The weighted trace converges monotonically, and the full multi-momentum kernel is recovered as well. Multiplicities and singular finite Grams are allowed; finite off-diagonal polarization entries cannot be discarded. Disconnected domains require a separate anchor on each component.
+
+\textbf{Section 8: the first unresolved implication.} For integer \texttt{m\textgreater{}2}, one must prove that the negative scalar remainder is paid by the positive scalar remainder and the harmonic defect: \[
+\sum_j\int R_{m,1,-}(\lambda_j,|p|^2)|b_j(p)|^2\frac{dp}{(2\pi)^2}
+\le\int w_m(|p|^2)h(p)\frac{dp}{(2\pi)^2}
++\sum_j\int R_{m,1,+}(\lambda_j,|p|^2)|b_j(p)|^2\frac{dp}{(2\pi)^2}.
+\] Here \texttt{w\_m(s)=s\^{}m/(1+s\^{}m)²} and energies are normalized to \texttt{E=1}. Proving this for an unbounded sequence of integers, with scaling and the stated quantifiers, would recover full Pólya by dominated convergence, inclusive endpoint limits, component additivity and smooth exhaustion. Exact reconstruction does not establish this sign comparison. It uses arbitrarily high-energy current partners, while the rank-linear budget applies to currents within a fixed occupied cut. There is no geometry-uniform truncation error or uniform control of nearly singular Gram inverses.
+
+\hypertarget{evidence-portability-and-verification}{%
+\subsection{Evidence, portability and verification}\label{evidence-portability-and-verification}}
+
+The incoming trace-source SHA-256 is \texttt{cacc35be68883bce32759b8a2bc75eb910d0f18459957582c3931a11025b5a78}. Its first compilation failed because the \texttt{mathrsfs} font metrics are unavailable. The retained source removes that package and replaces its four \texttt{mathscr\ H} kernel symbols with \texttt{mathfrak\ H}, preserving a distinction from the calligraphic Hilbert-space symbol. Reversing these presentation-only edits reproduces every incoming byte. The retained SHA-256 is \texttt{038ae064dee91a95f2e4f48cc32db5e4eb7007a48a837bb722293cda9631b3f8}. No formula, hypothesis, proof, citation or status claim was otherwise altered.
+
+\textbf{Missing companion:} the source names \texttt{trace\_filters\_checks.py}, but that file was neither in the intake nor found elsewhere in the project. Its reported exact algebra, high-precision, finite-Gram, square and cylinder checks are therefore supplied descriptions, not reproduced checks. The ``preceding implementation'' is not identified as a provided file; this integration does not invent a dependency or substitute another script. The complete analytic arguments are present in the manuscript.
+
+The complete new source and canonical roadmap were read, with bounded comparisons of Fourier signs, block orientations, Hölder range, scalar obstruction, anchor completeness, projection limits and closure quantifiers. No concrete mathematical error was identified in that scope. This is not a full independent analytic audit, external-paper audit, or a new coefficient certificate. The roadmap's source/PDF hashes match its original receipt. Its computational predecessors and the missing trace checker were not rerun.
+
+After the font repair, three standalone compilation passes produced the 13-page PDF. The final log has no errors, undefined references/citations, missing glyphs or box warnings; only the disabled-shell-escape notice remains. Detailed visual inspection was not required. All 882 local links across the nine updated guides and two new reports passed. The final inventory verified source preservation, the four untouched canonical roadmap files and the intended intake removals; unrelated concurrent changes were excluded from this integration. The intake now contains only its persistent README.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate the trace/Hodge continuation and redundant roadmap intake, preserving the distinction between sharp smoothed traces and all-domain sharp counting.
+\item
+  Status: supplied analytic trace and reconstruction results; scalar method obstruction; signed compensation and full Pólya \textbf{open}.
+\item
+  Hypotheses, conventions, and domain or data regime: arbitrary bounded open sets for traces; smooth bounded domains for the current completion; connectedness only for a single anchor; plus Fourier convention with \texttt{dp/(2π)²}, full spectra and multiplicities.
+\item
+  Inputs read and canonical dependencies: complete incoming source, canonical product-modulation roadmap and its report/receipt, preceding product-bootstrap report, and current project guides. Historical mathematical/computational evidence retains its original scope.
+\item
+  Established result or first unresolved implication: sharp traces in the stated \texttt{(r,q)} range and exact harmonic-defect reconstruction are supplied; their quantitative signed comparison beyond that range is missing.
+\item
+  Attempts ruled out, with the precise obstruction: nonnegative scalar shifted-resolvent certificates cannot extend this family to the counting endpoint; qualitative completeness supplies no uniform rate; fixed-cut mass budgets do not pay unbounded exterior current partners.
+\item
+  Files created or changed: source moved with the documented font change; PDF and this report created; only the exact intake roadmap duplicate removed; central guides refreshed. Canonical roadmap package retained unchanged.
+\item
+  Numerical evidence and unavailable material: no new spectral computation or optimized certificate; \texttt{trace\_filters\_checks.py} absent, so its described checks are unreproduced.
+\item
+  Checks actually completed and their limits: complete reading, bounded consistency review, duplicate/source-reversal checks, receipt identity and document checks; no full independent proof audit or formal verification.
+\item
+  Next decisive calculation or lemma: prove a finite-current signed compensation bound, including the exterior-current/truncation error, for some integer \texttt{m\textgreater{}2} in a scope with a quantitative endpoint payoff.
+\end{itemize}
+
+\end{document}

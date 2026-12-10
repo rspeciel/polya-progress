@@ -1,0 +1,457 @@
+% Created: 2026-11-28
+% Edited: 2026-11-28, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Collective spectral loss from separated holes:\\
+ a resolvent identity and an outer-strip estimate}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We express the loss of eigenvalues as the negative index of the
+filled-square resolvent restricted to the removed sites and as a
+generalized eigenvalue count. We also prove
+that, at the five-billion-hole benchmark, arbitrary placements within
+an outer strip of width $100\,000$ remove at least $2\,112$ modes, and
+placements within an outer strip of width $94\,000$ remove at least
+$11\,211$ modes. The latter establishes the conjectured inequality for
+these placements. The unrestricted conjecture remains open.
+\end{abstract}
+
+\section*{Scope and provenance of the return}
+The argument and numerical table below address the conjecture stated here.
+
+
+The spectral splitting of the compressed resolvent and the generalized
+eigenvalue formula come from the supplied joint return on the three
+one-percent tests.
+Here an outer strip is adjacent to \emph{one} of the four sides. A
+width-$100\,000$ strip pays the graph-test budget for any placement
+of all five billion holes in it. At width $94\,000$ the stronger
+conjectural loss holds for that family. The strip bound uses only
+the missing cardinality after the single straight cut.
+
+The comparison uses the
+\href{2026-11-24-regular-witness-lattice-test.tex}{perimeter-weighted graph test}
+and the \href{2026-11-24-count-loss-around-hole-clusters.tex}
+{earlier cluster and dispersion estimates}. The regular-threshold
+Schur identity in the \href{2026-11-24-discrete-reductions.tex}{November 24 report}
+uses a twisted torus. Proposition~\ref{prop:inertia} specializes the same
+inertia principle to the filled Dirichlet square at the prescribed
+nonintegral rational energy. The intake reviewed the derivation and
+replayed the two strip bounds, the filled-square count, and both
+integer loss targets. The
+\href{2026-11-28-collective-loss-from-separated-holes/check_strips.py}
+{rational checker} also calls the original exact square-count routine.
+This is a review of the supplied proof. A fresh-context proof audit
+and an external literature review remain outstanding.
+
+
+\section{The conjecture and the benchmark}
+
+Let $B_m=\{1,\ldots,m\}^2$. For $J\subset B_m$, let
+$K_J=4I-A_J$ be the killed lattice operator, where $A_J$ is the axial
+nearest-neighbor adjacency matrix on $J$. Equivalently, its quadratic
+form is the sum of $|u_z-u_w|^2$ over the unoriented nearest-neighbor
+edges of $\Z^2$, with $u$ extended by zero outside $J$.
+Write $N_J(t)$ for the number of eigenvalues of $K_J$ at most $t$,
+counted with multiplicity. Throughout, unless otherwise indicated,
+\[
+ m=5\,250\,000,\qquad t=\frac{5336}{1469997999}.
+\]
+
+Let $H$ be a union of disjoint interior axis-aligned rectangles of
+$7\times8$ vertices, allowing either orientation. Assume that each
+rectangle is separated from the exterior of the square by retained
+sites and that no axial edge joins different rectangles. Write $p$ for
+the number of holes, so that $\#H=56p$, and put $J=B_m\setminus H$.
+
+\begin{conjecture}[Collective loss from separated holes]
+\label{conj:holes}
+Every such $H$ satisfies
+\[
+ N_{B_m}(t)-N_{B_m\setminus H}(t)
+ \ge \frac{t\,\#H}{16\pi}-m\sqrt t.
+\]
+\end{conjecture}
+
+Write \(\Gamma=\sup_{D,E>0}4\pi N_D(E)/(|D|E)\), with \(D\) ranging
+over nonempty bounded planar open sets and \(N_D\) the inclusive
+Dirichlet count. The
+\href{2026-11-24-regular-witness-lattice-test.tex}{sufficient graph test}
+for \(\Gamma\le100/99\) asks for
+\[
+ 4\pi N_J(t)\le t\bigl(\#J+\tfrac74 P(J)\bigr),
+\]
+for every mask \(J\subset B_m\), where $P(J)$ counts the axial edges
+from $J$ to $\Z^2\setminus J$.
+Each hole removes $56$ sites and adds $30$ exposed edges. Consequently,
+\[
+ \#J+\tfrac74 P(J)=m^2+7m-\tfrac72 p.
+\]
+At $p=5\cdot10^9$, the number of removed sites is
+$\#H=280\,000\,000\,000$. Using the filled-square count
+$N_{B_m}(t)=7\,958\,533$, the graph test
+requires $N_J(t)\le7\,956\,692$, or a loss of at least $1\,841$ modes.
+Conjecture~\ref{conj:holes} would require a loss of at least $10\,218$
+modes, since its right-hand side is approximately $10\,217.78$.
+
+\section{An exact resolvent reformulation}
+
+For a real symmetric matrix $M$, denote by $n_-(M)$ its negative
+index. Put $B=B_m$ and define the matrix
+\[
+ G_H=\bigl[(K_B-tI)^{-1}\bigr]_{H\times H}.
+\]
+
+\begin{proposition}\label{prop:inertia}
+For every $H\subset B$,
+\[
+ N_B(t)-N_{B\setminus H}(t)=n_-(G_H).
+\]
+\end{proposition}
+
+\begin{proof}
+The eigenvalues of the integer matrices $K_B$ and $K_J$ are algebraic
+integers. Since $t$ is rational but not integral, it belongs to neither
+spectrum. Decompose $K_B-tI$ according to
+$\ell^2(J)\oplus\ell^2(H)$:
+\[
+ K_B-tI=\begin{pmatrix}
+ K_J-tI&C\\ C^*&K_H-tI
+ \end{pmatrix}.
+\]
+By Sylvester's law of inertia,
+\[
+ N_B(t)=N_J(t)+n_-(S_H),\qquad
+ S_H=K_H-tI-C^*(K_J-tI)^{-1}C.
+\]
+The block inverse formula gives $S_H^{-1}=G_H$, and inversion preserves
+the negative index. The identity follows. The empty-block cases are
+understood with the usual zero-dimensional conventions.
+\end{proof}
+
+The entries of $G_H$ are entirely explicit. Indeed, for $z=(x,y)$ set
+\[
+ \phi_{ab}(z)=\frac{2}{m+1}
+ \sin\frac{\pi ax}{m+1}\sin\frac{\pi by}{m+1},\qquad
+ \lambda_{ab}=4-2\cos\frac{\pi a}{m+1}
+                 -2\cos\frac{\pi b}{m+1}.
+\]
+Then
+\[
+ G_H(z,w)=\sum_{a,b=1}^{m}
+ \frac{\phi_{ab}(z)\phi_{ab}(w)}{\lambda_{ab}-t},
+ \qquad z,w\in H.
+\]
+Thus Conjecture~\ref{conj:holes} is equivalent to the lower bound
+\[
+ n_-(G_H)\ge\frac{t\,\#H}{16\pi}-m\sqrt t.
+\]
+This formulation avoids the punctured-square spectrum and retains all
+interactions between holes.
+
+\subsection{Generalized eigenvalue count}
+Set \(\phi_{ab,H}=\phi_{ab}|_H\) and split \(G_H=G_+-G_-\), where
+\[
+ G_\pm=\sum_{\pm(\lambda_{ab}-t)>0}
+ \frac{\phi_{ab,H}\otimes\phi_{ab,H}}{|\lambda_{ab}-t|}.
+\]
+For a nonempty admissible \(H\), \(G_+\) is positive definite. If a
+nonzero \(f\) lay in its kernel, its zero extension to \(B_m\) would
+belong to the spectral subspace of \(K_{B_m}\) below \(t\). On the other
+hand its Rayleigh quotient equals that for \(K_H\), a direct sum of
+operators on the separated \(7\times8\) rectangles. Their first
+eigenvalue is \(4-2\cos(\pi/8)-2\cos(\pi/9)>t\). The two Rayleigh
+quotient bounds contradict each other.
+
+Congruence by \(G_+^{-1/2}\) in Proposition~\ref{prop:inertia} yields
+\begin{equation}\label{eq:generalized}
+ N_{B_m}(t)-N_{B_m\setminus H}(t)=
+ \#\{\lambda(G_+^{-1/2}G_-G_+^{-1/2})>1\}.
+\end{equation}
+This is a count with multiplicity. The empty-hole case has zero loss.
+The unresolved estimate compares the low modes restricted to \(H\)
+with the positive form from modes above \(t\), especially those close
+to \(t\). Bounds on the low-energy projector alone omit this term.
+
+\section{Holes confined to an outer strip}
+
+\begin{theorem}\label{thm:strip}
+Suppose that $H$ consists of five billion admissible holes.
+\begin{enumerate}
+ \item If $H$ is contained in an outer strip of width $100\,000$ lattice
+ columns or rows, then
+ \[
+ N_{B_m}(t)-N_J(t)\ge2\,112.
+ \]
+ \item If $H$ is contained in an outer strip of width $94\,000$ lattice
+ columns or rows, then
+ \[
+ N_{B_m}(t)-N_J(t)\ge11\,211.
+ \]
+\end{enumerate}
+In particular, the graph test holds for all placements in the first
+class, and Conjecture~\ref{conj:holes} holds for all placements in the
+second class at this benchmark.
+\end{theorem}
+
+We prove a general strip estimate and then substitute the benchmark
+parameters. The analytic estimate depends on $H$ only through its
+cardinality and its containment in the strip; in particular, it does
+not use separation of the holes.
+
+\subsection{Neumann bracketing}
+
+By symmetry, assume that $H\subset R$, where
+\[
+ R=\{1,\ldots,w\}\times\{1,\ldots,m\},\qquad R'=B_m\setminus R,
+ \qquad 1\le w<m.
+\]
+Delete the energy contributions of the edges crossing the interface
+between $R$ and $R'$ (including edges ending at a removed site in $R$).
+The resulting form is a direct sum of forms on $R\setminus H$ and
+$R'$, both with a free condition at the artificial interface and the
+original killed condition at the exterior sides. Edges to removed
+sites within $R$ are still charged. By the min--max principle,
+\begin{equation}\label{eq:bracket}
+ N_J(t)\le N^{\mathrm{mix}}_{R\setminus H}(t)
+             +N^{\mathrm{mix}}_{R'}(t).
+\end{equation}
+Here the superscript denotes the stated mixed boundary conditions.
+
+\subsection{The perforated strip}
+
+Put $\omega(\xi)=4\sin^2(\xi/2)$ and $c=1-t/2$. We will show that
+\begin{equation}\label{eq:strip}
+ N^{\mathrm{mix}}_{R\setminus H}(t)
+ \le \frac{t(mw-\#H)}{2\pi c}
+     +\frac{m\sqrt t}{\pi c}+\frac{mt}{2\pi c}.
+\end{equation}
+
+Reflect functions evenly across $x=w+\tfrac12$ and multiply by
+$2^{-1/2}$. This is an isometric embedding of $\ell^2(R\setminus H)$
+into the killed lattice on the doubled, reflected strip, preserving
+the quadratic form exactly. The edges crossing the reflection line
+have zero energy.
+
+For clarity, apply the Fourier-transform argument for the Berezin
+inequality to the reflected orthonormal eigenfunctions $v_j$. With
+$\widehat v_j(\xi,\eta)=\sum_{x,y}v_j(x,y)e^{-i(x\xi+y\eta)}$,
+Plancherel and the energy identity give
+\[
+ \operatorname{Tr}(2t-K^{\mathrm{mix}}_{R\setminus H})_+
+ \le \frac{1}{(2\pi)^2}\int_{[-\pi,\pi]^2}
+ (2t-\omega(\xi)-\omega(\eta))_+
+ \sum_{\lambda_j<2t}|\widehat v_j(\xi,\eta)|^2\,d\xi\,d\eta.
+\]
+By Bessel's inequality, the sum of squares is bounded by the squared
+norm of the plane wave restricted to the reflected subspace. Each
+retained site $(x,y)$ in $R$ contributes
+$1+\cos((2w+1-2x)\xi)$. Define
+\[
+ c_n=\frac{1}{(2\pi)^2}\int_{[-\pi,\pi]^2}
+ (2t-\omega(\xi)-\omega(\eta))_+\cos(n\xi)\,d\xi\,d\eta.
+\]
+Since each column contains at most $m$ retained sites, we obtain
+\begin{equation}\label{eq:riesz}
+ \operatorname{Tr}(2t-K^{\mathrm{mix}}_{R\setminus H})_+
+ \le(mw-\#H)c_0+m\sum_{d\ge1}|c_{2d-1}|.
+\end{equation}
+
+On the support of the integrand, $\omega(\xi)\ge c\xi^2$ and
+$\omega(\eta)\ge c\eta^2$. Indeed, for $|s|\le\pi$,
+$\omega(s)\ge s^2\cos^2(s/2)=s^2(1-\omega(s)/4)$, and on this
+support $\omega(s)\le2t$. Comparison with the radial quadratic symbol
+therefore gives
+\[
+ |c_n|\le c_0\le\frac{1}{(2\pi)^2}
+ \int_{\mathbb R^2}(2t-c(\xi^2+\eta^2))_+\,d\xi\,d\eta
+ =\frac{t^2}{2\pi c}=:A_0.
+\]
+
+For a second bound, integrate twice by parts in $\xi$. For fixed
+$\eta$ with $\omega(\eta)<2t$, the function
+$(2t-\omega(\eta)-\omega(\xi))_+$ is supported on an interval
+$[-r,r]$, with $r<\pi/2$. The total variation of its distributional
+second derivative is $8\sin r$: the interior contribution is
+$4\sin r$, and the two endpoint atoms contribute $4\sin r$.
+Moreover, $r\le\sqrt{2t/c-\eta^2}$ wherever this interval is nonempty.
+Thus, for $n\ge1$,
+\[
+ |c_n|\le\frac{8}{(2\pi)^2n^2}
+ \int_{-\sqrt{2t/c}}^{\sqrt{2t/c}}
+ \sqrt{2t/c-\eta^2}\,d\eta
+ =\frac{2t}{\pi c\,n^2}=: \frac{A_2}{n^2}.
+\]
+By monotone integral comparison,
+\begin{align*}
+ \sum_{d\ge1}|c_{2d-1}|
+ &\le\sum_{d\ge1}\min\left\{A_0,\frac{A_2}{(2d-1)^2}\right\}\\
+ &\le A_0+\frac12\int_0^\infty\min\{A_0,A_2/s^2\}\,ds\\
+ &= A_0+\sqrt{A_0A_2}
+ =\frac{t^2+2t^{3/2}}{2\pi c}.
+\end{align*}
+Finally,
+$tN^{\mathrm{mix}}_{R\setminus H}(t)\le
+\operatorname{Tr}(2t-K^{\mathrm{mix}}_{R\setminus H})_+$.
+Inserting the preceding bounds into \eqref{eq:riesz} proves
+\eqref{eq:strip}.
+
+\subsection{The unperforated rectangle}
+
+Set
+\[
+ a=m-w+\tfrac12,\qquad b=m+1,\qquad c'=1-t/4.
+\]
+Separation of variables gives the eigenvalues of the mixed-boundary
+operator on $R'$:
+\[
+ 4\sin^2\frac{\pi(k-\tfrac12)}{2a}
+ +4\sin^2\frac{\pi\ell}{2b},
+ \qquad 1\le k\le m-w,\quad 1\le\ell\le m.
+\]
+Using the same comparison with the quadratic symbol, every eigenvalue
+at most $t$ corresponds to a point satisfying
+\[
+ \left(\frac{\pi(k-\tfrac12)}{a}\right)^2
+ +\left(\frac{\pi\ell}{b}\right)^2\le\frac{t}{c'}.
+\]
+For each $k$, the number of positive integers $\ell$ satisfying this
+inequality is at most
+\[
+ f(k-\tfrac12),\qquad
+ f(s)=\frac{b}{\pi}\sqrt{\left(\frac{t}{c'}-
+                        \frac{\pi^2s^2}{a^2}\right)_+}.
+\]
+Since $f$ is nonincreasing on $[0,\infty)$,
+\[
+ \sum_{k\ge1} f(k-\tfrac12)
+ \le \tfrac12 f(0)+\int_0^\infty f(s)\,ds.
+\]
+For instance, bound the terms $k\ge2$ by the integrals over
+$[k-\tfrac32,k-\tfrac12]$ and use monotonicity on $[0,\tfrac12]$
+for the first term. Evaluating the integral yields
+\begin{equation}\label{eq:rect}
+ N^{\mathrm{mix}}_{R'}(t)
+ \le\frac{tab}{4\pi c'}+\frac{b}{2\pi}\sqrt{\frac{t}{c'}}.
+\end{equation}
+
+\subsection{The general estimate and the numerical certificate}
+
+Combining \eqref{eq:bracket}, \eqref{eq:strip} and \eqref{eq:rect}, we
+obtain the placement-independent estimate
+\begin{equation}\label{eq:total}
+\begin{split}
+ N_J(t)\le{}&\frac{t(mw-\#H)}{2\pi c}
+ +\frac{m\sqrt t}{\pi c}+\frac{mt}{2\pi c}\\
+ &+\frac{t(m-w+\tfrac12)(m+1)}{4\pi c'}
+ +\frac{m+1}{2\pi}\sqrt{\frac{t}{c'}}.
+\end{split}
+\end{equation}
+
+At $\#H=280\,000\,000\,000$, use the rational bounds
+\[
+ \pi>3.14159,\qquad \sqrt t<0.00190524,\qquad
+ \sqrt{t/c'}<0.00190525.
+\]
+The two square-root bounds follow by squaring and comparing rational
+numbers. Substitution in the right-hand side of \eqref{eq:total}
+produces rational upper bounds strictly less than $7\,956\,422$ and
+$7\,947\,323$, respectively. Since the count is integral, this gives
+\[
+\begin{array}{r|r|r}
+ \text{Strip width }w & \text{Upper bound on }N_J(t)&
+ \text{Guaranteed loss}\\ \hline
+ 100\,000&7\,956\,421&2\,112\\
+ 94\,000&7\,947\,322&11\,211
+\end{array}
+\]
+where the last column uses the filled-square count supplied in the
+original note. This proves Theorem~\ref{thm:strip}.
+
+\section{The remaining problem}
+
+The strip estimate uses only one artificial interface and thus avoids
+an error proportional to the total perimeter of the holes. Its scope
+is complementary to the two
+\href{2026-11-24-count-loss-around-hole-clusters.tex}{cluster and dispersion certificates}:
+one for holes concentrated in a square of side $750\,000$, and one
+for sufficiently dispersed holes tested on blocks of side $150$.
+
+A remaining difficulty is the intermediate regime, such as numerous
+relatively dense patches separated by several wavelengths, for which
+there may be no inexpensive partition into perforated and unperforated
+regions. Applying Neumann bracketing to many such regions can introduce
+an artificial-boundary error exceeding the missing-area Weyl
+contribution. The estimate \eqref{eq:total} therefore does not by
+itself extend to arbitrary placements.
+
+Proposition~\ref{prop:inertia} gives an alternative starting point:
+seek a lower bound for the negative index of a sampled Helmholtz Green
+kernel without spatial localization. It is an exact reduction, not a
+proof of the conjectured lower bound. Neither the full conjecture nor
+the placement-uniform loss of $1\,841$ modes at the five-billion-hole
+benchmark is established here.
+
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Establish Conjecture~\ref{conj:holes}
+or, at five billion holes, the uniform graph-test loss of $1\,841$.
+Theorem~\ref{thm:strip} gives two single-side strip cases.
+\item[Status.] Proved for the stated strips by the included argument;
+the uniform benchmark and the conjecture remain open.
+\item[Hypotheses, conventions, and domain or data regime.]
+$B_m$ has killed exterior edges, with inclusive counting at the stated
+$t$. The benchmark's pairwise disjoint rectangular holes are interior
+and share no axial edges. Estimate~\eqref{eq:total} uses arbitrary
+deleted sites in one of the specified side strips; separation enters
+only in identifying the graph-test budget for rectangular holes.
+\item[Inputs read and canonical dependencies.] The supplied outer-strip
+report and joint return, the filled-square graph calculation, the
+earlier cluster and dispersion results, and the prior regular-threshold
+complementary Green identity.
+\item[Established result or first unresolved implication.]
+The graph loss equals the negative index of the restricted resolvent,
+or equivalently the count in \eqref{eq:generalized}.
+The one-cut estimate gives losses of $2\,112$ and $11\,211$ at widths
+$100\,000$ and $94\,000$, respectively. A lower index bound uniform
+over all placements has yet to be proved.
+\item[Attempts ruled out, with the precise obstruction.]
+The positive near-shell terms of the restricted resolvent are absent
+from any compressed low-energy projector bound. The one-cut proof
+requires an intact complementary rectangle; cutting many patches adds
+interface terms.
+\item[Files created or changed.] This run and its adjacent
+\texttt{check\_strips.py}.
+\item[Numerical evidence and unavailable material.] The table is a pair
+of rational upper certificates on integer counts. There is no numerical
+diagonalization of the punctured host and no list of hole coordinates.
+\item[Checks actually completed and their limits.] Checked the
+nonintegral-threshold inertia formula, mixed cut, even reflection,
+Fourier coefficient estimates, and shifted-frequency rectangle count.
+Replayed the canonical exact filled-square script and the adjacent
+strip checker. The latter certifies the rounding to integer counts and
+loss targets by rational arithmetic. The argument is self-contained
+apart from the benchmark count and graph-test implication. No external
+literature or fresh-context audit was undertaken for this intake.
+\item[Next decisive calculation or lemma.] For several separated
+punctured patches, bound their combined count loss with an interface
+cost controlled by the missing area at the prescribed threshold.
+Proving a loss of $1\,841$ for every arrangement at five billion holes
+suffices for this family.
+\end{description}
+
+\end{document}

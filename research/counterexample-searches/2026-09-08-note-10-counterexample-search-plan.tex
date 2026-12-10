@@ -1,0 +1,759 @@
+% Created: 2026-09-08
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={A registered search for a Dirichlet Polya counterexample},
+  pdfauthor={Research coordination notes},
+  pdfsubject={Computational and rigorous search protocol for the planar Dirichlet Polya conjecture}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.15}
+
+\newtheorem{principle}{Protocol principle}
+\newtheorem{warning}{Warning}
+\newtheorem{target}{Research target}
+
+\definecolor{provedgreen}{RGB}{0,110,70}
+\definecolor{conditionalorange}{RGB}{180,95,0}
+\definecolor{opengray}{RGB}{90,90,90}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{preprintblue}{RGB}{35,75,155}
+
+\newcommand{\Proved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\Heuristic}{\textcolor{opengray}{\textsc{Heuristic}}}
+\newcommand{\Conditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\Gap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\Preprint}{\textcolor{preprintblue}{\textsc{Preprint}}}
+\newcommand{\Registered}{\textcolor{conditionalorange}{\textsc{Registered protocol}}}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\R}{\mathbb R}
+
+\title{A Registered Search for a Dirichlet P\'olya Counterexample\\
+\large Open-source discovery through rank \(200\), with an exact certification route}
+\author{Working research protocol}
+\date{Plan fixed on 31 July 2026}
+
+\begin{document}
+\maketitle
+
+\paragraph{Role of this document.}
+The registered campaign below is retained as a historical protocol; its
+software and resource proposals are not a record that they were executed.
+This note gives the bounded-domain rational certificate. Notes 28--29 describe the executed searches.
+
+
+\begin{abstract}
+This document specifies a reproducible search for a bounded planar domain and an
+index \(k\) satisfying
+\[
+  \Area\lambda_k(\Omega)<4\pi k.
+\]
+Such an example would violate the weak Dirichlet P\'olya conjecture, or equivalently
+the conjectured upper bound for the Dirichlet counting function.  The campaign is
+restricted to \(3\leq k\leq200\), begins with an open-source reproduction of a
+recent numerical benchmark through \(k=50\), and then searches increasingly flexible
+connected domain classes.  A floating-point violation is never called a
+counterexample.  The final proof target is instead an exact rational polygon, an
+exact conforming trial space, and a finite positive-definiteness certificate.
+
+This is a plan only.  No numerical search, software installation, high-performance
+computing job, or certificate generation has been performed as part of preparing
+this document.
+\end{abstract}
+
+\tableofcontents
+
+\section{Fixed objective and standards of evidence}
+\label{sec:objective}
+
+Let
+\[
+  0<\lambda_1(\Omega)\leq\lambda_2(\Omega)\leq\cdots
+\]
+denote the Dirichlet eigenvalues of \(-\Delta\), counted with multiplicity.  The
+endpoint-inclusive counting convention is
+\[
+  N_\Omega^{\leq}(E)=\#\{j:\lambda_j(\Omega)\leq E\}.
+\]
+The
+primary success condition is the strict reversal
+\begin{equation}
+  \Area\lambda_k(\Omega)<4\pi k,
+  \qquad 3\leq k\leq200.
+  \label{eq:counterexample}
+\end{equation}
+Equality would challenge only the strict form of P\'olya and is not a primary success
+condition in this campaign.
+
+All exploratory domains are normalized to area one.  For every evaluated domain and
+every resolved rank, record
+\begin{equation}
+  r_k(\Omega)=\frac{\Area\lambda_k(\Omega)}{4\pi k},
+  \qquad
+  X_k(\Omega)=k\bigl(1-r_k(\Omega)\bigr),
+  \qquad
+  S_k(\Omega)=\sqrt{k}\bigl(r_k(\Omega)-1\bigr).
+  \label{eq:diagnostics}
+\end{equation}
+The quantity \(r_k\) is decisive: a counterexample is exactly \(r_k<1\).  The other
+two quantities compare records across ranks and diagnose the scale of the Weyl
+remainder, but they are neither substitute objectives nor proof certificates.
+
+Every mathematical claim receives exactly one of the following epistemic labels.
+\begin{itemize}
+  \item \Proved: an exact domain and an independently checkable conforming
+        trial-space certificate establish \eqref{eq:counterexample}.
+  \item \Heuristic: two independent solvers and mesh refinement support \(r_k<1\),
+        but exact certification remains incomplete.
+  \item \Conditional: the deduction is valid only under an explicitly named
+        external hypothesis, such as smoothness or a two-term Weyl law.
+  \item \Gap: the numerical uncertainty interval intersects \(1\), the relevant spectral cluster
+        is unresolved, the geometry degenerates faster than it is resolved, or
+        rationalization removes the apparent violation.
+\end{itemize}
+The separate workflow label \Registered\ means that every scheduled search cell has
+been completed and no candidate has survived the prescribed pipeline.  It carries
+no theorem: the conclusion is only ``no candidate was found in the registered
+scope.''
+
+\begin{warning}[What a null search does not prove]
+A finite numerical atlas cannot prove P\'olya's conjecture, cannot prove that a
+continuous domain family is safe, and cannot supply a uniform high-frequency cutoff.
+Rigorous interval or branch-and-bound exclusions of whole parameter families are
+outside the scope fixed here.
+\end{warning}
+
+\section{Reductions and controls}
+\label{sec:reductions}
+
+The following facts reduce the useful search space without changing the global
+problem.
+\begin{enumerate}
+  \item \textbf{Begin at \(k=3\).}  Faber--Krahn and Krahn--Szeg\H{o} give strict
+        P\'olya bounds for \(k=1,2\).
+
+  \item \textbf{Connected domains suffice.}  A bounded open set has at most countably
+        many components.  At any fixed energy \(E\), Faber--Krahn implies that only
+        finitely many components can contribute a Dirichlet eigenvalue below \(E\).
+        Additivity of the counting function and of area then implies that, if the
+        union violates the counting inequality at \(E\), one contributing component
+        already violates it there.  Disconnected Wolf--Keller-type configurations
+        remain useful baselines and continuation seeds, but they cannot be the first
+        source of a violation.
+
+  \item \textbf{Tilers are controls.}  Every triangle and quadrilateral tiles the
+        plane, so a search for a weak polygonal counterexample begins with non-tiling
+        pentagons.  P\'olya's tiling theorem supplies the weak inequality
+        \cite{Polya1961}.
+
+  \item \textbf{Known positive non-tilers are controls.}  Disks and circular sectors
+        satisfy the strict inequalities \cite{FLPSballs}; round concentric annuli
+        \(\{r<|x|<1\}\), up to similarity, satisfy the strict Dirichlet inequality
+        \cite{FLPSannuli}.  These shapes are nevertheless
+        valuable exact or high-precision benchmarks and perturbative seeds.
+
+  \item \textbf{Conditional high-frequency control.}  Under the hypotheses of the
+        two-term counting law, including the usual measure-zero periodic-billiard
+        condition, its favorable Dirichlet boundary term makes each fixed smooth
+        domain asymptotically safe \cite{Ivrii}.  A mechanism producing violations at
+        arbitrarily large ranks must therefore permit rank-dependent deformation,
+        clustering, or degeneration.  A single finite-rank violation would not need
+        such degeneration, and no uniform conclusion over families follows from the
+        fixed-domain asymptotic.
+\end{enumerate}
+
+\section{Registered campaign}
+\label{sec:campaign}
+
+The search is organized into four rank bands:
+\[
+  3{:}15,\qquad16{:}50,\qquad51{:}100,\qquad101{:}200.
+\]
+Every forward solve returns the entire spectrum through the largest rank in its band,
+plus at least five guard eigenvalues.  Thus a run aimed at one rank contributes to the
+record at every lower rank in the band.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\textwidth}
+                  >{\raggedright\arraybackslash}p{0.15\textwidth}
+                  >{\raggedright\arraybackslash}p{0.65\textwidth}}
+\toprule
+Stage & Ranks & Purpose and domain classes \\
+\midrule
+\endfirsthead
+\toprule
+Stage & Ranks & Purpose and domain classes \\
+\midrule
+\endhead
+0. Calibration
+& \(1\leq k\leq50\)
+& Exact spectra, published candidate minimizers, spectral indexing, multiplicities,
+  mesh convergence, and agreement between two independent solvers. \\
+
+1. Compact families
+& Every \(3\leq k\leq200\)
+& Convex support functions, star-shaped Fourier domains, univalent polynomial images,
+  and simple polygons beginning with non-tiling pentagons. \\
+
+2. Spectral mechanisms
+& \(20\leq k\leq200\)
+& Rank-adapted perturbations of exactly solvable safe shapes and nodal surgery at
+  higher-order eigenfunction zeros. \\
+
+3. Free topology
+& \(16\leq k\leq200\)
+& Rooms and passages, eccentric or multiple holes, non-star-shaped domains, and
+  topology-changing level-set searches. \\
+
+4. Certification
+& Any promoted rank
+& Rational polygonization, exact conforming trial functions, and a finite
+  positive-definiteness proof. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Stage 0: open-source reproduction}
+
+The June 2026 preprint of Thakur reports improved numerical minimizers and a P\'olya
+test through \(k=50\), with no reported violation \cite{Thakur}.  It also supplies
+public MATLAB code and stored candidates.  The present campaign will have no MATLAB
+dependency.  Its first implementation milestone is instead:
+\begin{enumerate}
+  \item parse and re-evaluate the stored candidate geometries using an independent
+        open-source forward solver;
+  \item match the reported values of \(J_k=\Area\lambda_k\) to relative tolerance
+        \(5\times10^{-3}\), including the displayed multiplicity structure;
+  \item only after forward-solver agreement, port the torsion/level-set and
+        regularized-objective ideas to the open-source stack.
+\end{enumerate}
+This stage also reproduces representative computations of Oudet
+\cite{Oudet} and Antunes--Freitas \cite{AntunesFreitas}.  Special calibration ranks
+are \(3,4,5,6,7,8,10,13,15,20,35,50\), chosen to exercise disconnected baselines,
+cluster changes, asymmetry, and increasing frequency.
+
+\subsection{Stage 1: finite-dimensional domain families}
+
+No symmetry is imposed in the primary arm.  Symmetric subfamilies are retained only
+as comparisons.  The principal parameterizations are:
+\begin{enumerate}
+  \item \textbf{Convex support functions.}  Write
+        \[
+          h(\theta)=a_0+\sum_{m=2}^{M}
+          \bigl(a_m\cos(m\theta)+b_m\sin(m\theta)\bigr),
+        \]
+        remove the translation modes, and impose a quantitative form of
+        \(h+h''>0\).  This follows the support-function program of
+        Antunes--Bogosel \cite{AntunesBogosel}.
+
+  \item \textbf{Star-shaped domains.}  Write
+        \[
+          r(\theta)=\exp\!\left(a_0+\sum_{m=1}^{M}
+          \bigl(a_m\cos(m\theta)+b_m\sin(m\theta)\bigr)\right),
+        \]
+        then normalize area, centroid, and rotation.
+
+  \item \textbf{Univalent polynomial images.}  Use
+        \(f(z)=\sum_{m=1}^{M}a_mz^m\).  The explicit identity
+        \[
+          |f(\mathbb D)|=\pi\sum_{m=1}^{M}m|a_m|^2
+        \]
+        is useful, and the eigenproblem pulls back to a weighted problem on the disk.
+        Reject a shape whenever the numerical univalence check is inconclusive.
+
+  \item \textbf{Simple polygons.}  Begin with non-tiling convex pentagons, followed
+        by \(n=6,8,12,16,24,32\) and rank-adapted larger vertex counts.  Use first a
+        radial/free-angle parameterization and then unconstrained vertex coordinates
+        subject to exact simplicity checks and temporary feature-size bounds.
+
+  \item \textbf{Control families.}  Include ellipses, stadia, rectangles, regular
+        polygons, and high-resolution polygonal approximations of the disk.
+\end{enumerate}
+
+For a band ending at \(K\), increase Fourier order or polygonal complexity through
+\begin{equation}
+  d_K=\min\!\left(64,\left\lceil4\sqrt K\right\rceil\right).
+  \label{eq:complexity}
+\end{equation}
+Begin with minimum edge, curvature, and neck scales \(0.5/\sqrt K\).  If a record
+hits an active feature constraint, halve that constraint and rerun, provided that the
+mesh gate in Section~\ref{sec:numerics} still resolves the feature.
+
+\subsection{Stage 2: targeted spectral mechanisms}
+
+Generic shape optimization may miss small directions selected by a spectral cluster.
+This stage therefore uses the spectrum itself to choose the deformation.
+
+First enumerate square, rectangle, triangle, and disk spectra to rank \(200\).  Retain
+ranks at which \(S_k\) is unusually small, the target eigenvalue has high multiplicity,
+or an exterior spectral gap is unusually small.  Apply the smallest available
+non-tiling boundary modes to these seeds.
+
+For a \(C^2\) domain, a smooth normal deformation, and a simple eigenvalue with
+\(L^2\)-normalized eigenfunction \(u_k\), the Hadamard variation of the
+scale-invariant objective \(|\Omega|\lambda_k\) is
+\begin{equation}
+  D(\Area\lambda_k)[V]
+  =\int_{\partial\Omega}
+   \left(\lambda_k-\Area(\partial_\nu u_k)^2\right)V_n\,ds.
+  \label{eq:hadamard-simple}
+\end{equation}
+For a cluster with orthonormal basis \(u_1,\ldots,u_m\), use the complete matrix
+\begin{equation}
+  G_{ij}(V)=
+  \lambda_k\!\left(\int_{\partial\Omega}V_n\,ds\right)\delta_{ij}
+  -\Area\int_{\partial\Omega}
+    (\partial_\nu u_i)(\partial_\nu u_j)V_n\,ds.
+  \label{eq:hadamard-cluster}
+\end{equation}
+Optimize the ordered branch relevant to \(k\); do not follow a labeled eigenfunction
+through a crossing.  A negative-definite direction for the whole cluster is a
+particularly robust seed, but is sufficient rather than necessary.
+
+These formulas differentiate the smooth parameterized objective only.  If the shape
+is subsequently polygonized for the forward solve, the polygon has a different
+objective and is re-evaluated directly; no smooth Hadamard derivative is silently
+transferred to it.
+
+The second mechanism is \emph{nodal surgery}.  Suppose that \(\lambda_k(\Omega)\) is
+simple and isolated and that its eigenfunction vanishes to order \(m\geq2\) at
+\(x_0\).  For the round hole
+\(\Omega_\varepsilon=\Omega\setminus\overline{B_\varepsilon(x_0)}\), the
+small-capacity asymptotics give
+\[
+  |\Omega_\varepsilon|=|\Omega|-\pi\varepsilon^2,
+  \qquad
+  \lambda_k(\Omega_\varepsilon)
+  =\lambda_k(\Omega)+O(\varepsilon^{2m}).
+\]
+Simplicity and isolation preserve the ordered branch for sufficiently small
+\(\varepsilon\); hence
+\[
+  |\Omega_\varepsilon|\lambda_k(\Omega_\varepsilon)
+  =|\Omega|\lambda_k(\Omega)
+   -\pi\lambda_k(\Omega)\varepsilon^2+o(\varepsilon^2)
+\]
+strictly decreases for small positive \(\varepsilon\).  This follows from the
+small-capacity analysis of Abatangelo--Felli--Hillairet--L\'ena \cite{AFHL}.
+Concrete seeds are simple rectangle product modes having order-two interior nodal
+crossings.  Extending the stated asymptotic to a chosen rational polygonal hole
+requires a separate \(u\)-capacity estimate and is \Conditional.  In every case the
+complete lower spectrum must be tracked because other modes may overtake the target
+branch once the perturbation is no longer asymptotically small.  The first genuine
+gap is quantitative: local decrease does not imply that the objective crosses the
+P\'olya threshold before branch crossings or departure from the perturbative regime.
+
+For multiple eigenvalues, the campaign must use corrected formulas or a direct
+numerical eigenspace-capacity matrix.  The 2022 multiple-eigenvalue formula received a
+2026 correction \cite{ALMCorrigendum}; the uncorrected coefficients are prohibited.
+
+\subsection{Stage 3: free topology and degenerating families}
+
+Search the following mechanisms only after the compact-family calibration passes:
+\begin{itemize}
+  \item two through eight rooms joined by variable-width passages, seeded from
+        optimal disconnected configurations;
+  \item eccentric and multiple polygonal holes centered near common nodal regions of
+        the target eigenspace;
+  \item torsion-based or relaxed level-set domains initialized from published
+        candidates, Stage~1 records, and Stage~2 perturbations;
+  \item nonconvex and cusp-like candidates, always represented by a resolved
+        Lipschitz polygon for spectral evaluation;
+  \item wavelength-scale resonators or microstructure only if three successive rank
+        windows exhibit a coherent decrease of \(S_k\).
+\end{itemize}
+Pure thin-graph and comb limits are not a primary family: transverse Dirichlet energy
+is unfavorable at fixed rank.  The disconnected limit is a baseline, not a new
+counterexample mechanism.  Intermediate neck widths remain genuinely relevant.
+
+\subsection{Sampling and optimization protocol}
+\label{sec:optimization}
+
+For every finite-dimensional family, complexity, and rank band:
+\begin{enumerate}
+  \item evaluate \(256\) valid Sobol designs, replacing invalid geometries
+        deterministically;
+  \item maintain, for every rank, an archive of the eight best geometrically distinct
+        candidates;
+  \item run eight stratified local starts per rank across the entire family pool,
+        using objective leaders, neighboring-rank continuations, published or
+        perturbative seeds, and novelty seeds;
+  \item escalate to \(32\) distinct basins only when \(r_k<1.02\), \(S_k\) is a new
+        campaign record, a feature constraint is active, or a spectral cluster is
+        unresolved;
+  \item use CMA--ES for the global and nonsmooth phases and a constrained trust-region
+        method only while the relevant eigenvalue is numerically simple.
+\end{enumerate}
+
+Cluster-invariant spectral sums and the \(p\)-norm continuation proposed by Thakur
+may be used as warm starts.  They are not the final objective, especially when a
+cluster crosses the cutoff at \(k\).  Every candidate is re-ranked using the actual
+ordered value of \(\lambda_k\).
+
+A local run stops after a suitable stationarity test and relative objective change
+below \(10^{-8}\) for \(20\) accepted steps, or after \(500\) forward evaluations.
+A family/rank cell can be retired only after one additional start wave, one finer mesh,
+and one higher-complexity wave each improve \(r_k\) by less than \(2\times10^{-4}\),
+with no active feature constraint or unresolved cluster.
+
+\section{Numerical implementation and falsification}
+\label{sec:numerics}
+
+\subsection{Open-source solver stack}
+
+The primary implementation is a pinned container containing Python, Gmsh, FEniCSx,
+PETSc, and SLEPc.  Shape generation, optimization, manifests, and post-processing are
+orchestrated in Python.  No MATLAB component is required.
+
+Use conforming \(P_2\) finite elements for discovery.  Smooth parameterizations are
+converted to explicitly stored polygonal domains before spectral evaluation; any
+Rayleigh--Ritz statement applies to that polygon, not silently to an ideal limiting
+curve.  Use a separately assembled scikit-fem discretization on an independently
+generated mesh as the universal second solver.  On suitable smooth or polygonal
+domains, add a stabilized method of particular solutions (MPS) check, following
+Betcke--Trefethen \cite{BetckeTrefethen}.
+
+The local stage establishes the container, exact controls, and reproduction through
+\(k=50\).  A \(20\)-domain benchmark then fixes memory and wall-time estimates.  The
+same immutable run manifests are used in portable HPC job arrays for the production
+search through \(k=200\).
+
+\subsection{Resolution and convergence gates}
+
+For the following gates, let
+\[
+  \delta_{\mathrm{mesh}}
+  =\frac{|U_h-U_{h/2}|}{U_{h/2}}
+\]
+be the relative change in the target Ritz value between the two finest nested meshes.
+Let \(\delta_{\mathrm{comb}}\) be the maximum of this quantity, the relative
+eigensolver residual, and the relative discrepancy from the independent solver.
+Every record that survives the coarse stage must pass all applicable gates:
+\begin{enumerate}
+  \item use three nested conforming mesh levels;
+  \item require \(h_{\max}\sqrt{\lambda_k}\leq0.30\), tightened to \(0.20\) for a
+        promoted candidate;
+  \item require relative eigensolver residual at most \(10^{-10}\);
+  \item resolve the spectrum through at least \(k+5\), increasing the guard band until
+        the exterior gaps of the target cluster exceed \(50\delta_{\mathrm{comb}}\)
+        times the target eigenvalue;
+  \item verify that Ritz values are nonincreasing on genuinely nested conforming
+        spaces;
+  \item require relative change between the two finest Ritz values at most \(10^{-5}\)
+        during discovery, and at most
+        \[
+          \min\!\left(10^{-7},\frac{|r_k-1|}{20}\right)
+        \]
+        after promotion;
+  \item require the independent solver to agree within
+        \(\max(10^{-6},5\delta_{\mathrm{mesh}})\) relatively;
+  \item on smooth parameterizations, compare Hadamard derivatives with random normal
+        finite differences to relative discrepancy \(10^{-3}\), tightened to
+        \(10^{-5}\) after promotion; use vertex derivatives rather than an unjustified
+        smooth-boundary formula on polygons.
+\end{enumerate}
+
+These are numerical acceptance gates, not rigorous error enclosures.  A floating
+finite-element result remains \Heuristic, even when it is a conforming computation in
+the favorable variational direction.
+
+\subsection{Falsification tests}
+
+Before accepting novel records, test:
+\begin{itemize}
+  \item exact rectangle and equilateral-triangle spectra and high-precision disk
+        Bessel data;
+  \item invariance under scaling, translation, rotation, vertex ordering, and
+        reparameterization;
+  \item domain monotonicity and nested-space Ritz monotonicity;
+  \item invariance of cluster projectors and derivative matrices under orthogonal
+        changes of eigenbasis;
+  \item random remeshing after rotating the domain relative to the mesh;
+  \item complete spectral indexing through the guard band;
+  \item blind re-evaluation of promoted geometry by the independent solver.
+\end{itemize}
+
+Promote a record to the \emph{watch} list if \(r_k<1.02\), if it gives the smallest
+observed \(S_k\), or if three successive rank windows show a coherent decreasing
+trend.  Promotion is \emph{urgent} if \(r_k<1.005\) or if a well-converged conforming
+Ritz computation gives \(r_k<1\).  An urgent record freezes the broad campaign until
+independent reproduction and the exact certification attempt below are complete.
+
+\section{Exact certification of a counterexample}
+\label{sec:certificate}
+
+The Dirichlet variational direction makes a counterexample substantially easier to
+certify than a positive P\'olya inequality.  A full two-sided enclosure of
+\(\lambda_k\) is unnecessary.
+
+Let \(P\) be one exact rational polygon, possibly with rational polygonal holes, and
+let \(A=|P|\) be its exact area.  On an exact rational conforming triangulation choose
+\(k\) rational continuous piecewise-affine functions
+\(q_1,\ldots,q_k\in H_0^1(P)\).  Define
+\begin{equation}
+  (K_Q)_{ij}=\int_P\nabla q_i\cdot\nabla q_j,
+  \qquad
+  (M_Q)_{ij}=\int_Pq_iq_j.
+  \label{eq:projected-matrices}
+\end{equation}
+Choose a rational number \(\pi_-<\pi\), and set
+\begin{equation}
+  \sigma=\frac{4k\pi_-}{A},
+  \qquad
+  C=\sigma M_Q-K_Q.
+  \label{eq:certificate-matrix}
+\end{equation}
+
+\begin{principle}[Exact conforming certificate]
+If \(C\) is positive definite, then the \(q_i\) are linearly independent and every
+nonzero \(q\in\operatorname{span}\{q_1,\ldots,q_k\}\) has Rayleigh quotient less
+than \(\sigma\).  The min--max principle therefore gives
+\[
+  \lambda_k(P)<\sigma<\frac{4\pi k}{A}.
+\]
+Thus \(P\) is a strict Dirichlet P\'olya counterexample.
+\end{principle}
+
+Conforming spectral approximation and the min--max direction are standard; see
+Boffi \cite{Boffi}.  This certificate does not require a lower eigenvalue bound,
+corner-regularity constants, separation from \(\lambda_{k+1}\), or identification of
+the numerical Ritz vectors with a particular continuous eigenbasis.  Its only index
+input is the exact dimension \(k\) of the trial space.
+
+\subsection{Certificate bundle}
+
+After multiplying by common denominators, store integer geometry and integer trial
+vectors wherever possible.  The bundle contains:
+\begin{enumerate}
+  \item integer vertices for every polygon boundary component and for the oriented
+        conforming triangulation;
+  \item the exact shoelace area \(A\), triangle incidence data, and boundary tags;
+  \item an integer nodal-value matrix \(Q\) with \(k\) columns, obtained by sufficiently
+        fine dyadic quantization of a numerical Ritz subspace;
+  \item finite rational Machin-series data proving
+        \(\pi_-<\pi<\pi_+\), with the induced threshold uncertainty
+        \(4k(\pi_+-\pi_-)/A\) smaller than one tenth of the current
+        Ritz-to-P\'olya gap;
+  \item an exact rational factorization \(C=LDL^{T}\), with \(L\) unit lower
+        triangular and every pivot of \(D\) strictly positive;
+  \item a small reference checker using only arbitrary-precision integer and rational
+        arithmetic.
+\end{enumerate}
+
+The checker reconstructs rather than trusts the projected matrices.  It verifies
+exactly that:
+\begin{itemize}
+  \item the outer polygon and all holes are simple, correctly oriented, disjoint, and
+        nondegenerate;
+  \item every triangle lies in \(\overline P\) and has positive orientation; any two
+        closed triangles intersect only in the empty set, a common vertex, or a full
+        common edge; interior edges occur twice with opposite orientations; there are
+        no interior hanging nodes; and the triangle union is exactly \(\overline P\);
+  \item the sum of signed triangle areas equals the shoelace area;
+  \item all trial-function values vanish on every boundary component;
+  \item exact elementwise assembly yields \eqref{eq:certificate-matrix};
+  \item \(C=LDL^T\), \(L\) is unit lower triangular, every pivot is positive, and the
+        final strict margin is nonzero.
+\end{itemize}
+
+The generator may use optimized exact-arithmetic libraries, but the small reference
+checker must not trust the exploratory FEM solver, a stored global matrix, or a
+floating-point eigenvalue.  A second implementation independently reconstructs the
+certificate.  Liu--Oishi's verified polygonal eigenvalue framework is an important
+benchmark \cite{LiuOishi}, although its lower-bound machinery is more than this
+one-sided proof needs.
+
+If exact rational factorization becomes impractical, the first fallback is
+outward-rounded verified Cholesky following Rump \cite{Rump}; the second is a verified
+sparse inertia count.  Exact projected \(LDL^T\) remains the preferred certificate
+because it is finite, small, and conceptually transparent.
+
+\subsection{Certification failure modes}
+
+The following outcomes are inconclusive rather than negative evidence:
+\begin{itemize}
+  \item rational snapping destroys the apparent violation: re-optimize in a rational
+        polygon family; do not appeal to unquantified continuity;
+  \item the \(P_1\) Ritz bound stays above threshold: refine the conforming mesh;
+  \item quantizing the trial subspace destroys positivity: increase the fixed-point
+        precision;
+  \item the rational lower bound for \(\pi\) consumes too much margin: add Machin-series
+        terms;
+  \item the exact geometry checker rejects the mesh: reject the certificate rather
+        than repairing it implicitly;
+  \item after three successive mesh or quantization refinements, the smallest exactly
+        checked trial-space upper bound remains at or above the P\'olya threshold:
+        label the record \Gap.
+\end{itemize}
+
+\section{Artifacts, resources, and completion conditions}
+\label{sec:artifacts}
+
+\subsection{Immutable records}
+
+Every run has an immutable \texttt{run\_id} and \texttt{shape\_id}.  Its manifest
+records:
+\begin{itemize}
+  \item code and container revisions, random seed, host, arithmetic precision, and
+        parent runs;
+  \item raw shape parameters and canonical area-one geometry, topology, area,
+        perimeter, minimum feature size, minimum angle, and mesh hash;
+  \item target band, guarded spectrum, residuals, cluster and index flags, finite
+        element order, quadrature, degrees of freedom, and tolerances;
+  \item every \(r_k,X_k,S_k\), optimizer history, independent-solver result, and
+        epistemic status;
+  \item exact-versus-floating geometry status and the first unresolved issue.
+\end{itemize}
+Archive canonical geometry, nested meshes, spectrum tables, eigenspace projectors,
+logs, checkpoints, convergence plots, and a checksummed manifest.  Failed and null
+runs remain in the archive.
+
+The final atlas reports, for every \(3\leq k\leq200\), the best record in each
+completed family, its convergence evidence, and every registered cell omitted because
+of resource limits.  It must distinguish an empty cell from a completed null result.
+
+\subsection{Resource boundary}
+
+The following is a proposed external resource plan, not completed work.  Its execution
+would require separate compute access and authorization.
+\begin{enumerate}
+  \item Complete local toolchain validation, exact controls, reproduction through
+        \(k=50\), and a \(20\)-domain performance benchmark.
+  \item Run portable HPC job arrays covering the registered families and every rank
+        through \(k=200\), subject to a default cap of \(50{,}000\) core-hours.
+  \item Do not extend this campaign above \(k=200\).  A possible higher-rank program
+        requires a new decision after reviewing the atlas.
+  \item If a heuristic violation appears, pause broad computation and concentrate on
+        independent reproduction and exact certification.
+\end{enumerate}
+
+\subsection{Terminal deliverables}
+
+The campaign terminates in one of two ways.
+\begin{enumerate}
+  \item \textbf{Certified success.}  Publish the exact polygon, certificate bundle,
+        two checker outputs, hashes, and the short min--max proof.
+  \item \textbf{Registered null outcome.}  Publish the reproducible atlas, the exact
+        coverage matrix, solver validation, all promoted-but-rejected candidates, and
+        an explicit statement that no universal or family-wide theorem follows.
+\end{enumerate}
+
+\section{Immediate literature sequence}
+
+The implementation should begin with the current numerical benchmark and its public
+code \cite{Thakur}, then the foundational topology-changing and Fourier/MFS searches
+\cite{Oudet,AntunesFreitas}.  Support-function parameterization is supplied by
+Antunes--Bogosel \cite{AntunesBogosel}.  The independent MPS check should follow
+Betcke--Trefethen \cite{BetckeTrefethen}.
+
+For the proposed nodal-hole mechanism, use the simple-eigenvalue asymptotics of
+Abatangelo--Felli--Hillairet--L\'ena \cite{AFHL} and retain the 2026 correction for
+multiple branches \cite{ALMCorrigendum}.  For rigorous certification, the essential
+sequence is conforming min--max \cite{Boffi}, the polygonal verified-computation
+benchmark \cite{LiuOishi}, and verified positive definiteness \cite{Rump}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G. P\'olya,
+On the eigenvalues of vibrating membranes,
+\emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+\href{https://doi.org/10.1112/plms/s3-11.1.419}{doi:10.1112/plms/s3-11.1.419}.
+
+\bibitem{Ivrii}
+V. Ya. Ivrii,
+Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator
+on manifolds with boundary,
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), 98--106.
+\href{https://doi.org/10.1007/BF01086550}{doi:10.1007/BF01086550}.
+
+\bibitem{Oudet}
+\'E. Oudet,
+Numerical minimization of eigenmodes of a membrane with respect to the domain,
+\emph{ESAIM Control Optim. Calc. Var.} \textbf{10} (2004), 315--330.
+\href{https://doi.org/10.1051/cocv:2004011}{doi:10.1051/cocv:2004011}.
+
+\bibitem{BetckeTrefethen}
+T. Betcke and L. N. Trefethen,
+Reviving the method of particular solutions,
+\emph{SIAM Rev.} \textbf{47} (2005), 469--491.
+\href{https://doi.org/10.1137/S0036144503437336}{doi:10.1137/S0036144503437336}.
+
+\bibitem{Rump}
+S. M. Rump,
+Verification of positive definiteness,
+\emph{BIT Numer. Math.} \textbf{46} (2006), 433--452.
+\href{https://doi.org/10.1007/s10543-006-0056-1}{doi:10.1007/s10543-006-0056-1}.
+
+\bibitem{Boffi}
+D. Boffi,
+Finite element approximation of eigenvalue problems,
+\emph{Acta Numer.} \textbf{19} (2010), 1--120.
+\href{https://doi.org/10.1017/S0962492910000012}{doi:10.1017/S0962492910000012}.
+
+\bibitem{AntunesFreitas}
+P. R. S. Antunes and P. Freitas,
+Numerical optimization of low eigenvalues of the Dirichlet and Neumann Laplacians,
+\emph{J. Optim. Theory Appl.} \textbf{154} (2012), 235--257.
+\href{https://doi.org/10.1007/s10957-011-9983-3}{doi:10.1007/s10957-011-9983-3}.
+
+\bibitem{LiuOishi}
+X. Liu and S. Oishi,
+Verified eigenvalue evaluation for the Laplacian over polygonal domains of arbitrary
+shape,
+\emph{SIAM J. Numer. Anal.} \textbf{51} (2013), 1634--1654.
+\href{https://doi.org/10.1137/120878446}{doi:10.1137/120878446}.
+
+\bibitem{AFHL}
+L. Abatangelo, V. Felli, L. Hillairet, and C. L\'ena,
+Spectral stability under removal of small capacity sets and applications to
+Aharonov--Bohm operators,
+\emph{J. Spectr. Theory} \textbf{9} (2019), 379--427.
+\href{https://doi.org/10.4171/JST/251}{doi:10.4171/JST/251}.
+
+\bibitem{AntunesBogosel}
+P. R. S. Antunes and B. Bogosel,
+Parametric shape optimization using the support function,
+\emph{Comput. Optim. Appl.} \textbf{82} (2022), 107--138.
+\href{https://doi.org/10.1007/s10589-022-00360-4}{doi:10.1007/s10589-022-00360-4}.
+
+\bibitem{FLPSballs}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Euclidean balls,
+\emph{Invent. Math.} \textbf{234} (2023), 129--169.
+\href{https://doi.org/10.1007/s00222-023-01198-1}{doi:10.1007/s00222-023-01198-1}.
+
+\bibitem{FLPSannuli}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+
+\bibitem{ALMCorrigendum}
+L. Abatangelo, C. L\'ena, and P. Musolino,
+Corrigendum to ``Ramification of multiple eigenvalues for the Dirichlet--Laplacian in
+perforated domains,''
+\href{https://arxiv.org/abs/2606.03996}{arXiv:2606.03996}, 2026.
+\emph{Preprint corrigendum.}
+
+\bibitem{Thakur}
+A. Thakur,
+A new level set formulation for improved Dirichlet eigenvalue minimizers,
+\href{https://arxiv.org/abs/2606.07979}{arXiv:2606.07979}, 2026.
+\emph{Preprint; public code at
+\href{https://github.com/AtharvThakur0/Laplace-LSF-Dirichlet-Eigenvalue-Numerics}{GitHub}.}
+
+\end{thebibliography}
+
+\end{document}

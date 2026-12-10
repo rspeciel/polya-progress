@@ -1,0 +1,501 @@
+% Created: 2026-11-19
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A computable drum and the two one-sided moduli of Weyl's law}
+\author{}\date{19 November 2026}
+\begin{document}\maketitle
+
+For a bounded open $U\subset\mathbb R^2$ put
+$S_U(E)=N_U^{\le}(E)-|U|E/(4\pi)$ for the ordinary Friedrichs
+Dirichlet count. A modulus from above is a function $T$ on the
+positive integers with
+\[
+           E\ge T(n)\quad\Longrightarrow\quad S_U(E)/E\le 1/n
+           \qquad(E>0).
+\]
+For a modulus from below replace $S_U$ by $-S_U$.
+Primitive recursive functions include all fixed finite towers of
+exponentials, functions defined by bounded loops using those
+functions, and much faster functions. Their finite expressions,
+formed by composition and primitive recursion from the initial
+functions, can be enumerated, and evaluation of an expression on
+an integer terminates. The uniform evaluation algorithm need only be
+computable.
+
+\begin{theorem}
+There is a single prescribed, computably presented connected bounded
+planar drum $U$ for which the following statements are equivalent.
+\begin{enumerate}
+\item Dirichlet P\'olya holds on every bounded open planar set at
+every rank.
+\item The Weyl law on $U$ has a primitive recursive modulus from above.
+\item There are constants $C,E_0$ with $S_U(E)\le CE/\log\log E$
+for $E\ge E_0>e$.
+\item The weighted integral
+$\int_2^\infty (S_U(E))_+\log^* E\,dE/E^2$ is finite.
+\end{enumerate}
+Unconditionally, $\int_1^\infty(S_U(E))_+\,dE/E^2<\infty$.
+Here $\log^*$ counts base-two logarithms until the result is at most
+one. This same drum always has a computable two-sided modulus, and it
+never has a primitive recursive modulus from below. Under failure
+of the conjecture, the violations of each proposed primitive
+recursive upper modulus occur on whole intervals $[E_j,\tau E_j]$
+with a fixed $\tau>1$. The lower-modulus failures also occur on such
+intervals, unconditionally.
+\end{theorem}
+
+The drum is a square with disjoint closed circular holes of dyadic
+centers and dyadic-power radii, accumulating at a single interior
+point. Its area and boundary admit primitive recursive forward
+approximations in absolute error and Hausdorff distance, respectively.
+The theorem singles out a one-sided remainder much weaker than a
+perimeter-scale remainder. Nothing here proves that upper remainder.
+
+\section{Programming the scales}
+We use the finite-mask density lemma of the adjacent
+\href{2026-11-19-universal-periodic-masks.tex}{universal array
+construction}. Specifically, in $Q=(0,1)^2$ enumerate all finite masks
+$M$ of nonempty, disjoint closed disks compactly contained in $Q$,
+with dyadic centers and dyadic-power radii. Set $a_M=|Q\setminus M|$.
+If P\'olya fails, some such $M$, rational $e>0$, rational $\tau>1$,
+and integer $k>0$ satisfy
+\begin{equation}
+         N^D_M(e)-a_M\tau e/(4\pi)>1/k .                    \tag{1}
+\end{equation}
+Here $D$ imposes Dirichlet boundary on the square as well as the
+holes. To recall the reason, smooth compactly supported trial
+functions preserve a strict violation. Enclose their supports in
+a smooth inner witness, rescale it into $Q$ and fill its open
+exterior to arbitrarily small area error by
+disjoint dyadic disks, using successive packings inside the open
+remainder. Choose the energy interval within the strict margin.
+
+List all proposed tuples repeatedly, with no spectral test. For a
+primitive recursive presentation, number the positive stages by
+$s=0,1,\ldots$, unpair $s$ by the ordinary Cantor pairing,
+and decode the first entry as a proposed finite rational
+tuple, substituting a fixed valid tuple for every invalid code.
+Encode a mask as an explicit list of disks.
+Use ordinary binary finite-string coding and check disk separation
+and containment by rational squared distances. They
+occupy alternate stages of the construction, called positive stages.
+At a positive stage use $\beta=1/k$. Every other stage uses the same
+negative test: one central disk of radius $1/4$, $e=1,\tau=3/2$,
+and $\beta=1/20$. With Neumann boundary on the outer square and
+Dirichlet boundary on this disk, the lowest eigenvalue exceeds $3/2$.
+Indeed extend a form function by zero across the disk. Its variance
+on the square is at least $(\pi/16)\|u\|^2$, by Cauchy--Schwarz
+on the material. Neumann Poincar\'e gives the bound
+$\pi^3/16>3/2$. Also $a_Me/(4\pi)>1/20$ in this test.
+
+Let $T_1,T_2,\ldots$ be a computably evaluable enumeration of all
+unary primitive recursive functions. Fix $p=(1/4,1/4)$ and start
+with the closed reserve $p+[0,1/2]^2$. At stage $j$ write $A$ for
+the current reserve side. All previous holes are outside it. Inside
+it, use the square $B=p+(A/2,A)\times(0,A/2)$ of side $d=A/2$.
+At this stage all later holes will be confined to $C=p+[0,b]^2$.
+Choose a positive rational $\eta$ with
+\[
+             2\eta < \pi\beta d^2/(\tau e)
+\]
+and a dyadic-power $b\le A/4$ with $b^2<\eta$. For definiteness
+take $\eta=\min(1,\beta d^2/(2\tau e))$ and the largest admissible $b$.
+These quantities and the successive reserves are primitive recursive
+in the stage number. For example the binary length of the denominator
+of $\eta$ plus the exponent of $A$ plus three bounds the dyadic search.
+In $B$ put an $m$ by $m$ array of copies of the chosen mask with
+scaling factor $\ell=d/m$; only the disks are removed, leaving the
+cell seams open. The integer $m$ will be a power of two.
+
+Here are estimates uniform in $m$ and all future decisions. Outside
+$B$ and $C$, cut by a finite dyadic square mesh aligned with their
+sides. For the lower estimate use tile interiors with closures
+strictly inside the material outside $B,C$, with Dirichlet edges.
+For the upper estimate use full Neumann squares, omitting tiles
+contained in previous holes. A form function extends by zero across
+the old holes and then restricts to these squares. This is an
+isometry in mass and energy before relaxing the edge conditions.
+Since there are only finitely many previous circles and straight
+edges, one can choose the mesh so that the area errors in both
+comparisons are below $\eta$. This choice is effective, for example
+by enlarging all the finitely many boundaries by twice the mesh
+diagonal and bounding their total collar area. For $C$ impose no
+lower count and use its full Neumann square for the upper count.
+Its material-area uncertainty is at most $b^2$. Positive quadrant
+lattice counting on each square of side $h$ gives its Dirichlet
+and Neumann counts at $t^2$ within $O(ht+1)$ of $h^2t^2/(4\pi)$:
+unit lattice squares inscribe and circumscribe quarter disks within
+a $\sqrt2$ radial error, including the axes. Thus the total
+non-area error off $B$ is bounded by an effectively specified
+$C_j(t+1)$, independent of $m$.
+
+In $B$ use the Dirichlet cell counts from below and the cell counts
+$N^{ND}_M$ with outer Neumann edges from above, still Dirichlet on
+the disks. For $e/\ell^2\le t^2\le\tau e/\ell^2$ we obtain
+\begin{align*}
+ S_U(t^2)&\ge m^2\big(N^D_M(e)-a_M\tau e/(4\pi)\big)
+          -(\eta+b^2)t^2/(4\pi)-C_j(t+1),\\
+ S_U(t^2)&\le m^2\big(N^{ND}_M(\tau e)-a_Me/(4\pi)\big)
+          +(\eta+b^2)t^2/(4\pi)+C_j(t+1).
+\end{align*}
+These are ordinary bracketing inequalities on the complete drum, valid
+irrespective of what is built at later stages. In particular there
+is no interchange of a count limit with a geometric limit.
+
+Before choosing $m$, choose the least increasing integer $n_j$ with
+$j/n_j<\beta d^2/(2\tau e)$. Compute
+$H_j=\max_{i\le j}T_i(n_j)$, a terminating calculation that can
+be very large. Choose a preliminary dyadic $m_0$ so large that the window begins
+beyond $H_j$, $j$, and the preceding window, and that
+$C_j(m_0\sqrt{\tau e}/d+1)<\beta m_0^2/4$. Fix the first scale
+passing strict rational sufficient tests (round upper error constants
+up). Use $m=2^{s_j}m_0$, where $s_j$ is an increasing computation
+clock as specified below. Increasing $m$ preserves every comparison.
+The area error is already
+less than $\beta m^2/4$. Consequently, on the entire window,
+\[
+ \frac{S_U(E)}{E}>\frac{j}{n_j}\quad\hbox{if (1) holds},\qquad
+ \frac{-S_U(E)}{E}>\frac{j}{n_j}\quad\hbox{at every negative stage}.
+\]
+Continue in $C$ and remove the limit point $p$. Off $p$ the disks
+are locally finite. The material outside the successive closed
+reserves is an increasing union of connected open sets obtained
+by detouring around finitely many interior disks and the reserve.
+It exhausts $U$. For any required spatial accuracy, a sufficiently
+late reserve has smaller diameter; the boundary outside it consists
+of explicitly given circles and the square boundary. The uncertainty
+in area is at most the reserve area.
+
+\section{Reading the one-sided moduli}
+If the conjecture holds, $S_U(E)\le0$ identically. Under failure
+a single positive tuple satisfying (1) occurs infinitely often.
+For every fixed $i$, all its occurrences with $j\ge i$ violate the
+putative modulus $T_i$ at tolerance $1/n_j$ past its declared
+threshold. The corresponding $\tau$ is the same at every occurrence.
+The negative stages prove the unconditional assertion from below
+in exactly the same way, using $\tau=3/2$. An upper bound
+$S_U(E)\le C E/\log\log E$ would supply a primitive recursive upper
+threshold, for example a sufficiently large integer double
+exponential in $n$ with constants enlarged to include the beginning
+of the asymptotic range. Conversely, full P\'olya gives zero for
+both positive-part integrals. If it fails, the function taking $n$
+to a tower of $n+1$ twos occurs in the primitive recursive list.
+At every sufficiently late occurrence of the witnessing tuple one
+has $\log^*E\ge n_j$ throughout its window. The weighted integral
+on that window alone exceeds $j\log\tau$. This proves all the
+equivalences. The same argument works for any nondecreasing weight
+$w$ for which $w(E)\ge n$ past a primitive recursive threshold.
+
+There is nonetheless a terminating procedure for a \emph{two-sided}
+threshold at each $n$. Compute stages until the remaining reserve
+area is less than $1/n$ times a sufficiently small fixed constant.
+Use the same finite inner Dirichlet and outer Neumann mesh argument
+outside the reserve with area error below this tolerance, omitting
+or filling the reserve. This gives
+$|S_U(t^2)|\le t^2/(2n)+C_n(t+1)$ with computable $C_n$. Solving
+the elementary inequality $C_n(t+1)\le t^2/(2n)$ gives the
+threshold. There is no primitive recursive upper bound on \emph{this
+two-sided rate}, even if P\'olya holds, by the negative stages.
+Thus an effective two-sided bracketing algorithm, by itself, cannot
+settle the one-sided question.
+
+More generally the construction works for any given uniformly
+computable list of total candidate moduli in place of the primitive
+recursive list. It does not diagonalize against every total computable
+function. Such a list cannot be both uniformly computable and
+exhaustive, and the two-sided algorithm above applies to the constructed
+drum whenever the list is uniformly total.
+
+\section{An unconditional integral bound from above}
+Write $h=|M|$ for the hole fraction of a mask with $v$ disks.
+In its block $B$ put Neumann conditions on the outside and keep
+all the holes Dirichlet. Denote its count by $N_B^{ND}$ and its
+excess above $(1-h)d^2E/(4\pi)$ by $S_B^{ND}$. Set $z=\ell^2E$.
+Cutting all cell boundaries gives the gap $N_B^{ND}=0$ if
+$z<\pi^2h$: zero extension across $M$ gives variance at least
+$h$ times the squared norm, as for the central disk. At any
+energy, filling every hole in the whole block gives
+\[
+ S_B^{ND}(E)\le h d^2 E/(4\pi)+C(d\sqrt E+1).                 \tag{2}
+\]
+At $z\ge1$ there is also a uniform one-cell estimate
+\[
+ N^{ND}_M(z)\le (1-h)z/(4\pi)+C(1+v)z^{3/4}.                \tag{3}
+\]
+Partition the unit cell into squares of side comparable to
+$z^{-1/4}$; for instance use a dyadic mesh immediately below that
+value. Omit the tiles wholly inside holes and use Neumann counts
+on the others by zero extension. The excess area lies within twice
+the mesh diagonal of a circle and is at most $C v z^{-1/4}$ by
+the elementary annular area bound (all radii are at most one).
+Summed square lattice errors are at most
+$C(z^{1/2}z^{1/4}+z^{1/2})$. This proves (3). Impose Neumann
+seams in $B$ and multiply (3) by $m^2$.
+
+Combining the gap, (2) and (3) gives
+\[
+ S_B^{ND}(E)\le C(d\sqrt E+1)+C d^2 E\,F_{h,v}(z),\qquad
+ F_{h,v}(z)={\bf1}_{z\ge\pi^2h}
+ \begin{cases}
+ h,&z<1,\\
+ \min\{h,(1+v)z^{-1/4}\},&z\ge1.
+ \end{cases}
+\]
+The integral of $F_{h,v}(z)\,dz/z$ over the whole positive axis
+is at most $C(1+\log(1+v))$. Below one, use
+$h\log_+(1/(\pi^2h))\le 1$. Above one split at $(1+v)^4$.
+This estimate is independent of the microscopic scale $\ell$.
+
+At energy $E\ge1$ stop at the first reserve of side at most
+$E^{-1/2}$. There are $O(1+\log E)$ earlier stages. Outside the
+first reserve there are four rectangles. At each stage the part
+of the old reserve outside $B$ and $C$ consists, up to seams, of
+three rectangles with total perimeter $O(A)$. Their summed
+perimeters and the sum of block sides are bounded independently
+of the stopping time. Cut these rectangles with Neumann edges.
+The last reserve, filled and given Neumann edges, contributes
+$O(1)$ states. For rectangles, lattice summation gives an upper
+count of area times $E/(4\pi)$ plus $C((a+b)\sqrt E+1)$ for
+sides $a,b$: estimate the positive lattice quadrant by its area
+and add both axes. We obtain the pointwise, upper-only bound
+\[
+  (S_U(E))_+\le C(\sqrt E+1+\log E)
+       +CE\sum_j d_j^2 F_{h_j,v_j}(\ell_j^2E).
+\]
+All terms on the right are nonnegative, permitting extension to
+the whole list and termwise integration. The Cantor code and explicit
+disk list give $v_j\le j+C$, and the reserves shrink at least
+geometrically. Thus $\sum_jd_j^2(1+\log(1+v_j))<\infty$.
+Integration against $dE/E^2$ proves the unweighted assertion.
+The proof also applies to arbitrary choices of the microcell sizes
+with the same reserve geometry and this summability condition.
+
+This finite integral also distinguishes the actual spectrum from
+exact stationary Fourier samples \emph{on this same drum}.
+The compact obstacle lies strictly inside $Q$.
+Thus $U-U=Q-Q$: for $x\in Q-Q$, choose an inside concentric
+square sufficiently close to $Q$ that its boundary is in $U$
+and the square and its translate by $x$ have overlapping interiors.
+Two distinct translates with overlapping interiors have intersecting
+boundaries, and $x=0$ is immediate. By the
+\href{../general-routes/2026-11-19-fourier-sampling-density.tex}
+{Fourier sampling theorem}, the optimal number of exact nodes in
+a translated frequency disk of radius $\sqrt E$ is identical on
+$U$ and $Q$. It is at least $N_Q^<(E)$, and its excess above
+$|U|E/(4\pi)$ is consequently at least
+$(1-|U|)E/(4\pi)+o(E)$. Even the unweighted positive-part
+integral computed with this upper estimate diverges.
+
+There is a sharp asymmetry even without the weight. Write $G$ for
+the right side of the preceding upper bound, so that
+$\int_1^\infty G(E)\,dE/E^2<\infty$. At a negative stage $j$,
+its block is included before the stopping reserve as soon as
+$E\ge4/d_j^2$. Until $E<\pi^3/(16\ell_j^2)$ the block has zero
+states. In the preceding bracketing we may retain its actual
+negative contribution, obtaining
+$S_U(E)\le G(E)-(1-\pi/16)d_j^2E/(4\pi)$ throughout this interval.
+Consequently
+\[
+ \int_1^\infty (S_U(E))_-\,\frac{dE}{E^2}
+ \ \ge\ \frac{1-\pi/16}{4\pi}d_j^2
+       \log\!\left(\frac{\pi^3m_j^2}{64}\right)
+       -\int_1^\infty G(E)\,\frac{dE}{E^2}.
+\]
+At every sufficiently late negative stage the clock tests $2^{n_j}$,
+so $m_j^2>d_j^2 2^{n_j}$ while $d_j^2n_j\ge c j$ by the tolerance
+choice. The right side tends to infinity. Partial summation, using
+$N_U(T)/T\le N_Q(T)/T\le1/(4\pi)$, yields
+\[
+ \sum_{\lambda_k(U)\le T}\lambda_k(U)^{-1}
+             -\frac{|U|}{4\pi}\log T\longrightarrow-\infty .
+\]
+
+\section{A cell estimate that fails at the weighted endpoint}
+Let one unit cell contain a central disk of radius $2^{-16}$.
+Its outer-Neumann ground energy is below one. Indeed use a function
+equal to zero on the disk and one outside radius $1/4$, interpolated
+linearly in $\log r$. Its mass is at least $1-\pi/16$ and its energy
+is $2\pi/(14\log 2)<1-\pi/16$. For scaled energies $1\le z\le3/2$,
+cutting every cell with Neumann seams therefore gives a block count
+of at least $m_j^2$. Its positive excess over the block area term
+divided by $E$ is at least $c d_j^2$ for an absolute $c>0$.
+The tuple with this mask, $e=1$, $\tau=3/2$, $k=2$ repeats.
+On those windows $\log^*E\ge n_j$ eventually, and $d_j^2 n_j\ge c'j$.
+Thus a weighted estimate obtained by charging the positive excess
+of each independently cut block fails even on this single family of
+windows. It fails at the level of the actual cut counts.
+
+Keeping the periodic transmissions fixes this particular error for
+\emph{every} mask. In a unit square fiber with twist
+$\theta\in[-\pi,\pi]^2$ let $\mu=|\theta|^2$. The other free
+modes have energy at least $\pi^2$. For any unit vector supported
+on the material its squared projection on the lowest plane wave
+is at most $a=1-h$, by Cauchy--Schwarz. For $\mu<\pi^2$ the energy
+is therefore at least $a\mu+(1-a)\pi^2$. If $\mu\ge\pi^2$ the
+free ground energy already bounds all states. For
+$0<z<\pi^2/(1+a)$ at most one band can contribute, and
+$\mu>a z$ excludes that band since
+$a^2 z+(1-a)\pi^2>z$. Averaging the remaining disk
+$|\theta|^2\le az$ gives the sharp material-area upper count
+$az/(4\pi)$. The endpoint follows by the same argument with weak
+inequality and the null circle of twists; $a<1$ for these masks.
+This calculation covers the problematic cut window above. The
+\href{2026-11-19-capacitary-jacobian-transport.tex}{low-frequency
+compression criterion} gives a multiband extension under an
+additional matrix inequality. The general multiband comparison
+is open.
+
+\paragraph{Replacing the outer Neumann boundary of a whole block.}
+Let $\mathcal N_M$ be the unit-cell count with the holes Dirichlet,
+averaged over normalized Bloch twists. For $G=d\sqrt E\ge16$,
+uniformly in the mask and number of cells,
+\[
+ N_B^{ND}(E)\le m^2\mathcal N_M\big((1+C G^{-1/2})\ell^2E\big)
+                  +C G^{3/2}.                                  \tag{4}
+\]
+Indeed the diagonal of the spectral projector through $E$ is at
+most $C E$ almost everywhere. Bound the projector by
+$\exp(1)\exp(-H/E)$, dominate the killed heat kernel by that of the
+full Neumann square, and sum its cosine series at time $1/E$.
+The latter is bounded by $C(d^{-1}+\sqrt E)^2$.
+The trace of the projector localized to the outer strip of width
+$E^{-1/2}$ is consequently at most $CG$. Compress multiplication
+by the strip indicator to the low spectral subspace and discard
+its eigenvectors with eigenvalue above $\delta=G^{-1/2}$. At most
+$CG^{3/2}$ dimensions are lost.
+
+On the remaining subspace multiply by a Lipschitz cutoff $\chi$
+that vanishes near the outside, is one off this strip, and has
+$|\nabla\chi|\le C\sqrt E$. For a unit vector $u$ in it,
+$\|\chi u\|^2\ge1-\delta$. The exact form identity gives
+\[
+ q(\chi u)=\operatorname{Re}\langle Hu,\chi^2u\rangle+
+            \int |\nabla\chi|^2|u|^2\le E+CE\delta .
+\]
+Here $u$ is a linear combination of actual eigenvectors through
+$E$, so $\|Hu\|\le E$. The cutoff trials embed in every outer twist
+on the $m$ by $m$ supercell. Finite Fourier decomposition of the
+cell translations and averaging that twist gives (4).
+
+Consequently the only contributions requiring a weighted estimate
+are actual periodic excesses. Put $G_j=d_j\sqrt E$,
+$z'_j=(1+C G_j^{-1/2})\ell_j^2E$, and $a_j=1-h_j$. The same
+rectangle decomposition as above gives, for $E\ge1$,
+\[
+ (S_U(E))_+\le C E^{3/4}+C\log(2+E)+
+ \sum_{j:G_j\ge16}m_j^2
+       \left(\mathcal N_{M_j}(z'_j)-\frac{a_jz'_j}{4\pi}\right)_+ .
+                                                                    \tag{5}
+\]
+Indeed the inflated area term and the discarded dimensions each
+cost at most $C G_j^{3/2}$, and $\sum_jd_j^{3/2}<\infty$.
+Among the stages preceding the stopping reserve, those with
+$G_j<16$ have uniformly bounded whole-square Neumann counts.
+Both errors in (5) are integrable against $\log^*E\,dE/E^2$.
+In the repeated small-hole window $1\le\ell_j^2E\le3/2$,
+$G_j\ge m_j\to\infty$; hence $z'_j$ remains below
+$\pi^2/(1+a_j)$ at every sufficiently late occurrence. The
+one-band estimate makes its summand in (5) exactly zero.
+
+\section{Forward geometry and the inverse collar rate}
+Here are details of the clock, to distinguish the complexity of the
+spectral limit from that of presenting the drum. Use a fixed binary
+machine to carry out the stage computations, counting elapsed steps
+cumulatively. At the instruction that declares a preliminary scale,
+read the current step counter $s_j$ and use the padded scale specified
+above. The counter can equivalently be kept by an interpreter which
+increments it at each simulated instruction and implements a
+clock-read instruction by copying its value. Bounded simulation of
+this fixed machine for $L+3$ steps is primitive recursive, including
+the clock; elementary integer and tape operations suffice.
+
+To approximate the boundary at precision $2^{-L}$, simulate these
+$L+3$ steps. Compute the reserve geometry for the first $L+3$ stages
+from the primitive recursive tuple list alone. At each stage whose
+preliminary scale has been declared, both $m_0$ and the clock are
+available from the simulation. Approximate its finite explicit
+circles by rational point nets to accuracy $2^{-L-2}$, for example
+from a dyadic pixel grid using squared distances to the circle.
+At each remaining stage in this finite prefix, use its entire closed
+square $B$ as a proxy for the circles of that stage. Every microcell
+contains a circle, and its diameter is at most
+$\sqrt2 d\,2^{-(L+3)}$, since its future clock exceeds $L+3$.
+The rest is contained in the last reserve of diameter less than
+$2^{-L-2}$ and can be represented by $p$. Include the outside
+square boundary. Approximating the proxy squares by finite
+rational nets at the same accuracy gives Hausdorff error below
+$2^{-L}$. All loops here have primitive recursive bounds in $L$.
+At the same spatial accuracy the area is even simpler: stage $j$
+removes exactly $d_j^2|M_j|$, independent of $m_j$, and the tail
+area is bounded by the last reserve area. Rational approximations
+of $\pi$ in these finite sums suffice.
+
+In contrast, there is no primitive recursive $b(n)$ for which the
+area of the $2^{-b(n)}$ neighborhood of $\partial U$ is at most
+$1/n$ for every $n$. Otherwise use a dyadic mesh of side
+$h=2^{-b(16n)-2}$ on the unit square. Only tiles within the
+specified collar can be uncertain. Their area contributes at most
+$E/(64\pi n)$ to either bracketing error, and summing the elementary
+square estimates over at most $h^{-2}$ tiles contributes
+$C(\sqrt E/h+h^{-2})$. This supplies a primitive recursive
+two-sided Weyl modulus, contrary to the negative stages. In
+particular $\partial U$ has upper Minkowski dimension two: an
+upper Minkowski dimension less than two would bound its collar
+area by a positive power of the width. Its Hausdorff dimension is
+one, since it is the countable union of circles, four edges and
+one point.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Test the full planar conjecture
+through one high-energy remainder on a fixed, computably specified
+perforated square. Compare the two sides of Weyl convergence.
+\item[Status.] The equivalences and the failure of every primitive
+recursive lower modulus on this drum are proved. Its upper modulus
+in that class remains open.
+\item[Hypotheses, conventions, and domain or data regime.]
+Inclusive ordinary Dirichlet eigenvalue counts. The reference square
+has area one before removing the holes. All spectral choices are
+avoided in the geometric construction.
+\item[Inputs read and canonical dependencies.] Project strategy,
+failure register, the finite-mask lemma and reserve construction in
+\href{2026-11-19-universal-periodic-masks.tex}{the universal periodic
+array}, the previous critical concentration reduction, and the
+separate finite sharp-constant computation. Only the finite-mask
+lemma is imported in the proof.
+\item[Established result or first unresolved implication.]
+A primitive recursive one-sided Weyl modulus on this $U$ would imply
+P\'olya at every rank on every bounded open planar set. An upper bound
+as weak as $O(E/\log\log E)$ would suffice. The normalized positive
+excess is integrable in $dE/E$. Integrability after inserting the
+weight $\log^* E$ is equivalent to the conjecture.
+\item[Attempts ruled out, with the precise obstruction.]
+A computable two-sided convergence rate exists but cannot be
+primitive recursive, due to the explicit Neumann-gapped patches.
+The weaker existence of an arbitrary computable modulus from above
+is therefore automatic and does not give the implication.
+There is also a
+\href{../general-routes/2026-11-19-slow-weyl-tile.tex}{Jordan
+translation tile} with the same unconditional lower-rate failure
+and a sharp all-energy upper count by lattice packing.
+\item[Files created or changed.] This note and project indices.
+\item[Numerical evidence and unavailable material.] No numerical
+spectrum or software execution is an input. The recursively
+specified array is not enumerated in practice.
+\item[Checks actually completed and their limits.] Dirichlet lower
+and Neumann upper seams, uniform errors from unfinished stages,
+the order of choosing tolerances and frequencies, the quantifiers
+on total functions, computability of the geometry, and the signed
+upper block estimates through both integration endpoints were checked.
+\item[Next decisive calculation or lemma.] Obtain an upper-only
+spectral estimate that pays $\log^*E$ at the cell energies where
+neither the gap nor the high-energy mesh estimate prevents a
+positive excess. At such energies Neumann cell cutting discards
+propagation between neighboring cells.
+\end{description}
+\end{document}

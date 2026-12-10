@@ -1,0 +1,211 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+}\makeatother
+\begin{document}
+\hypertarget{independent-checks-of-the-eccentric-annulus-search}{%
+\section{Independent checks of the eccentric-annulus search}\label{independent-checks-of-the-eccentric-annulus-search}}
+
+Date: 14 October 2026. This is the independently structured numerical check of the accompanying eccentric-annulus search. Eccentric spectra use ordinary floating-point arithmetic and have no certified eigenvalue enclosures. The separate disk-count replay uses Arb and exact rational arithmetic; an elementary uniform thin-annulus estimate is checked analytically below.
+
+\hypertarget{exact-question-and-normalization}{%
+\subsection{Exact question and normalization}\label{exact-question-and-normalization}}
+
+For the unit outer disk with the closed disk of radius \texttt{r}, centered at \texttt{(d,0)}, removed, set \texttt{eta=d/(1-r)} and
+
+\[
+ R_k(r,d)=\frac{(1-r^2)\lambda_k(r,d)}{4k}.
+\]
+
+A counterexample needs \texttt{R\_k\textless{}1}. A conforming trial space gives upper eigenvalue bounds in exact arithmetic. A computed ratio above one therefore does \textbf{not} exclude a continuum counterexample. This report checks the implementation, selected spectral approximations, and containment of the physical finite-element meshes.
+
+The local roadmap's exact conformal formulas and warnings about spectral truncation were used as guidance. The two test cases are moderate and large relative eccentricity, both at \texttt{r=.2}; \texttt{eta=.95} particularly stresses the angular concentration of the conformal coordinate. No analytic exclusion theorem from the roadmap is independently audited or used as a new result here.
+
+\hypertarget{independent-physical-coordinate-finite-elements}{%
+\subsection{Independent physical-coordinate finite elements}\label{independent-physical-coordinate-finite-elements}}
+
+\href{2026-10-14-eccentric-annuli-validation/computations/validate.py}{validate.py} imports the existing conforming P2 implementation without changing it. The outer boundary is an inscribed polygon; the hole polygon circumscribes its disk. The normalized area is always the exact circular area, not the smaller polygonal area. Independent containment checks calculate the minimum distance from every triangle to the hole center, including possible center-in-triangle cases, and check every vertex lies in the outer disk.
+
+The initial level uses maximum triangle area \texttt{.0007*(1-r*r)}, boundary level 1, and 320 requested modes. The fine level uses \texttt{.00025*(1-r*r)}, boundary level 2, and 384 requested modes. Only the first 256 are compared here; the extra returned modes are a guard band, not a proof that no lower mode was missed.
+
+\begin{longtable}{@{}rrrrr@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedleft
+Radius\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+Relative eccentricity\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+Initial minimum among first 256\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+Fine minimum among first 256\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+Fine rank\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+.2\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+.5\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1.0742864527\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1.0728936665\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+243\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+.2\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+.95\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1.0705689642\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1.0691013715\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+256\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The fine ratios are respectively about 7.29\% and 6.91\% above the Pólya threshold. Both are unfavorable as counterexample witnesses. Mesh refinement decreased the selected ratios as expected, but different triangulations are not asserted to form nested spaces. Every retained mesh passed the floating all-triangle containment replay.
+
+Full eigenvalue lists, mesh vertices/triangles, residuals, dimensions, geometry, and library versions are retained in \href{2026-10-14-eccentric-annuli-validation/computations/data/}{computations/data}. The two input configurations are in \href{2026-10-14-eccentric-annuli-validation/computations/initial_cases.json}{initial\_cases.json}.
+
+The broad search later identified a same-radius improvement at \texttt{r=.175,\ eta=.05}, so this case was independently refined with maximum triangle area \texttt{.00012*(1-r*r)}, boundary level 2, and 384 requested modes. It gave \texttt{R\_249=1.056988142029936}, the minimum through rank 256, with 79,640 free degrees of freedom. The root solver's enlarged polynomial bases give \texttt{1.0569146521825} at the same rank; the physical FEM is higher by about \texttt{6.95e-5} relatively. This independent agreement supports the observed improvement over the concentric minimum \texttt{1.0611764} at the same radius and rank cutoff. It is a comparison of numerical spectra, not a counterexample: the normalized ratio remains about 5.69\% above one.
+
+A deeper physical FEM check at \texttt{r=.9,\ eta=.5} requested 640 modes with maximum triangle area \texttt{.0003*(1-r*r)} and boundary level 2. Its minimum through rank 512 is \texttt{R\_508=1.2155404347}, on 31,922 free degrees of freedom. The separated concentric benchmark at the same radius has minimum \texttt{1.1892840446} through rank 512, at rank 449. These two minima compare the same cutoff; the FEM is still an upper approximation and this single resolution is not a certified comparison of the domains.
+
+The corresponding \texttt{r=.99,\ eta=.5} run at the same settings completed in 101 seconds. Its first-512 minimum is \texttt{R\_512=1.9486316128}; the concentric first-512 minimum at that radius is \texttt{1.6003378480}, at rank 511. Thus these moderate-eccentricity thin cases did not improve the observed concentric minima at this cutoff. The complete approximate spectra and containment receipts are retained; no convergence or interval claim is added for these two single-resolution deeper checks.
+
+An intended 1280-mode solve at \texttt{r=.99,\ eta=.5}, on the finer relative area \texttt{.00012}, was interrupted during the sparse eigensolver after approximately 1120 seconds without returning eigenvalues. Its input and environment are retained, with an explicit \href{2026-10-14-eccentric-annuli-validation/computations/data/highrank_interrupted.json}{interruption receipt}. The other three entries of that original input were not run. No rank-1024 thin-annulus numerical conclusion is inferred from this attempt.
+
+\hypertarget{exact-map-spectral-implementation-audit}{%
+\subsection{Exact-map spectral implementation audit}\label{exact-map-spectral-implementation-audit}}
+
+The root solver is \href{2026-10-14-eccentric-annuli-search/computations/conformal_spectrum.py}{conformal\_spectrum.py}. Source review checked the stable Möbius parameters, pullback mass density, Fourier coefficients, radial sine normalization, cosine and sine parity blocks, the special constant angular-mode factors, the kinetic diagonal, and the reciprocal spectrum of the energy-normalized mass matrix. Each reflection sector is densely diagonalized and the two lists are merged; requesting \texttt{count} eigenvalues from each sector suffices to enumerate the first \texttt{count} values of the combined finite trial space.
+
+\href{2026-10-14-eccentric-annuli-validation/computations/audit_conformal.py}{audit\_conformal.py} then independently evaluates the physical complex derivative of the map on a tensor Gauss/trapezoid quadrature grid. It assembles small trigonometric trial matrices directly and solves the generalized stiffness/mass eigenproblem, instead of using analytic Fourier mass blocks or their reciprocal energy-normalized matrices.
+
+The six checked parameter pairs \texttt{(r,eta)} are \texttt{(.2,0)}, \texttt{(.2,.5)}, \texttt{(.2,.95)}, \texttt{(.6,.75)}, \texttt{(.95,.95)}, and \texttt{(.2,.999)}. With 4 radial modes and angular orders through 6:
+
+\begin{itemize}
+\tightlist
+\item
+  Boundary-circle identities agree to less than \texttt{9.3e-15}.
+\item
+  Analytic and direct-quadrature radial mass blocks agree absolutely to less than \texttt{5.0e-14}.
+\item
+  The physical Jacobian area agrees relatively to less than \texttt{9.4e-14}.
+\item
+  Full finite-matrix spectra agree relatively to less than \texttt{6.9e-13} in the first five cases. The most concentrated \texttt{eta=.999} case agrees to \texttt{1.6e-10}, reflecting greater conditioning sensitivity.
+\end{itemize}
+
+The exact source hash and full receipt are in \href{2026-10-14-eccentric-annuli-validation/computations/data/conformal_audit.json}{conformal\_audit.json}. These checks support the implementation formulas. They do not bound the omitted radial or angular modes, quadrature error, or roundoff.
+
+The later Legendre/Shen radial basis was checked separately. For \texttt{P\_n-P\_(n+2)}, its radial stiffness diagonal \texttt{4*(2*n+3)/ell}, radial mass diagonal \texttt{ell*(1/(2*n+1)+1/(2*n+5))}, off-diagonal entries at distance two \texttt{-ell/(2*n+5)}, and block Cholesky whitening are correct. Direct quadrature of the polynomial derivatives and physical mass gives complete small-matrix spectra agreeing to \texttt{4.8e-13} in the first five cases and \texttt{2.4e-10} in the concentrated \texttt{eta=.999} case. The separate receipt is \href{2026-10-14-eccentric-annuli-validation/computations/data/conformal_audit_legendre.json}{conformal\_audit\_legendre.json}.
+
+The initial \texttt{nr=32,\ ma=96} conformal calculation at \texttt{r=.2,\ eta=.5} agrees with the fine physical FEM through rank 64 to relative discrepancy at most \texttt{7.12e-5}. At higher ranks, however, this conformal truncation overestimates the fine FEM values by up to \texttt{0.006967} among the first 256; at rank 243 the discrepancy is \texttt{0.0031001}. This is a detected resolution limitation, not a favorable spectral lower bound or an implementation error. Enlarged bases are required before quoting high-rank closeness.
+
+Increasing the sine basis to \texttt{nr=40,\ ma=128} reduces the first-256 comparison discrepancies to the interval \texttt{{[}-0.0001710,\ 0.0003234{]}}. The first-384 maximum positive discrepancy remains \texttt{0.005259}, so the larger count still requires further refinement. The full comparisons, including artifact hashes and cutoff-specific discrepancies, are in \href{2026-10-14-eccentric-annuli-validation/computations/summary.json}{summary.json}, generated by \href{2026-10-14-eccentric-annuli-validation/computations/summarize.py}{summarize.py}.
+
+\hypertarget{independent-replay-of-the-certified-disk-screen}{%
+\subsection{Independent replay of the certified disk screen}\label{independent-replay-of-the-certified-disk-screen}}
+
+The baseline computation's \href{2026-10-14-eccentric-annuli-baseline/computations/certify_disk_screen.py}{certify\_disk\_screen.py} uses Arb enclosures of Bessel function signs and exact rational arithmetic. Its root-enumeration proof was independently checked here. For angular order \texttt{m}, \texttt{u(x)=sqrt(x)*J\_m(x)} satisfies
+
+\[
+ u''+\left(1-\frac{m^2-1/4}{x^2}\right)u=0.
+\]
+
+For \texttt{m\textgreater{}=1}, positivity and convexity before the turning point exclude initial zeros, and Sturm comparison gives zero separation at least π. For \texttt{m=0}, the alternating series gives positivity through 2; beyond 2 the coefficient is at most \texttt{17/16}, giving zero separation greater than 3. Thus a grid with steps at most 2 misses no paired zeros. The disk's angular Rayleigh quotient exceeds \texttt{m*m}, excluding all sufficiently large angular orders. Certified endpoint signs and narrow dyadic brackets therefore enumerate the entire disk spectrum up to the stated cutoff.
+
+\href{2026-10-14-eccentric-annuli-validation/computations/replay_disk_screen.py}{replay\_disk\_screen.py} does not import the baseline code. It reconstructed every such grid, checked \textbf{5,186} endpoint/bracket signs at 160-bit Arb precision, checked all \textbf{1,244} stored root brackets, and independently recomputed all \textbf{18,000} rational rank-threshold tests in the core receipt. All passed. The exact radii \texttt{0.05,\ 0.1,\ 0.145,\ 0.175,\ 0.2,\ 0.25,\ 0.3,\ 0.35,\ 0.4} are therefore excluded as counterexample radii at every rank through 2000, uniformly in admissible offset, subject to the standard trust in the Arb implementation and the stated analytic zero-count argument. The replay receipt is \href{2026-10-14-eccentric-annuli-validation/computations/data/disk_screen_replay_core.json}{disk\_screen\_replay\_core.json}.
+
+The later \href{2026-10-14-eccentric-annuli-baseline/computations/certified_radius_cover.json}{radius cover} strengthens this to every radius \texttt{0\textless{}=r\textless{}=2/5}, through rank 2000. Its source was also reviewed here: for a closed radius interval \texttt{{[}a,b{]}}, disk bracketing gives
+
+\[
+ N_{r,d}\!\left(\frac{4k}{1-r^2}\right)
+ \leq N_D\!\left(\frac{4k}{1-b^2}\right)
+       -N_D\!\left(\frac{4ka^2}{1-a^2}\right).
+\]
+
+The exact endpoint comparisons in 24 rational intervals bound this by \texttt{k-1} for every \texttt{1\textless{}=k\textless{}=2000}. Float arithmetic only proposes counts; exact comparisons correct the outer count upwards and the inner count downwards as needed. Closed-cell coverage is checked explicitly. A separate complete replay of the 48,000 interval/rank tests is retained in the main investigation's \href{2026-10-14-eccentric-annuli-search/computations/radius_cover_verification.json}{radius\_cover\_verification.json}. This is a finite-rank mathematical exclusion, unlike the favorable Ritz ratios. It gives no claim for \texttt{r\textgreater{}2/5} or ranks above 2000.
+
+\hypertarget{analytic-low-rank-exclusion-for-very-thin-annuli}{%
+\subsection{Analytic low-rank exclusion for very thin annuli}\label{analytic-low-rank-exclusion-for-very-thin-annuli}}
+
+The root investigation proposed the following elementary estimate, whose entire proof was checked here. Put \texttt{h=1-r} and use polar coordinates about the hole center. Each radial fiber is \texttt{(r,R\_d(theta))}, of width at most \texttt{h+d}; throughout it, \texttt{r\textless{}=rho\textless{}=1+d}. For a smooth Dirichlet test function, drop the nonnegative angular energy, use these two weight bounds, and apply the Dirichlet Poincaré inequality on each radial fiber. Density then gives
+
+\[
+ \lambda_1(r,d)\geq\frac{r}{1+d}\frac{\pi^2}{(h+d)^2}.
+\]
+
+Since \texttt{lambda\_k\textgreater{}=lambda\_1} and \texttt{d\textless{}h}, every normalized ratio satisfies
+
+\[
+ R_k(r,d)\geq
+ \frac{\pi^2r(1+r)}{16(2-r)(1-r)k}.
+\]
+
+The factor depending on \texttt{r} is strictly increasing: its logarithmic derivative is \texttt{1/r+1/(1+r)+1/(2-r)+1/(1-r)\textgreater{}0}. At \texttt{r=999/1000} and \texttt{k=1024}, the elementary bound \texttt{pi\^{}2\textgreater{}9} already gives the exact rational lower bound
+
+\[
+ R_k(r,d)>\frac{17973009}{16400384}>1.
+\]
+
+Consequently \textbf{every} eccentric annulus with \texttt{r\textgreater{}=.999} satisfies strict Pólya at every rank through 1024, uniformly in admissible offset. This analytical exclusion does not rely on a mesh, spectral approximation, or the supplied thin-window theorem, and it gives no all-rank conclusion.
+
+\hypertarget{reproduction}{%
+\subsection{Reproduction}\label{reproduction}}
+
+Use the dependencies recorded by the existing circular FEM implementation: NumPy 2.0.2, SciPy 1.13.1, scikit-fem 11.0.0, triangle 20250106; the original run used Python 3.9.6. Set \texttt{OPENBLAS\_NUM\_THREADS=1}, \texttt{OMP\_NUM\_THREADS=1}, and \texttt{VECLIB\_MAXIMUM\_THREADS=1}.
+
+Run \texttt{research/eccentric-annuli/2026-10-14-eccentric-annuli-validation/computations/validate.py} with \texttt{-\/-cases} pointing to \texttt{research/eccentric-annuli/2026-10-14-eccentric-annuli-validation/computations/initial\_cases.json} and a fresh \texttt{-\/-tag}. The defaults repeat the initial resolution. Add \texttt{-\/-area\ .00025\ -\/-level\ 2\ -\/-count\ 384} for the fine resolution. Output is placed in this package's \texttt{research/eccentric-annuli/2026-10-14-eccentric-annuli-validation/computations/data}; use a fresh tag to preserve the original receipts. Run \texttt{research/eccentric-annuli/2026-10-14-eccentric-annuli-validation/computations/audit\_conformal.py} to repeat the independent formula check against the current root solver; its receipt includes the current source hash and replaces only its own family-specific audit receipt. Add \texttt{-\/-family\ legendre} for the polynomial-basis audit.
+
+The matched-radius refinement uses \texttt{matched\_improvement\_cases.json} with \texttt{-\/-area\ .00012\ -\/-level\ 2\ -\/-count\ 384\ -\/-reported\ 256}. The completed moderate-radius deeper test uses \texttt{moderate\_high\_rank\_cases.json} with \texttt{-\/-area\ .0003\ -\/-level\ 2\ -\/-count\ 640\ -\/-reported\ 512}. The completed thin test uses \texttt{thin\_high\_rank\_cases.json} at the same settings. The interrupted \texttt{high\_rank\_cases.json} batch is a plan and cost receipt, not an executed four-geometry result. Disk-screen replay additionally requires \texttt{python-flint} 0.6.0, as used by the baseline certificate.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: independently check the eccentric-annulus numerical solver and selected spectra, with correct circular area and full rank/multiplicity conventions.
+\item
+  Status: numerical implementation checks passed; finite basis resolution limitation identified; the disk-screen certificate was independently replayed, and its finite-rank continuum radius cover was source-reviewed; the elementary thin low-rank exclusion was checked in full; no counterexample in the checked configurations. The full family and all-rank target remain open in this investigation.
+\item
+  Hypotheses, conventions, and domain or data regime: unit outer circle, one strictly interior circular Dirichlet hole; eccentric computations use ordinary floating point, while the disk count uses Arb/rationals; ranks count both reflection sectors.
+\item
+  Inputs read and canonical dependencies: project README and strategy/source routing; the exact-coordinate and numerical-certificate sections of the eccentric-annulus roadmap; the existing circular P2 solver and its prior missing-mode audit; the new root conformal solver; the new Bessel/Arb disk screen and exact rational radius-cover implementation.
+\item
+  Established result or first unresolved implication: independent coordinate and matrix assembly checks agree, but favorable finite-space ratios cannot prove continuum lower bounds and coarse high-rank conformal truncation demonstrably overestimates some eigenvalues.
+\item
+  Attempts ruled out, with the precise obstruction: treating area quadrature agreement or accurate low modes as evidence that higher finite-space eigenvalues are converged; omitted angular/radial directions still matter.
+\item
+  Files created or changed: this report, validation and summary scripts, inputs, saved FEM meshes/spectra and their receipts, and the conformal and disk-screen audit receipts, all inside this new investigation directory. Existing project files were not modified.
+\item
+  Numerical evidence and unavailable material: all evidence used here is retained; no interval matrices for eccentric spectra were produced. The separate disk-count certificate supplies a finite-rank continuum radius cover only in its explicitly recorded range.
+\item
+  Checks actually completed and their limits: source review; independent map, mass and dense-spectrum comparison in small bases; selected physical FEM refinement and all-triangle containment; independent Arb disk-root and exact rational rank-count replay. The eccentric FEM/conformal calculations have no rigorous arithmetic or general spectral completeness certificate.
+\item
+  Next decisive calculation or lemma: refine the main search's lowest-ratio geometries by both independent methods, compare the same ordered ranks, and certify a conforming finite-dimensional witness if any ratio drops below one.
+\end{itemize}
+
+\end{document}

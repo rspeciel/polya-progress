@@ -1,0 +1,1519 @@
+% Created: 2026-08-09
+% Edited: none
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{Open step}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+\definecolor{refutedpurple}{RGB}{105,45,135}
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{refutedpurple}{\textsc{Refuted}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\indm}{\operatorname{ind}_{-}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\DtN}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cN}{\mathfrak N}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\Per}{\lvert\partial\Omega\rvert}
+\newcommand{\atan}{\operatorname{arctan}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+
+\hypersetup{
+  pdftitle={Santalo phase flow for planar Dirichlet Polya},
+  pdfauthor={Working research notes}
+}
+
+\title{Santal\'o Phase Flow for Planar Dirichlet P\'olya:\\
+\large Matched impedance, positive Wigner--Smith time, and an exact averaged-Robin reduction}
+\author{Working research notes}
+\date{4 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript continues the project attack on the planar Dirichlet P\'olya
+conjecture through the exact Santal\'o identity.  I do not obtain a complete
+proof.  The principal advance is a matched replacement for the fixed-parameter
+Calder\'on Cayley path used in the preceding microlocal attempt, together with
+an exact fixed-energy averaged-Robin reduction.  The corresponding
+infinite-dimensional phase-flow representation is conditional on a spectral
+coarea lemma isolated below.
+
+For a smooth bounded planar domain and frequency $k>0$, solve the impedance
+problem
+\[
+ (-\Delta-k^2)u=0,
+ \qquad (\partial_\nu-ik)u=f,
+\]
+and send the incoming datum $f$ to the outgoing datum
+$(\partial_\nu+ik)u$.  The resulting impedance-to-impedance map $\cU(k)$ is
+unitary for every real $k>0$, including Dirichlet eigenfrequencies.  Its fixed
+points are exactly the Dirichlet eigenfrequencies, with multiplicity, and its
+Wigner--Smith generator is positive:
+\[
+ \cQ(k):=-i\cU(k)^*\cU'(k)\geq0,
+ \qquad
+ \ip{\cQ(k)f}{f}
+ =2\int_\Omega\bigl(|\nabla u|^2+k^2|u|^2\bigr)\dd x.
+\]
+The price of matching the Cayley parameter to $k$ is that $\cQ(k)$ is generally
+not trace class.  This is repaired without regularizing away the Dirichlet
+phase.  For $a>0$, retain only the oriented phase arc corresponding to
+Dirichlet-to-Neumann eigenvalues below $-ak$.  The resulting trace is finite and,
+subject to the spectral-flow/coarea lemma, obeys the identity
+\[
+ \frac1{2\pi}\int_0^K
+ \Tr\bigl(w_a(\cU(k))\cQ(k)\bigr)\dd k
+ =\frac1{A_a}\int_a^\infty
+ \frac{N_R(tK;K)}{1+t^2}\dd t,
+ \qquad A_a=\frac\pi2-\atan a,
+\]
+where $N_R(\alpha;K)$ counts Robin eigenvalues with boundary parameter $\alpha$
+below $K^2$.  Independently of the coarea lemma, at a fixed non-Dirichlet
+frequency the averaged-Robin side is exactly
+\[
+ N_D(K)+\Tr\Phi_a\!\left(-K^{-1}\DtN(K)\right),
+ \qquad
+ \Phi_a(s)=\frac{(\atan s-\atan a)_+}{A_a}.
+\]
+Thus P\'olya follows from one sharply stated averaged-Robin inequality, for
+example at $a=1$.
+
+The reduction passes several nontrivial tests.  Its one-dimensional analogue is
+proved exactly for every interval.  The zero-threshold choice $a=0$ is shown to
+fail on every connected smooth planar domain at low frequency, despite having
+the correct and even negative second Weyl coefficient.  The canonical
+$\det_2$ regularization is also shown to import attractive Robin parameters and
+to fail already on a disk at arbitrarily low frequency, conditional only on a
+uniform Bessel tail estimate made explicit below.  The Santal\'o identity
+supplies precisely the principal phase budget $\Area K^2/2$.  Two logically
+separate inputs are isolated rather than assumed: the spectral-flow/coarea
+justification of the phase formula, and the substantive all-frequency sign
+estimate for the nonzero billiard iterates and the glancing contribution.  The
+fixed-energy Dirichlet-to-Neumann formulation of the latter does not depend on
+the coarea input.
+\end{abstract}
+
+\tableofcontents
+
+\section{Exact target, provenance, and status}
+
+Let $\Omega\subset\R^2$ be bounded, connected, and smooth for the boundary
+operator arguments.  The final P\'olya conjecture concerns arbitrary bounded
+open sets, but a proof for smooth domains would extend by standard inner
+approximation and Dirichlet domain monotonicity.  Let
+\[
+ 0<\lambda_1^D\leq\lambda_2^D\leq\cdots\nearrow\infty
+\]
+be the Dirichlet spectrum and use the frequency counting function
+\begin{equation}
+ N_D(K):=\#\{j:\lambda_j^D<K^2\}.
+ \label{eq:ND-def}
+\end{equation}
+The strict convention avoids endpoint bookkeeping.  P\'olya is equivalent to
+\begin{equation}
+ N_D(K)\leq \frac{\Area}{4\pi}K^2
+ \qquad(K>0).
+ \label{eq:polya-frequency}
+\end{equation}
+
+\status{\StatusGap\ for \eqref{eq:polya-frequency} in full generality.}
+
+The project audit established that the endpoint is not obtained by the
+available Riesz-mean, scalar Fourier, packing-renewal, or shape-optimization
+routes.  The immediately preceding microlocal notes isolated a more specific
+possibility: realize the Dirichlet spectrum as positive boundary phase flow and
+control the total phase by
+\begin{equation}
+ \int_{B^*\partial\Omega}\tau(s,p)\dd s\dd p=2\pi\Area.
+ \label{eq:santalo-preview}
+\end{equation}
+They also constructed a positive Calder\'on Cayley generator.  With a fixed
+Cayley parameter, however, determinant-class normalization leaves a phase
+offset; sending the offset to zero transfers the phase to Neumann zeros.  The
+present manuscript changes the normalization rather than estimating that
+residual term.
+
+The impedance-to-impedance formalism is standard in Helmholtz scattering and
+numerical domain decomposition; see Gillman--Barnett--Martinsson
+\cite{GillmanBarnettMartinsson}.  The Robin--Dirichlet-to-Neumann duality used
+below is classical and is reviewed, with multiplicities, in
+Grebenkov--Levitin--Polterovich \cite{GrebenkovLevitinPolterovich}.  The
+phase-window formulation and the exact fixed-energy averaged-Robin identity
+appear to be a new synthesis in the present proof attempt; no priority claim is
+made.  The phase-window identity is conditional on the infinite-dimensional
+spectral-flow/coarea lemma stated below.
+
+\section{The matched impedance map}
+
+\subsection{Definition and all-frequency well-posedness}
+
+For $k>0$ and $f\in L^2(\partial\Omega)$, consider
+\begin{equation}
+ \begin{cases}
+  (-\Delta-k^2)u=0&\text{in }\Omega,\\
+  (\partial_\nu-ik)u=f&\text{on }\partial\Omega.
+ \end{cases}
+ \label{eq:incoming-impedance-problem}
+\end{equation}
+Define
+\begin{equation}
+ \cU(k)f:=(\partial_\nu+ik)u.
+ \label{eq:iti-definition}
+\end{equation}
+The signs are chosen so that the eigenphases move counterclockwise as $k$
+increases.
+
+\begin{proposition}[All-frequency unitary impedance map]
+For every $k>0$, problem \eqref{eq:incoming-impedance-problem} has a unique
+solution, and $\cU(k)$ is unitary on $L^2(\partial\Omega)$.  The path
+$k\mapsto\cU(k)$ is real analytic on $(0,\infty)$.
+\label{prop:iti-unitary}
+\end{proposition}
+
+\status{\StatusProved}
+
+\begin{proof}
+For the homogeneous problem, Green's identity gives
+\[
+ \int_\Omega\bigl(|\nabla u|^2-k^2|u|^2\bigr)\dd x
+ =\int_{\partial\Omega}\partial_\nu u\,\overline u\dd s
+ =ik\int_{\partial\Omega}|u|^2\dd s.
+\]
+The left side is real.  Hence $u|_{\partial\Omega}=0$, and the boundary
+condition also gives $\partial_\nu u=0$.  Boundary unique continuation yields
+$u=0$.  Existence follows from the Fredholm alternative for the elliptic
+impedance problem.
+
+Let $g=(\partial_\nu+ik)u$ and $f=(\partial_\nu-ik)u$.  Then
+\[
+ \|g\|_{L^2(\partial\Omega)}^2-\|f\|_{L^2(\partial\Omega)}^2
+ =4k\,\Im\int_{\partial\Omega}\partial_\nu u\,\overline u\dd s=0.
+\]
+Thus $\cU(k)$ is an isometry.  Solving the problem with the opposite impedance
+sign proves surjectivity.  Analytic Fredholm theory gives real-analytic
+dependence on $k$, since the impedance problem has no positive real pole.
+\end{proof}
+
+\subsection{Relation with the Helmholtz Dirichlet-to-Neumann map}
+
+If $k^2\notin\Spec(-\Delta_D)$, let
+\[
+ \cP(k)h=u,
+ \qquad
+ (-\Delta-k^2)u=0,
+ \quad u|_{\partial\Omega}=h,
+\]
+be the Poisson operator, and let
+\begin{equation}
+ \DtN(k)h:=\partial_\nu\cP(k)h
+ \label{eq:Dtn-definition}
+\end{equation}
+be the interior Helmholtz Dirichlet-to-Neumann map.  It is self-adjoint and
+elliptic of order one, with principal symbol $|\eta|$.
+
+\begin{proposition}[Matched Cayley formula and Dirichlet fixed points]
+Away from the Dirichlet spectrum,
+\begin{equation}
+ \cU(k)=\bigl(\DtN(k)+ik\bigr)\bigl(\DtN(k)-ik\bigr)^{-1}.
+ \label{eq:matched-cayley}
+\end{equation}
+For every $k>0$, including a Dirichlet eigenfrequency,
+\begin{equation}
+ \ker\bigl(\cU(k)-\Id\bigr)
+ \cong\ker\bigl(-\Delta_D-k^2\bigr),
+ \qquad
+ u\longmapsto \partial_\nu u|_{\partial\Omega}.
+ \label{eq:fixed-point-dirichlet}
+\end{equation}
+In particular, the multiplicities agree.
+\end{proposition}
+
+\status{\StatusProved}
+
+\begin{proof}
+If $h=u|_{\partial\Omega}$, then the incoming and outgoing data are
+$(\DtN(k)-ik)h$ and $(\DtN(k)+ik)h$, respectively, which proves
+\eqref{eq:matched-cayley}.
+
+If $\cU(k)f=f$, the corresponding impedance solution satisfies
+$2ik\,u|_{\partial\Omega}=0$.  Thus $u$ is a Dirichlet eigenfunction and
+$f=\partial_\nu u$.  Conversely, a Dirichlet eigenfunction has identical
+incoming and outgoing data.  The normal derivative map is injective on the
+Dirichlet eigenspace by boundary unique continuation.
+\end{proof}
+
+\begin{remark}
+The fixed point in \eqref{eq:fixed-point-dirichlet} is the correct spectral
+location, with no auxiliary crossing angle and no limiting passage to Neumann
+zeros.  This is the first improvement over the fixed-parameter Calder\'on path.
+\end{remark}
+
+\section{An exact positive Wigner--Smith generator}
+
+\subsection{The derivative identity}
+
+The standard Green identity gives a particularly useful monotonicity formula.
+
+\begin{lemma}[Derivative of the Helmholtz Dirichlet-to-Neumann map]
+For $k^2\notin\Spec(-\Delta_D)$,
+\begin{equation}
+ -\DtN'(k)=2k\,\cP(k)^*\cP(k)
+ \label{eq:Dtn-derivative}
+\end{equation}
+as a quadratic-form identity.
+\end{lemma}
+
+\status{\StatusProved}
+
+\begin{proof}
+Fix boundary data $h$ and write $u(k)=\cP(k)h$.  Differentiation gives
+\[
+ (-\Delta-k^2)\dot u=2ku,
+ \qquad \dot u|_{\partial\Omega}=0.
+\]
+Green's identity between $u$ and $\dot u$ yields
+\[
+ \ip{\DtN'(k)h}{h}_{\partial\Omega}
+ =-2k\|u\|_{L^2(\Omega)}^2.
+\]
+Polarization proves \eqref{eq:Dtn-derivative}.
+\end{proof}
+
+Set
+\begin{equation}
+ \cQ(k):=-i\cU(k)^*\cU'(k).
+ \label{eq:Q-definition}
+\end{equation}
+This is the Wigner--Smith time-delay operator of the interior impedance system.
+
+\begin{theorem}[Positive matched-impedance generator]
+For every $k>0$,
+\begin{equation}
+ \cQ(k)\geq0.
+ \label{eq:Q-positive}
+\end{equation}
+Away from the Dirichlet spectrum, with $A=\DtN(k)$,
+\begin{equation}
+ \cQ(k)
+ =2(A+ik)^{-1}\bigl(A-kA'\bigr)(A-ik)^{-1}.
+ \label{eq:Q-factorization}
+\end{equation}
+If $f=(A-ik)h$ and $u=\cP(k)h$, then
+\begin{equation}
+ \ip{\cQ(k)f}{f}_{\partial\Omega}
+ =2\int_\Omega\bigl(|\nabla u|^2+k^2|u|^2\bigr)\dd x.
+ \label{eq:Q-energy}
+\end{equation}
+The formula extends continuously through the Dirichlet spectrum by the global
+impedance definition.
+\label{thm:positive-Q}
+\end{theorem}
+
+\status{\StatusProved}
+
+\begin{proof}
+Put $B=A-ik$ and $C=A+ik$.  Since
+$\cU=CB^{-1}=\Id+2ikB^{-1}$ and $\cU^*=C^{-1}B$, direct differentiation gives
+\[
+ \cU^*\cU'
+ =2iC^{-1}(A-kA')B^{-1}.
+\]
+This proves \eqref{eq:Q-factorization}.  Moreover,
+\begin{align*}
+ \ip{(A-kA')h}{h}
+ &=\int_\Omega\bigl(|\nabla u|^2-k^2|u|^2\bigr)\dd x
+   +2k^2\int_\Omega|u|^2\dd x\\
+ &=\int_\Omega\bigl(|\nabla u|^2+k^2|u|^2\bigr)\dd x,
+\end{align*}
+where \eqref{eq:Dtn-derivative} was used in the first line.  Since
+$C^{-1}=(B^{-1})^*$, positivity and \eqref{eq:Q-energy} follow.  The global
+impedance problem is analytic across a Dirichlet frequency, so the positivity
+extends by continuity.
+\end{proof}
+
+\subsection{Why the raw phase trace diverges}
+
+The matched normalization solves the spectral-location problem but changes the
+operator order.  From \eqref{eq:matched-cayley},
+\begin{equation}
+ \cU(k)-\Id=2ik\bigl(\DtN(k)-ik\bigr)^{-1}\in\Psi^{-1}(\partial\Omega).
+ \label{eq:UminusI-order}
+\end{equation}
+Similarly, \eqref{eq:Q-factorization} shows
+\begin{equation}
+ \cQ(k)\in\Psi^{-1}(\partial\Omega).
+ \label{eq:Q-order}
+\end{equation}
+On the one-dimensional boundary, operators of order $-1$ lie in every
+Schatten class $\mathfrak S_p$, $p>1$, but are generally not trace class.
+Thus $\Tr\cQ(k)$ is not defined without a phase cutoff or a regularization.
+
+This divergence has a clear meaning.  High tangential frequencies are
+evanescent boundary modes.  Their eigenvalues under \eqref{eq:matched-cayley}
+approach $1$ from the upper half-circle.  They carry no billiard travel time but
+produce the logarithmic trace divergence.  The next section removes exactly
+these modes while retaining the oriented phase immediately before a Dirichlet
+return to $1$.
+
+\section{Oriented phase windows and the Robin pencil}
+
+\subsection{The tail window}
+
+Fix $a\geq0$ and define
+\begin{equation}
+ A_a:=\frac\pi2-\atan a,
+ \qquad
+ \theta_a:=2\pi-2A_a=\pi+2\atan a.
+ \label{eq:Aa-thetaa}
+\end{equation}
+The oriented terminal arc is
+\[
+ J_a=(\theta_a,2\pi).
+\]
+Its length is $2A_a$.  Define the normalized phase weight
+\begin{equation}
+ w_a(e^{i\theta})
+ :=\frac\pi{A_a}\,\1_{J_a}(\theta).
+ \label{eq:wa-definition}
+\end{equation}
+It has circular mean one:
+\begin{equation}
+ \frac1{2\pi}\int_0^{2\pi}w_a(e^{i\theta})\dd\theta=1.
+ \label{eq:wa-mean-one}
+\end{equation}
+
+For a scalar Dirichlet-to-Neumann eigenvalue $\mu\in\R$, the corresponding
+Cayley phase satisfies
+\begin{equation}
+ e^{i\theta}=\frac{\mu+ik}{\mu-ik},
+ \qquad
+ \frac\mu k=\cot\frac\theta2.
+ \label{eq:mu-phase}
+\end{equation}
+Hence $e^{i\theta}\in J_a$ exactly when $\mu<-ak$.  Since $\DtN(k)$ is elliptic
+with positive principal symbol, this is a finite-dimensional spectral
+subspace.  Thus
+\begin{equation}
+ w_a(\cU(k))
+ =\frac\pi{A_a}\,\1_{(-\infty,-ak)}\bigl(\DtN(k)\bigr)
+ \label{eq:window-Dtn-projection}
+\end{equation}
+The global interpretation is supplied by $\cU(k)$, including at Dirichlet poles.
+The restricted generator
+\[
+ w_a(\cU(k))\cQ(k)
+\]
+is finite rank and therefore has a genuine trace.
+
+The phase point corresponding to $t\geq0$ is
+\begin{equation}
+ \zeta_t:=\frac{t-i}{t+i}
+ =e^{i(\pi+2\atan t)}.
+ \label{eq:zeta-t}
+\end{equation}
+As $t$ runs from $a$ to $\infty$, $\zeta_t$ traverses $J_a$ counterclockwise,
+and
+\begin{equation}
+ \dd\theta=\frac{2\dd t}{1+t^2}.
+ \label{eq:theta-t-jacobian}
+\end{equation}
+
+\subsection{Crossings are a positive-Robin spectral pencil}
+
+For $\alpha\in\R$, let $-\Delta_R^\alpha$ be the Robin Laplacian associated
+with
+\begin{equation}
+ q_\alpha[u]
+ =\int_\Omega|\nabla u|^2\dd x
+  +\alpha\int_{\partial\Omega}|u|^2\dd s,
+ \qquad \operatorname{dom}q_\alpha=H^1(\Omega),
+ \label{eq:Robin-form}
+\end{equation}
+and set
+\begin{equation}
+ N_R(\alpha;K)
+ :=\#\{j:\lambda_j^R(\alpha)<K^2\}.
+ \label{eq:Robin-count}
+\end{equation}
+
+\begin{lemma}[Phase target equals scaled Robin condition]
+For $t\geq0$ and $k>0$,
+\begin{equation}
+ \ker\bigl(\cU(k)-\zeta_t\Id\bigr)
+ \cong
+ \ker\bigl(-\Delta_R^{tk}-k^2\bigr).
+ \label{eq:phase-Robin-duality}
+\end{equation}
+The multiplicities agree.
+\end{lemma}
+
+\status{\StatusProved}
+
+\begin{proof}
+Away from a Dirichlet frequency, let $h$ be the boundary value.  The equation
+$(A+ik)h=\zeta_t(A-ik)h$, together with \eqref{eq:zeta-t}, is equivalent to
+$Ah=-tkh$.  This is precisely $\partial_\nu u+tku=0$.  The global impedance
+formulation extends the equivalence through Dirichlet frequencies.
+\end{proof}
+
+The spectral parameter occurs both in the equation and in the Robin
+coefficient.  The relevant quadratic pencil is
+\begin{equation}
+ F_t(k)[u]
+ :=\int_\Omega|\nabla u|^2\dd x
+  +tk\int_{\partial\Omega}|u|^2\dd s
+  -k^2\int_\Omega|u|^2\dd x.
+ \label{eq:quadratic-pencil}
+\end{equation}
+
+\begin{lemma}[Every positive crossing has the same sign]
+Fix $t>0$.  The negative index of $F_t(k)$ is zero for all sufficiently small
+$k>0$.  At every $k>0$ for which $F_t(k)$ has a nontrivial kernel, its crossing
+form is negative definite.  Consequently, the total crossing multiplicity on
+$(0,K)$ is exactly $N_R(tK;K)$.
+\label{lem:Robin-crossing-sign}
+\end{lemma}
+
+\status{\StatusProved}
+
+\begin{proof}
+The Neumann form at $k=0$ is nonnegative.  On its constant kernel, the term
+$tk\|u\|_{L^2(\partial\Omega)}^2$ dominates $k^2\|u\|_{L^2(\Omega)}^2$ for
+small positive $k$; the positive Neumann spectrum remains positive by
+continuity.  Thus the initial negative index is zero.
+
+If $u\neq0$ lies in the kernel at $k$, then
+\[
+ k^2\|u\|_\Omega^2
+ =\|\nabla u\|_\Omega^2+tk\|u\|_{\partial\Omega}^2.
+\]
+Therefore
+\begin{align*}
+ -\dot F_t(k)[u]
+ &=2k\|u\|_\Omega^2-t\|u\|_{\partial\Omega}^2\\
+ &=\frac{2\|\nabla u\|_\Omega^2
+        +tk\|u\|_{\partial\Omega}^2}{k}>0.
+\end{align*}
+The crossing form is negative definite on the entire kernel, including at a
+multiple crossing.  Hence each crossing increases the negative index by its
+multiplicity.  At $k=K$, the negative index is the number of eigenvalues of the
+Robin form $q_{tK}$ below $K^2$, namely $N_R(tK;K)$.
+\end{proof}
+
+\begin{remark}[The Neumann endpoint]
+At $t=0$, the constant Neumann mode is an endpoint defect.  Indeed, $F_0(k)$ is
+already negative on constants for every sufficiently small $k>0$, so the total
+crossing multiplicity on $(0,K)$ is $N_N(K)-1$, not $N_N(K)$, with the same
+one-sided threshold convention as above.  This does not affect any Cauchy-tail
+average: the single parameter value $t=0$ has measure zero.  Accordingly,
+Lemma~\ref{lem:Robin-crossing-sign} is deliberately stated only for $t>0$.
+\end{remark}
+
+\subsection{The conditional phase-flow identity}
+
+Define the Cauchy-tail averaged Robin count
+\begin{equation}
+ \cN_a(K)
+ :=\frac1{A_a}\int_a^\infty
+   \frac{N_R(tK;K)}{1+t^2}\dd t.
+ \label{eq:Na-definition}
+\end{equation}
+Because $tK\geq0$, Robin monotonicity gives
+\[
+ N_D(K)\leq N_R(tK;K)\leq N_N(K),
+\]
+so the integral is finite.  Moreover,
+\begin{equation}
+ \rho_a(t):=\frac{\1_{[a,\infty)}(t)}{A_a(1+t^2)}
+ \label{eq:rho-a}
+\end{equation}
+is a probability density.
+
+\begin{gap}[Infinite-dimensional spectral-flow/coarea lemma]
+\label{gap:spectral-coarea}
+For fixed $a\geq0$ and $K>0$, justify a measurable eigenphase decomposition on
+the oriented window $J_a$, including multiplicities, threshold passages, and
+approach to the essential spectral point $1$, for which
+\begin{equation}
+ \frac1{2\pi}\int_0^K
+ \Tr\bigl(w_a(\cU(k))\cQ(k)\bigr)\dd k
+ =\frac1{2\pi}\int_{\theta_a}^{2\pi}
+   \frac\pi{A_a}\,M_K(\theta)\dd\theta.
+ \label{eq:spectral-coarea-input}
+\end{equation}
+Here $M_K(\theta)$ is the total multiplicity of crossings of $e^{i\theta}$ on
+$(0,K)$.  Pointwise finite rank of the windowed projection does not by itself
+justify the required trace integrability, eigenphase selection through
+multiplicities, or passage to the endpoint $1$.
+\end{gap}
+
+\status{\StatusGap}
+
+\begin{theorem}[Windowed Santal\'o phase flow, conditional form]
+Assume the spectral-flow/coarea identity
+\eqref{eq:spectral-coarea-input}.  Then, for every $a\geq0$ and $K>0$, with
+one-sided interpretation at spectral thresholds,
+\begin{equation}
+ \boxed{
+ \frac1{2\pi}\int_0^K
+ \Tr\bigl(w_a(\cU(k))\cQ(k)\bigr)\dd k
+ =\cN_a(K).}
+ \label{eq:exact-phase-flow}
+\end{equation}
+Independently of the coarea assumption,
+\begin{equation}
+ N_D(K)\leq\cN_a(K).
+ \label{eq:ND-below-Na}
+\end{equation}
+\label{thm:exact-phase-flow}
+\end{theorem}
+
+\status{\StatusConditional\ for \eqref{eq:exact-phase-flow};
+\StatusProved\ for \eqref{eq:ND-below-Na}.}
+
+\begin{proof}
+By the assumed coarea identity, the left side of
+\eqref{eq:exact-phase-flow} is the right side of
+\eqref{eq:spectral-coarea-input}.  For $t>0$,
+Lemma~\ref{lem:Robin-crossing-sign} gives
+$M_K(\pi+2\atan t)=N_R(tK;K)$.  When $a=0$, the discrepancy at the single
+endpoint $t=0$ described above has measure zero.  Equation
+\eqref{eq:theta-t-jacobian} then gives \eqref{eq:exact-phase-flow}.
+Finally, \eqref{eq:ND-below-Na} follows from Robin monotonicity and the fact
+that \eqref{eq:rho-a} has total mass one.
+\end{proof}
+
+\begin{remark}[Uniform boundary phase]
+Writing $t=\cot\phi$ gives the equivalent formula
+\begin{equation}
+ \cN_a(K)
+ =\frac1{A_a}\int_0^{A_a}
+ N_R\bigl(K\cot\phi;K\bigr)\dd\phi.
+ \label{eq:uniform-boundary-phase}
+\end{equation}
+Thus $\cN_a$ is a uniform average in boundary reflection phase, not an
+ad hoc average in the Robin parameter.  At $a=1$, the phase range is exactly
+$0<\phi<\pi/4$.
+\end{remark}
+
+\section{A fixed-energy Dirichlet-to-Neumann compensation formula}
+
+The preceding conditional identity is dynamical in $k$.  The following static
+formulation at the endpoint $K$ is exact without the coarea input.
+
+Assume $K^2\notin\Spec(-\Delta_D)$.  Every $u\in H^1(\Omega)$ decomposes
+uniquely as
+\begin{equation}
+ u=u_0+\cP(K)h,
+ \qquad u_0\in H_0^1(\Omega),
+ \quad h=u|_{\partial\Omega}.
+ \label{eq:qK-decomposition}
+\end{equation}
+For
+\[
+ q_K[u,v]=\int_\Omega\nabla u\cdot\nabla\overline v\dd x
+ -K^2\int_\Omega u\overline v\dd x,
+\]
+the two summands in \eqref{eq:qK-decomposition} are $q_K$-orthogonal, and
+\begin{equation}
+ q_K[\cP(K)h]=\ip{\DtN(K)h}{h}_{\partial\Omega}.
+ \label{eq:qK-boundary-form}
+\end{equation}
+
+\begin{theorem}[Exact index splitting]
+For every $t\in\R$ and every non-Dirichlet frequency $K$,
+\begin{equation}
+ N_R(tK;K)
+ =N_D(K)+\indm\bigl(\DtN(K)+tK\bigr).
+ \label{eq:index-splitting}
+\end{equation}
+Consequently, for $a\geq0$,
+\begin{equation}
+ \boxed{
+ \cN_a(K)
+ =N_D(K)+\Tr\Phi_a\!\left(-K^{-1}\DtN(K)\right),}
+ \label{eq:Dtn-compensation}
+\end{equation}
+where
+\begin{equation}
+ \Phi_a(s)
+ :=\begin{cases}
+ \dfrac{\atan s-\atan a}{A_a},&s>a,\\[6pt]
+ 0,&s\leq a.
+ \end{cases}
+ \label{eq:Phi-a}
+\end{equation}
+The trace in \eqref{eq:Dtn-compensation} is finite.
+\label{thm:index-splitting}
+\end{theorem}
+
+\status{\StatusProved}
+
+\begin{proof}
+Under \eqref{eq:qK-decomposition}, the shifted Robin form is the orthogonal
+sum
+\[
+ q_{tK}[u]-K^2\|u\|_\Omega^2
+ =q_K[u_0]+\ip{(\DtN(K)+tK)h}{h}_{\partial\Omega}.
+\]
+The first summand has negative index $N_D(K)$; the second has negative index
+$\indm(\DtN(K)+tK)$.  This proves \eqref{eq:index-splitting}.
+
+Let $s_j$ be the eigenvalues of $-K^{-1}\DtN(K)$ that exceed $a$.  There are
+only finitely many.  Then
+\begin{align*}
+ \frac1{A_a}\int_a^\infty
+ \frac{\indm(\DtN(K)+tK)}{1+t^2}\dd t
+ &=\sum_{s_j>a}\frac1{A_a}\int_a^{s_j}\frac{\dd t}{1+t^2}\\
+ &=\sum_{s_j>a}\Phi_a(s_j),
+\end{align*}
+which gives \eqref{eq:Dtn-compensation}.
+\end{proof}
+
+\subsection{The main remaining inequality in the exact static reduction}
+
+For definiteness, take $a=1$.  Then
+\begin{equation}
+ A_1=\frac\pi4,
+ \qquad
+ \Phi_1(s)=\frac4\pi\left(\atan s-\frac\pi4\right)_+,
+ \label{eq:a1-explicit}
+\end{equation}
+and
+\begin{equation}
+ \cN_1(K)=\frac4\pi\int_1^\infty
+ \frac{N_R(tK;K)}{1+t^2}\dd t.
+ \label{eq:N1-explicit}
+\end{equation}
+
+\begin{gap}[Averaged Robin--Santal\'o inequality]
+Prove, for every smooth bounded planar domain and every $K>0$,
+\begin{equation}
+ \boxed{
+ \cN_1(K)\leq\frac{\Area}{4\pi}K^2.}
+ \label{eq:ARS1}
+\end{equation}
+Equivalently, prove the exact fixed-energy formulation
+\eqref{eq:ARS-Dtn} below.  Subject to the spectral-flow/coarea input
+\eqref{eq:spectral-coarea-input}, this is also the phase formulation
+\eqref{eq:ARS-phase}:
+\begin{align}
+ \frac1{2\pi}\int_0^K
+ \Tr\bigl(w_1(\cU(k))\cQ(k)\bigr)\dd k
+ &\leq\frac{\Area}{4\pi}K^2,
+ \label{eq:ARS-phase}\\
+ N_D(K)+\Tr\Phi_1\!\left(-K^{-1}\DtN(K)\right)
+ &\leq\frac{\Area}{4\pi}K^2.
+ \label{eq:ARS-Dtn}
+\end{align}
+\end{gap}
+
+\status{\StatusGap}
+
+\begin{corollary}[Conditional proof of planar Dirichlet P\'olya]
+If \eqref{eq:ARS1} holds for all smooth bounded planar domains, then the planar
+Dirichlet P\'olya conjecture holds for every bounded open planar set.
+\end{corollary}
+
+\status{\StatusConditional}
+
+\begin{proof}
+For a smooth domain, combine \eqref{eq:ND-below-Na} with
+\eqref{eq:ARS1}.  For a general bounded open set, exhaust from within by smooth
+subdomains and use Dirichlet domain monotonicity and convergence of the
+Dirichlet eigenvalues.
+\end{proof}
+
+\begin{remark}
+Inequality \eqref{eq:ARS1} is stronger than P\'olya, not equivalent to it.  The
+point of the exact static reduction is that the excess over $N_D(K)$ is a
+finite Dirichlet-to-Neumann correction.  Conditional on
+Gap~\ref{gap:spectral-coarea}, the same correction is represented by a
+windowed phase flow with a canonical positive generator and the Santal\'o
+principal coefficient.
+\end{remark}
+
+\section{The one-dimensional model is exact}
+
+Let $I=(0,L)$.  With the outward-normal convention at the two endpoints, a
+solution
+$u(x)=Ae^{ikx}+Be^{-ikx}$ gives
+\begin{equation}
+ \cU_I(k)
+ =-e^{ikL}\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad
+ \cQ_I(k)=L\Id_{\C^2}.
+ \label{eq:interval-iti}
+\end{equation}
+Thus the two eigenphases differ by $\pi$ and both move with constant speed $L$.
+
+Set
+\begin{equation}
+ d_a:=\frac{2A_a}{\pi}\in(0,1].
+ \label{eq:da}
+\end{equation}
+
+\begin{theorem}[Exact interval formula]
+Let $x=KL/\pi=n+r$ with $n\in\N_0$ and $0<r<1$.  Then
+\begin{equation}
+ \boxed{
+ \cN_{a,I}(K)
+ =n+\frac{(r-1+d_a)_+}{d_a}.}
+ \label{eq:interval-Na}
+\end{equation}
+Consequently,
+\begin{equation}
+ N_{D,I}(K)=n
+ \leq\cN_{a,I}(K)
+ \leq\frac{LK}{\pi}.
+ \label{eq:interval-sharp-bound}
+\end{equation}
+For $a=0$, one has $d_0=1$ and $\cN_{0,I}(K)=LK/\pi$ exactly.
+\end{theorem}
+
+\status{\StatusProved}
+
+\begin{proof}
+The occupancy of the two phases in the terminal arc $J_a$ is periodic in
+$kL$ with period $\pi$.  During each full period, exactly one phase spends a
+length $\pi d_a$ in $J_a$.  Since the window weight is
+$\pi/A_a=2/d_a$, each full period contributes one to
+\eqref{eq:exact-phase-flow}.  In the final fractional period, the window is
+entered only after the fraction $1-d_a$ has elapsed, producing the ramp in
+\eqref{eq:interval-Na}.  Finally,
+\[
+ \frac{(r-1+d_a)_+}{d_a}\leq r
+\]
+for $0<r<1$, which proves \eqref{eq:interval-sharp-bound}.
+\end{proof}
+
+\begin{remark}[Why the average is essential]
+A fixed Robin parameter does not satisfy the corresponding sharp bound, even
+on an interval.  For $t=1$, the target phase is $3\pi/2$.  If
+$1/2<KL/\pi<1$, there is already one crossing, so
+$N_R(K;K)=1>LK/\pi$.  Formula \eqref{eq:interval-Na} shows that the uniform
+phase average repairs exactly this staircase excess.
+\end{remark}
+
+\begin{remark}[No pointwise-in-$k$ trace bound]
+At $a=1$, the instantaneous trace
+$\Tr(w_1(\cU_I(k))\cQ_I(k))$ alternates between $0$ and $4L$, whereas the
+average phase budget has derivative $2L$.  Thus even the one-dimensional model
+rules out the stronger pointwise estimate
+$\Tr(w_1(\cU(k))\cQ(k))\leq$ ``Santal\'o density.''  Any proof must exploit
+integration in $k$.
+\end{remark}
+
+\section{Two natural regularizations that fail}
+
+\subsection{The zero-threshold window fails universally at low frequency}
+
+The half-circle choice $a=0$ is especially attractive: it retains exactly the
+negative spectrum of $\DtN(k)$ and, on an interval, gives the Weyl term
+identically.  In two dimensions it is false at low frequency.
+
+\begin{proposition}[Universal low-frequency failure of $\mathrm{ARS}_0$]
+Let $\Omega$ be connected and smooth.  Then, as $K\downarrow0$,
+\begin{equation}
+ \cN_0(K)
+ =\frac{2\Area}{\pi\Per}K+O(K^3).
+ \label{eq:N0-low-energy}
+\end{equation}
+Consequently,
+\begin{equation}
+ \cN_0(K)>\frac{\Area}{4\pi}K^2
+ \label{eq:ARS0-fails}
+\end{equation}
+for all sufficiently small $K>0$.
+\end{proposition}
+
+\status{\StatusRefuted\ for the proposed inequality $\mathrm{ARS}_0$.}
+
+\begin{proof}
+At $k=0$, the Steklov operator $\DtN(0)$ has a simple zero eigenvalue with
+normalized eigenfunction $h_0=\Per^{-1/2}$.  Its harmonic extension is the
+constant $\Per^{-1/2}$.  From \eqref{eq:Dtn-derivative}, the analytic eigenvalue
+branch $\sigma_0(k)$ issuing from zero satisfies
+\[
+ \sigma_0'(0)=0,
+ \qquad
+ \sigma_0''(0)
+ =-2\|\cP(0)h_0\|_{L^2(\Omega)}^2
+ =-\frac{2\Area}{\Per}.
+\]
+Since $\DtN(k)$ depends analytically on $k^2$ near zero,
+\begin{equation}
+ \sigma_0(k)=-\frac{\Area}{\Per}k^2+O(k^4).
+ \label{eq:Steklov-zero-branch}
+\end{equation}
+All other Steklov branches remain positive for small $k$.  Using
+$\Phi_0(s)=\frac2\pi\atan(s)_+$ in \eqref{eq:Dtn-compensation} and
+$N_D(K)=0$ for small $K$ gives \eqref{eq:N0-low-energy}.  Its leading term is
+linear in $K$, while the desired area term is quadratic.
+\end{proof}
+
+\begin{remark}
+This failure is informative.  The terminal phase window must be separated by a
+positive angle from the Neumann phase $-1$.  Any fixed $a>0$ suppresses the
+zero Steklov branch for sufficiently small frequency.  The choice $a=1$ is a
+convenient robust separation, not merely a normalization.
+\end{remark}
+
+\subsection{\texorpdfstring{The canonical $\det_2$ phase imports attractive Robin
+modes}{The canonical det2 phase imports attractive Robin modes}}
+
+Because $\cU(k)-\Id\in\mathfrak S_2$, the first canonical regularized
+determinant is $\det_2\cU(k)$.  For a scalar eigenphase $e^{i\theta}$, its
+regularized phase is
+\begin{equation}
+ \arg\bigl(e^{i\theta}e^{-(e^{i\theta}-1)}\bigr)
+ =\theta-\sin\theta,
+ \label{eq:det2-phase}
+\end{equation}
+so the phase velocity is weighted by
+\begin{equation}
+ w_2(\theta)=1-\cos\theta
+ =\frac12|e^{i\theta}-1|^2.
+ \label{eq:w2}
+\end{equation}
+This does make the trace finite.  However, under the phase--Robin change of
+variables
+\[
+ t=-\cot(\theta/2),
+ \qquad
+ \dd\theta=\frac{2\dd t}{1+t^2},
+\]
+the normalized weight becomes
+\begin{equation}
+ \rho_2(t)=\frac{2}{\pi(1+t^2)^2},
+ \qquad -\infty<t<\infty.
+ \label{eq:rho2}
+\end{equation}
+Half of this distribution lies at $t<0$, corresponding to attractive Robin
+boundary conditions.
+
+Define the resulting extension average
+\begin{equation}
+ \cN_2(K)
+ :=\frac2\pi\int_{-\infty}^{\infty}
+ \frac{N_R(tK;K)}{(1+t^2)^2}\dd t.
+ \label{eq:N2-definition}
+\end{equation}
+At a non-Dirichlet $K$, Theorem~\ref{thm:index-splitting} gives
+\begin{equation}
+ \cN_2(K)
+ =N_D(K)+\sum_j\Psi\!\left(-\frac{\mu_j(K)}K\right),
+ \label{eq:N2-Dtn}
+\end{equation}
+where $\mu_j(K)$ are the Dirichlet-to-Neumann eigenvalues and
+\begin{equation}
+ \Psi(s)
+ =\int_{-\infty}^s\frac{2\dd t}{\pi(1+t^2)^2}
+ =\frac12+\frac1\pi\left(\atan s+\frac{s}{1+s^2}\right).
+ \label{eq:Psi-det2}
+\end{equation}
+
+\begin{proposition}[The $\det_2$ budget fails on a disk, conditional tail form]
+For the unit disk, assume the uniform Bessel-ratio tail estimate
+\begin{equation}
+ \lim_{K\downarrow0}
+ \sum_{n\in\Z\setminus\{0\}}
+ \Psi\!\left(-\frac{J_{|n|}'(K)}{J_{|n|}(K)}\right)=0.
+ \label{eq:det2-Bessel-tail}
+\end{equation}
+Then
+\begin{equation}
+ \lim_{K\downarrow0}\cN_2(K)=\frac12,
+ \qquad
+ \lim_{K\downarrow0}\frac{|B_1|K^2}{4\pi}=0.
+ \label{eq:det2-disk-failure}
+\end{equation}
+Hence no P\'olya proof can follow from an uncorrected $\det_2$ phase budget.
+\end{proposition}
+
+\status{\StatusConditional\ for the disk refutation;
+\StatusGap\ for the uniform tail estimate \eqref{eq:det2-Bessel-tail}.}
+
+\begin{proof}
+On the unit disk, the Dirichlet-to-Neumann eigenvalue in the constant angular
+mode is
+\[
+ \mu_0(K)=K\frac{J_0'(K)}{J_0(K)}=-K\frac{J_1(K)}{J_0(K)},
+\]
+so $-\mu_0(K)/K\to0$.  Its contribution in \eqref{eq:N2-Dtn} tends
+$\Psi(0)=1/2$.  For every fixed nonzero mode,
+$\mu_n(K)=n+O(K^2)$ as $K\downarrow0$.  Passing from these fixed-mode
+asymptotics to the infinite sum requires a summable estimate uniform in $n$;
+this is precisely the unproved input \eqref{eq:det2-Bessel-tail}.  Conditional
+on that estimate, the nonconstant contribution tends to zero.  Also
+$N_D(K)=0$ below the first Dirichlet eigenfrequency, which proves
+\eqref{eq:det2-disk-failure} under the stated assumption.
+\end{proof}
+
+\begin{remark}
+The oriented terminal window is not an aesthetic choice.  The canonical
+$\det_2$ regularization samples both sides of the essential point $1$: the
+lower side corresponds to positive Robin parameters, while the upper side
+corresponds to attractive Robin parameters and boundary bound states.  Subject
+to \eqref{eq:det2-Bessel-tail}, the latter destroy the low-energy area budget.
+This calculation does not rule out every continuous regularization: a one-sided
+continuous cutoff vanishing at $1$ need not sample the attractive side.
+\end{remark}
+
+\section{The exact Santal\'o coefficient}
+
+\subsection{Geometric identity}
+
+Let
+\[
+ B^*\partial\Omega
+ =\{(s,p):s\in\partial\Omega,\ |p|<1\},
+\]
+where $p$ is the tangential component of the inward unit velocity.  Let
+$\tau(s,p)$ be the time until the straight ray next meets the boundary.  The
+glancing set has measure zero.
+
+\begin{proposition}[Santal\'o identity]
+For every bounded smooth planar domain,
+\begin{equation}
+ \int_{B^*\partial\Omega}\tau(s,p)\dd s\dd p
+ =2\pi\Area.
+ \label{eq:santalo}
+\end{equation}
+\end{proposition}
+
+\status{\StatusProved}
+
+\begin{proof}
+Parameterize an inward unit vector by its boundary point, tangential momentum
+$p$, and elapsed time $0<r<\tau(s,p)$.  The Euclidean Liouville measure pulls
+back to $\dd s\dd p\dd r$.  This parametrizes $\Omega\times S^1$ up to a null
+set.  Integrating the constant function one gives
+\[
+ \int_{B^*\partial\Omega}\int_0^{\tau(s,p)}\dd r\dd s\dd p
+ =\int_{\Omega\times S^1}\dd x\dd\omega
+ =2\pi\Area.
+\]
+\end{proof}
+
+\subsection{\texorpdfstring{Why the constant becomes $4\pi$}{Why the constant becomes 4pi}}
+
+Put $h=k^{-1}$.  A boundary quantum map quantizing the billiard relation has
+semiclassical state density
+\[
+ \frac{1}{2\pi h}\dd s\dd p
+ =\frac{k}{2\pi}\dd s\dd p.
+\]
+The derivative with respect to $k$ of the geometric action along a chord is its
+travel time $\tau(s,p)$.  Therefore the formal principal trace of the
+Wigner--Smith generator is
+\begin{equation}
+ \frac{k}{2\pi}
+ \int_{B^*\partial\Omega}\tau(s,p)\dd s\dd p
+ =\Area k.
+ \label{eq:formal-Q-trace}
+\end{equation}
+Integrating from $0$ to $K$ gives
+\begin{equation}
+ \int_0^K\Area k\dd k=\frac{\Area}{2}K^2.
+ \label{eq:formal-total-phase}
+\end{equation}
+One full positive phase turn costs $2\pi$, and hence
+\[
+ \frac1{2\pi}\cdot\frac{\Area}{2}K^2
+ =\frac{\Area}{4\pi}K^2.
+\]
+This is exactly the P\'olya coefficient, with no numerical slack.
+
+Boundary integral operators quantizing the billiard map are semiclassical
+Fourier integral operators away from glancing; Hassell--Zelditch
+\cite{HassellZelditch} give a precise version for the standard boundary
+quantum map and emphasize that it is not globally unitary.  The matched
+impedance map has the complementary exact virtues: global unitarity and
+positive phase velocity.  The unresolved task is to transfer the Santal\'o
+trace budget to its oriented finite-rank phase window.
+
+\subsection{The exact missing sign}
+
+The normalization \eqref{eq:wa-mean-one} explains why the windowed trace has
+the same principal term as the full billiard phase.  Formally expand
+\[
+ w_1(e^{i\theta})=1+\sum_{m\neq0}\widehat w_1(m)e^{im\theta}.
+\]
+After a hyperbolic microlocal cutoff, the zero Fourier mode gives
+\eqref{eq:formal-Q-trace} by Santal\'o.  The nonzero modes correspond to
+iterates of the billiard relation; their traces are governed by periodic
+orbits.  The cutoff removal also introduces the glancing Airy region.
+Accordingly, the remaining inequality is a sign statement of the schematic
+form
+\begin{equation}
+ \underbrace{\text{periodic-orbit phase}}_{m\neq0}
+ +\underbrace{\text{glancing phase}}_{|p|\simeq1}
+ \leq0
+ \quad\text{after integration on }0<k<K.
+ \label{eq:missing-sign-schematic}
+\end{equation}
+An $o(K^2)$ or even an $O(K)$ estimate is not enough: a strict counterexample
+could be copied into many small components, making a boundary-order error
+extensive at the same scale as the area term.  What is needed is the sign in
+\eqref{eq:missing-sign-schematic}, not merely its asymptotic size.
+
+\status{\StatusGap\ for the passage from \eqref{eq:santalo} to
+\eqref{eq:ARS-phase}.}
+
+\section{Semiclassical diagnostics from scaled Robin asymptotics}
+
+The averaged-Robin formulation can be tested against the half-space model.
+Baur--Larson \cite{BaurLarson} study precisely the scaling in which the Robin
+parameter is proportional to the square root of the spectral cutoff.  Their
+boundary coefficient, specialized formally to the counting exponent and one
+tangential dimension, is
+\begin{equation}
+ L_{0,1}(t)
+ =\frac1\pi\left[
+ \frac4\pi\int_0^1\sqrt{1-s^2}\,
+ \frac{t}{t^2+s^2}\dd s-1\right],
+ \qquad t>0.
+ \label{eq:L01}
+\end{equation}
+It is strictly decreasing from $1/\pi$ to $-1/\pi$.
+
+For a fixed $t$, the expected two-term counting law in a smooth planar domain
+is
+\begin{equation}
+ N_R(tK;K)
+ =\frac{\Area}{4\pi}K^2
+ +\frac14L_{0,1}(t)\Per K+o(K).
+ \label{eq:scaled-Robin-two-term}
+\end{equation}
+At counting order, the full uniform theorem required to average
+\eqref{eq:scaled-Robin-two-term} over an unbounded $t$-range is not currently
+available in general geometry.  Baur--Larson explicitly identify the extension
+to counting order and general domains as open; positive-order Riesz asymptotics
+are known in much greater regularity, including the fixed-Robin results of
+Frank--Larson \cite{FrankLarsonRobin}.  Thus the next proposition is a rigorous
+calculation of the model coefficient, not a proof of an all-domain asymptotic.
+
+Define
+\begin{equation}
+ \overline L_a
+ :=\frac1{A_a}\int_a^\infty
+ \frac{L_{0,1}(t)}{1+t^2}\dd t.
+ \label{eq:Lbar-a}
+\end{equation}
+
+\begin{proposition}[The averaged boundary coefficient has the Dirichlet sign]
+For every $a\geq0$,
+\begin{equation}
+ \overline L_a<0.
+ \label{eq:Lbar-negative}
+\end{equation}
+In particular,
+\begin{align}
+ \overline L_0
+ &=\frac1\pi\left(\frac{4\log2}{\pi}-1\right)
+ =-0.0373879150\ldots,
+ \label{eq:Lbar0}\\
+ \overline L_1
+ &=\frac1\pi\left[
+ \frac8\pi\left(\frac32\log2-\log(1+\sqrt2)\right)-1\right]
+ =-0.1899584935\ldots.
+ \label{eq:Lbar1}
+\end{align}
+\end{proposition}
+
+\status{\StatusProved\ for the coefficient calculation.}
+
+\begin{proof}
+For $a=0$, interchange the two integrals in \eqref{eq:L01} and use
+\[
+ \int_0^\infty\frac{t\dd t}{(t^2+s^2)(1+t^2)}
+ =-\frac{\log s}{1-s^2}.
+\]
+The remaining integral is
+$-\int_0^{\pi/2}\log(\sin\theta)\dd\theta=(\pi/2)\log2$, which gives
+\eqref{eq:Lbar0}.
+
+The function $L_{0,1}(t)$ is decreasing.  The probability measure in
+\eqref{eq:rho-a} is the half-Cauchy law conditioned on $t\geq a$ and moves
+stochastically to the right as $a$ increases.  Therefore
+$\overline L_a\leq\overline L_0<0$.
+
+For $a=1$, the inner integral becomes
+\[
+ \int_1^\infty\frac{t\dd t}{(t^2+s^2)(1+t^2)}
+ =\frac{1}{2(1-s^2)}\log\frac{2}{1+s^2}.
+\]
+Using
+\[
+ \int_0^{\pi/2}\log(1+\sin^2\theta)\dd\theta
+ =\pi\log\frac{1+\sqrt2}{2}
+\]
+gives \eqref{eq:Lbar1}.
+\end{proof}
+
+\begin{corollary}[Conditional eventual inequality]
+If \eqref{eq:scaled-Robin-two-term} holds uniformly in the $t$-average defining
+$\cN_a(K)$, with an averaged $o(K)$ remainder, then
+\begin{equation}
+ \cN_a(K)
+ =\frac{\Area}{4\pi}K^2
+ +\frac14\overline L_a\Per K+o(K),
+ \label{eq:Na-two-term}
+\end{equation}
+and hence $\mathrm{ARS}_a$ holds for all sufficiently large $K$ for that fixed
+domain.
+\end{corollary}
+
+\status{\StatusConditional}
+
+\begin{remark}
+The failure of $\mathrm{ARS}_0$ at low frequency together with
+\eqref{eq:Lbar0} is a useful warning: even the correct strict sign of the
+second Weyl coefficient does not imply an all-energy counting inequality.
+The problem is the sign of every finite spectral jump.
+\end{remark}
+
+\section{The disk as an exact diagnostic}
+
+For the unit disk, the Helmholtz Dirichlet-to-Neumann map diagonalizes in the
+Fourier basis.  In angular mode $n\in\Z$,
+\begin{equation}
+ \mu_n(K)=K\frac{J_{|n|}'(K)}{J_{|n|}(K)}.
+ \label{eq:disk-Dtn}
+\end{equation}
+Hence, away from a Dirichlet zero,
+\begin{equation}
+ \cN_1(K)
+ =N_D(K)
+ +\sum_{n\in\Z}
+ \Phi_1\!\left(-\frac{J_{|n|}'(K)}{J_{|n|}(K)}\right).
+ \label{eq:disk-N1}
+\end{equation}
+Only finitely many terms are nonzero.  The following values were computed
+directly from \eqref{eq:disk-N1}, but no script or independent certificate for
+them is retained in the present corpus.  They were not reproduced in the
+current audit and remain a diagnostic, not a proof.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$K$ & $N_D(K)$ & phase correction & $\cN_1(K)$ & $K^2/4$\\
+\midrule
+$1$  & $0$   & $0.000000$ & $0.000000$ & $0.250000$\\
+$2$  & $0$   & $0.528517$ & $0.528517$ & $1.000000$\\
+$3$  & $1$   & $0.121532$ & $1.121532$ & $2.250000$\\
+$4$  & $3$   & $0.000000$ & $3.000000$ & $4.000000$\\
+$5$  & $3$   & $2.026998$ & $5.026998$ & $6.250000$\\
+$7$  & $8$   & $2.561334$ & $10.561334$ & $12.250000$\\
+$10$ & $21$  & $1.562060$ & $22.562060$ & $25.000000$\\
+$15$ & $51$  & $0.880528$ & $51.880528$ & $56.250000$\\
+$20$ & $92$  & $1.381199$ & $93.381199$ & $100.000000$\\
+$25$ & $144$ & $4.013282$ & $148.013282$ & $156.250000$\\
+$30$ & $209$ & $7.106567$ & $216.106567$ & $225.000000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\status{\StatusHeuristic\ and unreproduced numerical evidence for
+$\mathrm{ARS}_1$ on the disk.}
+
+The table also shows why replacing the average by its left endpoint is too
+strong.  The integer count $N_R(K;K)$ already exceeds $K^2/4$ at, for example,
+$K=3$: it equals $3$, whereas $K^2/4=2.25$.  The Cauchy-tail phase average is
+essential even on the most symmetric domain.
+
+\section{A collar realization and its wrong comparison sign}
+
+Formula \eqref{eq:uniform-boundary-phase} suggests attaching a collar.  A
+one-dimensional Dirichlet segment of length $\ell$ has endpoint
+Dirichlet-to-Neumann value
+\begin{equation}
+ K\cot(K\ell).
+ \label{eq:hair-Dtn}
+\end{equation}
+Thus $t=\cot\phi$ with $\phi=K\ell$, and the average defining $\cN_a$ is a
+uniform average over lengths
+\begin{equation}
+ 0<\ell<\frac{A_a}{K}.
+ \label{eq:collar-length-range}
+\end{equation}
+This realizes the scalar Robin phase by independent one-dimensional ``hairs''
+attached to the boundary.
+
+A genuine Euclidean collar also carries tangential kinetic energy.  For a
+tangential covariable $\eta$ in the hyperbolic region, its Dirichlet-to-Neumann
+symbol is
+\begin{equation}
+ b_\ell(\eta)
+ =q\cot(q\ell),
+ \qquad q=\sqrt{K^2-|\eta|^2}.
+ \label{eq:collar-symbol}
+\end{equation}
+For $0<K\ell\leq A_a\leq\pi/2$, the function
+$q\mapsto q\cot(q\ell)$ is decreasing.  Since $q\leq K$,
+\begin{equation}
+ b_\ell(\eta)\geq K\cot(K\ell).
+ \label{eq:collar-wrong-sign}
+\end{equation}
+The actual collar therefore imposes a stronger boundary penalty than the scalar
+Robin problem and has fewer eigenvalues.  Gluing a Euclidean collar gives a
+lower comparison for $N_R(tK;K)$, whereas \eqref{eq:ARS1} needs an upper
+comparison.
+
+\status{\StatusRefuted\ for the naive Euclidean-collar closure.}
+
+This calculation is still useful: the Cauchy-tail measure is geometrically
+canonical, but a successful dilation cannot be a local product collar.  It
+must preserve the ray-dependent normal momentum rather than replacing it by
+the maximum value $K$.
+
+\section{What a complete proof must now establish}
+
+The exact fixed-energy reduction leaves the following main analytic
+inequality.  Its phase formulation additionally depends on the unresolved
+spectral-flow/coarea input in Gap~\ref{gap:spectral-coarea}:
+\begin{equation}
+ \boxed{
+ \int_0^K
+ \Tr\bigl(w_1(\cU(k))\cQ(k)\bigr)\dd k
+ \leq\frac{\Area}{2}K^2.}
+ \label{eq:PB-final}
+\end{equation}
+The equivalent static target \eqref{eq:ARS-Dtn} is exact and does not depend on
+the coarea input.  The right side of \eqref{eq:PB-final} is the formal principal
+phase budget dictated by the exact geometric Santal\'o identity; identifying it
+with the full windowed trace and proving the required sign are separate tasks.
+Several possible proof architectures remain.
+
+\subsection{Operator-valued inner-function route}
+
+For complex $k$ in the upper half-plane, the impedance system is passive and
+$\cU(k)$ should be viewed as an operator-valued Schur function whose boundary
+values are unitary.  Green's identity gives the positive reproducing kernel
+behind \eqref{eq:Q-energy}.  A complete proof along this route would establish
+a Carleson-type inequality for the positive phase measure
+\begin{equation}
+ \dd\mu(k,\theta)
+ :=\Tr\bigl(E_{\cU(k)}(\dd\theta)\cQ(k)\bigr)\dd k
+ \label{eq:phase-measure}
+\end{equation}
+restricted to $J_1$, with Carleson constant $\Area/2$.  In one dimension this
+is exactly the elementary fact that an inner exponential of type $L$ has phase
+derivative $L$.  In the present infinite-dimensional setting, the essential
+point at $1$ and glancing make the required trace estimate nonstandard.
+
+\status{\StatusHeuristic}
+
+\subsection{Billiard Fourier-integral route}
+
+Microlocally identify the hyperbolic part of $\cU(k)$ with a unitary
+quantization of the billiard map, prove that the principal symbol of $\cQ(k)$
+is the chord time $\tau$, and then establish the integrated sign
+\eqref{eq:missing-sign-schematic}.  The new phase window solves the earlier
+trace divergence and the fixed-angle/Neumann defect.  What remains is global
+control through:
+\begin{enumerate}
+ \item periodic billiard returns, which are the nonzero Fourier modes of the
+ phase cutoff;
+ \item glancing, where the billiard canonical graph degenerates and the normal
+ form is Airy; and
+ \item corners or low regularity, to be recovered only after the smooth result.
+\end{enumerate}
+A mere trace expansion does not settle the sign.
+
+\status{\StatusGap}
+
+\subsection{Averaged-Robin coherent-state route}
+
+Prove \eqref{eq:ARS1} directly from \eqref{eq:N1-explicit}, keeping the
+$t$-average before any scalar phase-space relaxation.  The interval theorem
+shows that the Cauchy tail exactly cancels the staircase excess that defeats a
+fixed Robin parameter.  A successful two-dimensional argument would need an
+operator-valued spectral-averaging inequality, rather than an estimate of each
+$N_R(tK;K)$ separately.  Standard positive-order Riesz inequalities cannot be
+sent to counting order without reintroducing the endpoint loss already audited
+in the project.
+
+\status{\StatusGap}
+
+\subsection{A precise conjectural lemma}
+
+After Gap~\ref{gap:spectral-coarea}, the most economical phase target is the
+following.  Alternatively, one may attack the exact static inequality
+\eqref{eq:ARS-Dtn} directly.
+
+\begin{gap}[Windowed Wigner--Smith Santal\'o lemma]
+Let $\Omega\subset\R^2$ be bounded and smooth, let $\cU(k)$ be the matched
+impedance map, and let $\cQ(k)=-i\cU(k)^*\cU'(k)$.  Then for every $K>0$,
+\[
+ \int_0^K
+ \Tr\left(
+  4\,\1_{\{\arg z\in(3\pi/2,2\pi)\}}(\cU(k))\cQ(k)
+ \right)\dd k
+ \leq\frac{\Area}{2}K^2.
+\]
+\end{gap}
+
+This lemma is exactly \eqref{eq:PB-final} at $a=1$.  Together with
+Gap~\ref{gap:spectral-coarea}, it proves planar Dirichlet P\'olya; the exact
+static target \eqref{eq:ARS-Dtn} would prove P\'olya without that phase input.
+The lemma is stronger than an asymptotic local Weyl law, but weaker than all of
+the false pointwise, unwindowed, or fixed-Robin statements tested above.
+
+\section{Claim ledger and conclusion}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.43\textwidth}
+                              >{\raggedright\arraybackslash}p{0.18\textwidth}
+                              >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Claim} & \textbf{Status} & \textbf{Role}\\
+\midrule
+All-frequency unitarity of the matched impedance map
+& \StatusProved & Removes interior resonance poles.\\
+Dirichlet eigenfrequencies are fixed points of $\cU(k)$ with multiplicity
+& \StatusProved & Removes the fixed-angle phase offset.\\
+Positive Wigner--Smith generator and exact interior-energy identity
+& \StatusProved & Gives one-sided phase flow.\\
+Raw generator trace is not trace class
+& \StatusProved & Forces an oriented phase cutoff.\\
+Infinite-dimensional spectral-flow/coarea lemma
+& \StatusGap & Must justify the trace/eigenphase coarea formula at the essential point.\\
+Terminal-window phase-flow identity
+& \StatusConditional & Converts phase into the Cauchy-tail average once the coarea lemma holds.\\
+Exact fixed-energy Dirichlet-to-Neumann compensation formula
+& \StatusProved & Gives a static equivalent form of the same correction.\\
+Sharp interval inequality for every tail parameter $a$
+& \StatusProved & Exact one-dimensional Santal\'o model.\\
+Zero-threshold window $a=0$
+& \StatusRefuted & Fails universally at low frequency in two dimensions.\\
+Canonical $\det_2$ phase budget
+& \StatusConditional & Samples attractive Robin modes; the disk refutation still needs a uniform Bessel tail bound.\\
+Naive Euclidean-collar dilation
+& \StatusRefuted & Its boundary symbol has the wrong comparison sign.\\
+Averaged Robin boundary Weyl coefficient
+& \StatusProved & Is strictly negative for every $a\geq0$.\\
+Windowed Wigner--Smith Santal\'o inequality
+& \StatusGap & Main sign estimate after the coarea input; its static DtN form would prove P\'olya directly.\\
+Full planar Dirichlet P\'olya conjecture
+& \StatusGap & No complete proof obtained.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The Santal\'o program can therefore be pushed substantially farther than the
+previous fixed-Cayley construction.  Exact unitarity, exact Dirichlet spectral
+locations, positive phase velocity, finite trace after an oriented cutoff, and
+an exact fixed-energy averaged-Robin reduction are available simultaneously.
+The Robin spectral-flow interpretation is conditional on
+Gap~\ref{gap:spectral-coarea}.  After that technical input, the main substantive
+obstacle is the concrete inequality \eqref{eq:PB-final}; independently, its exact
+static form is \eqref{eq:ARS1}, equivalently \eqref{eq:ARS-Dtn}.
+
+The strongest evidence for this formulation is structural rather than
+numerical: its interval model is exact; the geometric Santal\'o coefficient is
+exact; its averaged model boundary coefficient has the correct strict sign; and
+several natural but overstrong variants fail for identifiable reasons.  The missing theorem
+must use integrated phase cancellation.  Neither a pointwise dwell-time bound,
+a fixed Robin inequality, the canonical $\det_2$ regularization, nor a local
+collar comparison can supply it.
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G. P\'olya,
+On the eigenvalues of vibrating membranes,
+\emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+
+\bibitem{GillmanBarnettMartinsson}
+A. Gillman, A. H. Barnett, and P.-G. Martinsson,
+A spectrally accurate direct solution technique for frequency-domain scattering
+problems with variable media,
+\emph{BIT Numer. Math.} \textbf{55} (2015), 141--170.
+
+\bibitem{HassellZelditch}
+A. Hassell and S. Zelditch,
+Quantum ergodicity of boundary values of eigenfunctions,
+\emph{Comm. Math. Phys.} \textbf{248} (2004), 119--168.
+
+\bibitem{GrebenkovLevitinPolterovich}
+D. S. Grebenkov, M. Levitin, and I. Polterovich,
+Spectral properties of the Dirichlet-to-Neumann map for the Helmholtz equation,
+\href{https://arxiv.org/abs/2604.11526}{arXiv:2604.11526}, 2026.
+
+\bibitem{BaurLarson}
+M. Baur and S. Larson,
+Optimizing Riesz means of Robin Laplace operators on cuboids in a semiclassical
+limit,
+\href{https://arxiv.org/abs/2604.11076}{arXiv:2604.11076}, 2026.
+
+\bibitem{FrankLarsonRobin}
+R. L. Frank and S. Larson,
+Spectral asymptotics for Robin Laplacians on Lipschitz sets,
+\href{https://arxiv.org/abs/2410.22238}{arXiv:2410.22238v2}, 2025.
+
+\bibitem{FLPSannuli}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70425.
+
+\bibitem{JiangLin}
+R. Jiang and F. Lin,
+P\'olya's conjecture up to $\eps$-loss and quantitative estimates for the
+remainder of Weyl's law,
+\emph{Comm. Pure Appl. Math.} (2026), e70058.
+
+\end{thebibliography}
+
+\end{document}

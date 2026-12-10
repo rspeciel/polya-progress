@@ -1,0 +1,272 @@
+% Created: 2026-11-19
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{2em}
+\title{The shortest closed tour through a collection of Dirichlet holes}
+\author{}\date{19 November 2026}
+\begin{document}\maketitle
+
+The exterior version of planar P\'olya asks whether the joint spectral
+loss of a finite collection of disjoint disks dominates its total
+area times $E/(4\pi)$ at every energy. The
+\href{../all-domains/2026-09-11-proof-synthesis.tex}{exterior reduction}
+gives the full equivalence and a two-disk obstruction to superadditivity.
+We determine which collections interact for a test of given frequency
+bandwidth, and show that every interaction of order at least two
+takes both signs at arbitrarily high energies, even after integration.
+The probabilistic starting point is the many-body Brownian-loop
+formula of \href{https://arxiv.org/abs/1112.3274}{Schaden, equations
+(7)--(12) and Theorem 2.2}. A two-boundary version appears in the
+\href{../eccentric-annuli/2026-10-15-eccentric-global-record.tex}
+{eccentric-annulus investigation}. The arguments here derive the
+assertions below directly from planar bridge and Fourier identities.
+For the relation between ray lengths and relative trace singularities
+in obstacle scattering, see
+\href{https://doi.org/10.1007/s40316-021-00188-0}{Fang and Strohmaier}.
+
+\section{The interaction and its time scale}
+Let $K_1,\ldots,K_m$ be pairwise disjoint closed planar disks of positive
+radii, $m\ge2$. For nonempty $S\subset\{1,\ldots,m\}$ put
+$K_S=\bigcup_{i\in S}K_i$. Write $\mu_K$ for the nonnegative loss
+measure with Laplace transform
+\begin{equation}\label{e:heat}
+ \int_0^\infty e^{-tE}\,d\mu_K(E)
+  =\frac1{4\pi t^2}\E|K-\sqrt t\,\mathcal R| .
+\end{equation}
+Here $\mathcal R$ is the range of a planar Brownian bridge from zero to
+zero in unit time with generator $\Delta$. For these smooth obstacles
+$d\mu_K(E)=\xi_K(E)\,dE$ in the exterior normalization of the cited
+reduction ($\xi_K=-\sigma_K(\sqrt E)$).
+The arguments below only require the measure formulation.
+
+Indeed, place copies of $K$ in square cells of side $L$ exceeding
+its diameter, with $K$ inside a single cell. The free count less the
+hard count, averaged in normalized Haar measure over quasiperiodic
+twists, defines a nonnegative function $l_L(E)$ by min--max.
+Its Laplace transform is the relative heat trace per cell divided
+by $t$. Averaging the twisted heat kernels cancels every nonzero
+winding sector. The diagonal of the surviving kernel is the
+free plane diagonal times the probability that a bridge avoids the
+periodic obstacle. Consequently the transform of $l_L(E)\,dE$ is the
+right side of \eqref{e:heat} with the sausage projected modulo $L$.
+For each path its projected area eventually equals its plane area.
+It is bounded by $\pi(R+\sqrt t\sup|\beta|)^2$ for $K\subset B_R$.
+The bridge maximum has a Gaussian tail, by the one-dimensional
+reflection principle applied to its two coordinates. Dominated
+convergence, local vague compactness of positive measures, and
+uniqueness of the Laplace transform yield \eqref{e:heat}.
+For passage to the limit at $t$ use the uniform exponential moment
+at $t/2$ to discard the tail. The same formula at $t=1/H$ gives
+$\mu_K([0,H])=O_K((1+H)^2)$ for $H\ge1$.
+
+Define the signed interaction measure and the shortest tour length by
+\[
+ \nu=\sum_{\varnothing\ne S\subset\{1,\ldots,m\}}
+                      (-1)^{|S|+1}\mu_{K_S},\qquad
+ \ell=\min_{\pi,\,x_i\in K_i}
+       \sum_{j=1}^{m}|x_{\pi(j+1)}-x_{\pi(j)}| ,
+ \quad \pi(m+1)=\pi(1).
+\]
+The minimum ranges over cyclic orders and one point in each disk.
+For $m=2$ the length is twice the boundary gap.
+Inclusion--exclusion at each fixed path gives the positive quantity
+\begin{equation}\label{e:inter}
+ F(t):=\int e^{-tE}\,d\nu(E)
+  =\frac1{4\pi t^2}\E\left|\bigcap_{i=1}^m
+                              (K_i-\sqrt t\,\mathcal R)\right|.
+\end{equation}
+
+\begin{theorem}\label{th:tour}
+For every such fixed collection, $F(t)>0$ for $t>0$, and
+$\displaystyle\lim_{t\downarrow0}4t\log F(t)=-\ell^2$.
+\end{theorem}
+\begin{proof}
+Let $X(s)=\sqrt t\,\beta(s)$ on $[0,1]$. Choose a tour with all
+vertices in the disk interiors and length arbitrarily close to
+$\ell$ (perturb a minimizing tour). Start in a small ball about
+its first vertex, and prescribe the subsequent arrival times
+proportional to the edge lengths, including the last return.
+The Gaussian bridge density of the successive positions, for a
+given start $x$, has exponential factor
+\[
+ \exp\left(-\frac1{4t}\sum_j
+              |z_{j+1}-z_j|^2/(s_{j+1}-s_j)\right),\quad z_1=z_{m+1}=x.
+\]
+At the prescribed vertices this sum equals the tour length squared.
+Integrate the intermediate positions and $x$ in sufficiently small
+fixed balls inside the disks. Their volumes are positive, and
+the density prefactor is a fixed power of $t$ times a constant.
+This proves positivity and the asserted lower rate by shrinking the balls.
+
+For the upper rate let $\mathcal H$ be the event that some translate
+of the bridge hits all the disks. Fix $\eta>0$ and sample $X$ on a
+regular mesh of $M$ intervals. Except on an event of probability
+$C M\exp(-c M\eta^2/t)$, each bridge value is within $\eta$ of its
+preceding mesh value. This bound follows from
+$X(s)=\sqrt{2t}(W(s)-sW(1))$ in law, the Gaussian bound for the
+maximum of a Brownian increment on each interval and that for
+$|W(1)|/M$. On $\mathcal H$ outside the exceptional event, a translate
+of the closed mesh polygon visits every disk enlarged by $\eta$.
+If $\ell_\eta$ denotes the resulting tour minimum, the polygon has
+length at least $\ell_\eta$, by the triangle inequality in its order
+of visits. Thus $M\sum_j|\Delta X_j|^2\ge\ell_\eta^2$.
+This mesh energy has law $2t\chi^2_{2(M-1)}$ because the increments
+are independent planar Gaussian increments conditioned on zero sum.
+At fixed $\eta$, choose $M$ large enough that the exceptional-event
+rate is smaller than $-\ell^2/4$. The chi-square tail then gives
+$\limsup_{t\downarrow0}4t\log\mathbb P(\mathcal H)\le-\ell_\eta^2$.
+Moving each enlarged-disk vertex by at most $\eta$ gives
+$\ell_\eta\ge\ell-2m\eta$. The random intersection area is bounded
+by $\pi(R+\sup|X|)^2$ and has uniformly bounded moments of every fixed
+order for $0<t\le1$. H\"older's inequality with exponent $p$, followed
+by $p\to\infty$ and $\eta\downarrow0$, proves the upper rate in
+\eqref{e:inter}.
+\end{proof}
+
+\section{An exact bandwidth cutoff}
+Form the even tempered distribution on the length line
+\[
+ U(s)=\int_{[0,\infty)}\cos(s\sqrt E)\,d\nu(E)
+\]
+by pairing first against Schwartz functions in $s$. The polynomial
+growth proved above justifies this definition.
+\begin{theorem}\label{th:wave}
+$U$ vanishes on $(-\ell,\ell)$ and $\ell$ belongs to $\supp U$.
+In particular every even Schwartz test $g$ in wavenumber with
+$\supp\widehat g\subset(-\ell,\ell)$ satisfies
+$\int g(\sqrt E)\,d\nu(E)=0$, using Fourier phase $e^{-isk}$.
+\end{theorem}
+\begin{proof}
+The Gaussian Fourier identity gives
+$\langle U,e^{-u s^2}\rangle=\sqrt{\pi/u}\,F(1/(4u))$ for $u>0$.
+Define a compactly supported distribution on the real line by
+\[
+ \langle D,\varphi\rangle
+    =\langle U,e^{-s^2}\varphi(e^{-s^2})\rangle .
+\]
+It has support in $[0,1]$. Its moments $m_n=\langle D,x^n\rangle$
+equal $\sqrt{\pi/(n+1)}\,F(1/(4(n+1)))$. Theorem~\ref{th:tour}
+gives $\lim |m_n|^{1/n}=e^{-\ell^2}$.
+
+For a nonzero distribution $D$ supported in $[0,1]$,
+$\max\supp D=\limsup |m_n|^{1/n}$. Indeed, for any
+$b>\max\supp D$, a smooth cutoff and the finite order bound give
+$|m_n|\le C_b(1+n)^q b^n$. Conversely, the Cauchy transform
+$\langle D,(z-x)^{-1}\rangle$ equals
+$\sum_{n\ge0}m_n z^{-n-1}$ for $|z|>1$, by convergence of all
+derivatives near the support. The series continues it across the
+real axis wherever $x>\limsup |m_n|^{1/n}$, simultaneously from the
+upper and lower half-planes. The difference of the boundary values
+recovers $-2\pi iD$, as follows by convolving with the Poisson
+approximate identity. Hence $D$ vanishes on this interval.
+
+Away from $s=0$, the map $s\mapsto e^{-s^2}$ is one-to-one on each
+half-line and evenness makes the two pullback contributions identical.
+It follows that $U$ vanishes on $0<|s|<\ell$ and has support at $\ell$.
+If $U$ had a residual term supported at zero in this gap, it would be
+a linear combination of even delta derivatives there. Under the
+displayed transform the highest such derivative, of order $2j$, has
+a nonzero coefficient of $\varphi^{(j)}(1)$, giving support of $D$
+at $1$. This is excluded by $e^{-\ell^2}<1$. Fourier inversion
+proves the test assertion.
+\end{proof}
+
+For disks with mutual boundary gaps at least $d>0$, an order-$j$
+interaction with $j\ge2$ has tour length at least $jd$. By Boolean
+inversion, a test with Fourier support compactly contained in
+$(-T,T)$ measures the full collection loss exactly from the
+singleton losses and interactions of subsets with $\ell_J<T$.
+Consequently it needs no interactions of order $j\ge T/d$.
+There is no uniform positive separation in the exterior reduction.
+
+\begin{theorem}[Sharp area inequality at finite bandwidth]\label{th:band}
+Let $d$ be the smallest boundary gap of the disks. For every nonzero
+nonnegative even Schwartz function $g$ with
+$\supp\widehat g\subset(-2d,2d)$,
+\[
+ \int g(\sqrt E)\,d\mu_{K_{\{1,\ldots,m\}}}(E)
+       >\frac{\sum_i|K_i|}{4\pi}\int_0^\infty E\,g(\sqrt E)\,dE.
+\]
+The spectral window may be centered at any wavenumber.
+\end{theorem}
+\begin{proof}
+Every nonsingleton tour has length at least $2d$. By
+Theorem~\ref{th:wave} and Boolean inversion the left side is exactly
+the sum of the tested one-disk losses. Each individual disk has
+$\xi_{K_i}(E)>|K_i|E/(4\pi)$ for every $E>0$ by the
+\href{../all-domains/2026-09-11-proof-synthesis.tex}{one-disk
+Nicholson inequality}. Integrate and sum. For example, take a real
+even nonzero Schwartz function $\varphi$ whose Fourier transform
+has compact support in $(-d,d)$. The tests
+$\varphi(k-k_0)^2+\varphi(k+k_0)^2$ work for every $k_0$.
+\end{proof}
+
+\section{Sign changes after smoothing}
+\begin{lemma}\label{l:flat}
+Suppose $\tau$ is a signed measure on $[0,\infty)$ with polynomial
+growth in total variation. If its Laplace transform is strictly
+positive on $(0,\infty)$ and is $O(t^n)$ at zero for every $n$,
+then $\tau$ has both signs on $(H,\infty)$ for every finite $H$.
+\end{lemma}
+\begin{proof}
+If $\tau$ has one sign beyond $H>0$, integrate the nonnegative
+function $e^{-tE}((1-e^{-tE})/t)^n$ against $\tau$.
+Expanding the power gives a finite difference of the assumed flat
+transform divided by $t^n$, which tends to zero. As $t\downarrow0$
+the test increases to $E^n$. Bounded convergence on $[0,H]$ and
+monotone convergence on its one-signed complement give finiteness
+of every absolute moment and vanishing of every signed moment.
+For $B>H$ this yields
+$|\tau|([B,\infty))\le(H/B)^n|\tau|([0,H])$ for every $n$.
+The resulting compactly supported measure with zero moments
+vanishes, contradicting strict positivity of its transform.
+\end{proof}
+
+Apply the lemma to $\nu$, or to $\nu*\rho$ for any nonzero positive
+measure $\rho$ on $[0,\infty)$ of polynomial growth. Multiplication
+by its Laplace transform preserves strict positivity and flatness,
+by Theorem~\ref{th:tour}. This includes all positive-order Riesz
+integrals and every fixed-width moving integral in energy. Thus both
+signs occur arbitrarily far out for every one of these tests. To
+prove P\'olya one must bound the adverse interaction by the available
+one-disk excess and contributions of the other subsets. Its sign
+alone cannot furnish that bound.
+
+\section*{Handoff}
+\begin{description}
+\item[Objective and exact claim.] Determine the time scale, wavenumber
+bandwidth and possible signs of the interaction of a fixed disk collection.
+\item[Status.] Theorems~\ref{th:tour}, \ref{th:wave} and \ref{th:band} and the tail
+sign result are proved. The full area inequality remains open.
+\item[Hypotheses, conventions, and domain or data regime.] Finitely many
+pairwise disjoint compact planar disks of positive radii; exterior
+Dirichlet loss, generator $\Delta$, energy $E=k^2$.
+\item[Inputs read and canonical dependencies.] The project strategy,
+failure register, September exterior disk reduction and its Brownian
+sausage and two-disk inequalities. The measure proof avoids using a
+pointwise limit of scattering phases.
+\item[Established result or first unresolved implication.] The shortest
+tour gives the precise edge of the length-distribution support. Uniform
+control of the remaining interaction at a sharp counting threshold is open.
+\item[Attempts ruled out, with the precise obstruction.] Assigning a
+fixed eventual sign even to a Riesz integral of the interaction fails
+for every configuration of order at least two.
+\item[Files created or changed.] This investigation and its index entry.
+\item[Numerical evidence and unavailable material.] No numerical inputs.
+\item[Checks actually completed and their limits.] Finite Gaussian
+bridge estimates, Laplace normalization, moment inversion and endpoint
+support checked analytically. No estimate of the size of an oscillation.
+\item[Next decisive calculation or lemma.] For separated pairs, bound
+the negative interaction in a spectral window by the sum of the two
+one-disk excesses while shrinking the width of that window to zero.
+\end{description}
+\end{document}

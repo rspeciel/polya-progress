@@ -1,0 +1,1553 @@
+% Created: 2026-09-08
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{attempt}[theorem]{Proof architecture}
+\newtheorem{gap}[theorem]{Open step}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+\definecolor{sourceblue}{RGB}{35,75,145}
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusSource}{\textcolor{sourceblue}{\textsc{Established in the supplied corpus}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\indm}{\operatorname{ind}_{-}}
+\newcommand{\DtN}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cN}{\mathfrak N}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathsf S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\widecheck}{\vphantom{A}}
+% BasicTeX-compatible script letters; avoids the optional rsfs font package.
+\newcommand{\mathscr}{\mathcal}
+
+\hypersetup{
+  pdftitle={Planar Dirichlet Polya: Reilly completion, chiral Dirac models, and endpoint routes},
+  pdfauthor={Working research notes}
+}
+
+\title{Planar Dirichlet P\'olya:\\
+\large Reilly boundary completion, chiral Dirac models, and conformal endpoint estimates}
+\author{Working research notes}
+\date{9 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(0<\lambda_1(\Omega)\leq\lambda_2(\Omega)\leq\cdots\) be the
+Dirichlet eigenvalues of a bounded planar domain.  P\'olya's conjecture is
+\[
+  \lambda_k(\Omega)\geq \frac{4\pi k}{|\Omega|},\qquad k\geq1.
+\]
+This manuscript does not prove the conjecture.  It separates complete
+arguments, exact reformulations, conditional reductions, and unsupported steps,
+while leaving the general conventions and current literature to files 00 and 01.
+
+The principal independent theorem in this file is a second-order refinement of the planar
+complex-gradient Fourier method.  For a \(C^3\) strictly convex domain with
+positive curvature \(\kappa\), set
+\[
+  c_\Omega:=1+\frac1{4|\Omega|}\int_{\partial\Omega}\frac{\dd s}{\kappa}.
+\]
+A polarized Reilly identity makes the normalized trace-free Hessians orthonormal
+after adjoining an explicit boundary channel.  A spin-two plane wave cancels the
+boundary distribution produced by zero extension and gives an averaged
+\(r^{-4}\) Fourier occupancy bound.  Combining it with the order-zero and
+complex-gradient caps yields
+\[
+  N_\Omega(E)\leq L(c_\Omega)\frac{|\Omega|}{4\pi}E,
+\]
+where \(L(c)<1.8576766739\ldots\) for
+\(c<2.3576766739\ldots\).  For the disk, \(c=3/2\) and this method gives
+\(L=1.8307057499\ldots\).  This remains weaker than P\'olya, but it is a
+rigorous realization of the previously missing second derivative and identifies
+the precise curvature cost of the boundary correction.  It is numerically
+superseded by the universal factor-\(3/2\) theorem in file 12, but its
+boundary-jet mechanism is distinct.
+
+Several exact endpoint formulations are then developed.  The complex gradient is
+the polar isometry of \(2\partial_{\bar z}:H^1_0(\Omega)\to L^2(\Omega)\), with
+defect space the anti-holomorphic Bergman space.  This gives a chiral zigzag Dirac
+operator whose positive spectrum is \(\{\sqrt{\lambda_j}\}\), and a restricted
+Cauchy transform whose singular values are \(2/\sqrt{\lambda_j}\).  On a simply
+connected domain, conformal transplantation turns P\'olya exactly into a sharp
+endpoint weak-Schatten estimate for
+\(M_{f'}(-\Delta_{\mathbb D})^{-1}M_{\overline{f'}}\), where \(f\) is univalent.
+A Feynman--Kac calculation turns it into complete monotonicity of an expected
+Brownian-bridge erosion deficit.  The distinct Clark-measure and chord-transport
+continuations of the impedance route are also retained, while the canonical
+impedance analysis and its spectral-flow gap remain in file 08.  The exact
+missing lemma in each route is stated explicitly.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope, imports, and status}
+
+\status{\StatusGap\ for arbitrary bounded planar domains.}
+This file does not re-prove the project conventions, literature survey, or
+first-order complex-gradient estimate.  Those are owned by
+\path{README.md}, \path{reference/01_state_of_the_art.tex}, and
+\path{research/all-domains/2026-09-11-note-02-complex-gradient-bound.tex}, respectively.  Its independent content is
+the finite derivative hierarchy, the Reilly boundary completion, Hardy--Dirac
+and conformal endpoint models, Brownian-bridge geometry, and the nodal-index
+route.  The impedance construction belongs to
+\path{research/general-routes/2026-08-09-note-08-impedance-robin-flow.tex}; only its genuinely distinct Clark and chord
+continuations are retained here.
+
+For reference, let
+\[
+  N_{\leq}(E):=\#\{j:\lambda_j\leq E\}.
+\]
+P\'olya's conjecture is
+\begin{equation}
+  N_{\leq}(E)\leq \frac{|\Omega|}{4\pi}E.
+  \label{eq:polya-count}
+\end{equation}
+No argument below proves this estimate.
+
+\subsection{Imported first-order data}
+
+The following notation and inequalities are recorded only so that the new
+second-order calculations are independently readable.  Their proof and
+sharpness analysis are canonical in \path{research/all-domains/2026-09-11-note-02-complex-gradient-bound.tex}.  Use
+the unitary Fourier transform
+\[
+  \widehat f(\xi)=\frac1{2\pi}\int_{\R^2}e^{-ix\cdot\xi}f(x)\dd x,
+  \qquad
+  D:=\partial_x+i\partial_y=2\partial_{\bar z}.
+\]
+For a real orthonormal Dirichlet eigenbasis \((u_j)\), extended by zero, set
+\[
+  m=N_{\leq}(E),\qquad
+  F(\xi):=\sum_{j=1}^{m}|\widehat u_j(\xi)|^2,
+  \qquad
+  M:=\frac{|\Omega|}{4\pi^2}.
+\]
+Bessel's inequality for \(u_j\) and \(Du_j/\sqrt{\lambda_j}\), together with
+Parseval, gives
+\begin{align}
+  F(\xi)&\leq M,\qquad
+  F(\xi)\leq M\frac{E}{|\xi|^2},
+  \label{eq:q01-caps}\\
+  \int_{\R^2}F(\xi)\dd\xi&=m,\qquad
+  \int_{\R^2}|\xi|^2F(\xi)\dd\xi
+  =\sum_{j=1}^{m}\lambda_j\leq mE.
+  \label{eq:mass-moment}
+\end{align}
+After angular averaging and \(x=|\xi|^2/E\), this becomes
+\begin{equation}
+  0\leq\phi(x)\leq\min(1,x^{-1}),
+  \qquad
+  \int_0^\infty(x-1)\phi(x)\dd x\leq0.
+  \label{eq:q1-LP}
+\end{equation}
+If \(b_*>1\) solves
+\begin{equation}
+  b_*-1-\log b_*=\frac12,
+  \label{eq:bstar}
+\end{equation}
+the sharp mass bound for these data is
+\[
+  \int_0^\infty\phi\leq L_*:=1+\log b_*
+  =1.857676673945899\ldots.
+\]
+This yields the first-order constant \(4\pi/L_*\); the stronger universal
+factor-\(3/2\) theorem is owned by
+\path{research/all-domains/2026-09-11-note-12-three-halves-polya-bound.tex}.
+
+\section{What a finite derivative hierarchy would buy}
+\label{sec:hierarchy}
+
+The first-order constant is not accidental.  The exact endpoint improvement from
+any hypothetical scalar derivative level can be computed.
+
+\begin{proposition}[Sharp order-\(q\) hierarchy constant]
+\label{prop:q-hierarchy}
+Fix an integer \(q\geq1\).  Suppose that for every finite Dirichlet spectral
+subspace with real orthonormal basis \(u_1,\dots,u_m\), there is an orthonormal
+scalar family \(w_1^{(q)},\dots,w_m^{(q)}\) supported in \(\overline\Omega\) such
+that
+\begin{equation}
+  |\widehat w_j^{(q)}(\xi)|^2
+  =\left(\frac{|\xi|^2}{\lambda_j}\right)^q
+    |\widehat u_j(\xi)|^2.
+  \label{eq:q-hierarchy-hyp}
+\end{equation}
+Then
+\begin{equation}
+  N_{\leq}(E)\leq L_q\frac{|\Omega|}{4\pi}E.
+  \label{eq:q-hierarchy-bound}
+\end{equation}
+For \(q=1\), \(L_1=L_*\).  For \(q>1\), let \(b_q>1\) be the unique solution
+of
+\begin{equation}
+  b_q-1-\frac{1-b_q^{1-q}}{q-1}=\frac{q}{q+1}.
+  \label{eq:bq}
+\end{equation}
+Then
+\begin{equation}
+  L_q=1+\frac{1-b_q^{1-q}}{q-1}
+     =b_q-\frac{q}{q+1}.
+  \label{eq:Lq}
+\end{equation}
+Moreover, \(L_q\to1\) and \(b_q\to2\) as \(q\to\infty\).
+\end{proposition}
+
+\begin{proof}
+For the modes with \(\lambda_j\leq E\), Bessel's inequality applied to the
+family \(w_j^{(q)}\) gives the occupancy cap
+\[
+  F(\xi)\leq M\min\left(1,\frac{E^q}{|\xi|^{2q}}\right).
+\]
+Because each \(w_j^{(q)}\) has norm one, Parseval and
+\eqref{eq:q-hierarchy-hyp} give
+\[
+  \int_{\R^2}|\xi|^{2q}|\widehat u_j(\xi)|^2\dd\xi=\lambda_j^q.
+\]
+After the same radial normalization as before, one obtains
+\[
+  0\leq\phi(x)\leq\min(1,x^{-q}),
+  \qquad
+  \int_0^\infty(x^q-1)\phi(x)\dd x\leq0.
+\]
+The optimizer fills the cap up to \(b_q\): it equals one on \([0,1]\), equals
+\(x^{-q}\) on \((1,b_q]\), and vanishes afterward.  Its moment constraint is
+\[
+  -\frac{q}{q+1}
+  +\int_1^{b_q}(1-x^{-q})\dd x=0,
+\]
+which is exactly \eqref{eq:bq}.  Its mass is \eqref{eq:Lq}.  The same dual
+argument as in the sharp linear program in
+\path{research/all-domains/2026-09-11-note-02-complex-gradient-bound.tex}, now with the multiplier
+\(1-\alpha(x^q-1)\), proves optimality.  The asymptotics follow directly from
+\eqref{eq:bq}: \(b_q=2+O(q^{-1})\) and
+\(L_q=1+(q-1)^{-1}+o(q^{-1})\).
+\end{proof}
+
+\begin{center}
+\begin{tabular}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+\(q\) & \(b_q\) & \(L_q\) & \(4\pi/L_q\)\\
+\midrule
+1 & 2.357676674 & 1.857676674 & 6.764562849\\
+2 & 2.215250437 & 1.548583770 & 8.114750300\\
+3 & 2.140913289 & 1.390913289 & 9.034618272\\
+4 & 2.097195510 & 1.297195510 & 9.687337425\\
+5 & 2.069709400 & 1.236376066 & 10.16387405\\
+10 & 2.020003599 & 1.110912690 & 11.31175360\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{corollary}[Infinite scalar hierarchy would prove P\'olya]
+If the hypothesis of Proposition~\ref{prop:q-hierarchy} holds for arbitrarily
+large \(q\), then \eqref{eq:polya-count} follows by sending \(q\to\infty\).
+\end{corollary}
+
+\begin{warning}[The hypothesis fails for the naive second derivative]
+For the zero extension \(\widetilde u\) of a Dirichlet function,
+\(D\widetilde u=\1_\Omega Du\), but
+\(D^2\widetilde u\) contains a boundary measure proportional to
+\(\partial_\nu u\).  Therefore \(|\xi|^4|\widehat u|^2\) is not the Fourier
+energy of an \(L^2\) function supported in \(\overline\Omega\).  The next
+section repairs this defect by adjoining the missing boundary channel; it does
+not produce the pure hypothesis \eqref{eq:q-hierarchy-hyp}.
+\end{warning}
+
+\section{A rigorous second-order completion by Reilly's identity}
+\label{sec:reilly}
+
+The second derivative does not disappear; it splits into an interior spin-two
+field and a boundary normal-derivative field.  On a strictly convex domain the
+curvature supplies exactly the positive boundary metric needed to make this split
+orthogonal.
+
+Throughout this section, \(\Omega\) is a bounded \(C^3\) strictly convex planar
+domain, \(\nu\) is the outward unit normal, and \(\kappa>0\) is the curvature
+normalized so that a circle of radius \(R\) has \(\kappa=R^{-1}\).  We use the
+complexification of real Hilbert spaces and the convention
+\(\ip{f}{g}=\int f\overline g\).
+
+For a real-valued function define its trace-free Hessian vector
+\begin{equation}
+  Tu:=\bigl(u_{xx}-u_{yy},\,2u_{xy}\bigr).
+  \label{eq:T-def}
+\end{equation}
+
+\begin{lemma}[Polarized planar Reilly identity]
+\label{lem:reilly}
+For \(u,v\in H^2(\Omega)\cap H^1_0(\Omega)\),
+\begin{equation}
+  \int_\Omega Tu\cdot Tv\dd x
+  +2\int_{\partial\Omega}\kappa\,\partial_\nu u\,\partial_\nu v\dd s
+  =\int_\Omega \Delta u\,\Delta v\dd x.
+  \label{eq:reilly-T}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The polarized Reilly formula in the Euclidean plane, specialized to functions
+vanishing on the boundary, is
+\begin{equation}
+  \int_\Omega\bigl(\Delta u\,\Delta v-D^2u:D^2v\bigr)\dd x
+  =\int_{\partial\Omega}\kappa\,\partial_\nu u\,\partial_\nu v\dd s;
+  \label{eq:standard-reilly}
+\end{equation}
+see \cite{Reilly1977}.  The elementary identity
+\[
+  Tu\cdot Tv=2D^2u:D^2v-\Delta u\,\Delta v
+\]
+combined with \eqref{eq:standard-reilly} gives \eqref{eq:reilly-T}.
+\end{proof}
+
+\begin{proposition}[The spin-two orthonormal family]
+\label{prop:W-ON}
+For a real orthonormal Dirichlet eigenbasis \((u_j)\), define
+\begin{equation}
+  W_j:=\left(
+    \frac{Tu_j}{\lambda_j},
+    \frac{\sqrt{2\kappa}\,\partial_\nu u_j}{\lambda_j}
+  \right)
+  \in L^2(\Omega;\C^2)\oplus L^2(\partial\Omega;\C).
+  \label{eq:Wj}
+\end{equation}
+Then \((W_j)\) is orthonormal.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:reilly} to \(u_i,u_j\).  Since
+\(\Delta u_j=-\lambda_j u_j\), the right side is
+\(\lambda_i\lambda_j\delta_{ij}\).  Division by
+\(\lambda_i\lambda_j\) gives the assertion.
+\end{proof}
+
+The boundary component in \eqref{eq:Wj} is not optional: it is precisely what
+cancels the distribution created by the second derivative of the zero extension.
+For \(\eta=(\eta_1,\eta_2)\in\R^2\), put
+\begin{equation}
+  s(\eta):=(\eta_1^2-\eta_2^2,\,2\eta_1\eta_2).
+  \label{eq:spin-map}
+\end{equation}
+If \(|\eta|=1\), then \(|s(\eta)|=1\); in angular coordinates, \(s\) doubles
+the angle.
+
+\begin{lemma}[Boundary distribution of the trace-free Hessian]
+\label{lem:T-distribution}
+Let \(u\in H^2(\Omega)\cap H^1_0(\Omega)\), and let \(\widetilde u\) be its
+zero extension.  In distributions on \(\R^2\),
+\begin{equation}
+  T\widetilde u
+  =\1_\Omega Tu-s(\nu)\,\partial_\nu u\,\delta_{\partial\Omega}.
+  \label{eq:T-distribution}
+\end{equation}
+Consequently,
+\begin{equation}
+  \widehat{\1_\Omega Tu}(\xi)
+  -\frac1{2\pi}\int_{\partial\Omega}
+      e^{-ix\cdot\xi}s(\nu)\partial_\nu u\dd s
+  =-|\xi|^2s(\xi/|\xi|)\widehat u(\xi)
+  \label{eq:T-fourier}
+\end{equation}
+for \(\xi\neq0\).
+\end{lemma}
+
+\begin{proof}
+The first distributional derivative of the zero extension has no boundary term
+because the trace of \(u\) vanishes.  Differentiating once more gives
+\[
+  \partial_i\partial_j\widetilde u
+  =\1_\Omega\partial_i\partial_j u
+   -\nu_i\nu_j\partial_\nu u\,\delta_{\partial\Omega},
+\]
+since \(\nabla u=(\partial_\nu u)\nu\) on the boundary.  Taking the two
+trace-free combinations gives \eqref{eq:T-distribution}.  The Fourier symbol of
+\(T\) is \(-s(\xi)=-|\xi|^2s(\xi/|\xi|)\), proving
+\eqref{eq:T-fourier}.
+\end{proof}
+
+For \(\xi=r\omega\), \(r>0\), \(\omega\in S^1\), define
+\[
+  e_\xi(x):=\frac1{2\pi}e^{ix\cdot\xi},
+  \qquad
+  a_\omega:=-s(\omega),
+\]
+and the interior-boundary test vector
+\begin{equation}
+  \Psi_\xi:=\left(
+    a_\omega e_\xi,
+    -\frac{a_\omega\cdot s(\nu)}{\sqrt{2\kappa}}e_\xi
+  \right).
+  \label{eq:Psi-xi}
+\end{equation}
+
+\begin{proposition}[Spin-two Fourier occupancy]
+\label{prop:q2-occupancy}
+For every \(r>0\) and \(\omega\in S^1\),
+\begin{equation}
+  \sum_{j=1}^\infty
+  \frac{r^4}{\lambda_j^2}|\widehat u_j(r\omega)|^2
+  \leq
+  \frac{|\Omega|}{4\pi^2}
+  +\frac1{8\pi^2}\int_{\partial\Omega}
+       \frac{(a_\omega\cdot s(\nu))^2}{\kappa}\dd s.
+  \label{eq:q2-directional}
+\end{equation}
+After averaging in \(\omega\),
+\begin{equation}
+  \frac1{2\pi}\int_{S^1}\sum_{j=1}^\infty
+  \frac{r^4}{\lambda_j^2}|\widehat u_j(r\omega)|^2\dd\omega
+  \leq c_\Omega\frac{|\Omega|}{4\pi^2},
+  \label{eq:q2-averaged}
+\end{equation}
+where
+\begin{equation}
+  c_\Omega:=1+\frac1{4|\Omega|}
+  \int_{\partial\Omega}\frac{\dd s}{\kappa}.
+  \label{eq:cOmega}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Taking the Hilbert inner product of \(W_j\) with \(\Psi_\xi\) and using
+Lemma~\ref{lem:T-distribution} gives the exact cancellation
+\begin{equation}
+  \ip{W_j}{\Psi_\xi}
+  =\frac{r^2}{\lambda_j}\widehat u_j(\xi).
+  \label{eq:W-Psi}
+\end{equation}
+Indeed, the interior pairing supplies the Fourier transform of \(Tu_j\), while
+the boundary pairing subtracts the boundary term in \eqref{eq:T-fourier}; because
+\(a_\omega=-s(\omega)\), the remaining multiplier is \(r^2\).
+Bessel's inequality for the orthonormal family \((W_j)\) gives
+\[
+  \sum_j|\ip{W_j}{\Psi_\xi}|^2\leq\norm{\Psi_\xi}^2.
+\]
+The norm on the right is
+\[
+  \norm{\Psi_\xi}^2
+  =\frac{|\Omega|}{4\pi^2}
+   +\frac1{8\pi^2}\int_{\partial\Omega}
+       \frac{(a_\omega\cdot s(\nu))^2}{\kappa}\dd s,
+\]
+which proves \eqref{eq:q2-directional}.  If \(\theta\) and \(\alpha\) are the
+angles of \(\omega\) and \(\nu\), then
+\((a_\omega\cdot s(\nu))^2=\cos^2(2(\theta-\alpha))\), whose angular average is
+\(1/2\).  This gives \eqref{eq:q2-averaged} and \eqref{eq:cOmega}.
+\end{proof}
+
+The parameter \(c_\Omega\) has a clean geometric lower bound.
+
+\begin{lemma}[Curvature-radius inequality]
+\label{lem:curvature-radius}
+For every \(C^3\) strictly convex planar domain,
+\begin{equation}
+  \int_{\partial\Omega}\frac{\dd s}{\kappa}\geq2|\Omega|,
+  \qquad
+  c_\Omega\geq\frac32.
+  \label{eq:rho-ineq}
+\end{equation}
+Equality holds if and only if \(\Omega\) is a disk.
+\end{lemma}
+
+\begin{proof}
+Let \(h(\theta)\) be the support function and
+\(\rho(\theta)=\kappa^{-1}=h+h''\) the radius of curvature.  Since
+\(\dd s=\rho\dd\theta\),
+\[
+  \int_{\partial\Omega}\kappa^{-1}\dd s=\int_0^{2\pi}\rho^2\dd\theta.
+\]
+The area formula is
+\[
+  2|\Omega|=\int_0^{2\pi}h\rho\dd\theta
+  =\int_0^{2\pi}(h^2-(h')^2)\dd\theta.
+\]
+Therefore
+\begin{equation}
+  \int_0^{2\pi}\rho^2\dd\theta-2|\Omega|
+  =\int_0^{2\pi}\bigl((h'')^2-(h')^2\bigr)\dd\theta\geq0.
+  \label{eq:support-fourier}
+\end{equation}
+The last inequality follows by Fourier series: the mode \(n\) contributes
+\((n^4-n^2)|h_n|^2\), which is nonnegative.  Equality leaves only the modes
+\(n=0,1\), corresponding to a translated disk.
+\end{proof}
+
+We now combine the three available caps.  Let \(m=N_{\leq}(E)\),
+\(F=\sum_{j\leq m}|\widehat u_j|^2\), and let
+\[
+  \overline F(r):=\frac1{2\pi}\int_{S^1}F(r\omega)\dd\omega,
+  \qquad
+  \phi(x):=\frac{\overline F(\sqrt{Ex})}{M}.
+\]
+Equations \eqref{eq:q01-caps}, \eqref{eq:mass-moment}, and
+\eqref{eq:q2-averaged} imply
+\begin{equation}
+  0\leq\phi(x)\leq
+  \min\bigl(1,x^{-1},c_\Omega x^{-2}\bigr),
+  \qquad
+  \int_0^\infty(x-1)\phi(x)\dd x\leq0.
+  \label{eq:q2-LP-data}
+\end{equation}
+
+\begin{lemma}[The curvature-sensitive linear program]
+\label{lem:c-LP}
+Let \(c>1\), and let \(b_*\) be as in \eqref{eq:bstar}.  Define
+\(L(c)=L_*\) for \(c\geq b_*\).  If \(1<c<b_*\), let \(b_c>c\) be the unique
+solution of
+\begin{equation}
+  c-1-\log c+c\log\frac{b_c}{c}+\frac{c}{b_c}-1=\frac12,
+  \label{eq:bc}
+\end{equation}
+and put
+\begin{equation}
+  L(c):=2+\log c-\frac{c}{b_c}.
+  \label{eq:Lc}
+\end{equation}
+Then every \(\phi\) satisfying
+\[
+  0\leq\phi(x)\leq\min(1,x^{-1},cx^{-2}),
+  \qquad
+  \int(x-1)\phi\leq0,
+\]
+obeys \(\int\phi\leq L(c)\).  The optimizer fills the cap from the origin:
+for \(c<b_*\),
+\begin{equation}
+  \phi_c(x)=
+  \begin{cases}
+    1,&0\leq x\leq1,\\
+    x^{-1},&1<x\leq c,\\
+    cx^{-2},&c<x\leq b_c,\\
+    0,&x>b_c.
+  \end{cases}
+  \label{eq:phi-c}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The cap is \(1\), then \(x^{-1}\), then \(cx^{-2}\), with transitions at
+\(1\) and \(c\).  The negative moment available on \([0,1]\) equals \(1/2\).
+The positive moment accumulated before the second transition is
+\[
+  \int_1^c\frac{x-1}{x}\dd x=c-1-\log c.
+\]
+This reaches \(1/2\) before \(c\) exactly when \(c\geq b_*\), yielding the old
+optimizer and \(L_*\).  For \(c<b_*\), the remaining moment is filled on
+\([c,b_c]\), where
+\[
+  \int_c^{b_c}c\frac{x-1}{x^2}\dd x
+  =c\log\frac{b_c}{c}+\frac{c}{b_c}-1.
+\]
+This proves \eqref{eq:bc}; strict monotonicity in \(b_c\) gives uniqueness.  The
+mass of \eqref{eq:phi-c} is
+\[
+  1+\log c+\int_c^{b_c}cx^{-2}\dd x
+  =2+\log c-\frac{c}{b_c}.
+\]
+Optimality follows from the same linear-program duality as in
+\path{research/all-domains/2026-09-11-note-02-complex-gradient-bound.tex}: choose the unique positive multiplier whose affine weight
+\(1-\alpha(x-1)\) vanishes at the terminal point and fill the cap where this
+weight is positive.  Moreover, if \(c<b_*\), then \(L(c)<L_*\): equality in
+the first-order program forces \(\phi=\phi_*\) almost everywhere by the
+equality conditions in its dual proof, while \(\phi_*\) violates the stricter
+cap \(cx^{-2}\) on the positive-measure interval \(c<x<b_*\).
+\end{proof}
+
+\begin{theorem}[Curvature-sensitive planar counting bound]
+\label{thm:reilly-count}
+Let \(\Omega\subset\R^2\) be bounded, \(C^3\), and strictly convex with positive
+curvature.  Then, for every \(E>0\),
+\begin{equation}
+  N_{\leq}(E)\leq L(c_\Omega)\frac{|\Omega|}{4\pi}E,
+  \label{eq:reilly-count}
+\end{equation}
+where \(c_\Omega\) is given by \eqref{eq:cOmega} and \(L\) by
+Lemma~\ref{lem:c-LP}.  In particular, this improves the first-order result in
+\path{research/all-domains/2026-09-11-note-02-complex-gradient-bound.tex} whenever
+\begin{equation}
+  \int_{\partial\Omega}\frac{\dd s}{\kappa}
+  <4(b_*-1)|\Omega|.
+  \label{eq:improvement-condition}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For \(m=N_{\leq}(E)\), the normalized radial density satisfies
+\eqref{eq:q2-LP-data}.  Lemma~\ref{lem:c-LP} gives
+\(m=\pi ME\int\phi\leq L(c_\Omega)|\Omega|E/(4\pi)\).
+The strict-improvement condition is exactly \(c_\Omega<b_*\).
+\end{proof}
+
+\begin{example}[Disk]
+For a disk, Lemma~\ref{lem:curvature-radius} gives \(c_\Omega=3/2\).  Solving
+\eqref{eq:bc} gives
+\[
+  b_{3/2}=2.609787867957168\ldots,
+  \qquad
+  L(3/2)=1.830705749917824\ldots,
+\]
+so
+\[
+  \lambda_k\geq
+  \frac{4\pi}{L(3/2)}\frac{k}{|\Omega|}
+  =6.864221961898164\ldots\frac{k}{|\Omega|}.
+\]
+The exact disk theorem \cite{FLPSballs} is of course much stronger.  The point is
+that the Reilly completion is robust and does not use separation of variables.
+\end{example}
+
+\begin{remark}[What the second-order theorem does and does not show]
+The boundary cost is scale invariant and never vanishes: by
+Lemma~\ref{lem:curvature-radius}, \(c_\Omega\geq3/2\).  Thus this single
+second-order channel cannot reach coefficient one.  Its value is structural: it
+proves that the derivative hierarchy can be continued rigorously once the
+boundary jet is placed in the correct Hilbert space, and it exposes the exact
+geometric quantity paid at spin two.
+\end{remark}
+
+\begin{gap}[Higher-spin Reilly complex]
+Construct, for every \(q\), an enlarged interior-boundary Hilbert space in which a
+normalized spin-\(q\) derivative of each Dirichlet eigenfunction is orthonormal,
+with a plane-wave test whose total norm yields constants tending to the area term
+alone as \(q\to\infty\).  Proposition~\ref{prop:q-hierarchy} shows that a pure
+scalar version would prove P\'olya; Theorem~\ref{thm:reilly-count} is the first
+nontrivial boundary-completed level.
+\end{gap}
+
+\section{Hardy-space polar decomposition and a chiral Dirac model}
+\label{sec:hardy-dirac}
+
+The complex-gradient family is not merely an ad hoc second orthonormal family.  It
+is the image of the eigenbasis under a canonical isometry whose defect is a Bergman
+space.  This brings Hardy-space operator theory and chiral Dirac methods into the
+problem.
+
+Let
+\[
+  D_0=2\partial_{\bar z}:H^1_0(\Omega)\subset L^2(\Omega)\longrightarrow
+  L^2(\Omega).
+\]
+It is closed and densely defined.  Its adjoint is the maximal realization
+\[
+  D_0^*=-2\partial_z,
+  \qquad
+  \operatorname{dom}D_0^*
+  =\{h\in L^2(\Omega):\partial_z h\in L^2(\Omega)\},
+\]
+and
+\begin{equation}
+  \ker D_0^*=\overline{A^2(\Omega)},
+  \label{eq:anti-bergman}
+\end{equation}
+where \(A^2(\Omega)\) is the Bergman space of square-integrable holomorphic
+functions and the bar denotes anti-holomorphic functions.
+
+\begin{proposition}[Polar isometry of the complex gradient]
+\label{prop:polar-isometry}
+One has
+\begin{equation}
+  D_0^*D_0=-\Delta_\Omega^D.
+  \label{eq:DstarD}
+\end{equation}
+The operator
+\begin{equation}
+  \cS:=D_0(-\Delta_\Omega^D)^{-1/2}:L^2(\Omega)\to L^2(\Omega)
+  \label{eq:S-def}
+\end{equation}
+is an isometry satisfying
+\begin{equation}
+  \cS^*\cS=I,
+  \qquad
+  \cS\cS^*=I-P_{\overline{A^2(\Omega)}}.
+  \label{eq:S-defect}
+\end{equation}
+In particular,
+\[
+  \cS u_j=\frac{D_0u_j}{\sqrt{\lambda_j}}=v_j.
+\]
+\end{proposition}
+
+\begin{proof}
+The integrated identity
+\(\ip{D_0u}{D_0v}=\ip{\nabla u}{\nabla v}\) on \(H^1_0(\Omega)\) gives
+\eqref{eq:DstarD}.  Thus \(D_0=\cS(-\Delta_D)^{1/2}\) is the polar
+decomposition and \(\cS\) has zero initial kernel, so it is an isometry.  Poincar\'e's
+inequality shows that \(\Ran D_0\) is closed.  The closed range theorem and
+\eqref{eq:anti-bergman} give
+\[
+  \Ran\cS=\Ran D_0=(\ker D_0^*)^\perp
+  =\overline{A^2(\Omega)}^{\perp},
+\]
+which proves \eqref{eq:S-defect}.
+\end{proof}
+
+This gives an exact version of the high-frequency Bessel cap.  Let
+\(e_\xi=(2\pi)^{-1}e^{ix\cdot\xi}\1_\Omega\).  Since \((v_j)\) is an
+orthonormal basis of \(\overline{A^2(\Omega)}^\perp\),
+\begin{equation}
+  \sum_{j=1}^\infty|\widehat v_j(\xi)|^2
+  =\frac{|\Omega|}{4\pi^2}
+   -\norm{P_{\overline{A^2(\Omega)}}e_\xi}_{L^2(\Omega)}^2.
+  \label{eq:bergman-deficit}
+\end{equation}
+The scalar cap imported from \path{research/all-domains/2026-09-11-note-02-complex-gradient-bound.tex} discards the nonnegative
+Bergman deficit on the right.
+
+\begin{gap}[Bergman-defect compensation]
+Use the geometry and analyticity of
+\(P_{\overline{A^2(\Omega)}}e_\xi\), jointly across frequencies, to improve the
+linear program from \(L_*\) to one.  A pointwise lower bound is impossible at
+all frequencies, but an angular or logarithmic-energy inequality coupled to the
+low-frequency occupancy may be viable.  This is the precise Hardy-space
+information omitted by the sector countermodel.
+\end{gap}
+
+\subsection{Restricted Cauchy transform}
+
+The inverse of \(D_0\) on its range is compact as an operator into \(L^2\).  Set
+\begin{equation}
+  \cC_\Omega:=2D_0^{-1}:\Ran D_0\longrightarrow L^2(\Omega).
+  \label{eq:restricted-Cauchy}
+\end{equation}
+The normalization agrees with the usual Cauchy right inverse of
+\(\partial_{\bar z}\).
+
+\begin{proposition}[Exact singular values]
+\label{prop:Cauchy-sv}
+The singular values of \(\cC_\Omega\) are
+\begin{equation}
+  s_j(\cC_\Omega)=\frac{2}{\sqrt{\lambda_j(\Omega)}}.
+  \label{eq:Cauchy-sv}
+\end{equation}
+Consequently, the planar Dirichlet P\'olya conjecture is equivalent to
+\begin{equation}
+  s_j(\cC_\Omega)^2\leq\frac{|\Omega|}{\pi j},
+  \qquad j\geq1,
+  \label{eq:Cauchy-weakS2}
+\end{equation}
+or, equivalently,
+\begin{equation}
+  \sup_{j\geq1}j\,s_j(\cC_\Omega)^2\leq\frac{|\Omega|}{\pi}.
+  \label{eq:Cauchy-weakS2-norm}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+From the polar decomposition,
+\(D_0^{-1}=(-\Delta_D)^{-1/2}\cS^*\) on \(\Ran D_0\).  Its singular values are
+therefore \(\lambda_j^{-1/2}\).  Multiplication by two gives
+\eqref{eq:Cauchy-sv}, and the equivalence with P\'olya is immediate.
+\end{proof}
+
+\begin{warning}[The full interior Cauchy transform is different]
+The operator in Proposition~\ref{prop:Cauchy-sv} is the Cauchy transform
+restricted to the exact range of \(D_0\), not the usual integral Cauchy transform
+on all of \(L^2(\Omega)\).  Recent work of Kalaj identifies a gap in a Fourier
+multiplier argument for the full transform and proves that its norm need not equal
+the first Dirichlet spectral value \cite{Kalaj2026}.  Thus the range restriction
+is essential, not cosmetic.
+\end{warning}
+
+\subsection{A chiral zigzag Dirac operator}
+
+For any closed densely defined operator \(D_0\), the supersymmetric block operator
+is self-adjoint.  Here it takes the form
+\begin{equation}
+  \mathscr D_\Omega:=
+  \begin{pmatrix}
+    0&D_0^*\\
+    D_0&0
+  \end{pmatrix},
+  \qquad
+  \operatorname{dom}\mathscr D_\Omega
+  =\operatorname{dom}D_0\oplus\operatorname{dom}D_0^*.
+  \label{eq:chiral-Dirac}
+\end{equation}
+This is the massless chiral or zigzag realization familiar from Dirac spectral
+problems; see, for related zigzag constructions, \cite{ExnerHolzmann,Holzmann3D}.
+
+\begin{proposition}[Dirichlet spectrum as one chiral branch]
+\label{prop:Dirac-spectrum}
+The operator \(\mathscr D_\Omega\) is self-adjoint and
+\begin{equation}
+  \Spec(\mathscr D_\Omega)\setminus\{0\}
+  =\{\pm\sqrt{\lambda_j(\Omega)}:j\geq1\},
+  \label{eq:Dirac-spectrum}
+\end{equation}
+with multiplicity.  Its zero eigenspace is
+\begin{equation}
+  \ker\mathscr D_\Omega
+  =\{0\}\oplus\overline{A^2(\Omega)},
+  \label{eq:Dirac-flat-band}
+\end{equation}
+which is infinite dimensional.  Positive and negative eigenvectors are
+\[
+  2^{-1/2}(u_j,\pm v_j).
+\]
+Hence P\'olya is equivalent to the positive-branch estimate
+\begin{equation}
+  \Tr\,\1_{(0,K]}(\mathscr D_\Omega)
+  \leq\frac{|\Omega|}{4\pi}K^2,
+  \qquad K>0.
+  \label{eq:Dirac-Polya}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Self-adjointness is the standard supersymmetric block-operator theorem.  Squaring
+gives
+\[
+  \mathscr D_\Omega^2
+  =\operatorname{diag}(D_0^*D_0,D_0D_0^*).
+\]
+The first diagonal block is \(-\Delta_D\); the second has the same nonzero
+spectrum and kernel \(\ker D_0^*=\overline{A^2(\Omega)}\).  The explicit
+eigenvectors and \eqref{eq:Dirac-Polya} follow.
+\end{proof}
+
+\begin{attempt}[One-sided Dirac Berezin inequality]
+A direct proof of \eqref{eq:Dirac-Polya} would be a first-order alternative to the
+usual second-order phase-space argument.  The principal symbol has two symmetric
+branches, but the boundary condition contributes an infinite zero-energy flat
+band.  Standard Dirac Weyl laws count both nonzero branches and do not isolate the
+positive branch with the sharp area coefficient.  The required theorem is a
+one-sided Berezin inequality compatible with the chiral flat band.  Supersymmetry,
+Hardy projection, and spectral flow under a mass term are possible tools; no such
+inequality is proved here.
+\end{attempt}
+
+\begin{remark}[Why the Wold decomposition alone is insufficient]
+The isometry \(\cS\) admits a Wold decomposition into a unitary part and a shift
+part \cite{SzNagyFoias}.  However, even a complete abstract classification of
+\(\cS\) would forget how its range sits relative to the Euclidean plane-wave
+frame.  The geometric data are carried by the pair
+\((\cS,P_{\overline{A^2(\Omega)}}e_\xi)\), not by the unitary equivalence class of
+\(\cS\) alone.
+\end{remark}
+
+\section{Conformal transplantation and an endpoint Cwikel problem}
+\label{sec:conformal}
+
+For simply connected domains, conformal invariance moves all geometry from the
+kinetic energy into a special analytic weight.  The result is an exact endpoint
+weak-Schatten problem on the fixed unit disk.
+
+Assume in this section that \(\Omega\) is bounded, simply connected, and smooth,
+and let \(f:\D\to\Omega\) be conformal.  Set \(g=f'\).  Then \(g\) is
+nonvanishing and holomorphic and
+\begin{equation}
+  \norm{g}_{L^2(\D)}^2=|\Omega|.
+  \label{eq:g-area}
+\end{equation}
+Let \(G_\D=(-\Delta_\D^D)^{-1}\).
+
+\begin{theorem}[Exact conformal Birman--Schwinger model]
+\label{thm:conformal-BS}
+The map
+\begin{equation}
+  V:L^2(\Omega)\to L^2(\D),
+  \qquad
+  (Vh)(z)=g(z)h(f(z)),
+  \label{eq:V-conformal}
+\end{equation}
+is unitary and
+\begin{equation}
+  V(-\Delta_\Omega^D)^{-1}V^{-1}
+  =M_gG_\D M_{\overline g}.
+  \label{eq:conformal-resolvent}
+\end{equation}
+The operator on the right is positive and is unitarily equivalent to
+\begin{equation}
+  M_{|g|}G_\D M_{|g|}.
+  \label{eq:positive-BS}
+\end{equation}
+Consequently,
+\begin{equation}
+  \mu_k(M_gG_\D M_{\overline g})=\frac1{\lambda_k(\Omega)},
+  \label{eq:BS-evalues}
+\end{equation}
+where \(\mu_k\) are the decreasing positive eigenvalues.
+\end{theorem}
+
+\begin{proof}
+The Jacobian of \(f\) is \(|g|^2\), so \eqref{eq:V-conformal} is unitary.  If
+\(u=(-\Delta_\Omega^D)^{-1}h\) and \(v=u\circ f\), conformal covariance of the
+planar Laplacian gives
+\[
+  -\Delta_\D v=|g|^2(h\circ f).
+\]
+Writing \(\psi=Vh=g(h\circ f)\), the right side is
+\(\overline g\,\psi\).  Hence
+\[
+  Vu=gG_\D(\overline g\,\psi),
+\]
+which is \eqref{eq:conformal-resolvent}.  If \(g=|g|e^{i\vartheta}\), then
+\[
+  M_gG_\D M_{\overline g}
+  =M_{e^{i\vartheta}}
+   (M_{|g|}G_\D M_{|g|})
+   M_{e^{-i\vartheta}},
+\]
+so the two operators are unitarily equivalent.  Equation
+\eqref{eq:BS-evalues} follows from unitary conjugacy with the Dirichlet resolvent.
+\end{proof}
+
+\begin{corollary}[Sharp analytic-weight weak-\(S_1\) formulation]
+\label{cor:weakS1}
+The Dirichlet P\'olya conjecture for all bounded smooth simply connected planar
+domains is equivalent to the following statement: for every conformal map
+\(f:\D\to\Omega\) onto such a domain, with \(g=f'\),
+\begin{equation}
+  \mu_k(M_gG_\D M_{\overline g})
+  \leq\frac{\norm{g}_2^2}{4\pi k},
+  \qquad k\geq1.
+  \label{eq:analytic-Cwikel}
+\end{equation}
+Equivalently,
+\begin{equation}
+  \sup_{k\geq1}k\,\mu_k(M_gG_\D M_{\overline g})
+  \leq\frac1{4\pi}\norm{g}_2^2.
+  \label{eq:analytic-weakS1}
+\end{equation}
+\end{corollary}
+
+This resembles the endpoint Cwikel estimate for a product of a multiplication
+operator and an order \(-2\) operator in two dimensions.  The crucial restriction
+is that \(g\) is a derivative of a univalent function.  In particular,
+\(g\) has no zeros and \(\log|g|\) is harmonic.  An inequality of the form
+\eqref{eq:analytic-Cwikel} for arbitrary \(L^2\) weights is not a reasonable
+substitute: the two-dimensional endpoint Schr\"odinger theory generally requires
+more than an \(L^1\) control of an arbitrary potential.
+
+\begin{gap}[Univalent endpoint Cwikel inequality]
+Prove \eqref{eq:analytic-Cwikel} using the analytic and univalent structure of
+\(g\).  Potential tools include a Bellman-function argument for log-harmonic
+weights, a conformally adapted coherent-state decomposition of \(G_\D\), or a
+factorization through the restricted Cauchy operator in
+Section~\ref{sec:hardy-dirac}.  This single inequality would prove P\'olya for all
+simply connected smooth planar domains.
+\end{gap}
+
+\subsection{Morse index form}
+
+The same reduction can be written without compact operators.  The generalized
+eigenvalue problem on \(\D\) is
+\[
+  -\Delta v=\lambda |g|^2v,
+  \qquad v|_{\partial\D}=0.
+\]
+Thus, with strict endpoint convention,
+\begin{equation}
+  N_{<,\Omega}(E)
+  =\indm\bigl(-\Delta_\D^D-E|g|^2\bigr).
+  \label{eq:conformal-index}
+\end{equation}
+P\'olya becomes the special two-dimensional CLR-type estimate
+\begin{equation}
+  \indm\bigl(-\Delta_\D^D-E|g|^2\bigr)
+  \leq\frac{E}{4\pi}\int_\D|g|^2\dd z,
+  \label{eq:analytic-CLR}
+\end{equation}
+again only for univalent derivatives \(g\).
+
+\subsection{A Pauli-flux coefficient match}
+
+Set
+\begin{equation}
+  B_E(z):=\frac{E}{2}|g(z)|^2.
+  \label{eq:BE}
+\end{equation}
+Then the desired right side in \eqref{eq:analytic-CLR} is
+\begin{equation}
+  \frac1{2\pi}\int_\D B_E\dd z
+  =\frac{E|\Omega|}{4\pi}.
+  \label{eq:flux-coefficient}
+\end{equation}
+This is exactly the magnetic-flux coefficient governing zero modes in the
+Aharonov--Casher theorem for two-dimensional Pauli operators
+\cite{AharonovCasher}.  The numerical coincidence is not merely semiclassical:
+the scalar operator in \eqref{eq:conformal-index} is
+\(-\Delta_\D^D-2B_E\).
+
+\begin{attempt}[Analytic-weight Pauli injection]
+Seek a canonical injective map from the negative spectral subspace of
+\(-\Delta_\D^D-2B\) into a Pauli zero-mode or low-mode space of flux
+\((2\pi)^{-1}\int B\), under the special hypothesis
+\(B=(E/2)|f'|^2\).  Such an injection would prove
+\begin{equation}
+  \indm(-\Delta_\D^D-2B)
+  \leq\frac1{2\pi}\int_\D B,
+  \label{eq:Pauli-target}
+\end{equation}
+and hence P\'olya in the simply connected case.
+\end{attempt}
+
+\begin{warning}[Missing operator comparison]
+The Aharonov--Casher theorem concerns a magnetic Pauli operator, not the scalar
+operator \(-\Delta-2B\).  Introducing a vector potential creates first-order and
+\(|A|^2\) terms, and the diamagnetic inequality does not give the Morse-index
+ordering required in \eqref{eq:Pauli-target}.  Boundary conditions create an
+additional discrepancy.  Thus \eqref{eq:flux-coefficient} is a strong structural
+hint, not a proof.
+\end{warning}
+
+\section{Brownian-bridge erosion and complete monotonicity}
+\label{sec:brownian}
+
+The heat-trace route in the supplied corpus ended at an exact complete-monotonicity
+criterion.  Feynman--Kac gives that criterion a geometric probabilistic meaning:
+the missing sign is encoded by the area eroded by a planar Brownian bridge.
+
+Let \(\beta:[0,1]\to\R^2\) be a standard Brownian bridge associated with the
+generator \(\Delta\), so that a bridge of duration \(t\) scales as
+\(\sqrt t\,\beta\).  Let \(R_\beta=\beta([0,1])\).  For a set \(K\subset\R^2\)
+define the morphological erosion
+\begin{equation}
+  \Omega\ominus K:=\{x\in\R^2:x+K\subset\Omega\}.
+  \label{eq:erosion}
+\end{equation}
+
+\begin{proposition}[Exact Brownian-bridge heat trace]
+\label{prop:bridge-heat}
+For every bounded open \(\Omega\subset\R^2\) and \(t>0\),
+\begin{equation}
+  Z_\Omega(t):=\Tr e^{t\Delta_\Omega^D}
+  =\frac1{4\pi t}\,
+    \mathbb E\bigl|\Omega\ominus\sqrt t\,R_\beta\bigr|.
+  \label{eq:bridge-heat}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The diagonal Dirichlet heat kernel is the free diagonal density
+\((4\pi t)^{-1}\) times the probability that a Brownian bridge from \(x\) to
+\(x\) in time \(t\) remains in \(\Omega\).  After scaling, this event is
+\(x+\sqrt t\,R_\beta\subset\Omega\).  Integrating in \(x\) and applying Fubini
+gives \eqref{eq:bridge-heat}.
+\end{proof}
+
+Define the normalized erosion deficit
+\begin{equation}
+  \cH_\Omega(t)
+  :=\frac1t\left(\frac{|\Omega|}{4\pi t}-Z_\Omega(t)\right)
+  =\frac1{4\pi t^2}\,
+    \mathbb E\left[|\Omega|-
+    \bigl|\Omega\ominus\sqrt t\,R_\beta\bigr|\right].
+  \label{eq:H-erosion}
+\end{equation}
+
+\begin{corollary}[Brownian form of the endpoint criterion]
+\label{thm:CM-criterion}
+With the strict counting convention,
+\begin{equation}
+  \cH_\Omega(t)
+  =\int_0^\infty e^{-tE}
+    \left(\frac{|\Omega|}{4\pi}E-N_{<}(E)\right)\dd E.
+  \label{eq:H-Laplace}
+\end{equation}
+Therefore the complete-monotonicity equivalence proved in
+\path{research/all-domains/2026-09-11-note-03-04-fourier-and-riesz-obstructions.tex} says that P\'olya for \(\Omega\) is equivalent to
+\begin{equation}
+  (-1)^m\cH_\Omega^{(m)}(t)\geq0,
+  \qquad m=0,1,2,\dots,\quad t>0.
+  \label{eq:H-CM}
+\end{equation}
+Thus the new content here is the geometric identification
+\eqref{eq:H-erosion}; the Laplace-transform argument itself is not repeated.
+\end{corollary}
+
+\begin{remark}[Convex domains see only the convex hull of the bridge]
+If \(\Omega\) is convex, then
+\[
+  \Omega\ominus R_\beta
+  =\Omega\ominus\operatorname{conv}(R_\beta),
+\]
+because a translate of a set lies in a convex body if and only if the translate of
+its convex hull does.  Thus the random object is the convex hull of a Brownian
+bridge, linking the problem to stochastic convex geometry and Wiener-sausage
+methods; see, for related Brownian-bridge sausage analysis, \cite{Uchiyama2018}.
+\end{remark}
+
+\begin{lemma}[Brunn--Minkowski concavity of deterministic erosion]
+\label{lem:erosion-concavity}
+Let \(\Omega\) and \(K\) be convex bodies with \(0\in K\).  On every interval of
+\(r\geq0\) on which \(\Omega\ominus rK\) is nonempty, the function
+\begin{equation}
+  r\longmapsto |\Omega\ominus rK|^{1/2}
+  \label{eq:erosion-concavity}
+\end{equation}
+is concave.
+\end{lemma}
+
+\begin{proof}
+If \(x_i+r_iK\subset\Omega\) for \(i=0,1\), convexity gives
+\[
+  (1-s)x_0+sx_1+\bigl((1-s)r_0+sr_1\bigr)K\subset\Omega.
+\]
+Hence
+\[
+  (1-s)(\Omega\ominus r_0K)+s(\Omega\ominus r_1K)
+  \subset\Omega\ominus\bigl((1-s)r_0+sr_1\bigr)K.
+\]
+The planar Brunn--Minkowski inequality now gives \eqref{eq:erosion-concavity}.
+\end{proof}
+
+\begin{warning}[Ordinary monotonicity is far too weak]
+Set inclusion makes the erosion area decrease with \(t\), and
+Lemma~\ref{lem:erosion-concavity} supplies additional finite-order shape
+information for each convex bridge hull.  P\'olya requires the infinite sign
+sequence \eqref{eq:H-CM} after the nonlinear scaling \(r=\sqrt t\) and expectation.
+Neither nesting nor Brunn--Minkowski concavity implies this complete monotonicity.
+\end{warning}
+
+\begin{gap}[Stochastic Bernstein representation]
+Construct directly from the Brownian bridge and the geometry of \(\Omega\) a
+positive random or averaged measure \(\nu_\Omega\) such that
+\begin{equation}
+  \frac1{4\pi t^2}\,
+  \mathbb E\left[|\Omega|-|\Omega\ominus\sqrt tR_\beta|\right]
+  =\int_0^\infty e^{-tE}\dd\nu_\Omega(E).
+  \label{eq:stochastic-Bernstein-target}
+\end{equation}
+Theorem~\ref{thm:CM-criterion} shows that this is exactly P\'olya, but the erosion
+form may admit couplings, stopping-time decompositions, or valuation identities
+not visible in the spectral staircase.
+\end{gap}
+
+\section{Clark and chord continuations of the impedance route}
+\label{sec:impedance-continuations}
+
+The exact impedance identities, interval model, Santal\'o coefficient, failed
+regularizations, and averaged repulsive-Robin target are owned by
+\path{research/general-routes/2026-08-09-note-08-impedance-robin-flow.tex}.  That file also records the unresolved
+infinite-dimensional spectral-flow/coarea step, so no phase-window identity is
+imported here as a theorem.  Two distinct possible continuations are retained.
+
+\subsection{Operator-valued inner-function route}
+
+For \(\operatorname{Im}k>0\), the impedance map has the analytic contractive
+structure of an operator-valued Schur function; on the real axis it is unitary,
+and its formal phase velocity is positive by the energy identity proved in file
+08.  Scalar inner functions admit Herglotz, de Branges, and Clark-measure
+descriptions that turn phase derivatives into positive measures.
+
+\begin{attempt}[Noncommutative Clark majorization]
+Construct an operator-valued Clark measure for the impedance family and prove
+that the mass of its terminal phase arc up to frequency \(K\), weighted by the
+Wigner--Smith form, is bounded by the zero-length Santal\'o mass.  Such a
+majorization would force the nonzero billiard contributions to have
+nonpositive cumulative contribution.
+\end{attempt}
+
+The obstruction is noncommutativity: the spectral subspaces rotate with \(k\),
+and the sharp phase-window function is neither smooth nor operator-convex.
+Scalar Jensen or spectral-shift arguments therefore do not pass directly to
+the operator-valued window.
+
+\subsection{Transport dilation along chords}
+
+Let
+\[
+  \mathscr H=L^2(\Omega\times S^1,\dd x\,\dd\omega/(2\pi)),
+  \qquad
+  (Ju)(x,\omega)=u(x),
+  \qquad
+  X=\omega\cdot\nabla_x.
+\]
+Then
+\begin{equation}
+  \norm{Ju}_{\mathscr H}=\norm{u}_{L^2(\Omega)},
+  \qquad
+  2\norm{XJu}_{\mathscr H}^2=\norm{\nabla u}_{L^2(\Omega)}^2.
+  \label{eq:transport-dilation}
+\end{equation}
+For fixed \(\omega\), Fubini decomposes \(\Omega\) into intervals along
+oriented lines; an \(H^1_0(\Omega)\) function has Dirichlet endpoints on almost
+every chord.  The one-dimensional P\'olya inequality on each interval is exact.
+
+\begin{attempt}[Spectral majorization under isotropic compression]
+View the Dirichlet form as the compression, through \(J\), of the direct
+integral of the chord forms \(2X^*X\).  Prove a normalized spectral-majorization
+theorem that preserves the sharp one-dimensional count after compression to
+the isotropic subspace \(J L^2(\Omega)\).  Santal\'o's formula would then
+integrate chord lengths to \(|\Omega|\) with the correct coefficient.
+\end{attempt}
+
+A naive direct-integral count is infinite because the transverse coordinate is
+continuous, and spectral indicators are not operator-convex.  A successful
+result would require coherent transverse localization or a noncommutative
+phase-space trace.  This remains an open architecture, not a proof.
+\section{Extremizers, nodal deficiency, and a Morse-index target}
+\label{sec:nodal}
+
+The first-failure localization and Hadamard setup are owned by
+\path{research/general-routes/2026-09-11-note-05-07-geometric-reductions.tex}.  Here we import only the conditional setting:
+\(\Omega_*\) is a smooth area-constrained local minimizer of
+\(|\Omega|\lambda_k(\Omega)\), \(\lambda_k\) is simple, and \(u\) is a real
+normalized eigenfunction.  The earlier synthesis also invoked an
+anisotropic-hole bound for \(|\nabla u|\) at interior nodal points, but no proof
+or verifiable source for that bound survives in the corpus.  It is therefore
+recorded only as a historical conditional input and is not used in the exact
+reduction below.
+
+Let \(q\) be the number of nodal domains of \(u\), and define the nodal deficiency
+\begin{equation}
+  \delta:=k-q.
+  \label{eq:deficiency}
+\end{equation}
+Courant gives \(\delta\geq0\).  The Faber--Krahn inequality on each nodal domain
+gives
+\begin{equation}
+  q\leq\frac{|\Omega_*|\lambda_k}{\pi j_{0,1}^2}
+  <\frac{|\Omega_*|\lambda_k}{4\pi}.
+  \label{eq:nodal-FK}
+\end{equation}
+Thus the P\'olya slack remaining after accounting for the nodal domains is
+\begin{equation}
+  S(u):=\frac{|\Omega_*|\lambda_k}{4\pi}-q>0.
+  \label{eq:slack}
+\end{equation}
+
+The work of Berkolaiko--Cox--Marzuola and the refined construction of
+Berkolaiko--Cox--Helffer--Persson Sundqvist identify nodal deficiency with a
+spectral-flow or Morse index of a refined two-sided Dirichlet-to-Neumann
+operator on the nodal set \cite{BCM2018,BCHPS2022}.  Denote that operator schematically by
+\(\Lambda_Z^{\mathrm{ref}}(\lambda_k)\); the refinement removes the resonant
+ground states on the nodal domains.
+
+\begin{proposition}[Exact sufficient nodal-index inequality]
+\label{prop:nodal-sufficient}
+Under the hypotheses for the nodal-deficiency formula,
+\begin{equation}
+  \delta=\indm\Lambda_Z^{\mathrm{ref}}(\lambda_k).
+  \label{eq:deficiency-index}
+\end{equation}
+If every smooth simple first-failure extremizer satisfies
+\begin{equation}
+  \indm\Lambda_Z^{\mathrm{ref}}(\lambda_k)
+  \leq\frac{|\Omega_*|\lambda_k}{4\pi}-q,
+  \label{eq:nodal-index-target}
+\end{equation}
+then no such extremizer can violate P\'olya.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:deficiency-index} is the cited nodal-deficiency theorem.  If
+P\'olya failed at rank \(k\), then
+\[
+  k>\frac{|\Omega_*|\lambda_k}{4\pi},
+\]
+so
+\[
+  \delta=k-q>
+\frac{|\Omega_*|\lambda_k}{4\pi}-q=S(u),
+\]
+contradicting \eqref{eq:nodal-index-target}.
+\end{proof}
+
+\begin{attempt}[Weighted nodal-interface phase space]
+The Hessian of the spectral partition energy is a two-sided Dirichlet-to-Neumann
+form on the nodal set.  Seek a one-dimensional semiclassical estimate for the
+negative spectrum of this weighted order-one
+operator whose leading term is exactly the two-dimensional slack \(S(u)\).  Such
+an estimate would combine free-boundary regularity, nodal spectral flow, and a
+boundary phase-space count.
+\end{attempt}
+
+\begin{warning}[Two independent gaps]
+This route requires both: (i) enough regularity and spectral simplicity for a
+first-failure optimizer; and (ii) the sharp index estimate
+\eqref{eq:nodal-index-target}.  Quasi-open existence alone does not justify the
+classical nodal or Hadamard arguments, and the topology of the nodal set alone
+cannot control the deficiency.
+\end{warning}
+
+\section{Audited route ledger and remaining steps}
+\label{sec:synthesis}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.47\textwidth}}
+\toprule
+\textbf{Route} & \textbf{Status} & \textbf{First unresolved implication}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Route} & \textbf{Status} & \textbf{First unresolved implication}\\
+\midrule
+\endhead
+Finite derivative hierarchy
+& Conditional
+& Construct the hypothesized scalar order-\(q\) orthonormal families; the naive
+second derivative has a boundary distribution.\\
+\addlinespace
+Reilly spin two
+& Proved under the stated smooth strict-convex hypotheses
+& Construct higher-spin boundary Hilbert spaces whose constants tend to one.
+The resulting spin-two constant is weaker than the universal theorem in file
+12.\\
+\addlinespace
+Hardy--Dirac and restricted Cauchy
+& Exact reductions
+& Control the Bergman defect, or isolate one chiral branch despite the
+infinite zero-mode space.\\
+\addlinespace
+Conformal weak-\(S_1\)
+& Exact reduction
+& Prove the endpoint singular-value inequality for derivatives of univalent
+maps.\\
+\addlinespace
+Pauli flux
+& Coefficient match only
+& Supply an operator comparison from the scalar negative subspace to magnetic
+zero modes.\\
+\addlinespace
+Brownian erosion
+& Exact reformulation
+& Prove complete monotonicity; positivity alone is insufficient and the
+Bernstein representation is equivalent to P\'olya.\\
+\addlinespace
+Clark/chord transport
+& Open architecture
+& Establish a normalized noncommutative spectral majorization.\\
+\addlinespace
+Nodal index
+& Conditional reduction
+& Justify a sufficiently regular first-failure optimizer and prove
+\eqref{eq:nodal-index-target}; the historical interior nodal-gradient input
+remains unchecked.\\
+\bottomrule
+\end{longtable}
+
+\status{\StatusGap\ for the full planar Dirichlet P\'olya conjecture.}
+The most concrete independent next steps in this file are: derive and test a
+spin-three boundary completion; prove the univalent weak-\(S_1\) estimate first
+for certified univalent polynomials; formulate a finite-dimensional Clark
+majorization with explicit hypotheses; and estimate the refined nodal
+Dirichlet-to-Neumann index.  None of these steps is presently established.
+\appendix
+
+\section{Numerical constants and monotonicity checks}
+
+The constants used above are solutions of monotone scalar equations and can be
+certified by interval arithmetic.  For reference,
+\[
+  b_*=2.3576766739458990584\ldots,
+  \qquad
+  L_*=1.8576766739458990584\ldots=b_*-\frac12.
+\]
+Indeed, \(L_*=1+\log b_*\), and \eqref{eq:bstar} gives
+\(\log b_*=b_*-3/2\).
+For \(c=3/2\),
+\[
+  b_c=2.6097878679571680990\ldots,
+  \qquad
+  L(c)=1.8307057499178235125\ldots.
+\]
+
+For \(1<c<b_*\), the left side of \eqref{eq:bc}, as a function of \(b>c\), has
+derivative
+\[
+  \frac{c}{b}-\frac{c}{b^2}=\frac{c(b-1)}{b^2}>0,
+\]
+so \(b_c\) is unique.  Continuity at \(c=b_*\) follows by setting \(b_c=c\) in
+the limiting equation, which gives \(L(c)=1+\log c=L_*\).
+
+\section{Endpoint conventions}
+
+The strict count \(N_{<}(E)\) is natural for Morse indices and the heat-trace
+identity; the non-strict count \(N_{\leq}(E)\) is natural for direct eigenvalue
+statements.  The weak P\'olya eigenvalue inequality is equivalent to both versions
+with the standard limiting argument:
+\begin{itemize}
+  \item \(\lambda_k\geq4\pi k/|\Omega|\) implies
+  \(N_{\leq}(E)\leq|\Omega|E/(4\pi)\);
+  \item a strict-count bound applied at \(E>\lambda_k\), followed by
+  \(E\downarrow\lambda_k\), recovers the eigenvalue inequality.
+\end{itemize}
+None of the conclusions depends on the value assigned to the staircase at its
+jumps.
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G. P\'olya,
+On the eigenvalues of vibrating membranes,
+\emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+
+\bibitem{LiYau}
+P. Li and S.-T. Yau,
+On the Schr\"odinger equation and the eigenvalue problem,
+\emph{Comm. Math. Phys.} \textbf{88} (1983), 309--318.
+
+\bibitem{FLPSballs}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Euclidean balls,
+\emph{Invent. Math.} \textbf{234} (2023), 129--169,
+\href{https://doi.org/10.1007/s00222-023-01198-1}{doi:10.1007/s00222-023-01198-1}.
+
+\bibitem{FLPSannuli}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70425,
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+
+\bibitem{JiangLin}
+R. Jiang and F. Lin,
+P\'olya's conjecture up to \(\varepsilon\)-loss and quantitative estimates for
+the remainder of Weyl's law,
+\emph{Comm. Pure Appl. Math.} (2026), e70058,
+\href{https://doi.org/10.1002/cpa.70058}{doi:10.1002/cpa.70058}.
+
+\bibitem{FrankLarsonConvex}
+R. L. Frank and S. Larson,
+Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains,
+\emph{Comm. Pure Appl. Math.} \textbf{79} (2026), 762--822,
+\href{https://doi.org/10.1002/cpa.70019}{doi:10.1002/cpa.70019};
+\href{https://arxiv.org/abs/2410.04769}{arXiv:2410.04769}.
+
+\bibitem{FrankLarsonLipschitz}
+R. L. Frank and S. Larson,
+Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz domains,
+\emph{Invent. Math.} \textbf{241} (2025), 999--1079;
+\href{https://arxiv.org/abs/2407.11808}{arXiv:2407.11808}.
+
+\bibitem{FLPSNeumannBalls}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for higher-dimensional Neumann balls,
+\href{https://arxiv.org/abs/2607.29305}{arXiv:2607.29305}, 2026.
+
+\bibitem{LiNeumannBalls}
+Y. Li,
+P\'olya's conjecture for the Neumann Laplacian on Euclidean balls,
+\href{https://arxiv.org/abs/2607.25958}{arXiv:2607.25958}, 2026.
+
+\bibitem{Reilly1977}
+R. C. Reilly,
+Applications of the Hessian operator in a Riemannian manifold,
+\emph{Indiana Univ. Math. J.} \textbf{26} (1977), 459--472,
+\href{https://doi.org/10.1512/iumj.1977.26.26036}{doi:10.1512/iumj.1977.26.26036}.
+
+\bibitem{ArazyKhavinson}
+J. Arazy and D. Khavinson,
+Spectral estimates of Cauchy's transform in \(L^2(\Omega)\),
+\emph{Integral Equations Operator Theory} \textbf{15} (1992), 901--919.
+
+\bibitem{Dostanic1998}
+M. R. Dostani\'c,
+Spectral properties of the Cauchy operator and its product with Bergman's
+projection on a bounded domain,
+\emph{Proc. London Math. Soc.} (3) \textbf{76} (1998), 667--684.
+
+\bibitem{Kalaj2026}
+D. Kalaj,
+The \(L^2\) norm of the interior Cauchy transform: beyond the first Dirichlet
+eigenvalue,
+\href{https://arxiv.org/abs/2602.13740}{arXiv:2602.13740}, 2026.
+
+\bibitem{ExnerHolzmann}
+P. Exner and M. Holzmann,
+Dirac operator spectrum in tubes and layers with a zigzag-type boundary,
+\emph{Lett. Math. Phys.} \textbf{112} (2022), article 102,
+\href{https://doi.org/10.1007/s11005-022-01594-3}{doi:10.1007/s11005-022-01594-3};
+correction \emph{ibid.} (2023),
+\href{https://doi.org/10.1007/s11005-023-01732-5}{doi:10.1007/s11005-023-01732-5}.
+
+\bibitem{Holzmann3D}
+M. Holzmann,
+A note on the three dimensional Dirac operator with zigzag type boundary
+conditions,
+\emph{Complex Anal. Oper. Theory} \textbf{15} (2021), article 47,
+\href{https://doi.org/10.1007/s11785-021-01090-x}{doi:10.1007/s11785-021-01090-x}.
+
+\bibitem{SzNagyFoias}
+B. Sz.-Nagy and C. Foia\c{s},
+\emph{Harmonic Analysis of Operators on Hilbert Space},
+North-Holland, Amsterdam, 1970.
+
+\bibitem{AharonovCasher}
+Y. Aharonov and A. Casher,
+Ground state of a spin-\(\tfrac12\) charged particle in a two-dimensional magnetic
+field,
+\emph{Phys. Rev. A} \textbf{19} (1979), 2461--2462,
+\href{https://doi.org/10.1103/PhysRevA.19.2461}{doi:10.1103/PhysRevA.19.2461}.
+
+\bibitem{Uchiyama2018}
+K. Uchiyama,
+The Brownian hitting distributions in space-time of bounded sets and the expected
+volume of the Wiener sausage for a Brownian bridge,
+\emph{Proc. London Math. Soc.} (3) \textbf{116} (2018), 575--628,
+\href{https://doi.org/10.1112/plms.12081}{doi:10.1112/plms.12081}.
+
+\bibitem{Santalo}
+L. A. Santal\'o,
+\emph{Integral Geometry and Geometric Probability},
+Addison--Wesley, Reading, MA, 1976; second edition, Cambridge University Press,
+2004.
+
+\bibitem{BCM2018}
+G. Berkolaiko, G. Cox, and J. L. Marzuola,
+Nodal deficiency, spectral flow, and the Dirichlet-to-Neumann map,
+\href{https://arxiv.org/abs/1805.03145}{arXiv:1805.03145}, 2018.
+
+\bibitem{BCHPS2022}
+G. Berkolaiko, G. Cox, B. Helffer, and M. Persson Sundqvist,
+Computing nodal deficiency with a refined Dirichlet-to-Neumann map,
+\href{https://arxiv.org/abs/2201.06667}{arXiv:2201.06667}, 2022.
+
+\end{thebibliography}
+
+\end{document}

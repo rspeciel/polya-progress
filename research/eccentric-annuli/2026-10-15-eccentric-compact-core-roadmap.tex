@@ -1,0 +1,1017 @@
+% Created: 2026-10-15
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; compact_core_roadmap.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A compact-core roadmap to Polya for eccentric annuli}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{inputthm}[theorem]{Accepted input}
+\newtheorem{task}[theorem]{Task}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nneg}{n_{-}}
+\newcommand{\nnonpos}{n_{\leq0}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\Om}{\Omega}
+\numberwithin{equation}{section}
+\title{A compact-core roadmap to \Polya\ for eccentric annuli}
+\author{Standalone research handoff}
+\date{15 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+The proposed proof separates parameter degeneration from a bounded
+spectral calculation. Strict Dirichlet \Polya\ is available near the
+small-hole, concentric, and tangency boundaries, and a uniform
+high-frequency theorem together with an explicit sector estimate also
+excludes the thin vertex. Thus only finitely many eigenvalue indices on
+a compact region of the two-parameter family remain. The reduction is
+qualitative: its constants have not all been evaluated, and the
+remaining inequalities have not been established. This document states
+the inputs that may be assumed, proves the reduction, and specifies
+concrete analytic and computer-assisted steps that would complete the
+argument. It includes exact parameter-box tests and two spectral
+certification methods. No companion document or local data is required
+to understand or continue the investigation.
+\end{abstract}
+
+\tableofcontents
+
+\section{Target, conventions, and the logical status of this roadmap}
+
+By scaling and rigid motion, every eccentric circular annulus has the form
+\begin{equation}\label{eq:domain}
+ \Om_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},
+ \qquad 0<r<1,\quad 0\le d<1-r.
+\end{equation}
+Write
+\[
+ A_r=\pi(1-r^2),\qquad h=1-r,\qquad g=1-r-d.
+\]
+Here $g$ is the minimum distance between the circles. The positive
+Dirichlet Laplacian is the Friedrichs operator associated with
+$\int_{\Om}|\nabla u|^2$ on $H^1_0(\Om)$. Eigenvalues are ordered with
+multiplicity, starting at $j=1$. All physical counting functions are
+\emph{inclusive}:
+\[
+ N_{r,d}(E)=\#\{j:\lambda_j(r,d)\le E\},\qquad
+ D(t)=N_{B(0,1)}(t^2).
+\]
+The desired theorem is
+\begin{equation}\label{eq:target}
+ \lambda_j(r,d)\ge\frac{4j}{1-r^2}
+ \qquad\text{for every admissible $(r,d)$ and every $j\ge1$.}
+\end{equation}
+The strategy aims at the stronger, strict inequality. Define
+\begin{equation}\label{eq:gap}
+ F_j(r,d)=(1-r^2)\lambda_j(r,d)-4j,
+ \qquad E_j(r)=\frac{4j}{1-r^2}.
+\end{equation}
+Then
+\begin{equation}\label{eq:strict-test}
+ F_j(r,d)>0\quad\Longleftrightarrow\quad
+ N_{r,d}(E_j(r))\le j-1.
+\end{equation}
+Equivalently, strict \Polya\ at all ranks is
+\begin{equation}\label{eq:count-target}
+ N_{r,d}(k^2)<\frac{(1-r^2)k^2}{4}\qquad(k>0).
+\end{equation}
+For an annulus of outer radius $R$, multiply eigenvalues by $R^{-2}$
+and area by $R^2$ to recover the unnormalized statement.
+
+\paragraph{What may be assumed.}
+The statements explicitly labeled ``Accepted input'' below may be
+taken as hypotheses when continuing this investigation. Some are
+external theorems with citations; others are supplied analytic or
+computer-assisted results, stated completely here. Their proofs and
+certificate data are not reproduced. The present document proves its
+reductions from those inputs; it does not claim to have proved the
+remaining compact-region inequalities. A final independent proof must
+either include the proofs/certificates for supplied inputs or replace
+them. In particular, one may discard the finite-range accelerators
+below and check the additional ranks afresh.
+
+\section{Available results and what they say about the boundary}
+
+\begin{inputthm}[Concentric and tangent domains]\label{in:boundary}
+For every $0<r<1$, strict \Polya\ holds at every rank on the concentric
+annulus $\Om_{r,0}$ and on the tangent crescent
+\[
+ \Om^{\mathrm{tan}}_r
+ =B(0,1)\setminus\overline{B((1-r,0),r)}.
+\]
+\end{inputthm}
+The concentric assertion is \cite[Theorem~1.1]{FLPSannuli}.
+The tangent crescent is a nonempty bounded simply connected open set,
+so the second assertion follows from \cite[Theorem~1.2]{TW}.
+That theorem does not require a Lipschitz boundary, which matters at
+the tangency point. This is an application of a theorem about the
+\emph{resulting simply connected domain}; domain monotonicity alone
+does not preserve the area-normalized inequality after removing a hole.
+
+\begin{inputthm}[Explicit regions already covered]\label{in:finite}
+Strict \Polya\ holds, uniformly in every admissible displacement, in
+each of the following regimes:
+\begin{align*}
+ &0<r\le 41/200, &&\text{every }j\ge1;\\
+ &0<r<1, &&1\le j\le64;\\
+ &0<r\le4/5, &&1\le j\le2000;\\
+ &0<r\le17/20, &&1\le j\le512.
+\end{align*}
+The first regime has an analytic tail and a finite certificate. The
+finite-rank regimes are supplied computer-assisted results, with the
+lowest ranks also obtainable analytically.
+\end{inputthm}
+Only the first regime is needed for the stated boundary reduction.
+The others reduce the later workload. Their assertions concern
+continuous parameter ranges, not just sampled radii or offsets.
+
+\begin{inputthm}[Uniform eventual frequency]\label{in:global}
+There is an absolute finite constant $\overline K\ge1$ such that
+\[
+ N_{r,d}(k^2)<\frac{(1-r^2)k^2}{4}
+ \qquad(k\ge\overline K)
+\]
+for every $0<r<1$ and $0\le d<1-r$. No positive lower bound on $r$,
+$h$, or $g$ is assumed. A numerical value of $\overline K$ is not
+part of this input.
+\end{inputthm}
+
+\begin{inputthm}[Explicit low-energy thin regime]\label{in:sector}
+If $0<h\le10^{-4}$, $0\le d<h$, and $h^2k\le10^{-6}$, then
+\eqref{eq:count-target} holds. This is an explicit sector-bracketing
+estimate. Frequencies below the first eigenvalue are included by
+$N_{r,d}(k^2)=0$.
+\end{inputthm}
+
+\begin{inputthm}[Spectral continuity]\label{in:continuity}
+Every fixed ordered Dirichlet eigenvalue is continuous under variation
+of $r,d$ through the concentric and tangent families with $0<r<1$.
+The same is true at a disappearing circular hole of radius zero, as
+long as the limiting outer domain has positive area.
+\end{inputthm}
+One way to prove the needed assertion is Mosco convergence of the
+zero-extended spaces $H^1_0(\Om_{r,d})$ in the outer disk. Compactly
+supported trial functions give the upper variational limit; bounded
+energy sequences give the lower limit by weak $H^1$ and strong $L^2$
+compactness. The finite set of circle-contact points has zero planar
+$H^1$ capacity. This removes the possible trace ambiguity at contact.
+No spectral statement is asserted at the empty-domain vertex $r=1$.
+
+\subsection{Why these are all-rank neighborhoods}
+
+At one boundary geometry and one fixed $j$, strictness plus continuity
+gives a neighborhood with $F_j>0$. Intersecting infinitely many such
+neighborhoods would not by itself give a neighborhood of positive
+width. The high-frequency input is what reduces this to a
+\emph{finite} intersection.
+
+\begin{proposition}[Boundary collars and thin vertex]\label{prop:collars}
+For every $0<a\le b<1$ there are $d_0,g_0>0$ such that strict
+\Polya\ holds at all ranks whenever $a\le r\le b$ and either
+$0\le d\le d_0$ or $0<g\le g_0$.
+Moreover, if
+\begin{equation}\label{eq:h0}
+ h_0=\min\{10^{-4},\sqrt{10^{-6}/\overline K}\},
+\end{equation}
+then strict \Polya\ holds at all ranks for $1-h_0\le r<1$,
+uniformly in $d$.
+\end{proposition}
+\begin{proof}
+For $j\ge J_*:=\lceil\overline K^2/4\rceil$, the testing frequency
+$k_j=2\sqrt{j/(1-r^2)}$ is at least $\overline K$. Hence
+Input~\ref{in:global} and \eqref{eq:strict-test} handle these ranks
+uniformly over the entire family. For each of the finitely many
+$j<J_*$, $F_j$ is continuous and strictly positive on the compact
+concentric and tangent families with $a\le r\le b$. Compactness
+therefore gives common positive collar widths. Shrinking the widths
+allows closed collars as stated.
+
+For $h\le h_0$, frequencies $k<\overline K$ satisfy
+$h^2k\le10^{-6}$ and are covered by Input~\ref{in:sector}.
+Frequencies $k\ge\overline K$ are covered by
+Input~\ref{in:global}. This proves the all-frequency, hence all-rank,
+thin assertion.
+\end{proof}
+
+Thus the answer to the boundary question is yes, with two precise
+qualifications. The concentric and contact collars are uniform in
+rank only after a uniform tail has been used. Their widths need not
+be uniform up to $r=1$; the separate thin argument covers that vertex.
+The small-hole result covers the other two vertices, including the
+joint limit $r\to0$, $d\to1$.
+
+\subsection{A simpler uniform tail on a fixed radius interval}
+\label{sec:disk-tail}
+
+An effective global cutoff is useful but is not the only possible
+tail estimate. Dirichlet bracketing by the inner circle gives
+\begin{equation}\label{eq:disk-subtract}
+ N_{r,d}(k^2)+D(rk)\le D(k).
+\end{equation}
+The zero extensions of the annulus and inner-disk spectral subspaces
+are orthogonal in both mass and energy, which proves this inequality
+including endpoints.
+
+The disk Weyl remainder \cite{CdV} implies that there exists $C_D\ge1$
+such that, for every $t\ge0$,
+\begin{equation}\label{eq:disk-remainder}
+ D(t)=\frac{t^2}{4}-\frac t2+R(t),
+ \qquad |R(t)|\le C_D(1+t^{2/3}).
+\end{equation}
+This is an existence statement until $C_D$ has been evaluated.
+For $r\le b<1$ and $k\ge1$, equations
+\eqref{eq:disk-subtract}--\eqref{eq:disk-remainder} give
+\begin{equation}\label{eq:local-tail}
+ N_{r,d}(k^2)
+ \le\frac{(1-r^2)k^2}{4}-\frac{1-b}{2}k+4C_Dk^{2/3}.
+\end{equation}
+Consequently the explicit expression
+\begin{equation}\label{eq:Tb}
+ T_b=\left(\frac{16C_D}{1-b}\right)^3
+\end{equation}
+is a sufficient cutoff once $C_D$ is numerical: for $k\ge T_b$,
+the last two terms in \eqref{eq:local-tail} are at most
+$-(1-b)k/4<0$. This proves the collar argument without a
+radius-uniform annular Weyl law. It may be very inefficient when $b$
+is close to one.
+
+\section{The exact compact-core reduction}
+
+Take $a=41/200$ and choose $h_0$ as in \eqref{eq:h0}; write $b=1-h_0$.
+Let $d_0,g_0$ be the positive widths from
+Proposition~\ref{prop:collars} on $[a,b]$. Define
+\begin{equation}\label{eq:core}
+ \mathcal K=\{(r,d):a\le r\le b,\quad
+                     d\ge d_0,\quad 1-r-d\ge g_0\}.
+\end{equation}
+This is a compact subset of the smooth separated-circle family; it
+may be empty. All admissible parameters outside $\mathcal K$ are
+already covered by the four boundary regimes.
+
+\begin{theorem}[Finite reduction]\label{thm:reduction}
+Assume the accepted inputs. To prove strict \Polya\ for every
+eccentric annulus, it is sufficient to prove
+\begin{equation}\label{eq:finite-goal}
+ F_j(r,d)>0\qquad ((r,d)\in\mathcal K,\quad65\le j<J_*),
+ \qquad J_*=\lceil\overline K^2/4\rceil.
+\end{equation}
+Ranks already covered by the other explicit regimes in
+Input~\ref{in:finite} may also be omitted pointwise.
+\end{theorem}
+\begin{proof}
+The boundary regimes cover the complement of $\mathcal K$.
+Input~\ref{in:finite} covers $j\le64$. The proof of
+Proposition~\ref{prop:collars} covers $j\ge J_*$ on every geometry.
+The displayed finite list is exactly what remains.
+\end{proof}
+
+This theorem identifies the remaining problem. It does not establish
+that the finite list is true. Nor does the existence of $\overline K$,
+$d_0$, and $g_0$ give their numerical values or a practical computation.
+
+There is no requirement to use one enormous cutoff everywhere. If a
+subregion satisfies $r\ge a'$ and has a verified frequency cutoff
+$K'$, only
+\begin{equation}\label{eq:local-rank-cap}
+ j<\left\lceil\frac{(1-(a')^2)(K')^2}{4}\right\rceil
+\end{equation}
+need be checked there. Separate radius bands, their own analytic
+tails, and the existing finite-rank coverage may greatly reduce the
+work. Rational inward choices of $h_0,d_0,g_0$ can be made for the
+final cover, enlarging $\mathcal K$ if necessary.
+
+\section{First analytic task: make the tail and thin width effective}
+\label{sec:effective}
+
+The first decisive output should be a numerical cutoff with a proof,
+together with an estimate of the finite problem it leaves. Merely
+replacing an unknown constant by another unknown constant does not
+advance this stage. Two routes are available.
+
+\subsection{Route A: quantify the uniform transported-phase estimate}
+
+The following more detailed input exposes one way to obtain
+Input~\ref{in:global}. It is included so that a continuation can work
+on constants without needing another manuscript. Write
+\[
+ \mu=rk,\qquad \delta=k-\mu=hk,\qquad x=kd<\delta,
+ \qquad W=\frac{k^2-\mu^2}{4}.
+\]
+Let $Ue_m=e_{m+1}$ on $\ell^2(\Z)$ and
+$T_x=\exp(x(U-U^*)/2)$, so $(T_x)_{mn}=J_{m-n}(x)$.
+For a bounded real profile $v=(v_m)$ with
+$\Delta v\in\ell^2$ and $\Delta^2v\in\ell^1$, put
+\[
+ Q(t)=\diag\bigl(Y_m(t)/J_m(t)\bigr),\qquad
+ f(s)=\frac12+\frac1\pi\arctan s,
+ \qquad \mathcal F_v(t)=D(t)+\Tr f(Q(t)-\diag v).
+\]
+The trace is finite. The disk-count jumps cancel the Bessel-ratio
+jumps, defining a continuous extension of $\mathcal F_v$ through
+Bessel poles.
+
+\begin{inputthm}[Transport and shell estimates]\label{in:transport}
+With $\Delta v_m=v_{m+1}-v_m$ and
+$\Delta^2v_m=v_{m+1}-2v_m+v_{m-1}$,
+\begin{equation}\label{eq:transport}
+ N_{r,d}(k^2)\le\mathcal F_v(k)-\mathcal F_v(\mu)
+ +\frac{x^2}{4\pi}\left(
+       \frac9{8\sqrt3}\norm{\Delta v}_{\ell^2}^2
+                  +\norm{\Delta^2v}_{\ell^1}\right).
+\end{equation}
+Define
+\begin{gather}\label{eq:profile-constants}
+ R_0=\frac3{\sqrt{13}},\qquad
+ M=\left\lceil\frac{2\log(k+2)}{\log(1/R_0)}\right\rceil,
+ \qquad w=\frac1{64M^2},\qquad L=\frac{kw}{2},\\
+ \chi(s)=\begin{cases}0&s\le0,\\3s^2-2s^3&0<s<1,\\1&s\ge1,
+ \end{cases}
+ \qquad v_m=3\chi\left(\frac{|m|-k(1-w)}L\right).
+ \nonumber
+\end{gather}
+There are absolute finite constants $C,K_t>0$ such that, for
+$k\ge K_t$ and $0<\delta\le kw/2$,
+\begin{equation}\label{eq:shell}
+ N_{r,d}(k^2)\le W-c\delta
+ +Ck^{1/3}\log^{2/3}(k+2)
+ +\frac{99}{5\pi}\frac{x^2}{kw},
+ \qquad c=\frac2\pi\arctan\frac32-\frac12>0.
+\end{equation}
+There is also an absolute finite $K_L$ such that strict counting holds
+when $k\ge K_L$ and $\delta\ge4\sqrt{k}$. The constants
+$C,K_t,K_L$ are not numerically supplied.
+\end{inputthm}
+
+The origin of the quadratic transport cost is useful when improving
+constants. One has
+\[
+ \norm{\diag v-T_x\diag(v)T_x^*}_{\mathrm{HS}}^2
+ \le\frac{x^2}{2}\norm{\Delta v}_2^2,
+ \qquad
+ \sum_m| (\diag v-T_x\diag(v)T_x^*)_{mm} |
+ \le\frac{x^2}{4}\norm{\Delta^2v}_1.
+\]
+The identities $\sum_mJ_m(x)^2=1$ and
+$\sum_m m^2J_m(x)^2=x^2/2$, together with telescoping differences,
+give these estimates. Applying the scalar Taylor formula in the two
+eigenbases of self-adjoint matrices yields
+\[
+ |\Tr(f(A+B)-f(A)-f'(A)B)|
+ \le\tfrac12\norm{f''}_\infty\norm{B}_{\mathrm{HS}}^2.
+\]
+These are the structural cancellations behind \eqref{eq:transport}.
+Replacing them by an operator-norm loss for every mode would lose the
+useful scale. At resonant endpoints freeze the profile $v$ before
+taking right limits; its ceiling-valued definition need not vary
+continuously with $k$.
+
+\begin{task}[Concrete sufficient inequalities for a global cutoff]
+Produce numerical $C,K_t,K_L$ in Input~\ref{in:transport} and a
+number $K_0\ge\max\{100,K_t,K_L\}$ such that, for every $k\ge K_0$,
+\begin{align}
+ 4\sqrt{k}&\le kw/2,\label{eq:eligibility}\\
+ Ck^{1/3}\log^{2/3}(k+2)+\frac{1584}{5\pi w}
+ &\le \frac c2\,10^{-3}\sqrt{k}.\label{eq:absorb}
+\end{align}
+Then $\overline K=K_0$ is valid in Input~\ref{in:global}.
+\end{task}
+Indeed, for $10^{-3}\sqrt{k}\le\delta\le4\sqrt{k}$, the transport
+term is at most $1584/(5\pi w)$, and \eqref{eq:absorb} is smaller
+than $c\delta$. Larger shells use $K_L$. Smaller shells satisfy
+$h<10^{-3}/\sqrt{k}\le10^{-4}$ and $h^2k<10^{-6}$, so use
+Input~\ref{in:sector}. The three cases cover every geometry.
+The inequalities are eventually compatible because $w^{-1}$ grows
+only like $\log^2 k$. Their verification must cover the entire ray
+$[K_0,\infty)$, for example by a continuous logarithmic majorant and
+monotonicity; a finite sample is insufficient.
+
+\paragraph{How to evaluate the constants.}
+The principal special-function input can be made explicit using
+\cite[Theorem~1.4, (1.9)--(1.11)]{FLPSphase}. If $\theta_\nu(t)$ is
+the continuously unwrapped phase with initial value $-\pi/2$, and
+\[
+ \mathcal A_t(\nu)=\sqrt{t^2-\nu^2}-\nu\arccos(\nu/t),
+\]
+then for $0\le\nu<t$ the available enclosure is
+\begin{equation}\label{eq:phase-enclosure}
+ \max\left\{-\frac\pi2,
+ \mathcal A_t(\nu)-\frac\pi4
+ -\frac{3t^2+2\nu^2}{24(t^2-\nu^2)^{3/2}}\right\}
+ <\theta_\nu(t)<\mathcal A_t(\nu)-\frac\pi4.
+\end{equation}
+The phase-law Fourier coefficients for a fixed threshold $v$ are
+$z(v)^n$, where $z(v)=v/(v+2i)$; in the chosen profile
+$|z(v)|\le R_0<1$. Separate the finite retained harmonics, their
+oscillatory sums, the phase replacement error, and the entire
+evanescent tail. Give each an explicit bound and onset. Near the
+turning point, use a separate transition range rather than summing
+the singular bound in \eqref{eq:phase-enclosure} to its endpoint.
+For $m>t$, a useful starting bound is
+\[
+ |J_m(t)|\le e^{-I_t(m)},\qquad
+ I_t(m)=m\operatorname{arcosh}(m/t)-\sqrt{m^2-t^2}.
+\]
+No omission of $m>t$ is permitted. Quantify the large-shell argument
+as a separate lemma. A table of explicit error terms and their
+domains of validity should replace every asymptotic $O$-symbol used
+to select $K_0$.
+
+\subsection{Route B: a stronger explicit thin theorem plus local tails}
+
+One can instead prove an explicit all-rank thin collar of useful
+width $h_*>0$ by a dedicated sector or strip argument, and then apply
+the disk tail \eqref{eq:Tb} on $r\le1-h_*$. This still requires a
+numerical $C_D$. It avoids quantifying the global transported-phase
+proof, but only if the thin theorem covers \emph{all frequencies}.
+The restricted condition $h^2k\le10^{-6}$ alone does not do that.
+
+Two possible improvements should be treated as tasks, not inputs:
+enlarging the sector window to $h^2k\le1/3$ for $h\le10^{-4}$, and
+removing the logarithm from the evanescent-tail estimate by sharper
+turning-point bounds. Each requires a complete uniform proof and
+propagation of numerical constants. They are worthwhile if the
+baseline cutoff makes the finite problem impractical. Neither is
+logically necessary for the reduction.
+
+\section{Second analytic task: obtain usable boundary collars}
+
+Once a numerical cutoff and thin width are known, fix a closed
+radius interval $[a,b]$ with $b<1$. Only a finite list of ranks
+remains at its concentric and tangent boundaries. There are two ways
+to make the collar widths explicit: quantitative perturbation bounds,
+or a finite cover by the spectral certificates below. The second
+option avoids deriving a sharp general perturbation modulus.
+
+\subsection{Concentric side: an elementary inclusion}
+
+For $r\in[u,v]$ and $0\le d\le\varepsilon<u$,
+\[
+ B(0,u-\varepsilon)\subset B((d,0),r),\qquad
+ \Om_{r,d}\subset A_{u-\varepsilon},
+ \quad A_s:=B(0,1)\setminus\overline{B(0,s)}.
+\]
+Thus, for every required $j$, the numerical inequality
+\begin{equation}\label{eq:concentric-cell}
+ \underline\lambda_j(A_{u-\varepsilon})
+ >\frac{4j}{1-v^2}
+\end{equation}
+certifies that whole strip cell. Concentric eigenvalues are squares
+of positive zeros of
+\[
+ J_m(k)Y_m(sk)-Y_m(k)J_m(sk)=0,
+ \qquad m=0,1,2,\ldots,
+\]
+with multiplicity one for $m=0$ and two for $m\ge1$, followed by
+ordering with multiplicity. Rigorous zero isolation and a bound on
+omitted angular orders give the lower eigenvalue enclosures.
+Actual spectral margins are needed: the generic inequality
+$\lambda_j(A_s)>4j/(1-s^2)$ alone is too weak for
+\eqref{eq:concentric-cell}, since $s\le v$.
+
+Subdivide $[a,b]$, certify finitely many ranks, and choose a common
+positive $\varepsilon$ no larger than the certified local widths.
+Strictness on the concentric family, continuity, and a convergent
+eigenvalue enclosure method justify eventual success for this
+boundary task.
+
+\subsection{Contact side: do not assume a smooth-boundary modulus}
+
+Put $t=1-r-d$. At $t=0$ the limiting domain has a cusp. For a finite
+rank cap $J$, one possible route is to obtain
+\[
+ m_j=\inf_{a\le r\le b}F_j(r,1-r)>0
+ \qquad(1\le j\le J)
+\]
+and a computable modulus $\omega_j(\varepsilon)\to0$ such that
+\[
+ |F_j(r,1-r-t)-F_j(r,1-r)|\le\omega_j(\varepsilon)
+ \quad(0\le t\le\varepsilon).
+\]
+Then $\omega_j(g_0)<m_j$ for every required $j$ gives a contact
+collar. The positivity of $m_j$ is qualitative; its numerical lower
+bound and the modulus remain work. Smooth-domain perturbation
+estimates cannot be applied at the cusp without checking hypotheses.
+
+Alternatively cover the compact tangent curve by parameter boxes
+and use the common-hole supersets in Section~\ref{sec:boxes}. Their
+anchors can have strictly separated circles even when the boxes
+contain tangent parameters. As the boxes shrink, the anchors
+converge to the tangent domain. Spectral continuity and its strict
+finite-rank margins imply the existence of a finite successful cover
+if the spectral verifier is convergent. A finite cover by open
+neighborhoods of the whole curve contains a positive collar; compute
+a rational collar width from the actual box geometry. This avoids
+having to evaluate an abstract continuity modulus first.
+
+\section{A certificate that covers a whole parameter box}
+\label{sec:boxes}
+
+Let
+\[
+ C=[r_-,r_+]\times[d_-,d_+],\qquad
+ d_c=\tfrac12(d_-+d_+),\qquad
+ \varepsilon=\tfrac12(d_+-d_-),\qquad
+ \widehat r=r_- -\varepsilon.
+\]
+Assume $\widehat r>0$, $r_+<1$, and
+$d_c+\widehat r<1$. Only the admissible part of $C$ need be covered.
+Define the anchor domain
+\[
+ \widehat\Om_C=B(0,1)\setminus
+                 \overline{B((d_c,0),\widehat r)}.
+\]
+For every $(r,d)\in C$, the triangle inequality gives
+$B((d_c,0),\widehat r)\subset B((d,0),r)$. Consequently
+\begin{equation}\label{eq:box-inclusion}
+ \Om_{r,d}\subset\widehat\Om_C,
+ \qquad\lambda_j(r,d)\ge\lambda_j(\widehat\Om_C).
+\end{equation}
+
+\begin{proposition}[Exact box test]\label{prop:box}
+For
+\begin{equation}\label{eq:box-energy}
+ E_{C,j}=\frac{4j}{1-r_+^2},
+\end{equation}
+either of the equivalent certificates
+\[
+ \lambda_j(\widehat\Om_C)>E_{C,j},\qquad
+ N_{\widehat\Om_C}(E_{C,j})\le j-1
+\]
+proves strict \Polya\ at rank $j$ throughout the admissible part of
+$C$.
+\end{proposition}
+\begin{proof}
+Since $1-r^2\ge1-r_+^2$, \eqref{eq:box-inclusion} gives
+$(1-r^2)\lambda_j(r,d)\ge(1-r_+^2)
+\lambda_j(\widehat\Om_C)>4j$.
+\end{proof}
+
+The test energy uses the smallest area in the parameter box, not the
+larger area of the anchor domain. It therefore includes the full cost
+of passing to a superset. The anchor's own \Polya\ inequality would
+not be sufficient by itself. Rectangles with a tangent anchor can have
+$d_-$ decreased, when permissible, or have the anchor hole radius
+reduced to obtain strict separation; the additional area cost is
+handled by the same test and vanishes under refinement.
+
+\paragraph{Cheap preliminary tests.}
+First discard rank/box pairs covered by Input~\ref{in:finite}, using
+the whole box's radius range. Next test disk subtraction at the
+anchor:
+\begin{equation}\label{eq:disk-screen}
+ D(\sqrt{E_{C,j}})-D(\widehat r\sqrt{E_{C,j}})\le j-1.
+\end{equation}
+Disk counts can be certified by Bessel-zero isolation, including
+both angular multiplicities and an omitted-order bound. Near $d=0$
+use \eqref{eq:concentric-cell}. Only pairs surviving these tests need
+the more expensive methods below. Failure of any sufficient test
+does not indicate failure of \Polya.
+
+\section{Preferred spectral verifier: negative directions of a boundary operator}
+\label{sec:boundary-index}
+
+This method exploits an exact obstacle-index identity. It only needs
+enough strictly negative directions of an explicitly known operator.
+It does not need to compute the complete annulus spectrum.
+
+For a fixed strictly separated geometry write $D_0=B(0,1)$,
+$K=B((d,0),r)$, $\Gamma=\partial K$. If
+$E\notin\sigma(-\Delta^D_{D_0})$, define
+\begin{equation}\label{eq:single-layer}
+ S_E=\gamma(-\Delta^D_{D_0}-E)^{-1}\gamma^*
+ \quad\text{on }L^2(\Gamma).
+\end{equation}
+Here $\gamma$ is interior trace, $\gamma^*$ is interpreted as a
+surface distribution, and the resolvent is its variational
+extension. Equivalently, $S_E$ is the single-layer operator of the
+outer-disk Green function. It is compact self-adjoint and has finite
+strictly negative index.
+
+\begin{proposition}[Inclusive obstacle identity]\label{prop:index}
+For $E>0$ outside the outer-disk spectrum,
+\begin{equation}\label{eq:index}
+ N_{r,d}(E)+D(r\sqrt E)
+ =D(\sqrt E)-\nneg(S_E).
+\end{equation}
+The annulus and inner disk may have eigenvalues at $E$. Their counts
+are inclusive; the index $\nneg$ counts strictly negative directions.
+\end{proposition}
+\begin{proof}
+First avoid all three spectra. The disk form
+$q_E(u)=\int_{D_0}(|\nabla u|^2-E|u|^2)$ splits orthogonally into
+the zero-trace forms on $K$ and $\Om$, and the form on their common
+interface trace. The latter is the sum $T_E$ of their
+Dirichlet-to-Neumann operators, using each piece's outward normal.
+Thus $N_{D_0}^{<}(E)=N_K^{<}(E)+N_{\Om}^{<}(E)+\nneg(T_E)$.
+The Green solution with interface source $f$ has trace $S_Ef$ and
+total outward interface flux $f$, so $T_ES_E=I$ on the trace spaces.
+Their negative indices agree, proving the nonresonant identity.
+
+Between outer-disk poles, $S_E$ is norm-continuous and
+\[
+ \ip{S'_Ef}{f}
+ =\norm{(-\Delta^D_{D_0}-E)^{-1}\gamma^*f}_{L^2(D_0)}^2\ge0.
+\]
+Also $\ip{S_Ef}{f}=q_E(v)$ for the Green solution $v$; this maps a
+negative boundary subspace injectively into a negative disk-form
+subspace, proving finiteness of its index. Monotonicity prevents new
+negative directions to the right, and continuity preserves the
+existing finite negative subspace for a sufficiently small increment.
+Thus $\nneg(S_E)$ is constant immediately to the right of $E$.
+Taking nonresonant energies decreasing to $E$ makes all physical
+counts inclusive and gives \eqref{eq:index}.
+\end{proof}
+
+\subsection{Explicit matrix and a finite certificate}
+
+Put $k=\sqrt E$. In the normalized arclength basis
+$e^{in\theta}/\sqrt{2\pi r}$ on $\Gamma$,
+\begin{equation}\label{eq:green-matrix}
+\begin{split}
+ (S_E)_{n\ell}=\frac{\pi r}{2}\biggl[&
+ -J_n(kr)Y_n(kr)\delta_{n\ell}\\
+ &+J_n(kr)J_\ell(kr)
+ \sum_{m\in\Z}\frac{Y_m(k)}{J_m(k)}
+                 J_{m-n}(kd)J_{m-\ell}(kd)\biggr].
+\end{split}
+\end{equation}
+For clarity, this comes from the real disk Green kernel
+\[
+ G_E(z,y)=-\tfrac14Y_0(k|z-y|)
+ +\tfrac14\sum_{m\in\Z}\frac{Y_m(k)}{J_m(k)}
+                  g_m(z)\overline{g_m(y)},
+ \quad g_m(z)=J_m(k|z|)e^{im\arg z},
+\]
+and the addition formula
+$g_m(d+re^{i\theta})=\sum_nJ_{m-n}(kd)J_n(kr)e^{in\theta}$.
+There is no division by an inner Bessel factor $J_n(kr)$; inner-disk
+resonances therefore create no artificial pole. At $d=0$ the matrix
+is diagonal. In this concentric case, as $E\to0$, its diagonal tends to $-r\log r$ for
+$n=0$ and $r(1-r^{2|n|})/(2|n|)$ for $n\ne0$, providing sign and
+normalization checks.
+
+Compress to $|n|\le M_b$, and choose a full-column-rank matrix $Z$
+whose columns specify $p$ boundary trial functions. If outward-rounded
+arithmetic proves
+\begin{equation}\label{eq:negative-cert}
+ -Z^*S_E^{(M_b)}Z\succeq\eta I_p\qquad\text{for some }\eta>0,
+\end{equation}
+then $\nneg(S_E)\ge p$. Consequently
+\begin{equation}\label{eq:index-upper}
+ N_{r,d}(E)\le D(\sqrt E)-D(r\sqrt E)-p.
+\end{equation}
+For the anchor and energy in \eqref{eq:box-energy}, it is enough to
+certify
+\begin{equation}\label{eq:p-needed}
+ p\ge\max\{0,D(\sqrt E)-D(\widehat r\sqrt E)-j+1\}.
+\end{equation}
+Exact disk counts may be replaced by a rigorous outer upper count
+and inner lower count.
+
+There are two different tails here. Omitted boundary trial modes need
+no sign estimate: adding them can only increase the true negative
+index. But each entry of the finite matrix contains an infinite
+translation series in $m$, and that series \emph{must} be rigorously
+enclosed. For fixed $n,\ell$ and $d<1$ its large-order tail has a
+geometric factor with polynomial corrections. Derive explicit
+Bessel bounds for this tail, or use validated quadrature of the
+regular correction after explicitly separating the logarithmic
+free-space kernel. An unbounded truncation error is not a
+certificate. Near a disk pole, choose a slightly larger certified
+nonpole energy $E'>E_{C,j}$; proving $N(E')\le j-1$ still suffices.
+
+\paragraph{Implementation order.}
+Validate the diagonal concentric case and the zero-energy limits;
+then validate matrix-entry tails on a genuinely eccentric example;
+then certify a negative trial space with a visible margin; finally
+propagate it to a whole box using Proposition~\ref{prop:box}.
+Numerical eigenvectors may suggest $Z$, but the final positivity
+test for $-Z^*S_E^{(M_b)}Z$ must be rigorous. On a compact separated
+family, finite boundary trial spaces approximate every strictly
+negative subspace, so this is a convergent method for any fixed
+strictly successful rank test away from outer poles.
+
+\section{Independent fallback: a conformal-cylinder Schur bound}
+\label{sec:cylinder}
+
+This alternative has an elementary, explicit bound for omitted
+spectral modes. It can check selected certificates independently or
+handle cells where the boundary representation is inconvenient.
+
+For a strictly separated geometry set
+\begin{align*}
+ \Delta&=\sqrt{(1-(d+r)^2)(1-(d-r)^2)},\\
+ q&=\frac{2d}{1+d^2-r^2+\Delta},\qquad
+ \alpha=\frac{2r}{1-d^2+r^2+\Delta},\qquad \ell=-\log\alpha.
+\end{align*}
+Then $0\le q<1$, $0<\alpha<1$, and
+$z\mapsto(z+q)/(1+qz)$ maps $\alpha<|z|<1$ onto $\Om_{r,d}$.
+Putting $z=e^{x+i\theta}$ gives the weighted-cylinder eigenproblem
+\[
+ H_0u=Ewu,\qquad H_0=-\partial_x^2-\partial_\theta^2,
+ \quad -\ell<x<0,
+\]
+with Dirichlet conditions at both ends and periodic $\theta$, where
+\begin{equation}\label{eq:weight}
+ w(x,\theta)=\frac{(1-q^2)^2e^{2x}}
+                  {|1+qe^{x+i\theta}|^4},\qquad
+ \int_{-\ell}^0\int_0^{2\pi}w\dd\theta\dd x=\pi(1-r^2).
+\end{equation}
+The Dirichlet energy is unchanged by the conformal map. Therefore
+\begin{equation}\label{eq:cylinder-inertia}
+ N_{r,d}(E)=\nnonpos(H_0-Ew).
+\end{equation}
+Useful exact bounds are
+\[
+ w_{\max}=\left(\frac{1+q}{1-q}\right)^2,
+ \qquad w_{\min}=\frac{(1-q^2)^2\alpha^2}{(1+q\alpha)^4}.
+\]
+
+Use the orthonormal basis
+\[
+ \phi_{n,m}=\frac1{\sqrt{\pi\ell}}
+       \sin\left(\frac{n\pi(x+\ell)}\ell\right)e^{im\theta},
+ \quad n\ge1,\ m\in\Z,
+ \qquad \mu_{n,m}=(n\pi/\ell)^2+m^2.
+\]
+Let $P$ retain $1\le n\le N$, $|m|\le M_c$, and $Q=I-P$. Set
+\begin{equation}\label{eq:tailgap}
+ \Lambda_Q=\min\left\{\left(\frac{(N+1)\pi}{\ell}\right)^2,
+           \left(\frac\pi\ell\right)^2+(M_c+1)^2\right\},
+ \qquad\gamma=\Lambda_Q-Ew_{\max}.
+\end{equation}
+Choose cutoffs with a certified $\gamma>0$, and let $W_P=PwP$.
+Then
+\begin{equation}\label{eq:scalar-Schur}
+ B_0=PH_0P-EW_P-
+       \frac{E^2(w_{\max}-w_{\min})^2}{4\gamma}I
+ \quad\Longrightarrow\quad
+ N_{r,d}(E)\le\nnonpos(B_0).
+\end{equation}
+Indeed $Q(H_0-Ew)Q\ge\gamma Q$, so its Schur complement is
+\[
+ S=PH_0P-EW_P-E^2PwQ\bigl(Q(H_0-Ew)Q\bigr)^{-1}QwP\ge B_0.
+\]
+The scalar penalty follows from
+$PwQ=P(w-c_0)Q$, $c_0=(w_{\max}+w_{\min})/2$.
+A sharper matrix penalty is
+$E^2\gamma^{-1}(Pw^2P-W_P^2)$.
+
+For a rank-$j$ test, enclose a Hermitian matrix $B_{\mathrm{low}}$
+with $B_{\mathrm{low}}\le B_0$ and certify at least
+$\dim P-j+1$ strictly positive eigenvalues. This proves
+$N(E)\le j-1$. A midpoint matrix minus a certified operator-norm
+error times the identity is one way to obtain the form lower bound.
+Both angular parity sectors and all mass couplings must be retained.
+
+The entries of $W_P$ reduce to one-dimensional integrals using
+\[
+ w(x,\theta)=\sum_{s\in\Z}w_s(x)e^{is\theta},\qquad
+ w_s(x)=(1-q^2)^2e^{2x}(-qe^x)^{|s|}
+ \frac{(|s|+1)+(1-|s|)q^2e^{2x}}{(1-q^2e^{2x})^3}.
+\]
+Validated quadrature, a positive tail gap, and verified finite-matrix
+inertia produce a complete certificate. If a rank-$j$ test is strictly
+successful, the $j$th eigenvalue of $H_0-Ew$ is positive. By min--max,
+the $j$th eigenvalue of every compression of dimension at least $j$
+is bounded below by that number. The scalar penalty tends to zero
+as both cutoffs grow, so strict successful tests are eventually
+detected. The uncorrected Galerkin matrix gives a lower count, hence
+cannot establish the required upper count.
+
+\section{How to organize and finish the finite proof}
+
+\subsection{Milestones, in the order they become useful}
+
+\begin{enumerate}
+\item \textbf{Produce an effective analytic exclusion.}
+Choose Route A or B in Section~\ref{sec:effective}. Output numerical
+constants with proofs, a positive thin width, and radius-dependent
+rank caps. Estimate the resulting workload before committing to a
+large computation. If the cap is infeasible, improve the analytic
+overlap or use several radius bands.
+
+\item \textbf{Validate one complete spectral verifier.}
+The boundary-index method is the preferred first attempt. Produce a
+rigorous matrix-entry tail, an inertia certificate, and one whole-box
+certificate. Use the cylinder method as an independent check on
+selected examples. This work can proceed in parallel with the tail
+estimates.
+
+\item \textbf{Make the boundary coverage numerical.}
+Cover $r\in[a,b]$ near $d=0$ and $g=0$ using the remaining finite
+ranks. Record rational positive widths or the actual finite boundary
+cover. Recompute the residual parameter set from these certified
+regions; do not infer a width from a plot.
+
+\item \textbf{Subdivide the residual region adaptively.}
+For each rational box, keep its exact outstanding rank list. Apply
+existing coverage and disk screens first, then a spectral verifier.
+Increase precision or trial dimension when the spectral enclosure is
+the bottleneck; subdivide when the common-hole or worst-area loss is
+the bottleneck. A failed sufficient test is retained as unresolved.
+
+\item \textbf{Prove that the finite union covers the entire core.}
+Use exact rational inequalities or a subdivision tree whose initial
+cells cover $\mathcal K$. Every leaf must be analytically excluded,
+outside the admissible core, or certified at every outstanding rank.
+Check interfaces and endpoints explicitly. This geometric coverage
+check is separate from checking the spectral certificates.
+
+\item \textbf{Assemble the theorem and replay the certificates.}
+State precisely which analytic inputs and finite records are used.
+The final verifier should read the box tree, rank lists, energy
+enclosures, matrix/tail bounds, and positive margins, and reproduce
+every implication without relying on the search heuristics.
+\end{enumerate}
+
+\subsection{Why strict truth would imply finite termination}
+
+Suppose the finite list in \eqref{eq:finite-goal} is strictly true.
+Since each $F_j$ is continuous and $\mathcal K$ is compact, there is
+then a positive minimum over all remaining parameters and ranks.
+As boxes shrink, their common-hole anchors and worst-area testing
+energies converge to the original geometry and its testing energy.
+Thus sufficiently small boxes satisfy the strict anchor tests.
+Either convergent verifier above can eventually certify each such
+test, and compactness gives a finite successful cover.
+
+This is a \emph{conditional termination argument}, not a proof of
+strict truth. If weak \Polya\ holds with an equality point, strict
+box certification may continue indefinitely; that point needs an
+exact analytic argument or a method aimed at the non-strict
+inequality. If an actual violation exists, a conforming trial space
+with a rigorously bounded Ritz value strictly below $E_j(r)$ would
+certify a counterexample. Ordinary Ritz values are upper eigenvalue
+bounds: they can support this latter direction, but cannot certify
+absence of counterexamples.
+
+\subsection{Final assembly statement}
+
+\begin{theorem}[What a completed investigation must supply]
+Assume the accepted inputs, or verified replacements. Suppose one
+has numerical boundary coverage whose complement is a compact set
+$\mathcal K$, a proved high-frequency exclusion giving a finite
+rank list there, and a finite family of rational parameter boxes
+covering $\mathcal K$. If every box passes
+Proposition~\ref{prop:box} for every rank not already excluded, then
+strict \Polya\ holds for every eccentric annulus and every rank.
+\end{theorem}
+\begin{proof}
+Every parameter is in an excluded boundary region or a certified
+box. Every rank is in an accepted finite range, an analytic tail, or
+the certified rank list of that box. In each case the strict
+inequality holds. Scaling gives the result for arbitrary outer radius.
+\end{proof}
+
+\section{Instructions for continuing the investigation}
+
+The immediate mathematical gap is an effective and computationally
+manageable version of the finite reduction, followed by actual
+verification of its interior inequalities. The existence of a
+compact core is already explained above; proving compactness again
+is not the next task.
+
+The most informative first test is to quantify one complete analytic
+tail, report its numerical cutoff and the resulting residual rank
+caps, and compare those caps with the already covered ranges. In
+parallel, certify one genuinely eccentric parameter box at a rank
+outside those ranges using the boundary operator. These two outputs
+will show whether the proposed finite proof is practical or whether
+the analytic bounds need substantial improvement.
+
+Keep the following distinctions explicit throughout:
+\begin{itemize}
+\item A neighborhood valid for each fixed rank is not yet one
+neighborhood valid for all ranks. State the uniform tail used.
+\item Small hole, small contact gap, and small total width are
+different degenerations. Cover their joint limits and vertices.
+\item A positive asymptotic remainder with an unspecified constant
+does not determine a finite certificate range.
+\item A finite grid is not a cover of a continuum. Include a proved
+parameter-transfer inequality such as \eqref{eq:box-inclusion}.
+\item Domain inclusion compares eigenvalues; the \Polya\ threshold
+also changes with area. Use \eqref{eq:box-energy} exactly.
+\item Missing angular modes, uncontrolled series tails, or an
+uncorrected Galerkin calculation invalidate an upper count.
+\item No monotonicity of every ordered eigenvalue with eccentricity
+is assumed. Eigenvalue crossings and multiplicities require no
+branch tracking in the counting and inertia formulations.
+\item The theorem is unfinished until every required box/rank pair
+and the global coverage check have been certified. If the method
+stalls, identify whether the obstruction is a weak bound, a numerical
+conditioning issue, an equality, or evidence of a violation.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{FLPSannuli}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2}.
+Theorem~1.1 supplies the concentric boundary theorem; Section~8
+provides a precedent for rigorous finite parameter coverage.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint (2026),
+\href{https://arxiv.org/html/2610.13139v1}{arXiv:2610.13139v1}.
+Theorem~1.2 supplies strict \Polya\ for the tangent crescents, including
+their nonsmooth contact points.
+
+\bibitem{CdV}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+\href{https://arxiv.org/abs/1104.2233v2}{arXiv:1104.2233v2} (2011).
+The two-term disk counting formula has remainder $O(t^{2/3})$ in
+frequency $t$; an explicit constant is an additional task here.
+
+\bibitem{FLPSphase}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives},
+SIAM J. Math. Anal. \textbf{56} (2024), 7644--7682.
+\href{https://doi.org/10.1137/24M1642032}{doi:10.1137/24M1642032};
+\href{https://arxiv.org/html/2402.06956v2}{arXiv:2402.06956v2}.
+Theorem~1.4, (1.9)--(1.11), gives the explicit phase enclosure used
+in \eqref{eq:phase-enclosure}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{standalone-compact-core-roadmap-for-eccentric-annuli}{%
+\section{Standalone compact-core roadmap for eccentric annuli}\label{standalone-compact-core-roadmap-for-eccentric-annuli}}
+
+Prepared 15 October 2026. This is a documentation and research-planning task, not a new proof campaign. The TeX document is self-contained as a handoff with explicitly stated accepted inputs; it contains no references to other project files. It includes external primary-source citations, the all-rank boundary reduction, precise remaining tasks, and complete formulas for two continuum certification methods.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} Produce a standalone TeX roadmap for proving planar Dirichlet Pólya on every eccentric circular annulus, using boundary exclusions, a uniform high-frequency tail, and a finite compact-parameter certificate.
+\item
+  \textbf{Status:} Roadmap completed and compiled; full eccentric-annulus Pólya remains open. All reductions are conditional on the explicitly stated accepted inputs. No residual compact-core inequality has been newly certified by this task.
+\item
+  \textbf{Hypotheses, conventions, and domain or data regime:} Outer radius one; inner radius \texttt{0\ \textless{}\ r\ \textless{}\ 1}; offset \texttt{0\ \textless{}=\ d\ \textless{}\ 1-r}; Friedrichs Dirichlet operator; eigenvalues with multiplicity starting at rank one; inclusive physical counting functions; strictly negative boundary index. Tangent crescents are used as limiting domains.
+\item
+  \textbf{Inputs read and canonical dependencies:} Project README, STRATEGY, the existing \texttt{2026-10-14-eccentric-annuli-roadmap} source; \texttt{2026-10-14-circular-polya/circular\_contacts\_polya.tex}; \texttt{2026-10-14-eccentric-creative-synthesis/RESULT.md}; \texttt{2026-10-15-eccentric-glancing-threshold-audit/RESULT.md}; \texttt{2026-10-15-eccentric-transport-thresholds/RESULT.md} and \texttt{TAIL\_ESTIMATE.md}; \texttt{2026-10-15-eccentric-large-rank-phase/RESULT.md}; \texttt{2026-10-14-proof-synthesis/thin-escape/AUDIT.md}; \texttt{2026-10-15-eccentric-effective-sector-window/RESULT.md}; \texttt{2026-10-15-eccentric-annuli-continuation/continuation.tex}. Read depth varies by dependency; complete proofs used directly for the new reductions and certificate formulas were checked. Earlier audits are treated as inputs, not rerun proofs. External primary sources were checked for the concentric, simply-connected, disk-remainder, and Bessel-phase statements.
+\item
+  \textbf{Established result or first unresolved implication:} The roadmap derives a compact interior region and finite residual rank list from the accepted all-rank boundary and high-frequency inputs. The remaining work is to evaluate usable constants and certify the actual finite interior inequalities. Compactness by itself does not establish positivity or termination.
+\item
+  \textbf{Attempts ruled out, with the precise obstruction:} Per-rank continuity alone cannot give an all-rank collar; a finite grid does not cover the parameter continuum; an enclosing annulus's generic Pólya bound does not pay the area cost; bare Galerkin/Ritz values have the wrong direction for proving upper counts; unbounded entrywise Bessel tails invalidate boundary certificates; strict subdivision need not terminate at an equality point. Proposed enlarged sector windows and logarithm-free tails are explicitly not accepted inputs.
+\item
+  \textbf{Files created or changed:} New \texttt{compact\_core\_roadmap.tex}, this \texttt{RESULT.md}, and the compiled \texttt{compact\_core\_roadmap.pdf}. No existing research documents or shared indexes changed.
+\item
+  \textbf{Numerical evidence and unavailable material:} Previously established finite ranges are asserted as supplied inputs, not replayed here. No new eigenvalue computation, continuum certificate, or formal proof verification is claimed. Standalone users may assume these inputs or replace them; the formulas needed for the proposed new verifier are contained in the TeX document.
+\item
+  \textbf{Checks actually completed and their limits:} Mathematical source review of the reductions, all-rank quantifiers, common-hole inclusion, endpoint conventions, boundary negative-index test, and cylinder Schur bound; two bounded independent draft reviews of those subjects. Compilation and final document checks are recorded below. This is not an independent re-audit of every imported analytic theorem or historical numerical certificate, and agreement among reviewers is not a proof certificate.
+\item
+  \textbf{Next decisive calculation or lemma:} Evaluate one complete analytic cutoff and its residual rank caps; in parallel, rigorously certify a genuinely eccentric parameter box outside the supplied finite ranges using the boundary Green operator with bounded matrix-entry tails.
+\end{itemize}
+
+\hypertarget{document-verification}{%
+\subsection{Document verification}\label{document-verification}}
+
+\begin{itemize}
+\tightlist
+\item
+  The final TeX compiled successfully with three \texttt{pdflatex} passes and shell escape disabled, producing a 14-page PDF. There were no unresolved citations or references, and no overfull or underfull boxes. The only warning was the expected disabled-shell-escape notice from \texttt{epstopdf}.
+\item
+  PDFKit reopened the final PDF and extracted nonempty text from every page. A light visual check of the first page, the cylinder-formula page, and the final references page found no layout issue. No detailed page-by-page visual audit was requested or performed.
+\item
+  The TeX contains no external TeX includes, project paths, or references to other project documents. Its bibliography contains only public primary sources. Source and PDF were synchronized after the final mathematical wording changes.
+\item
+  The task changed only this new output directory. Build products and visual-check files were placed outside the project and removed after verification. No spectral certificate or formal proof build was executed.
+\end{itemize}
+
+\end{document}

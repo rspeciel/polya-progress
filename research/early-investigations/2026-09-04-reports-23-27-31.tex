@@ -1,0 +1,658 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05, 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+\title{Planar Dirichlet P\'olya Research History\\
+\large Reports of 4--5 September 2026}
+\author{Working research notes}
+\date{Reports preserved; consolidated 8 September 2026}
+\begin{document}
+\maketitle
+\paragraph{How to read this record.}
+The three parts retain the complete bodies of former Reports 23, 27 and 31,
+including their dated claim ledgers, source-verification boundaries, missing
+computational material and prior recording details. These are historical
+snapshots, not a fresh mathematical audit or current task instructions.
+Stable note numbers refer to the map in \path{research/overview/research-map.tex}; current
+status and strategy are in \path{README.md} and \path{research/overview/strategy.tex}.
+\tableofcontents
+
+\clearpage
+\part{4 September 2026: spin two, unsmoothing, geometry and reflection}
+\label{report23}
+\paragraph{Original identifier.} Report 23.
+
+\paragraph{Historical report.}
+The next two attempts, including the correction to Note 16's empty local
+matrix model, are recorded in Notes 24--26 and summarized in
+\path{research/early-investigations/2026-09-04-reports-23-27-31.tex}. This report retains its
+4 September scope and conclusions.
+
+\section{Outcome and scope}
+
+\status{\StatusOpen}
+This attempt does not prove or disprove
+\[
+ \lambda_k(\Omega)\geq\frac{4\pi k}{|\Omega|},
+ \qquad k\geq1,
+\]
+for bounded nonempty open planar sets.  It does not improve the existing
+universal coefficient in file 12.  It produces four independently compilable
+notes: a decisive correction to the spin-two route, a sharp abstract
+unsmoothing theorem, a quantitative geometric reduction, and a tested
+boundary-reflection model.  The statements proved in those notes have full
+arguments; the missing domain estimates are explicitly separated.
+
+The existing guide, audit, and relevant predecessor arguments were read
+before these continuations were developed.  The older corpus was indexed,
+but this is not a new line-by-line audit of all nineteen previous documents.
+The mathematical verification here concerns the new results and the specific
+spin-two claims they correct.  No novelty claim is made for the results;
+the elementary bracketing and subadditivity mechanisms have known antecedents.
+
+\section{Spin two: an earlier obstruction than the trace budget}
+
+\status{\StatusProved\ obstruction}
+The proof and corrected boundary identity belong to Note~19.
+On the unit disk let $H=-\Delta_D$ and $T_2=H M_zH^{-1}$.
+The matrix of $T_2$ in a real eigenbasis is precisely the proposed spin-two
+matrix $(\lambda_a/\lambda_b)z_{ab}$.  Direct Dirichlet polynomial solutions
+give
+\[
+ T_2z=\frac32z^2,\qquad T_2^*z=1,
+ \qquad \langle[T_2^*,T_2]z,z\rangle=-\frac\pi4.
+\]
+More generally,
+\[
+ [T_2^*,T_2]z^n=-\frac{z^n}{n(n+1)},\qquad n\geq1.
+\]
+Thus this spectral matrix is not hyponormal and cannot be the restriction
+of a normal operator to an invariant Hilbert subspace.
+
+The first error in file 14 was its complex-polarized Reilly identity, before
+the completed-complement issue.  For $D=\partial_x+i\partial_y$ and
+$q=\partial_\nu u$, the actual quadratic identity includes
+\[
+ \|\Delta u\|_2^2=\|D^2u\|_2^2
+ +2\int_{\partial\Omega}\kappa|q|^2\dd s
+ -2i\int_{\partial\Omega}(\partial_\tau q)\bar q\dd s.
+\]
+The tangential term is not zero for complex functions.  The valid
+two-component Hessian identity in file 09 survives, but has a nonzero
+coordinate-covariance defect.  Notes 13--15 and the navigation records have
+been corrected to distinguish these constructions.
+
+This closes the proposed positive normal-extension route.  A direct bound
+on its special initial spectral cuts remains a logically different
+possibility; a signed trace estimate alone cannot provide that bound.
+
+\section{Riesz means: the exact size of a sufficient remainder}
+
+\status{\StatusProved\ abstract theorem; \StatusConditional\ domain application}
+The quantitative theorem and its sharpness construction belong to Note~20.
+Put $C=A/(4\pi)$ and $B=P/(4\pi)$, where $P$ is boundary length.  If
+\[
+ R_1(E)=\frac C2E^2-\frac{2B}{3}E^{3/2}+cE+r(E),
+ \qquad K=\limsup_{E\to\infty}\frac{|r(E)|}{E}<\infty,
+\]
+then
+\[
+ \limsup_{E\to\infty}\frac{N_{\leq}(E)-CE}{\sqrt E}
+ \leq-B+2\sqrt{CK}.
+\]
+In particular $K<P^2/(16\pi A)$ implies P\'olya for sufficiently large
+energies.  The proof uses convex secants at width $a\sqrt E$ and optimizes
+$Ca/2+2K/a$.
+
+An explicit discrete spectrum attains this upper bound while satisfying
+the sharp heat bound, all sharp Riesz inequalities of order at least one,
+and the correct two-term expansions at every fixed positive order.  It
+still violates counting infinitely often.  It is an abstract spectrum,
+not a domain counterexample.
+
+There is also an actual domain obstruction to universal use of the absolute
+remainder condition: Frank--Larson's slow-remainder result gives bounded
+connected Lipschitz domains with $K=\infty$ for every linear correction
+$cE$; see the source mapping in file 20.  The more flexible increment
+condition in that note remains a possible target.  Either approach would
+also need control of the domain-dependent finite low-energy range.
+
+\section{Geometry: failure forces boundary structure at the wavelength}
+
+\status{\StatusProved\ bound and equivalence; \StatusOpen\ compactness step}
+All proofs belong to \path{research/all-domains/2026-09-04-note-21-wavelength-geometry-attempt.tex}.
+For every bounded open planar set, without boundary regularity, and every
+$r>0$,
+\[
+ N_{\leq,\Omega}(E)\leq\frac{|\Omega^r|}{4\pi}
+             \left(\sqrt E+\frac{2\pi}{r}\right)^2,
+ \qquad \Omega^r=\{x:\operatorname{dist}(x,\Omega)<r\}.
+\]
+Hence for an area-one domain and $0<\delta<1$,
+\[
+ \lambda_k\leq4\pi(1-\delta)k
+ \quad\Longrightarrow\quad
+ \left|\Omega^{4\sqrt\pi/(\delta\sqrt k)}\right|
+ \geq(1-\delta/4)^{-2}\geq1+\frac\delta2.
+\]
+This quantifies a geometric requirement for a counterexample, rather than
+providing evidence that one exists.
+
+Let $a_k$ be the infimum of $\lambda_k$ over bounded open area-one sets.
+Known subadditivity, reproved in file 21, implies
+$\lim a_k/k=\inf a_k/k$.  Combining it with the displayed bound gives an
+exact reformulation: P\'olya holds if and only if there is an asymptotically
+minimizing sequence $(\Omega_j,k_j)$ with
+\[
+ \lambda_{k_j}(\Omega_j)-a_{k_j}=o(k_j),\qquad
+ r_j\sqrt{k_j}\to\infty,\qquad |\Omega_j^{r_j}|\to1.
+\]
+Such sets may be taken individually smooth.  Individual smoothness gives
+no uniform control at these shrinking radii.  The missing statement is
+the existence of this geometric control along one near-minimizing sequence;
+the equivalence itself must not be mistaken for progress on its truth.
+
+\section{Reflection: the geometric sign works, the spectral comparison fails}
+
+\status{\StatusProved\ model and obstruction}
+The calculations belong to \path{research/general-routes/2026-09-04-note-22-reflection-model-attempt.tex}.
+Using the exact half-plane spectral density at the nearest boundary distance
+$d(x)$ gives the model
+\[
+ M_\Omega(E)=\frac{E}{4\pi}\int_\Omega
+ \left(1-\frac{J_1(2\sqrt E\,d(x))}{\sqrt E\,d(x)}\right)\dd x.
+\]
+For bounded convex sets, a positive Stieltjes representation proves
+$0\leq M_\Omega(E)\leq AE/(4\pi)$.  Its positive spectral measure also
+dominates the actual heat trace after Laplace transformation.
+Nevertheless the desired comparison $N_{<}\leq M_\Omega$ is false:
+on the unit square,
+\[
+ N_{<}(20)=1,
+ \qquad M_\Omega(20)\leq\frac{25}{12\pi}<1.
+\]
+Thus positivity of the boundary model and exact heat domination do not
+control the individual spectral jumps.  Any continuation must allow a
+positive oscillatory discrepancy and bound it by the geometric deficit.
+
+\section{The remaining mathematical work}
+
+Among the routes explored here, the outer-neighborhood condition gives the
+clearest global target: construct near-minimizers with boundary geometry
+controlled above the wavelength scale.  Filling narrow gaps lowers the
+eigenvalue but increases area, and none of the arguments proves that their
+product improves.  Controlling that competition is the unresolved step.
+
+The spectral alternative is a signed increment estimate at energy-window
+width $\sqrt E$, or an independent upper bound for the spin-two initial
+cuts despite the indefinite full commutator.  Neither is supplied by
+fixed-order asymptotics or by the scalar identities already in the corpus.
+These are specified remaining problems, not asserted solutions.
+
+\clearpage
+\part{5 September 2026: coordinate tails, interfaces and analytic obstructions}
+\label{report27}
+\paragraph{Original identifier.} Report 27.
+
+\section{Outcome}
+
+The two successive research attempts in this series are recorded in
+Notes 24--26. They do not prove or disprove
+\[
+ \lambda_k(\Omega)\geq\frac{4\pi k}{|\Omega|}\qquad(k\geq1)
+\]
+for all nonempty bounded open planar sets, and do not improve the existing
+universal coefficient $8\pi/3$ in Note 12. They do prove a sharp P\'olya
+theorem for an explicit class of stepped polygons, a quantitative domain
+tail estimate, and several decisive obstructions to proposed closures.
+The strictness of the factor-\(3/2\) bound is extended to arbitrary bounded
+open sets. No novelty claim is made for any result.
+
+The main correction is earlier than a tail-stability issue:
+\emph{the nearest-level model in Note 16 is empty}. Its stated sharp
+implication is vacuous. The old proof is preserved with an explicit
+correction, rather than being removed or treated as a realizable model.
+
+\section{Sources inspected and missing material}
+
+The initial reading covered the README and the then-latest progress
+report, Note 23, followed by the relevant arguments in Notes 12, 13 and
+16. The scalar, product-moment and projection dependencies in Notes 11
+and 15 and the geometric bracketing arguments in Note 05 were examined
+where used. Notes 19--22 were consulted for the recorded spin-two,
+unsmoothing, geometry and reflection obstructions. This is a targeted
+mathematical continuation, not a fresh line-by-line audit of every older
+root. The guide, argument audit and relevant source passages were reread.
+
+Note 12 uses the opposite convention $D=\partial_x-i\partial_y$ from
+Notes 16 and 24. Complex conjugation changes the analytic Bergman
+complement into the antiholomorphic one and preserves every scalar trace
+and eigenvalue statement here. This convention change is explicit.
+
+The only nonstandard external input to the retained-tail eigenvalue
+estimate is the Arazy--Fisher--Janson--Peetre trace identity, with the
+exact locator and normalization recorded in Note 12. The existing corpus
+records that its primary paper was checked in an earlier audit. The
+retrieval attempts in the investigation did not produce an
+inspectable copy of that paper, and no fresh primary verification is
+claimed. The internal cut and matrix calculations were checked directly.
+
+The primary Filonov--Levitin--Polterovich--Sher disk paper,
+\href{https://arxiv.org/abs/2203.07696v4}{arXiv:2203.07696v4}, was
+consulted for the established disk theorem. The primary abstract and
+bibliographic record of Borisov--Exner--Gadylshin--Krej\v ci\v r\'ik,
+\href{https://arxiv.org/abs/math-ph/0011052}{arXiv:math-ph/0011052}, were
+checked for the weak-deformation antecedent; the weak-bulge obstruction
+used here is proved directly in Note 25. The prior Frank--Larson
+source mapping remains in Note 20; it is not presented as a newly
+re-audited external theorem in this recording pass.
+
+The original files for the exploratory high-rank disk multiplier
+optimization were not retained. Its finite numerical sample is recorded
+as unverified computational evidence in Note 26. By contrast, the tail
+table in Note 24 has been reproduced from its exact formulas with a
+retained calculation. Missing computational material is not inferred
+from reported numbers.
+
+\section{Canonical claim and coverage ledger}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.10\textwidth}
+                  >{\raggedright\arraybackslash}p{.15\textwidth}
+                  >{\raggedright\arraybackslash}p{.66\textwidth}}
+\toprule
+ID & Owner & Result and status\\
+\midrule
+\endhead
+T1 & Note 24 & \StatusProved. Three-level Bethe contradiction; Note 16's
+local theorem has inconsistent premises. The second TRK/Bethe multiplicity
+check gives the same contradiction.\\
+T2 & Note 24 & \StatusProved. Explicit lower bound on leakage beyond
+adjacent distinct levels, with dimensions, gap dependence and scaling.\\
+T3 & Note 24 & \StatusProved. Infinite third moment and nonzero tail above
+every finite cutoff on arbitrary bounded open sets, by zero extension.\\
+T4 & Note 24 & \StatusProved. Finite normalized tail $\tau_m(R)$;
+smooth-convex upper bound with constants 24 and 10, and a separate collar
+bound on smooth nonconvex domains.\\
+T5 & Note 24 & Exact formulas and rigorous limits. Disk and rectangle
+coordinate coefficients; area-one thin rectangles; high-rank degeneration
+with $\tau_m(3)\to\frac34(1-64/(9\pi^2))$.\\
+T6 & Note 24 & Numerical evidence. Reproduced finite-complement tail table
+at $R=3,10,100$; decimal evaluations are not interval certificates.\\
+T7 & Note 24 & \StatusProved, using the imported AFJP trace input.
+Retained-tail eigenvalue refinement and strictness on arbitrary bounded
+open sets; no new uniform coefficient.\\
+T8 & Note 24 & \StatusProved. Torsion lower bound for the unused shadow,
+exact disk/rectangle data, and failure of that closure already on the disk.\\
+G1 & Note 25 & \StatusProved. Quarter-circle deficit $D(a)\geq a/3$ and
+mixed-boundary counting bound with explicit seam cost.\\
+G2 & Note 25 & \StatusProved. Full all-rank P\'olya for stepped polygons
+satisfying the pooled width condition. No general-domain reduction.\\
+G3 & Note 25 & \StatusProved. Mixed aspect-two counterexample and necessary
+threshold $4/\pi+\sqrt{16/\pi^2-1}$. The sufficient threshold three is
+not claimed optimal.\\
+G4 & Note 25 & \StatusProved. Weak geometric bulges violate the proposed
+sharp one-dimensional negative-count estimate. This is not a planar
+P\'olya counterexample.\\
+G5 & Note 25 & Exact interface inertia formulation under stated regularity
+and nonresonance assumptions; its required deficit bound is \StatusGap.\\
+H1 & Note 26 & \StatusProved. The holomorphic balancing criterion fails
+on a disk at rank one and on equal disconnected disks at arbitrary ranks.\\
+H2 & Note 26 & \StatusProved. First-variation diagnostic and reduction
+to monomials for complete disk cuts; no general balancing existence.\\
+H3 & Note 26 & Numerical evidence only. Finite high-rank disk multiplier
+sample; original computational files unavailable. Connected thin-neck
+extension remains an unproved proposed test.\\
+M1 & Note 26 & \StatusProved. Projection--skew countermodel with exact
+projection, injectivity, coisometry and correct weak trace asymptotic. It
+does not satisfy a constructed full Euclidean module.\\
+M2 & Note 26 & \StatusProved. Paired singular-value trace inequality.
+The stronger majorization from the full module remains \StatusGap.\\
+\bottomrule
+\end{longtable}
+
+These notes own the full new proofs. This report and the navigation
+documents intentionally summarize them. Existing scalar, spin-two,
+unsmoothing and reflection counterexamples are preserved and remain
+obstructions; no argument here assumes away their conclusions.
+
+\section{The decisive equations and their implications}
+
+In Note 24, with the distinct-level notation defined there,
+\[
+ (1-\alpha)(\Lambda_1-\Lambda_0-\Lambda_1\beta)_+
+ \leq\Lambda_2\alpha.
+\]
+This quantifies why the off-diagonal Bethe cancellation requires long
+transitions. It is not a stability theorem around the empty local model.
+The domain tail is
+\[
+ \tau_m(R)=\frac{\sum_{b\leq m}
+ \|\one_{(R\lambda_m,\infty)}(H)Du_b\|^2}
+ {\sum_{b\leq m}\lambda_b}.
+\]
+For smooth convex domains of inradius $r$,
+$\tau_m(R)\leq\min\{1,24/(r\sqrt{R\lambda_m})+10/R\}$.
+The estimate retains its geometric dependence; the degeneration tests
+exclude uniform smallness based only on rank or adjacent levels.
+
+The stepped-domain theorem applies when, for every width threshold $t>0$,
+\[
+ \sum_{w_j\geq t}\ell_j\geq3\sum_{w_j\geq t}w_j.
+\]
+Its proof pays the Neumann interface cost by a transverse counting deficit.
+It is a domain theorem with the optimal coefficient, but for this explicit
+class only. It does not reduce arbitrary domains to that class.
+
+Finally the projection countermodel satisfies all the displayed
+projection--skew identities, but has
+$\mu_1(G)>\operatorname{Tr}Q=\lim n\mu_n(G)=1$.
+It refutes a specific relaxed majorization, not the full coordinate
+algebra or P\'olya. The weighted transpose, coordinate flatness and full
+normal extension equations in Note 26 must remain in the next attempt.
+
+\section{First unresolved implications and most informative tests}
+
+\begin{enumerate}
+\item \emph{Full coordinate route.} No proof converts the forced
+off-diagonal cancellations into the additional positive trace required
+for $4m/\lambda_m$. A finite-window test should retain the full coordinate
+and normal-extension relations and the unused shadow simultaneously.
+The disk and degenerating rectangles provide exact calibration data.
+\item \emph{Interface route.} No estimate bounds the negative index of
+the sum of interface Dirichlet-to-Neumann forms by the sum of the pieces'
+Dirichlet counting deficits for a general useful decomposition. The next
+test is a two-rectangle junction near its first two transverse thresholds.
+The weak-bulge example excludes a phase-free sharp one-dimensional count.
+\item \emph{Other surviving routes.} Tensor boundary completion,
+cluster-to-partition estimates and signed unsmoothing increments from
+earlier notes remain open. A positive low spectral projection might
+suggest localization on approximate components, but no dimension-uniform
+localization theorem was obtained. These are possible directions, not
+proved bridges around the obstructions recorded here.
+\end{enumerate}
+
+Smoothness, convexity and connectedness have been stated at each place
+where used. Extending the restricted geometric result, or a future smooth
+matrix estimate, to arbitrary nonconvex and degenerating domains remains
+substantive work. Outer approximation alone supplies no missing uniform
+estimate. No equivalent reformulation is counted as progress on the truth
+of the full conjecture.
+
+\section{Recording and verification}
+
+
+The build and static-check results are recorded in
+\path{research/overview/argument-audit.tex}. Compilation is a separate check from mathematical
+verification; the numerical table is a separate check from the exact
+formulas and is not a rigorous numerical certificate. Build products are
+kept outside the source folder and removed after verification.
+
+\clearpage
+\part{5 September 2026: periodic and conformal counterexample searches}
+\label{report31}
+\paragraph{Original identifier.} Report 31.
+
+\section{Outcome and scope}
+No counterexample to the planar Dirichlet P\'olya conjecture was found or
+certified. This report records the initial periodic investigation and its
+creative continuation through asymmetric holes, quadratic trial spaces,
+conformal disk deformations, and a full-count small-hole argument.
+It does not replace note 27's separate record of coordinate-tail,
+stepped-domain, holomorphic-balancing and projection attempts.
+
+The strongest new established conclusions are:
+\begin{itemize}
+\item The conformal family
+ \(f_c(z)=z+(c/7)z^7\) satisfies
+ \[
+ |f_c(\mathbb D)|\lambda_{83}(f_c(\mathbb D))>4\pi\cdot83
+ \quad(0\le c\le3/4).
+ \]
+ This is a continuum exclusion, with the required disk eigenvalue
+ lower bound checked by exact rational Bessel signs.
+\item Finitely many separated Dirichlet holes of fixed shapes and
+ scales \(r^{p_\ell}\) in a fixed lattice satisfy, at each fixed \(E>0\),
+ \[
+ \mathcal N_r(E)=\frac{A_0E}{4\pi}
+   -\frac{1}{2|\log r|}\sum_\ell p_\ell^{-1}
+   +o(|\log r|^{-1}).
+ \]
+ The logarithmic loss exceeds the smaller area saving for sufficiently
+ small \(r\). The theorem is not uniform in energy or degenerating geometry.
+\item The concrete hexagonal-room family is strictly on the P\'olya
+ side in every Bloch fiber at each prescribed finite collection of ranks
+ sufficiently near its isolated-room endpoint. No explicit neck
+ threshold or estimate uniform in rank is supplied.
+\end{itemize}
+The universal coefficient in the older corpus is unchanged.
+The finite-parameter periodic search remains unresolved.
+
+\section{Material actually read and source boundaries}
+The mathematical investigation began with the README, note 23, the
+certification argument in note 10, and the periodic and near-contact
+constructions in notes 17--18. Their proposed gains were treated as
+hypotheses. In particular, a positive scalar contact symbol was not
+promoted to a continuum frame bound, and an isolated band shift was
+not substituted for the full trial-space count.
+
+For the recording pass, the current guide, audit, recovery notices and
+note 27 were inspected. Notes 24--27 already existed from a different
+continuation and were preserved. Note 07 was checked for the distinction
+between fixed-rank disk continuity and a uniform remainder, and the
+relevant part of note 26 was read to distinguish holomorphic balancing
+from the new conformal domain deformation.
+
+The primary small-hole paper of Abatangelo--Bonnaillie-No\"el--L\'ena--
+Musolino, \emph{ESAIM COCV} 27 (2021), S25,
+\href{https://doi.org/10.1051/cocv/2020078}{doi:10.1051/cocv/2020078},
+was inspected through
+\href{https://arxiv.org/abs/1911.06686}{arXiv:1911.06686},
+Theorem 1.1, p.~3. It concerns a simple eigenvalue in a bounded
+Dirichlet problem, not the periodic IDS expansion. Note 30 supplies
+the additional periodic argument. The room obstruction in note 28
+includes its own Bloch proof of strictness rather than relying on
+an unstated strictness version of the tiling theorem.
+No comprehensive novelty search or full re-audit of notes 00--27 was
+performed in this review.
+
+\section{Canonical claim and coverage ledger}
+Each substantive argument has one owner. The entries below include
+failed proposals and calculations that were not carried out.
+\begin{longtable}{>{\raggedright\arraybackslash}p{.08\textwidth}
+                  >{\raggedright\arraybackslash}p{.69\textwidth}
+                  >{\raggedright\arraybackslash}p{.14\textwidth}}
+\toprule
+ID&Content, status and boundary&Owner\\
+\midrule
+\endfirsthead
+\toprule
+ID&Content, status and boundary&Owner\\
+\midrule
+\endhead
+P1&Exact hexagonal-room/triangular-hole geometry, area \(4-t^2\),
+and overlap saving \(4(1-t)^2/3\). Proved bookkeeping.&Note 28\\
+P2&Triangular contact symbol \(F\ge3\). Exact scalar identity;
+continuum port-frame interpretation remains heuristic.&Note 28\\
+P3&Conditional area-only rank scale
+\(m\gtrsim5.62508618(1-t)^{-4}\), incompatible with a fixed-shell
+small-window justification. Not a family exclusion.&Note 28\\
+P4&Full stiffness--mass inertia criterion, lower--shell Schur
+complement and lateral-collar warning. No omitted rank or mass cost.&Note 28\\
+P5&Explicit finite-supercell promotion with boundary dimension
+loss \(4nL-1\) for linear and \(8nL-1\) for quadratic elements.
+Proved sufficient bounded-domain criterion.&Note 28\\
+P6&Exact mesh recipe, local linear and quadratic matrices,
+height rescaling, unequal holes and filled-face limit.&Note 28\\
+P7&Ten initial linear run summaries, including the low-budget
+recheck; maximum \(0.941816941\). Floating discovery only.&Note 28; JSON\\
+P8&52 quadratic runs, 3636 fiber solves, equal-area imbalance,
+height, one-hole and relative-position tests.
+Best sampled occupation ratio \(0.982527657\).&Note 28; JSON\\
+P9&Correction of the claimed general stationarity of relative
+translations; only common translation is automatically isospectral.
+Particular horizontal displacement tests were unfavorable.&Note 28\\
+P10&Free-spectrum, nested-space, local-matrix, wrap, symmetry and
+mass controls. Phase-grid averages and continuum errors remain
+uncertified; the linear \(8\)-to-\(12\) meshes are not nested.&Note 28\\
+P11&Strict fixed-rank obstruction at near-contact, uniform in phase;
+no explicit threshold and no growing-rank conclusion.&Note 28\\
+C1&Univalent one- and two-frequency polynomial conformal maps,
+exact areas and full polynomial mass weights. Proved.&Note 29\\
+C2&Conforming space \((1-r^2)\mathcal P_N\), exact rational moments,
+and certificate \(Q^T(4k\bar M-\alpha\bar K)Q\succ0\).
+No positive certificate found.&Note 29\\
+C3&219 searches over the first 100 ranks and four validation
+solves; selected data and known grids retained.
+Best Ritz ratio \(1.066715121\).&Note 29; JSON\\
+C4&Exact first-order sixth-harmonic splitting of the rank-83 disk
+doublet, with radial coefficient \(1/7\). Favorable but insufficient.&Note 29\\
+C5&Enclosing-disk screening for any fixed \(m,k\), and exact
+\(\nu_{83}>3767/10\) from Bessel signs, zero spacing and angular cutoff.&Note 29; checker\\
+C6&Whole amplitude interval \(0\le c\le3/4\) excluded at rank 83;
+the two tested \((p,q,a,b)=(6,9,.47,\pm.1)\) points also excluded
+there. No all-rank or whole two-frequency exclusion.&Note 29\\
+D1&Uniform logarithmic \(u\)-capacity, negligible squared \(L^2\)
+correction, exact projected energy/mass identities.&Note 30\\
+D2&Full finite-rank \(O(1/|\log r|)\) control, simple-branch
+asymptotic and crossing-neighborhood estimates. Proved under fixed
+geometry; no degeneracy is discarded from the count.&Note 30\\
+D3&Full fixed-energy IDS correction and its dominance over area
+saving. Covers unequal power rates and finitely many fixed holes.&Note 30\\
+D4&Concavity heuristic for concentrating holes; full Fermi-surface
+shape derivative under regularity hypotheses. No shape-gradient
+optimization was executed.&Note 30\\
+\bottomrule
+\end{longtable}
+
+\section{Numerical evidence and certification are different records}
+The periodic search reports
+\[
+ R_g(E)=\frac{4\pi}{aE}\,\frac1{g^2}
+ \sum_{\theta\ {\rm sampled}}\#\{j:\mu_{j,h}(\theta)\le E\}.
+\]
+Its maximum below one is not a spectral lower-bound certificate.
+Conforming Ritz eigenvalues lie above the true eigenvalues, potentially
+undercounting states, and the finite phase grid has no certified
+integration error. The best value, \(0.982527656685\), occurs at
+\[
+ h=1.75,\quad (t_+,t_-)=(.14,0),\quad
+ n=6,\quad g=13,\quad E=97.844679021\ldots .
+\]
+The corresponding material area is \(3.491425\) and the mean sampled
+count is \(26.710059172\). No continuum exclusion at this finite
+parameter was established.
+
+The conformal search reports upper Ritz ratios
+\(\alpha\mu_{k,N}/(4k)\). Its best parameter was
+\(m=6,c=.47,k=83,N=40\), with ratio \(1.066715120809\).
+The separate exact comparison proves its \emph{true} ratio exceeds
+\[
+ \frac{1904079121}{1852589880}=1.0277931136\ldots>1.
+\]
+Thus this candidate is decisively excluded even though its numerical
+Ritz ratio is not itself a certificate.
+
+The surviving records are:
+\begin{itemize}
+\item \path{research/counterexample-searches/2026-09-11-note-28-periodic-hexagonal-room-search/28_periodic_search_records.json}: all ten
+ initial and 52 continuation run summaries recovered from tool outputs;
+\item \path{research/counterexample-searches/2026-09-11-note-29-conformal-polynomial-counterexample-search/29_conformal_search_records.json}: known
+ parameter grids, aggregate solve counts, selected values and controls;
+\item \path{research/counterexample-searches/2026-09-11-note-29-conformal-polynomial-counterexample-search/29_disk_count_certificate.py}: the retained
+ exact checker;
+\item \path{research/counterexample-searches/2026-09-11-note-29-conformal-polynomial-counterexample-search/29_disk_count_certificate.json}: its complete
+ output, including every sign row;
+\item \path{research/overview/reproduction-guide.tex}: provenance, data interpretation
+ and the checker command.
+\end{itemize}
+The original scratch eigensolvers, meshes, full spectra, matrices and
+Ritz vectors were deleted before this recording request. They were not
+recovered; no full numerical rerun is claimed. The notes preserve the
+mathematical methods and every surviving substantive result, and mark
+the incomplete parameter logs explicitly. The new exact checker was
+reconstructed and rerun; its success does not retroactively certify the
+floating-point searches.
+
+\section{What could change the assessment}
+For the periodic candidate, jointly refine the mesh and Bloch-phase
+integration near the displayed one-hole record, keeping the full
+occupation count. A positive margin would require certified inertia
+and phase coverage, or the bounded-supercell trial space of note 28.
+An exact positive stiffness--mass matrix with enough surviving
+boundary-zero dimensions would then give a bounded-domain violation.
+No successful endpoint can rest on a favorable isolated band.
+
+For the conformal route, the excluded rank-83 interval should not be
+revisited as a counterexample candidate. Another rank or amplitude
+outside that interval must first pass the enclosing-disk screen and
+then the full polynomial-space criterion. Increasing the precision
+of the excluded point cannot reverse its rigorous lower bound.
+
+For the shrinking-hole argument, an explicit remainder estimate at
+finite radius, or a new joint energy/geometry scaling, is the missing
+calculation. The fixed-energy logarithmic law supplies an obstruction,
+not a global periodic P\'olya theorem.
+
+\section{Recording and verification}
+
+The exact checker was rerun with 80 and 160 terms at all three
+thresholds \(370,376,3767/10\). Each gave count 82 and identical sign
+rows; the rational exclusion inequalities passed.
+Fresh compilation and static-source checks are recorded with their
+actual outcomes in \path{research/overview/argument-audit.tex}.
+Compilation, numerical implementation checks and mathematical proof
+status are separate claims. No detailed visual PDF inspection was
+requested. No universal P\'olya improvement or counterexample follows
+from these calculations.
+
+\end{document}

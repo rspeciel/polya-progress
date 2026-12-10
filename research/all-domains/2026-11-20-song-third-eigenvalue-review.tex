@@ -1,0 +1,202 @@
+% Created: 2026-11-20
+% Edited: 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\ev}{\mathrm{ev}}
+\setlength{\emergencystretch}{2em}
+\title{Source review of L.~Song's preprint on the third planar Dirichlet eigenvalue}
+\author{}\date{20 November 2026}
+\begin{document}\maketitle
+
+\section{Source and exact claim}
+Liang Song, \emph{P\'olya's inequality for the third planar Dirichlet
+eigenvalue}, research preprint, paper dated 22 October 2026, repository
+\url{https://github.com/s-JoL/polya-third-eigenvalue}, release v0.2.0
+plus a later errata commit. It is not refereed. It states:
+
+\medskip\noindent\textbf{Claimed theorem.} If $\Omega\subset\R^2$ is open
+and $0<|\Omega|<\infty$, then $|\Omega|\lambda_3(\Omega)>12\pi$.
+
+\medskip
+The operator is the Friedrichs Dirichlet Laplacian on $H^1_0(\Omega)$,
+eigenvalues with multiplicity. Connectedness, boundedness and boundary
+regularity are not assumed. This class contains the project target
+class. The paper does not claim P\'olya at any other rank. It cites
+R.~Speciel, arXiv:2610.05636v1, for $|\Omega|\lambda_k\ge(2/3)4\pi k$,
+and the Tang--Wang simply connected preprint, and states that its proof
+uses neither.
+
+\textbf{Material read on 20 November 2026} (built-in browser, raw
+sources): \texttt{main.tex}, \texttt{geometry.tex},
+\texttt{single-profile.tex}, \texttt{pair-profile.tex},
+\texttt{certificates.tex}, \texttt{appendix.tex}, the README,
+\texttt{SCOPE.md}, \texttt{ERRATA.md} and the release notes.
+\textbf{Not read:} the verifier source, certificate arrays, Lean files
+and replay records. Nothing was downloaded or executed.
+
+\section{Architecture}
+Constants: $\Lambda=12\pi$, $\Lambda_0=377/10$, $\tau=9/20$,
+$m=1141/5000$, $a=519/2000$, $\kappa=\pi j_{0,1}^2$. Normalize
+$|\Omega|=1$. For a line $L$, let $S_\pm$ be the half $\Omega\cap\{\pm y>0\}$
+together with its mirror image and $\Omega\cap L$, and let
+$\lambda_j^{\ev}$ denote eigenvalues on functions even under the reflection.
+\begin{enumerate}
+\item \emph{Cut and reflect.} Free conditions on $L$ and pigeonhole give
+$\lambda_3(\Omega)\ge\min_\pm\lambda_2^{\ev}(S_\pm)$.
+\item \emph{Two cores.} If $\lambda_2^{\ev}(S_+)\le E$, there are disjoint
+reflection-invariant open $W_1,W_2\subset S_+$ with $\lambda_1(W_i)\le E$
+(sign sets of the second even mode, or the two disjoint positivity sets
+when it has one sign).
+\item \emph{Profiles.} For $c_W(y)=|W^y|$ (slices parallel to $L$),
+Steiner gives $\lambda_1(S_{c_W})\le\lambda_1(W)$ and slicing gives
+$\mu[c_W]\le\lambda_1(W)$, where $\mu[c]$ is the bottom of
+$-F''+\pi^2c^{-2}F$ on $\R$.
+\item \emph{Single profile} (Prop.~2.4): if $c$ is even and lower
+semicontinuous, $\int_0^\infty c\le a$ and $\int_0^\tau c\le m$, then
+$\lambda_1(S_c)>\Lambda$. With Faber--Krahn and $a_1+a_2\le1/2$ this
+gives the strip lemma: $\lambda_2^{\ev}(S_+)\le\Lambda$ at an area
+bisector forces $|\Omega\cap\{0<y<\tau\}|>2m$.
+\item \emph{Pair of profiles} (Prop.~2.5): if $\int_0^\infty(c_1+c_2)\le1/2$
+and $\int_0^\infty(c_1+c_2-0.9)_+\le0.0872$, then
+$\max\mu[c_i]\ge\Lambda_0$.
+\item \emph{Choice of line.} Rotate the (continuous, odd) area median until
+the two adjacent strips of width $\tau$ have equal area $Q$. If $Q\le2m$,
+item~4 applies to both halves. If $Q>2m$, at most $1-4m=0.0872$ of area
+lies outside $|y|<\tau$. A perpendicular area bisector then has
+half-profiles with mass $1/2$ and excess above $2\tau=0.9$ below $0.0872$,
+and item~5 with item~3 gives $\lambda_2^{\ev}\ge\Lambda_0$ on both halves.
+An interval of medians gives an empty strip and is excluded by
+$2\kappa/\Lambda>1/2$.
+\end{enumerate}
+Proposition~2.4 splits into four cases. The \emph{neck} case $m'\le0.03$
+uses an isoperimetric profile and a Riccati certificate N at $45.8318$.
+For $m'\ge0.03$, the two caps outside $|y|<\tau$ are replaced by a Robin
+wall coefficient. If the rearranged wall window is empty, Faber--Krahn
+gives $\kappa/(2m)\approx39.81>\Lambda_0$. A small window
+$0<w_*\le0.241$ uses a perimeter-profile barrier on a monotone BV path
+(certificate T). A large window $w_*\ge0.240$, which forces
+$m'\ge0.108$, uses Pr\"ufer angles with piecewise-constant potentials
+(certificate S). Proposition~2.5 uses scaled Pr\"ufer angles, the angle
+budget $\ell\ge(3\sqrt3\pi/2)\sin\theta\,\theta'$, a mass potential $s$,
+and a piecewise affine value function on 8664 tetrahedra
+(certificate B).
+
+\section{Checks performed here}
+All checks are at source level, by reading and rederiving. Scalar
+constants were recomputed in floating point.
+\begin{itemize}
+\item Bracketing: even reflection maps the free-cut form space of each
+half into $H^1_0(S_\pm)^{\ev}$. Restricted test functions have compact
+support in $S_\pm$, because points of $\Omega\cap L$ belong to $S_\pm$.
+Correct.
+\item Cores and the strip lemma: correct. The margin is
+$a-(1/2-\kappa/(2\Lambda))=a-(1/2-j_{0,1}^2/24)\approx4.7\cdot10^{-4}>0$.
+\item Line choice: both alternatives, including the bookkeeping for the
+perpendicular cut (mass $1/2$; excess at most the area outside the
+strip), are correct. Faber--Krahn alone would give only
+$\kappa/(2a)\approx35.0<\Lambda$ for a single core, which is why the
+profile estimates are needed.
+\item Cap lemma: the H\"older step, the integration of $(G^{4/3})'$, the
+minimum $\sigma_1=\tfrac32(\pi/\sqrt3)^{1/2}\approx2.0202$ and the
+equality case all check. Robin elimination is correct, and
+$\nu=\kappa/(2(a-m'))\ge39.58>\Lambda_0$ for $m'\ge0.03$.
+\item Strip rearrangement: the $y$-symmetrization, the one-sided
+rearrangement on $(0,\tau)$ (whose wall trace becomes $\operatorname{ess\,inf}$,
+so the Robin term does not increase), the horizontal rearrangement and
+the window width $w_*$ with $\tau w_*\le m'$ are all correct.
+\item Window perimeter: the case where the right part does not fill the
+chord was checked. The missing chord length appears in the gluing
+formula and is also counted in $\operatorname{Per}(U;T)$, so it cancels.
+\item Pair profile: the Pr\"ufer scaling, the angle budget (AM--GM, with
+difference $(z-X)^2(2z+X)/z^2$) and the monotonicity of $s$ all check.
+So do $s(0)=\Lambda_0/(3\sqrt3\pi)-2\approx0.3095$, the derivation of
+the cell inequality and the three branches of $\Psi_k$, and the units
+of the final excess integral. Each angle needs half-line mass at least
+$3\sqrt3\pi/(2\Lambda_0)\approx0.2165$. Profiles vanishing near the axis
+(cores made of two mirror pieces) are handled consistently: the angle
+then falls towards $0$ and must climb through $\pi$, which costs mass
+$2C/\Lambda_0$.
+\item Case coverage of Prop.~2.4: $m'\le0.03$, $w_*=0$,
+$0<w_*\le0.241$, and $w_*\ge0.240$ with $m'\ge0.108$. These cover all
+cases, and the window ranges overlap.
+\end{itemize}
+No error was found in the analytic reductions.
+
+\section{What remains unverified}
+\begin{itemize}
+\item \textbf{The four finite certificates} B, T, S, N were not replayed.
+Their reported margins are as follows. B gives $0.0879293$ against
+$0.0872$. S's smallest mass margin is $0.00114$. N gives $45.8318$
+against $12\pi$. T certifies nine boxes of $192000$ triangles, with no
+displayed slack.
+\item \textbf{Errors so far have come from the certificates.} The v0.1.0
+T verifier used a Bessel-zero interval that did not contain the zero.
+The v0.2.0 S verifier integrated from the binary64 value of $\pi/2$
+rather than the true $\pi/2$. Both are corrected in the errata, and the
+author's replay reports success.
+\item \textbf{Measure-theoretic details were read but not rederived.} These
+are the strip coarea form in Lemma~3.3: placement of width atoms at
+plateau right endpoints, local absolute continuity of $q$, and
+$q(A_0)=0$. Also the trajectory classes in Appendix~A (dip below
+$\theta_b=0.25$, reach $t_K$, or maximum in $[t_k,t_{k+1})$), and the
+approximation of general measurable profiles in Prop.~2.5. The patterns
+are standard (Talenti, Brothers--Ziemer, Sturm).
+\item The Lean development covers only nine scalar lemmas. The PDE steps
+are not formalized.
+\end{itemize}
+
+\section{Relation to the project}
+If correct, the theorem settles rank three on a class wider than the
+project target (unbounded sets of finite area are included). It
+supersedes the project's rank-three lower bounds $37$ (six sectors),
+$37.25$ (five sectors), $37.268$ (Yang--heat) and $37.3701$ (balanced
+nodal gaps). It also makes the project's rank-three conditional
+statements vacuous: the angular-moment and doublet tests, the rank-three
+symmetry breaking, and the rank-three conformal-index application.
+These remain correct implications. The proof uses no eigenvalue
+multiplicity, so it does not depend on the project's exact-doublet
+reduction.
+
+The mechanism is Neumann bracketing on one line. At rank three each
+reflected half needs to exclude only two disjoint low cores. The
+pigeonhole step generalizes to $\lambda_k(\Omega)\ge\min_\pm
+\lambda_{\lceil k/2\rceil}^{\ev}(S_\pm)$. Higher ranks would then need
+profile estimates for $\lceil k/2\rceil$ cores per half, which the paper
+does not attempt.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Record and check the external claim
+$|\Omega|\lambda_3>12\pi$ for every planar open set of finite positive
+area.
+\item[Status.] External, unrefereed. The analytic reductions were checked
+at source level and no error was found. The certificates were not
+replayed, so the theorem is unverified here.
+\item[Hypotheses, conventions, and domain or data regime.] Friedrichs
+Dirichlet, multiplicity counted, arbitrary open sets of finite area.
+\item[Inputs read and canonical dependencies.] The six paper sources,
+README, SCOPE, ERRATA and release notes listed above. Project files
+compared: the rank-three investigations of 19--20 November and
+\texttt{overview/literature.tex}.
+\item[Established result or first unresolved implication.] The first
+unverified implications are the B, T, S and N certificates, then the
+window-energy coarea lemma.
+\item[Attempts ruled out, with the precise obstruction.] None.
+\item[Files created or changed.] This file. Notes were added to the
+overview documents, the research guides, and
+\texttt{2026-11-20-balanced-nodal-gaps.tex}.
+\item[Numerical evidence and unavailable material.] The verifier source and arrays were unavailable for this review.
+
+
+\item[Checks actually completed and their limits.] Reading and
+rederivation of the analytic steps listed in Section~3, and
+floating-point recomputation of the scalar constants. No interval or
+rational replay.
+\item[Next decisive calculation or lemma.] Obtain the release ZIP
+(SHA-256 \texttt{6bb86366\ldots c2e30} per the release notes) or the
+current main branch, replay \texttt{scripts/verify.sh} including its
+negative controls, and independently rederive Lemma~3.3 of the paper.
+\end{description}
+\end{document}

@@ -1,0 +1,30 @@
+import Polya.CrossingDensity
+
+#print axioms Polya.Elimination.coupling_pairing
+#print axioms Polya.Elimination.product_pairing
+#print axioms Polya.Elimination.mass_nonneg
+#print axioms Polya.Elimination.rowDensity_nonneg
+#print axioms Polya.Elimination.rowDensity_sq
+#print axioms Polya.Elimination.rowDensity_mass
+#print axioms Polya.Elimination.bilinear_sub_left
+#print axioms Polya.Elimination.bilinear_sub_right
+#print axioms Polya.Elimination.bilinear_symmetric
+#print axioms Polya.Elimination.quadratic_sub
+#print axioms Polya.Elimination.quadratic_sub_matrix
+#print axioms Polya.Elimination.schurEnergy_matrix_formula
+#print axioms Polya.Elimination.blockEnergy_matrix_formula
+#print axioms Polya.Elimination.block_square_completion
+#print axioms Polya.Elimination.density_defect_schur_identity
+#print axioms Polya.Elimination.density_defect_schur_matrix_identity
+#print axioms Polya.Elimination.density_defect_shift_invariant
+#print axioms Polya.Elimination.positivePart_rayleigh_le
+#print axioms Polya.Elimination.finite_weighted_frame_avp
+#print axioms Polya.Elimination.finite_frame_avp
+#print axioms Polya.CrossingDensity.dot_apply_eq_quadratic
+#print axioms Polya.CrossingDensity.skew_contraction
+#print axioms Polya.CrossingDensity.radial_contraction_invariant
+#print axioms Polya.CrossingDensity.radial_residual_sq_bound
+#print axioms Polya.CrossingDensity.radial_residual_bound
+#print axioms Polya.CrossingDensity.regularized_radial_residual_bound
+#print axioms Polya.CrossingDensity.weighted_radial_residual_bound
+#print axioms Polya.CrossingDensity.weighted_regularized_radial_residual_bound

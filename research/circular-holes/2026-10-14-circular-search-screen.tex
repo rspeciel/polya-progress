@@ -1,0 +1,395 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\hypertarget{high-perimeter-circular-configurations-bessel-screening-and-adaptive-fem}{%
+\section{High-perimeter circular configurations: Bessel screening and adaptive FEM}\label{high-perimeter-circular-configurations-bessel-screening-and-adaptive-fem}}
+
+Executed 14 October 2026 to search for counterexamples, prioritizing large total hole perimeter. The first stage supplies radius--energy screens and geometric seeds. A follow-up performs 102 adaptive finite-element spectral evaluations, one finer 512-mode evaluation and five 480-mode checks on unchanged meshes. \textbf{No counterexample was found.} These floating variational computations do not exclude counterexamples in the continuum domains or in the unrestricted circular class.
+
+\hypertarget{scope-and-exact-necessary-condition}{%
+\subsection{Scope and exact necessary condition}\label{scope-and-exact-necessary-condition}}
+
+The domains are \[
+\Omega=\mathbb D\setminus\bigcup_{i=1}^m\overline{B(c_i,r_i)},
+\qquad a=|\Omega|/\pi=1-\sum_i r_i^2.
+\] Let \(n(E)=N_{\mathbb D,\le}(E)\), retaining the multiplicity two of positive angular orders, and set \(d(E)=E/4-n(E)\). Dirichlet bracketing gives \[
+N_\Omega(E)\le n(E)-\sum_i n(r_i^2E).
+\] Consequently a necessary condition for a violation at energy \(E\) is \[
+H(r,E):=\sum_i d(r_i^2E)-d(E)
+=n(E)-\sum_i n(r_i^2E)-aE/4>0.
+\] The largest count allowed by this screen is \texttt{max\_count}; the smallest count that would violate Pólya is \texttt{first\_violating\_count} \(=\lfloor aE/4\rfloor+1\). The centers do not enter this screen. A positive screen is only a surviving necessary condition; the screening stage does not compute the actual loss due to imposing all interfaces.
+
+Between outer-disk eigenvalues, \(H\) decreases linearly with slope \(-a/4\), with further downward jumps at hole eigenvalues. It therefore suffices to test its values at outer-disk spectral jumps to detect any positive window in a bounded energy range. The floating implementation tests an energy \(10^{-11}\) relatively to the right of each saved outer eigenvalue. This choice resolves the exact disk doublets consistently but is not an interval-certified treatment of endpoints. Spectral screens in this report are numerical diagnostics, even when their margins are substantial.
+
+\hypertarget{completed-finite-search}{%
+\subsection{Completed finite search}\label{completed-finite-search}}
+
+The screen covers \(0<E\le6000\), containing 1,458 unit-disk eigenvalues with multiplicity and 741 distinct outer-disk spectral jumps. The disk roots are generated with SciPy's integer-order Bessel-zero routine.
+
+\begin{longtable}{@{}lrl@{}}
+\toprule
+\begin{minipage}[b]{0.27\columnwidth}\raggedright
+Geometry family\strut
+\end{minipage} & \begin{minipage}[b]{0.37\columnwidth}\raggedleft
+Configurations\strut
+\end{minipage} & \begin{minipage}[b]{0.27\columnwidth}\raggedright
+Hole counts\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Single eccentric hole, including concentric controls\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+45\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+1\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Unequal pairs, varying gap and displacement toward the boundary\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+180\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+2\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Equal rings\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+84\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+3, 4, 5, 6, 8, 10, 12\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Unequal rings\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+168\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+3, 4, 5, 6, 8, 10, 12\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Central hole plus a ring, including unequal radii\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+192\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+4, 5, 6, 7, 9, 11, 13, 17\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Hexagonal clusters with varied filling and unequal radii\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+27\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+7, 19, 37\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Fixed-seed irregular packings\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+96\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+3, 4, 6, 8, 12, 20\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Additional fixed-center hexagonal clusters, with smaller filling fractions, unequal radii and center perturbations\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+90\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+7, 19, 37\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+\textbf{Total}\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+\textbf{882}\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+\textbf{1--37}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Exactly \textbf{601 configurations have \(\sum r_i>1\)}, so their total hole perimeter exceeds the outer perimeter. The largest perimeter ratio is approximately \textbf{5.142894}. The original 792-case set has area fractions from approximately 0.174826 to 0.9856; the supplement adds intermediate and lower filling fractions rather than only near-contact packings.
+
+The original set contains 741 configurations with a positive screen somewhere in the range; all 90 supplemental configurations also have one, giving \textbf{831 surviving configurations}. The 51 configurations without a positive screen are 15 one-hole geometries and 36 two-hole geometries. Their rejection applies to the numerical necessary screen in the stated energy range, not to all ranks or to a certified continuum theorem.
+
+In the one-hole grid, radius \(r=0.12,0.22,0.32\) has no positive screen for any tested energy, independently of eccentricity. The maximum tested \(H\) is respectively approximately \(-0.424977,-0.375820,-0.294634\). For selected larger radii:
+
+\begin{longtable}{@{}lrll@{}}
+\toprule
+\begin{minipage}[b]{0.20\columnwidth}\raggedright
+Hole radius\strut
+\end{minipage} & \begin{minipage}[b]{0.27\columnwidth}\raggedleft
+Positive outer-jump windows\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Useful window starts \(E\)\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Required count\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+0.42\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+76.9389283\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+16\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+0.52\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+14.6819706; 49.2184563\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+3; 9\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+0.62\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+14.6819706; 30.4712623; 57.5829409; 103.4994539; 384.7861576\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+3; 5; 9; 16; 60\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The complete data include lower-rank windows as well, but ranks one and two are already excluded universally and should not be treated as counterexample targets. The screen stores a selection of useful energies rather than every positive window; \texttt{positive\_screen\_windows} counts all positive tested outer jumps.
+
+\hypertarget{candidate-files-and-prioritization}{%
+\subsection{Candidate files and prioritization}\label{candidate-files-and-prioritization}}
+
+\begin{itemize}
+\tightlist
+\item
+  All initial candidates: a metadata object whose \texttt{configurations} field contains the 792 geometries and their screen summaries.
+\item
+  Selected candidates: a direct list of 66 diverse configurations, suitable as bounded-domain solver seeds. Selection favors large perimeter while usually retaining area fraction between 0.2 and 0.85; it is a heuristic, not an optimality claim.
+\item
+  Hexagonal supplement: a direct list of 90 further configurations. The fixed-center families have \(N=1+3L(L+1)\), \(L=1,2,3\), centers \(2(i+j/2,\sqrt3j/2)/(2L+1)\), and equal reference radius \(f/(2L+1)\) for \(f\in\{0.35,0.5,0.65,0.8,0.95\}\). Unequal radii and bounded center perturbations release the symmetry.
+\item
+  \href{2026-10-14-circular-search-screen/computations/disk_spectrum.json}{Saved disk spectrum}, \href{2026-10-14-circular-search-screen/computations/screen_summary.json}{initial summary}, and \href{2026-10-14-circular-search-screen/computations/verification.json}{verification receipt}.
+\end{itemize}
+
+Every geometry records \texttt{id}, \texttt{family}, \texttt{centers}, \texttt{radii}, \texttt{sum\_r}, \texttt{inner\_perimeter}, \texttt{area\_fraction}, minimum clearances, and selected \texttt{screen\_candidates}. Every seed energy records \(H\), \texttt{max\_count}, \texttt{first\_violating\_count}, \texttt{outer\_count}, \texttt{hole\_counts}, and \texttt{weyl\_count}.
+
+Large \(H\) does not itself make a configuration promising: it ignores the collective loss from the new Dirichlet interfaces. In particular, merely selecting the largest perimeter and highest energy would strongly favor near-contact geometries without evidence that enough modes survive. Both larger gaps and lower filling fractions have therefore been retained. No fixed-rank, fixed-hole-number, or uniformly separated search exhausts the circular class in the \href{2026-10-14-circular-counterexample-reduction.tex}{reduction note}.
+
+\hypertarget{verification-and-reproduction}{%
+\subsection{Verification and reproduction}\label{verification-and-reproduction}}
+
+The geometry checker interprets every finite JSON decimal as an \textbf{exact rational number}. For all 882 configurations it verified \[
+0<r_i<1,\qquad |c_i|^2<(1-r_i)^2,\qquad
+|c_i-c_j|^2>(r_i+r_j)^2,
+\] and positive remaining area. Thus all the recorded rational-decimal geometries are genuinely in the circular class. Exactly 601 have perimeter ratio above one. The smallest observed boundary clearance is approximately 0.000577 and smallest pairwise clearance approximately 0.001553; these numerical clearance values are separate from the exact rational sign checks.
+
+An enlarged Bessel computation using orders 0 through 89 and 40 radial zeros per order reproduced all 1,458 saved modes exactly in floating arithmetic. The largest absolute evaluated Bessel residual at retained roots was \(1.46\times10^{-15}\). Recomputing \(H\) from individual disk deficits, rather than the count upper bound minus area, agreed within \(5.41\times10^{-13}\). Saved seed counts and positivity were checked. These checks detect multiplicity, truncation and formula errors; they do not certify Bessel roots or perforated-domain eigenvalues.
+
+Scripts: \href{2026-10-14-circular-search-screen/computations/screen.py}{screen.py}, \href{2026-10-14-circular-search-screen/computations/hex_supplement.py}{hex\_supplement.py}, \href{2026-10-14-circular-search-screen/computations/verify.py}{verify.py}. Dependencies used were Python 3.9, NumPy 2.0.2 and SciPy 1.13.1. The temporary shared environment was a temporary Python environment; it is not a durable project dependency. From the project root, with a Python environment containing NumPy and SciPy, create a fresh output directory and run:
+
+\begin{verbatim}
+python3 -B research/circular-holes/2026-10-14-circular-search-screen/computations/screen.py --out /absolute/path/to/fresh-output
+python3 -B research/circular-holes/2026-10-14-circular-search-screen/computations/hex_supplement.py --out /absolute/path/to/fresh-output
+python3 -B research/circular-holes/2026-10-14-circular-search-screen/computations/verify.py --data /absolute/path/to/fresh-output
+\end{verbatim}
+
+The random seeds are fixed and saved in the source. No project-wide documentation was changed by this branch.
+
+\hypertarget{adaptive-high-perimeter-spectral-follow-up}{%
+\subsection{Adaptive high-perimeter spectral follow-up}\label{adaptive-high-perimeter-spectral-follow-up}}
+
+After the main search produced initial spectra, this branch performed \textbf{102 further finite-element evaluations}, 34 in each of three families. Each family starts from its best eligible main-search seed and proposes individual and joint changes of radii and centers, radius redistribution, and coherent expansion or contraction. Eighty percent of proposals start from the current numerical incumbent; the remainder restart from the seed or a previously evaluated geometry. The random seed is 2026101451. Every accepted geometry retains at least 95\% of its seed's hole perimeter and every boundary and pairwise clearance is at least 0.001. These constraints deliberately prioritize substantial perimeter; they are search restrictions, not necessary conditions for a counterexample.
+
+The shared \href{2026-10-14-high-perimeter-circular-search/computations/circular_fem.py}{P2 finite-element solver} was imported without modification. It uses an inscribed outer polygon and circumscribed hole polygons, hence a polygonal subdomain of the original circular domain. Trial values are compared with the \textbf{original circular area}. The variational direction is correct in exact arithmetic; the computations themselves use floating arithmetic. The adaptive stage requested 160 eigenpairs per geometry, boundary level zero and triangle-area cap \(0.0012a\). Its numerical objective was \(\min_{3\le k\le160}a\Lambda_k/(4k)\), where \(\Lambda_k\) are the sorted returned values. The audit below shows why these must not be assumed to be the complete first 160 finite-element eigenvalues.
+
+\begin{longtable}{@{}lrrrrr@{}}
+\toprule
+\begin{minipage}[b]{0.11\columnwidth}\raggedright
+Family\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedleft
+Hole count\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedleft
+Initial reported minimum\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedleft
+Best reported adaptive minimum\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedleft
+Reported best rank\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedleft
+Winner perimeter ratio\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.11\columnwidth}\raggedright
+Nearly touching outer ring\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+1.29155045\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+1.29150808\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+160\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+2.31346618\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.11\columnwidth}\raggedright
+Central hole and a ring\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+13\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+1.48062140\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+1.47854107\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+133\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+2.87777993\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.11\columnwidth}\raggedright
+Hexagonal cluster\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+19\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+1.78164097\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+1.64629779\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+150\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedleft
+3.69840197\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+These are the original optimizer outputs, \textbf{not confirmed geometric improvements}. The ring change is tiny. The apparently much larger hexagonal improvement fails the checks below.
+
+All successful evaluations retain their geometry, triangular mesh, returned eigenvalue arrays, ratios, eigenpair residuals and optimization ancestry in adaptive\_results.jsonl and the referenced files in \texttt{computations/adaptive\_data/}. The \href{2026-10-14-circular-search-screen/computations/adaptive_settings.json}{settings} retain the original seeds and shared-solver source hash; \href{2026-10-14-circular-search-screen/computations/adaptive_summary.json}{summary} records the finite search. The source is \href{2026-10-14-circular-search-screen/computations/adaptive_search.py}{adaptive\_search.py}, with \href{2026-10-14-circular-search-screen/computations/adaptive_verify.py}{adaptive\_verify.py} and \href{2026-10-14-circular-search-screen/computations/adaptive_verification.json}{verification receipt}. Exact rational checks of the recorded decimals verify all 102 perimeter floors and the 0.001 clearances. Returned arrays and metadata agree. The largest eigenpair residual was \(6.78\times10^{-11}\), and largest mass-orthogonality error \(3.34\times10^{-14}\); these do \textbf{not} establish spectral completeness. There were no solver failures during the accepted run. An initial NumPy-scalar receipt-writing error was corrected before any adaptive receipt was accepted and remains visible in the console log.
+
+\hypertarget{the-apparent-hexagonal-improvement-was-a-spectral-count-artifact}{%
+\subsubsection{The apparent hexagonal improvement was a spectral-count artifact}\label{the-apparent-hexagonal-improvement-was-a-spectral-count-artifact}}
+
+The final coarse optimizer winner, \texttt{adaptive\_hex19\_013}, differs from the \textbf{original} 19-hole seed only by shrinking radius number 12 (zero-based index) from 0.19481927710843372 to 0.19165497918596375. Its centers are exactly unchanged in the recorded decimals. This candidate arose from a restart from the original seed; it does not inherit the center displacement of an earlier incumbent.
+
+The winner was recomputed with 512 requested eigenpairs, triangle-area cap \(0.00035a\), and boundary level one, matching the main search's high-rank baseline settings. The \href{2026-10-14-circular-search-screen/computations/adaptive_refinement.json}{full refinement receipt}, \href{2026-10-14-circular-search-screen/computations/adaptive_refinement_comparison.json}{comparison}, \href{2026-10-14-circular-search-screen/computations/adaptive_refine.py}{script}, and \href{2026-10-14-circular-search-screen/computations/adaptive_plateau_comparison.csv}{rank-120--160 arrays} retain this check. At these finer settings the original seed is better:
+
+\begin{longtable}{@{}lrr@{}}
+\toprule
+Rank or range & Original seed ratio & Adaptive winner ratio\tabularnewline
+\midrule
+\endhead
+126 & 1.90095536 & 1.90926330\tabularnewline
+139 & 1.75252052 & 1.76020634\tabularnewline
+150 & 1.62407507 & 1.63118723\tabularnewline
+160 & 1.66095615 & 1.66822962\tabularnewline
+Minimum over ranks 3--512 & 1.39461152 at 438 & 1.40074869 at 438\tabularnewline
+\bottomrule
+\end{longtable}
+
+An independent \href{2026-10-14-circular-search-audit/hex19_same_mesh_comparison.json}{same-mesh check} identifies a concrete cause. On the \textbf{identical original coarse mesh}, increasing the requested eigenpair count from 160 to 320 restores missing, extremely close modes. The 160-mode run jumps from \(\Lambda_{138}\simeq3526.692\) to \(\Lambda_{139}\simeq3750.569\); the 320-mode run instead retains values near 3526.692 through rank 150. Consequently the original seed's rank-150 ratio changes from 1.78405873 to \textbf{1.63910969 without any geometry or mesh change}, already below the coarse adaptive winner's 1.64629779. The apparent adaptive gain therefore disappears before geometric refinement. A small residual and an almost identity mass Gram matrix had not detected the missing modes.
+
+This is a solver-selection failure, not a Pólya counterexample. Missing low modes can make the returned sorted values too high and distort comparisons of geometries. It does not reverse the variational direction of the retained trial space. No returned ratio in this branch is below one. The experiment supplies a concrete requirement for subsequent searches of almost separated high-perimeter configurations: increase the requested mode count well beyond the ranks being compared and test stability on the \textbf{same mesh}, especially across nearly degenerate plateaus. Such stability remains a numerical check, not a proof of complete continuum counts.
+
+\hypertarget{guard-checks-for-all-three-adaptive-winners}{%
+\subsubsection{Guard checks for all three adaptive winners}\label{guard-checks-for-all-three-adaptive-winners}}
+
+To check whether the missed-mode problem affected the other apparent improvements, the three adaptive winners and the original ring and core-ring seeds were rerun with \textbf{480 requested modes on their identical saved meshes}, comparing only the first 160. The audit branch's 480-mode original hexagonal seed was reused. The \href{2026-10-14-circular-search-screen/computations/adaptive_guard.py}{driver}, complete receipts and \href{2026-10-14-circular-search-screen/computations/adaptive_guard_comparison.json}{comparison} retain these five additional solves.
+
+\begin{longtable}{@{}lrrrr@{}}
+\toprule
+\begin{minipage}[b]{0.14\columnwidth}\raggedright
+Family\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+Original minimum over 3--160, guarded\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+Winner minimum over 3--160, guarded\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+Original minimum over 3--480\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+Winner minimum over 3--480\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Ring, 10 holes\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.29155045\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.29150808\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.20555019\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.20654387\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Core and ring, 13 holes\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.48062140\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.47854107\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.29733485\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.30725590\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Hexagonal cluster, 19 holes\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.63910969\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.64629779\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.42165067\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+1.42786044\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+For the ring and core-ring originals, the first 160 values agree with the initial runs to approximately \(2\times10^{-14}\) relative accuracy, and their small first-160 improvements survive this mode-count check. They remain numerical comparisons between different polygonal meshes. In the larger 480-mode objective, each original seed is better than its corresponding adaptive winner. No value is below one. The smallest returned ratio in these additional checks is 1.20555019, for the original ten-hole ring at rank 369; this is not a new optimized geometry.
+
+All five unchanged meshes were verified by exact equality of their saved vertex and triangle arrays. The 512-mode winner's saved arrays were also verified, with maximum eigenpair residual \(9.97\times10^{-14}\) and mass Gram error \(1.33\times10^{-14}\). This branch completed \textbf{108 spectral evaluations} in total: 102 adaptive evaluations, one finer evaluation, and five same-mesh guard evaluations. The independent original-hexagonal reruns and original high-rank baseline belong to their separate branches and are not counted twice here. The shared finite-element dependencies were scikit-fem 11.0.0 and Triangle 20250106, in addition to the versions recorded for the screening stage.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: execute the necessary Bessel-count screen, construct feasible large-perimeter circular domains, and perform a bounded adaptive spectral search preserving large perimeter.
+\item
+  Status: \textbf{proved bracketing identity and necessary condition}; \textbf{exact rational checks of recorded geometry}; \textbf{diagnostic numerical screens and finite-element spectra}; \textbf{no counterexample found}; \textbf{confirmed missed-mode defect in an initial eigensolver count}, corrected for the audited same-mesh comparison.
+\item
+  Hypotheses, conventions, and domain or data regime: unit outer disk, strictly separated finite circular holes, full Dirichlet conditions, closed disk counts with multiplicities; 882 screened geometries, 1--37 holes, screening energy at most 6000; 102 adaptive evaluations of 10-, 13- and 19-hole geometries requesting 160 modes, plus one 512-mode refinement and five unchanged-mesh 480-mode checks.
+\item
+  Inputs read and canonical dependencies: the circular-reduction report, one-hole deficit manuscript, and first-open-rank report. The deficit identity is the direct many-hole extension of the supplied one-hole identity.
+\item
+  Established result or first unresolved implication: 831 configurations survive a necessary numerical screen, including 601 recorded geometries with hole perimeter larger than the outer perimeter. No adaptive trial-space witness was found; the apparent largest optimization improvement disappears when missing modes are recovered on the unchanged mesh and is reversed under finer settings.
+\item
+  Attempts ruled out, with the precise obstruction: 51 finite-grid configurations have no positive numerical screen in the stated energy range. This is not an all-rank exclusion. Residual and mass-orthogonality checks do not certify that the returned list contains every low eigenmode; the nearly degenerate hexagonal example demonstrates the failure concretely.
+\item
+  Files created or changed: only this report and the scripts, geometry data, disk spectrum and receipts in its \texttt{research/circular-holes/2026-10-14-circular-search-screen/computations/} directory.
+\item
+  Numerical evidence and unavailable material: complete radius/center inputs, screening code, adaptive ancestry, meshes, returned spectra and receipts retained. The common finite-element solver and same-mesh audit are linked to their owning branches. Replaying the adaptive drivers requires a fresh working copy with the relevant result files absent because they refuse to overwrite nonempty receipts.
+\item
+  Checks actually completed and their limits: exact rational-decimal inclusion/disjointness and adaptive constraints; expanded Bessel cutoff, multiplicities and deficit formula replay; saved mesh/spectral-array consistency, residuals and mass Gram checks; finer settings for the hexagonal candidate; the independent original-hexagonal same-mesh comparison and five further larger-count checks on all winners and the other two originals. These are not interval certificates or continuum exclusions.
+\item
+  Next decisive calculation or lemma: make low-rank counts stable under increasing the requested eigensolver dimension on a fixed mesh before using adaptive improvements to choose geometries; then repeat the promising high-perimeter comparisons with unequal holes and center motion. A positive conforming trial-space witness would require arithmetic and geometric certification.
+\end{itemize}
+
+\end{document}

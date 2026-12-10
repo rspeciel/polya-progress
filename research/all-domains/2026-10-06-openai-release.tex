@@ -1,0 +1,240 @@
+% Created: 2026-10-06
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+}\makeatother
+\begin{document}
+\hypertarget{openai-release-signed-doppler-certificates}{%
+\section{OpenAI release: signed Doppler certificates}\label{openai-release-signed-doppler-certificates}}
+
+Research remarks, 6 October 2026.
+
+The useful lead is the construction of globally valid auxiliary functions: enforce exact interpolation and then control the sign between nodes and at infinity. For our full-spectrum Doppler dual, the calculations below give necessary endpoint and tail constraints and an exact cancellation formula. They do \textbf{not} give a new feasible certificate, improve the recorded coefficient, or establish a domain counterexample.
+
+\hypertarget{external-input-and-precise-relevance}{%
+\subsection{External input and precise relevance}\label{external-input-and-precise-relevance}}
+
+The principal source is \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/build/main.tex}{An atomic certificate for triangular-lattice universal optimality}, at release snapshot \texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}: Theorem 1.2, Lemma 4.1, Proposition 5.1, Lemma 6.2 and Proposition 6.4. It constructs Gaussian minorants with prescribed Fourier sign. Its argument separates exact value-and-derivative interpolation, inversion of a finite block coupled to an infinite summable tail, and continuum sign bounds after removing the prescribed jets. The finite interpolation alone is explicitly insufficient. The numerical inequalities and full universal-optimality theorem were not independently replayed or audited here.
+
+There is no direct transfer of triangular-lattice interpolation nodes or sharp constants to the Doppler kernel. The transferable idea is to identify degeneracies of \textbf{our} inequality, enforce their equations exactly, and bound the remaining quotient. Our existing rational certificates already use continuum verification; the potential improvement is a better ansatz for the signed completeness extension.
+
+\hypertarget{local-target}{%
+\subsection{Local target}\label{local-target}}
+
+The \href{2026-10-04-shadow-perforation-convex.tex\#f-polya-completeness-2026-10-04-result-md}{October 4 completeness report, §6} proposes the full-spectrum dual
+
+\[
+ F(q,s):=V(q)+\frac{q^2}{s^2}G(q)
+ +\sum_{\kappa\in\mathcal K}D_{\kappa,W_\kappa}(q,s)
+ +\mu(s)(q^2-s^2)-\rho\mathbf1_{s\le1}\ge0
+ \quad(q,s>0).
+\]
+
+Here \(\mathcal K\subset\mathbb R\) is finite, \(V,G\ge0\) are bounded and compactly supported, the \(W_\kappa\) are bounded signed compactly supported weights, \(\mu\) is bounded with bounded support, and \(\rho>0\). Its payoff, conditional on the supplied analytic reduction, is
+
+\[
+ \lambda_k(\Omega)\ge \frac{4\rho}{C}\frac{\pi k}{|\Omega|},
+ \qquad C=\int_0^\infty2q(V+G)(q)\,dq>0.
+\]
+
+The report derives this by completeness, the gradient cap and cancellation of centered moments. Its sampled coefficients, including 3.7033, failed off-grid checks and are not bounds for domains. This note does not re-audit the full Dirichlet realization. The strongest unrestricted coefficient recorded here remains \(2198486384640/716879970431\).
+
+The new dual includes signed completeness terms and constraints for every \(s>1\). The earlier finite-cut flat-class ceiling around 3.1836 does not automatically apply. Conversely, exceeding that number on a bounded grid establishes no continuum certificate.
+
+\hypertarget{exact-cancellation-and-endpoint-constraints}{%
+\subsection{Exact cancellation and endpoint constraints}\label{exact-cancellation-and-endpoint-constraints}}
+
+These are elementary deductions from the kernel in the \href{2026-10-02-doppler-frames.tex}{Doppler manuscript, scalar reduction}. For Taylor limits, restrict the \emph{certificate ansatz} to smooth compactly supported \(W_\kappa\), and set
+
+\[
+ a=\sqrt{\kappa^2+s^2},\quad B=a+\kappa,\quad B'=a-\kappa,
+ \qquad g(r)=r^3W(r)\ (r\ge0),\quad g(r)=0\ (r<0).
+\]
+
+The zero extension is \(C^2\). This restriction concerns weights only; no regularity or connectedness is imposed on the planar domain. For \(q,s>0\),
+
+\[
+ K_{\kappa,W}(q,s)=\frac{g(q+B)+g(B-q)}{2qaB}
+ +\frac{g(q-B')}{2qaB'},\qquad
+ D_{\kappa,W}=K_{\kappa,W}-\frac{g(q)}{qs^2}.
+\]
+
+Since \(BB'=s^2\) and \(B+B'=2a\),
+
+\[
+ D_{\kappa,W}(q,s)=\frac1{2qa}
+ \left\{\frac{g(q+B)-g(q)}B+
+ \frac{g(q-B')-g(q)}{B'}+\frac{g(B-q)}B\right\}.
+ \tag{1}
+\]
+
+This exact identity removes subtraction of two separately large \(s^{-2}\) terms. The divided differences should themselves be evaluated or enclosed directly; merely rewriting the formula does not certify numerical stability.
+
+For \(\kappa=0\), let \(g_e(r)=|r|^3W(|r|)\). Then
+
+\[
+ D_{0,W}(q,s)=\frac{g_e(q+s)+g_e(q-s)-2g_e(q)}{2qs^2}.
+ \tag{2}
+\]
+
+For fixed \(q>0\), Taylor expansion gives
+
+\[
+ \lim_{s\downarrow0}D_{\kappa,W}(q,s)=
+ \begin{cases}
+ \displaystyle\frac{g(q+2\kappa)+g(2\kappa-q)-g(q)-2\kappa g'(q)}{4q\kappa^2},&\kappa\ne0,\\[6pt]
+ \displaystyle\frac{g''(q)}{2q},&\kappa=0.
+ \end{cases}
+ \tag{3}
+\]
+
+For \(\kappa>0\), \(B\to2\kappa\), \(B'=s^2/B\to0\), and the second quotient in (1) tends to \(-g'(q)\). For \(\kappa<0\), the first quotient has the vanishing step. Formula (2) handles zero shift. If \(G(q)=0\) and \(\mu(s)\to\mu_0\), a necessary condition is
+
+\[
+ V(q)+\sum_\kappa\lim_{s\downarrow0}D_{\kappa,W_\kappa}(q,s)+\mu_0q^2\ge\rho.
+\]
+
+If \(G(q)>0\), its positive singular term dominates this fixed-\(q\) limit. Neither case controls the joint corner \(q,s\to0\).
+
+Two further necessary conditions follow directly:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Small \(q\).} For every fixed \(s>0\), \[
+  H(s):=\sum_\kappa\frac{B_\kappa(s)^2}{a_\kappa(s)}
+       W_\kappa(B_\kappa(s))\ge0.
+  \tag{4}
+  \] Indeed, \(qF(q,s)\to H(s)\). The two terms near \(B\) contribute \(g(B)/(aB)\); every other contribution vanishes. This restriction is automatic for nonnegative weights but not signed weights.
+\item
+  \textbf{Large \(q\), fixed \(s\).} Eventually all compactly supported weight contributions vanish, leaving \(F=\mu(s)(q^2-s^2)-\rho\mathbf1_{s\le1}\). Thus \(\mu(s)\ge0\) for every \(s>0\), and \(\mu(s)>0\) for \(0<s\le1\).
+\end{itemize}
+
+These tests are necessary, not sufficient. Vanishing leading terms require further bounds.
+
+\hypertarget{the-unbounded-diagonal-tail}{%
+\subsection{The unbounded diagonal tail}\label{the-unbounded-diagonal-tail}}
+
+Compact radial support does \textbf{not} compactify the two-variable inequality. Fix \(t\in\mathbb R\) and put \(q=s+t\). For large \(s\), all terms except translated kernels vanish, and
+
+\[
+ 2s^3F(s+t,s)\longrightarrow
+ J(t):=\sum_\kappa[g_\kappa(\kappa-t)+g_\kappa(\kappa+t)].
+ \tag{5}
+\]
+
+Indeed, \(a=s+O(s^{-1})\), \(B=s+\kappa+O(s^{-1})\), and \(B'=s-\kappa+O(s^{-1})\). The two surviving arguments approach \(\kappa-t\) and \(\kappa+t\), and both denominators are asymptotic to \(2s^3\). The \(g(q+B)\) and subtraction terms vanish. Therefore
+
+\[
+ J(t)\ge0\quad\text{for every }t\in\mathbb R
+ \tag{6}
+\]
+
+is necessary. A negative value invalidates a proposed dual at arbitrarily large spectral parameters; it does not give a domain counterexample.
+
+For \(C^2\) zero extensions, a further expansion, locally uniform in \(t\), gives
+
+\[
+ 2s^3F(s+t,s)=J(t)+\frac{L(t)}s+O(s^{-2}),
+\]
+
+where
+
+\[
+ L(t)=\sum_\kappa\left\{
+ \frac{\kappa^2}{2}[g_\kappa'(\kappa-t)-g_\kappa'(\kappa+t)]
+ -(t+\kappa)g_\kappa(\kappa-t)
+ -(t-\kappa)g_\kappa(\kappa+t)\right\}.
+ \tag{7}
+\]
+
+This follows from \(a=s+\kappa^2/(2s)+O(s^{-3})\) and expansion of the reciprocal denominators. Since \(J\) is even and \(L\) odd, positivity on both rays \(q=s+t\) and \(q=s-t\) requires
+
+\[
+ J(t)=0\ \Longrightarrow\ L(t)=0.
+ \tag{8}
+\]
+
+Further terms still need control at these zeros. This is a natural place to enforce exact equations before bounding the remaining sign, as in the external interpolation construction.
+
+For comparison, on \(0<q\le Q\), choose \(S>1\) beyond the support of \(\mu\) and sufficiently large that every \(K_{\kappa,W_\kappa}\) vanishes there for \(s\ge S\). This part of the tail is exactly
+
+\[
+ F(q,s)=V(q)+\frac{q^2}{s^2}\left(G(q)-\sum_\kappa W_\kappa(q)\right).
+\]
+
+It is nonnegative for all \(s\ge S\) if and only if
+
+\[
+ V(q)+\frac{q^2}{S^2}\min\left\{G(q)-\sum_\kappa W_\kappa(q),0\right\}\ge0.
+ \tag{9}
+\]
+
+This covers only the bounded-\(q\) tail, not (5).
+
+\hypertarget{next-calculation}{%
+\subsection{Next calculation}\label{next-calculation}}
+
+Use a small family of rational piecewise-polynomial weights with the derivative matching needed above. Enforce \(V,G\ge0\), the moment-multiplier signs, and conditions (4), (6), (8) before minimizing \(C/\rho\). Here \(J\) is a one-variable piecewise polynomial, allowing an exact preliminary sign test.
+
+A candidate then needs a complete partition of the quadrant: bounded cells, small-parameter corners, bounded-\(q\) tails, and the unbounded diagonal strip. For the latter use \(u=1/s\), retaining exact square roots and bounding remainders. Leading-order positivity is insufficient. Factor prescribed zeros before Bernstein or interval bounds. At \(s=1\), check the actual convention \(\mathbf1_{s\le1}\) and both adjacent regimes.
+
+The first objective is a validated coefficient above 3.066742656, followed by a test above the earlier finite-cut ceiling. Failure of one finite ansatz would not exclude the completeness method. No new optimization or certificate replay was performed here.
+
+\hypertarget{other-release-candidates}{%
+\subsection{Other release candidates}\label{other-release-candidates}}
+
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Sharp-one-dimensional-Lieb-Thirring-inequalities-for-matrix-potentials-October-5-2026/sharp-matrix-lieb-thirring.pdf}{Sharp one-dimensional Lieb--Thirring inequalities for matrix potentials}, Theorem 1.1, treats finite-dimensional Hermitian positive semidefinite potentials and moments with \(1/2<\gamma<3/2\). It does not give the unsmoothed counting estimate \(\gamma=0\), a two-dimensional sharp Weyl bound, or the missing geometric shadow sign. No direct Pólya consequence was found.
+
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Ultraflat-real-Littlewood-polynomials-October-5-2026/ultraflat-real-littlewood-polynomials.pdf}{Ultraflat real Littlewood polynomials}, Theorem 1, suggests many-mode conformal trial families with controlled derivative modulus. For a length-\(N\) polynomial \(P_N\) with coefficients \(\pm1\), take \(f'(z)=1+a z^MP_N(z)/\sqrt N\), \(M\ge1\), \(a>0\). If \(a\|P_N\|_\infty/\sqrt N<1\), then \(\operatorname{Re}f'>0\) on the disk, so integration along segments proves univalence. Orthogonality of monomials gives the exact area
+
+\[
+ |f(\mathbb D)|=\pi\left[1+\frac{a^2}{N}
+ \sum_{j=0}^{N-1}\frac1{M+j+1}\right].
+\]
+
+Flatness gives no favorable spectral sign; all mode couplings and the area cost remain. This is a secondary family-design idea, not a reason to restart the conformal search before evaluating those costs. The Littlewood theorem is not a dependency of the kernel calculations above.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective:} assess the release for unrestricted planar Dirichlet Pólya and derive tests for the supplied signed full-spectrum dual.
+\item
+  \textbf{Status:} (1)--(3) are exact identities or limits; (4)--(8) are necessary conditions checked here; (9) is an exact bounded-\(q\) tail test. Existence of an improving certificate is open. External headline theorems remain unaudited.
+\item
+  \textbf{Hypotheses:} finitely many shifts; compactly supported bounded weights; the stated smoothness for expansions. The domain target remains every nonempty bounded open planar set with Friedrichs eigenvalues and multiplicities.
+\item
+  \textbf{Dependencies:} October 2 Doppler kernel; October 4 completeness dual and failed off-grid results; cited release sources.
+\item
+  \textbf{First gap:} no weight family satisfies the full quadrant inequality with a proved improved cost.
+\item
+  \textbf{Ruled out inference:} compact radial support and bounded sampling do not control the diagonal tail; zeros of its leading term require additional cancellation.
+\item
+  \textbf{Files changed:} this new report and project/research README pointers; canonical proofs, data, verifiers and historical evidence remain unchanged.
+\item
+  \textbf{Numerical evidence:} no new optimization, domain computation, certificate execution or formal proof.
+\item
+  \textbf{Checks:} kernel algebra and Taylor expansions, including negative shifts, with a separate model check of endpoint and diagonal calculations. This is not formal verification or a full audit of the Dirichlet reduction.
+\item
+  \textbf{Next decisive test:} construct a small signed polynomial ansatz satisfying (4), (6), (8), then certify the complete tail and interior before assigning any coefficient.
+\end{itemize}
+
+\end{document}

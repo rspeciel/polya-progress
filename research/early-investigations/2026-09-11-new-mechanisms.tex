@@ -1,0 +1,1745 @@
+% Created: 2026-09-11
+% Edited: 2026-09-12, 2026-10-05, 2026-11-19, 2026-12-08, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{1D62}{\ensuremath{_{\mathrm{i}}}}
+\DeclareUnicodeCharacter{1D64}{\ensuremath{_{\mathrm{u}}}}
+\DeclareUnicodeCharacter{1D65}{\ensuremath{_{\mathrm{v}}}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\hypertarget{new-mechanisms-for-the-planar-dirichlet-puxf3lya-problem}{%
+\section{New mechanisms for the planar Dirichlet Pólya problem}\label{new-mechanisms-for-the-planar-dirichlet-puxf3lya-problem}}
+
+The general constant \(4\pi\) has not been established. This investigation proves a uniform density-defect estimate for rectangular Dirichlet grids, closes a boundary phase/coarea step under the smooth-domain analytic hypotheses, and develops a multiplicity-safe canonical approximation to individual eigenvalues. It also proves stronger obstructions to two proposed endpoint mechanisms. Twenty-one intermediate lemmas have been formalized in Lean; the new analytic results and the full conjecture remain outside those formal proofs.
+
+The exact target is unchanged:
+
+\[
+\lambda_k(\Omega)\ge\frac{4\pi k}{|\Omega|}
+\quad\text{for every nonempty bounded open }\Omega\subset\mathbb R^2,
+\quad k\ge1,
+\]
+
+with eigenvalues repeated according to multiplicity. Connectedness, boundary smoothness, convexity and a uniform geometric scale are not assumptions of this target.
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Mechanism\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Established result\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Unresolved step\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Physical Dirichlet grids\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(J\le7\tau\) for rectangular components, uniformly in all discretization and cutoff parameters\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Extend to arbitrary connected grid components while controlling interfaces\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Boundary phase flow\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact weighted coarea identity under the stated smooth-domain analytic inputs\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Sharp upper area bound on the resulting phase integral\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Signed heat tests\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Any finite derivative hierarchy can coexist with recurring abstract counting violations and the boundary asymptotics\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Find support-sensitive information beyond those scalar tests\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Canonical spectral approximation\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Positive normalized sensitivities, uniform approximation near putative failures, and a sharp coefficient-ratio reformulation\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Prove the adjacent-coefficient inequality using domain geometry\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Lean\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact finite transport budget and 20 other intermediate lemmas\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Formalize the analytic bridges and prove the missing sharp geometric estimate\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{1-physical-cut-density-control}{%
+\subsection{1. Physical-cut density control}\label{1-physical-cut-density-control}}
+
+Let \(S\subset\mathbb Z^2\) be finite and let each of its connected components be an integer rectangle. On the grid with spacing \(h>0\), use the killed Dirichlet matrix
+
+\[
+H=h^{-2}(4I-\operatorname{Adj}_S).
+\]
+
+The diagonal remains \(4h^{-2}\) at boundary vertices. Let \(E=\lambda_m(H)\), and let \(P\) be any rank-\(m\) projection containing all eigenspaces below \(E\), selecting any subspace of the eigenspace at \(E\). Set
+
+\[
+\phi_x=\sqrt{P_{xx}},\qquad
+\tau=mE-\operatorname{Tr}(HP),\qquad
+J=\operatorname{Tr}(HP)-\langle\phi,H\phi\rangle.
+\]
+
+The \protect\hyperlink{f-grid-defect-result-md}{complete grid proof} establishes
+
+\[
+\boxed{0\le J\le7\tau,\qquad 8J^2\le49mE\tau.} \tag{1}
+\]
+
+Unlike the previous matrix-diagonal argument, this estimate applies at the actual initial spectral cutoff, including when \(h\to0\) while \(E\) stays bounded. The constant is independent of rank, aspect ratio, number of components and choices within threshold multiplicities.
+
+The new ingredient is a bounded-fiber contraction of the entire low spectrum. For the one-dimensional sine eigenvalues \(\epsilon_k\),
+
+\[
+\epsilon_{\lceil k/2\rceil}-\epsilon_1
+\le\tfrac12(\epsilon_k-\epsilon_1).
+\]
+
+The two-dimensional map \((k,l)\mapsto(\lceil k/2\rceil,\lceil l/2\rceil)\) has at most four preimages. If \(a\) is the component ground energy, it sends each occupied product mode to an eigenmode below \((E+a)/2\). These image modes are fully occupied even when the cutoff eigenspace was only partially selected. Hence the component deficit satisfies \(\tau_c\ge m_c(E-a)/8\). The ground-state variational inequality for the actual density \(\phi\) then gives \(J\le7\tau\).
+
+Only trace identities are expressed using the diagonal occupations in a fixed product basis. The proof never replaces the pointwise density of a partially selected eigenspace by a diagonal sum of product-mode squares. This distinction is essential for arbitrary multiplicity choices.
+
+The earlier finite localization theorem consequently gives nearly \(m\) disjoint functions with energy near \(E\) when \(\tau/(mE)\) is small, within this rectangular class. It does not give the desired general-domain result. Cutting an arbitrary grid into rectangles changes the operator and incurs interface costs; the separated estimates cannot be summed for its original spectral projection.
+
+\hypertarget{what-exact-elimination-reveals}{%
+\subsubsection{What exact elimination reveals}\label{what-exact-elimination-reveals}}
+
+Checkerboard elimination was tested as a way to remove the matrix-diagonal restriction. Writing \(H-EI\) in black and white blocks gives
+
+\[
+S_E=(4-E)I-(4-E)^{-1}BB^T,\qquad E<4,
+\]
+
+in dimensionless units. The eliminated mass is
+
+\[
+M_E=I+(4-E)^{-2}BB^T=-S_E'.
+\]
+
+For a \(6\times6\) grid the black Schur support has 18 vertices and 49 edges. Since \(49>3(18)-6\), it is nonplanar. Thus the planarity hypothesis required by the earlier localization argument is already lost in one exact elimination.
+
+There is also a nonlinear density correction. For a general block decomposition \(H-EI=\left(\begin{smallmatrix}A&-B\\-B^T&C\end{smallmatrix}\right)\), \(C>0\), write \(T=C^{-1}B^T\), \(S=A-BC^{-1}B^T\), and split the selected eigenvector matrix as \(U=(X;Y)\). If \(Z=Y-TX\) and \(r=\phi_Y-T\phi_X\), then
+
+\[
+J=\operatorname{Tr}(X^TSX)-\phi_X^TS\phi_X
++\operatorname{Tr}(Z^TCZ)-r^TCr. \tag{2}
+\]
+
+On a low checkerboard cut, the positive error is at most \(E\tau/(4-E)\). The negative correction is important: an exact killed-star example shows that discarding it and replacing the coarse problem by an ordinary spectral projection can turn a square-root density defect into an order-rank defect, even when the induced mass approaches the identity. These are exact finite-matrix facts, not a general-grid counterexample.
+
+\hypertarget{2-boundary-phase-flow-a-technical-gap-closed-an-area-estimate-still-missing}{%
+\subsection{2. Boundary phase flow: a technical gap closed, an area estimate still missing}\label{2-boundary-phase-flow-a-technical-gap-closed-an-area-estimate-still-missing}}
+
+On a bounded smooth planar domain, let \(U(k)\) be the matched impedance map sending \((\partial_\nu-ik)u\) to \((\partial_\nu+ik)u\) for \((-\Delta-k^2)u=0\), and let
+
+\[
+Q(k)=-iU(k)^*U'(k).
+\]
+
+The existing argument supplies norm-real-analytic dependence, unitarity, compactness of \(U-I\), and the positive energy identity
+
+\[
+\langle Q(k)f,f\rangle
+=2\int_\Omega(|\nabla u|^2+k^2|u|^2).
+\]
+
+The \protect\hyperlink{f-spectral-flow-result-md}{new coarea proof} uses those precise inputs. On a compact arc away from the essential phase \(1\), finite-rank analytic spectral projections reduce the problem to analytic Hermitian matrices. Each eigenphase has strictly positive derivative \(\langle Qv,v\rangle\). Scalar substitution therefore proves coarea locally. Positivity then permits monotone convergence as the time interval approaches zero and the arcs exhaust the lower semicircle. The resulting multiplicities are finite Robin counts. Finite-dimensional analytic selection is the external perturbation-theoretic input.\footnote{Atharv Thakur, \href{https://arxiv.org/html/2606.07979v1}{\emph{A New Level Set Formulation for Improved Dirichlet Eigenvalue Minimizers}}, arXiv:2606.07979v1, 6 June 2026, definition (5), derivative discussion (8), and Theorem 3.1. The rectangle calculation in Section 1 is an independent exact check of the cutoff-multiplicity issue.}
+
+In particular, writing \(A_a=\pi/2-\arctan a\),
+
+\[
+\frac1{2\pi}\int_0^K
+\operatorname{Tr}\bigl(w_a(U(k))Q(k)\bigr)\,dk
+=\frac1{A_a}\int_a^\infty\frac{N_R(tK;K)}{1+t^2}\,dt. \tag{3}
+\]
+
+All counts on the right are strict. Endpoints at Dirichlet frequencies are handled through the Robin integral; no value of a Dirichlet-to-Neumann map at its pole is substituted. The Neumann parameter \(t=0\) is an angular null set. The raw trace of \(Q\) is never assumed finite.
+
+Equation (3) closes the additional coarea condition for the stated smooth-domain family. The sharp phase budget
+
+\[
+\int_0^K
+\operatorname{Tr}\left(4\mathbf1_{(3\pi/2,2\pi)}(U(k))Q(k)\right)\,dk
+\le\frac{|\Omega|K^2}{2} \tag{4}
+\]
+
+is still unproved. Positivity of phase speed and the correct principal coefficient do not prove (4).
+
+An adaptive window also incurs a derivative with respect to the window threshold. An exact interval example gives accumulated adaptive phase \(\log2\), although the strict count is \(1\). The omitted transport term is exactly \(1-\log2\). Thus varying the window cannot be used to lower the phase integral while retaining the counting comparison unless this term is included.
+
+\hypertarget{3-a-stronger-obstruction-to-signed-heat-methods}{%
+\subsection{3. A stronger obstruction to signed heat methods}\label{3-a-stronger-obstruction-to-signed-heat-methods}}
+
+Let \(Z(t)=\sum_j e^{-t\mu_j}\) for an abstract spectrum and set
+
+\[
+G(t)=\frac{1/t-Z(t)}t.
+\]
+
+For each fixed integer \(M\ge1\), the \protect\hyperlink{f-spectral-flow-result-md}{complete construction} gives a nondecreasing discrete sequence satisfying all of the following:
+
+\[
+(-1)^mG^{(m)}(t)>0
+\quad (t>0,\ 0\le m\le M),
+\]
+
+the sharp heat bound and every sharp Riesz upper bound of order at least one, and
+
+\[
+Z(t)=t^{-1}-\frac{\sqrt\pi}{2}t^{-1/2}+o(t^{-1/2}).
+\]
+
+It also preserves the corresponding two-term Riesz asymptotic for every fixed positive order. Nevertheless,
+
+\[
+\frac{N_\le(E_j)-E_j}{\sqrt{E_j}}\longrightarrow1
+\]
+
+along a sequence \(E_j\to\infty\). Strict-count violations persist immediately beyond the cluster energies. Any preassigned lower bound \(\mu_k\ge\eta k\), \(0<\eta<1\), can be retained as well.
+
+The starting sequence solves \(\lambda_n-\sqrt{\lambda_n}=n-\tfrac12\). Widely separated blocks of width \(4\sqrt X\) are collapsed to their means. This preserves block number and energy, and convexity preserves the trace bounds. The new step is signed: a zero-mass block transport pairs nonnegatively with every decreasing kernel. At a given heat time, only blocks lying before the maximum of \(E^m e^{-tE}\) can have the unfavorable sign. An explicit choice of the initial block scale makes the total unfavorable contribution less than a quarter of the positive reference contribution for every \(t>0\) and every \(m\le M\).
+
+This is a theorem about abstract sequences, not planar domains. Its formal area and perimeter constants can match those of a radius-two disk, but no geometric realization is supplied. It rules out the inference from any fixed finite hierarchy of global heat signs, even in combination with the stated boundary asymptotics.
+
+The recent support-sensitive Fourier-leakage theorem of Frank, Larson and Pfeiffer provides information absent from such an abstract sequence and gives strict improvements for Riesz orders at least one.\footnote{Hatem Barghathi, Jiangyong Yu and Adrian Del Maestro, \href{https://arxiv.org/abs/2007.15661}{\emph{Theory of Non-Interacting Fermions and Bosons in the Canonical Ensemble}}, \emph{Physical Review Research} \textbf{2}, 043206 (2020). See also Olivier Giraud, Aurélien Grabsch and Christophe Texier, \href{https://arxiv.org/abs/1802.02555}{\emph{Correlations of occupation numbers in the canonical ensemble and application to BEC in a 1D harmonic trap}}, \emph{Physical Review A} \textbf{97}, 053615 (2018). Cited for the canonical framework; all inequalities used here have independent proofs above.} A strict positive remainder does not by itself supply the signed increment or coefficient comparison required at counting order.
+
+\hypertarget{4-canonical-spectral-regularization}{%
+\subsection{4. Canonical spectral regularization}\label{4-canonical-spectral-regularization}}
+
+A truncated power mean of the first \(k\) eigenvalues still has a kink when \(k\) splits a multiple eigenspace. The \protect\hyperlink{f-extremal-domain-result-md}{canonical note} gives an exact area-preserving rectangle example and checks the cutoff issue in a recent shape-optimization preprint.\footnote{Rupert L. Frank, Simon Larson and Paul Pfeiffer, \href{https://ems.press/content/serial-article-files/52272?nt=1}{\emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}}, \emph{Journal of Spectral Theory} \textbf{16} (2026), 243--270, DOI 10.4171/JST/589. Introduction for the standard Berezin--Li--Yau estimate; Theorems 1 and 4 for strict Riesz improvements; Theorem 6 for Fourier leakage. These are external theorems, not newly formalized results.}
+
+The replacement uses the full spectrum:
+
+\[
+Z_k(\theta)=e_k(e^{-\lambda_1/\theta},e^{-\lambda_2/\theta},\ldots),
+\qquad
+\mu_k(\theta)=-\theta\log\frac{Z_k}{Z_{k-1}}.
+\]
+
+These are canonical fermionic partition functions, a standard external framework.\footnote{H. Barghathi, J. Yu and A. Del Maestro, \href{https://arxiv.org/abs/2007.15661}{\emph{Theory of Non-Interacting Fermions and Bosons in the Canonical Ensemble}}, \emph{Physical Review Research} \textbf{2}, 043206 (2020). Used for the canonical framework; the needed inequalities are independently proved in the companion note.} The following approximation and endpoint calculations are proved directly in the note.
+
+In finite dimension \(\mu_k\) is analytic through all multiplicities. Its spectral derivative has weights \(q_j\ge0\), \(\sum_jq_j=1\), with equal weights on equal eigenvalues. The positivity reduces to the exact identity
+
+\[
+\frac{zb}{c+zb}-\frac{za}{b+za}
+=\frac{z(b^2-ac)}{(c+zb)(b+za)}
+\]
+
+and elementary-symmetric log concavity. A monomial-counting proof of that log concavity is included.
+
+The infinite partition sums converge. With \(E=\lambda_k\),
+
+\[
+E-\theta\log\left(\frac{A(E+\theta)}{2\pi}-k+1\right)
+\le\mu_k(\theta)\le E+\theta\log k. \tag{5}
+\]
+
+Only the ordinary Li--Yau bound is used in (5). Consequently \(\theta_k=k/[A\log^2(k+1)]\) gives an error \(o(k/A)\), uniformly over spectra with \(A\lambda_k\le Ck\), for fixed \(C\), as \(k\to\infty\). This includes any putative sequence of Pólya failures with growing index. It removes the need to assume a uniform Weyl remainder merely to smooth the optimized eigenvalue.
+
+The full conjecture is equivalent to
+
+\[
+\boxed{\frac{Z_k(\theta)}{Z_{k-1}(\theta)}
+\le\frac1{\exp(4\pi k/(A\theta))-1}
+\quad(k\ge1,\ \theta>0).} \tag{6}
+\]
+
+The comparison spectrum is exactly \(4\pi j/A\); its partition functions are computed by geometric series. Spectral monotonicity proves one direction, and \(\theta\downarrow0\) in (5) proves the other. Equation (6) is an equivalent target, not an established bound.
+
+Two exact tests constrain attempts to prove it. First, the midpoint spectrum \(c(j-\tfrac12)\) satisfies all nonnegative integrable convex trace inequalities by midpoint Jensen, yet violates (6). Second, increasing only the second level of \(cj\) from \(2c\) to \(3c\) preserves Pólya but produces a decreasing comparison gap at some temperatures. Thus neither convex trace bounds nor an unproved monotonicity assumption can silently stand in for (6).
+
+There are 336 floating rectangle and disjoint-rectangle diagnostics for the temperature derivative, with positive results in the sampled cases. They have no validated error bound. The exact shifted-level example is stronger evidence about the logical scope of the derivative proposal than those favorable diagnostics.
+
+\hypertarget{5-what-lean-proves}{%
+\subsection{5. What Lean proves}\label{5-what-lean-proves}}
+
+The new \href{../../lean/Polya/Mechanisms.lean}{Mechanisms.lean} proves 21 intermediate theorems, explained individually in the \protect\hyperlink{f-formalization-report-md}{formalization report}. These include:
+
+\begin{itemize}
+\tightlist
+\item
+  The exact finite weighted reciprocal remainder and Jensen lower bound.
+\item
+  The complete finite transport-budget identity \[
+  t=\frac{2r}{4r-1}+B_{\rm tail}+B_{\rm edge}+B_{\rm spread},
+  \] positivity of the two computed remainders under the crossing constraints, and the exact equivalence between \(t\ge1\) and payment of the missing budget \((2r-1)/(4r-1)\).
+\item
+  Finite-vector angular positivity, the density-energy identity, and its energy inequality, including zero vectors.
+\item
+  Signed Schur square completion, its quantified positivity equivalence and an explicit negative direction.
+\item
+  The local canonical occupation identity and positivity with Newton's inequality as an explicit hypothesis.
+\item
+  The finite signed-block inequality for decreasing kernels.
+\item
+  The scalar deduction \(8J^2\le49M\tau\) from \(J\le7\tau\), \(J+\tau\le M\), and nonnegativity.
+\end{itemize}
+
+The full grid contraction theorem, canonical partition construction, analytic coarea theorem and infinite heat countermodel have \textbf{not} been proved in Lean by these declarations. The finite transport theorem does not construct the domain crossing current and does not pay the missing budget. The original conjecture statement is unchanged and remains a proposition without a proof.
+
+\hypertarget{6-handoff}{%
+\subsection{6. Handoff}\label{6-handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and scope:} pursue new routes toward the full sharp planar Dirichlet inequality and formalize valid intermediate steps. The rectangular and smooth-boundary restrictions belong to the named intermediate theorems only.
+\item
+  \textbf{Status:} the unrestricted \(4\pi\) endpoint is open in this investigation. The restricted density theorem, finite algebra and abstract obstructions have complete internal arguments. The coarea theorem uses the explicitly stated smooth-domain analytic inputs. External results and numerical diagnostics are identified separately.
+\item
+  \textbf{Inputs:} the live overview, strategy, source map and failure register; the earlier Lean investigation and endpoint-continuation reports; Notes 03--04, 05--07, 08, 20 and 21 where their arguments enter; and the primary references below. This continuation rechecked its actual dependencies rather than treating previous status labels as certificates.
+\item
+  \textbf{Verification:} see \protect\hyperlink{f-verification-md}{VERIFICATION.md} and the retained checkers, logs and data. Mathematical arguments, Lean checks, exact rational checks and floating diagnostics are separate evidence. Compilation does not verify prose.
+\item
+  \textbf{Next decisive lemma:} estimate the complete corrected Schur expression (2), with its induced mass retained, for one elimination of an arbitrary physical grid. The rectangular theorem and killed-star calculation provide positive and adverse exact tests. Even a successful general-grid estimate would still leave the intermediate spectral-profile budget needed for the full endpoint.
+\end{itemize}
+
+\hypertarget{sources}{%
+\subsection{Sources}\label{sources}}
+
+\protect\hypertarget{f-verification-md}{}{}
+
+
+\hypertarget{verification-and-reproduction}{%
+\subsection{Verification and reproduction}\label{verification-and-reproduction}}
+
+This is the dated verification record from 11 September 2026. The recorded compiler runs and mathematical reviews are distinct from the current file and retained-evidence checker.
+
+The research conclusions are in RESULT.md. This record distinguishes mathematical review, Lean verification, exact finite calculations, numerical diagnostics and preservation checks.
+
+\hypertarget{mathematical-review}{%
+\subsubsection{Mathematical review}\label{mathematical-review}}
+
+The complete arguments used in this round are retained in three companion reports.
+
+\begin{itemize}
+\tightlist
+\item
+  \protect\hyperlink{f-grid-defect-result-md}{Grid defect}: the one-dimensional contraction identity, bounded-fiber count, arbitrary partial-threshold occupations, cross-component mixing, density variational estimate and all degenerate cases were reviewed separately by the root investigator and the spectral-flow investigator. The checkerboard support count and the full signed elimination identity were also reviewed. The theorem concerns rectangular components, not arbitrary planar domains.
+\item
+  \protect\hyperlink{f-extremal-domain-result-md}{Canonical regularization}: a separate investigator checked the Newton monomial coefficients, positive normalized sensitivities, finite-to-infinite passage, both partition-ratio bounds, multiplicity-sensitive tail integral, uniform approximation and both directions of the sharp reformulation. The midpoint and raised-level obstructions were derived independently. The inverse-temperature identity and the exact value \(-3c/55\) also passed review.
+\item
+  \protect\hyperlink{f-spectral-flow-result-md}{Spectral flow}: the root investigator checked the complete finite signed-hierarchy construction, constants, boundary asymptotics and interval transport example. The relevant impedance, positive-generator and Robin-pencil proofs in Note 08 were reread to check the analytic inputs to the new compact-arc coarea argument. This is an analytic theorem under those smooth-domain inputs; no assertion of a new sharp area bound follows.
+\end{itemize}
+
+Independent agreement is not a proof certificate. The checkable arguments are the retained proofs themselves. Primary references and exact hypothesis mappings appear in each report. A bounded primary-source search does not establish novelty.
+
+\hypertarget{lean}{%
+\subsubsection{Lean}\label{lean}}
+
+The new module is \href{../../lean/Polya/Mechanisms.lean}{Polya/Mechanisms.lean}. The current formal results are described in the \protect\hyperlink{f-formalization-report-md}{formalization report}.
+
+The verification used Lean 4.29.1 with mathlib pinned to \texttt{5e932f97dd25535344f80f9dd8da3aab83df0fe6}. The prepared dependency tree is in temporary storage, separate from the research sources. A fresh source check of the new module and a full library build passed without warnings.
+
+The complete audit inspects 71 declarations: 48 previously proved theorems, 21 new proved theorems, and two conjecture proposition definitions. All reported dependencies lie in the standard set \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. There is no \texttt{sorryAx}, added conjecture axiom, or proof of \texttt{PlanarDirichletPolya}.
+
+The actual logs, theorem lists and source hashes are retained in:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{2026-09-11-new-mechanisms/formalization/verification.json}{verification.json}
+\item
+  \href{2026-09-11-new-mechanisms/formalization/fresh-check.txt}{fresh source check}
+\item
+  \href{2026-09-11-new-mechanisms/formalization/build.txt}{new-module build}
+\item
+  \href{2026-09-11-new-mechanisms/formalization/full-build.txt}{integrated build}
+\item
+  \href{2026-09-11-new-mechanisms/formalization/full-axioms.txt}{all-declaration axiom audit}
+\item
+  \href{2026-09-11-new-mechanisms/formalization/check.py}{reproduction checker}
+\end{itemize}
+
+The checker verifies the compiler, mathlib revision and clean tracked source tree, delivered/prepared source equality, warnings and actual axiom dependencies. It downloads nothing. With the current prepared environment, reproduce it from the project root by:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-new-mechanisms/formalization/check.py \
+  --project /path/to/prepared-project \
+  --lake ~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lake \
+  --full-project
+\end{verbatim}
+
+The expected result is \texttt{PASS}, 21 new theorems, and 71 audited declarations in the full-project record. Temporary storage is not a durable dependency installation; if it is unavailable, prepare the pinned project using the \href{../../lean/README.md}{Lean README} and supply its actual path instead.
+
+Compilation verifies the formal declarations. It does not verify the analytic proofs in the reports, the full elementary-symmetric construction, the grid contraction theorem, or the identification of the original smooth-core definition with the Friedrichs spectrum.
+
+\hypertarget{exact-calculations-and-diagnostics}{%
+\subsubsection{Exact calculations and diagnostics}\label{exact-calculations-and-diagnostics}}
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Checker\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Exact finite evidence\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Floating evidence and limits\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\href{2026-09-11-new-mechanisms/grid-defect/check_grid_defect.py}{Grid}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Mixed threshold projection on a \(2\times2\) grid; cross-component threshold mixing; Schur support and mass identities on square grids of sides 2, 4, 6, 8\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+32,896 one-dimensional contraction cases and 1,296 rectangular initial cuts; no validated interval enclosure\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\href{2026-09-11-new-mechanisms/spectral-flow/check_spectral_flow.py}{Spectral flow}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Twelve signed-derivative constant tables and 484 rational interval coarea cases\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Three block-collapse examples; the infinite construction is proved analytically\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\href{2026-09-11-new-mechanisms/extremal-domain/check_canonical.py}{Canonical}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1,215 rational spectrum/index cases; exact shifted ratio \(55/64\) and derivative \(-3/55\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+336 rectangle and disjoint-rectangle cases; spectral truncation and floating arithmetic are not certified\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The grid and spectral-flow checkers write their deterministic \texttt{checks.json} beside the script. The canonical checker prints its complete JSON to standard output. All retained parameters, formulas, representative matrices and numerical limits are included in those records. No favorable floating sign is used as proof of an analytic theorem.
+
+\hypertarget{preservation-and-current-reproduction}{%
+\subsubsection{Preservation and current reproduction}\label{preservation-and-current-reproduction}}
+
+Mathematical sources, compiler and axiom logs, and the exact and diagnostic evidence remain here.
+
+From the project root, run \texttt{python3\ -B\ lean/check\_investigations.py\ -\/-replay}. It checks current files, saved axiom outputs and current mathematical-source identity against the latest audit, then runs seven selected finite checks across the investigations. This is separate from the compilation commands above and does not replay every diagnostic computation.
+
+\protect\hypertarget{f-extremal-domain-result-md}{}{}
+
+
+\hypertarget{canonical-spectral-regularization-and-the-sharp-coefficient-problem}{%
+\subsection{Canonical spectral regularization and the sharp coefficient problem}\label{canonical-spectral-regularization-and-the-sharp-coefficient-problem}}
+
+The full planar Dirichlet Pólya conjecture remains unproved here. This note develops a multiplicity-safe approximation to an individual eigenvalue, proves a uniform error estimate, and identifies the exact additional inequality that would give the constant \(4\pi\). An abstract spectrum then shows that even all convex trace inequalities together do not imply that inequality. The positive result is a regularization tool; the obstruction concerns a class of proof mechanisms, not the existence of a counterexample domain.
+
+Throughout, \(A=|\Omega|>0\), and \(0<\lambda_1\le\lambda_2\le\cdots\) are the Dirichlet eigenvalues, repeated with multiplicity, of a nonempty bounded open planar set. No boundary regularity is needed for the spectral constructions. Assertions about boundary derivatives are explicitly restricted to smooth perturbations for which the relevant trace derivative is justified.
+
+\hypertarget{1-a-cutoff-multiplicity-defeats-a-truncated-power-mean}{%
+\subsubsection{1. A cutoff multiplicity defeats a truncated power mean}\label{1-a-cutoff-multiplicity-defeats-a-truncated-power-mean}}
+
+A recent numerical shape-optimization preprint proposes replacing the \(k\)-th eigenvalue by the finite \(p\)-norm of the first \(k\) eigenvalues, and states a differentiability claim at nonsimple eigenvalues using equal weights within each eigenspace.\footnote{Atharv Thakur, \href{https://arxiv.org/html/2606.07979v1}{\emph{A New Level Set Formulation for Improved Dirichlet Eigenvalue Minimizers}}, arXiv:2606.07979v1, 6 June 2026, definition (5), derivative discussion (8), and Theorem 3.1. The rectangle calculation in Section 1 is an independent exact check of the cutoff-multiplicity issue.} Equal weights do resolve a cluster wholly included in the sum. They do not resolve a cluster split by the index \(k\).
+
+There is an exact domain example. Set
+
+\[
+\Omega_s=(0,e^s)\times(0,e^{-s}),\qquad |\Omega_s|=1.
+\]
+
+Separation of variables gives, for sufficiently small (\textbar s\textbar),
+
+\[
+\begin{aligned}
+\lambda_1(s)&=2\pi^2\cosh(2s),\\
+\lambda_2(s)&=\pi^2\bigl(5\cosh(2s)-3|\sinh(2s)|\bigr),\\
+\lambda_3(s)&=\pi^2\bigl(5\cosh(2s)+3|\sinh(2s)|\bigr).
+\end{aligned}
+\]
+
+At \(s=0\), the second and third eigenvalues coincide. For every finite \(p\ge1\),
+
+\[
+J_p(s)=\bigl(\lambda_1(s)^p+\lambda_2(s)^p\bigr)^{1/p}
+\]
+
+has right derivative \(-D_p\) and left derivative \(D_p\), where
+
+\[
+D_p=\frac{6\pi^2 5^{p-1}}{(2^p+5^p)^{(p-1)/p}}>0.
+\]
+
+Thus \(J_p\) is not differentiable. The rectangles are Lipschitz domains, and the displayed eigenvalue calculation is exact. The same obstruction occurs for an analytic Hermitian matrix family with a cutoff through a multiple eigenvalue: the sum over the selected part of the cluster need not be differentiable. This corrects the blanket smoothing mechanism; it makes no claim about the numerical observations in the cited preprint.
+
+The familiar bound
+
+\[
+\lambda_k\le\left(\sum_{j=1}^k\lambda_j^p\right)^{1/p}
+\le k^{1/p}\lambda_k
+\]
+
+still holds. Uniform approximation and differentiability are different requirements.
+
+\hypertarget{2-a-full-spectrum-replacement}{%
+\subsubsection{2. A full-spectrum replacement}\label{2-a-full-spectrum-replacement}}
+
+For a temperature parameter \(\theta>0\), write
+
+\[
+z_j=e^{-\lambda_j/\theta},\qquad
+Z_k=e_k(z)=\sum_{1\le i_1<\cdots<i_k}\prod_{r=1}^k z_{i_r},\qquad Z_0=1,
+\]
+
+and define
+
+\[
+\mu_k(\theta)=-\theta\log\frac{Z_k}{Z_{k-1}}. \tag{2.1}
+\]
+
+These are the standard canonical partition functions of noninteracting fermions, equivalently the traces of the exterior powers of the heat operator. Canonical occupation formulas and their treatment of degenerate levels are established statistical-mechanical tools.\footnote{Hatem Barghathi, Jiangyong Yu and Adrian Del Maestro, \href{https://arxiv.org/abs/2007.15661}{\emph{Theory of Non-Interacting Fermions and Bosons in the Canonical Ensemble}}, \emph{Physical Review Research} \textbf{2}, 043206 (2020). See also Olivier Giraud, Aurélien Grabsch and Christophe Texier, \href{https://arxiv.org/abs/1802.02555}{\emph{Correlations of occupation numbers in the canonical ensemble and application to BEC in a 1D harmonic trap}}, \emph{Physical Review A} \textbf{97}, 053615 (2018). Cited for the canonical framework; all inequalities used here have independent proofs above.} The application below is derived directly; no claim of literature novelty is made.
+
+Since \(\sum_jz_j<\infty\), all \(Z_k\) converge absolutely, and
+
+\[
+0<Z_k\le\frac{1}{k!}\left(\sum_jz_j\right)^k<\infty.
+\]
+
+For a finite Hermitian matrix, \(Z_k\) is an analytic, unitary-invariant function of the matrix entries: it is the \(k\)-th coefficient of \(\det(I+t e^{-H/\theta})\). In particular, (2.1) stays analytic through every eigenvalue crossing as long as \(k\) does not exceed the matrix dimension. The infinite-dimensional definition above is exact; an assertion of differentiability under a particular domain deformation additionally needs trace differentiability for that deformation.
+
+\hypertarget{proposition-21-positive-normalized-sensitivity}{%
+\paragraph{Proposition 2.1: positive normalized sensitivity}\label{proposition-21-positive-normalized-sensitivity}}
+
+In finite dimension,
+
+\[
+q_j:=\frac{\partial\mu_k}{\partial\lambda_j}\ge0,
+\qquad \sum_jq_j=1. \tag{2.2}
+\]
+
+Equal eigenvalues have equal sensitivities, including when their common value lies at the original cutoff \(k\).
+
+\textbf{Proof.} Let \(p_j^{(k)}\) be the probability of occupying level \(j\) in the canonical \(k\)-particle ensemble. Direct differentiation gives
+
+\[
+p_j^{(k)}=\frac{z_j e_{k-1}(z_{\ne j})}{e_k(z)},\qquad
+q_j=p_j^{(k)}-p_j^{(k-1)}.
+\]
+
+For \(k\ge2\), abbreviate
+
+\[
+a=e_{k-2}(z_{\ne j}),\quad b=e_{k-1}(z_{\ne j}),\quad
+c=e_k(z_{\ne j}),\quad z=z_j.
+\]
+
+Then
+
+\[
+q_j=\frac{zb}{c+zb}-\frac{za}{b+za}
+=\frac{z(b^2-ac)}{(c+zb)(b+za)}\ge0. \tag{2.3}
+\]
+
+Here \(b^2\ge ac\) follows from elementary-symmetric log concavity. For completeness, expand \(e_r^2-e_{r-1}e_{r+1}\) into monomials. Fix the variables appearing twice, an intersection of size \(i\), and the variables appearing once, a set of size \(2d=2(r-i)\). Their coefficient is
+
+\[
+\binom{2d}{d}-\binom{2d}{d-1}
+=\frac{1}{d+1}\binom{2d}{d}\ge0,
+\]
+
+with the second binomial interpreted as zero for \(d=0\). Every monomial has nonnegative coefficient. For \(k=1\), \(q_j=z_j/\sum_i z_i>0\) directly. Finally \(|I|=k\) for every canonical configuration, so \(\sum_j p_j^{(k)}=k\), and subtracting the corresponding identity for \(k-1\) proves the normalization. Symmetry proves the statement about ties. ∎
+
+Consequently \(\mu_k\) is nondecreasing in each spectral coordinate. It is also monotone in the Loewner order for finite Hermitian matrices, by eigenvalue monotonicity. These assertions extend to coordinatewise comparison of summable infinite spectra by finite truncation and convergence of \(Z_k\).
+
+Where a smooth-domain Hadamard formula can be differentiated termwise, the corresponding expression is
+
+\[
+D\mu_k[V]=-\int_{\partial\Omega}
+\left(\sum_jq_j(\partial_\nu u_j)^2\right)V\cdot\nu.
+\]
+
+The complete cluster weights remove the artificial cutoff choice. This formula is not used as a theorem about arbitrary open sets, and a classification of its area-constrained stationary domains is not supplied.
+
+\hypertarget{3-uniform-approximation-without-a-uniform-weyl-remainder}{%
+\subsubsection{3. Uniform approximation without a uniform Weyl remainder}\label{3-uniform-approximation-without-a-uniform-weyl-remainder}}
+
+\hypertarget{proposition-31-elementary-bounds}{%
+\paragraph{Proposition 3.1: elementary bounds}\label{proposition-31-elementary-bounds}}
+
+For every \(k\ge1\), set \(E=\lambda_k\) and
+
+\[
+T_k(\theta)=\sum_{j\ge k} e^{-(\lambda_j-E)/\theta}.
+\]
+
+Then
+
+\[
+E-\theta\log T_k(\theta)
+\le\mu_k(\theta)
+\le E+\theta\log k. \tag{3.1}
+\]
+
+\textbf{Proof.} Counting each \(k\)-element set \(k\) times gives
+
+\[
+kZ_k=\sum_{|S|=k-1}z_S\sum_{j\notin S}z_j.
+\]
+
+Each \(S\) misses at least one index in \(\{1,\ldots,k\}\), so its inner sum is at least \(z_k\). Hence \(Z_k/Z_{k-1}\ge z_k/k\). Conversely, every \(k\)-element set contains at least one index \(j\ge k\), and removing that index gives
+
+\[
+Z_k\le\left(\sum_{j\ge k}z_j\right)Z_{k-1}.
+\]
+
+Taking negative logarithms proves (3.1). Infinite sums follow by positivity or finite truncation. ∎
+
+The ordinary Li--Yau estimate gives \(\lambda_j\ge2\pi j/A\), and therefore \(N(E+s)\le A(E+s)/(2\pi)\). This familiar consequence also follows from the order-one Berezin bound by Legendre duality.\footnote{Rupert L. Frank, Simon Larson and Paul Pfeiffer, \href{https://ems.press/content/serial-article-files/52272?nt=1}{\emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}}, \emph{Journal of Spectral Theory} \textbf{16} (2026), 243--270, DOI 10.4171/JST/589. Introduction for the standard Berezin--Li--Yau estimate; Theorems 1 and 4 for strict Riesz improvements; Theorem 6 for Fourier leakage. These are external theorems, not newly formalized results.} With the convention \(N(t)=\#\{j:\lambda_j\le t\}\), Tonelli's theorem gives the exact formula
+
+\[
+T_k(\theta)=\frac1\theta\int_0^\infty e^{-s/\theta}
+\bigl(N(E+s)-k+1\bigr)\,ds.
+\]
+
+There is no missing contribution at a multiple eigenvalue: (N(E)-k+1) is precisely the number of retained eigenvalues equal to \(E\). Consequently
+
+\[
+T_k(\theta)\le\frac{A(E+\theta)}{2\pi}-k+1. \tag{3.2}
+\]
+
+The right side is at least one, since \(AE\ge2\pi k\). For fixed \(k\), (3.1)--(3.2) imply \(\mu_k(\theta)\to\lambda_k\) as \(\theta\downarrow0\).
+
+More usefully, suppose \(A\lambda_k\le Ck\), with a fixed \(C\ge2\pi\). Choose
+
+\[
+\theta_k=\frac{k}{A\log^2(k+1)}.
+\]
+
+Then both error terms in (3.1) are \(O_C(k/(A\log(k+1)))\). Thus
+
+\[
+\frac{A}{k}\,|\mu_k(\theta_k)-\lambda_k|\longrightarrow0
+\]
+
+uniformly over this domain class as \(k\to\infty\). In particular, the approximation is uniform along any putative sequence of Pólya failures with \(k\to\infty\), where \(A\lambda_k<4\pi k\). This is an actual uniform regularization theorem. It is not a uniform Weyl law and does not rule out such a sequence.
+
+\hypertarget{4-the-sharp-adjacent-coefficient-inequality}{%
+\subsubsection{4. The sharp adjacent-coefficient inequality}\label{4-the-sharp-adjacent-coefficient-inequality}}
+
+Let \(c=4\pi/A\). For the comparison spectrum \(\lambda_j^W=cj\), put \(q=e^{-c/\theta}\in(0,1)\). Its elementary symmetric functions are
+
+\[
+Z_k^W=\frac{q^{k(k+1)/2}}{\prod_{r=1}^k(1-q^r)},\qquad
+\frac{Z_k^W}{Z_{k-1}^W}=\frac{q^k}{1-q^k}
+=\frac{1}{e^{ck/\theta}-1}. \tag{4.1}
+\]
+
+For a direct derivation, write each increasing \(k\)-tuple as \(i_r=r+d_r\) with \(0\le d_1\le\cdots\le d_k\). Writing the successive increments of the \(d_r\)'s makes the generating sum a product of geometric series, with exponents \(1,\ldots,k\). This gives (4.1), including the normalization \(Z_0^W=1\).
+
+\hypertarget{proposition-41-exact-equivalence}{%
+\paragraph{Proposition 4.1: exact equivalence}\label{proposition-41-exact-equivalence}}
+
+For a fixed domain, the complete collection of Pólya inequalities is equivalent to
+
+\[
+\boxed{\quad
+\frac{Z_k(\theta)}{Z_{k-1}(\theta)}
+\le \frac{1}{\exp(4\pi k/(A\theta))-1}
+\quad\text{for every }k\ge1,\ \theta>0.\quad} \tag{C}
+\]
+
+\textbf{Proof.} If \(\lambda_j\ge cj\) for all \(j\), Proposition 2.1 and finite truncation imply \(\mu_k\ge\mu_k^W\). By (4.1), this is exactly (C). Conversely, taking \(-\theta\log\) in (C) gives
+
+\[
+\mu_k(\theta)\ge ck+\theta\log(1-e^{-ck/\theta}).
+\]
+
+Letting \(\theta\downarrow0\) gives \(\lambda_k\ge ck\), by Proposition 3.1. ∎
+
+Condition (C) is unresolved. It is a sharpened formulation of the endpoint, not a new proof of it. Its advantage is that the target is smooth at every spectral multiplicity and that its zero-temperature approximation can be controlled uniformly using already available bounds.
+
+\hypertarget{5-why-convex-trace-estimates-do-not-prove-c}{%
+\subsubsection{5. Why convex trace estimates do not prove (C)}\label{5-why-convex-trace-estimates-do-not-prove-c}}
+
+Consider the abstract spectrum
+
+\[
+\lambda_j^{\mathrm{mid}}=c(j-\tfrac12),\qquad j\ge1.
+\]
+
+For every nonnegative integrable convex function \(f\) on \([0,\infty\)), midpoint Jensen on each interval ({[}(j-1)c,jc{]}) gives
+
+\[
+\sum_{j\ge1} f(\lambda_j^{\mathrm{mid}})
+\le\frac1c\int_0^\infty f(x)\,dx. \tag{5.1}
+\]
+
+In particular, (5.1) holds for every heat function \(e^{-tx}\), every Riesz function \((E-x)_+^\gamma\) with \(\gamma\ge1\), and every grand-potential function \(\log(1+a e^{-x/\theta})\), \(a>0\). All the usual corresponding sharp semiclassical trace inequalities therefore hold simultaneously.
+
+Nevertheless, shifting every eigenvalue of the comparison spectrum by \(-c/2\) multiplies \(Z_k\) by \(e^{kc/(2\theta)}\), so
+
+\[
+\frac{Z_k^{\mathrm{mid}}}{Z_{k-1}^{\mathrm{mid}}}
+=\frac{e^{c/(2\theta)}}{e^{ck/\theta}-1}
+>\frac1{e^{ck/\theta}-1}. \tag{5.2}
+\]
+
+Thus (C) fails for every \(k,\theta\). Equivalently \(\mu_k^{\mathrm{mid}}=\mu_k^W-c/2\). This proves that bounds on the whole Fredholm determinant
+
+\[
+\det(I+a e^{-H/\theta})=\sum_{k=0}^\infty a^kZ_k
+\]
+
+obtained through (5.1) do not imply the required adjacent coefficient ratios. Pointwise domination of generating functions is not coefficient-ratio domination.
+
+This spectrum is \textbf{not asserted to be the spectrum of a planar domain}. It has no Dirichlet boundary term. The separate spectral-flow note strengthens the obstruction by preserving a prescribed negative boundary term and any fixed finite collection of signed heat-moment tests. Neither construction is a Pólya counterexample.
+
+An elementary bound is too weak: the counting identity in Proposition 3.1, with each remaining sum bounded above by \(Z_1\), gives \(Z_k/Z_{k-1}\le Z_1/k\). Combining this with \(Z_1\le A\theta/(4\pi)\) gives only
+
+\[
+\mu_k\ge\theta\log\frac{4\pi k}{A\theta},
+\]
+
+whose right side has maximum \(4\pi k/(Ae)\) as \(\theta\) varies. The left side also depends on \(\theta\), so this maximization alone is not an eigenvalue bound. This counting estimate does not supply the missing exponential denominator in (C).
+
+\hypertarget{6-the-geometric-ingredient-still-needed}{%
+\subsubsection{6. The geometric ingredient still needed}\label{6-the-geometric-ingredient-still-needed}}
+
+The successful smoothing does not remove the geometry problem. To prove (C), one needs a comparison of consecutive canonical partition functions using spatial support, the Dirichlet condition, or boundary interaction beyond convex spectral traces. The recent quantitative Fourier-leakage theorem of Frank, Larson and Pfeiffer gives a strict high-frequency mass lower bound for functions supported on a set with finite regularized inradius; its spectral consequences improve Riesz means of orders at least one.\footnote{Rupert L. Frank, Simon Larson and Paul Pfeiffer, \href{https://ems.press/content/serial-article-files/52272?nt=1}{\emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}}, \emph{Journal of Spectral Theory} \textbf{16} (2026), 243--270, DOI 10.4171/JST/589. Introduction for the standard Berezin--Li--Yau estimate; Theorems 1 and 4 for strict Riesz improvements; Theorem 6 for Fourier leakage. These are external theorems, not newly formalized results.} It does not state an adjacent-coefficient comparison.
+
+For a more precise test, use inverse temperature \(\beta=1/\theta\) and set
+
+\[
+G_k(\beta)=\log\frac{Z_{k-1}}{Z_k}-\log(e^{ck\beta}-1),
+\qquad c=4\pi/A.
+\]
+
+Let \(\mathcal E_k\) denote the canonical expectation of the sum of occupied energies. Differentiation of the convergent partition sums gives the exact identity
+
+\[
+G_k'(\beta)=\mathcal E_k-\mathcal E_{k-1}
+-\frac{ck}{1-e^{-ck\beta}}. \tag{6.1}
+\]
+
+For a domain heat trace with its leading Weyl asymptotic, \(G_k(\beta)\to0\) as \(\beta\downarrow0\) for each fixed \(k\). One way to see the ratio asymptotic is that \(Z_k\sim Z_1^k/k!\): the repeated-index contribution is bounded relative to \(Z_1^k\) by a constant depending on \(k\) times \(\operatorname{Tr}(e^{-2\beta H})/Z_1^2=O(\beta)\). Thus nonnegativity of (6.1) for all \(\beta\) would be a sufficient, stronger condition for (C).
+
+The midpoint spectrum has \(G_k(\beta)=-c\beta/2\) and \(G_k'=-c/2\), so this proposed derivative bound cannot come from convex trace inequalities alone. A geometric proof would need additional information controlling the difference of the two canonical energy expectations.
+
+There is a stronger obstruction to demanding this derivative sign. Start with \(\lambda_j=cj\) and raise only \(\lambda_2\) from \(2c\) to \(3c\). The resulting nondecreasing sequence, with a double eigenvalue at \(3c\), still satisfies every Pólya inequality. Yet, putting \(q=e^{-c\beta}\), its one-particle ratio is
+
+\[
+\frac{Z_1^{\mathrm{new}}}{Z_1^W}=1-q(1-q)^2,
+\qquad
+G_1'(\beta)=-\frac{c q(1-q)(1-3q)}{1-q(1-q)^2}.
+\]
+
+At \(\beta=(\log4)/c\), this gives the exact values
+
+\[
+G_1=\log(64/55)>0,\qquad G_1'=-3c/55<0.
+\]
+
+Thus the monotonicity proposal is strictly stronger than Pólya at the abstract spectral level. Its failure does not conflict with the equivalence in Proposition 4.1: the gap can remain positive while decreasing. No geometric realization of this shifted spectrum is asserted.
+
+The companion experiment checks (6.1) for \(1\le k\le8\), seven inverse temperatures, four area-one rectangles, three unequal disjoint rectangles of total area one, and two identical disjoint squares of total area one. All 336 computed gaps and derivatives are positive. The smallest computed derivative is approximately \(6.19396\) for the square, \(k=1\), \(\beta=0.05\). These are floating calculations with a stated spectral truncation and no validated error bound; they do not establish the derivative conjecture.
+
+Separately, 1,215 finite spectrum/index cases with rational weights check both bounds in Proposition 3.1, nonnegative sensitivities, and their exact normalization using rational arithmetic. These finite checks corroborate the formulas; the general proofs are the arguments above. The Lean module formalizes (2.3) and its nonnegativity given Newton's inequality, but not the full canonical construction or Proposition 4.1.
+
+The derivative test is consequently a conditional route with an extra demand. The more economical next target is an integrated geometric bound for the gap \(G_k\), allowing intervals on which its derivative is negative. The signed-shift example is an exact test against inadvertently imposing monotonicity stronger than the endpoint. The rectangle diagnostics have not supplied the missing geometric contribution.
+
+\hypertarget{sources-1}{%
+\subsubsection{Sources}\label{sources-1}}
+
+\protect\hypertarget{f-formalization-report-md}{}{}
+
+
+\hypertarget{formalized-intermediate-mechanisms}{%
+\subsection{Formalized intermediate mechanisms}\label{formalized-intermediate-mechanisms}}
+
+The new module \href{../../lean/Polya/Mechanisms.lean}{Mechanisms.lean} proves finite and scalar intermediate results used by the current investigations. It does not prove \texttt{Polya.PlanarDirichletPolya}, a new unrestricted eigenvalue bound, or a correspondence between its finite distributions and the spectrum of an arbitrary open set.
+
+\hypertarget{exact-reciprocal-budget}{%
+\subsubsection{Exact reciprocal budget}\label{exact-reciprocal-budget}}
+
+For \texttt{0\ \textless{}\ x} and \texttt{1\ ≤\ y}, the module proves
+
+\[
+\frac1x+\frac1y=1+\frac1{x+y-1}
++\frac{(1-x)(y-1)(x+y)}{xy(x+y-1)}.
+\]
+
+It proves positivity of the denominator and, with \texttt{x\ ≤\ 1}, nonnegativity of the last term. Separately, for positive \texttt{a,z}, it proves the exact reciprocal remainder
+
+\[
+\frac1z=\frac1a-\frac{z-a}{a^2}
++\frac{(z-a)^2}{a^2z}.
+\]
+
+The finite weighted version is an actual theorem over an arbitrary finite set: if \texttt{∑p=1} and \texttt{∑pz=a}, then
+
+\[
+\sum_i\frac{p_i}{z_i}
+=\frac1a+\frac1{a^2}\sum_i p_i\frac{(z_i-a)^2}{z_i}.
+\]
+
+Weights may be signed in this algebraic identity. Nonnegative weights are required in the separately proved lower bound.
+
+Combining these identities and the finite mean constraint \texttt{∑pᵢ(xᵢ+yᵢ)=4r} gives
+
+\[
+t=\frac{2r}{4r-1}+B_{\rm tail}+B_{\rm edge}+B_{\rm spread},
+\]
+
+where \texttt{t}, \texttt{B\_edge}, and \texttt{B\_spread} are explicitly defined finite sums, and \texttt{B\_tail} is a real parameter. The theorem assumes \texttt{4r-1\textgreater{}0}, positive \texttt{xᵢ}, and \texttt{yᵢ≥1}. The additional constraints \texttt{xᵢ≤1}, \texttt{pᵢ≥0}, and \texttt{B\_tail≥0} give the transport lower bound by proved nonnegativity. The module also proves
+
+\[
+1\le t\quad\Longleftrightarrow\quad
+\frac{2r-1}{4r-1}\le B_{\rm tail}+B_{\rm edge}+B_{\rm spread}.
+\]
+
+This proves the finite accounting identity and the exact missing amount. It does not prove that the amount is paid. The countable crossing measure, convergence, commutator trace identity, and domain interpretation in the \href{2026-09-11-endpoint-continuation.tex\#f-mixed-profile-result-md}{mixed-profile report} remain analytic work outside this module.
+
+\hypertarget{finite-vector-density-and-angular-energy}{%
+\subsubsection{Finite-vector density and angular energy}\label{finite-vector-density-and-angular-energy}}
+
+For any two real vectors indexed by a finite set, including zero vectors, define \texttt{φᵤ=√∑uᵢ²} and \texttt{φᵥ=√∑vᵢ²}. The module proves
+
+\[
+\phi_u\phi_v-\sum_i u_i v_i\ge0,
+\]
+
+\[
+\sum_i(u_i-v_i)^2
+=(\phi_u-\phi_v)^2
++2\left(\phi_u\phi_v-\sum_i u_i v_i\right),
+\]
+
+and consequently the density edge energy does not exceed the vector edge energy. This is the local algebra used in the nonnegativity of a spectral density defect. Constructing a spectral projection, summing over a weighted graph, applying planar localization, and passing to a continuum domain are not formalized here.
+
+\hypertarget{schur-canonical-occupation-and-signed-block-certificates}{%
+\subsubsection{Schur, canonical occupation, and signed-block certificates}\label{schur-canonical-occupation-and-signed-block-certificates}}
+
+For a strictly positive pivot \texttt{a}, the module proves the square completion
+
+\[
+ax^2+2bxy+cy^2
+=a\left(x+\frac ba y\right)^2+\left(c-\frac{b^2}{a}\right)y^2.
+\]
+
+It proves that nonnegativity for \textbf{all} real \texttt{x,y} is equivalent to \texttt{c-b²/a≥0}, and supplies the explicit negative direction \texttt{x=-b/a}, \texttt{y=1} when the Schur remainder is negative. The signed remainder is preserved; no positivity assumption on \texttt{c} is imposed. Infinite-dimensional interface operators and inertia formulas are not being represented by this scalar theorem.
+
+For \texttt{a,c≥0} and \texttt{b,z\textgreater{}0}, it proves
+
+Nonnegativity follows under the explicit additional hypothesis \texttt{ac≤b²}. This is the local rational step in the \protect\hyperlink{f-extremal-domain-result-md}{canonical regularization argument}. Newton's inequality for elementary symmetric polynomials, occupation normalization, differentiability, and all infinite-spectrum limits remain outside the formal statement.
+
+The finite signed-block theorem proves \texttt{∑wᵢK(xᵢ)≥0} from zero total signed mass, an antitone real kernel, nonnegative weights to the left of a pivot, and nonpositive weights to its right. Its proof subtracts the kernel value at the pivot and checks every summand's sign. It supplies the finite sign mechanism used by the \protect\hyperlink{f-spectral-flow-result-md}{spectral-flow investigation}; it does not formalize its integral construction or spectral claims.
+
+Finally, from \texttt{J,τ≥0}, \texttt{J≤7τ}, and \texttt{J+τ≤M}, the module proves
+
+\[
+8J^2\le49M\tau.
+\]
+
+The proof uses \texttt{(7τ-J)(8J+7τ)=49τ(J+τ)-8J²}. The hypotheses provided analytically by the \protect\hyperlink{f-grid-defect-result-md}{rectangular-grid result} remain explicit assumptions of this scalar corollary; the grid contraction and counting argument are not yet Lean proofs.
+
+\hypertarget{verification-and-reproduction-1}{%
+\subsubsection{Verification and reproduction}\label{verification-and-reproduction-1}}
+
+The compiler is Lean \textbf{4.29.1}, and mathlib is pinned to revision \texttt{5e932f97dd25535344f80f9dd8da3aab83df0fe6}. The module imports individual algebra, real square root, finite-sum, and tactic modules. The verification project uses separate copies of the existing package sources and compressed cache. Missing entries were retrieved into that temporary project; neither the existing workspace dependency cache nor the global compressed cache was modified.
+
+\href{2026-09-11-new-mechanisms/formalization/check.py}{check.py} checks the compiler version, exact mathlib revision and clean tracked source tree, equality with the delivered source, a fresh source check, a library build, absence of warnings, and the actual axiom dependencies of every new theorem. It downloads and deletes nothing. Its outputs are \href{2026-09-11-new-mechanisms/formalization/verification.json}{verification.json}, \href{2026-09-11-new-mechanisms/formalization/compiler.txt}{compiler.txt}, \href{2026-09-11-new-mechanisms/formalization/fresh-check.txt}{fresh-check.txt}, \href{2026-09-11-new-mechanisms/formalization/build.txt}{build.txt}, and \href{2026-09-11-new-mechanisms/formalization/axioms.txt}{axioms.txt}. The audit declarations are in \href{2026-09-11-new-mechanisms/formalization/AxiomAudit.lean}{AxiomAudit.lean}.
+
+After preparing a project containing the delivered \texttt{Polya/} directory and pinned dependencies, the full check is:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-new-mechanisms/formalization/check.py \
+  --project /absolute/path/to/prepared/project \
+  --lake /absolute/path/to/lean-4.29.1/bin/lake
+\end{verbatim}
+
+The check reports \texttt{PASS}, all 21 theorem names, and only the standard dependencies \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. It verifies intermediate theorem statements, not the open geometric implications described above. No \texttt{sorry} or new axiom is used.
+
+Add \texttt{-\/-full-project} to build the integrated library and audit all 71 declarations in \href{2026-09-11-new-mechanisms/formalization/FullAxiomAudit.lean}{FullAxiomAudit.lean}: the 48 previously proved theorems, these 21 new theorems, and the two original conjecture proposition definitions. The resulting logs are \href{2026-09-11-new-mechanisms/formalization/full-build.txt}{full-build.txt} and \href{2026-09-11-new-mechanisms/formalization/full-axioms.txt}{full-axioms.txt}. Auditing the dependencies of a conjecture definition does not prove the conjecture. This mode checks every current mathematical source and dependency pin against the prepared project and records current hashes. The axiom list remains this investigation's 71-declaration cohort; use the latest formal-closure checker to audit every current declaration.
+
+The integrated run passed: \textbf{3,291 build jobs}, no warnings, and all \textbf{71 declarations} inspected with only the three standard axiom dependencies above. The original four theorem/statement files and three dependency/toolchain files retain their recovery-baseline hashes. The exact current hashes, including the integrated entry, README, and new module, are retained in \texttt{verification.json}.
+
+If the prepared project needs compiled dependencies, the targeted cache command is:
+
+\begin{verbatim}
+lake exe cache get Mathlib.Data.Real.Sqrt \
+  Mathlib.Algebra.Order.BigOperators.Ring.Finset \
+  Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring \
+  Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity
+\end{verbatim}
+
+Its dependency closure here was 1,463 cached modules, plus the pinned ProofWidgets release required by Lake's build check. Checking the previous modules and integrated entry required another 1,806 cached modules, bringing the prepared dependency closure to 3,269; \href{2026-09-11-new-mechanisms/formalization/cache-summary.txt}{cache-summary.txt} records these steps. The exact temporary paths used in this run are recorded in \href{2026-09-11-new-mechanisms/formalization/environment.json}{environment.json}; they are environment provenance, not a guarantee that temporary storage will persist.
+
+\textbf{Next formalization boundary.} The concrete finite density identity is ready to be summed against nonnegative graph weights. To connect the budget theorem to Pólya, one still needs a formal construction of the domain's crossing current, the trace and energy identities, and an independently proved lower bound that pays the missing budget. None is replaced by an added axiom here.
+
+\protect\hypertarget{f-grid-defect-result-md}{}{}
+
+
+\hypertarget{physical-cut-density-control-on-rectangular-grids-and-exact-elimination-obstructions}{%
+\subsection{Physical-cut density control on rectangular grids, and exact elimination obstructions}\label{physical-cut-density-control-on-rectangular-grids-and-exact-elimination-obstructions}}
+
+\textbf{11 September 2026.} The new positive result is a density-defect bound at the \textbf{actual initial spectral cutoff}, uniform in mesh, rank and aspect ratio, for Dirichlet square grids whose connected components are rectangles. It allows an arbitrary partial selection of the cutoff eigenspace. Checkerboard elimination on general physical grids has two precisely demonstrated difficulties: its support graph becomes nonplanar, and it changes both the mass and the nonlinear spectral density. Neither the general grid estimate nor the full Pólya conjecture is proved here.
+
+The preceding \href{2026-09-11-endpoint-continuation.tex\#f-mean-deficit-density-localization-md}{density-localization argument} proves that the general estimate
+
+\[
+J_h\le C\sqrt{mE_h\tau_h}\tag{G}
+\]
+
+would give uniform mean-flat localization, with a remaining gap for intermediate spectral profiles. Here \(E_h=\lambda_m(H_h)\), \(\tau_h=mE_h-\operatorname{Tr}(H_hP_h)\), and \(J_h\) is defined below. The former matrix-diagonal theorem does not establish (G) at physical energies. Section 1 proves (G) for the stated rectangular class without that diagonal restriction. All mathematical arguments below are internal and given in full; the cited sources provide context for the elimination operation, not an unproved estimate imported into the argument.
+
+\hypertarget{1-a-proved-bound-at-the-physical-cutoff}{%
+\subsubsection{1. A proved bound at the physical cutoff}\label{1-a-proved-bound-at-the-physical-cutoff}}
+
+Let \(S\subset\mathbb Z^2\) be finite and nonempty. Suppose each connected component of its nearest-neighbor graph is an integer rectangle, possibly of width one. For \(h>0\), use the killed Dirichlet grid matrix
+
+\[
+H=h^{-2}(4I-\operatorname{Adj}_S).
+\]
+
+The diagonal is always \(4h^{-2}\), including at the boundary; this is not the graph Laplacian with diagonal equal to degree. Choose \(1\le m\le |S|\), put \(E=\lambda_m(H)\), and let \(P\) be \textbf{any} rank-\(m\) real orthogonal projection satisfying
+
+\[
+\mathbf1_{(-\infty,E)}(H)\le P\le\mathbf1_{(-\infty,E]}(H).
+\tag{1}
+\]
+
+In particular every eigenspace below \(E\) is fully included, while the chosen subspace at \(E\) can mix modes and components. Define
+
+\[
+\phi_x=\sqrt{P_{xx}},\qquad
+\tau=mE-\operatorname{Tr}(HP),\qquad
+J=\operatorname{Tr}(HP)-\langle\phi,H\phi\rangle.
+\tag{2}
+\]
+
+\textbf{Theorem.} Uniformly over all the preceding data,
+
+\[
+\boxed{0\le J\le7\tau,\qquad
+8J^2\le49mE\tau.}
+\tag{3}
+\]
+
+Thus (G) holds in this class with \(C=7/\sqrt8\). The stronger linear estimate is specific to this restricted class; the killed-star examples in the preceding investigation rule out such a linear estimate for general weighted planar matrices.
+
+\hypertarget{11-the-one-dimensional-contraction-inequality}{%
+\paragraph{1.1 The one-dimensional contraction inequality}\label{11-the-one-dimensional-contraction-inequality}}
+
+For a path of length \(N\ge1\), write
+
+\[
+\theta=\frac{\pi}{2(N+1)},\qquad
+\epsilon_k=4h^{-2}\sin^2(k\theta),\quad 1\le k\le N.
+\]
+
+These are the eigenvalues of \(h^{-2}(2I-\operatorname{Adj}_{\{1,\ldots,N\}})\). For every allowed \(k\),
+
+\[
+\boxed{\epsilon_{\lceil k/2\rceil}-\epsilon_1
+\le\frac12(\epsilon_k-\epsilon_1).}
+\tag{4}
+\]
+
+For odd \(k=2r-1\), twice the desired difference reduces to
+
+\[
+\sin^2((2r-1)\theta)+\sin^2\theta-2\sin^2(r\theta)
+=\cos(2r\theta)\bigl(1-\cos(2(r-1)\theta)\bigr)\ge0.
+\]
+
+The sign follows from \(0\le2r\theta=(k+1)\theta\le\pi/2\). For even \(k=2r\), put \(s=\sin^2(r\theta)\le1/2\), since \(r\theta<\pi/4\). Then
+
+\[
+\sin^2(2r\theta)=4s(1-s)\ge2s
+\ge2\sin^2(r\theta)-\sin^2\theta,
+\]
+
+which is (4). These arguments include \(k=1\), \(N=1\), and all endpoint cases.
+
+\hypertarget{12-counting-the-contracted-modes-including-fractional-cutoff-occupations}{%
+\paragraph{1.2 Counting the contracted modes, including fractional cutoff occupations}\label{12-counting-the-contracted-modes-including-fractional-cutoff-occupations}}
+
+Fix one rectangular component \(c\), of size \(N_x\times N_y\). Choose its usual real orthonormal product sine basis \(e_{c,k,l}\), independently of the choice of \(P\). Its eigenvalues and ground energy are
+
+\[
+\lambda_{c,k,l}=\epsilon^{(x)}_k+\epsilon^{(y)}_l,
+\qquad a_c=\epsilon^{(x)}_1+\epsilon^{(y)}_1.
+\]
+
+For this fixed basis define the diagonal occupations
+
+\[
+\alpha_{c,k,l}=\langle e_{c,k,l},P e_{c,k,l}\rangle\in[0,1],
+\quad m_c=\sum_{k,l}\alpha_{c,k,l},
+\quad \tau_c=\sum_{k,l}(E-\lambda_{c,k,l})\alpha_{c,k,l}.
+\tag{5}
+\]
+
+Equation (1) implies \(\alpha=1\) below \(E\), \(\alpha=0\) above \(E\); only threshold occupations can be fractional. Trace invariance, even when \(P\) has cross-component entries, gives
+
+\[
+\sum_c m_c=m,\qquad \sum_c\tau_c=\tau,
+\qquad \sum_{x\in c}\phi_x^2=m_c.
+\tag{6}
+\]
+
+We make \textbf{no} identification of the pointwise density with a weighted sum of the squares of these fixed product modes. Such an identification could fail inside a degenerate threshold eigenspace. Only the basis-independent trace identities (5)--(6) are used.
+
+Suppose \(a_c<E\), and let \(I_c\) be the finite set of indices with \(\alpha_{c,k,l}>0\). Define
+
+\[
+F(k,l)=(\lceil k/2\rceil,\lceil l/2\rceil).
+\]
+
+Each fiber of \(F\) has at most four elements. Equation (4), in each coordinate, gives
+
+\[
+\lambda_{c,F(k,l)}\le a_c+\tfrac12(\lambda_{c,k,l}-a_c)
+\le\frac{E+a_c}{2}<E.
+\tag{7}
+\]
+
+Every image therefore has occupation \textbf{one} by (1), including when its preimage lies in a partially selected threshold eigenspace. Moreover,
+
+\[
+m_c=\sum_{I_c}\alpha_{c,k,l}\le |I_c|\le4|F(I_c)|.
+\]
+
+The images are distinct eigenbasis indices, so their multiplicities are counted correctly. Each contributes at least \((E-a_c)/2\) to the nonnegative sum \(\tau_c\). Consequently
+
+\[
+\boxed{\tau_c\ge\frac{m_c(E-a_c)}8.}
+\tag{8}
+\]
+
+If \(a_c=E\), only the component ground mode can be occupied, and both sides of (8) vanish. If \(a_c>E\), then \(m_c=\tau_c=0\), again giving the same equality. Thus (8) holds for every component, with its right side zero on inactive components.
+
+\hypertarget{13-from-the-mode-count-to-the-density-defect}{%
+\paragraph{1.3 From the mode count to the density defect}\label{13-from-the-mode-count-to-the-density-defect}}
+
+The variational ground-state inequality on each component gives
+
+\[
+\langle\phi,H\phi\rangle
+=\sum_c\langle\phi|_c,H_c\phi|_c\rangle
+\ge\sum_c a_c m_c.
+\]
+
+This uses the actual density \(\sqrt{\operatorname{diag}P}\), so it remains valid for arbitrary mixing at a spectral tie. By (6) and (8),
+
+\[
+J\le\sum_c m_c(E-a_c)-\tau\le8\tau-\tau=7\tau.
+\tag{9}
+\]
+
+The Gram bound \(P_{xy}\le\sqrt{P_{xx}P_{yy}}\) gives
+
+\[
+J=2h^{-2}\sum_{\{x,y\}\text{ an edge}}
+\bigl(\phi_x\phi_y-P_{xy}\bigr)\ge0.
+\tag{10}
+\]
+
+Also \(H\) is positive definite, \(E>0\), \(\tau\ge0\), and \(J+\tau=mE-\langle\phi,H\phi\rangle\le mE\). The exact factorization
+
+\[
+49\tau(J+\tau)-8J^2=(7\tau-J)(8J+7\tau)\ge0
+\]
+
+then proves the second inequality in (3). This includes \(\tau=0\), where \(J=0\). ∎
+
+\hypertarget{14-scope-and-quantitative-consequence}{%
+\paragraph{1.4 Scope and quantitative consequence}\label{14-scope-and-quantitative-consequence}}
+
+The proof does not compare \(E\) to the matrix diagonal and is valid, for example, when \(h\downarrow0\) while the physical cutoff stays bounded. It permits arbitrarily many components and unbounded occupancy in each component. It is therefore different from the earlier bounded-component-occupancy theorem.
+
+Combining (9) with the already proved finite density-localization theorem yields, in this rectangular class,
+
+\[
+q\ge\lceil(1-\eta)^2m\rceil,\qquad
+R_H(z_i)\le E\bigl(1+7K\eta^{-5}\delta\bigr),
+\quad\delta=\tau/(mE).
+\tag{11}
+\]
+
+Choosing \(\eta=(7K\delta)^{1/6}<1\) balances the two losses. This is a restricted consequence; no assertion is made that general grid components admit the contraction map in (7). In particular partitioning a connected grid into rectangles introduces interfaces, changes the operator, and does not allow (9) to be summed for the original projection. The Pólya inequality for rectangles is already classical; the new assertion here concerns the precise density defect used by this investigation, without a literature-priority claim.
+
+\hypertarget{2-checkerboard-elimination-is-exactly-computable-but-loses-planarity}{%
+\subsubsection{2. Checkerboard elimination is exactly computable but loses planarity}\label{2-checkerboard-elimination-is-exactly-computable-but-loses-planarity}}
+
+Set \(h=1\) for notation; rescaling multiplies all energies by \(h^{-2}\). For any finite square grid, color vertices black and white, and write \(B\) for the black-to-white adjacency matrix. At any energy \(e<4\), put \(a=4-e>0\). Then
+
+\[
+H-eI=\begin{pmatrix}aI&-B\\-B^T&aI\end{pmatrix},\qquad
+S_e=aI-a^{-1}BB^T.
+\tag{12}
+\]
+
+Completing the square in the white coordinates proves the exact negative-inertia identity
+
+\[
+n_-(H-eI)=n_-(S_e).
+\]
+
+There is no approximation or mode truncation in this formula, and it remains valid at a global spectral threshold. Its strict negative index does not count zeros. The harmonic lift of a black vector is \((x,a^{-1}B^Tx)\), whose Euclidean mass is
+
+\[
+x^T\bigl(I+a^{-2}BB^T\bigr)x=-x^TS'_e x.
+\tag{13}
+\]
+
+Thus even before considering density, the Schur operator has energy-dependent mass.
+
+For a full \(2n\times2n\) grid, its black Schur support has
+
+\[
+V=2n^2,\qquad
+M=4n(n-1)+(2n-1)^2=8n^2-8n+1.
+\tag{14}
+\]
+
+The first term counts the horizontal and vertical distance-two pairs: each of the \(2n\) rows has \(n-1\) such black pairs, and the columns contribute the same. Each of the \((2n-1)^2\) unit cells has exactly one black diagonal, giving the second term. These are all the distinct pairs sharing a white neighbor. Each corresponding off-diagonal entry is strictly negative, equal to minus the number of common white neighbors divided by \(a\), so cancellation cannot remove an edge.
+
+At \(n=3\), (14) gives \(V=18\), \(M=49>3V-6=48\). Hence this Schur support graph is nonplanar. This is already an exact \textbf{actual square-grid} example and holds at every \(e<4\), including its low eigenvalue cutoffs. For example its first two eigenvalues are below 4, directly from the sine spectrum in Section 1. It refutes the proposed assertion that checkerboard elimination preserves the planarity needed by the graph-localization theorem. It does not refute (G).
+
+\hypertarget{3-elimination-and-nonlinear-spectral-density-the-correction-must-be-retained}{%
+\subsubsection{3. Elimination and nonlinear spectral density: the correction must be retained}\label{3-elimination-and-nonlinear-spectral-density-the-correction-must-be-retained}}
+
+The following identity keeps track of the density issue, separately from planarity. Let a real symmetric matrix be split as
+
+\[
+H-EI=\begin{pmatrix}A&-B\\-B^T&C\end{pmatrix},\qquad C>0,
+\quad T=C^{-1}B^T,
+\quad S=A-BC^{-1}B^T.
+\]
+
+Let \(U=(X;Y)\) be a matrix whose columns are the selected orthonormal eigenvectors, and put \(\phi_X=\sqrt{\operatorname{diag}(XX^T)}\), \(\phi_Y=\sqrt{\operatorname{diag}(YY^T)}\),
+
+\[
+Z=Y-TX,\qquad r=\phi_Y-T\phi_X.
+\]
+
+Completing the same square once for each column and once for the density vector gives the exact identity
+
+\[
+\boxed{
+J=\operatorname{Tr}(X^TSX)-\phi_X^TS\phi_X
++\operatorname{Tr}(Z^TCZ)-r^TCr.
+}
+\tag{15}
+\]
+
+The energy shifts cancel because the sum of the squared column norms equals the squared norm of their row-norm vector. The columns of \(X\) need not be orthonormal, so its contribution is not automatically the density defect of a coarse spectral projection.
+
+For the checkerboard decomposition (12) with a nonnegative initial cut \(\lambda_j\le E<4\), the white eigenvector equations give
+
+\[
+Z_j=-\frac{E-\lambda_j}{4-E}\,Y_j,
+\qquad
+\operatorname{Tr}(Z^TCZ)
+=\frac1{4-E}\sum_j(E-\lambda_j)^2\|Y_j\|^2
+\le\frac{E\tau}{4-E}.
+\tag{16}
+\]
+
+Here \(0\le E-\lambda_j\le E\), \(\|Y_j\|\le1\), and \(\tau=\sum_j(E-\lambda_j)\). Also \(T\ge0\), and the triangle inequality for each row yields
+
+\[
+(T\phi_X)_y\ge\|(TX)_y\|
+=\left(\sum_j\left(\frac{4-\lambda_j}{4-E}\right)^2u_j(y)^2\right)^{1/2}
+\ge(\phi_Y)_y.
+\]
+
+Thus \(r\le0\) coordinatewise. In particular (15) implies the proved estimate
+
+\[
+J\le\operatorname{Tr}(X^TSX)-\phi_X^TS\phi_X
++\frac{E\tau}{4-E}-(4-E)\|r\|^2.
+\tag{17}
+\]
+
+The small positive error in (16) is controlled at a low physical cut. The remaining coarse term minus the negative correction in (17) has not been bounded in terms of \(\tau\). Discarding that negative term and treating \(X\) as orthonormal loses essential information, as the following exact test shows.
+
+\hypertarget{a-frozen-coarse-density-can-have-an-order-rank-defect}{%
+\paragraph{A frozen coarse density can have an order-rank defect}\label{a-frozen-coarse-density-can-have-an-order-rank-defect}}
+
+Take the previously analyzed killed star \(H=(1-a)I+aL_{K_{1,n}}\), \(0<a<1\), at \(E=1\), \(m=n\). Its exact original values are
+
+\[
+\tau=a,\qquad
+J=\frac{2a}{n+1}\left(\sqrt{n(n^2+n-1)}-n\right)=O(a\sqrt n).
+\]
+
+Eliminating the hub gives
+
+\[
+S=-\frac{a}{n-1}\mathbf1\mathbf1^T,\qquad
+M_{\rm lift}=I+\frac1{(n-1)^2}\mathbf1\mathbf1^T.
+\tag{18}
+\]
+
+If one now freezes the Schur problem as the different ordinary matrix \(H_{\rm eff}=I+S\), then for \(a=1/2\), \(n\ge3\), it is positive definite and its entire \(n\)-dimensional space lies at or below \(E=1\). For this new full projection, \(P_{\rm eff}=I\), \(\phi_{\rm eff}=\mathbf1\), so
+
+\[
+\tau_{\rm eff}=\frac{an}{n-1},\qquad
+J_{\rm eff}=an,\qquad
+\frac{\tau_{\rm eff}}n\longrightarrow0,
+\quad\frac{J_{\rm eff}}n=a.
+\tag{19}
+\]
+
+Yet \(\|M_{\rm lift}-I\|=n/(n-1)^2\to0\). Thus closeness of the lifted mass to the identity does not justify transferring a spectral-density bound to this frozen coarse problem. The coarse graph is complete and its density has changed; this is not a counterexample on physical grids or to (G). Equations (15)--(17) identify the information a correct elimination argument must preserve.
+
+\hypertarget{4-evidence-limitations-and-the-next-decisive-question}{%
+\subsubsection{4. Evidence, limitations, and the next decisive question}\label{4-evidence-limitations-and-the-next-decisive-question}}
+
+\textbf{Proved internally:} the physical-cut rectangular-grid theorem (3), including fractional cutoff occupations and cross-component mixing; the exact nonplanar Schur support count (14); the mass identity (13); the density correction (15), its low-energy error bound (16), and the frozen-density obstruction (19).
+
+\textbf{Independent mathematical review:} both the parent and geometry investigations independently checked Sections 1.1--1.3, including the odd/even trigonometric identity, the bounded-fiber count, arbitrary partial cutoff occupations, cross-component mixing and the final factorization. The geometry investigation also checked the complete checkerboard support count, the \(6\times6\) nonplanarity test and all off-diagonal signs. These are argument reviews, not computer certificates.
+
+\textbf{Computational evidence:} \href{2026-09-11-new-mechanisms/grid-defect/check_grid_defect.py}{check\_grid\_defect.py} and \href{2026-09-11-new-mechanisms/grid-defect/checks.json}{checks.json} distinguish exact integer/rational checks from floating sine-basis diagnostics. All checks passed. The exact checks retain the full matrices of a \(2\times2\) grid with a mixed partial cutoff, two such components with a mixed cutoff and fractional component masses \(3/2\), and checkerboard support and mass identities for side counts 2, 4, 6 and 8. The floating checks cover 32,896 one-dimensional mode contractions and all 1,296 initial product-basis cuts on rectangles with both side counts between 1 and 8. Their largest observed \(J/\tau\) was approximately 2, and their largest \(J^2/(mE\tau)\) was approximately 0.86658; these observations do not improve the proved constants. They do not certify a general theorem or a continuum spectrum. The script uses only the Python standard library and can be rerun from the project root with:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-new-mechanisms/grid-defect/check_grid_defect.py
+\end{verbatim}
+
+It writes only the retained JSON beside the script. Both primary-source URLs and all relative report links were checked on the date above.
+
+\textbf{Remaining gap:} arbitrary connected grid components have no supplied bounded-fiber contraction of their complete low spectrum. Schur elimination does not automatically create such a contraction: it creates a nonplanar graph, an energy-dependent mass and the signed density correction (15). These failures do not imply that a more careful argument is impossible. No universal mean-flat theorem, intermediate-profile estimate or Lean proof of the full conjecture is claimed.
+
+\textbf{Next informative test:} retain the complete correction in (17) under one checkerboard elimination and seek a uniform estimate for its coarse term minus \((4-E)\|r\|^2\), with the induced mass (13) kept. A bound that discards either the mass or the negative term must first survive the exact killed-star test. Alternatively, an approximate mode-contraction theorem on joined rectangular grids must explicitly pay for the interfaces and preserve an initial spectral cut; summing separated-rectangle estimates does not do this.
+
+\hypertarget{primary-sources-and-provenance}{%
+\subsubsection{Primary sources and provenance}\label{primary-sources-and-provenance}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  G. Dusson, I. M. Sigal and B. Stamm, \emph{The Feshbach--Schur map and perturbation theory}, \href{https://arxiv.org/abs/2105.02058}{primary preprint}. The elimination here is its elementary finite-matrix instance; the necessary identities are derived directly in Sections 2--3, and no perturbation theorem is invoked.
+\item
+  F. Dörfler and F. Bullo, \emph{Kron Reduction of Graphs with Applications to Electrical Networks}, \href{https://arxiv.org/abs/1102.2950}{primary preprint}, published in IEEE Transactions on Circuits and Systems I \textbf{60} (2013), 150--163. Conductance-network reduction is a relevant source of the coarsening idea; no claim that this operation preserves planar support is imported from it.
+\item
+  The preceding \href{2026-09-11-endpoint-continuation.tex\#f-mean-deficit-result-md}{mean-deficit report} supplies the exact killed-star formula and distinguishes the old diagonal-cut estimate from (G). Its complete \href{2026-09-11-endpoint-continuation.tex\#f-mean-deficit-density-localization-md}{density-localization addendum} supplies the finite disjoint-function theorem used in (11). Both arguments were read in full before this derivation.
+\end{enumerate}
+
+These sources do not establish the new proposed general estimate. No literature-priority claim follows from this bounded search.
+
+\protect\hypertarget{f-spectral-flow-readme-md}{}{}
+
+
+\hypertarget{boundary-coarea-and-finite-signed-heat-tests}{%
+\subsection{Boundary coarea and finite signed heat tests}\label{boundary-coarea-and-finite-signed-heat-tests}}
+
+\protect\hyperlink{f-spectral-flow-result-md}{RESULT.md} contains the complete arguments and source audit. It proves the smooth-domain compact-arc coarea identity proposed in Note 08, derives the correction required when the phase window changes with energy, and gives an exact interval counterexample to omitting that correction. Its main unsmoothing obstruction shows that any fixed number of signed heat-defect derivatives can remain positive for every heat time while counting fails infinitely often, even with the full fixed-positive-order boundary asymptotics.
+
+The countermodel is an abstract spectrum. The analytic coarea result does not prove the sharp area budget. These distinctions are part of the theorem statements, not numerical qualifications.
+
+From the project root, run:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-new-mechanisms/spectral-flow/check_spectral_flow.py
+\end{verbatim}
+
+This recreates \href{2026-09-11-new-mechanisms/spectral-flow/checks.json}{checks.json}, with exact rational constant controls, exact integrations of interval Robin step counts, and separate floating block-collapse diagnostics. Expected result: all finite arithmetic controls pass. The analytic all-time and infinite-spectrum proofs are in the report. The companion checker does not certify those proofs or a continuum domain spectrum.
+
+Only new files in this investigation directory are written. The Lean theorem \texttt{Polya.Mechanisms.decreasing\_kernel\_signed\_block} formalizes the finite signed-transport principle used in equation (19), for arbitrary real positions, a pivot, zero total signed mass, sign separation and an antitone kernel. It compiled successfully in the joint 21-theorem module, with only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as its actual axiom dependencies. The \protect\hyperlink{f-formalization-report-md}{formalization report} and \href{2026-09-11-new-mechanisms/formalization/axioms.txt}{axiom log} record that verification. The integral lemma, infinite countermodel, and PDE coarea theorem remain analytic arguments.
+
+\protect\hypertarget{f-spectral-flow-result-md}{}{}
+
+
+\hypertarget{signed-heat-tests-and-boundary-phase-transport}{%
+\subsection{Signed heat tests and boundary phase transport}\label{signed-heat-tests-and-boundary-phase-transport}}
+
+Three results distinguish information that can be recovered from positive spectral flow from information still needed at the counting endpoint. First, a compact-arc argument closes the phase/coarea hypothesis in Note 08 for its smooth-domain impedance family. Second, a moving phase window has an explicit transport term; omitting it fails even for an interval. Third, any fixed finite collection of signed heat-defect derivatives, tested at every positive time, is compatible with recurring counting violations, sharp higher-order Riesz inequalities, and the full positive-order boundary asymptotics. The last result is an abstract spectral countermodel, not a counterexample to Pólya for domains.
+
+The missing geometric estimate remains the sharp integrated phase budget, or a restriction on spectral concentration that excludes the countermodel. No unrestricted Pólya proof or Lean formalization of the analytic arguments is claimed here.
+
+\hypertarget{1-what-has-changed-from-the-previous-unsmoothing-attempt}{%
+\subsubsection{1. What has changed from the previous unsmoothing attempt}\label{1-what-has-changed-from-the-previous-unsmoothing-attempt}}
+
+Write \(C=A/(4\pi)\), \(B=P/(4\pi)\), and \(R_1(E)=\sum_j(E-\lambda_j)_+\). Note 20 proves the sharp abstract implication
+
+\[
+R_1(E)=CE^2/2-(2B/3)E^{3/2}+cE+r(E),\qquad
+\limsup |r(E)|/E<B^2/(4C)
+\quad\Longrightarrow\quad\text{eventual Pólya}.
+\]
+
+Its secant proof also gives the weaker sufficient signed-increment condition
+
+\[
+\limsup_{E\to\infty}\frac{r(E+a\sqrt E)-r(E)}E
+<aB-Ca^2/2.
+\tag{1}
+\]
+
+The complete block-collapse construction in that note already defeats inference from all fixed positive-order boundary asymptotics. Merely repeating (1), or complete monotonicity of a heat transform, would not add a new estimate. Section 4 strengthens the obstruction to a genuinely signed hierarchy: any finite number of its derivative inequalities may hold uniformly for all heat times while the endpoint still fails infinitely often.
+
+The boundary-flow result takes a different direction. Its use of positivity is to justify an infinite-dimensional limit, not to infer an area estimate from a principal symbol.
+
+\hypertarget{2-closing-the-compact-arc-coarea-step}{%
+\subsubsection{2. Closing the compact-arc coarea step}\label{2-closing-the-compact-arc-coarea-step}}
+
+Let \(\Omega\) be a nonempty bounded connected smooth planar domain. Disconnected smooth domains with finitely many components follow componentwise. Use the matched impedance map and its generator from Note 08:
+
+\[
+(-\Delta-k^2)u=0,\qquad (\partial_\nu-ik)u=f,
+\qquad U(k)f=(\partial_\nu+ik)u,
+\] \[
+Q(k)=-iU(k)^*U'(k),\qquad
+\langle Q(k)f,f\rangle
+=2\int_\Omega(|\nabla u|^2+k^2|u|^2).
+\tag{2}
+\]
+
+The complete arguments in Note 08 establish norm-real-analytic dependence on \(k>0\), unitarity, \(U(k)-I\) compact, and strict positivity of the quadratic form in (2) on every nonzero boundary datum. Compactness extends across a Dirichlet frequency by norm continuity. These are the analytic inputs below; trace class of \(Q\) is not assumed. The use of smooth boundary, compactness of its trace embedding, and the global impedance definition is essential to this application.
+
+For \(t>0\), put
+
+\[
+\theta(t)=\pi+2\arctan t,\qquad
+\zeta_t=e^{i\theta(t)}=\frac{t-i}{t+i}.
+\]
+
+The eigenspace \(\ker(U(k)-\zeta_t)\) is the Robin eigenspace with parameter \(tk\) at energy \(k^2\). For the pencil
+
+\[
+F_t(k)[u]=\|\nabla u\|^2+tk\|u\|_{\partial\Omega}^2-k^2\|u\|^2,
+\]
+
+the initial negative index is zero for sufficiently small positive (k). On its kernel,
+
+\[
+-\dot F_t(k)[u]
+=k^{-1}\bigl(2\|\nabla u\|^2+tk\|u\|_{\partial\Omega}^2\bigr)>0.
+\tag{3}
+\]
+
+These facts give the crossing multiplicity \(N_R(tK;K)\) on \(0<k<K\), except when \(K\) itself is a crossing. Here all spectral counts are strict and \(N_R(\alpha;K)=\#\{j:\lambda_j^R(\alpha)<K^2\}\). The exceptional target phases at \(k=K\) form a countable set and have zero angular measure.
+
+\textbf{Theorem 1 (weighted coarea under the stated analytic inputs).} For every bounded nonnegative Borel function \(w\) supported in the open lower semicircle \(\pi<\theta<2\pi\),
+
+\[
+\boxed{
+\int_0^K\operatorname{Tr}\bigl(w(U(k))Q(k)\bigr)\,dk
+=\int_\pi^{2\pi}w(e^{i\theta})
+ N_R\bigl(-K\cot(\theta/2);K\bigr)\,d\theta.}
+\tag{4}
+\]
+
+The nonnegative trace on the left is first defined by compact-arc truncation. It is integrable and agrees almost everywhere with the ordinary finite-rank window trace. In particular its integral is at most \(\pi\|w\|_\infty N_N(K\)).
+
+\textbf{Proof.} Fix \(0<\varepsilon<K\) and a closed angular arc contained in \(\pi<\theta<2\pi\). Near each \(k_0\in[\varepsilon,K]\), surround that arc by a slightly larger spectral region whose boundary avoids the spectrum of \(U(k_0)\) and the essential point \(1\). The corresponding Riesz projection has finite rank. It varies analytically for \(k\) in a neighborhood of \(k_0\). Analytic transport of the projection identifies its range with a fixed finite-dimensional Hilbert space. Taking a logarithm on a chart avoiding \(1\) reduces this family to an analytic Hermitian matrix.
+
+Finite-dimensional analytic perturbation theory supplies analytic real eigenphases and orthonormal eigenvectors locally, including through multiplicities; see Kato, Chapter II, Theorem 6.1 and §6.2.\footnote{T. Kato, \emph{Perturbation Theory for Linear Operators}, corrected second edition, Chapter II, Theorem 6.1, p. 120, and §6.2, pp. 121--122. \href{https://link.springer.com/book/10.1007/978-3-642-66282-9}{Publisher}; \href{https://www.maths.ed.ac.uk/~v1ranick/papers/kato1.pdf}{primary book text}. Only the finite-dimensional analytic selection result is used.} If \(U(k)v_j(k)=e^{i\theta_j(k)}v_j(k)\), differentiation gives
+
+\[
+\theta_j'(k)=\langle Q(k)v_j(k),v_j(k)\rangle>0.
+\tag{5}
+\]
+
+This uses the original operator eigenvectors, so derivatives of the moving finite-dimensional frame cause no extra term. On each such neighborhood the finite trace equals \(\sum_jw(e^{i\theta_j})\theta_j'\). Scalar change of variables on each increasing branch identifies its time integral with the integral of the crossing multiplicity. A finite subdivision of the compact time interval combines these local identities. Endpoint phases at subdivision times comprise a finite set and do not affect the angular integral. This proves coarea on a compact time interval and compact angular arc, first for nonnegative Borel weights on that arc by the scalar substitution formula.
+
+Now let the initial time decrease to zero and let the angular arcs increase to the open lower semicircle. Both the trace integrals and the crossing multiplicities increase. Positivity of \(Q\) allows monotone convergence; no estimate of \(\operatorname{Tr}Q\) is needed. For each fixed \(t>0\), (3) and the zero initial negative index identify the limiting crossing multiplicity with \(N_R(tK;K)\), for almost every target phase. Robin form ordering gives
+
+\[
+0\le N_R(tK;K)\le N_N(K)<\infty.
+\]
+
+Thus the angular limit is finite, which also proves integrability of the trace limit. At a non-Dirichlet frequency, the whole lower-semicircle projection has finite rank because it corresponds to the negative spectrum of the elliptic interior DtN operator. The remaining Dirichlet frequencies form a discrete set, so values there do not affect the integral. This proves (4). ∎
+
+For \(a\ge0\), let \(A_a=\pi/2-\arctan a\) and take
+
+\[
+w_a(e^{i\theta})=\frac\pi{A_a}\,
+\mathbf1_{(\pi+2\arctan a,\,2\pi)}(\theta).
+\]
+
+Changing variables \(d\theta=2\,dt/(1+t^2)\) in (4) gives the previously conditional identity
+
+\[
+\boxed{\frac1{2\pi}\int_0^K\operatorname{Tr}(w_a(U(k))Q(k))\,dk
+=\mathcal N_a(K):=\frac1{A_a}\int_a^\infty
+\frac{N_R(tK;K)}{1+t^2}\,dt.}
+\tag{6}
+\]
+
+For \(a=0\), the single Neumann parameter \(t=0\) is excluded from the crossing argument and has measure zero in (6). At a Dirichlet frequency, (6) is still interpreted directly by its Robin integral; no DtN value at a pole is used. The separate static compensation formula from Note 08 applies away from those poles.
+
+This removes the additional coarea hypothesis for the stated smooth-domain family. It supplies no inequality of the form \(\mathcal N_1(K\)\textbackslash le AK\^{}2/(4\textbackslash pi)). Santaló's principal coefficient, and the required sign of the full integrated remainder, remain different assertions.
+
+\hypertarget{3-an-adaptive-window-pays-a-transport-term}{%
+\subsubsection{3. An adaptive window pays a transport term}\label{3-an-adaptive-window-pays-a-transport-term}}
+
+One possible response to a failing fixed window is to vary its threshold with energy. The compensation term cannot be discarded when doing so.
+
+Write \(F(K,a)=\mathcal N_a(K\)), with \(a>0\). At continuity points of the Robin count as a function of \(a\), differentiation of its defining tail average gives
+
+\[
+\partial_aF(K,a)=
+\frac{F(K,a)-N_R(aK;K)}{A_a(1+a^2)}\le0.
+\tag{7}
+\]
+
+The sign follows because \(N_R(tK;K)\) decreases in \(t\), so its tail average is at most the left endpoint count. On a compact parameter region avoiding Dirichlet poles, the static finite DtN formula makes \(F\) locally Lipschitz and piecewise analytic. For a piecewise \(C^1\) threshold path that is transverse to its switching curves, the ordinary chain rule and (6) therefore give
+
+\[
+\int_{K_0}^{K_1}\frac1{2\pi}
+\operatorname{Tr}(w_{a(k)}(U(k))Q(k))\,dk
+=F(K_1,a(K_1))-F(K_0,a(K_0))
+-\int_{K_0}^{K_1}a'(k)\partial_aF(k,a(k))\,dk.
+\tag{8}
+\]
+
+The same formula holds wherever local absolute continuity justifies the chain rule; the restricted formulation above is sufficient for the calculation. Increasing \(a\) makes the extra term nonnegative. Decreasing \(a\), equivalently expanding the angular window, can reduce the counted phase below the endpoint Robin average. It then ceases to be a valid upper bound on the Dirichlet count without the missing term.
+
+\textbf{Exact interval test.} Normalize frequency by \(x=KL/\pi\) and denote the fractional window width by \(d=2A_a/\pi\). Note 08 proves
+
+\[
+F(x,d)=n+\frac{(r-1+d)_+}{d},\qquad x=n+r,\quad0\le r<1.
+\tag{9}
+\]
+
+At integer \(x\), the average equals \(x\), even though the strict Dirichlet count there is \(x-1\). The normalized instantaneous phase density is \(\partial_xF\) with \(d\) held fixed. Set
+
+\[
+d(x)=\begin{cases}
+1/4,&0<x\le3/4,\\
+x-1/2,&3/4\le x\le1,\\
+1/2,&1\le x\le5/4.
+\end{cases}
+\]
+
+The density is zero before \(3/4\) and between \(1\) and \(5/4\). On the middle interval it is \(1/(x-1/2)\). Consequently the entire accumulated adaptive phase is
+
+\[
+\int_0^{5/4}\partial_xF(x,d(x))\,dx=\log2<1,
+\]
+
+whereas the strict Dirichlet count at \(x=5/4\) is one. The endpoint average is also one. On \(3/4<x<1\),
+
+\[
+\partial_dF=\frac{1-x}{(x-1/2)^2},\qquad
+\int_{3/4}^1\partial_dF\,d'(x)\,dx=1-\log2.
+\]
+
+This is precisely the missing transport. The failure occurs despite unitarity, positive phase velocity, and angular mean one at every frequency. It rules out a proposed adaptive-phase shortcut, not the fixed-window theorem or Pólya.
+
+\hypertarget{4-every-finite-signed-heat-hierarchy-misses-sufficiently-remote-clusters}{%
+\subsubsection{4. Every finite signed heat hierarchy misses sufficiently remote clusters}\label{4-every-finite-signed-heat-hierarchy-misses-sufficiently-remote-clusters}}
+
+For a positive locally finite discrete spectrum define
+
+\[
+Z(t)=\sum_j e^{-t\mu_j},\qquad
+G(t)=\frac{1/t-Z(t)}t.
+\]
+
+The semiclassical normalization is \(C=1\). The desired counting inequality would imply all the signs \( (-1)^mG^{(m)}(t)\ge0\). The theorem below shows that no fixed finite initial segment of these signs suffices, even when imposed at every positive time and combined with the boundary asymptotics.
+
+\textbf{Theorem 2 (finite signed hierarchy obstruction).} Given an integer \(M\ge1\), there is a positive nondecreasing locally finite sequence \(\mu_j\) such that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(Z(t)\le1/t\) for every \(t>0\), and \(R_\gamma(E)\le E^{\gamma+1}/(\gamma+1)\) for every \(E>0\) and every \(\gamma\ge1\). The heat trace also has the boundary expansion \[
+   Z(t)=t^{-1}-\frac{\sqrt\pi}{2}t^{-1/2}+o(t^{-1/2})
+   \qquad(t\downarrow0).
+   \tag{10a}
+   \]
+\item
+  For every fixed \(\gamma>0\), \[
+   R_\gamma(E)=\frac{E^{\gamma+1}}{\gamma+1}
+   -\frac{\Gamma(3/2)\Gamma(\gamma+1)}{\Gamma(\gamma+3/2)}
+   E^{\gamma+1/2}+o(E^{\gamma+1/2}).
+   \tag{10}
+   \]
+\item
+  For all \(t>0\) and all \(0\le m\le M\), \[
+   (-1)^mG^{(m)}(t)>0.
+   \tag{11}
+   \]
+\item
+  There are \(E_j\to\infty\) for which \[
+   \frac{N_\le(E_j)-E_j}{\sqrt{E_j}}\longrightarrow1.
+   \tag{12}
+   \]
+\end{enumerate}
+
+Moreover, for any prescribed \(0<\eta<1\), the construction can also satisfy \(\mu_k\ge\eta k\) for every \(k\). Thus any preassigned strict improvement below the endpoint coefficient can be retained as well.
+
+The constants \(C=B=1\) in (10) correspond formally to \(A=P=4\pi\), the area and perimeter of the radius-two disk. No assertion that this sequence is a domain spectrum is made.
+
+\hypertarget{41-the-reference-sequence}{%
+\paragraph{4.1. The reference sequence}\label{41-the-reference-sequence}}
+
+Let
+
+\[
+\lambda_n-\sqrt{\lambda_n}=n-\tfrac12,
+\qquad
+\lambda_n=\left(\frac{1+\sqrt{4n-1}}2\right)^2.
+\tag{13}
+\]
+
+For \(E\ge1\), its weak count is \(N_{0,\le}(E)=\lfloor E-\sqrt E+1/2\rfloor\). Hence
+
+\[
+D_0(E):=E-N_0(E)\ge\tfrac12\sqrt E\quad(E\ge1),
+\qquad D_0(E)=E\quad(0<E<1).
+\tag{14}
+\]
+
+Values at eigenvalues have no effect on the integrals. Its transform moments are strictly positive. More quantitatively, when \(0<t\le1\), integration over \(1/t\le E\le2/t\) gives
+
+\[
+J_{m,0}(t):=\int_0^\infty E^m e^{-tE}D_0(E)\,dE
+\ge\frac{e^{-2}}2t^{-m-3/2}
+>\frac1{18}t^{-m-3/2}.
+\tag{15}
+\]
+
+Here \(e<3\) suffices for the last inequality. The reference spectrum lies above the half-integer lattice \(n-1/2\). Midpoint convexity on the unit intervals proves the sharp heat and all convex Riesz upper bounds for that lattice, and hence for (13). Also \(N_0(E)=E-\sqrt E+O(1)\), which by layer cake gives (10) with error \(O_\gamma(E^\gamma)\) for the reference spectrum.
+
+\hypertarget{42-explicit-blocks-and-elementary-transport}{%
+\paragraph{4.2. Explicit blocks and elementary transport}\label{42-explicit-blocks-and-elementary-transport}}
+
+Put
+
+\[
+T_m=64\,3^m m^{m+1}\quad(m\ge1),\qquad
+X_0\ge(108MT_M)^2,
+\qquad X_j=4^jX_0.
+\tag{16}
+\]
+
+Take \(X_0\) to be an integer square. Enlarge it when necessary so \(\sqrt{X_0}\ge4/(1-\eta)\). In each disjoint interval
+
+\[
+I_j=[X_j-2\sqrt{X_j},X_j+2\sqrt{X_j}]=[L_j,U_j],
+\]
+
+replace every reference eigenvalue in \(I_j\) by their arithmetic mean \(b_j\). The order of the sequence is preserved. Since \(X_0\ge16\),
+
+\[
+L_j\ge X_j/2,\quad U_j\le3X_j/2,\quad
+q_j:=\#\{n:\lambda_n\in I_j\}\le4\sqrt{X_j}+1\le5\sqrt{X_j}.
+\tag{17}
+\]
+
+For the count-defect change \(h_j=N_0-N_\mu\) caused by this block, one has
+
+\[
+\operatorname{supp}h_j\subset I_j,\quad
+h_j\ge0\text{ to the left of }b_j,\quad
+h_j\le0\text{ to its right},\quad
+\int h_j=0,\quad
+\int|h_j|\le20X_j.
+\tag{18}
+\]
+
+The zero integral expresses preservation of the block's number and sum. If \(f\) is decreasing on \(I_j\), then
+
+\[
+\int h_j f=\int h_j(E)(f(E)-f(b_j))\,dE\ge0.
+\tag{19}
+\]
+
+This elementary signed transport fact is stronger than using the absolute size of the perturbation: most blocks contribute with the favorable sign at any given heat time.
+
+\hypertarget{43-all-finitely-many-derivative-signs-uniformly-in-time}{%
+\paragraph{4.3. All finitely many derivative signs, uniformly in time}\label{43-all-finitely-many-derivative-signs-uniformly-in-time}}
+
+For \(f_{m,t}(E)=E^m e^{-tE}\), its derivative has sign \(m-tE\). Therefore block \(j\) contributes nonnegatively to \(\int h_jf_{m,t}\) whenever \(t\ge m/L_j\). For \(m=0\), every block contributes nonnegatively for every \(t>0\), proving (11) at order zero.
+
+Fix \(1\le m\le M\). Only blocks satisfying \(X_j<2m/t\) can contribute negatively. Equations (17)--(18), and the geometric separation of \(X_j\), give
+
+\[
+\begin{aligned}
+\sum_j\left(\int h_jf_{m,t}\right)_-
+&\le20(3/2)^m\sum_{X_j<2m/t}X_j^{m+1}\\
+&\le\frac{80}3(3/2)^m(2m/t)^{m+1}\\
+&=\frac{160}3\,3^m m^{m+1}t^{-m-1}
+\le T_m t^{-m-1}.
+\end{aligned}
+\tag{20}
+\]
+
+If the set of potentially negative blocks is nonempty, then \(t<2m/X_0\le1\). The ratio of the upper bound in (20) to the lower bound \(t^{-m-3/2}/18\) in (15) is at most
+
+\[
+18T_m\sqrt t
+\le18T_M\sqrt{2M/X_0}
+\le\frac{\sqrt2}{6\sqrt M}<\frac14.
+\tag{21}
+\]
+
+The final strict comparison uses \(\sqrt2<3/2\). Thus the perturbed moment remains positive. If no block can contribute negatively, positivity follows directly from (19) and the positive reference moment.
+
+The perturbed defect grows at most like \(O(1+\sqrt E)\). Thus its Laplace transform may be differentiated to any fixed order by dominated convergence, giving
+
+\[
+(-1)^mG^{(m)}(t)
+=\int_0^\infty E^m e^{-tE}(E-N_\mu(E))\,dE.
+\tag{22}
+\]
+
+Equations (15)--(21) prove (11) for every \(t>0\). This is a uniform analytic proof, not a finite heat-time scan.
+
+\hypertarget{44-the-remaining-properties-survive}{%
+\paragraph{4.4. The remaining properties survive}\label{44-the-remaining-properties-survive}}
+
+For every convex function \(\phi\), the replacement in a block satisfies
+
+\[
+q_j\phi(b_j)\le\sum_{\lambda_n\in I_j}\phi(\lambda_n).
+\]
+
+Taking \(\phi(s)=e^{-ts}\) or \(\phi(s)=(E-s)_+^\gamma\), \(\gamma\ge1\), proves the inequalities in property 1. For every fixed \(0<\gamma\le1\), one block changes \(R_\gamma(E)\) by at most \(O_\gamma(X_j^{(1+\gamma)/2})\), using its Hölder modulus and (17). Only blocks with \(X_j=O(E)\) can contribute. Their geometric sum is \(O_\gamma(E^{(1+\gamma)/2})=o(E^{\gamma+1/2})\). For \(\gamma\ge1\), the Lipschitz constant \(\gamma E^{\gamma-1}\) gives total change \(O_\gamma(E^\gamma)\). Hence (10) survives for every fixed positive order, with no assertion uniform as \(\gamma\downarrow0\).
+
+The heat boundary expansion is an Abelian consequence of the already proved order-one expansion. Tonelli's theorem gives \[
+Z(t)=t^2\int_0^\infty e^{-tE}R_1(E)\,dE.
+\] Substitute \(R_1(E)=E^2/2-(2/3)E^{3/2}+o(E^{3/2})\). The two explicit terms integrate to \(t^{-1}-(\sqrt\pi/2)t^{-1/2}\). For the remainder, fix a large lower cutoff so its absolute value above that cutoff is at most \(\varepsilon E^{3/2}\). Its lower-interval contribution is \(O(t^2)\), and its upper-interval contribution is at most \(\varepsilon\Gamma(5/2)t^{-1/2}\). Letting \(\varepsilon\downarrow0\) proves (10a).
+
+The rescaled empirical measure in a block satisfies
+
+\[
+\frac1{\sqrt{X_j}}\sum_{\lambda_n\in I_j}
+\delta_{(\lambda_n-X_j)/\sqrt{X_j}}
+\rightharpoonup\mathbf1_{[-2,2]}(s)\,ds.
+\tag{23}
+\]
+
+Indeed, subtract the formula \(N_0(E)=E-\sqrt E+O(1)\) at the endpoints of any rescaled interval. It follows that \(q_j=4\sqrt{X_j}+o(\sqrt{X_j})\) and \(b_j=X_j+o(\sqrt{X_j})\). At \(E_j=b_j\), all block atoms are counted and
+
+\[
+N_{\mu,\le}(E_j)=N_{0,\le}(U_j)
+=X_j+\sqrt{X_j}+O(1).
+\]
+
+This proves (12). Strict-count failures also occur immediately to the right of each \(b_j\), where the strict excess persists on a nonempty interval.
+
+Finally, outside changed blocks one has \(\mu_k=\lambda_k\ge k\). Inside a block, \(\mu_k\ge L_j\) and \(k\le N_0(U_j)\le U_j\). Hence
+
+\[
+\frac{\mu_k}{k}\ge\frac{X_j-2\sqrt{X_j}}{X_j+2\sqrt{X_j}}
+\ge1-\frac4{\sqrt{X_j}}\ge\eta.
+\]
+
+This completes the theorem. ∎
+
+The new obstruction concerns the \emph{finite} signed hierarchy, not the already known equivalence with the entire infinite hierarchy. Increasing the number of checked signs only forces the adverse blocks farther out. The construction also distinguishes failure to infer counting from evidence about actual Dirichlet spectra.
+
+\hypertarget{5-current-primary-inputs-and-their-scope}{%
+\subsubsection{5. Current primary inputs and their scope}\label{5-current-primary-inputs-and-their-scope}}
+
+Frank--Larson--Pfeiffer's \emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian} is published in \textbf{J. Spectr. Theory 16 (2026), 243--270}, with online publication on 26 November 2025.\footnote{R. L. Frank, S. Larson and P. Pfeiffer, \emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}, J. Spectr. Theory 16 (2026), 243--270, DOI 10.4171/JST/589. \href{https://ems.press/content/serial-article-files/52272?nt=1}{Published primary PDF}, Theorems 1, 4 and 6; \href{https://ems.press/journals/jst/articles/14299322}{publication dates}.} Theorem 6 supplies a quantitative high-frequency Fourier leakage bound for functions supported on a set, depending on its regularized inradius. Theorems 1 and 4 consequently improve the sharp Riesz bound for every order at least one by a factor of the form \(1-c\exp(-c'\sqrt E\,\rho_\theta(\Omega))\). These results hold for arbitrary finite-measure open sets in the nonmagnetic case. This is a genuine common-support input absent from an abstract sequence. Its strictly positive remainder supplies neither the derivative sign in (1) nor a counting bound: an upper bound for \(R_1(E+h)\) cannot be subtracted from an upper bound for \(R_1(E)\). The theorem was checked in the primary published text, including its order and geometry hypotheses.
+
+Frank--Larson's \textbf{2025} Lipschitz Riesz asymptotics apply at each fixed positive order, and their discussion after Theorem 1.1 records the slow-remainder obstruction used in Note 20.\footnote{R. L. Frank and S. Larson, \emph{Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz domains}, Invent. Math. 241 (2025), 999--1079, DOI 10.1007/s00222-025-01352-x. \href{https://arxiv.org/html/2407.11808v3}{Primary text}, Theorem 1.1 and subsequent discussion, and Theorem 9.1.} Theorem 9.1 is a quantitative Fourier Tauberian theorem with explicit distribution-growth and smoothed-difference assumptions. It gives error estimates, not an automatic sign of the counting remainder. Its finite-propagation application requires local wave information that is not supplied by the global positive heat inequalities. No constant in that theorem has been promoted here to the missing sharp area budget.
+
+The \textbf{April 2026} Grebenkov--Levitin--Polterovich survey cited in Note 08 is a current primary source for Helmholtz DtN dependence and Robin duality.\footnote{D. S. Grebenkov, M. Levitin and I. Polterovich, \emph{Spectral properties of the Dirichlet-to-Neumann map for the Helmholtz equation}, arXiv:2604.11526v1, 13 April 2026. \href{https://arxiv.org/abs/2604.11526}{Primary source}.} Its existence and current version were verified; this report's coarea proof uses the complete explicit impedance and pencil arguments in Note 08 together with finite-dimensional analytic perturbation theory, rather than importing an unstated global spectral-flow theorem from the survey. The spectral-flow identity and the sharp area inequality remain distinct.
+
+\hypertarget{6-verification-coverage-and-the-next-informative-test}{%
+\subsubsection{6. Verification, coverage and the next informative test}\label{6-verification-coverage-and-the-next-informative-test}}
+
+The complete mathematical sources read for this bounded investigation are Notes 03--04, 08 and 20, together with their relevant failure-register entries and the earlier correction removing the Bessel-tail hypothesis from the attractive-Robin obstruction. Note 08's older claim ledger is not silently rewritten: Theorem 1 above is a new proposed resolution of its coarea step under the stated smooth-domain inputs. The new countermodel is a proved strengthening of Note 20's construction, with a separate new moment estimate (20)--(21).
+
+The companion checker passed integer and rational controls for derivative orders 1--12 and 484 exact integrations of interval Robin step counts, including integer frequency endpoints. It records the declared \(X_0\) for each derivative order and separately labeled floating block-collapse diagnostics. It does not verify PDE regularity, analytic perturbation theory, or the infinite asymptotic argument. No floating eigenvalue sign is used to establish Theorem 2. No original source is modified.
+
+The finite signed-transport theorem \texttt{Polya.Mechanisms.decreasing\_kernel\_signed\_block} has compiled successfully in the joint Lean module, with actual axiom dependencies only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; see the \protect\hyperlink{f-formalization-report-md}{formalization report}. It formalizes the finite analogue of (19), including the zero-mass and sign-separation hypotheses and an arbitrary antitone kernel. It does not formalize the integral version, Theorem 2's infinite construction, or Theorem 1's PDE inputs.
+
+The next useful test is to combine the 2026 support-sensitive leakage theorem with a \textbf{signed difference} identity for the full spectral projector, retaining the eigenvectors that enter between \(E\) and \(E+a\sqrt E\). A scalar absolute remainder or finitely many global heat signs will not exclude Theorem 2. On the phase side, a candidate geometric estimate should first be tested for the fixed window \(a=1\); adaptive windows must include (8). The exact unresolved estimate is
+
+\[
+\int_0^K\operatorname{Tr}\!\left(
+4\mathbf1_{(3\pi/2,2\pi)}(U(k))Q(k)\right)\,dk
+\le\frac A2K^2
+\]
+
+for every bounded smooth planar domain and every \(K>0\). The coarea proof now identifies its left side with a finite Robin average, but proves no required upper area bound.
+
+\hypertarget{sources-2}{%
+\subsubsection{Sources}\label{sources-2}}
+
+Internal complete sources: \href{../all-domains/2026-09-11-note-03-04-fourier-and-riesz-obstructions.tex}{Notes 03--04}, \href{../general-routes/2026-08-09-note-08-impedance-robin-flow.tex}{Note 08}, \href{../all-domains/2026-09-08-note-20-wavelength-unsmoothing-attempt.tex}{Note 20}, \href{../overview/failed-approaches.tex}{failure register}, and \href{2026-09-11-full-proof.tex\#f-geometry-corpus-result-md}{the earlier Robin correction}.
+
+\protect\hypertarget{f-spectral-flow-verification-md}{}{}
+
+
+\hypertarget{verification-record}{%
+\subsection{Verification record}\label{verification-record}}
+
+The complete analytic arguments are in \protect\hyperlink{f-spectral-flow-result-md}{RESULT.md}. New outputs are confined to this investigation directory. Original mathematical sources were read without modification.
+
+\hypertarget{complete-source-reads}{%
+\subsubsection{Complete source reads}\label{complete-source-reads}}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{research/all-domains/2026-09-11-note-03-04-fourier-and-riesz-obstructions.tex}: all 517 lines, including endpoint equivalence, optimal smoothing losses, the atomic countermodel, the exact Fourier deficit and the false local projector bound.
+\item
+  \texttt{research/general-routes/2026-08-09-note-08-impedance-robin-flow.tex}: all 1517 lines, including the impedance problem, generator, pencil signs, static compensation, coarea gap, exact interval model, failed determinant and collar mechanisms, source caveats and bibliography.
+\item
+  \texttt{research/all-domains/2026-09-08-note-20-wavelength-unsmoothing-attempt.tex}: all 440 lines, including the sharp absolute criterion, proposed signed increment, complete boundary-scale block construction and source obstruction.
+\item
+  Relevant corrective entries in \texttt{research/overview/failed-approaches.tex} and owners in \texttt{research/overview/research-map.tex}; the attractive-Robin correction in the earlier \texttt{full-proof/geometry-corpus/RESULT.md}. Other full-proof reports were searched for a later coarea resolution; no such resolution was used.
+\end{itemize}
+
+The paper checks are bounded theorem/hypothesis checks, not complete readings of all cited books or papers. The primary-source references and exact scope are listed in Section 5 and the report's footnotes. Kato's finite-dimensional analytic selection statement and its orthonormal-eigenvector continuation were read in the primary book text. Frank--Larson--Pfeiffer's Theorems 1, 4 and 6 and their introductory hypotheses were checked. Frank--Larson's Theorem 1.1, slow-remainder discussion and Theorem 9.1 hypotheses were checked. The current version and scope of the 2026 DtN survey were verified; no new theorem from it was imported.
+
+\hypertarget{fresh-computations}{%
+\subsubsection{Fresh computations}\label{fresh-computations}}
+
+Command from the project root:
+
+\begin{verbatim}
+python3 -B lean/investigations/2026-09-11-new-mechanisms/spectral-flow/check_spectral_flow.py
+\end{verbatim}
+
+Result: all exact finite arithmetic controls passed.
+
+\begin{itemize}
+\tightlist
+\item
+  Twelve derivative-order tables check each constituent coefficient and the strict squared relative-loss bound below \(1/16\).
+\item
+  484 exact rational cases compare the integrated Robin step count with the interval phase ramp. Integer frequency endpoints are included.
+\item
+  Three floating block-collapse examples at centers \(2^{16},2^{20},2^{24}\) give normalized counting excesses approximately \(0.996096\), \(0.999024\), \(0.999756\). These illustrate the proved limit one and are explicitly not certificates.
+\item
+  The adaptive-window value \(\log 2<1\) is established analytically by integration, with the omitted transport \(1-\log2\). The checker does not substitute a floating logarithm for that proof.
+\end{itemize}
+
+The infinite sums, all-time derivative signs, remainder asymptotics and operator coarea are proved in prose, not by these computations. The report's local links and balanced inline math delimiters were checked.
+
+\hypertarget{lean-and-independent-review}{%
+\subsubsection{Lean and independent review}\label{lean-and-independent-review}}
+
+Its actual axiom dependencies are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. This formalizes the finite signed-transport lemma only. See \protect\hyperlink{f-formalization-report-md}{the formalization report} and \href{2026-09-11-new-mechanisms/formalization/axioms.txt}{axiom log}.
+
+The root investigator read the complete new analytic report through Section 4 and reported that the finite signed-hierarchy constants, endpoint cases and interval transport calculation check. The root is separately inspecting the coarea analytic inputs. An audit is independent mathematical review, not a Lean certificate.
+
+\end{document}

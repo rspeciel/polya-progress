@@ -1,0 +1,844 @@
+% Created: 2026-10-12
+% Edited: 2026-10-14
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Sone}{\mathfrak S_1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\ind}{ind}
+\title{32. Boundary transport and the simply connected P\'olya inequalities}
+\date{9 October 2026}
+
+\begin{document}
+\maketitle
+
+\section{The results and the question that remains}
+
+Tang and Wang prove the following two results in the supplied
+Dirichlet and Neumann preprints \cite{TWD,TWN}.
+\begin{theorem}[Tang--Wang]\label{thm:tw}
+Let $\Omega\subset\R^2$ be a nonempty bounded simply connected domain.
+Its Dirichlet eigenvalues satisfy
+\[
+    |\Omega|\lambda_j(\Omega)>4\pi j,\qquad j\geq1.
+\]
+If $\Omega$ also has Lipschitz boundary, its Neumann eigenvalues, indexed by
+$0=\mu_0<\mu_1\leq\mu_2\leq\cdots$, satisfy
+\[
+    |\Omega|\mu_j(\Omega)<4\pi j,\qquad j\geq1.
+\]
+All eigenvalues include multiplicity. We write
+$N_N^<(E)=\#\{j\geq0:\mu_j<E\}$, including the zero eigenvalue.
+\end{theorem}
+
+These notes explain why the arguments work and which parts may be useful
+for the remaining Dirichlet problem. Our target is
+\[
+    |\Omega|\lambda_j(\Omega)\geq4\pi j
+\]
+for every nonempty bounded open set, with no assumptions on its topology
+or boundary. The Neumann argument is included as a method for this target.
+
+Both proofs assign a unitary transport to a boundary curve. A commutator
+identity gives an exact area trace. The distinction is in how this trace
+controls the spectrum. In the Dirichlet proof, enlargement of the domain
+moves the phases positively, and each eigenvalue requires a full turn.
+In the Neumann proof, the generator has both signs. An exact boundary
+kernel instead controls the integer difference between two choices of
+total phase.
+
+We give the trace and counting arguments explicitly. For the longer
+Neumann boundary analysis, we isolate the precise analytic statements
+and explain their proofs; the cited lemmas contain the complete Sobolev
+mapping details. The separately maintained exposition
+\href{2026-10-12-simply-connected-proof-audit.tex}{current Dirichlet exposition} gives the simplified
+Dirichlet proof. All inner products here are linear in the first variable,
+and area measure is ordinary Lebesgue measure.
+
+\section{Why a shift operator appears}
+
+Put $E=k^2>0$ and $\partial=(\partial_x-i\partial_y)/2$.
+For a Helmholtz solution $(-\Delta-E)u=0$, the normalized derivatives
+\[
+    u_n=\left(\frac{2i}{k}\right)^n\partial^n u
+\]
+satisfy
+\begin{equation}\label{eq:ladder}
+    \partial u_n=-\frac{ik}{2}u_{n+1},\qquad
+    \bar\partial u_n=-\frac{ik}{2}u_{n-1}\quad(n\geq1).
+\end{equation}
+On a curve $\gamma$, differentiation is
+$\gamma'\partial+\overline{\gamma'}\bar\partial$.
+Consequently this derivative sequence evolves by two shifts, apart from
+its first component.
+
+For a Herglotz wave
+\begin{equation}\label{eq:herglotz}
+    u_a(z)=\int_0^{2\pi}a(\varphi)
+       e^{-ik\operatorname{Re}(ze^{-i\varphi})}\,
+       \frac{d\varphi}{2\pi},\qquad a\in L^2(\T),
+\end{equation}
+the $u_n(z)$ are Fourier coefficients of the direction density multiplied
+by the plane wave. Parseval makes the sequence square summable, so the
+shift equations are genuine Hilbert-space equations.
+
+Put $\cH=\ell^2(\mathbb N_0)$, with coordinate basis $(e_n)_{n\geq0}$
+and projections $P_n$ onto $\C e_n$.
+For Dirichlet data, use $(u_1,u_2,\ldots)\in\cH$.
+The missing component is $u$, and hence the forcing is proportional to
+the Dirichlet trace. The shift is $Se_n=e_{n+1}$, with
+\[
+    [S^*,S]=P_0.
+\]
+For Neumann data, keep $u$ and use
+$(u/\sqrt2,u_1,u_2,\ldots)$. The corresponding shift is
+\begin{equation}\label{eq:weightedshift}
+    S_Ne_0=\sqrt2e_1,\qquad S_Ne_n=e_{n+1}\ (n\geq1),
+    \qquad [S_N^*,S_N]=2P_0-P_1.
+\end{equation}
+The first weight is forced by skew-adjointness. If the first component
+is $cu$ and the first weight is $w$, the first two equations require
+$w=2c$ and $wc=1$. Hence $c=1/\sqrt2$ and $w=\sqrt2$.
+
+For either shift $B$, define
+\begin{equation}\label{eq:transport}
+    W'=-\frac{ik}{2}(\gamma'B^*+\overline{\gamma'}B)W,
+    \qquad W(0)=I,
+\end{equation}
+and write $V=W(2\pi)$ for transport around the closed curve.
+The coefficient is bounded and skew-adjoint, so $W$ is unitary.
+Writing $\gamma=x+iy$, its two constant coefficients have commutator
+\[
+    \left[-\frac{ik}{2}(B+B^*),\frac{k}{2}(B^*-B)\right]
+       =\frac{iE}{2}[B^*,B].
+\]
+This is the source of the area formula. Both commutators have trace one;
+only the Dirichlet commutator is positive.
+
+\section{Dirichlet: an eigenvalue costs a full turn}
+
+Let $F\colon\D\to\Omega$ be a Riemann map and set
+$\Omega_r=F(r\D)$, $\gamma_r(\theta)=F(re^{i\theta})$, for $0<r<1$.
+Use the ordinary shift in \eqref{eq:transport}. Transport along the
+radial curve $F(r)$ gives a unitary $R_r$, with $R_0=I$.
+The reversed loop based at the fixed point $F(0)$ is
+\[
+    U_r=R_r^*V_r^*R_r,\qquad U_0=I.
+\]
+This rebasing removes the moving-endpoint terms when differentiating
+with respect to $r$.
+
+\subsection{The exact positive trace}
+
+Differentiate the transport equation in $r$, integrate around the loop,
+and use $[S^*,S]=P_0$. The resulting generator is
+\begin{equation}\label{eq:d-generator}
+    L_r=-iU_r^*\partial_rU_r
+    =\frac E2\int_0^{2\pi}r|F'(re^{i\theta})|^2
+       R_r^*V_rW_r(\theta)^*P_0W_r(\theta)V_r^*R_r\,d\theta.
+\end{equation}
+It is an integral of positive rank-one operators, and therefore
+\begin{equation}\label{eq:d-trace}
+    L_r\geq0,\qquad \int_0^s\Tr L_r\,dr=\frac E2|\Omega_s|.
+\end{equation}
+The generator is also injective. If its quadratic form vanishes on $v$,
+the zeroth component of $W_r(\theta)V_r^*R_rv$ vanishes for every $\theta$.
+The first row of the transport equation then forces the next component
+to vanish, since $\gamma_r'\ne0$. Induction gives $v=0$.
+
+For a positive trace-class operator $A$, let $\Phi_m(A)$ be the sum of
+its $m$ largest eigenvalues and put
+\[
+    \tau_m(A)=\Tr A-\Phi_m(A).
+\]
+Injectivity on an infinite-dimensional space gives $\tau_m(L_r)>0$.
+This tail is the eventual strict remainder.
+
+\subsection{Why a Dirichlet pole forces a nearly complete turn}
+
+Let $\Lambda_r$ be the Dirichlet-to-Neumann map at energy $E$, with the
+boundary Jacobian included so it acts in the $d\theta$ pairing.
+For a Herglotz trace $h$, the forced derivative equation and its endpoint
+identity give an initial vector $v$ satisfying
+\begin{equation}\label{eq:d-boundary}
+    \|(V_r^*-I)v\|\leq C\|h\|_{L^2},\qquad
+    \left|\ip{\Lambda_rh}{h}
+       -2\operatorname{Im}\ip{V_r^*v}{v}\right|
+       \leq C\|h\|_{H^{1/2}}^2.
+\end{equation}
+One obtains the second estimate by writing
+$\Lambda_rh=ih'-k\gamma_r'u_1$ and substituting variation of constants
+in the transport equation. No bound on $\|v\|$ is required.
+
+Suppose $E$ is an eigenvalue of multiplicity $m$ at $r=r_*$.
+On the fixed disk the operator is
+\[
+    A_r=-\Delta-Er^2|F'(rz)|^2.
+\]
+Its $m$ eigenvalues approaching zero are positive as $r\uparrow r_*$,
+by strict Dirichlet domain monotonicity. If $w$ extends boundary data $h$,
+the boundary form is
+\[
+    \ip{\Lambda_rh}{h}
+       =q_{A_r}(w)-\ip{A_r^{-1}A_rw}{A_rw}.
+\]
+The normal traces of a basis of $\ker A_{r_*}$ are independent. Their
+span therefore gives $m$ boundary directions on which this expression
+tends uniformly to $-\infty$.
+
+Herglotz traces are dense in $H^{1/2}$ at a nonresonant radius. Indeed,
+an annihilating density defines an outgoing single-layer potential with
+zero far field. It vanishes in the connected exterior, and then in the
+interior by nonresonance; its derivative jump is the density itself.
+Approximate the $m$ pole directions separately at each radius. Their
+boundary norms remain bounded, although their Herglotz densities need not.
+
+For $\pi<\alpha<2\pi$, the scalar inequality
+\[
+    2\sin\theta\geq\cot(\alpha/2)|e^{i\theta}-1|^2,
+       \qquad 0\leq\theta\leq\alpha,
+\]
+and \eqref{eq:d-boundary} show that at least $m$ phases must lie in
+$(\alpha,2\pi)$ near $r_*$. Otherwise a nonzero combination of the pole
+directions would avoid this arc, and its quadratic form would have a
+uniform lower bound. This contradicts the negative pole.
+
+\subsection{The counting estimate and strictness}
+
+For a positive unitary path, a lifted eigenphase has derivative
+$\ip{L_rv}{v}$ in its normalized eigenvector. At a multiple eigenvalue
+one diagonalizes the compression of $L_r$. If $m$ crossings of
+$e^{i\alpha}$ occur, including repeated turns, the variational formula
+for $\Phi_m$ gives
+\begin{equation}\label{eq:kyfan}
+    \alpha m\leq\int_0^s\Phi_m(L_r)\,dr.
+\end{equation}
+To see why repeated turns cause no problem, a branch with $q$ selected
+crossings has final lifted phase at least
+$\alpha+2\pi(q-1)\geq q\alpha$, and at most $m$ branches are selected.
+Finite-rank compression of $L_r$, uniform in trace norm on a compact
+interval, proves the same assertion in infinite dimension.
+
+Each Dirichlet resonance supplies its multiplicity of such crossings.
+There are finitely many before $s$: only finitely many eigenvalues of
+$\Omega_s$ lie below or at $E$, and each ordered eigenvalue decreases
+strictly with $r$. Choose $\alpha$ near $2\pi$ and
+then let $\alpha\uparrow2\pi$. Equations \eqref{eq:d-trace} and
+\eqref{eq:kyfan} yield, for
+$1\leq m\leq\#\{j:\lambda_j(\Omega_s)\leq E\}$,
+\begin{equation}\label{eq:d-remainder}
+    E|\Omega_s|\geq4\pi m+2\int_0^s\tau_m(L_{r,E})\,dr.
+\end{equation}
+
+Set $E_s=\lambda_j(\Omega_s)\downarrow\lambda_j(\Omega)$.
+To preserve strictness in the limit, keep only the integral over
+$[1/4,1/2]$. The generators are jointly continuous in trace norm on this
+fixed interior interval, so
+\[
+    |\Omega|\lambda_j(\Omega)
+       \geq4\pi j+2\int_{1/4}^{1/2}
+           \tau_j(L_{r,\lambda_j(\Omega)})\,dr>4\pi j.
+\]
+No control of the Riemann map at the original boundary is needed.
+
+\section{Neumann: the boundary form and its exact kernel}
+
+For now, let $\Omega$ be a smooth Jordan domain. Choose a positively
+oriented boundary curve $\gamma\colon[0,2\pi]\to\partial\Omega$, translated
+so that $\gamma(0)=\gamma(2\pi)=0$. Use $S_N$ in
+\eqref{eq:transport} and set $U(E)=V(E)^*$.
+Differentiating in energy now gives
+\begin{equation}\label{eq:n-trace}
+    L(E)=-iU(E)^*U'(E),\qquad
+    \Tr L(E)=\frac{|\Omega|}{2},\qquad
+    \det_F U(E)=e^{iE|\Omega|/2}.
+\end{equation}
+More explicitly, with $D_N=2P_0-P_1$,
+\[
+    L(E)=V(E)Q(E)V(E)^*,\qquad
+    Q(E)=\frac14\int_0^{2\pi}
+       \operatorname{Im}(\bar\gamma\gamma')W(E,\theta)^*D_N
+          W(E,\theta)\,d\theta.
+\]
+The trace follows from $\Tr D_N=1$ and Green's area formula.
+Integration from $U(0)=I$ gives $U(E)-I\in\Sone$ and the determinant
+identity. There is no positivity assertion for $L(E)$.
+
+\subsection{Cauchy data and the Cayley transform}
+
+For the derivative vector $y=(u/\sqrt2,u_1,u_2,\ldots)$, let
+$h=u\circ\gamma$ and $g=|\gamma'|\partial_\nu u\circ\gamma$.
+The first-component calculation gives
+\[
+    y'=C_\theta y-\frac{i}{\sqrt2}g e_0,
+    \qquad h'=-ig-ik\gamma'y_1.
+\]
+Define the observation and integration operators by
+\[
+    Ov=(Wv)_0,\qquad
+    (Tg)(\theta)=\int_0^\theta
+       (W(\theta)W(s)^*e_0)_0\,g(s)\,ds.
+\]
+They initially take values on the cut interval, and
+$T+T^*=OO^*$. With $v=y(0)$, variation of constants gives
+\begin{equation}\label{eq:n-endpoints}
+    h=\sqrt2Ov-iTg,\qquad O^*g=\sqrt2i(V^*-I)v.
+\end{equation}
+Every $v\in\cH$ occurs for some Herglotz wave, by choosing its
+nonnegative Fourier coefficients at the origin.
+
+At a non-Neumann energy let $N(E)$ be the Neumann-to-Dirichlet map and put
+\begin{equation}\label{eq:cayley}
+    A(E)=2N(E)+i(T-T^*),\qquad
+    K(E)=i(I+V)(I-V)^{-1},\quad\Dom K=\ran(I-V).
+\end{equation}
+The observation is injective by the row-by-row argument used above.
+Moreover, a fixed vector of $V$ determines Cauchy data of a Neumann
+eigenfunction, using the outgoing double-layer potential. In particular,
+\begin{equation}\label{eq:fixed}
+    \dim\ker(V-I)\leq\dim\ker(-\Delta_N-E).
+\end{equation}
+Consequently $K$ is self-adjoint with compact resolvent at nonresonance.
+The endpoint identities give, for Herglotz normal data,
+\begin{equation}\label{eq:form}
+    Ag=-OKO^*g,\qquad
+    \{O^*g:g\text{ is Herglotz normal data}\}=\Dom K.
+\end{equation}
+This is an identity on the stated domain. No bounded extension of the
+unbounded composition $OKO^*$ is presumed.
+An eigenvalue $e^{i\theta}$ of $U$, with $0<\theta<2\pi$, corresponds to
+$\cot(\theta/2)$ for $K$. An upper bound on $K$ therefore excludes a
+small arc immediately above $1$.
+
+\subsection{The vanishing principal part has an exact explanation}
+
+Use conformal boundary coordinates and write
+$D e^{in\theta}=n e^{in\theta}$,
+$\Lambda e^{in\theta}=(1+|n|)e^{in\theta}$.
+Let $H_+$ and $H_{\leq0}$ denote the positive and nonpositive Fourier
+spaces. Harmonic Neumann data have principal inverse $|D|^{-1}$, whereas
+$i(T-T^*)$ has principal part $2D^{-1}$. The combined principal part is
+\begin{equation}\label{eq:principal}
+    2|D|^{-1}+2D^{-1}=4D_+^{-1}\Pi_+.
+\end{equation}
+It vanishes on all nonpositive modes. A compact error on this
+infinite-dimensional space would still allow infinitely many negative
+directions. We need to identify the vanishing space exactly.
+
+For an antiholomorphic function $h$ on $\Omega$, let $Jh$ be its
+antiholomorphic primitive, normalized to vanish at the boundary origin.
+Simple connectivity makes this primitive single valued. Define
+\begin{equation}\label{eq:vekua}
+    \mathcal V_Eh=\sum_{\ell\geq0}
+       \frac{(-E/4)^\ell}{\ell!}z^\ell J^\ell h,
+    \qquad \mathcal J_Eh=|\gamma'|\partial_\nu\mathcal V_Eh\circ\gamma.
+\end{equation}
+The primitive gains one boundary derivative. The factorials imply
+convergence in the required Sobolev norms, and direct differentiation
+gives $(-\Delta-E)\mathcal V_Eh=0$.
+The inverse identity
+\[
+    h=\sum_{n\geq0}\frac{(-z)^n}{n!}\partial^n\mathcal V_Eh
+\]
+proves injectivity. On antiholomorphic traces of regularity $H^s$,
+$s\geq1/2$, the boundary maps satisfy
+\[
+    \mathcal V_E-I:H^s\longrightarrow H^{s+1},\qquad
+    \mathcal J_E-|D|:H^s\longrightarrow H^s,
+\]
+with norms $O(E)$ near zero. These estimates follow directly from the
+primitive series, rather than from a star-shapedness assumption.
+
+The exact observation kernel is
+\begin{equation}\label{eq:rawkernel}
+    \ker O^*=\{\mathcal J_Eh:h\text{ antiholomorphic},\
+       h|_{\partial\Omega}\in H^1,\ h(0)=0\}\quad\text{in }L^2.
+\end{equation}
+Here is the point of the reverse inclusion. If $O^*g=0$, solve the driven
+transport with zero initial vector. The endpoint identity makes it
+periodic. Pairing against Herglotz vectors and using layer-potential
+uniqueness reconstructs a Helmholtz solution $u$ with this Cauchy data.
+The successive transport rows reconstruct all its normalized holomorphic
+derivatives. The elliptic Cauchy estimate, with the same constant at every
+row, gives
+\[
+    \sum_{n\geq0}\left\|\left(\frac{2i}{k}\right)^n
+        \partial^n u\right\|_{H^{3/2}(\Omega)}^2<\infty.
+\]
+The convergent series $\sum(-z)^n\partial^nu/n!$ is then an
+antiholomorphic function $h$ vanishing at the origin, and its inverse
+series gives $u=\mathcal V_Eh$. This proves \eqref{eq:rawkernel};
+the trace regularity argument is \cite[Lemmas 3.2--3.3]{TWN}.
+
+\subsection{The cut correction and the quotient}
+
+One finite-rank correction makes the preceding operators periodic.
+Locally in positive energy we may choose the boundary origin so that
+$c=(V^*-I)e_0\ne0$. Otherwise all rebased transports would fix $e_0$;
+injectivity of $O$ would force $V=I$, contradicting \eqref{eq:fixed}.
+Put $d=i(I+V^*)e_0$. Since $\ip{d}{c}$ is real, there is a
+self-adjoint operator $B$ of rank at most two with $Bc=d$, depending
+continuously on energy. Set
+\[
+    P=A+OBO^*,\qquad T^\sharp=\Pi_{c^\perp}O^*.
+\]
+The endpoint jump of $Ov$ is $\ip{v}{c}$. The equality $Bc=d$ cancels
+the endpoint jump of $A$. At nonresonance the transmutation identities give
+\begin{equation}\label{eq:kernel}
+    P\mathcal J_E=0,\qquad T^\sharp\mathcal J_E=0,
+    \qquad\ker T^\sharp
+       =\ran(\mathcal J_E:\mathcal A^1\to L^2).
+\end{equation}
+Here $\mathcal A^1$ denotes antiholomorphic functions with $H^1$ boundary
+trace. The identities involving $T^\sharp$ also hold at resonance.
+The last equality follows from \eqref{eq:rawkernel} by subtracting a
+multiple of $\mathcal J_E1$, since $O^*\mathcal J_E1=ic$.
+The map $\mathcal J_E$ is injective: zero conormal data first bootstrap
+the transmuted solution to a smooth Neumann eigenfunction; the endpoint
+identities then give zero Dirichlet data as well.
+
+Here are the precise regularity statements needed to use this quotient.
+Write $X=H^{-1/2}(\T)$. The form $P$ maps $X$ to $X^*=H^{1/2}(\T)$,
+and $T^\sharp:X\to\cH$ is compact. On $L^2$,
+\begin{equation}\label{eq:normalized}
+    \widehat P=\Lambda^{1/2}P\Lambda^{1/2}=4\Pi_++C,
+    \qquad
+    \widehat J=\Lambda^{-1/2}\mathcal J_E\Lambda^{-1/2}
+       :H_{\leq0}\longrightarrow L^2
+\end{equation}
+has the form inclusion plus compact. The latter remainder gains one
+derivative. The compact operator $C$ gains any fixed $\delta<1/2$ in
+the range $H^t\to H^{t+\delta}$, $0\leq t\leq1/2$.
+
+To justify the asserted gain, subtract the kernel of $2D^{-1}$ from
+$i(T-T^*)+OBO^*$. Its values match across the cut. Its diagonal term
+is $i\operatorname{sgn}(\theta-s)(w(\theta,s)-1)$, where
+$w(s,s)=1$ and $\partial_\theta w(s,s)=0$.
+The remainder is in $H^{1+\delta}(\T^2)$ for every $\delta<1/2$.
+Sandwiching by $\Lambda^{1/2}$ gives the stated gain. The
+Neumann resolvent supplies the smoother correction to $|D|^{-1}$.
+This also explains why matching values at the cut suffices; matching
+all derivatives is unnecessary \cite[Lemma 4.2]{TWN}.
+
+At a Neumann eigenvalue $\mu$ of multiplicity $m$, let
+$h_1,\ldots,h_m$ be the boundary traces of an orthonormal eigenbasis.
+The only pole is
+\begin{equation}\label{eq:n-pole}
+    \widehat P(E)=-\frac{2}{E-\mu}
+       \sum_{j=1}^m(\Lambda^{1/2}h_j)\otimes(\Lambda^{1/2}h_j)
+       +4\Pi_++C_{\mathrm{reg}}(E),
+\end{equation}
+where $(a\otimes b)v=\ip{v}{b}a$, and the regular remainder has the same
+continuity and regularity across $\mu$.
+
+\section{The Neumann phase bound}
+
+\subsection{Only the resonant dimensions can escape}
+
+The following elementary lemma does the coercivity work.
+\begin{lemma}\label{lem:coercivity}
+Let $H=\alpha I+C$ be self-adjoint, with $\alpha>0$ and $C$ compact.
+If $S$ is bounded and injective, then for some $a,\varepsilon>0$,
+\[
+    H+aS^*S\geq\varepsilon I.
+\]
+The same constants, with $\varepsilon/2$, work under small norm perturbations.
+\end{lemma}
+\begin{proof}
+Otherwise there are unit vectors $z_n$ with
+$\ip{Hz_n}{z_n}+n\|Sz_n\|^2\leq1/n$.
+A weakly convergent subsequence has limit in $\ker S$, hence limit zero.
+Compactness gives $\ip{Cz_n}{z_n}\to0$, contradicting the inequality.
+The last assertion is immediate from the strict lower bound.
+\end{proof}
+
+Fix an energy $E_0>0$. Since $\widehat J$ is an injective compact
+perturbation of the inclusion, a finite-rank adjustment of the positive
+Fourier space supplies a fixed map $R:H_+\to L^2$ such that
+\[
+    (a,z)\longmapsto\widehat J(E)a+Rz
+\]
+is an isomorphism near $E_0$. The correction can have finite Fourier
+input and output vectors. This is the Fredholm alternative applied to
+$\widehat J(E_0)\Pi_{\leq0}+\Pi_+$: its kernel projects injectively
+onto $H_+$, so a correction on that input space can pair it with the
+cokernel.
+
+On the complementary coordinates define
+\[
+    H(E)=R^*\widehat P(E)R,\qquad
+    S(E)=T^\sharp(E)\Lambda^{1/2}R.
+\]
+At nonresonance, $H(E)=4I+\text{compact}$. At a resonance $E_0=\mu$,
+put $\eta_j=R^*\Lambda^{1/2}h_j$ and
+\[
+    Z=\{z\in H_+:\ip{z}{\eta_j}=0, 1\leq j\leq m\}.
+\]
+The $\eta_j$ are independent, and the pole \eqref{eq:n-pole} vanishes
+on this fixed codimension-$m$ space. Indeed, each $h_j$ annihilates the
+normal data $\mathcal J_\mu h$ by Green's identity; if a combination of
+the $\eta_j$ vanished, that same combination would annihilate both
+summands in the isomorphism above. At nonresonance take $Z=H_+$.
+
+We also need $S(E_0)|_Z$ to be injective. There is a regularity issue
+here: $g=\Lambda^{1/2}Rz$ initially lies only in $X$.
+If $S(E_0)z=0$ and $z\in Z$, pair the endpoint identity with compatible
+Herglotz normal data. Those data are dense in
+\[
+    X_0=\{g\in X:\ip{g}{h_j}=0, 1\leq j\leq m\};
+\]
+the double-layer proof of density identifies the annihilator exactly
+with the Neumann eigenfunction traces. After removing the pole, the
+pairing gives
+\[
+    4z=-\Pi_Z C_0z
+\]
+for a compact $C_0$ gaining $1/4$ derivative at each application.
+Applying this twice yields $z\in H^{1/2}$ and $g\in L^2$.
+Now \eqref{eq:kernel} applies: $g=\mathcal J_{E_0}h$ lies in the
+kernel summand and in its chosen complement, so $z=0$.
+This is the bootstrap in \cite[Lemma 5.2]{TWN}; applying the $L^2$
+kernel formula directly on $H^{-1/2}$ would omit a necessary step.
+
+Lemma~\ref{lem:coercivity}, continuity, and exact cancellation of the
+pole give
+\[
+    \ip{H(E)z}{z}\geq-a\|S(E)z\|^2\qquad(z\in Z)
+\]
+uniformly near $E_0$. Decompose any $g\in X$ by
+$\Lambda^{-1/2}g=\widehat J(E)a+Rz$. Both $P$ and $T^\sharp$
+annihilate the first summand. Returning to $g\in L^2$ and subtracting
+the bounded correction $OBO^*$ gives
+\[
+    \ip{Ag}{g}\geq-C\|O^*g\|^2
+\]
+under at most $m$ linear conditions on $g$. These are the fixed
+conditions on $z$, not compatibility conditions on the full varying
+datum $g$ at every nearby energy.
+
+Using \eqref{eq:form}, any $(m+1)$-dimensional Cayley spectral subspace
+above $C$ would lift to Herglotz data and have a nonzero vector obeying
+all $m$ conditions. Its quadratic form would contradict the last
+inequality. We have proved
+\begin{equation}\label{eq:cayleybound}
+    K(E)\leq CI\quad\text{locally off the Neumann spectrum},
+    \qquad \rank 1_{(C,\infty)}(K(E))\leq m
+\end{equation}
+near a resonance of multiplicity $m$, with $E$ nonresonant.
+
+\subsection{The constant mode contributes exactly one}
+
+To start the count, we must show that for small $E>0$ exactly one
+principal eigenphase of $U(E)$ is positive. The expansion
+\[
+    U(E)=I+\frac{iE|\Omega|}{2}(2P_0-P_1)+o(E)
+\]
+does not prove this: its infinite-dimensional zero eigenspace could
+produce additional positive phases at higher order.
+
+There is an exact rank-one argument. Put
+$q_E=\mathcal J_E1$, $b_E=A(E)q_E$, and
+$a_E=\ip{q_E}{b_E}$. The endpoint identities give
+\[
+    b_E=2+O(E)\text{ in }C^1[0,2\pi],\qquad
+    a_E=-2E|\Omega|+o(E)<0.
+\]
+The Schur complement
+\begin{equation}\label{eq:schur}
+    C_E=A(E)-a_E^{-1}b_E\otimes b_E
+\end{equation}
+is periodic and annihilates $q_E$ and every $\mathcal J_Eh$ with
+$h(0)=0$. On the positive Fourier space,
+\begin{equation}\label{eq:smallpositive}
+    C_E=D_+^{-1/2}(4I+O(E))D_+^{-1/2}\geq0
+\end{equation}
+as a quadratic form.
+The estimate follows from \eqref{eq:principal} and the small-energy
+resolvent estimate on mean-zero data. For the cut term, write
+$b_E=2+\beta_E$, $\|\beta_E\|_{C^1}=O(E)$.
+Subtracting $\beta_E\otimes\beta_E/a_E$ from the transport remainder
+makes it periodic with $H^1(\T^2)$ norm $O(E)$. Its normalization by
+$D_+^{1/2}$ on both sides is Hilbert--Schmidt, proving the norm estimate
+in \eqref{eq:smallpositive} \cite[Lemma 6.1]{TWN}.
+
+The annihilated directions complement $H_+$ for small $E$.
+For $g\in H_-$, choose the antiholomorphic function $h_g$ with
+$|D|(h_g\circ\gamma)=g$ and $h_g(0)=0$. Explicitly, for the normalized
+Fourier basis $\phi_n=(2\pi)^{-1/2}e^{in\theta}$,
+\[
+    h_g\circ\gamma=\sum_{n<0}\frac{g_n}{|n|}
+       (\phi_n-\phi_n(0)).
+\]
+Then $\mathcal J_Eh_g=g+O(E)g$ in $L^2$. Also
+\[
+    \int_0^{2\pi}q_E\,d\theta=-E\int_\Omega\mathcal V_E1
+       =-E|\Omega|+O(E^2).
+\]
+The normalized vector $q_E/\ip{q_E}{\phi_0}$ has constant Fourier
+coefficient one and an $L^2$ limit, where $\phi_0=(2\pi)^{-1/2}$.
+Replacing the constant mode by this vector is invertible in the limit;
+the difference from the identity is a square-zero rank-one map.
+It follows that $C_E\geq0$ on the entire space.
+
+Equation \eqref{eq:schur} now gives $\ind_-A(E)=1$: it is at most one
+because $a_E<0$, and at least one since $\ip{Aq_E}{q_E}=a_E<0$.
+The range identity in \eqref{eq:form} gives at most one positive
+principal phase. The trace of the principal logarithm is
+$iE|\Omega|/2$, so at least one such phase exists. This proves the
+required normalization.
+
+\subsection{The integer count}
+
+For nonresonant $E$, choose arguments in $(-2\pi,0)$ and set
+\[
+    \Phi_-(E)=\sum_{z\in\spec_p U(E)}\Arg_-z,\qquad
+    M(E)=\frac{E|\Omega|/2-\Phi_-(E)}{2\pi}.
+\]
+The sum includes multiplicity. There is no eigenvalue $1$ at
+nonresonance by \eqref{eq:fixed}. The upper Cayley bound leaves an empty
+arc immediately above $1$, so only finitely many terms lie on the upper
+semicircle; on the lower semicircle their absolute arguments are bounded
+by a constant times $|z-1|$. The sum is therefore absolutely convergent.
+The determinant identity \eqref{eq:n-trace} gives $M(E)\in\mathbb Z$.
+
+On a nonresonant interval, choose a logarithm cut in the empty upper arc,
+with logarithm zero at $1$. Trace-norm continuity makes $M$ continuous,
+and hence constant. Near a resonance of multiplicity $m$, choose one
+small angle $\varepsilon>0$ whose cut misses the spectrum throughout a
+neighborhood. Its logarithm gives a continuous integer $J_\varepsilon$,
+and \eqref{eq:cayleybound} says
+\[
+    M(E)=J_\varepsilon+n_{(0,\varepsilon)}(U(E)),\qquad
+    0\leq n_{(0,\varepsilon)}(U(E))\leq m.
+\]
+Hence the upward jump of $M$ is at most $m$.
+The small-energy argument gives $M=1$ below $\mu_1$.
+Adding the possible increases gives
+\[
+    M(E)\leq1+\sum_{0<\mu<E}\dim\ker(-\Delta_N-\mu)
+       =N_N^<(E).
+\]
+Neither $M$ nor the individual phases need to be monotone.
+
+Every unit-circle point other than $1$ satisfies
+$-\Arg_-z\geq|z-1|$. Consequently
+\begin{equation}\label{eq:n-count}
+    N_N^<(E)\geq\frac{E|\Omega|}{4\pi}
+       +\frac{\|U(E)-I\|}{2\pi}.
+\end{equation}
+Approaching resonances from below preserves the strict count and proves
+the same inequality there. Since $N_N^<(\mu_j)\leq j$,
+\begin{equation}\label{eq:n-remainder}
+    |\Omega|\mu_j+2\|U(\mu_j)-I\|\leq4\pi j.
+\end{equation}
+The fixed-space bound \eqref{eq:fixed} rules out $U(E)=I$ at every
+positive energy. This proves strictness for smooth domains.
+
+\section{Why the Neumann remainder survives a rough boundary}
+
+One cannot use Neumann domain monotonicity. Instead, smooth a Lipschitz
+Jordan domain using uniformly bi-Lipschitz maps $f_\varepsilon$ equal
+to the identity off a shrinking boundary collar
+\cite[Theorem 5.1 and Remark 5.3]{BZ}. Pulling the forms back to the
+fixed domain gives uniformly elliptic coefficients, equal to the
+original ones away from that collar. Min--max on each fixed finite
+trial space gives the upper eigenvalue limit. For the lower limit,
+pull back the first $j+1$ eigenfunctions, use compactness in $L^2$,
+and apply weak lower semicontinuity on fixed interior subdomains.
+This proves $\mu_j(\Omega_\varepsilon)\to\mu_j(\Omega)$ and area
+convergence.
+
+The transport needs only uniform convergence of curves and bounded
+length. Indeed, if their coefficients are $C_n,C$, the difference has
+a primitive $F_n$ with zero endpoint values and $\|F_n\|_\infty\to0$.
+Integration by parts gives
+\[
+    V_n^*V-I=\int W_n^*F_n'W
+       =\int W_n^*(C_nF_n-F_nC)W,
+\]
+and therefore
+\[
+    \|V_n^*V-I\|\leq\|F_n\|_\infty
+        \int(\|C_n\|+\|C\|)\longrightarrow0.
+\]
+This allows the energies to vary as well. No convergence of the
+boundary derivatives is required.
+
+The fixed-space injection \eqref{eq:fixed} remains valid on a Lipschitz
+Jordan curve, using the transport equation almost everywhere and the
+Lipschitz layer-potential jump relations. Passing
+\eqref{eq:n-remainder}, rather than just its strict consequence, to
+the limit preserves a positive remainder. This proves the Lipschitz
+part of Theorem~\ref{thm:tw}.
+
+\section{What changes for the unrestricted Dirichlet problem}
+
+\subsection{What these arguments supply}
+
+The old matched-impedance route in Note 08 used a Robin/DtN phase and
+still needed a sharp phase--area estimate. Its raw differentiated
+operator also had a trace-class obstruction; the later coarea argument
+did not remove the remaining budget inequality. The transport here is
+a different operator. Its commutator is finite rank, its trace is
+exactly geometric, and the boundary identities relate its phases to
+the actual eigenvalues. The new proof bypasses the missing estimate;
+it does not establish that old stronger Robin bound.
+
+The Dirichlet proof also supplies a useful distinction for our tail
+arguments. Positivity of a remainder becomes useful only after the
+full coefficient $4$ has already been obtained. The partial-trace
+estimate \eqref{eq:kyfan} supplies that coefficient; the tail then
+makes it strict. This does not estimate the different Bergman or
+Doppler tails appearing in earlier notes.
+
+The Neumann proof shows how an indefinite trace may still control a
+count. The required replacement is an exact boundary kernel and a
+multiplicity bound on phase escape, together with a normalization at
+zero. Its trace identity alone would not suffice. Whether a comparable
+quotient can handle hole-centered Dirichlet solutions is open.
+
+\subsection{Disconnectedness is not the remaining obstruction}
+
+If every connected component $\Omega_\ell$ is simply connected,
+Dirichlet counts add. For fixed $E>0$, each component satisfies
+\[
+    N_{D,\ell}^{\leq}(E)<\frac{E|\Omega_\ell|}{4\pi}.
+\]
+The bounded union has finite count, so only finitely many components
+are active. Summing their strict inequalities proves strict P\'olya
+for the union; if none is active the claim is immediate. In particular,
+univalent conformal images of disks, bounded convex domains, and their
+disjoint unions are no longer Dirichlet counterexample candidates.
+Their earlier computations remain useful as tests of proposed stronger
+estimates.
+
+For the weak all-domain inequality it would suffice to treat smooth
+connected domains with finitely many boundary components. Every bounded
+open set has an increasing exhaustion by relatively compact smooth open
+sets. Split each approximating set into its finitely many components,
+add the counts, and then pass to the limit by Dirichlet min--max and
+area convergence. The number and geometry of the holes cannot be fixed
+in advance.
+
+\subsection{What fails in an annulus}
+
+For $A_{a,b}=\{a<|z|<b\}$, positivity of relative Dirichlet transport
+survives. Use $\gamma_r(\theta)=re^{i\theta}$ and the rebased path
+$U_r=R_r^*V_r^*R_r$ from the Dirichlet proof. Set $Q_r=U_a^*U_r$,
+so $Q_a=I$. Then
+\[
+    -iQ_r^*Q_r'=L_r\geq0,\qquad
+    \Tr L_r=\pi Er,\qquad
+    \int_a^b\Tr L_r\,dr=\frac E2|A_{a,b}|.
+\]
+A direct boundary identity forcing all annular resonances to use this
+unchanged relative phase cannot hold in the proposed completed-turn form;
+see the dated update below.
+
+Entire Herglotz waves do not span all annular boundary data. In angular
+mode $n$, their traces on the two circles are proportional to
+\[
+    \bigl(J_n(ka),J_n(kb)\bigr).
+\]
+General annular solutions also have the independent radial solution
+$Y_n(kr)$. Away from a Dirichlet resonance its boundary vector is
+independent of the first one, so one direction is missing in every
+angular mode. This is an infinite-dimensional defect even for one hole.
+The actual resonances satisfy
+\[
+    J_n(ka)Y_n(kb)-Y_n(ka)J_n(kb)=0.
+\]
+The missing boundary directions prevent the simply connected density
+argument from detecting general annular resonances.
+
+Allowing sources inside the hole repairs the missing solutions but
+breaks the present Hilbert-space construction. For $u(z)=Y_0(k|z|)$,
+\[
+    \left(\frac{2i}{k}\right)^n\partial^nu
+       =(-i)^ne^{-in\theta}Y_n(kr),\qquad
+    |Y_n(kr)|\sim\frac{(n-1)!}{\pi}
+       \left(\frac2{kr}\right)^n
+\]
+at fixed $r>0$; see \cite[Sections 10.6 and 10.19]{DLMF}.
+The normalized derivative sequence is not in $\ell^2$.
+A factorial change of weights changes the bounded shift and its simple
+commutator. For the Neumann construction there is also a period
+obstruction: an antiholomorphic function on an annulus need not have
+a single-valued primitive, for example $1/\bar z$.
+
+Cutting an annulus along a curve does not resolve this. The cut creates
+an artificial boundary. Dirichlet conditions there raise the eigenvalues,
+so P\'olya for the cut domain gives no lower bound for the original
+ones. The transport identity also acquires forcing from the values
+on that curve, which the physical boundary data do not control.
+
+\paragraph{Update, 12 October 2026.}
+The investigation recorded in
+\href{../circular-holes/2026-10-09-holes-boundary-transport.tex}{the 9 October holes report}
+proves completeness after adjoining all multipoles at one point in each
+hole, and proves exact full Dirichlet and Neumann phase identities on
+smooth simply connected pieces. It also refutes the unchanged relative
+completed-turn comparison. The supplied successor
+\href{../circular-holes/2026-10-12-holonomy-extensions.tex}{the holonomy-extensions manuscript}
+strengthens the annular example: at energy one, for sufficiently small
+$a>0$ and $b=j_{2,1}+a^3$, the physical count is five but the radial-cut
+count and completed turns are four. Its clockwise convention reverses
+ours. The earlier audited arguments and the supplied successor's bounded
+incorporation checks are distinct evidence.
+
+The remaining question is a changed coupled phase representation or a
+sharp transmission-index estimate retaining the unfinished phases.
+Regular finite-dimensional feedback preserves completed turns and cannot
+repair this undercount. The successor also supplies an endpoint-exact
+obstacle-index formulation and restricted geometric bounds; neither
+proves the general area estimate. Circular annuli already satisfy
+Dirichlet P\'olya by a different argument \cite{FLPS}, so these are tests
+of a proposed extension mechanism. General multiply connected domains
+and uniform control under degenerating holes remain open.
+
+\begin{thebibliography}{9}
+\bibitem{TWD}
+Q.~Tang and Z.~Wang,
+\emph{The strict Dirichlet P\'olya inequality on simply connected planar domains},
+supplied version 7, 2026, Sections 2--6.
+\href{https://github.com/QuanyuTang/polya-dirichlet-simply-connected-formalization-Palomar-version/tree/ba3690bfd48618cf48da07fa4555382bd9852ff3}{Pinned manuscript and accompanying source}.
+\bibitem{TWN}
+Q.~Tang and Z.~Wang,
+\emph{The Neumann P\'olya inequality on simply connected planar domains},
+supplied version 3, 2026, Sections 2--8.
+Local manuscript: \href{2026-10-09-simply-connected-preprints.tex}{the retained Neumann preprint}.
+\href{https://github.com/QuanyuTang/polya-neumann-simply-connected-formalization-Palomar-version-v2/tree/9cc94306a4d35e1cfaca22ae4cd6aab36198fb2a}{Accompanying formalization repository at the inspected revision}.
+\bibitem{BZ}
+J.~M.~Ball and A.~Zarnescu,
+\emph{Partial regularity and smooth topology-preserving approximations of rough domains},
+Calc. Var. Partial Differential Equations \textbf{56} (2017), article 13.
+\href{https://arxiv.org/abs/1312.5156}{arXiv:1312.5156},
+Theorem 5.1 and Remark 5.3.
+\bibitem{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. Lond. Math. Soc. \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.6}{Section 10.6} and
+\href{https://dlmf.nist.gov/10.19#E2}{equation 10.19.2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1043 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19
+% Merged from: RESULT.md; roadmap.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Research target}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\DeclareMathOperator{\diag}{diag}
+\title{A roadmap to planar Dirichlet P\'olya\protect\\through the topology of spectral optimizers}
+\author{Self-contained research handoff}
+\date{14 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+The proposed strategy is to replace a hypothetical P\'olya counterexample
+by a smooth global spectral optimizer and then use minimizing stability to
+exclude holes. The simply connected theorem would finish the argument.
+We give the reduction, including an explicit finite-parameter objective
+whose minimizers have simple first eigenvalues while retaining a strict
+P\'olya deficit. We derive the actual second variation, including its
+positive spectral-Hessian term, and reduce a natural family of hole
+variations to an explicit matrix inequality. Optimizing against dilation
+provides an additional rank-one term. The central unproved task is an
+upper bound on this complete response matrix that contradicts stability
+in the violating regime. A weighted Reilly identity explains the
+topological mechanism, but supplies no sign by itself. The document
+specifies calculations, alternative closure lemmas, falsification tests,
+and the exact standard for a completed investigation. No all-domain proof
+is claimed. All dependencies needed to understand the programme are
+stated here; external results have bibliographic references.
+\end{abstract}
+\tableofcontents
+
+\section{Mission, scope, and the shortest proof architecture}
+For every nonempty bounded open $\Omega\subset\R^2$, let
+$0<\lambda_1(\Omega)\le\lambda_2(\Omega)\le\cdots$ be the Friedrichs
+Dirichlet eigenvalues, with multiplicity. The target is
+\begin{equation}\label{eq:polya}
+ |\Omega|\lambda_k(\Omega)\ge4\pi k\qquad(k\ge1).
+\end{equation}
+The original domain need not be connected, regular, convex, or finitely
+connected. The form domain is $H_0^1(\Omega)$; area is ordinary Lebesgue
+measure. A strict violation means
+\begin{equation}\label{eq:deficit}
+ t_\Omega:=\frac{|\Omega|\lambda_k(\Omega)}{4\pi k}\le1-\delta
+ \quad\text{for some }0<\delta<\tfrac12.
+\end{equation}
+Every strict violation permits such a smaller positive $\delta$.
+
+The programme has four links:
+\begin{enumerate}
+\item Transfer \eqref{eq:deficit} to a bounded connected analytic global
+minimizer of an explicitly specified, strictly increasing spectral objective.
+\item Choose the objective so that its first $k$ eigenvalues are simple
+and separated from the rest. This is a conclusion of minimality, not an
+assumption on the counterexample.
+\item Prove that an optimizer retaining the deficit cannot have a hole.
+The main proposed method is an explicit second-variation test.
+\item Apply the simply connected P\'olya theorem to obtain a contradiction.
+\end{enumerate}
+The third link is open. The first two links and the identities used to
+formulate the third are developed below with stated external inputs.
+The receiving investigator should try to prove the quantitative missing
+lemma, and should reject or replace it if a precise obstruction appears.
+
+\paragraph{Status convention.}
+An \emph{external input} is a cited theorem adopted here, not reproved.
+A proposition with a proof is a deduction supplied in this document.
+A \emph{research target} is unproved, even if it would immediately imply
+\eqref{eq:polya}. A proposed estimate must not be used as a premise while
+claiming to prove that same estimate. The assignment is a proof investigation;
+failure of this route would not refute P\'olya.
+
+\section{External inputs and their exact roles}\label{sec:inputs}
+The following are the only substantial imported results in the main reduction.
+\begin{enumerate}
+\item \textbf{Simply connected P\'olya.} Tang--Wang
+\cite[Theorem 1.2]{TW} assert the strict inequality
+$|D|\lambda_j(D)>4\pi j$ on every nonempty bounded simply connected planar
+domain. The weak consequence suffices here. This is used as an external
+preprint theorem; its proof is not reconstructed in this document.
+\item \textbf{Existence.} Mazzoleni--Pratelli
+\cite[Theorem A]{MP} give a bounded area-one quasi-open minimizer for a
+lower semicontinuous coordinatewise increasing function of the first $k$
+Dirichlet eigenvalues. The open and quasi-open infima agree.
+\item \textbf{Regularity and connectedness.} For a translation-invariant
+problem $F(\lambda_1,\ldots,\lambda_k)+|D|$ with uniformly positive and
+bounded coordinate derivatives, Kriventsov--Lin
+\cite[Theorem 1.1, Lemma 2.6, Theorem 9.4]{KL} give a connected open
+representative, with finitely many analytic boundary curves in dimension two.
+Their Remark 3.5 also explains the simplicity mechanism used below.
+\end{enumerate}
+These inputs are sufficient for arbitrary initial bounded open sets:
+the optimization step itself supplies the regular domain on which all
+subsequent calculations occur. No regularity of the original counterexample
+is inferred or required. Constants in the regularity theorem may depend on
+$k$ and the objective. No uniform curvature, reach, spectral-gap, or
+boundary-chart bound is imported.
+
+We also use standard min--max, smooth-domain Hadamard variation, and
+uniqueness for the Cauchy problem for a Laplace eigenfunction. The relevant
+variation formulas are derived below in the regime actually used.
+For the initial multiple-eigenvalue splitting, the boundary matrix is
+stated explicitly; a general reference is \cite{ST}.
+
+\section{A regularization that also removes multiplicities}\label{sec:regularization}
+The familiar objective
+\begin{equation}\label{eq:oldF}
+ F_{k,\varepsilon}=\lambda_k+\frac{\varepsilon}{k}\sum_{j\le k}\lambda_j
+\end{equation}
+is strictly increasing and can preserve a counterexample. It need not be
+twice differentiable under shape changes at a multiple top eigenvalue.
+The general weighted boundary condition for a nonsmooth objective does
+not imply stability of the smooth weighted sum using those same weights.
+To avoid this difficulty, use a different finite-parameter objective.
+
+Fix $k\ge1$ and $0<\delta<1/2$. Choose
+\begin{equation}\label{eq:parameters}
+ \eta=\frac\delta8,\qquad
+ p\in\{2,3,\ldots\},\qquad k^{1/p}\le1+\frac\delta4,
+ \qquad b_j=2-\frac jk\quad(1\le j\le k).
+\end{equation}
+For $k=1$, take $p=2$. For $k>1$, any integer at least
+$\max\{2,\log k/\log(1+\delta/4)\}$ works. Define, on the positive
+spectral cone,
+\begin{equation}\label{eq:G}
+ s(x)=\left(\sum_{j=1}^k x_j^p\right)^{1/p},\qquad
+ \calG(x)=s(x)+\frac\eta k\sum_{j=1}^k b_jx_j.
+\end{equation}
+Coordinates are always ordered eigenvalues when evaluated on a domain.
+The function itself is smooth on the positive cone and homogeneous of degree one.
+
+\begin{lemma}[Bounds and nondegeneracy]\label{lem:G}
+For $0<x_1\le\cdots\le x_k$,
+\begin{equation}\label{eq:Gbounds}
+ x_k\le\calG(x)\le(k^{1/p}+2\eta)x_k
+ \le(1+\delta/2)x_k.
+\end{equation}
+Writing $g_j=\partial_j\calG$, one has
+\begin{equation}\label{eq:derivatives}
+ g_j=(x_j/s)^{p-1}+\frac\eta k b_j,
+ \qquad \frac\eta k\le g_j\le1+\frac{2\eta}{k}.
+\end{equation}
+At a tie $x_j=x_{j+1}$, $g_j-g_{j+1}=\eta/k^2>0$.
+\end{lemma}
+\begin{proof}
+The $\ell^p$ norm lies between $x_k$ and $k^{1/p}x_k$,
+and $1\le b_j<2$. Differentiation gives \eqref{eq:derivatives}.
+At a tie the norm derivatives cancel and the linear weights have the stated drop.
+\end{proof}
+The derivative bounds in \eqref{eq:derivatives} hold on the entire positive
+cone, whether or not the coordinates are ordered. Ordering is needed only
+for the comparison with $x_k$ in \eqref{eq:Gbounds}.
+Only positive spectra occur. If a global definition outside the positive
+cone is required in an existence formulation, a continuous monotone
+extension using positive parts has the same spectral minimization problem.
+Regularity uses the smooth positive-cone formula and its displayed bounds.
+
+\begin{proposition}[A counterexample gives a regular minimizing counterexample]
+\label{prop:replacement}
+Assuming the existence and regularity inputs of Section~\ref{sec:inputs},
+if $U$ satisfies \eqref{eq:deficit}, an area-one global minimizer $S$ of
+$\calG(\lambda_1,\ldots,\lambda_k)$ can be chosen bounded, connected and
+with analytic boundary, and satisfies
+\begin{equation}\label{eq:retained}
+ \frac{\lambda_k(S)}{4\pi k}
+ \le(1+\delta/2)(1-\delta)
+ =1-\delta/2-\delta^2/2<1-\delta/2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Scale $U$ to area one. Minimality and \eqref{eq:Gbounds} give
+$\lambda_k(S)\le\calG(S)\le\calG(U)\le(1+\delta/2)\lambda_k(U)$.
+This proves \eqref{eq:retained}. Let $f=\calG(S)>0$.
+Homogeneity and the fixed-area minimum imply
+$|V|\calG(V)\ge f$ for every finite-area admissible competitor.
+Thus $\calG(V)+|V|\ge2\sqrt f$, with equality on $f^{1/4}S$.
+The penalized problem has the positive derivative bounds in
+\eqref{eq:derivatives}, so the regularity and connectedness input applies.
+Scaling back preserves these properties.
+\end{proof}
+This reduction uses a finite $p$ for each fixed $k,\delta$.
+There is no passage $p\to\infty$ of optimizers or Hessians.
+
+\subsection{Why the first eigenvalues of this optimizer are simple}
+\begin{proposition}[Simplicity forced by decreasing weights at ties]
+\label{prop:simplicity}
+Every smooth local minimizer of $c\calG+|D|$, $c>0$, has
+\begin{equation}\label{eq:simple}
+ \lambda_1<\lambda_2<\cdots<\lambda_k<\lambda_{k+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Work before choosing differentiable individual branches.
+Partition all eigenvalues up to and including the entire cluster containing
+$\lambda_k$ into equal-eigenvalue blocks $I=[r,s]$. Put
+$a_j=c\partial_j\calG$ for $j\le k$, and $a_j=0$ for $j>k$.
+Within any multiple block intersecting the first $k$ indices,
+$a_r>a_s$; all block differences are nonnegative.
+
+For an orthonormal real basis of a block write
+$v_I(x)=(\partial_\nu u_r(x),\ldots,\partial_\nu u_s(x))$.
+The ordered right derivatives under outward normal speed $f$ are the
+ordered eigenvalues of
+\[
+ M_I(f)=-\int_{\partial D}f\,v_Iv_I^T\dd s.
+\]
+At a boundary point $x$, choose nonnegative smooth boundary bumps of
+integral one converging to a point mass at $x$. For the outward bump
+$M_I\to-v_I(x)v_I(x)^T$; for the inward bump its sign reverses.
+Local minimality in both directions, followed by this limit, gives
+\[
+ \sum_I a_r|v_I(x)|^2\le1,
+ \qquad
+ \sum_I a_s|v_I(x)|^2\ge1.
+\]
+Only one eigenvalue of either limiting rank-one matrix is nonzero;
+it is assigned to the first index for the outward bump and the last
+index for the inward bump. Consequently
+\[
+ \sum_I(a_r-a_s)|v_I(x)|^2\le0.
+\]
+All terms are nonnegative. A multiple block intersecting the first $k$
+would therefore have all its normal derivatives zero on the whole
+boundary. Together with the Dirichlet condition, boundary Cauchy uniqueness
+contradicts a nonzero eigenfunction. This excludes both internal ties and
+a tie across the cutoff.
+\end{proof}
+The boundary is already analytic by Proposition~\ref{prop:replacement},
+so the pointwise boundary argument is legitimate. For each fixed bump the
+shape variation is taken sufficiently small; no uniform tubular radius for
+the shrinking sequence of bumps is assumed. This argument is the explicit
+version of the mechanism in \cite[Remark 3.5]{KL}.
+
+\section{Normalization and the exact global comparison}\label{sec:normalization}
+Scale $S$ to $D$ with $\lambda_k(D)=1$. Write
+\begin{equation}\label{eq:normal}
+ A=|D|,\quad x_j=\lambda_j(D),\quad
+ g=\calG(x),\quad c=A/g,\quad
+ \calJ(V)=c\calG(\lambda(V))+|V|.
+\end{equation}
+Then $D$ is a global minimizer of $\calJ$, $\calJ(D)=2A$, and
+\begin{equation}\label{eq:productmin}
+ |V|\calG(V)\ge A g\qquad\text{for every admissible }V.
+\end{equation}
+Indeed, fixed-area minimality gives the product inequality, and
+$c\calG(V)+|V|\ge2\sqrt{c|V|\calG(V)}\ge2A$.
+The retained regime is
+\begin{equation}\label{eq:smallarea}
+ A<4\pi k(1-\delta/2),\qquad x_k=1.
+\end{equation}
+All subsequent local calculations use this fixed $c$; it is not varied
+along a deformation. The global comparison \eqref{eq:productmin} remains
+available if the local stability route fails.
+
+\begin{target}[Topological closure]\label{target:topology}
+For the parameters \eqref{eq:parameters}, rule out a bounded connected
+analytic global minimizer satisfying \eqref{eq:smallarea} and having at
+least one hole. It is enough to prove this for one chosen minimizer in
+each counterexample reduction.
+\end{target}
+\begin{corollary}[Payoff of the target]\label{cor:closure}
+If Target~\ref{target:topology} holds for all $k$ and $0<\delta<1/2$,
+then \eqref{eq:polya} holds for every nonempty bounded open planar set.
+\end{corollary}
+\begin{proof}
+A strict violation yields $D$ as above. The target makes $D$ simply
+connected, and the external simply connected theorem contradicts
+$A\lambda_k(D)<4\pi k$.
+\end{proof}
+One does not need to classify all spectral optimizers or prove that every
+optimizer for every increasing objective is simply connected.
+
+\section{Boundary identities and the topological invariant}\label{sec:identities}
+Let $\Gamma_0$ be the outer boundary and
+$\Gamma_1,\ldots,\Gamma_h$ the inner boundaries. The normal $\nu$ points
+out of the material domain, hence into a hole on an inner component.
+Define signed curvature by $D_\tau\nu=\kappa\tau$. An outer circle has
+$\kappa=1/R$ and an inner circle $\kappa=-1/r$.
+Let $u_j$ be real $L^2$-normalized eigenfunctions, $j\le k$, and set
+\begin{equation}\label{eq:weights}
+ p_j=\partial_\nu u_j,\qquad
+ a_j=c\partial_j\calG(x)>0.
+\end{equation}
+Here $p_j$ is a boundary function; the unindexed $p$ is the finite exponent.
+By simplicity, these are genuine derivatives of the actual objective.
+
+For a smooth normal speed $f$, Hadamard's formula gives
+\begin{equation}\label{eq:first}
+ \ell_j(f):=\lambda_j'(f)=-\int_{\partial D}fp_j^2\dd s,
+ \qquad A'(f)=\int_{\partial D}f\dd s.
+\end{equation}
+Stationarity for all $f$ implies the pointwise identity
+\begin{equation}\label{eq:bernoulli}
+ \sum_{j=1}^k a_jp_j^2=1\quad\text{on }\partial D.
+\end{equation}
+
+\begin{proposition}[Rellich and Reilly identities]\label{prop:reilly}
+With these conventions,
+\begin{align}
+ \sum_j a_j\lambda_j&=A,\label{eq:rellich}\\
+ \sum_j a_j\left(\lambda_j^2-\norm{D^2u_j}_{L^2(D)}^2\right)
+ &=2\pi(1-h).\label{eq:reilly}
+\end{align}
+\end{proposition}
+\begin{proof}
+For $d(x)=x\cdot\nu$, dilation gives $\ell_j(d)=-2\lambda_j$.
+Multiply by $a_j$, use \eqref{eq:bernoulli}, and apply the divergence
+theorem to obtain $2\sum a_j\lambda_j=\int d=2A$.
+This also follows from Euler homogeneity, $c\sum g_jx_j=cg=A$.
+
+For a smooth Dirichlet function $u$,
+\[
+ \operatorname{div}\bigl((\Delta u)\nabla u-(D^2u)\nabla u\bigr)
+ =(\Delta u)^2-|D^2u|^2.
+\]
+On the boundary, $\nabla u=u_\nu\nu$ and
+$D^2u(\tau,\tau)=\kappa u_\nu$, so the flux is $\kappa u_\nu^2$.
+Integrate, sum with weights, and use \eqref{eq:bernoulli}:
+\[
+ \sum_j a_j\int_D((\Delta u_j)^2-|D^2u_j|^2)
+ =\int_{\partial D}\kappa\dd s=2\pi(1-h).
+\]
+Normalization and $\Delta u_j=-\lambda_ju_j$ prove the claim.
+\end{proof}
+This is a direct planar form of the Reilly identity \cite{Reilly}.
+
+\begin{target}[A possible curvature closure]\label{target:reilly}
+Use global minimality and the deficit to prove that the left side of
+\eqref{eq:reilly} is strictly positive.
+\end{target}
+Strict positivity gives $h=0$. Nonnegativity gives only $h\le1$;
+it leaves all doubly connected domains, not just circular annuli.
+The identity itself is not a stability inequality. Moreover it contains
+no explicit $k$ once the weights are forgotten. Any proof must retain
+their connection to the spectral objective or otherwise recover rank
+information. The more concrete test below is intended to expose the
+missing estimate instead of assuming this sign.
+
+\section{The complete shape Hessian}\label{sec:hessian}
+Use the normal graph $x\mapsto x+tf(x)\nu(x)$ on $\partial D$.
+For fixed $f$, it is an admissible deformation for sufficiently small $|t|$.
+Because the full functional is stationary, its Hessian depends only on
+the first normal speed; changing the second-order path acceleration
+adds a first-variation term, which vanishes for $\calJ$.
+
+\subsection{The eigenfunction response}
+Let $w_j(f)$ be the Eulerian shape derivative in the normalization
+$\int_Du_jw_j=0$. It is the unique solution of
+\begin{equation}\label{eq:response}
+ \begin{cases}
+ (-\Delta-\lambda_j)w_j=\ell_j(f)u_j&\text{in }D,\\
+ w_j=-fp_j&\text{on }\partial D,\\
+ \displaystyle\int_Du_jw_j=0.
+ \end{cases}
+\end{equation}
+The resonant compatibility condition is exactly \eqref{eq:first}.
+Analytic boundary and smooth $f$ give the regularity needed below. Define
+\begin{equation}\label{eq:qj}
+ q_j(v,w)=\int_D(\nabla v\cdot\nabla w-\lambda_jvw),
+ \qquad q_j(v)=q_j(v,v).
+\end{equation}
+This form is evaluated on the actual responses in $H^1(D)$, which usually
+do not vanish on the boundary.
+
+\begin{lemma}[Individual second variation]\label{lem:second}
+For a simple eigenvalue,
+\begin{equation}\label{eq:lambda-second}
+ \lambda_j''(f)=2q_j(w_j(f))+
+ \int_{\partial D}\kappa p_j^2f^2\dd s.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Along a normal graph the material derivative of $p_j$ is
+$\partial_\nu w_j+f\partial_{\nu\nu}u_j$.
+The boundary equation gives $\partial_{\nu\nu}u_j=-\kappa p_j$,
+and the boundary measure derivative is $\kappa f\dd s$.
+Differentiating $-\int fp_j^2$ gives
+$-2\int fp_j\partial_\nu w_j+\int\kappa f^2p_j^2$.
+Green's formula, \eqref{eq:response}, and orthogonality imply
+$q_j(w_j)=\int_{\partial D}w_j\partial_\nu w_j
+=-\int fp_j\partial_\nu w_j$. This proves the formula.
+\end{proof}
+
+Write $H= D^2\calG(x)$ for the ordinary $k\times k$ spectral Hessian.
+The linear term in \eqref{eq:G} contributes nothing to $H$; explicitly
+\begin{equation}\label{eq:spectralhessian}
+ H_{ij}=(p-1)\left[s^{1-p}x_i^{p-2}\delta_{ij}
+ -s^{1-2p}x_i^{p-1}x_j^{p-1}\right].
+\end{equation}
+For any $v\in\R^k$,
+\begin{equation}\label{eq:Hpositive}
+ v^THv=(p-1)s^{1-p}\left[
+ \sum_jx_j^{p-2}v_j^2-
+ \frac{(\sum_jx_j^{p-1}v_j)^2}{s^p}\right]\ge0.
+\end{equation}
+Cauchy--Schwarz proves positivity; its kernel is the span of $x$.
+
+\begin{proposition}[Actual stability inequality]\label{prop:stability}
+For every smooth normal speed $f$,
+\begin{equation}\label{eq:Q}
+ \boxed{\quad
+ \calQ(f):=\calJ''(f)
+ =2\sum_ja_jq_j(w_j(f))
+ +2\int_{\partial D}\kappa f^2\dd s
+ +c\,\ell(f)^TH\ell(f)\ge0.
+ \quad}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply the chain rule and Lemma~\ref{lem:second}.
+The two curvature terms are the weighted eigenvalue contribution,
+using \eqref{eq:bernoulli}, and $A''=\int\kappa f^2$.
+The chain rule supplies $c\ell^TH\ell$.
+Global minimality implies nonnegative second variation.
+\end{proof}
+The last term is nonnegative and cannot be discarded when trying to
+derive a stronger necessary stability inequality. It disappears if
+$\ell(f)$ is proportional to $x$, in particular if every $\ell_j(f)=0$.
+Those constraints may eliminate the useful hole variations. They must be
+enforced by an explicit construction, not assumed to cost nothing.
+
+\subsection{A convergent reduced-resolvent representation}
+This formulation makes the spectral signs and the infinite tail precise.
+Choose any $H^2$ lifting $\phi_j(f)$ of $-fp_j$, adjusted so that
+$\ip{\phi_j}{u_j}=0$. Let $P_j$ be the $L^2$ projection onto $u_j$,
+$L_j=-\Delta-\lambda_j$, and
+\[
+ R_j=\bigl(L_j\vert_{u_j^\perp}\bigr)^{-1}
+ \quad\text{with Dirichlet domain},\qquad
+ z_j=(I-P_j)L_j\phi_j.
+\]
+Green's formula gives $\ip{L_j\phi_j}{u_j}=\ell_j(f)$. Hence
+\begin{align}
+ w_j&=\phi_j-R_jz_j,\label{eq:resolventresponse}\\
+ q_j(w_j)&=q_j(\phi_j)-\ip{z_j}{R_jz_j}.\label{eq:resolventenergy}
+\end{align}
+The last scalar has the convergent expansion
+\begin{equation}\label{eq:resolventsum}
+ \ip{z_j}{R_jz_j}
+ =\sum_{n\ne j}\frac{|\ip{z_j}{u_n}|^2}{\lambda_n-\lambda_j}.
+\end{equation}
+It converges absolutely for this $L^2$ source and fixed simple eigenvalue.
+In \eqref{eq:resolventenergy}, modes below $\lambda_j$ contribute
+positively and modes above it negatively. The lifting term also remains.
+Changing the lifting does not change the final response energy.
+
+Do not expand the nonzero-trace function $w_j$ and identify its $H^1$
+energy with a Dirichlet spectral energy sum: that step is generally invalid.
+The regular lift in \eqref{eq:resolventsum} is what makes the representation
+legitimate. A truncated calculation must enclose the omitted tail and the
+gap denominators. Simplicity at a fixed optimizer supplies no uniform gap.
+
+\section{An explicit matrix test for holes}\label{sec:matrix}
+Let $f_i$ be the smooth boundary function equal to one on $\Gamma_i$ and
+zero on every other component, for $1\le i\le h$. A positive $f_i$ moves
+the material boundary into the hole, shrinking that hole. This is a local
+variation; it does not fill the hole in one step.
+
+The harmonic measure $\omega_i$, defined by $\Delta\omega_i=0$ in $D$
+and $\omega_i|_{\Gamma_j}=\delta_{ij}$ (including $\Gamma_0$), is a
+canonical extension of $f_i$. Its normal derivative is a different speed
+and does not have the constant-curvature integral used here.
+
+Set
+\begin{align}
+ w_{ji}&=w_j(f_i),&
+ L_{ji}&=-\int_{\Gamma_i}p_j^2\dd s,\label{eq:Lmatrix}\\
+ B_{i\ell}&=\sum_ja_jq_j(w_{ji},w_{j\ell}),&
+ \calC&=B+\frac c2 L^THL.\label{eq:Cmatrix}
+\end{align}
+These are full responses on $D$: no hole is treated as spectrally isolated.
+For $f_z=\sum_i z_if_i$, Gauss--Bonnet on each inner curve gives
+\begin{equation}\label{eq:holeQ}
+ \frac12\calQ(f_z)=z^T(\calC-2\pi I_h)z.
+\end{equation}
+Thus stability forces $\calC\succeq2\pi I_h$. The negative contribution
+$-2\pi$ per inner component is exact even for nonconvex hole boundaries.
+The entire question is whether the compensating matrix is large enough.
+
+\subsection{Optimize against dilation before estimating the matrix}
+Let $d=x\cdot\nu$ and $m(f)=\int_{\partial D}f\dd s$.
+Homogeneity and stationarity give the exact identities
+\begin{equation}\label{eq:dilation}
+ \calQ(d,d)=8A,\qquad \calQ(f,d)=4m(f).
+\end{equation}
+To check the mixed formula, use the two-parameter family $sD_t$:
+\[
+ \calJ(sD_t)=cs^{-2}\calG(D_t)+s^2|D_t|,
+ \qquad c\calG'(D_t)|_{t=0}=-m(f).
+\]
+The mixed derivative at $(s,t)=(1,0)$ is $4m(f)$.
+Minimizing $\calQ(f+ad)$ in $a$ yields
+\begin{equation}\label{eq:reducedQ}
+ \calQ(f)-\frac{2m(f)^2}{A}\ge0,
+ \qquad a_*=-\frac{m(f)}{2A}.
+\end{equation}
+This is also the Hessian of $c\calG$ at fixed area, implemented by rescaling
+the varied domain to area $A$. It is stronger than using the hole speed alone.
+
+Let $P_i=|\Gamma_i|$ and $P=(P_1,\ldots,P_h)^T$.
+Define the complete compensated response matrix
+\begin{equation}\label{eq:K}
+ \boxed{\qquad
+ \calK=B+\frac c2L^THL-\frac{PP^T}{A}.
+ \qquad}
+\end{equation}
+Then every such optimizer satisfies
+\begin{equation}\label{eq:matrixnecessary}
+ \boxed{\calK\succeq2\pi I_h.}
+\end{equation}
+Adding dilation does not cancel the spectral-Hessian term:
+$\ell(d)=-2x$ and $Hx=0$, so that term is unchanged. The improvement is
+the separate explicit rank-one subtraction in \eqref{eq:K}.
+
+\begin{target}[The main quantitative instability lemma]\label{target:matrix}
+For a global minimizer furnished by Sections~\ref{sec:regularization}--
+\ref{sec:normalization}, with $h\ge1$ and the retained deficit
+\eqref{eq:smallarea}, prove
+\begin{equation}\label{eq:mainmissing}
+ \lambda_{\min}(\calK)<2\pi.
+\end{equation}
+All terms are defined by \eqref{eq:response}, \eqref{eq:spectralhessian},
+and \eqref{eq:Lmatrix}--\eqref{eq:K}.
+\end{target}
+This contradicts \eqref{eq:matrixnecessary} and proves
+Target~\ref{target:topology}. Sufficient stronger estimates include
+$\tr\calK<2\pi h$, or a specified $z\ne0$ with
+$z^T\calK z<2\pi|z|^2$. The trace criterion is legitimate here because
+the actual objective is smooth and the matrix indexes independent boundary
+speeds. It must not be confused with a trace criterion for branches of a
+multiple ordered eigenvalue.
+
+The quantitative lemma is a proposal, not a consequence of the displayed
+identities. The constant-component family may be too small. A negative
+direction in the full boundary Hessian would also suffice, even if
+\eqref{eq:mainmissing} is not the right way to find it.
+
+\section{The first investigation: one hole, all response terms}\label{sec:firsttest}
+For $h=1$, the target becomes the scalar inequality
+\begin{equation}\label{eq:onehole}
+ \sum_ja_jq_j(w_{j1})+
+ \frac c2\ell_1^TH\ell_1-\frac{P_1^2}{A}<2\pi,
+ \qquad (\ell_1)_j=-\int_{\Gamma_1}p_j^2.
+\end{equation}
+This is the recommended first calculation. Its inputs are fixed by the
+optimizer, and each term has a defined sign or a defined source of
+indefiniteness. A bound on only the curvature or only the negative high-mode
+tail is insufficient.
+
+\paragraph{Task 1: exact algebra before estimates.}
+Choose smooth liftings of $-p_j$ on the inner component and zero on the
+outer component. Insert \eqref{eq:resolventenergy} into
+\eqref{eq:onehole}, expand the cross terms, and look for cancellations
+using \eqref{eq:bernoulli}, \eqref{eq:rellich}, and homogeneity.
+Harmonic measure and conformal coordinates on a doubly connected domain
+are natural ways to organize the liftings. Their Dirichlet energy is a
+capacity; no universal area bound for that capacity is assumed.
+
+\paragraph{Task 2: locate the indispensable global input.}
+The response PDE and boundary identity express local stationarity.
+If an estimate needs a stronger fact, derive it from
+\eqref{eq:productmin}. A promising comparison changes the inner boundary
+and redistributes the recovered area elsewhere, retaining the entire
+first $k$ spectrum. It must estimate $|V|\calG(V)$, not just a selected
+eigenfunction or an individual branch.
+
+For example, if a hole of area $b$ is filled to give an admissible open
+domain $V$, minimality requires
+\[
+ \calG(V)\ge\frac{A}{A+b}\calG(D).
+\]
+A strict reverse inequality would rule out the hole. The factor
+$A/(A+b)$ is the exact area payment; proving only $\calG(V)\le\calG(D)$
+does not meet it.
+
+\paragraph{Task 3: a diagnostic model with honest hypotheses.}
+Circular annuli are useful for signs, normalizations, resonant solutions,
+and the two boundary components. They have angular multiplicities, so for
+$k\ge2$ they are generally not optimizers of the simple-spectrum objective
+\eqref{eq:G}. Use an isolated simple radial branch to test the individual
+formula, or a full block calculation, or a small nonsymmetric perturbation
+whose selected eigenvalues are verified simple. Do not insert an arbitrary
+annulus into the optimizer-only Bernoulli or stability identities.
+
+\paragraph{Go/no-go outcome.}
+Continue the constant-component programme if the calculation produces an
+upper response estimate with a demonstrable deficit-dependent gain.
+If an unavoidable positive term defeats the proposed bound, identify it
+and test whether nonconstant speeds can reduce it. An unfavorable ordinary
+domain is not a counterexample to a lemma restricted to global minimizers.
+A stationary example is not a globally minimizing example either.
+
+\section{Concrete ways to seek the missing upper bound}\label{sec:mechanisms}
+\subsection{Harmonic measures and the full reduced resolvent}
+The most direct approach is to choose liftings adapted to $\omega_i$ and
+bound the quadratic form \eqref{eq:K}. The desired estimate is an
+\emph{upper} bound: small response permits negative curvature to dominate.
+Proving response positivity has the wrong direction for this purpose.
+The low modes in \eqref{eq:resolventsum} cost positively in the response;
+the high modes can compensate, but dropping them gives only the particular
+upper bound thereby justified, which may be much too large.
+
+Work first with the whole one-hole resolvent. Determine whether a
+commutator identity involving $\omega_i$ and $-\Delta$ converts enough of
+the response into local energy. Keep $\nabla\omega_i$ terms, boundary terms,
+the projection onto $u_j$, and all spectral denominators. A useful lemma
+must identify its dependence on $A,k,p,\eta$ and on the spectral gaps.
+If gap dependence cannot be eliminated, explain why the optimizer
+structure controls it; simplicity alone does not.
+
+\subsection{A specific harmonic-field commutator calculation}
+There is a second, explicitly computable family of speeds. Fix a harmonic
+measure $\omega_i$ and let
+\[
+ X_i=\nabla\omega_i,\qquad
+ f=X_i\cdot\nu=\partial_\nu\omega_i.
+\]
+Now $\operatorname{div}X_i=0$ in $D$ and
+$\int_{\partial D}f=0$. This is a different family from the constant
+component speeds in Section~\ref{sec:matrix}; its curvature integral is
+not a multiple of $2\pi$. The smooth lifting
+\begin{equation}\label{eq:harmoniclift}
+ \phi_j=-X_i\cdot\nabla u_j
+\end{equation}
+has boundary trace $-fp_j$ and is automatically orthogonal to $u_j$:
+integration of $X_i\cdot\nabla(u_j^2)$ gives zero. A direct commutator
+calculation yields
+\begin{equation}\label{eq:harmoniccommutator}
+ (-\Delta-\lambda_j)\phi_j=2D^2\omega_i:D^2u_j.
+\end{equation}
+Thus the full source in \eqref{eq:resolventenergy} is explicit.
+
+Let $J$ denote rotation by $\pi/2$. The field $Y_i=J\nabla\omega_i$
+is divergence free and tangent to every boundary component, since
+$\omega_i$ is constant there. Its normal speed is zero. For
+$\psi_j=-Y_i\cdot\nabla u_j$, one has $\psi_j\in H_0^1(D)$,
+$\psi_j\perp u_j$, and the exact zero-response identity
+\begin{equation}\label{eq:tangentcancel}
+ q_j(\psi_j)=
+ \ip{(I-P_j)L_j\psi_j}{R_j(I-P_j)L_j\psi_j}.
+\end{equation}
+This follows directly from $R_jL_j\psi_j=\psi_j$ on the orthogonal
+complement. Compare the normal-field calculation
+\eqref{eq:harmoniccommutator} with this tangential cancellation.
+The trace-free planar Hessian $D^2\omega_i$ may organize useful
+cancellations between the two. No sign follows simply from rotating the
+field: both signs of the reduced resolvent and the spectral-Hessian term
+must still be retained.
+
+\emph{Concrete deliverable:} express the difference of these two
+response calculations using explicit local terms and controlled
+resolvents, then determine whether its sum over $j$ and harmonic measures
+can imply a negative value of \eqref{eq:Q}. This is an alternative
+calculation if the constant-component matrix is too restrictive.
+
+\subsection{A curvature-stability inequality in the vector system}
+Set $v_j=\sqrt{a_j}u_j$. The boundary condition becomes
+$\sum_j(\partial_\nu v_j)^2=1$. This resembles a vector-valued Bernoulli
+free-boundary problem, but its components solve different Helmholtz
+equations, not one common harmonic equation.
+
+Try summing stability tests constructed from spatial derivatives of the
+$v_j$, harmonic measures, and conformal vector fields. The intended
+output is Target~\ref{target:reilly} or an explicitly sufficient substitute.
+Scalar free-boundary rigidity and minimal-surface stability are guiding
+analogies. Their stability inequalities must not be imported into this
+vector spectral problem without derivation. In particular the positive
+chain term $c\ell^TH\ell$ and the component-dependent $\lambda_j$ remain.
+
+Translations provide exact cancellations rather than negative directions.
+They are useful controls for any proposed summed identity. Seek fields
+which translate or dilate an individual hole relative to the rest of the
+domain; such fields generate a nontrivial coupled response.
+
+\subsection{Global surgery with an exact objective budget}
+For any competitor $V$, \eqref{eq:productmin} is violated if one can prove
+\begin{equation}\label{eq:surgery}
+ |V|\left[
+ \left(\sum_{j\le k}\lambda_j(V)^p\right)^{1/p}
+ +\frac\eta k\sum_{j\le k}b_j\lambda_j(V)\right]<Ag.
+\end{equation}
+Trial subspaces can give the needed upper eigenvalue bounds, but must
+retain their full mass and stiffness matrices. Hole filling changes both
+area and spectrum in competing directions. Monotonicity of each factor
+alone proves nothing about their product.
+
+An informative first comparison is an inner-boundary displacement plus
+global rescaling; its infinitesimal version is exactly \eqref{eq:K}.
+If the infinitesimal test fails, consider finite surgery on a long thin
+annular or corridor-like portion. Pay for interfaces and for every affected
+eigenvalue, including modes below the chosen threshold. A scalar estimate
+for the top eigenfunction is not a comparison for \eqref{eq:surgery}.
+
+\section{Many holes and a larger variation space}\label{sec:manyholes}
+The off-diagonal entries of $B$ are essential. Two holes may couple to
+the same low mode; their response costs cannot be added independently.
+The compensated matrix also contains a nonlocal rank-one interaction.
+Neither a fixed cost per hole nor an isolated-hole calculation establishes
+the many-hole estimate.
+
+Start with the $h$ constant component speeds. If that test is too rigid,
+add tangentially varying functions on each boundary component and retain
+the full quadratic form \eqref{eq:Q}--\eqref{eq:reducedQ}. On a finite
+trial space $f=\sum_\alpha z_\alpha f_\alpha$, define the matrices by
+polarization, including the curvature matrix
+$\int\kappa f_\alpha f_\beta$ and the volume vector $\int f_\alpha$.
+A single rigorously negative trial value proves instability; absence of a
+negative value in a finite trial space proves no stability theorem.
+
+One can try to impose $\ell(f)\in\R x$ to remove the spectral-Hessian
+term. This is a system of up to $k-1$ linear constraints. Boundary function
+space is infinite-dimensional, but dimensional freedom alone does not
+guarantee that the remaining curvature term is sufficiently negative.
+For instance, a nonzero nonnegative speed supported on a hole has
+$\ell_1(f)<0$ by the ground-state Hopf lemma, so it cannot have all
+first eigenvalue derivatives zero. Sign-changing or compensating speeds
+must be constructed and their energies estimated.
+
+Any successful theorem must allow arbitrary finite $h$, small gaps between
+boundary components, tiny holes, and long thin material regions. The
+regularity reduction supplies finiteness for each optimizer, not a
+uniform geometric separation across optimizers.
+
+\section{A fallback using global geometry instead of topology}\label{sec:fallback}
+If the curvature or hole-matrix target is false as a proposed mechanism,
+the optimizing comparison still offers a different endpoint.
+For $D^R=\{x:\operatorname{dist}(x,D)<R\}$, the elementary estimate
+\begin{equation}\label{eq:outer}
+ N_D^{\le}(E)\le\frac{|D^R|}{4\pi}
+ \left(\sqrt E+\frac{2\pi}{R}\right)^2
+\end{equation}
+holds on every bounded open planar domain.
+To prove it, tile by squares of side $R/\sqrt2$, retain those meeting $D$,
+and restrict zero-extended $H_0^1(D)$ functions to their $H^1$ spaces.
+Neumann bracketing bounds the count by the sum of square Neumann counts.
+The first-quadrant lattice count for a square of side $a$ is at most
+$a^2(\sqrt E+\pi\sqrt2/a)^2/(4\pi)$: attach unit squares to counted
+lattice points and enclose them in a quarter disk enlarged by $\sqrt2$.
+The total retained area is at most $|D^R|$, proving \eqref{eq:outer}.
+
+For the normalized retained optimizer, set $R_\delta=16\pi/\delta$.
+Using $k\le N_D^{\le}(1)$ and \eqref{eq:smallarea} yields
+\begin{equation}\label{eq:outerlower}
+ \frac{|D^{R_\delta}|}{A}
+ >\frac1{(1-\delta/2)(1+\delta/8)^2}>1+\frac\delta4.
+\end{equation}
+The last inequality follows by expanding the denominator as
+$1-\delta/4-7\delta^2/64-\delta^3/128$.
+
+\begin{target}[Alternative global replacement lemma]\label{target:outer}
+Use global minimality to produce a retained optimizer at sufficiently
+large ranks with $|D^{R_\delta}|/A\le1+\delta/4$.
+\end{target}
+This contradicts \eqref{eq:outerlower}. A single original violation
+can be replicated in $m$ disjoint translated copies; the rank $mk$
+then has the same normalized deficit. Applying the regularization at
+those ranks proves that a sufficiently-large-rank target suffices.
+
+The estimate does not follow from smoothness or local regularity.
+For fixed-width annuli $B_L=\{L<|x|<L+w\}$,
+\[
+ \frac{|B_L^R|}{|B_L|}=1+\frac{2R}{w}\qquad(0<R<L),
+\]
+despite uniform local smooth geometry as $L\to\infty$.
+These are not asserted to be optimizers. The example isolates exactly
+why a global minimizing comparison is needed. Moreover $p$ and the
+derivative bounds of \eqref{eq:G} vary with rank; no uniform geometric
+estimate is hidden in the regularity input.
+
+\section{Verification and falsification protocol}\label{sec:checks}
+\paragraph{Analytic checks before any numerical search.}
+Verify the normal orientation on both boundaries of an annulus, the
+normal-graph second derivative, and the resonant compatibility in
+\eqref{eq:response}. Verify
+$\calQ(d,d)=8A$ and $\calQ(f,d)=4\int f$ at a stationary optimizer.
+Rigid translations give $\calQ(e\cdot\nu)=0$ at a stationary optimizer;
+for an individual eigenvalue use the actual translated path, including
+its normal-graph acceleration, before expecting a zero second derivative.
+An interior-supported ambient deformation changes no domain and must
+have zero spectral effect.
+
+\paragraph{A useful exact scalar check.}
+On a disk of radius $R$, for an isolated radial eigenvalue
+$\lambda=C/R^2$, the uniform outward speed has
+$\lambda'=-2\lambda/R$ and $\lambda''=6\lambda/R^2$.
+The individual formula \eqref{eq:lambda-second} must reproduce this,
+including its curvature term. For the $k=1$ penalized optimizer the
+Bernoulli identity is explicit. This checks conventions, not the
+multi-eigenfunction topology estimate.
+
+\paragraph{Numerical quantities to preserve.}
+If diagnostics are used, retain the geometry and exact area convention,
+complete selected eigenpairs, spectral gaps, boundary normal derivatives,
+resonant response solves, all entries of $B,L,H$, the perimeter vector,
+and the compensated matrix. Verify the Bernoulli residual only when a
+computed shape is being treated as an approximate stationary optimizer.
+A generic shape is not a substitute for a minimizer.
+
+Conforming Ritz eigenvalues are upper bounds; ordinary numerical
+responses or Hessians have no automatic one-sided certification.
+A certified negative variation requires an error bound for the whole
+quadratic form. In \eqref{eq:resolventsum}, low complementary modes,
+the positive spectral-Hessian term, and the omitted high-mode tail must
+all be accounted for. Negative finite-matrix diagnostics are leads;
+positive diagnostics do not exclude a negative direction elsewhere.
+
+For a fixed simple eigenvalue the tail in \eqref{eq:resolventsum} can be
+bounded from an $L^2$ source norm and a certified lower bound on omitted
+eigenvalues. Such a bound controls that fixed calculation; it does not
+make a geometry-uniform response estimate automatic.
+
+\paragraph{Decisive failure modes.}
+Reject an attempted proof at the first occurrence of: replacing the
+actual objective Hessian by Property-E weights without justification;
+dropping a positive chain term; using a negative trace for the top branch
+of a multiple eigenvalue; adding isolated-hole response costs; obtaining
+the wrong direction of a response bound; or assuming a uniform spectral
+gap from pointwise simplicity. The regularization here removes the first
+cluster problem, not the remaining quantitative difficulty.
+
+\section{Work packages and decision points}\label{sec:workpackages}
+The following order is intended to prevent a long calculation from
+ending with only a reformulation of P\'olya.
+\begin{enumerate}
+\item \textbf{Audit the finite-parameter reduction.}
+Check the three external inputs, the deficit estimate, the penalized
+scaling, and the localized proof of simplicity. Deliver a short proof
+with every hypothesis mapped. A failure here must be repaired before
+using the smooth Hessian.
+\item \textbf{Independently derive the response matrix.}
+Reproduce \eqref{eq:Q} and \eqref{eq:K}, using both a boundary calculation
+and a lifting/reduced-resolvent calculation. Check dilation and the disk
+model. The deliverable is the complete formula with signs, not yet an
+instability theorem.
+\item \textbf{One-hole response bound.}
+Attack \eqref{eq:onehole} with harmonic-measure liftings. Identify one
+specific inequality that would bound its full left side below $2\pi$.
+Prove it in a nontrivial regime or produce a precise obstruction to that
+inequality. A generic positivity statement is not a milestone.
+\item \textbf{Recover the spectral deficit quantitatively.}
+Determine exactly where $A<4\pi k(1-\delta/2)$ enters the bound.
+If the calculation uses only stationarity and forgets $k$, explain why
+it can still distinguish the violating regime. Otherwise add a genuine
+global comparison from \eqref{eq:productmin}.
+\item \textbf{Collective holes or an enlarged boundary space.}
+Retain every cross response. Prove a uniform mechanism producing a
+negative compensated direction, or switch to finite surgery if the
+constant-component family has no adequate estimate. A one-hole theorem
+alone does not settle arbitrary connectivity.
+\item \textbf{Close all quantifiers.}
+Apply the chosen target to every $k,\delta$ supplied by a hypothetical
+counterexample, or explicitly invoke replication if only sufficiently
+large ranks are covered. Use the simply connected input and write the
+final contradiction for the original rough, possibly disconnected set.
+\end{enumerate}
+For either topology target, a useful weakening is to work only at all
+sufficiently large ranks for each fixed $\delta$, and only with one
+selected retained optimizer at each such rank. Replication supplies those
+ranks exactly as in Section~\ref{sec:fallback}. No uniform rate as
+$\delta\downarrow0$ is needed. This does not permit constants to lose the
+deficit at the fixed $\delta$ under consideration.
+
+Independent auditors should receive the full argument, objective,
+normalization, and response formula. Agreement between calculations is
+useful evidence but is not a proof certificate.
+
+\section{What counts as completion and the handoff state}
+\paragraph{Full success.}
+A proof of Target~\ref{target:matrix}, a valid larger-space instability
+theorem, Target~\ref{target:reilly}, or Target~\ref{target:outer}, with the
+stated counterexample reduction, gives a complete route to
+\eqref{eq:polya}. A different topology theorem is equally acceptable if
+its exact payoff is written out.
+
+\paragraph{A useful partial result.}
+A quantified response estimate in a specified one-hole or multi-hole
+regime, a rigidity theorem at a demonstrated equality case, or a global
+surgery inequality with a verified spectral budget would be substantive.
+A precise counterexample to a proposed auxiliary estimate is also useful,
+provided its domain and variational hypotheses are stated correctly.
+
+\paragraph{Insufficient outputs.}
+Another smoothness theorem, the Reilly identity alone, a formal Hessian,
+a favorable finite sample, or an equivalent restatement of P\'olya does
+not close the investigation. A proof for simple eigenvalues is adequate
+here only because Proposition~\ref{prop:simplicity} supplies those
+eigenvalues for the actual replacement minimizer.
+
+\paragraph{Handoff.}
+The objective is the full bounded-planar Dirichlet inequality.
+The external inputs are those of Section~\ref{sec:inputs}; the reductions,
+identities, and stability constraints are supplied with proofs.
+The open analytic step is an upper bound contradicting
+$\calK\succeq2\pi I$ (or another explicitly sufficient closure).
+There is no asserted universal sign for the Reilly expression and no
+numerical evidence for the missing bound. No hypothesis on the original
+domain's topology or regularity is being added. The next decisive work
+is the complete one-hole calculation \eqref{eq:onehole}, including the
+spectral-Hessian term and the volume-compensation term. This document
+requires no companion source or data file.
+
+\begin{thebibliography}{99}
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint, 2026, Theorem 1.2.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+
+\bibitem{MP}
+D.~Mazzoleni and A.~Pratelli,
+\emph{Existence of minimizers for spectral problems},
+J. Math. Pures Appl. \textbf{100} (2013), 433--453, Theorem A.
+\href{https://doi.org/10.1016/j.matpur.2013.01.008}{doi:10.1016/j.matpur.2013.01.008}.
+\href{https://cvgmt.sns.it/media/doc/paper/1703/Mazzoleni_Pratelli.pdf}{Author manuscript}.
+
+\bibitem{KL}
+D.~Kriventsov and F.~Lin,
+\emph{Regularity for Shape Optimizers: The Nondegenerate Case},
+Comm. Pure Appl. Math. \textbf{71} (2018), 1535--1596.
+Theorem 1.1, Lemma 2.6, Remark 3.5, and Theorem 9.4 in
+\href{https://arxiv.org/abs/1609.02624v2}{arXiv:1609.02624v2}.
+\href{https://doi.org/10.1002/cpa.21743}{doi:10.1002/cpa.21743}.
+
+\bibitem{Reilly}
+R.~C.~Reilly,
+\emph{Applications of the Hessian operator in a Riemannian manifold},
+Indiana Univ. Math. J. \textbf{26} (1977), 459--472.
+\href{https://iumj.org/article/2652/}{Journal record}.
+
+\bibitem{ST}
+T.~Suzuki and T.~Tsuchiya,
+\emph{Hadamard variation of eigenvalues with respect to general domain
+perturbations}, preprint version
+\href{https://arxiv.org/abs/2309.00273v2}{arXiv:2309.00273v2}.
+Background for multiple-eigenvalue and higher-order shape variations;
+the simple-eigenvalue formulas used here are derived in
+Section~\ref{sec:hessian}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{optimizer-topology-roadmap}{%
+\section{Optimizer-topology roadmap}\label{optimizer-topology-roadmap}}
+
+Prepared October 14, 2026.
+
+Created \texttt{roadmap.tex} and its compiled, 15-page \texttt{roadmap.pdf} as a standalone handoff for the optimizer-topology route to planar Dirichlet Pólya. The document contains its own definitions, imported theorem statements, hypothesis mappings, derivations, bibliography, open targets, and ordered work packages. It has no references to other project contents and requires no companion source or data file.
+
+The main reduction uses a finite-power, strictly increasing spectral objective that preserves a hypothetical Pólya deficit. Unequal derivatives at tied eigenvalues then force the selected optimizer's relevant eigenvalues to be simple. The document derives the full shape Hessian, including the convex spectral-Hessian term, and removes the dilation direction. For constant speeds on the inner boundary components, stability gives the explicit matrix constraint \texttt{K\ \textgreater{}=\ 2π\ I}. An upper bound contradicting that constraint is the principal open target; no such bound is claimed proved.
+
+Alternative closure targets use weighted Reilly identities, harmonic-measure variations, finite hole filling, or a global geometric replacement bound. The roadmap explains the missing implication for each and distinguishes exact identities from proposed estimates.
+
+\hypertarget{verification}{%
+\subsection{Verification}\label{verification}}
+
+\begin{itemize}
+\tightlist
+\item
+  Two independent mathematical reviews checked the supplied reduction and variation formulas, with an additional topology review informing the dilation compensation and alternative directions. These are bounded reviews, not a formal proof certificate or a new verification of the imported literature.
+\item
+  The external theorem statements and their applicability were checked against the cited primary sources. The imported simply connected theorem is explicitly identified as a preprint input.
+\item
+  The final source compiled successfully in three passes with \texttt{pdflatex}, using \texttt{-no-shell-escape\ -interaction=nonstopmode\ -halt-on-error}.
+\item
+  The final build had no undefined references or citations, overfull or underfull boxes, missing-glyph diagnostics, or compilation errors. The shell-escape-disabled package warning is expected.
+\item
+  No detailed visual PDF inspection or numerical spectral computation was performed.
+\item
+  Temporary build products were removed. No pre-existing project files were changed for this task.
+\end{itemize}
+
+Final SHA-256 digests:
+
+\begin{verbatim}
+roadmap.tex  891ffe02596e5ca5c6ad42de819ce6128178e14c207fee47919925ed3e4abba9
+roadmap.pdf  824aafd020369498e12368a0621ca0b9949db5f79810648d937718b4dfcf86fc
+\end{verbatim}
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: Prove \texttt{\textbar{}Ω\textbar{}\ λ\_k(Ω)\ \textgreater{}=\ 4πk} for every nonempty bounded open planar set and every positive integer \texttt{k}, by excluding a multiply connected replacement optimizer retaining a hypothetical strict deficit.
+\item
+  Status: Open. The supplied reductions and identities lead to explicit sufficient targets; the decisive quantitative topology estimate remains unproved.
+\item
+  Hypotheses, conventions, and domain or data regime: Friedrichs Dirichlet spectrum with multiplicity; no connectedness or boundary regularity assumed for the original set. Smoothness, connectedness, and spectral simplicity belong to the replacement optimizer and are justified separately. The normal points outward from the domain, so positive speed at a hole shrinks that hole.
+\item
+  Inputs read and canonical dependencies: The standalone document identifies the exact imported results from Tang--Wang, Mazzoleni--Pratelli, and Kriventsov--Lin, and cites Reilly and Suzuki--Tsuchiya for background. Its bibliography supplies primary-source links; no project-local dependency is needed by the receiving model.
+\item
+  Established result or first unresolved implication: The finite-power objective retains the deficit and supplies positive, ordered derivatives; the resulting optimizer has a simple selected spectrum. The derived response matrix must satisfy \texttt{K\ \textgreater{}=\ 2π\ I}. The missing implication is an upper bound violating this inequality in the deficit regime, or one of the explicitly sufficient alternative closures.
+\item
+  Attempts ruled out, with the precise obstruction: Domain monotonicity alone does not pay for the area of filled holes. The Reilly identity has no established sign of the required strength. Dropping the positive spectral-Hessian term invalidates the instability test. A raw Dirichlet eigenfunction expansion of a nonzero-boundary-trace shape derivative does not justify its energy expansion. A one-hole result without control of cross responses does not cover arbitrary connectivity.
+\item
+  Files created or changed: Created only \texttt{roadmap.tex}, \texttt{roadmap.pdf}, and this \texttt{RESULT.md} in the present investigation directory.
+\item
+  Numerical evidence and unavailable material: No numerical evidence is offered for the open bounds. No companion data are required.
+\item
+  Checks actually completed and their limits: Primary-source hypothesis checks, bounded independent derivation reviews, standalone-dependency checks, and successful compilation as described above. The full Pólya conjecture and the main topology target remain unresolved.
+\item
+  Next decisive calculation or lemma: Bound the complete compensated one-hole response below \texttt{2π}, retaining both the spectral-Hessian contribution and the perimeter-squared/area correction, and identify exactly where the retained spectral deficit enters.
+\end{itemize}
+
+\end{document}

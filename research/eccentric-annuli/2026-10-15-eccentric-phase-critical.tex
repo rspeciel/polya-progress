@@ -1,0 +1,612 @@
+% Created: 2026-10-15
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; GLANCING_DIAGNOSTIC.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^{\mathrm{4}}}}
+\DeclareUnicodeCharacter{2075}{\ensuremath{^{\mathrm{5}}}}
+\DeclareUnicodeCharacter{2076}{\ensuremath{^{\mathrm{6}}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2193}{\ensuremath{\downarrow}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{223C}{\ensuremath{\sim}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\hypertarget{a-degree-eight-obstruction-at-actual-integer-area-bessel-shells}{%
+\section{A degree-eight obstruction at actual integer-area Bessel shells}\label{a-degree-eight-obstruction-at-actual-integer-area-bessel-shells}}
+
+Prepared 15 October 2026.
+
+\textbf{Result.} There are integers \texttt{j\_l→∞} and positive frequencies \texttt{μ\_l\textless{}k\_l} such that \[
+ k_l^2-\mu_l^2=4j_l,\qquad
+ \frac{k_l-\mu_l}{\sqrt{k_l}}\longrightarrow1,
+ \qquad \frac{\mu_l}{k_l}<\frac{j_l}{j_l+1},
+ \tag{1}
+\] and, for all sufficiently large \texttt{l}, \textbf{every} nonnegative trigonometric polynomial \texttt{w} of degree at most eight with integral one satisfies \[
+ \int_0^1 w(\eta)
+       [C_\eta(k_l)-C_\eta(\mu_l)]\,d\eta
+ >j_l+\frac{\sqrt{k_l}}{100}.
+ \tag{2}
+\] The weight may depend arbitrarily on the actual pair \texttt{(k\_l,μ\_l)}. Thus optimizing degree-eight phase weights does not uniformly control the critical window, even after retaining all polygon repetitions. The scale in (1) lies between \texttt{δ/√k=1/√2} and \texttt{δ/√k=4}; this is not merely a very thin-shell obstruction already bypassed by the elementary geometric window.
+
+This is \textbf{not a failure of the common-phase criterion}, and gives no counterexample domain. A single phase, a higher-degree weight, or an angularly varying operator threshold can still work. The eccentric-annulus Pólya conjecture remains open. The analytic realization proof below uses the externally sourced Bessel-phase enclosure already mapped in the \href{2026-10-15-eccentric-large-rank-phase.tex}{large-rank report}. Its finite inputs have a fresh interval/exact-arithmetic certificate; independent review of this new combined argument is pending.
+
+\hypertarget{exact-finite-matrix-formulation}{%
+\subsection{Exact finite-matrix formulation}\label{exact-finite-matrix-formulation}}
+
+Use the complete conventions and comparison of the \href{2026-10-15-eccentric-phase-comparison.tex}{phase-comparison proof}. In particular the full multiplicities are one at angular order zero and two at positive angular orders, and \[
+ C_\eta(t)=\sum_{m\in\mathbb Z}\lfloor b_m(t)+\eta\rfloor,
+ \quad B(t)=\sum_m b_m(t),
+ \quad S_n(t)=\sum_m(e^{2\pi inb_m(t)}-1).
+\] These are the continuous Bessel phases, with \texttt{b\_m(0+)=0}. Let \texttt{H(η)=C\_η(k)−C\_η(μ)} and \texttt{j=(k²−μ²)/4}. Its Fourier coefficients, after subtracting \texttt{j}, are exactly \[
+ h_0=B(k)-B(\mu)-j,\qquad
+ h_n=\frac{S_n(k)-S_n(\mu)}{2\pi in}\quad(n\ge1),
+ \qquad h_{-n}=\overline h_n.
+ \tag{3}
+\] For example, direct integration of the indicator \texttt{1\_\{η≥1−\{b\}\}} gives \texttt{(e\^{}\{2πinb\}−1)/(2πin)} for its \texttt{n}th Fourier coefficient, with the convention \texttt{∫f(η)e\^{}\{−2πinη\}dη}. Absolute angular-tail convergence justifies summation; it was proved in the large-rank report. Endpoints of floor jumps have measure zero.
+
+Let \texttt{T\_N=(h\_\{a−b\})\_\{0≤a,b≤N\}}. Fejér--Riesz factorization gives \texttt{w(η)=\textbar{}Σ\_\{a=0\}\^{}N\ c\_a\ e\^{}\{2πiaη\}\textbar{}²}, with \texttt{Σ\textbar{}c\_a\textbar{}²=1}, for every such nonnegative normalized polynomial. Consequently \[
+ \inf_{w\ge0,\ \deg w\le N,\ \int w=1}
+       \left(\int_0^1wH-j\right)=\lambda_{\min}(T_N).
+ \tag{4}
+\] The factorization here is the elementary one obtained by pairing reciprocal-conjugate roots of \texttt{z\^{}Nw(z)}; roots on the circle have even multiplicity because \texttt{w} is nonnegative. Conversely every unit vector defines an admissible weight, so (4) is an equality, not only a bound.
+
+\hypertarget{fixed-harmonics-through-degree-eight}{%
+\subsection{Fixed harmonics through degree eight}\label{fixed-harmonics-through-degree-eight}}
+
+The stationary-window proof in the large-rank report extends, without a new asymptotic input, to any fixed positive integer \texttt{n}. For the present finite set \texttt{1≤n≤8} it gives \[
+ \begin{aligned}
+ B(t)&=t^2/4+t/2+O(t^{2/5}),\\
+ S_n(t)&=-2t+\sqrt t\sum_{\ell=1}^{\lfloor n/2\rfloor}
+ a_{n\ell}\exp i\left(L_{n\ell}t+n\pi/2+\pi/4\right)
+       +O(t^{2/5}),\\
+ L_{n\ell}&=2n\sin(\pi\ell/n),\qquad
+ a_{n\ell}=\epsilon_{n\ell}
+       \sqrt{\frac{\pi\sin(\pi\ell/n)}{n}},\\
+ \epsilon_{n\ell}&=2\quad(2\ell<n),\qquad
+ \epsilon_{n,n/2}=1\quad(n\text{ even}).
+ \end{aligned}
+ \tag{5}
+\] The constant in \texttt{O(t\^{}\{2/5\})} can be chosen uniformly for this finite set.
+
+Here are the required details of that extension. The imported FLPS phase enclosure, phase replacement and full evanescent-tail estimate are unchanged, and produce error \texttt{O\_n(t\^{}\{1/3\}(log\ t)\^{}\{2/3\})} in the exponential sum. The stationary points of \texttt{2nA\_t(u)+nπ/2} are exactly \texttt{u=t\ cos(πℓ/n)}, with derivative an integral multiple of \texttt{2π}. For fixed \texttt{n≤8} their separations, and their separations from the glancing endpoint, are positive constants times \texttt{t}. Thus windows of radius \texttt{W=t\^{}\{3/5\}} are disjoint for sufficiently large \texttt{t}. Off these windows and a glancing strip of length \texttt{t\^{}\{1/3\}}, monotone derivative estimates give \texttt{O\_n(t/W)=O\_n(t\^{}\{2/5\})}. Within a window the cubic Taylor error in the sum is \texttt{O\_n(W\^{}4/t²)}, the quadratic sum-to-integral error is \texttt{O\_n(1+W²/t)}, and the Fresnel tail costs \texttt{O\_n(t/W)}. The stationary value is \texttt{L\_\{nℓ\}t+nπ/2}, and the Fresnel factor is \texttt{e\^{}\{iπ/4\}sqrt(πt\ sin(πℓ/n)/n)}. Interior points have multiplicity two; the point \texttt{u=0} when \texttt{n} is even has one net Fresnel factor after the half-line and angular multiplicities are combined. This proves (5), including every term needed below. The zero-order endpoint correction itself is bounded.
+
+\hypertarget{all-repetitions-retained}{%
+\subsection{All repetitions retained}\label{all-repetitions-retained}}
+
+The following ten base lengths suffice: \[
+ \begin{aligned}
+ \Lambda=(&2,\ 3\sqrt3,\ 4\sqrt2,\
+ 10\sin(\pi/5),\ 10\sin(2\pi/5),\\
+ &14\sin(\pi/7),\ 14\sin(2\pi/7),\ 14\sin(3\pi/7),\
+ 16\sin(\pi/8),\ 16\sin(3\pi/8)).
+ \end{aligned}
+ \tag{6}
+\] Index the bases from zero to nine. The table gives \texttt{(base\ index,\ repeat)} for the ordered terms \texttt{ℓ=1,\ldots{},floor(n/2)} in (5):
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\texttt{n} & \texttt{(b,q)} with \texttt{L\_\{nℓ\}=qΛ\_b}\tabularnewline
+\midrule
+\endhead
+2 & \texttt{(0,2)}\tabularnewline
+3 & \texttt{(1,1)}\tabularnewline
+4 & \texttt{(2,1),\ (0,4)}\tabularnewline
+5 & \texttt{(3,1),\ (4,1)}\tabularnewline
+6 & \texttt{(0,3),\ (1,2),\ (0,6)}\tabularnewline
+7 & \texttt{(5,1),\ (6,1),\ (7,1)}\tabularnewline
+8 & \texttt{(8,1),\ (2,2),\ (9,1),\ (0,8)}\tabularnewline
+\bottomrule
+\end{longtable}
+
+In particular the hexagon length six shares the base length two with all diameter repetitions; it is not treated as an independent phase. The repeated triangle and square terms are also tied exactly.
+
+For two base-phase vectors \texttt{α,β∈(R/2πZ)\^{}10}, define \[
+ \begin{aligned}
+ g_0&=\frac12,\\
+ g_n&=\frac{i}{\pi n}
+ +\frac1{2\pi in}\sum_{\ell=1}^{\lfloor n/2\rfloor}
+ a_{n\ell}e^{i(n\pi/2+\pi/4)}
+        (e^{iq\alpha_b}-e^{iq\beta_b}),\quad1\le n\le8.
+ \end{aligned}
+ \tag{7}
+\] Let \texttt{G=(g\_\{a−b\})\_\{0≤a,b≤8\}}, with negative subscripts interpreted by conjugation. Choose the exact rational radian values \[
+ \begin{aligned}
+ 1000\alpha={}&(617,729,5872,1206,3863,5154,2607,2075,2923,1998),\\
+ 1000\beta={}&(5391,3661,3310,3804,1490,3843,3315,1284,701,2766).
+ \end{aligned}
+ \tag{8}
+\] The fresh 256-bit Arb certificate proves \[
+                         G>\frac1{50}I_9.
+ \tag{9}
+\] It evaluates (7) as complex intervals and performs an interval \texttt{LDL*} factorization of \texttt{G−I/50}. All nine pivots are strictly positive; their centers, rounded here only for orientation, are \[
+ .4800,\ .2689,\ .2495,\ .2343,\ .2193,\ .2015,\ .1796,\ .1566,\ .1325.
+\] The full intervals, exact inputs and source hash are in the receipt. The ordinary floating-point minimum eigenvalue of \texttt{G} is approximately \texttt{0.0273201}; this diagnostic value is not used to infer (9).
+
+\hypertarget{exact-independence-of-the-ten-lengths}{%
+\subsection{Exact independence of the ten lengths}\label{exact-independence-of-the-ten-lengths}}
+
+Embed all ten lengths in \texttt{Q{[}z{]}/(Φ\_1680(z))}, with \texttt{z=exp(2πi/1680)} and \texttt{deg\ Φ\_1680=384}. For even integers \texttt{c}, \[
+ c\sin(2\pi a/1680)
+ =\frac c2(z^a-z^{-a})z^{1260}.
+ \tag{10}
+\] The list of \texttt{(c,a)} after the first constant length two is \[
+ (6,280),(8,210),(10,168),(10,336),
+ (14,120),(14,240),(14,360),(16,105),(16,315).
+\] Reduce these integer polynomials modulo \texttt{Φ\_1680}. The coefficient rows numbered \[
+                    0,4,5,20,28,31,60,70,84,100
+\] form a \texttt{10×10} minor of determinant \texttt{−52684800}. The script constructs the polynomials, selects these rows by exact rational elimination, and recomputes the integer determinant. The receipt includes the complete minor. Since the cyclotomic polynomial is the minimal polynomial of \texttt{z}, this proves that the ten real numbers in (6) are linearly independent over \texttt{Q}.
+
+\hypertarget{realization-by-actual-shells-and-the-integer-rank-constraint}{%
+\subsection{Realization by actual shells and the integer rank constraint}\label{realization-by-actual-shells-and-the-integer-rank-constraint}}
+
+The continuous linear flow \texttt{t↦tΛ\ mod\ 2π} is dense in the ten-dimensional torus. For completeness, every nontrivial character has time average zero because its frequency \texttt{q·Λ} is nonzero by the preceding independence. Approximation of continuous functions by trigonometric polynomials then gives equidistribution and density. This argument is uniform in the initial torus point, so visits to any fixed open ball are relatively dense: every real interval of some finite length meets that ball under the flow. Equivalently, compactness and a finite net of translates of a dense forward orbit give the same bounded-gap statement.
+
+Take tolerances \texttt{ε\_l↓0}, and let \texttt{L\_l} be a bound on the gaps between visits to the \texttt{ε\_l}-ball around \texttt{α−β}. Choose \texttt{k\_l→∞} with \[
+ k_l\Lambda\longrightarrow\alpha\pmod{2\pi},\qquad
+ \sqrt{k_l}>l(L_l+1).
+\] This is possible by density in every sufficiently late time interval. Relative density permits choosing \[
+ \delta_l\in[\sqrt{k_l},\sqrt{k_l}+L_l],\qquad
+ \delta_l\Lambda\longrightarrow\alpha-\beta\pmod{2\pi}.
+\] Hence \texttt{δ\_l/√k\_l→1}, and \texttt{(k\_l−δ\_l)Λ→β}. Put \[
+ j_l=\operatorname{round}\left(\frac{2k_l\delta_l-\delta_l^2}{4}\right),
+ \qquad \widehat k_l=\frac{2j_l}{\delta_l}+\frac{\delta_l}{2},
+ \qquad \widehat\mu_l=\widehat k_l-\delta_l.
+ \tag{11}
+\] Then \texttt{\textbar{}khat\_l−k\_l\textbar{}≤1/δ\_l→0}, so none of the phase limits changes, and \texttt{khat\_l²−muhat\_l²=4j\_l} exactly. Both frequencies tend to infinity, \texttt{muhat\_l/khat\_l→1}, and \texttt{j\_l∼khat\_l\^{}\{3/2\}/2}. Moreover \[
+ \frac{\delta_l(j_l+1)}{\widehat k_l}\sim\frac{\widehat k_l}{2}
+       \longrightarrow\infty,
+\] which proves \texttt{muhat\_l/khat\_l\textless{}j\_l/(j\_l+1)} eventually. Thus these shells obey the radial restriction of the original exact-rank criterion.
+
+Apply (3) and (5) to the hatted frequencies. Since \texttt{sqrt(muhat\_l)/sqrt(khat\_l)→1} and the remainder divided by \texttt{sqrt(khat\_l)} tends to zero, their degree-eight matrices satisfy \[
+                    \frac{T_8(\widehat k_l,\widehat\mu_l)}
+                              {\sqrt{\widehat k_l}}\longrightarrow G.
+ \tag{12}
+\] The constant term tends to \texttt{1/2}, and the nonoscillatory part of each positive Fourier coefficient tends to \texttt{i/(πn)}, exactly as in (7). Finite-dimensional matrix convergence, (9), and (4) now give (2). Dropping hats proves the opening claim. Bessel poles cause no exception: the phases and the Fourier coefficients are continuous through them, and the inclusive counting convention changes only measure-zero jump values in the integrals.
+
+\hypertarget{diagnostics-and-reproduction}{%
+\subsection{Diagnostics and reproduction}\label{diagnostics-and-reproduction}}
+
+The diagnostic \texttt{toeplitz\_diagnostic.py\ -\/-samples\ 400} tests actual Bessel shells using angular phase unwrapping and a finite angular guard. The number of nonnegative minimum excesses is 15 at degree three, three at degree four, and zero at degrees eight, sixteen and thirty-two. For example, at rank \texttt{6646}, \texttt{k≈686.90917508609}, \texttt{μ≈667.2782139538596}, the optimized degree-four weighted excess is approximately \texttt{+0.262606}, although a single common phase has count \texttt{j−22}. Those finite calculations have no rigorous phase or tail certificate. They motivated but do not establish the theorem above.
+
+\texttt{polygon\_completion.py} explores the constrained polygon model. Its linearized degree-six and degree-eight outputs are diagnostics; its nonlinear degree-eight run at \texttt{s=1/√2} supplied a candidate phase pair. After rounding that pair to the exact values (8), the same pair works at \texttt{s=1}, as certified above. The nonlinear search preserves all the relations in the table. It does not itself prove torus density or Bessel-shell realization.
+
+The rigorous finite inputs are reproduced by
+
+\begin{verbatim}
+python3 research/eccentric-annuli/2026-10-15-eccentric-phase-critical/computations/certify_polygon_obstruction.py
+\end{verbatim}
+
+This uses Python with \texttt{python-flint}; the diagnostic scripts additionally use NumPy/SciPy. The exact/interval receipt is \href{2026-10-15-eccentric-phase-critical/computations/polygon_obstruction_certificate.json}{polygon\_obstruction\_certificate.json}. No explicitly located finite Bessel shell witnessing (2) is claimed. The existence argument is asymptotic and does not supply a frequency threshold or an effective recurrence bound.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: test phase-adaptive finite-degree averaging in the remaining critical shell window, with actual polygon-repetition relations retained.
+\item
+  Status: (1)--(2) have the complete analytic proof above and certified finite inputs; independent review pending. The scalar criterion and eccentric Pólya remain \textbf{open}.
+\item
+  Hypotheses, conventions, and domain or data regime: exact integer area count, inclusive Bessel counts with full angular multiplicities, arbitrarily large ranks, admissible radius restriction, and \texttt{δ/√k→1}. The obstruction is to normalized nonnegative trigonometric weights of degree at most eight, including weights selected separately for each actual shell.
+\item
+  Inputs read and canonical dependencies: complete large-rank phase report and its proof/diagnostic sources; complete short-proof phase obstruction report; the previously read complete phase comparison and its endpoint/tail conventions. The sole imported special-function asymptotic input is the FLPS enclosure identified in the large-rank report.
+\item
+  Established result or first unresolved implication: a repetition-consistent positive Toeplitz limit is realizable by actual exact-rank Bessel shells. Degree-eight density optimization therefore cannot furnish a uniform proof in the bridge. This does not imply positivity of the actual shell excess at every single phase.
+\item
+  Attempts ruled out, with precise obstruction: the independent-amplitude relaxation is no longer responsible; all orbit correlations through degree eight are retained, and the certified limiting matrix exceeds \texttt{I/50}. Random degree-eight successes do not justify a universal lemma.
+\item
+  Files created or changed: only this new directory, its three scripts, diagnostic receipts and rigorous matrix/independence receipt. No prior report or certificate was changed.
+\item
+  Numerical evidence and unavailable material: 400 actual-shell diagnostics; constrained finite-dimensional optimization; rigorous 256-bit Arb \texttt{LDL*} and exact cyclotomic rank computation. There is no finite Bessel witness or explicit recurrence threshold.
+\item
+  Checks actually completed and their limits: direct Fourier signs and normalization; all degree-eight polygon lengths/repetitions; extension of the finite stationary-window proof; integer-rank adjustment and radial admissibility; fresh interval/exact certificates. No independent review, formalization, or claim about arbitrary-degree weights.
+\item
+  Next decisive calculation or lemma: retain angular-order dependence in the comparison threshold, which can suppress the interior polygon terms, or prove a structural floor-sum inequality outside the finite-degree averaging relaxation. Merely optimizing degree-eight scalar phase weights cannot close the window.
+\end{itemize}
+
+\protect\hypertarget{f-glancing-diagnostic-md}{}{}
+
+\emph{Originally \texttt{GLANCING\_DIAGNOSTIC.md} in the run folder.}
+
+\hypertarget{finite-frequency-transport-tests-and-a-fixed-width-profile}{%
+\subsection{Finite-frequency transport tests and a fixed-width profile}\label{finite-frequency-transport-tests-and-a-fixed-width-profile}}
+
+Prepared 15 October 2026.
+
+The angularly varying threshold has useful finite-frequency behavior in a bounded diagnostic. This note also certifies the leading polygon amplitude of one fixed-width profile and proves the uniform harmonic bound needed to use that certificate asymptotically. \textbf{No effective frequency cutoff or all-rank theorem is obtained.}
+
+\hypertarget{1-exact-expression-tested-and-an-improved-transport-coefficient}{%
+\subsubsection{1. Exact expression tested and an improved transport coefficient}\label{1-exact-expression-tested-and-an-improved-transport-coefficient}}
+
+The input is Theorem 1 of the complete \href{2026-10-15-eccentric-transport-thresholds.tex}{transport-threshold report}. For an even bounded sequence \texttt{h\_m} constant for sufficiently large \texttt{\textbar{}m\textbar{}}, write \texttt{F\_h(t)=D(t)+Σ\_m\ f(Y\_m(t)/J\_m(t)−h\_m)}, continuously extended at Bessel poles, where \texttt{f(u)=1/2+atan(u)/π}. At the worst admissible displacement we replace \texttt{x=kd\textless{}δ=k−μ} by \texttt{δ}, and test \[
+ F_h(k)-F_h(\mu)-j+
+ \frac{\delta^2}{4\pi}
+ \bigl(\|\Delta^2h\|_1+\|\Delta h\|_2^2\bigr),
+ \qquad j=(k^2-\mu^2)/4\in\mathbb N.
+ \tag{1}
+\] A strictly negative \textbf{certified} value would prove the desired count at that parameter pair for every eccentricity. The evaluations here are ordinary floating point, so are only diagnostics of this expression.
+
+The same proof gives the rigorously sharper expression \[
+ F_h(k)-F_h(\mu)-j+
+ \frac{\delta^2}{4\pi}
+ \left(\|\Delta^2h\|_1+
+                  \frac9{8\sqrt3}\|\Delta h\|_2^2\right).
+ \tag{2}
+\] Indeed \texttt{f\textquotesingle{}\textquotesingle{}(u)=−2u/{[}π(1+u²)²{]}}, whose absolute maximum is \texttt{9/(8√3π)}, attained at \texttt{\textbar{}u\textbar{}=1/√3}. Insert that exact maximum into the quadratic trace remainder, leaving the linear diagonal bound \texttt{\textbar{}\textbar{}f\textquotesingle{}\textbar{}\textbar{}∞=1/π} unchanged. The squared first-difference coefficient is therefore multiplied by \texttt{9/(8√3)≈0.649519}.
+
+\hypertarget{2-stable-evaluation-and-the-bounded-sample}{%
+\subsubsection{2. Stable evaluation and the bounded sample}\label{2-stable-evaluation-and-the-bounded-sample}}
+
+We test \[
+ h_m=H\chi\left(\frac{|m|-(\mu-L)}{L}\right),\qquad
+ \chi(v)=\begin{cases}0&v\le0,\\3v^2-2v^3&0<v<1,\\1&v\ge1.
+ \end{cases}
+ \tag{3}
+\] Thus \texttt{h=H} on all shell orders \texttt{μ\textless{}m≤k}. We use \texttt{H∈\{1,1.5,2,3,4,6,10\}} and a grid of lengths comprising fixed fractions of \texttt{k} and fixed multiples of \texttt{δ}, capped at \texttt{0.95μ}. This is a bounded search within one family, not global optimization.
+
+If \texttt{J+iY=\textbar{}J+iY\textbar{}e\^{}\{iθ\}} and \texttt{b=θ/π+1/2}, the pole-safe identity is \[
+ D_m(t)+f(q_m(t)-h)
+ =b_m(t)+\frac1\pi\operatorname{atan2}
+       (-h\cos^2\theta_m(t),\,1-h\sin\theta_m(t)\cos\theta_m(t)).
+ \tag{4}
+\] For \texttt{h≥0} the \texttt{atan2} value lies in \texttt{{[}-π,0{]}}. Formula (4) follows from \texttt{atan(q−h)−atan(q)} with \texttt{q=tan\ θ}; scaling its numerator and denominator by \texttt{cos²θ} gives the displayed expression. At a Bessel pole its correction tends continuously to zero.
+
+The diagnostic reconstructs phases with \textbf{integer} winding numbers along angular order. It sums the phase \emph{differences}, rather than subtracting two traces of size \texttt{k²}. The discrete norms in (1)--(2) are computed on the complete transition with the exact even multiplicity and constant extensions; the omitted Bessel angular tail has a large guard band but is not interval-certified.
+
+Twenty-six cases were tested: \texttt{k} near \texttt{10³,10⁴,10⁵}, each with \texttt{δ/√k} near \texttt{.01,.1,.3,1/√2,1,2,4}, and five cases near \texttt{10⁶} with \texttt{.01,.1,1/√2,1,4}. The rank relation is imposed exactly in the mathematical parametrization by rounding \texttt{j} and replacing \texttt{k=2j/δ+δ/2}; its implementation uses floating arithmetic.
+
+The table shows the best tested excesses, so negative means diagnostic success. The last column restricts the original expression (1) to \texttt{L≤0.1k}.
+
+\begin{longtable}{@{}rrrrr@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedleft
+Approximate \texttt{k}\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+\texttt{δ/√k}\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+(1), all tested lengths\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+(2), all tested lengths\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+(1), \texttt{L≤0.1k}\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+\texttt{1/√2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−1.609\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−3.617\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++7.728\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++0.134\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−2.559\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++13.145\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++7.230\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++4.522\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++39.664\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++33.256\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++28.094\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++132.799\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+10,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+\texttt{1/√2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−11.198\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−12.091\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++6.827\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+10,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−20.551\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−24.567\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++17.175\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+10,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−9.616\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−18.402\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++63.894\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+10,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++2.409\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−16.381\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++188.859\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+100,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+\texttt{1/√2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−110.189\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−115.767\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−21.648\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+100,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−122.332\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−125.344\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−16.016\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+100,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−130.269\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−142.317\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++46.952\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+100,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−307.884\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−348.989\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++275.060\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+\texttt{1/√2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−529.027\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−534.605\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−154.248\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−571.017\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−579.384\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−207.446\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−1116.397\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−1164.592\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−20.386\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+All sampled cases at \texttt{k≈10⁵,10⁶} pass (1). All sampled cases at \texttt{k≈10⁴} pass (2). The best profiles generally have \texttt{L≈0.6k–0.95k}; they are broader than the layer used in the asymptotic proof. At \texttt{k≈10⁶}, all five sampled cases already pass (1) with \texttt{L≤0.1k}. These observations establish neither continuum coverage nor a uniform cutoff. The smallest-width cases below the radial exclusion threshold are retained in the receipt and marked as such.
+
+At three representative cases, including \texttt{k≈10⁶,s=1/√2}, (4) was cross-checked against a separate disk-count-plus-arctangent evaluation. The discrepancies were below \texttt{2.6×10\ensuremath{^{\mathrm{-8}}}}; this checks normalization and numerical cancellation, not special-function accuracy or tail rigor. The receipts preserve every profile tested and its separate phase and transport contributions.
+
+\hypertarget{3-a-fixed-profile-with-a-small-complete-polygon-amplitude}{%
+\subsubsection{3. A fixed profile with a small complete polygon amplitude}\label{3-a-fixed-profile-with-a-small-complete-polygon-amplitude}}
+
+For an analytically controlled family set \texttt{H=3}, \texttt{L=αk} with \texttt{α=3/10}, and retain (3). Assume \texttt{s=δ/√k} remains in a fixed compact positive interval. The limiting profile on the scaled angular variable \texttt{u=m/k} is \[
+ h_*(u)=3\chi\left(\frac{u-7/10}{3/10}\right),\qquad
+ z(h)=\frac{h}{h+2i},\qquad R=\frac3{\sqrt{13}}.
+\] At each fixed polygon stationary point \texttt{u=cos(πℓ/n)}, the trace amplitude acquires the factor \texttt{overline\{z(h\_*(u))\}\^{}n}. Consequently the absolute sum of its leading oscillatory coefficients is \[
+ P=\sum_{n=2}^\infty\frac1{\pi n}
+ \sum_{\ell=1}^{\lfloor n/2\rfloor}
+ \epsilon_{n\ell}\sqrt{\frac{\pi\sin(\pi\ell/n)}n}
+ \left|z\left(h_*(\cos(\pi\ell/n))\right)\right|^n,
+ \tag{5}
+\] where \texttt{ε=2} at interior stationary points and \texttt{ε=1} at the diameter endpoint. Low-order stationary points outside the support vanish exactly. The same angular multiplicities as in the scalar report are retained.
+
+The fresh 256-bit Arb certificate evaluates all terms through \texttt{n=128}. For the complete tail, use \texttt{\textbar{}z\textbar{}≤R}, \texttt{sin≤1}, and at most \texttt{n/2} stationary points: \[
+ \sum_{n>N}\frac1{\pi n}\sum_\ell
+ \epsilon_{n\ell}\sqrt{\frac{\pi\sin(\pi\ell/n)}n}R^n
+ \le \frac{R^{N+1}}{(1-R)\sqrt{\pi(N+1)}}.
+ \tag{6}
+\] At \texttt{N=128} this upper bound is less than \texttt{1.48×10\ensuremath{^{\mathrm{-11}}}}. The certificate proves \[
+ P<\frac3{100},\qquad
+ c:=\frac2\pi\arctan\frac32-\frac12>\frac3{25},\qquad
+ \frac{2P}{c}<\frac12.
+ \tag{7}
+\] Numerically \texttt{P≈0.0297855283} and \texttt{2P/c\textless{}0.474043069}. These certified leading constants are distinct from an effective finite-frequency remainder bound.
+
+\hypertarget{4-uniform-high-harmonic-control}{%
+\subsubsection{4. Uniform high-harmonic control}\label{4-uniform-high-harmonic-control}}
+
+Here are details permitting the infinite-harmonic limit in (5). They also identify the estimates to make effective next. Let \[
+ A_t(u)=\sqrt{t^2-u^2}-u\arccos(u/t),\qquad
+ \phi_n(u)=2nA_t(u)+n\pi/2.
+\] For every integer \texttt{n≥1}, every \texttt{t≥2}, and every subinterval of \texttt{{[}0,t{]}}, the unweighted angular exponential sum obeys \[
+ \left|\sum_m e^{i\phi_n(m)}\right|
+ \le C\left(\sqrt{nt}+\sqrt{t/n}+1\right),
+ \tag{8}
+\] with an absolute constant independent of \texttt{n,t} and the subinterval.
+
+To prove (8), put \texttt{v=t−u} and partition \texttt{1≤v≤t} into dyadic strips \texttt{S≤v≤2S}, cutting at the chosen subinterval endpoints. On each strip, \[
+ \phi_n''(u)=\frac{2n}{\sqrt{(t-u)(t+u)}}
+ \asymp \frac{n}{\sqrt{tS}}=:\lambda,
+\] with absolute comparability constants. The elementary second-derivative sum estimate gives \[
+ C(S\sqrt\lambda+\lambda^{-1/2})
+ =C\left(\sqrt n\,t^{-1/4}S^{3/4}
+          +n^{-1/2}t^{1/4}S^{1/4}\right).
+\] Summing the geometric powers over strips yields the two terms in (8). The final \texttt{0≤v\textless{}1} strip contains at most two integer orders and costs a constant.
+
+For clarity, the second-derivative estimate used here follows from the same elementary first-derivative estimate used in the preceding phase reports. If \texttt{λ≤φ\textquotesingle{}\textquotesingle{}≤C₀λ} and \texttt{0\textless{}λ≤1}, remove the intervals where \texttt{φ\textquotesingle{}} is within \texttt{sqrt(λ)} of \texttt{2πZ}, together with the unit cells meeting their endpoints. There are \texttt{O(λS+1)} such intervals, each of length \texttt{O(λ\^{}\{-1/2\})}. Their total lattice cost is \texttt{O(S\ sqrt(λ)+λ\^{}\{-1/2\})}. On each complementary interval, monotonicity and distance at least \texttt{sqrt(λ)} from \texttt{2πZ} give a first-derivative bound \texttt{O(λ\^{}\{-1/2\})}; the same interval count gives the asserted total. For \texttt{λ\textgreater{}1}, the trivial bound is already sufficient. This proof includes partial strips and therefore bounds every partial angular sum.
+
+For the amplitude \[
+ a_{n,m}=\frac{\overline{z(h_m)}^n}{\pi n},
+\] monotonicity of \texttt{h\_m} on positive orders gives the stronger variation bound \[
+ \|a_n\|_\infty+\operatorname{Var}(a_n)
+ \le C\frac{R^n}{n}.
+ \tag{9}
+\] Indeed, for \texttt{0≤h≤3}, \[
+ \frac{|z'(h)|}{(d/dh)|z(h)|}
+       =\frac{\sqrt{h^2+4}}2\le\frac{\sqrt{13}}2.
+\] Integrating \texttt{n\textbar{}z\textbar{}\^{}\{n−1\}\textbar{}z\textquotesingle{}\textbar{}} therefore bounds \texttt{Var(z\^{}n)} by \texttt{(sqrt13/2)R\^{}n}. Summation by parts in (8) now yields \[
+ \left|\sum_m a_{n,m}e^{i\phi_n(m)}\right|
+ \le C\sqrt t\,\frac{R^n}{\sqrt n}.
+ \tag{10}
+\] All constants are independent of the taper width and of \texttt{k,μ,n,t} for this bounded-height monotone family. The right side is summable in \texttt{n} after division by \texttt{sqrt\ t}.
+
+For each fixed \texttt{n}, the stationary-window proof already given in the scalar report applies with the amplitude \texttt{a\_n}. Its derivative is \texttt{O\_n(k\ensuremath{^{\mathrm{-1}}})} for the fixed-width profile. Freezing the amplitude inside a window of size \texttt{k\^{}\{3/5\}} therefore costs at most \texttt{O\_n(k\^{}\{1/5\})}, below the existing \texttt{O\_n(k\^{}\{2/5\})} phase error. The scaled stationary amplitudes converge to those in (5), uniformly when \texttt{δ/√k} lies in a fixed compact interval. Bound (10) permits dominated convergence across every harmonic. The inherited total Bessel-phase and evanescent-tail error is \texttt{O(k\^{}\{1/3\}(log\ k)\^{}\{2/3\})=o(√k)} because the Poisson densities for \texttt{0≤h≤3} are uniformly bounded.
+
+This proves, uniformly for such \texttt{s}, \[
+ F_h(k)-F_h(\mu)-j
+ \le-c\delta+2P\sqrt k+o(\sqrt k).
+ \tag{11}
+\] The common profile is used at both endpoints. Its nonoscillatory contributions cancel on all inner orders, and \texttt{h=3} throughout \texttt{μ\textless{}m≤k}; hence its exact linear coefficient is \texttt{−cδ}, independently of the width of the transition. Changes in the scaled profile by \texttt{O(δ/k)} do not change the limiting amplitude series, by the same fixed-harmonic convergence and summable bound.
+
+For (3) at \texttt{H=3,L=3k/10}, the original transport cost is at most \[
+ \frac{\delta^2}{4\pi L}\left(18+\frac{108}{5}\right)
+       =\frac{33}{\pi}\frac{\delta^2}{k}.
+ \tag{12}
+\] It is bounded on \texttt{1/2≤δ/√k≤4}. Equations (7), (11), and (12) therefore yield a negative upper bound for all sufficiently large \texttt{k}, uniformly on that entire interval. This is an alternative eventual bridge using a fixed angular width. It is not new physical coverage beyond the previously proved cube-root theorem; its value is the explicitly certified coefficient margin and bounded transport cost, which remove the artificial shrinking-width/logarithmic transport constants from a proposed effective proof.
+
+The first quantitative obligation is now specific: bound the normalized remainder in (11) below \texttt{c/2−2P}, while retaining (12). The proof of (10) supplies a uniform explicit exponential tail once its elementary constant is tracked; a finite set of harmonics then needs explicit stationary-window errors and the existing Bessel-phase remainder. No numerical value of the resulting onset frequency has been derived.
+
+\hypertarget{5-bounded-audit-and-reproduction}{%
+\subsubsection{5. Bounded audit and reproduction}\label{5-bounded-audit-and-reproduction}}
+
+The complete transport-threshold source was read. The independent bounded check here covers Sections 4--7: Cauchy/Poisson Fourier signs, mean and normalization; uniform phase replacement and angular tails; the derivative bounds and amplitude variation; shell cancellation; and overlap with the preceding \texttt{δ≥4√k} theorem. No unsupported implication was found in that scope. The endpoint wording was corrected in its owning source to keep the \textbf{target profile fixed} during right limits; that correction was read and checked. This note does not claim an independent audit of the operator comparison and trace remainder.
+
+Reproduction:
+
+\begin{verbatim}
+python3 research/eccentric-annuli/2026-10-15-eccentric-phase-critical/computations/glancing_threshold_diagnostic.py --large
+python3 research/eccentric-annuli/2026-10-15-eccentric-phase-critical/computations/glancing_threshold_diagnostic.py --crosscheck
+python3 research/eccentric-annuli/2026-10-15-eccentric-phase-critical/computations/certify_broad_profile_amplitude.py
+\end{verbatim}
+
+The former needs NumPy/SciPy; the latter needs \texttt{python-flint}. The finite-frequency data are in \href{2026-10-15-eccentric-phase-critical/computations/glancing_threshold_diagnostic.json}{glancing\_threshold\_diagnostic.json}, the formula cross-check in \href{2026-10-15-eccentric-phase-critical/computations/glancing_formula_crosscheck.json}{glancing\_formula\_crosscheck.json}, and the rigorous amplitude receipt in \href{2026-10-15-eccentric-phase-critical/computations/broad_profile_amplitude_certificate.json}{broad\_profile\_amplitude\_certificate.json}.
+
+\hypertarget{handoff-1}{%
+\subsubsection{Handoff}\label{handoff-1}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: assess the finite-frequency usefulness of transported angular thresholds and identify a fixed-width profile suitable for an effective bridge.
+\item
+  Status: finite-frequency values are \textbf{diagnostic}; coefficient refinement (2), complete leading-amplitude certificate (7), and analytic uniform-harmonic bounds (8)--(11) are proved as written, with independent review of the new fixed-width argument pending. A finite onset and full eccentric Pólya remain \textbf{open}.
+\item
+  Hypotheses, conventions, and regime: inclusive counts, complete even angular multiplicities, exact-rank mathematical parametrization, full worst-case displacement cost; fixed-width asymptotics with \texttt{δ/√k} in a positive compact interval.
+\item
+  Inputs read and canonical dependencies: complete transport-threshold source including its endpoint correction, prior complete phase source and large-rank proof, and their mapped Bessel-phase inputs.
+\item
+  Established result or first unresolved implication: every sampled \texttt{k≈10⁴} case passes the sharpened expression; the fixed profile \texttt{H=3,α=3/10} has certified \texttt{P\textless{}.03} and \texttt{2P/c\textless{}.5}. An effective uniform remainder in (11) remains to be bounded.
+\item
+  Attempts ruled out: no domain counterexample or optimized-profile impossibility is asserted. Narrow fixed-fraction tapers perform poorly at some moderate frequencies because the transport penalty dominates; this is a limitation of the tested parameters and bound.
+\item
+  Files created or changed: this new note, two new scripts and their receipts within the current investigation; the earlier degree-eight obstruction certificate remains unchanged.
+\item
+  Numerical evidence and unavailable material: 26 shell locations with a finite profile grid; three independent-formula numerical cross-checks; interval leading-amplitude certificate with complete harmonic tail. No certified continuum sweep or finite Bessel remainder bound.
+\item
+  Checks completed and limits: complete discrete transition norms, continuous-phase normalization, exact \texttt{f\textquotesingle{}\textquotesingle{}} maximum, bounded source audit, dyadic harmonic estimates and certified amplitude series; no independent full operator audit in this note.
+\item
+  Next decisive calculation or lemma: track constants in the harmonic-tail bound and finitely many stationary-phase/Bessel remainder estimates until (11) is effective and overlaps a complete finite-rank/radius certificate.
+\end{itemize}
+
+\end{document}

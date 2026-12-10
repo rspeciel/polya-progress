@@ -1,0 +1,342 @@
+INDEPENDENT AUDIT: SHIFTED TRACE CERTIFICATE SEARCH
+20 October 2026
+
+Scope
+-----
+This note independently checks the mathematical core and the complete source of
+assemble_trace_sdp.py. It does not report an optimization or a successful
+certificate. The initial source inspected had SHA-256
+78da4812d44c9dfa2b87ac903603b4a9c06fa37dd82fb42cceff1c692c04761f.
+The addenda audit subsequent exact preprocessing and symmetry reduction; the
+last addendum identifies the current audited source and its smaller sizes.
+
+Conclusion: the inspected constraints are necessary conditions satisfied by
+reflection-averaged data from every bounded open planar domain in the stated
+box. No incorrect sign, operator ordering, or trace-cyclicity assumption was
+found. This establishes the validity of a small relaxation, not that its optimum
+is at most 775/768. The latter statement remains unproved.
+
+1. Analytic inputs and operator realization
+------------------------------------------
+Use H = -Delta_D, C = |D|/(4*pi), R = (H+1)^(-1), and
+T = R^(1/2) D_+ R^(1/2), where D_+ = partial_x + i partial_y.
+The coordinate operator M means multiplication by z on the energy space with
+norm squared q_1(u) = ||grad u||^2 + ||u||^2, transported to L^2. Its formal
+expression R^(-1/2) z R^(1/2) is not an invitation to multiply arbitrary vectors
+by an unbounded inverse. The energy-space definition is the valid one.
+
+The maps u -> (D_+u,u) and u -> (D_-u,u) are isometries of this energy space
+into L^2 direct sum L^2. They intertwine multiplication by z and by conjugate(z),
+respectively, with normal multiplication operators. Thus M and N are subnormal,
+and their norms are at most sup_D |z|. Integration by parts on H_0^1 and density
+suffice; derivatives need not preserve H_0^1.
+
+The exact identities include
+  N = M* + 2T*,       [M,N] = 0,
+  [M,R] = -2TR,      [N,R] = 2T*R,
+  [T,M] = 2T^2,      [M,T*] = 2B,
+  [M*,M] = 4B,       [N*,N] = 4B',
+  B = R-TT* >= 0,    B' = R-T*T >= 0.
+Scaling m=M/L, n=N/L, eta=2/L gives the relators in the assembler.
+For the centered square of side L=65536, ||m||,||n|| <= 1/sqrt(2).
+
+The imported unshifted trace identity and the optional universal 2/3 eigenvalue
+bound are in Romain Speciel, "Planar Dirichlet eigenvalue bounds from a trace
+identity," arXiv:2610.05636v1, Proposition 2, Lemma 4, and Theorem 1:
+https://arxiv.org/html/2610.05636
+These inputs apply to arbitrary bounded open planar sets. They are distinct
+from the previously accepted simply connected and circular-hole inputs.
+
+2. The positive shift preserves the area trace
+---------------------------------------------
+Here is an independent proof of the key new normalization. For a real Dirichlet
+eigenbasis, put c_jk=<z u_j,u_k> and
+d_jk=(lambda_k-lambda_j)|c_jk|^2=-d_kj. The elementary sum rules are
+  sum_k d_jk = 2,
+  sum_k (lambda_j+lambda_k)d_jk = 8 lambda_j.
+Let m_n be the mean of the first n eigenvalues. The partial trace of the shifted
+positive commutator 4B_sigma is
+  A_n(sigma) = sum_{j<=n<k} d_jk
+                 [1/(lambda_j+sigma)+1/(lambda_k+sigma)].
+All terms across this cut are nonnegative. Consequently
+  A_n(sigma) <= A_n(0) <= 4C.
+The two sum rules and cancellation within the cut give
+  sum_cross d_jk = 2n,
+  sum_cross (lambda_j+lambda_k+2sigma)d_jk
+      = 8n m_n + 4sigma n.
+Using 1/a+1/b >= 4/(a+b) and weighted Cauchy--Schwarz gives
+  A_n(sigma) >= 4n/(2m_n+sigma) -> 4C
+by Weyl asymptotics. Since B_sigma is positive, these partial traces prove
+Tr B_sigma=C. Complex conjugation sends T_sigma to -T_sigma*, and therefore
+interchanges B_sigma and B'_sigma. Hence Tr B'_sigma=C as well.
+
+FORBIDDEN SHORTCUT: in two dimensions Tr R diverges. Tr TT* and Tr T*T diverge
+as well, although R-TT* and R-T*T are positive trace-class operators. One may
+not evaluate their traces by subtracting divergent traces or cyclically
+cancelling divergent products. T is generally not Hilbert--Schmidt. The supplied
+trace argument and assembler make no such cancellation.
+
+3. Both derivative blocks are required
+--------------------------------------
+The following are separate valid operator inequalities:
+  [[R,T],  [T*,I-R]] >= 0,
+  [[R,T*], [T,I-R]]  >= 0.
+They follow from the two weak derivative factorizations. Both are present in
+the source, localized by every word of length at most one, for both states.
+Discarding the second would discard a substantive flat-Laplacian constraint;
+it must not be treated as an automatically redundant copy of the first.
+
+Together the two blocks imply ||T||<=1/2, consistent with all norm guards in
+the source. For actual domain data the stronger form equalities
+  T* R^(-1) T = I-R,       T R^(-1) T* = I-R
+also hold on their natural form domains. The base relaxation imposes only
+the bounded block inequalities. The separately described S,V_+,V_-
+augmentation is a valid way to retain the exact factorization without using
+R^(-1) as a bounded letter; that augmentation is not assembled by this file.
+
+4. Trace functionals, reflection, and real variables
+----------------------------------------------------
+For bounded words, phi(W)=Tr(PW)/C and psi(W)=Tr(BW)/C are positive functionals,
+with phi(1)=N_D(1)/C and psi(1)=1. P is finite rank, while B is trace class.
+Valid cyclic identities are
+  phi(PW)=phi(WP)=phi(W),
+  phi(XPY)=phi(YPX),
+  psi(XBY)=psi(YBX),
+  phi(XBY)=psi(YPX).
+They cycle genuinely trace-class products. Neither functional is tracial on
+unrestricted words: phi(XY)=phi(YX) and psi(XY)=psi(YX) must not be imposed.
+
+Define the complex-linear star substitution sigma on the alphabet by
+  sigma(m)=n=m*+eta T*,   sigma(T)=-T*,
+  sigma(R)=R,             sigma(P)=P,
+and obtain its values on adjoints by preserving star. It is an involution,
+and sigma(B)=B'. Complex conjugation J on physical functions gives
+  phi(sigma W)=conjugate(phi(W)),
+  psi_B'(sigma W)=conjugate(psi_B(W)).
+Reflection of the domain across the real axis realizes the transformed moment
+model. Averaging a domain with its reflection leaves the objective unchanged
+and makes all word moments real. The averaged states satisfy
+  phi composed with sigma = phi,
+  psi_B' = psi_B composed with sigma.
+Therefore the additional bridge
+  phi(XB'Y)=psi(sigma(YPX))
+is valid. The source uses precisely this relation. It does not incorrectly
+impose psi composed with sigma = psi.
+
+There are 1555 words through degree four and 57 fixed by reverse-star. Real
+word moments consequently require (1555+57)/2=806 variables per functional,
+1612 in total, before additional equalities. Adjoints remain distinct letters.
+Real word values are extended complex-linearly to polynomials; taking a real
+part is not a replacement for complex linearity on arbitrary coefficients.
+
+5. Source-level Gram and localizer checks
+----------------------------------------
+The inspected source correctly expands B, B', and n, applies relators with
+all allowed prefixes and suffixes, and enforces the spectral inequalities
+PR>=P/2 and (I-P)(I/2-R)>=0. These weak inequalities are appropriate necessary
+conditions for inclusive counting at energy one.
+
+The graded subnormal matrices use entries
+  f(u* (a*)^j a^i v),  a=m or n,
+with row (i,u), column (j,v). This counterordered index convention is essential
+and is implemented correctly. Their sizes are 43+7+1=51.
+
+The mixed matrix is the genuine Hilbert--Schmidt Gram of {uP} and {vB}:
+  PP: phi(u*v),      PB: phi(u*vB),
+  BP: phi(Bu*v),     BB: psi(u*vB).
+Its lower cross block and trace weights are correctly ordered. The additional
+symmetry equations introduced during assembly are valid for this Gram.
+All word norm caps follow from the proved generator norms. The mass cut
+phi(1)<=3/2 uses the imported analytic theorem, not a result of this SDP.
+
+6. Remaining mathematical and computational limitations
+--------------------------------------------------------
+The base matrices have orders at most 51 and 1612 real moment variables.
+Their small size removes the direct dependence on eigenvalue rank, hole count,
+and geometric mask enumeration. It does not establish adequacy of degree four.
+Compactness, complete derivative factorization, and many higher identities
+are omitted. No realization or finite-degree completeness theorem is supplied.
+
+The number 775/768 becomes a global 0.99 theorem only after the separate
+localization argument and its explicit loss budget are applied. The coordinate
+norm caps are justified by that box reduction, not globally without it.
+
+No optimizer was run for this audit. Assembly and symbolic assertions do not
+prove the target. A future computation must produce an independently checked
+dual coefficient identity and positive semidefinite dual matrices, using exact
+rational arithmetic or rigorous outward bounds. A floating-point primal value
+or small residual alone is insufficient. The factors eta=2^(-15) and
+eta^2=2^(-30), as well as exact Gram null directions from algebraic relations,
+make conditioning and exact elimination material implementation concerns.
+
+Current status: valid, computationally modest necessary-condition relaxation;
+success at the required bound unknown; universal 0.99 inequality not proved.
+
+Addendum: exact linear preprocessing
+------------------------------------
+The assembler subsequently gained exact sparse equality elimination and affine
+substitution helpers, without changing the base mathematical constraints. I
+inspected these helpers as well. The corresponding complete source has SHA-256
+c2d64dff8243bfc91cdb21d03b6a69c89f75a9aaed9442b23ff845b24511a592.
+They use Fraction arithmetic, parameterize the solution space of the linear
+equalities, and explicitly substitute back into every original equality to
+verify it exactly. The optional reduced export substitutes the same affine
+expressions into the objective and every PSD matrix entry. This is an equivalent
+change of affine coordinates; it neither assumes PSD feasibility nor performs
+PSD facial reduction. The assembly report gives equality rank 1256 and 356
+remaining real variables. These are linear preprocessing results, not evidence
+that the target objective bound holds.
+
+A brief conceptual stress test did not produce a countermodel to the complete
+positive-eta base program. At eta=0 a scalar mass-3/2 model exists, but it does
+not give a positive-eta witness: exact projection corner cyclicity then forces
+the commutator defect to cross the spectral projection, and the resolvent Ward
+identity couples that crossing to T. Likewise a constant-field magnetic repair
+that satisfies both derivative blocks raises the Landau levels enough to remove
+the elementary excess-count example. Neither observation is an adequacy proof.
+
+Addendum: rotation symmetry
+--------------------------
+The rotation changes were independently inspected. The corresponding complete
+assembler source has SHA-256
+40ed8c1e597b365de3d626ee2b08d6894467d6e170b40797dec162d8d982a9ec.
+
+The correct rotation charges are
+  q(m)=q(T)=+1,  q(m*)=q(T*)=-1,  q(R)=q(P)=0.
+In particular q(n)=-1 and q(B)=q(B')=0. A physical rotation multiplies a word
+moment by exp(i theta q(word)). Averaging over rotations removes every nonzero
+charge. Reflection can be averaged afterward, yielding real word moments and
+the previously proved B' bridge. A rotated set need not remain in the square:
+its sup |z|, the only coordinate bound used in the program, is unchanged.
+
+More strongly, deletion of nonzero-charge moments is optimum-preserving for
+the real base SDP itself. Every ordinary relator and trace equation is charge
+homogeneous. Reflection and B' bridge equations pair charges q and -q; they
+are either both retained when q=0 or both become zero. Each PSD matrix becomes
+its pinching onto equal-charge column blocks. Pinching preserves positivity,
+and both masses and the objective are unchanged. Conversely, any feasible
+reduced table extends by zero to a feasible full table. Thus the symmetry
+reduction changes neither the optimum nor the current uncertainty about it.
+
+The column charges and resulting block sizes check independently as follows:
+  ordinary 43-column Gram: q(u); sizes 15,10,10,4,4;
+  51-column subnormal Gram: q(u)-i*q(a); sizes 17,13,10,7,4;
+  7-column scalar localizer: q(u); sizes 3,2,2;
+  plus flat block column (a,u), a=0,1: q(u)+a;
+  minus flat block column (a,u): q(u)-a;
+  either 14-column flat block: sizes 5,5,2,2;
+  14-column mixed trace Gram: q(u) in either anchor; sizes 6,4,4.
+The n-subnormal charges are the reflection of the m-subnormal charges.
+
+The source safely implements splitting by graph components of identically
+nonzero affine entries after charge deletion. Every nonzero entry joins its
+two indices, so entries between distinct exported components are exactly zero.
+This avoids relying on a manually specified grading when splitting matrices.
+
+There are 1+2+12+56+304=375 charge-zero words through degree four. All 57
+reverse-star-fixed words have zero charge. Hence the rotation formulation has
+432 real moment variables before equality elimination. The assembly report
+reports 694 distinct equalities, rank 336, and 96 remaining real variables,
+with 226 PSD blocks, largest order 17, and 7044 sparse PSD coefficients after
+exact affine reduction. These are assembly sizes, not optimization results.
+
+The optional derivative augmentation has the consistent additional charges
+  q(S)=0, q(V_+)=+1, q(V_-)=-1,
+  q(V_+*)=-1, q(V_-*)=+1.
+Its 78 selected columns therefore split into 26,18,18,8,8. This count is
+correct, but the augmentation is still specified separately and is not
+implemented in the base assembler.
+
+The symmetry and affine reductions make the base certificate search very
+small. No optimizer has been run and no dual certificate at 775/768, or proof
+that one exists, has been supplied.
+
+Final addendum: common kernels and the shifted trace cuts
+-------------------------------------------------------
+The final assembler, including both additions below, was independently
+inspected. Its SHA-256 is
+16683d4f2a3bdc4fd151e4daca31d960d910b2d7d5730794bd273453872b6275.
+
+Common-kernel compression is exact. For each affine symmetric block
+A(x)=A_0+sum_j x_j A_j, the implementation stacks each column over all row
+indices and all affine coefficients, including the constant coefficient.
+Rational column elimination selects principal indices I. It constructs K,
+checks K[:,I]=I, and verifies the full affine identity
+  A(x) = K^T A(x)[I,I] K
+entry by entry, using Fraction arithmetic. Thus every coefficient, including
+A_0, is checked. The principal submatrix is PSD whenever the full matrix is;
+conversely the displayed congruence reconstructs a PSD full matrix from a PSD
+principal submatrix. The resulting reduction is therefore PSD-equivalent.
+The exact reconstruction matrices and retained indices are exported.
+
+This removes fixed kernels shared by all affine coefficient matrices. It does
+not establish strict feasibility or eliminate every kernel that might hold
+only on the feasible set. The source correctly makes no Slater claim.
+The assembly report gives 101 removed kernel dimensions across 53 blocks,
+reducing the largest PSD order from 17 to 12.
+
+The first power cut is psi(R)<=1/2. Its independent justification is:
+  dR_s/ds = -R_s^2,
+  dT_s/ds = -(R_s T_s + T_s R_s)/2,
+  0 = d(Tr B_s)/ds
+    = -Tr R_s^2 + Tr[R_s(T_s T_s* + T_s* T_s)].
+Complex conjugation equates the last two product traces. Substituting
+B_s=R_s-T_s T_s* yields
+  Tr(B_s R_s) = (1/2) Tr R_s^2.
+These products are trace class. More precisely, Fourier Jensen gives
+R_s in S_2, hence T_s in S_4, and the resolvent functional calculus gives
+dT_s/ds in S_(4/3). The product rule then makes B_s-B_s0 differentiable in
+trace norm. The detailed proof in shift_cut.tex establishes this before
+differentiating the constant area trace.
+
+For completeness, zero extension, Fourier Plancherel, scalar Jensen for the
+convex function (t+s)^(-2), and Bessel's inequality give
+  Tr R_s^2 <= |D| integral_(R^2) (|p|^2+s)^(-2) dp/(2*pi)^2
+            = C/s.
+At s=1 this proves psi(R)<=1/2.
+
+The final code includes the stronger family
+  psi(R^k) <= 1/(k+1),  k=1,2,3,4.
+Here is an independent proof for k>1. Put r_j=(lambda_j+1)^(-1), with the
+same real eigenbasis and antisymmetric d_jl used above. Weighted commutator
+diagonals and the sum rule sum_l d_jl=2 give
+  Tr(B R^k)
+    = (1/8) sum_jl d_jl (r_j^k-r_l^k)(r_j+r_l),
+  Tr R^(k+1)
+    = (1/4) sum_jl d_jl (r_j^(k+1)-r_l^(k+1)).
+These sums are absolutely convergent for k>1. For the first, the absolute
+weighted row is bounded by ||M||^2+||M*||^2, and TrR^k is finite. For the
+second, sum_l |d_jl| is bounded by a constant times 1/r_j, again reducing
+absolute convergence to TrR^k<infinity.
+
+For a>=b>=0 and k>=1,
+  (a+b)(a^k-b^k) <= [2k/(k+1)](a^(k+1)-b^(k+1)).
+This follows by comparing the mean of t with its mean weighted by the
+increasing function t^(k-1) on [b,a]. Each antisymmetric pair in the displayed
+trace sums has a nonnegative sign, so the scalar inequality gives
+  Tr(BR^k) <= [k/(k+1)] TrR^(k+1).
+Fourier Jensen as above, now for (t+1)^(-k-1), gives
+  TrR^(k+1) <= C/k.
+Together these prove all three additional bounds. Thus this independent proof
+does not require repeated differentiation of non-trace-class quantities.
+
+The final generic code loop correctly adds 1/(k+1)-psi(R^k)>=0 for k=1..4.
+Each uses an existing word moment and contributes one scalar PSD block. These
+are valid new analytic cuts, whereas symmetry, affine substitution, and kernel
+removal are equivalences of the resulting finite optimization problem.
+
+Final reported assembly: 432 rotation-invariant moment variables, 694 linear
+equalities of rank 336, and 96 free real variables after exact substitution;
+230 PSD blocks with largest order 12 after common-kernel compression;
+1553 stored upper-triangle entries and 4589 nonzero variable coefficients.
+The reduced JSON is 277252 bytes. All numbers describe exact assembly and
+preprocessing; no semidefinite optimizer or final spectral computation ran.
+
+The assembly report gives nonzero reduced variable coefficients ranging from
+2^(-61) to 2^61. Small matrix orders do not remove this conditioning issue.
+Appropriate scaling, higher precision if needed, and rigorous dual checking
+remain part of a future optimization and certification implementation.
+
+The certificate search is now computationally small. Its success at 775/768
+remains unknown. No proof that the complete finite program has the required
+optimum, and no certificate proving the universal 0.99 inequality, is claimed.

@@ -1,0 +1,579 @@
+% Created: 2026-11-28
+% Edited: 2026-11-28
+% Standalone account of the computer-assisted proof of Conjecture 1.
+% Companion source: four_wave_certificate.cpp (C++17, GCC/Clang __int128).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\N}{\mathcal N}
+\setlength{\emergencystretch}{2em}
+\title{A computer-assisted proof of the four-wave bound at period four}
+\author{}\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the four-wave bound in Conjecture 1 of the handoff
+\emph{Three conjectures for a feasible planar $99\%$ P\'olya calculation}.
+The main reduction is a family of joint Fourier-moment inequalities,
+obtained by the bathtub principle. Together with a Schur complement,
+these reduce the nine-real-parameter spectral problem to an adaptive
+calculation in three real parameters. A separate, simpler estimate handles
+large material fractions. The remaining finite inequalities are verified by
+the accompanying C++ program using outward-rounded integer arithmetic.
+The finite inequalities form the computer-assisted part of the proof.
+\end{abstract}
+
+\section{Statement and reduction}
+Write $\T_L^2=\R^2/L\Z^2$, and let $H_\theta$ be the free Laplacian on
+$\T_4^2$ with boundary conditions $u(x+4e_j)=e^{i\theta_j}u(x)$.
+The expectation in $\theta\in[0,2\pi)^2$ is with respect to normalized Haar measure.
+Set $T=12/5$, $t=T-1=7/5$, and $B_\theta=(T-H_\theta)_+$.
+Here $n_{\ge t}$ counts eigenvalues at least $t$ with multiplicity.
+
+\begin{theorem}\label{thm:main}
+For every measurable $U\subseteq\T_4^2$,
+\[
+ 4\pi\,\E_\theta n_{\ge t}
+ (B_\theta^{1/2}\ind_U B_\theta^{1/2})
+ \le \frac{1003}{1000}|U|.
+\]
+\end{theorem}
+
+Put $a=|U|/16$, $g=\pi/2$, and
+\[
+ m_d=\frac1{16}\int_U e^{-2\pi i d\cdot x/4}\,dx.
+\]
+Only waves indexed by $I=\{-1,0\}^2$ can have positive free weight,
+since $\sqrt T<g$. Thus the matrix to count is $D_\theta^{1/2}GD_\theta^{1/2}$,
+where $G=(m_{j-k})_{j,k\in I}$ and $D_\theta$ has diagonal entries
+$(T-|(2\pi j+\theta)/4|^2)_+$. In particular $0\le G\le I_4$.
+Translation of $U$ makes its two axial moments nonnegative real numbers
+$p,q$; the coordinate axes may be interchanged to arrange $p\ge q$.
+Translation conjugates $G$ by a diagonal unitary commuting with $D_\theta$;
+interchanging axes preserves the twist measure. In a suitable ordering,
+\[
+ G=\begin{pmatrix}a&p&q&r\\p&a&s&q\\q&\bar s&a&p\\\bar r&q&p&a\end{pmatrix}.
+\]
+The diagonal moments $r,s$ may be conjugated depending on the ordering.
+Reflection of the twist coordinates into the nearest-wave quadrant
+$0\le x,y\le1/2$ (using dimensionless twists $\theta/(2\pi)$) gives
+\begin{equation}\label{eq:weights}
+\begin{split}
+ d_0&=(T-g^2(x^2+y^2))_+,\\
+ d_1&=(T-g^2((1-x)^2+y^2))_+,\\
+ d_2&=(T-g^2(x^2+(1-y)^2))_+,\\
+ d_3&=(T-g^2((1-x)^2+(1-y)^2))_+.
+\end{split}
+\end{equation}
+Such reflections permute or conjugate the diagonal moments but leave $p,q$
+unchanged. We will bound the count uniformly over these possibilities.
+It suffices to prove that the normalized quadrant integral of the resulting
+upper count is at most $(1003/1000)4a/\pi$.
+
+Parseval and the elementary bathtub estimate for a single Fourier mode give
+\begin{equation}\label{eq:parseval}
+ 2(p^2+q^2+|r|^2+|s|^2)\le a(1-a),\qquad
+ |m_d|\le\frac{\sin(\pi a)}\pi\le\min(a,1-a,1/\pi)
+ \quad(d\ne0).
+\end{equation}
+
+Indeed, $\|\ind_U\|_{L^2(d\mu)}^2=a$, its constant coefficient is $a$,
+and each listed nonzero frequency has a distinct negative. Any nonzero
+integer character sends normalized Haar measure to circle Haar measure.
+Taking the real projection in the phase of $m_d$, the largest integral on
+fraction $a$ is the integral of $\cos X$ over $[-\pi a,\pi a]$ in
+normalized angular measure. These observations give~\eqref{eq:parseval}.
+
+\section{Analytic reductions in the area fraction}
+\begin{lemma}\label{lem:interlace}
+Let $0\le G\le I$ have constant diagonal $a$, and let $D\ge0$ be diagonal
+with entries in decreasing order $d_{(1)},\ldots,d_{(4)}$.
+With eigenvalues also in decreasing order,
+\[
+ \lambda_k(D^{1/2}GD^{1/2})\le a d_{(k)}+(1-a)d_{(k+1)},
+ \qquad d_{(5)}=0.
+\]
+\end{lemma}
+\begin{proof}
+Delete the first $k-1$ free waves and apply interlacing. For the remaining
+principal matrices $G',D'$, the spectrum agrees with that of
+$G'^{1/2}D'G'^{1/2}$. If $v=G'^{1/2}e_1$, this matrix is bounded above by
+$d_{(k+1)} I+(d_{(k)}-d_{(k+1)})vv^*$. Since $\|v\|^2=a$, the claim follows.
+\end{proof}
+
+If $a\le1/4$, the count is zero: for the set $J$ of active free waves,
+\[
+ \sum_{j\in J}|\xi+gj|^2\ge \frac{g^2}{|J|}
+ \sum_{i<j,\ i,j\in J}|i-j|^2.
+\]
+The cases $|J|=1,2,3,4$ give respectively the upper bounds
+$T,2T-g^2/2,3T-4g^2/3,4T-2g^2$ on $\sum d_j$, all strictly less than
+$28/5$. The case $J=\varnothing$ is trivial. The trace bound
+$\lambda_1\le a\sum d_j<t$ proves the assertion.
+
+If $a\le a_*=25/32$, the count is at most one. For this estimate only,
+interchange $x,y$ to have $x\ge y$. The second and third largest weights
+are $d_1,d_2$. When $d_2=0$, Lemma~\ref{lem:interlace} bounds $\lambda_2$
+by $a_*(T-g^2/4)<t$. Otherwise, using $d_1\ge d_2$ and completing squares,
+\[
+ a d_1+(1-a)d_2\le a_*d_1+(1-a_*)d_2
+ \le T-g^2(1/4+a_*-a_*^2)<t.
+\]
+Indeed the weighted squared distances are
+$(x-a_*)^2+(y-(1-a_*))^2+2a_*(1-a_*)$; minimizing with $x\le1/2$
+gives $1/4+a_*-a_*^2$. This argument also covers ties.
+
+For every $a$, the free count bounds the capped count since $G\le I$.
+Unfolding gives $\E_\theta n_{\ge t}(D_\theta)=4/\pi$.
+Hence $a\ge1021/1024$ is automatic, because $1/a\le1024/1021<1003/1000$.
+Moreover the free count is everywhere at most two: every three vertices
+of the free frequency square contain a pair separated by $g\sqrt2>2$,
+so cannot lie in a common closed unit disk.
+
+It remains to handle the intermediate interval $[1/4,25/32]$, counting
+only the first eigenvalue, and the large-area interval $[25/32,1021/1024]$,
+counting at most two eigenvalues.
+
+\section{Joint Fourier-moment constraints}\label{sec:moments}
+In angular coordinates $X,Y$ with normalized torus measure $\mu$, set
+\[
+ f(X,Y)=\alpha\cos X+\beta\cos Y+u\cos(X+Y)+v\sin(X+Y),
+ \quad F_a(f)=\inf_{\ell\in\R}\left(a\ell+\int(f-\ell)_+\,d\mu\right).
+\]
+For every $\ell$, the pointwise inequality
+$\ind_U(f-\ell)\le(f-\ell)_+$ gives $\int_U f\,d\mu\le F_a(f)$.
+For either diagonal moment $z=r,s$ this yields
+\begin{equation}\label{eq:support}
+ u\Re z+v\Im z\le F_a(f)-\alpha p-\beta q.
+\end{equation}
+To see this for both moments and either imaginary sign, reflect $X$ or $Y$
+as necessary; the axial moments remain real and unchanged. Simultaneous
+reflection of both angles leaves the cosine terms invariant and changes
+the sign of the sine term, so the support bounds are symmetric in $v$.
+
+We use $\alpha,\beta\in\{0,2,4,8,12,16,24,32,48,80\}$ and the directions
+\[
+\begin{gathered}
+ (4,0),(4,1),(4,2),(4,4),(2,4),(1,4),(0,4),\\
+ (-1,4),(-2,4),(-4,4),(-4,2),(-4,1),(-4,0),
+\end{gathered}
+\]
+plus their reflections in the real axis. Additional axial-only support
+inequalities use $(u,v)=(0,0)$ with $(\alpha,\beta)=(4,b)$ or $(b,4)$,
+where $b$ runs over the same list.
+
+Consider a box $\mathcal B=[a_-,a_+]\times[p_-,p_+]\times[q_-,q_+]$.
+In \eqref{eq:support}, replace the right side by
+$\sup_{a\in[a_-,a_+]}F_a(f)-\alpha p_--\beta q_-$.
+The single-mode and Parseval constraints also give, for both $z=r,s$,
+\[
+ |z|^2\le \min\left\{
+  \min(a_+,1-a_-,319/1000)^2,
+  \frac12\max_{a\in[a_-,a_+]}a(1-a)-p_-^2-q_-^2\right\}.
+\]
+The program bounds this right side by $R_0^2$ from above, and in each
+chosen direction intersects the support half-plane with the bound
+$u\Re z+v\Im z\le\sqrt{(u^2+v^2)R_0^2}$.
+Taking minima of all such half-plane bounds yields a common bounded
+polygon $K_{\mathcal B}$ containing both diagonal moments.
+No sufficiency of these moment constraints is assumed.
+
+Boxes are discarded if $q_->p_+$, either axial lower endpoint exceeds
+$\min(a_+,1-a_-)$, the Parseval budget is negative, an axial-only support
+inequality fails, or the polygon is empty. These are all necessary
+conditions. The normals include the coordinate directions, so a nonempty
+polygon is bounded and has a vertex, even in the degenerate segment or
+point case. Its vertices can be found by pairwise intersections of
+nonparallel supporting lines and exact feasibility tests.
+
+\section{Certified support functions}\label{sec:quadrature}
+Use the $M\times M$ midpoint grid with $M=192$ on the angular torus.
+For $w(X)=(c+b\cos X+d\sin X)_+$,
+$\operatorname{TV}(w')\le4\sqrt{b^2+d^2}$: on the positive arc the derivative
+is sinusoidal, and including its jumps to zero gives the stated variation
+bound (the fully positive or empty cases obey it as well).
+For a periodic function with derivative of bounded variation, the midpoint
+rule on a mesh of length $h$ has normalized error at most
+$h^2\operatorname{TV}(w')/(16\pi)$. On each mesh interval, the Peano kernel
+for the unnormalized integral minus the midpoint rule is bounded by $h^2/8$;
+applying it to the second derivative as a measure and dividing by $2\pi$
+proves the estimate, including derivative jumps. Applying the estimate in
+each coordinate in turn yields, uniformly in $\ell$,
+\begin{equation}\label{eq:error}
+ \left|\int(f-\ell)_+\,d\mu-\frac1{M^2}\sum_{i,j}(f(X_i,Y_j)-\ell)_+\right|
+ \le \frac\pi{M^2}(\alpha+\beta+2\sqrt{u^2+v^2}).
+\end{equation}
+Here the single-variable sinusoidal amplitudes are at most
+$\alpha+\sqrt{u^2+v^2}$ and $\beta+\sqrt{u^2+v^2}$.
+
+Let $z_1\ge\cdots\ge z_{M^2}$ be outward upper bounds on the sampled values
+of $f$, sorted decreasingly. For $aM^2=L+\eta$, with $L$ integral and
+$0\le\eta<1$, minimizing the discrete bathtub expression gives
+\begin{equation}\label{eq:discrete}
+ F_a(f)\le\frac{\sum_{j=1}^{L}z_j+\eta z_{L+1}}{M^2}
+ +\frac\pi{M^2}(\alpha+\beta+2\sqrt{u^2+v^2}).
+\end{equation}
+At $a=1$ the fractional term is omitted. The first term is a concave
+piecewise affine function of $a$, increasing until the positive sample
+values have been exhausted and nonincreasing thereafter.
+The table in the program stores the upper bounds at $a=k/4096$.
+The two grid points bracketing the maximizing fraction are also raised
+to at least the global maximum. Consequently the maximum on any grid-endpoint
+interval is bounded by the maximum of the two endpoint table entries and
+the entry at the maximizing grid index clamped to the interval.
+This proves the required uniform half-plane bounds without numerical
+optimization over $\ell$ or unverified quadrature.
+
+\section{Eliminating the complex moments}\label{sec:schur}
+For fixed nonnegative free weights $d_j$ increase the diagonal of $G$ to
+$a_+$, leaving all other entries unchanged. This increases the matrix in
+the Loewner order. Write $k=t-a_+d_0$. If $k\le0$, retain the twist as
+potentially occupied. Otherwise the Schur complement of the first entry
+of $tI-D^{1/2}GD^{1/2}$, with the increased diagonal, multiplied by $k$,
+has diagonal entries
+\[
+ k(t-a_+d_1)-d_0d_1p^2,\quad
+ k(t-a_+d_2)-d_0d_2q^2,\quad
+ k(t-a_+d_3)-d_0d_3|r|^2,
+\]
+and off-diagonal entries (up to a negative sign)
+\[
+ \sqrt{d_1d_2}(ks+d_0pq),\quad
+ \sqrt{d_1d_3}(kq+d_0pr),\quad
+ \sqrt{d_2d_3}(kp+d_0qr).
+\]
+Put $R^2=\max_{z\in K_{\mathcal B}}|z|^2$ and
+\[
+ A_1=k(t-a_+d_1)-d_0d_1p_+^2,\quad
+ A_2=k(t-a_+d_2)-d_0d_2q_+^2,\quad
+ A_3=k(t-a_+d_3)-d_0d_3R^2.
+\]
+The squared moduli of the three off-diagonal entries are bounded by
+\begin{equation}\label{eq:B}
+\begin{split}
+ B_{12}&=d_1d_2\max|kz+d_0pq|^2,\\
+ B_{13}&=d_1d_3\max|kq+d_0pz|^2,\\
+ B_{23}&=d_2d_3\max|kp+d_0qz|^2,
+\end{split}
+\end{equation}
+where the maxima are taken over $p,q$ in the box and $z$ in its polygon.
+For $b,c\ge0$ the maximum of $|b+cz|^2$ is obtained at a vertex of the
+polygon, since the function is convex. At each vertex it equals
+$b^2+2bc\Re z+c^2|z|^2$. Thus only upper bounds on $\Re z$ and $|z|^2$
+are needed. Vertices dominated in both these upper coordinates may be
+removed. The first maximum in \eqref{eq:B} needs only the two extreme
+products $p_-q_-,p_+q_+$; the other two need only the four corners of the
+$p,q$ rectangle, by separate convexity.
+
+\begin{lemma}\label{lem:positive}
+Suppose the above diagonal lower bounds and squared off-diagonal upper
+bounds satisfy
+\[
+ A_1,A_2,A_3>0,\qquad A_1A_2>B_{12},\qquad
+ \Delta>0,\qquad \Delta^2>4B_{12}B_{13}B_{23},
+\]
+where $\Delta=A_1A_2A_3-A_1B_{23}-A_2B_{13}-A_3B_{12}$.
+Then the capped count is zero for every realizable Gram matrix in the box.
+The statement remains valid with any certified lower bounds for $A_j$
+and certified nonnegative upper bounds for $B_{ij}$.
+\end{lemma}
+\begin{proof}
+The Schur-complement form is bounded below by the form of the real symmetric
+matrix with diagonal $A_j$ and off-diagonal $-\sqrt{B_{ij}}$, evaluated on
+the componentwise absolute values of the vector. Its determinant is
+$\Delta-2\sqrt{B_{12}B_{13}B_{23}}>0$; Sylvester's criterion proves positive
+definiteness. The original matrix is therefore strictly below $tI$.
+\end{proof}
+
+\section{A simpler bound for large area fractions}
+\begin{lemma}\label{lem:complement}
+Let $0<a<1$, $h=1-a$, and partition any principal submatrix of $G$ as
+$G'=\left(\begin{smallmatrix}a&m^*\\m&G_0\end{smallmatrix}\right)$.
+Let the corresponding free weights be $d,e_1,\ldots,e_\nu$, with every
+$e_i<t$. If its largest capped eigenvalue is at least $t$, then
+\begin{equation}\label{eq:complement}
+ t-ad\le d\frac{hS}{h+S},\qquad S=\sum_i\frac{e_i|m_i|^2}{t-e_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Schur complement in $I-G'\ge0$ gives $G_0\le I-mm^*/h$.
+Put $E=\operatorname{diag}(e_i)$, $v=E^{1/2}m$. Then
+\[
+ tI-D'^{1/2}G'D'^{1/2}\ge
+ \begin{pmatrix}t-ad&-\sqrt d\,v^*\\-\sqrt d\,v&tI-E+vv^*/h\end{pmatrix}.
+\]
+The lower-right block is positive definite and its inverse satisfies
+$v^*(tI-E+vv^*/h)^{-1}v=S/(1+S/h)$ by the rank-one inverse formula.
+If \eqref{eq:complement} failed, the right-hand matrix would be positive
+definite, a contradiction.
+\end{proof}
+
+Since $|m_i|\le h$, on an area interval $[a_-,a_+]$ put $h_+=1-a_-$ and
+$K=t-a_+d$. The function $hS/(h+S)$ is nondecreasing in both nonnegative
+arguments. If $K>0$ and all $e_i<t$, occupation requires
+\begin{equation}\label{eq:high}
+ K\prod_i(t-e_i)\le (dh_+-K)h_+
+ \sum_i e_i\prod_{j\ne i}(t-e_j).
+\end{equation}
+This follows from \eqref{eq:complement} with
+$S\le h_+^2\sum_i e_i/(t-e_i)$ and clearing positive denominators.
+If $dh_+-K\le0$, occupation is impossible: $K>0$ and the product on the
+left is positive. For the second eigenvalue we delete the largest free
+wave and use interlacing before applying the test. Whenever a remaining
+$e_i\ge t$ or $K\le0$, the test may conservatively retain the twist.
+Lemma~\ref{lem:interlace} supplies an additional exclusion in both cases.
+
+\section{Finite certificate}\label{sec:certificate}
+\subsection{Twist integration and parameter subdivision}
+For a dyadic square in $[0,1/2]^2$, bound each free weight from above by
+minimizing the associated squared distance in \eqref{eq:weights} over the
+square and rounding outward. Denote the resulting diagonal matrix by
+$\overline D$. The eigenvalues are monotone under increasing the weights:
+use the equality of spectra with $G^{1/2}DG^{1/2}\le G^{1/2}\overline D G^{1/2}$.
+Thus a strict spectral exclusion at $\overline D$ excludes the entire square.
+The program charges a square its full normalized area whenever it is not
+excluded and is not further subdivided. At the maximum depth $J$, the charge
+is measured in units $4^{-J}$. It may also stop subdivision early, charging
+the full square, when the same necessary test at lower weights is positive.
+This latter decision is only an efficiency heuristic; it does not assert
+occupation. For the large-area range perform this process separately for the
+first and second eigenvalues and add the charges.
+
+The intermediate range uses $J=8$, the large-area range $J=11$.
+If $C$ is the resulting integer charge, the parameter box is certified when
+\begin{equation}\label{eq:target}
+ C\le \left\lfloor 4^J\frac{1003}{1000}\frac{4a_-}{\pi}\right\rfloor.
+\end{equation}
+The implementation uses an upper rational bound on $\pi$ in this floor.
+An early termination of the integration as soon as the accumulated charge
+exceeds the limit is permitted: such a box is never declared certified on
+the basis of an incomplete integration.
+
+Parameter endpoints are multiples of $1/4096$. The initial intermediate box is
+\[
+ [1024/4096,3200/4096]\times[0,1310/4096]^2,
+\]
+which contains all admissible triples in this area range by \eqref{eq:parseval}.
+If a box is neither excluded by the moment constraints nor certified by
+\eqref{eq:target}, bisect its longest coordinate interval at the integer
+midpoint. The large-area interval $[3200/4096,4084/4096]$ is bisected in the
+same manner (there are no moment parameters). A box still failing at the
+minimum width is explicitly recorded as unresolved and causes a nonzero
+exit status. Hence termination alone does not imply success.
+
+\subsection{Arithmetic and correspondence with the implementation}
+The companion \href{2026-11-28-four-wave-periodic-bound/four_wave_certificate.cpp}{\texttt{four\_wave\_certificate.cpp}} contains the entire
+verifier. Its interval type \texttt{I} stores endpoints as integers in units
+$Q^{-1}=2^{-40}$. Products use signed 128-bit intermediates and round the
+minimum and maximum endpoint products outwards; squaring treats intervals
+containing zero separately. Integer division uses floor and ceiling with
+correct handling of negative numerators. Square-root upper bounds are
+computed by integer bisection. No floating-point quantities occur in the
+verifier. It assumes the GCC/Clang signed 128-bit integer extension to C++17.
+
+For the transcendental constant the code uses
+\[
+ 3.141592653589793<\pi<3.141592653589794,
+\]
+which follows, for example, from the alternating series in Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ (16 terms of each series suffice).
+Midpoint sines and cosines are evaluated by their Taylor polynomials of
+respective degrees 49 and 48, with an additional error of $Q^{-1}$ on either
+side; the remainder is bounded by $7^{49}/49!<Q^{-1}$ because the arguments
+lie in $[0,2\pi]\subset[0,7]$. Sums of angles use the exact addition formulas
+with interval operations. The error in \eqref{eq:error} uses $\pi<22/7$
+and an integer square-root upper bound.
+
+The following table describes the principal functions in the code.
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Function & Mathematical role\\\hline
+\texttt{support}, \texttt{upper} & \eqref{eq:discrete} and uniform box support bounds\\
+\texttt{polygon} & Section~\ref{sec:moments}, rational vertex enumeration\\
+\texttt{mod2} & vertex upper bound for $|b+cz|^2$\\
+\texttt{maybe} & trace, Lemmas~\ref{lem:interlace} and \ref{lem:positive}\\
+\texttt{highmaybe} & Lemmas~\ref{lem:interlace} and \ref{lem:complement}, \eqref{eq:high}\\
+\texttt{weights}, \texttt{count}, \texttt{highcount} & dyadic twist integration\\
+\texttt{limit} & conservative integer floor in \eqref{eq:target}\\
+\texttt{solve}, \texttt{highsolve} & adaptive parameter subdivision\\\hline
+\end{tabular}
+\end{center}
+For vertex enumeration, the half-plane right sides are scaled integers.
+Cramer's rule represents intersections with a common positive denominator;
+feasibility is checked by exact cross multiplication. Only then are the real
+part and squared modulus rounded upwards. In \texttt{maybe}, diagonal
+lower bounds and squared off-diagonal upper bounds are rounded separately
+before testing the determinant inequalities in Lemma~\ref{lem:positive}.
+All exclusions of spectral occupation use strict comparisons, so the proof
+also covers equality at the spectral threshold.
+
+\subsection{Reproduction and outcome}
+Copy the companion C++ file into a temporary build directory. From that
+directory compile it and run the executable:
+\begin{verbatim}
+g++ -O3 -std=c++17 four_wave_certificate.cpp -o four_wave_certificate
+./four_wave_certificate
+\end{verbatim}
+The implementation uses fixed-width integers. As an independent safeguard
+against signed arithmetic overflow and other undefined behavior, the run can
+also be checked with the compiler's undefined-behavior sanitizer:
+\begin{verbatim}
+g++ -O3 -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all \
+    four_wave_certificate.cpp -o four_wave_certificate_checked
+./four_wave_certificate_checked
+\end{verbatim}
+A successful run must report zero unresolved boxes in both ranges, print
+\texttt{CERTIFIED}, and exit with status zero. The finite computation is
+part of the proof; the preceding estimates do not on their own certify all
+of the parameter boxes.
+A fresh replay of the supplied C++ source with Apple Clang 21.0.0, C++17,
+\texttt{-O3} and the sanitizer flags above produced the following output.
+It exited with status zero and emitted no runtime diagnostics. The
+\href{2026-11-28-four-wave-periodic-bound/receipt.txt}{replay receipt}
+records the inputs, compiler, four build-time warnings and console output.
+\begin{verbatim}
+support ready
+MID boxes=3169 pass=1309 empty=276 fail=0 depth=19 calls=7119838
+HIGH boxes=37 pass=19 fail=0 calls=684200
+CERTIFIED
+\end{verbatim}
+
+\section{Conclusion and application to the hard count}
+The successful finite certification covers the two remaining area ranges.
+Together with the small-area and almost-filled-cell arguments, it gives
+$\E_\theta n_{\ge t}(D_\theta^{1/2}GD_\theta^{1/2})\le (1003/1000)4a/\pi$,
+which proves Theorem~\ref{thm:main}.
+
+For open $U\subseteq\T_4^2$, close the smooth twisted sections with compact
+support in $U$ in the free $H^1$ form norm. The associated Friedrichs
+operator on $L^2(U)$ imposes the hard Dirichlet condition, also along slits
+of positive capacity. Let $\N_4(U)$ denote its twist-averaged eigenvalue
+count through one, including multiplicity; the empty set has count zero. On the
+hard spectral subspace through energy one, every zero-extended state $u$
+satisfies
+\[
+ \langle u,B_\theta u\rangle\ge T\|u\|^2-
+ \langle u,H_\theta u\rangle_{\rm form}\ge t\|u\|^2.
+\]
+Min--max for $\ind_U B_\theta\ind_U$ and equality of its positive spectrum
+with that of $B_\theta^{1/2}\ind_U B_\theta^{1/2}$ imply, with the slit convention,
+\[
+ 4\pi\N_4(U)\le (1003/1000)|U|.
+\]
+For the planar Dirichlet count $N_D(E)$ put
+$\Gamma=\sup_{D,E>0}4\pi N_D(E)/(|D|E)$ over nonempty bounded open
+$D\subset\R^2$ and $E>0$. Write $b_L(U)=[4\pi\N_L(U)-|U|]_+$, with
+$\N_L$ defined using the same hard form at side $L$. Conjecture~2 of the
+source handoff asks that at each $L=4,8,\ldots$ every parent of period
+$2L$ admit a translated four-square subdivision such that
+\[
+ b_{2L}(U)\le\sum_{i=1}^4 b_L(U_i)+\frac{|U|}{12L^2}.
+\]
+Here the obstacle in each closed child is periodized, so that the four
+material areas sum to the parent area. If this estimate holds, dilate
+$D$ to energy one, put it in a large dyadic torus with an empty collar,
+and iterate. The collar makes the parent count independent of twist.
+The leaves contribute at most $3|D|/1000$ in positive excess, and the
+sum of the errors divided by $|D|$ is at most
+$\sum_{j\ge0}(12(4\cdot2^j)^2)^{-1}=1/144$. This would give
+\[
+ \Gamma\le\frac{1003}{1000}+\frac1{144}
+ =\frac{18179}{18000}<\frac{100}{99}.
+\]
+The transfer needs the dyadic estimate at every scale. The separate
+conforming-mesh conjecture in the source handoff also lies outside this proof.
+
+The \href{2026-11-28-dyadic-localization-equivalence.tex}{return on
+the second conjecture} shows that this same-energy transfer is
+equivalent to sharp planar P\'olya. There was already a sharper result
+for the hard operator at the base scale. The
+\href{../circular-holes/2026-11-20-hard-count-through-the-square-corner.tex}
+{square-corner theorem} gives \(4\pi\N_L(U;E)\le E|U|\) for every open
+cell when \(0<L^2E\le2\pi^2\), including \(L=4,E=1\).
+Here \(\N_L(U;E)\) denotes the hard count at energy \(E\).
+The contribution of the present computation is the uniform estimate
+for the larger capped count, which uses only four free waves.
+
+\section*{Source, proof review and literature}
+The source assignment was \emph{Three conjectures for a feasible planar
+$99\%$ P\'olya calculation}, originally named
+\nolinkurl{2026-11-28-four-wave-localization-and-mesh-refinement-handoff.tex}.
+The returned \nolinkurl{four_wave_proof.tex} and
+\nolinkurl{four_wave_certificate.cpp} supplied the proof and verifier.
+The latter is retained byte for byte. Their original SHA-256 digests are
+in the receipt. This run reproduces the full mathematical argument and
+makes the twist convention, hard form and conditional transfer explicit.
+
+An independent intake review read the returned argument and followed both
+exclusion tests through the full checker.
+In particular, the varying $(r,s)$ are enclosed for each box of the
+\emph{common} $(a,p,q)$. Upper weight corners dominate all true weights
+in the sense of eigenvalue monotonicity for the true positive Gram matrix.
+The lower corners can only trigger a full area charge. On reaching the
+running limit the integrator can abandon a box only with a charge already
+above its permitted value. Exact rational checks also confirm the quoted
+Machin enclosure, Taylor remainder, analytic area endpoints and dyadic
+constant. No gap was found in the correspondence between the finite
+calculation and the inclusive continuum count. The computation uses the
+compiler's signed 128-bit integer arithmetic and the supplied source.
+It has no proof-assistant formalization in this run.
+
+For the literature check, the supplied proof and source handoff were
+examined for imported theorems. The local argument uses the spectral
+min--max principle, Parseval, the elementary bathtub inequality above,
+Schur complements, Sylvester's criterion and one-dimensional midpoint
+quadrature. The bound on the latter is derived in
+Section~\ref{sec:quadrature}. The return cites no external result specific
+to the four-wave constant. This intake includes no external literature
+search and makes no priority claim.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] On the square torus of side four, bound
+$4\pi$ times the twist-averaged capped count by $(1003/1000)|U|$.
+\item[Status.] Proved, computer-assisted, with a full local replay.
+The planar one-percent conclusion via dyadic localization is conditional.
+\item[Hypotheses, conventions, and domain or data regime.] Measurable
+material for the cap, open material for the hard Dirichlet form.
+Normalized Haar twists, cap $T=12/5$, inclusive threshold $7/5$, hard
+energy one, arbitrary connectivity and obstacle slits.
+\item[Inputs read and canonical dependencies.] Original handoff, returned
+proof and complete C++ verifier identified above. The proof uses a common
+Fourier Gram matrix, the uniform support-function quadrature and the two
+Schur-complement estimates.
+\item[Established result or first unresolved implication.] The capped
+bound holds for all measurable material sets. The hard count at this
+period already satisfies the sharp factor one. Transfer of a
+one-percent estimate to arbitrary large cells remains open.
+\item[Attempts ruled out, with the precise obstruction.] A fixed-period
+estimate alone does not compare a parent count with its periodized child
+counts. Refinement of conforming masks concerns a different supremum.
+\item[Files created or changed.] This TeX run and its same-named companion
+directory containing \nolinkurl{four_wave_certificate.cpp} and
+\nolinkurl{receipt.txt}.
+\item[Numerical evidence and unavailable material.] The two finite parameter
+covers closed with zero unresolved boxes, as detailed in
+Section~\ref{sec:certificate}. No cross-period inequality follows from
+those covers.
+\item[Checks actually completed and their limits.] Independent analytic and
+source review at intake, exact scalar comparisons, sanitizer-enabled
+replay, and a two-pass TeX build. The mathematical and computational
+checks concern the period-four calculation.
+\item[Next decisive calculation or lemma.] Establish the hard period-eight
+bound \(4\pi\N_8(U;0.9999)\le1.0032|U|\) in the
+\href{2026-11-28-twelve-period-doublings.tex}{finite-scale handoff}.
+That handoff exhibits a disk for which the unchanged cap overcounts
+at every twist.
+\end{description}
+\end{document}

@@ -1,0 +1,2454 @@
+% Created: 2026-10-09
+% Edited: 2026-10-14, 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; annulus/RESULT.md; gluing/DIRICHLET_PHASE_AUDIT.md; gluing/RESULT.md; representation/DIRICHLET_PHASE.md; representation/NEUMANN_PHASE_AUDIT.md; representation/RESULT.md; gluing/neumann_exact_phase_count.tex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\spec}{spec}
+\title{The Neumann transport counts every eigenvalue}
+\date{9 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+}\makeatother
+\begin{document}
+\maketitle
+
+Let $\Omega\subset\mathbb R^2$ be a bounded smooth simply connected domain.
+Write
+\[
+ N_N^<(E)=\#\{j\geq0:\mu_j(\Omega)<E\},
+ \qquad 0=\mu_0<\mu_1\leq\mu_2\leq\cdots,
+\]
+with multiplicity. We show that the integer in Tang and Wang's Neumann
+argument \cite{TW} equals this count. Their proof establishes the upper
+bound; keeping the sign of the pole on both sides gives equality.
+The analytic boundary construction is an input from their paper.
+All inner products below are linear in the first variable.
+
+On $\cH=\ell^2(\mathbb N_0)$, let
+\[
+ S_Ne_0=\sqrt2e_1,\qquad S_Ne_n=e_{n+1}\quad(n\geq1).
+\]
+Choose a positively oriented smooth conformal boundary parametrization
+$\gamma:[0,2\pi]\to\partial\Omega$. Translate so that $\gamma(0)=0$.
+For $E=k^2>0$, define
+\[
+ W_E'=-\frac{ik}{2}(\gamma'S_N^*+\overline{\gamma'}S_N)W_E,
+ \qquad W_E(0)=I,\qquad U_E=W_E(2\pi)^*.
+\]
+For $E$ outside the Neumann spectrum, put
+\[
+ \Phi_-(E)=\sum_{z\in\spec_p U_E}\Arg_-z,
+ \qquad M(E)=\frac{E|\Omega|/2-\Phi_-(E)}{2\pi},
+\]
+where $\Arg_-z\in(-2\pi,0)$ and the sum includes multiplicity.
+At these energies $1$ is not an eigenvalue. Absolute convergence of the
+sum is recalled below.
+
+\begin{theorem}\label{thm:count}
+For every positive energy outside the Neumann spectrum,
+\[
+ M(E)=N_N^<(E).
+\]
+In particular,
+\[
+ -\frac{\Phi_-(E)}{2\pi}
+ =N_N^<(E)-\frac{E|\Omega|}{4\pi}.
+\]
+\end{theorem}
+
+\section{The analytic input}
+
+We state precisely the properties used from \cite{TW}. Let $N(E)$ be
+the Neumann-to-Dirichlet map, with conormal data
+$g=|\gamma'|\partial_\nu u\circ\gamma$ and coordinate measure $d\theta$.
+Define
+\[
+ (O_Ev)(\theta)=(W_E(\theta)v)_0,\qquad
+ (T_Eg)(\theta)=\int_0^\theta
+ (W_E(\theta)W_E(s)^*e_0)_0g(s)\,ds,
+\]
+\[
+ A_E=2N(E)+i(T_E-T_E^*),\qquad
+ K_E=i(I+V_E)(I-V_E)^{-1},\qquad V_E=U_E^*.
+\]
+At a nonresonant energy, $K_E$ is self-adjoint with compact resolvent
+and domain $\ran(I-V_E)$. An eigenvalue $e^{i\theta}$ of $U_E$, with
+$0<\theta<2\pi$, corresponds to $\cot(\theta/2)$ for $K_E$.
+
+For a Herglotz wave
+\[
+ u_a(z)=\int_0^{2\pi}a(\varphi)
+ e^{-i\sqrt E\operatorname{Re}(ze^{-i\varphi})}
+ \frac{d\varphi}{2\pi},\qquad a\in L^2(\T),
+\]
+write $g_a=|\gamma'|\partial_\nu u_a\circ\gamma$. The endpoint identities
+in \cite[(2.11)]{TW} give
+\begin{equation}\label{eq:endpoint}
+ \ip{A_Eg_a}{g_a}=-\ip{K_EO_E^*g_a}{O_E^*g_a},\qquad
+ \{O_E^*g_a:a\in L^2(\T)\}=\Dom K_E.
+\end{equation}
+No extension of the unbounded composition beyond this domain is used.
+Unitarity gives $\|O_E\|\leq\sqrt{2\pi}$.
+
+Fix a positive Neumann eigenvalue $\mu$ of multiplicity $m$ and let
+$h_1,\ldots,h_m$ be the boundary traces of an orthonormal eigenbasis.
+They are smooth and linearly independent. The resolvent expansion is
+\begin{equation}\label{eq:rawpole}
+ A_E=-\frac{2}{E-\mu}\sum_{j=1}^m h_j\otimes h_j+A_{\rm reg}(E),
+ \qquad (h\otimes h)g=\ip{g}{h}h,
+\end{equation}
+where $A_{\rm reg}(E)$ is uniformly bounded on $L^2(\T)$ near $\mu$;
+see \cite[(4.10)]{TW}. The cut term $T_E-T_E^*$ is a bounded integral
+operator, so it creates no additional pole.
+
+The main analytic input is the following quotient construction from
+\cite[Lemmas 4.1--5.3]{TW}. On a neighborhood of $\mu$ there are a fixed
+Hilbert space $Y$, independent vectors $\eta_1,\ldots,\eta_m\in Y$,
+and norm-continuous bounded operators $H_{\rm reg}(E)$ and $S_E$ such that
+\begin{equation}\label{eq:quotientpole}
+ H_E=-\frac{2}{E-\mu}B_\mu+H_{\rm reg}(E),\qquad
+ B_\mu=\sum_{j=1}^m\eta_j\otimes\eta_j,\qquad
+ H_{\rm reg}(E)=4I+\text{compact}.
+\end{equation}
+The restriction of $S_\mu$ to
+$Z=\operatorname{span}\{\eta_1,\ldots,\eta_m\}^\perp$ is injective.
+For each $g\in L^2(\T)$ there is a linear coordinate $z_E(g)\in Y$ with
+\begin{equation}\label{eq:quotientform}
+ \ip{A_Eg}{g}
+ \geq\ip{H_Ez_E(g)}{z_E(g)}-C\|O_E^*g\|^2,
+ \qquad \|S_Ez_E(g)\|\leq\|O_E^*g\|,
+\end{equation}
+where $C$ is locally uniform.
+
+For clarity, these are the actual quotient coordinates in the paper.
+Put $\Lambda=1+|D_\theta|$, let $Y=H_+$ be the positive Fourier space,
+and choose its fixed complement map $R$. The decomposition
+\[
+ \Lambda^{-1/2}g=\widehat J_E a+Rz_E(g)
+\]
+is an isomorphism. With $P_E=A_E+O_EB_EO_E^*$ its periodic corrected
+form, the paper proves
+\[
+ H_E=R^*\Lambda^{1/2}P_E\Lambda^{1/2}R,\qquad
+ S_E=T_E^\sharp\Lambda^{1/2}R,\qquad
+ T_E^\sharp=\Pi_{c_E^\perp}O_E^*.
+\]
+The exact kernel identities imply
+$\ip{P_Eg}{g}=\ip{H_Ez_E(g)}{z_E(g)}$ and
+$T_E^\sharp g=S_Ez_E(g)$.
+Boundedness of the finite-rank correction $B_E$ gives
+\eqref{eq:quotientform}. The vectors in \eqref{eq:quotientpole} are
+$\eta_j=R^*\Lambda^{1/2}h_j$. In particular, $Z$ is fixed as $E$ varies;
+the pole vanishes there exactly.
+
+We also use the following conclusions already proved in \cite{TW}:
+\begin{enumerate}
+\item $U_E-I$ is trace class and trace-norm continuous, and
+$\det_F U_E=e^{iE|\Omega|/2}$.
+\item $K_E$ is locally uniformly bounded above off the Neumann spectrum.
+Near $\mu$, for some fixed $C_1$,
+\begin{equation}\label{eq:upperrank}
+ \rank 1_{(C_1,\infty)}(K_E)\leq m
+ \qquad(E\ne\mu).
+\end{equation}
+\item $M(E)=1$ for all sufficiently small positive energies.
+\end{enumerate}
+These are Lemma 2.1, Proposition 5.4, and Lemma 6.1, respectively.
+
+\section{Approximation of the pole directions}
+
+\begin{lemma}\label{lem:density}
+At a positive non-Neumann energy, Herglotz normal traces are dense in
+$L^2(\T)$.
+\end{lemma}
+\begin{proof}
+Suppose $h\in L^2(\T)$ annihilates all such traces. The outgoing
+double-layer potential with density $h$ has zero far field. Rellich
+uniqueness and the connected exterior imply that it vanishes outside
+$\Omega$. Its exterior Dirichlet jump gives
+\[
+ (\pm\tfrac12I+\mathcal K_E)h=0,
+\]
+where $\mathcal K_E$ is the boundary double-layer operator.
+
+On a smooth planar curve, $\mathcal K_E:L^2\to H^1$. To check the gain
+needed here, the leading kernel is a smooth multiple of
+\[
+ \frac{\nu(y)\cdot(x-y)}{|x-y|^2}.
+\]
+In a smooth curve parameter, its numerator and denominator vanish to
+second order, and their quotient extends smoothly across the diagonal.
+The remaining Helmholtz kernel has size
+$O((t-s)^2\log|t-s|)$ and a square-integrable first derivative.
+The kernel and its first derivative therefore define bounded operators
+on $L^2$. The jump equation gives $h\in H^1$.
+
+Now apply the Cauchy-data reconstruction in \cite[Lemma 2.2]{TW} to
+$(h,0)$. Its compatibility condition is precisely the annihilation
+assumption. The resulting interior solution has zero Neumann data.
+Nonresonance makes it zero, and hence $h=0$.
+\end{proof}
+
+This extra regularity step is necessary: density in $H^{-1/2}$ alone
+does not imply the $L^2$ density used here.
+
+\section{The two sides of a Neumann pole}
+
+We first recall the elementary coercivity fact used in the quotient.
+If $H=\alpha I+C$ is self-adjoint, $\alpha>0$, $C$ is compact, and
+$S$ is bounded and injective, then
+\begin{equation}\label{eq:coercivity}
+ H+aS^*S\geq\varepsilon I
+\end{equation}
+for some $a,\varepsilon>0$. Otherwise unit vectors $v_n$ can be chosen
+with $\ip{Hv_n}{v_n}+n\|Sv_n\|^2\leq1/n$.
+A weakly convergent subsequence has limit in $\ker S$, hence limit zero.
+Compactness gives $\ip{Cv_n}{v_n}\to0$, contradicting the inequality.
+The same lower bound, with $\varepsilon/2$, survives small norm
+perturbations.
+
+\begin{lemma}\label{lem:below}
+There is a constant $C_-$ such that $K_E\leq C_-I$ for all $E<\mu$
+sufficiently close to $\mu$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:coercivity} on the fixed space $Z$ to
+$H_{\rm reg}(\mu)$ compressed to $Z$ and to $S_\mu|_Z$.
+After decreasing the neighborhood,
+\[
+ \ip{H_{\rm reg}(E)z}{z}+a\|S_Ez\|^2\geq\varepsilon\|z\|^2
+ \qquad(z\in Z).
+\]
+Let $F=Z^\perp$. The operator $B_\mu$ is strictly positive on $F$,
+so $B_\mu|_F\geq bI$ for some $b>0$. All blocks of
+$H_{\rm reg}(E)+aS_E^*S_E$ are uniformly bounded, say by $C$.
+For $z\in Z$, $f\in F$, and $E<\mu$, completing the square gives
+\[
+ \ip{(H_E+aS_E^*S_E)(z+f)}{z+f}
+ \geq\frac\varepsilon2\|z\|^2+
+ \left(\frac{2b}{\mu-E}-C-\frac{2C^2}{\varepsilon}\right)\|f\|^2.
+\]
+The right side is nonnegative for $E$ close enough to $\mu$.
+Equation \eqref{eq:quotientform} consequently gives
+\[
+ \ip{A_Eg}{g}\geq-(a+C_0)\|O_E^*g\|^2
+ \qquad(g\in L^2),
+\]
+with a uniform $C_0$. Apply \eqref{eq:endpoint}, including its range
+identity, to obtain the asserted upper bound on $K_E$.
+\end{proof}
+
+\begin{lemma}\label{lem:above}
+For every fixed $L$, one has
+$\rank 1_{(L,\infty)}(K_E)\geq m$ for all $E>\mu$ sufficiently close
+to $\mu$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:density}, choose Herglotz normal traces $g_{E,j}$
+close to $h_j$ in $L^2$ at each such energy. A fixed sufficiently small
+approximation tolerance suffices. The Gram matrix of the $h_j$ is
+invertible, so for $g_{E,c}=\sum_jc_jg_{E,j}$ there are constants
+$b,C>0$, independent of nearby $E$, with
+\[
+ \sum_j|\ip{g_{E,c}}{h_j}|^2\geq b|c|^2,
+ \qquad \|g_{E,c}\|\leq C|c|.
+\]
+No uniform bound on the Herglotz direction densities is needed.
+Set $x_{E,c}=O_E^*g_{E,c}\in\Dom K_E$.
+Equations \eqref{eq:rawpole} and \eqref{eq:endpoint}, together with
+$\|O_E\|\leq\sqrt{2\pi}$, give
+\[
+ \ip{K_Ex_{E,c}}{x_{E,c}}
+ \geq\left(\frac{2b}{E-\mu}-C_2\right)|c|^2,
+ \qquad \|x_{E,c}\|^2\leq C_3|c|^2.
+\]
+For $E$ close enough to $\mu$, the first inequality makes the map
+$c\mapsto x_{E,c}$ injective and its quadratic form strictly larger
+than $L\|x_{E,c}\|^2$ for every nonzero $c$.
+If the spectral projection above $L$ had rank less than $m$, a nonzero
+vector in this $m$-dimensional subspace would be orthogonal to its range,
+contradicting that inequality.
+\end{proof}
+
+\section{The exact integer jump}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Off the Neumann spectrum, the upper Cayley bound leaves an empty arc
+immediately above $1$. There are only finitely many upper-semicircle
+eigenvalues, since $K_E$ has compact resolvent and is bounded above.
+On the lower semicircle, $|\Arg_-z|\leq C|z-1|$.
+Trace-classness therefore proves absolute convergence of $\Phi_-$.
+The determinant identity makes $M$ an integer.
+
+On a compact nonresonant interval, choose a logarithm cut in the uniform
+empty upper arc, with logarithm zero at $1$. Functional calculus and
+trace-norm continuity show that its trace is continuous. This trace is
+$i\Phi_-$, so $M$ is constant on the interval.
+
+At the resonance $\mu$, choose $\varepsilon>0$ small enough that
+$\cot(\varepsilon/2)>\max(C_1,C_-)$ and
+$e^{i\varepsilon}\notin\spec U_\mu$.
+The cut stays off the spectrum in a neighborhood of $\mu$.
+Let $\arg_\varepsilon U_E$ denote the logarithm with arguments in
+$(\varepsilon-2\pi,\varepsilon)$, normalized to vanish at $1$.
+The integer
+\[
+ J_\varepsilon(E)=
+ \frac{E|\Omega|/2-\Tr(\arg_\varepsilon U_E)}{2\pi}
+\]
+is continuous, hence constant, through $\mu$.
+For nonresonant nearby energies,
+\[
+ M(E)=J_\varepsilon+n_{(0,\varepsilon)}(U_E).
+\]
+Lemma~\ref{lem:below} makes this arc count zero just below $\mu$.
+Lemma~\ref{lem:above} and \eqref{eq:upperrank} make it exactly $m$
+just above $\mu$. Hence
+\[
+ M(\mu+)-M(\mu-)=m.
+\]
+No continuation of eigenvectors through the essential spectral point
+$1$ has been used.
+
+Finally, the small-energy normalization gives $M=1$ below $\mu_1$.
+There are finitely many resonances below any fixed positive energy.
+Adding their exact multiplicities proves $M(E)=N_N^<(E)$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{The Neumann P\'olya inequality on simply connected planar domains},
+supplied version 3, 2026, Sections 2--7.
+Local source: \texttt{proof/N\_simply\_connected\_strict\_v3.pdf}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{holes-boundary-transport-and-exact-phase-counts}{%
+\section{Holes, boundary transport, and exact phase counts}\label{holes-boundary-transport-and-exact-phase-counts}}
+
+9 October 2026. Internal analytic research toward Dirichlet Pólya on every nonempty bounded open planar set.
+
+\textbf{The general conjecture remains open.} This investigation proves exact counting identities for both boundary transports, identifies two failures of the most direct extension across holes, and retains a complete boundary representation that includes the missing solutions. It gives no new unrestricted coefficient and no domain counterexample. The statements below are internal analytic results, with the independent checks described at the end; no novelty or formal-verification claim is made.
+
+The main positive results are
+
+\[
+\boxed{\begin{aligned}
+\frac{\Phi_D^+(G,E)}{2\pi}
+&=\frac{|G|E}{4\pi}-N_D^<(G,E),\\
+-\frac{\Phi_N^-(G,E)}{2\pi}
+&=N_N^<(G,E)-\frac{|G|E}{4\pi}.
+\end{aligned}}
+\tag{1}
+\]
+
+Here \(G\) is smooth, bounded, and simply connected, and each identity holds at positive energies outside its respective spectrum. The sums use all nonfixed eigenphases, with multiplicity: positive arguments in \((0,2\pi)\) for Dirichlet and negative arguments in \((-2\pi,0)\) for Neumann. The Neumann count includes its zero mode. The new quotient and pole arguments show that the integer invariant of each transport equals the corresponding counting function. Keeping the full phases therefore preserves the entire Dirichlet deficit and Neumann surplus. Replacing them by merely positive lower bounds loses information needed for holes.
+
+The exact-count argument is also available as a four-page standalone PDF and TeX source, stating the imported analytic inputs before proving the strengthening.
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Result\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Exact scope\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Proof\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact Dirichlet phase count (1)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Smooth simply connected domains; positive nonresonant energy\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\protect\hyperlink{f-representation-dirichlet-phase-md}{Dirichlet supplement} and \protect\hyperlink{f-gluing-dirichlet-phase-audit-md}{independent audit}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact Neumann phase count (1)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Smooth simply connected domains; positive nonresonant energy\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\protect\hyperlink{4-the-full-neumann-integer-counts-every-eigenvalue}{Gluing report, §4} and \protect\hyperlink{f-representation-neumann-phase-audit-md}{independent audit}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Relative annular transport can undercount\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Small circular holes near the first angular-order-two resonance\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\protect\hyperlink{f-annulus-result-md}{Annulus report}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Bounded derivative ladders fill the holes\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Positive-energy Helmholtz solutions on smooth finitely connected domains\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\protect\hyperlink{1-the-removal-theorem}{Representation report, §§1--4}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Complete boundary source family\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Herglotz waves plus all multipoles at one point in each hole\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\protect\hyperlink{6-a-complete-source-family-that-does-include-the-holes}{Representation report, §6}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact interface correction and its unbounded size\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Lipschitz partitions; explicit square frames\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\protect\hyperlink{1-the-exact-subtraction-identity}{Gluing report, §§1--3}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Stability at finitely many ranks under small area removal\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Arbitrary open subsets of a fixed simply connected domain\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\protect\hyperlink{5-a-consequence-that-does-survive-arbitrary-holes}{Gluing report, §5}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{1-the-unrestricted-target-reduces-to-smooth-domains-with-finitely-many-holes}{%
+\subsection{1. The unrestricted target reduces to smooth domains with finitely many holes}\label{1-the-unrestricted-target-reduces-to-smooth-domains-with-finitely-many-holes}}
+
+This elementary reduction explains why the smooth investigations address a necessary part of the full problem, without silently assuming regularity in the target.
+
+Suppose Pólya holds for every bounded connected smooth planar domain with finitely many boundary components. It then holds for every finite disjoint union of such domains, by adding strict counting functions and areas.
+
+Let \(\Omega\) be any nonempty bounded open planar set. Fix \(k\) and \(\varepsilon>0\). Approximate the first \(k\) Dirichlet eigenfunctions in \(H_0^1(\Omega)\) by functions in \(C_c^\infty(\Omega)\). For a sufficiently accurate simultaneous approximation, their span has dimension \(k\) and maximal Rayleigh quotient at most \(\lambda_k(\Omega)+\varepsilon\). This follows directly from convergence of its finite energy and mass matrices. The supports lie in one compact set \(K\Subset\Omega\).
+
+Choose \(f\in C_c^\infty(\Omega)\) equal to one near \(K\), and a regular value \(t\in(0,1)\). The set \(\Omega'=\{f>t\}\) contains \(K\), has compact smooth boundary and finitely many components, and satisfies \(\overline{\Omega'}\subset\Omega\). Compactness and the regular-level local charts imply that its boundary has finitely many components. Min--max gives
+
+\[
+\lambda_k(\Omega')\leq\lambda_k(\Omega)+\varepsilon.
+\]
+
+The asserted smooth-domain theorem would give
+
+\[
+\lambda_k(\Omega)+\varepsilon
+\geq\frac{4\pi k}{|\Omega'|}
+\geq\frac{4\pi k}{|\Omega|}.
+\]
+
+Letting \(\varepsilon\downarrow0\) proves the unrestricted statement. Conversely, any strict violation on an arbitrary bounded open set survives this approximation and must occur on one smooth connected component, by count additivity. The new simply connected theorem forces that component to have at least one hole.
+
+Thus the remaining proof target can be taken to be \textbf{all smooth bounded connected planar domains with finitely many holes}, with no uniform bound on the number, shape, separation, or size of the holes. This is a reduction, not a new spectral estimate. The earlier \href{../all-domains/2026-09-26-new-endpoint-ingredients.tex\#f-extremizers-result-md}{regularized-optimizer investigation} supplies a different, stronger regularity route under its stated imported theorems; its missing global area estimate is not used or repaired here.
+
+\hypertarget{2-why-the-phases-give-the-full-counts}{%
+\subsection{2. Why the phases give the full counts}\label{2-why-the-phases-give-the-full-counts}}
+
+The two arguments retain the signs of the resolvent poles on both sides of an eigenvalue. A local logarithm away from the essential point \(1\) then measures the exact multiplicity jump.
+
+For Neumann, the supplied quotient construction is already sufficient. Its integer is \(M_G(E)=(E|G|/2-\Phi_N^-(G,E))/(2\pi)\).
+
+At a Neumann eigenvalue \(\mu>0\) of multiplicity \(m\), the preprint's quotient form is
+
+\[
+H(E)=-\frac{2}{E-\mu}\sum_{j=1}^m\eta_j\otimes\eta_j
+       +H_{\mathrm{reg}}(E),
+\]
+
+where the \(\eta_j\) are independent. On their orthogonal complement, the established compact-coercivity argument gives \(H_{\mathrm{reg}}+aS^*S\geq\epsilon I\), uniformly near \(\mu\).
+
+Below \(\mu\), the pole is positive. A finite-dimensional Schur complement therefore extends this lower bound to the entire quotient. The endpoint identity then bounds the Cayley operator uniformly above. No phase can approach \(1\) through a fixed small upper arc on this side.
+
+Above \(\mu\), the raw boundary form has the negative pole
+
+Here \(h_j\) are the smooth Neumann eigenfunction traces and the regular part is bounded on \(L^2\). Herglotz normal traces are dense in this stronger topology: an \(L^2\) annihilator defines an exterior-zero double-layer potential, and its boundary jump equation improves the annihilator to \(H^1\); the preprint's Cauchy-data reconstruction then forces it to vanish at nonresonance. Approximating the finite span of the \(h_j\) in \(L^2\) produces \(m\) Cayley directions escaping to \(+\infty\). The preprint already bounds their number by \(m\).
+
+Consequently the phase integer jumps by exactly \(m\), rather than merely by at most \(m\). Its small-energy value is one. This proves the Neumann identity in (1). The proof uses a logarithm cut away from \(1\), so it does not assume that the essential spectral point \(1\) is isolated or that eigenvectors can be continued through it. The \protect\hyperlink{4-the-full-neumann-integer-counts-every-eigenvalue}{full proof} states the quotient domains, density topology, uniform bounds, and branch convention.
+
+For Dirichlet, the additional ingredient is the exact observation kernel
+
+\[
+\ker(O_E^*:H^{1/2}(\partial G)\to\ell^2)
+=\{\operatorname{Tr}\mathcal V_Ea:
+       a\text{ antiholomorphic},\ \operatorname{Tr}a\in H^{1/2}\}.
+\]
+
+To recover a solution from a kernel datum \(h\), solve the driven derivative transport with zero initial vector. The kernel condition makes the vector periodic. Pairing against Herglotz vectors reconstructs a Helmholtz solution with its prescribed Cauchy data, including at resonance. The transport rows recover all positive holomorphic derivatives. A full Cauchy estimate, uniform in the derivative index, makes their \(H^2\) norms square summable. The inverse transmutation then gives exactly the antiholomorphic space displayed above. Using only a Dirichlet regularity estimate would leave an uncontrolled sum of interior norms; the full Cauchy estimate is necessary.
+
+At the Dirichlet Sobolev order, normalization gives a positive principal part \((8/E)\Pi_+\) plus a compact operator. The exact kernel removes its infinite-dimensional zero sector. The observation is injective on the whole remaining quotient, including at resonance, so the same compact-coercivity lemma applies directly. The Dirichlet-to-Neumann pole has the opposite sign to the Neumann-to-Dirichlet pole: exactly \(m\) Cayley eigenvalues escape to \(-\infty\) just below the eigenvalue, and none do just above. The Dirichlet phase integer therefore jumps by \(m\), starting at zero. This proves the first identity in (1). The \protect\hyperlink{f-representation-dirichlet-phase-md}{complete supplement} supplies the endpoint formulas, trace regularity, residue, and small-energy normalization.
+
+\hypertarget{3-the-obvious-relative-dirichlet-transport-is-the-wrong-count}{%
+\subsection{3. The obvious relative Dirichlet transport is the wrong count}\label{3-the-obvious-relative-dirichlet-transport-is-the-wrong-count}}
+
+For energy one and concentric circles of radii \(s<t\), let \(U_r\) be the rebased Dirichlet transport and set \(Q_{s,t}=U_s^*U_t\). The path is positive and has integrated trace
+
+\[
+\int_s^t\operatorname{Tr}L_r\,dr=\frac\pi2(t^2-s^2).
+\]
+
+Let \(M(s,t)\) count its complete phase turns. Positivity and the sharp area trace are insufficient: for all sufficiently small \(s>0\), there is \(t_s\to j_{2,1}\) such that
+
+\[
+N_D^\leq(A_{s,t_s},1)=5,
+\qquad M(s,t_s)\leq4.
+\tag{2}
+\]
+
+Increasing \(t_s\) by \(s^5\) gives the same failure off the spectrum, with strict count five.
+
+The physical angular-order-two resonance moves by \(O(s^4)\), since \(J_2(s)/Y_2(s)=O(s^4)\). But the removed transport is
+
+\[
+U_s=I+\frac{i\pi s^2}{2}P_0+O(s^3).
+\]
+
+A disk fixed vector at \(j_{2,1}\) has nonzero zeroth component. Subtracting the inner transport therefore creates a negative phase of order \(s^2\), delaying a required turn beyond the physical resonance. The proof treats the essential point \(1\) by a spectral projection onto a small arc and a lower bound for the full phase sum; it does not use a finite-dimensional perturbation argument at \(1\).
+
+The \protect\hyperlink{f-annulus-result-md}{annulus report} gives the exact Jacobi model, the complete asymptotic proof, and retained numerical diagnostics. The displayed diagnostic at \(s=0.25\) is not a certified numerical instance; the rigorous claim is for sufficiently small \(s\), with no explicit threshold. Equation (2) refutes this proposed counting comparison, not Pólya for annuli.
+
+\hypertarget{4-which-solutions-the-bounded-derivative-representation-excludes}{%
+\subsection{4. Which solutions the bounded derivative representation excludes}\label{4-which-solutions-the-bounded-derivative-representation-excludes}}
+
+There is a structural reason the omitted boundary data cannot simply be added to the same transport. Suppose \(E>0\), \((-\Delta-E)u=0\), and
+
+\[
+\sup_K|\partial^n u|\leq C_K A_K^n
+\quad(n\geq0)
+\]
+
+on every compact subset of a smooth finitely connected domain. Define
+
+\[
+h_n(z)=\sum_{j\geq0}\frac{(-z)^j}{j!}\partial^{n+j}u(z).
+\]
+
+The series and its local derivatives converge, and
+
+\[
+\partial h_n=0,\qquad
+\bar\partial h_{n+1}=-\frac E4h_n.
+\]
+
+Each \(h_n\) therefore has single-valued antiholomorphic primitives of every order. Repeated integration by parts makes all its hole Cauchy moments vanish. Cauchy's formula fills each hole; the maximum principle preserves the exponential bounds. The inverse series \(u=\sum z^nh_n/n!\) then extends \(u\) through every hole.
+
+In particular, a locally bounded normalized derivative ladder in \(\ell^2\), or any positive scalar reweighting with a bounded raising operator, contains only solutions that extend through the holes. For a nonzero Dirichlet eigenfunction this would force its energy to be a Dirichlet eigenvalue of every hole and of the filled domain. General perforated-domain eigenfunctions do not satisfy that restriction. At zero energy the removal statement is false; an antiholomorphic pole gives the counterexample.
+
+The missing source space itself is accessible. Add all Helmholtz multipoles at one fixed interior point of each hole to the entire Herglotz waves. At non-Dirichlet energies their boundary traces are dense in \(H^{1/2}\). An annihilating single-layer potential vanishes in the exterior by its far field and in each hole by the vanishing of all its jets at the source point. Interior nonresonance and the jump relation finish the argument. The \protect\hyperlink{f-representation-result-md}{representation report} proves this and gives an exact annular index retaining both \(J_m\) and \(Y_m\) channels, with a proved finite angular cutoff. Incorporating that source space requires changing the transport representation.
+
+\hypertarget{5-the-exact-remaining-boundary-comparison}{%
+\subsection{5. The exact remaining boundary comparison}\label{5-the-exact-remaining-boundary-comparison}}
+
+Let a smooth simply connected filled domain \(D\) contain pairwise disjoint smooth simply connected holes \(H_1,\ldots,H_q\), and put \(\Omega=D\setminus\bigcup_j\overline{H_j}\). At energies outside the relevant piece spectra, let
+
+\[
+\Lambda_H=\bigoplus_j\Lambda_{H_j},\qquad
+T(E)=n_-(\Lambda_H)-n_-(\Lambda_H+\Lambda_\Omega).
+\]
+
+Each conormal is outward from its own piece; \(\Lambda_\Omega\) has zero data on the outer boundary and couples all the inner boundaries. The old Helmholtz form decomposition gives the exact identity
+
+\[
+N_D^<(\Omega,E)=N_D^<(D,E)-\sum_jN_N^<(H_j,E)+T(E).
+\tag{3}
+\]
+
+Writing \(\delta_D(D,E)=|D|E/(4\pi)-N_D^<(D,E)\), both identities in (1) turn the desired bound into
+
+\[
+\boxed{\quad T(E)\leq\frac1{2\pi}
+\left(\Phi_D^+(D,E)-\sum_j\Phi_N^-(H_j,E)\right).\quad}
+\tag{4}
+\]
+
+Equation (4) is an exact formulation of the remaining problem, not a proved estimate or evidence that it is easier. The positive result is that there is no additional loss in replacing either scalar spectral margin by its full phase.
+
+The size of \(T\) matters. A family of concentric square frames has
+
+\[
+N_D^<(\Omega,E)=0,\qquad T(E)=2q+1,\qquad
+\frac{|\Omega|E}{4\pi}=\frac\pi{16},
+\]
+
+where \(q\to\infty\) labels the family and there is always just one hole. Exact lattice counts and a transverse interval bound prove these identities. Thus a fixed correction per hole, even allowing dependence on the remaining area--energy product, cannot pay the interaction. A single explicit frame also disproves payment by the published Dirichlet strict remainder and Neumann norm remainder, even after adding one for the Neumann zero mode. The \protect\hyperlink{f-gluing-result-md}{gluing report} contains all parameters and counts.
+
+One consequence does survive without controlling \(T\). For a fixed simply connected \(D\) and finite \(K\), set
+
+\[
+\eta_K(D)=\min_{1\leq j\leq K}
+\left(|D|-\frac{4\pi j}{\lambda_j(D)}\right)>0.
+\]
+
+Every nonempty open \(\Omega\subset D\) with \(|D\setminus\Omega|\leq\eta_K(D)\) satisfies Pólya through rank \(K\), by domain monotonicity. The removed set can create arbitrarily many holes or components. This elementary consequence has no rank-uniform threshold.
+
+\hypertarget{6-relation-to-the-earlier-work-and-the-next-test}{%
+\subsection{6. Relation to the earlier work and the next test}\label{6-relation-to-the-earlier-work-and-the-next-test}}
+
+The \href{../general-routes/2026-09-11-note-25-stepped-domains-and-interface-obstruction.tex}{interface construction of Note 25} remains the correct form decomposition. The new phase identities supply both full margins; they do not supply the sharp coupled inequality. The \href{../all-domains/2026-09-26-new-endpoint-ingredients.tex\#f-interfaces-result-md}{September 26 interface obstructions} and \href{../all-domains/2026-09-26-new-endpoint-ingredients.tex\#f-interfaces-phase-replacement-md}{phase successor} retain their stated scopes. The present square-frame and annular examples concern the specific new proposals and actual planar domains.
+
+The \href{../general-routes/2026-10-08-rank-sensitive-deformation.tex\#f-feedback-result-md}{fixed-rank deformation argument} still gives its local barrier under a simple eigenvalue. The new simply connected theorem excludes a simply connected equality-stall domain. It supplies no continuation through topology change, no exclusion of a multiply connected stall, and no compactness or cluster-selection theorem. Reusing the barrier without those changes would not address the remaining class.
+
+The recorded unrestricted Doppler bound is unchanged. Its certificates were not rerun in this investigation. No conformal-disk counterexample search is needed after the new simply connected theorem; a counterexample investigation must retain genuine holes.
+
+The next bounded test is to use the complete two-channel annular Cauchy data to calculate the phase correction contributed by eliminating the inner boundary, and compare it with the full Neumann phase in (1). It must reproduce the two order-two annular eigenfunctions in (2) and the unbounded interface cost of thin frames. A construction that still uses the unchanged relative count \(M(s,t)\), only finitely many primitive periods, or only the Neumann norm remainder has already failed. Establishing (4) in general remains the substantive open step for this route.
+
+\hypertarget{verification-and-files}{%
+\subsection{Verification and files}\label{verification-and-files}}
+
+\begin{itemize}
+\tightlist
+\item
+  The parent independently checked the removal and multipole-density arguments, the annular Jacobi count and essential-point argument, the exact square-frame identities, and the two-sided Neumann pole proof. No gap was found in these scoped arguments.
+\item
+  A separate mathematical review read the relevant Neumann preprint argument in full and independently audited the strengthening (1), including the stronger density topology and the logarithm across the essential point. Its \protect\hyperlink{f-representation-neumann-phase-audit-md}{receipt} records the dependencies and limits. Agreement between model runs is not a formal certificate.
+\item
+  Two independent reviews independently checked the Dirichlet supplement, including its new exact kernel and summed Cauchy estimate. The \protect\hyperlink{f-gluing-dirichlet-phase-audit-md}{Dirichlet audit} records the result and imported analytic inputs. No gap was found in its stated smooth nonresonant scope.
+\item
+  The annulus investigator separately checked the removal theorem, multipole source density, exact annular interface formula, and square-frame examples, and found no gap in those scoped arguments.
+\item
+  The annular scripts and their numerical outputs are retained under \href{2026-10-09-holes-boundary-transport/annulus/computations/}{annulus/computations}. Their finite-section convergence tests are diagnostics; roundoff, quadrature, and library errors are not rigorously enclosed. The asymptotic proof does not depend on them.
+\item
+  The standalone Neumann note compiled twice with no undefined references or citations and no overfull or underfull boxes. This verifies compilation, not the mathematics; detailed visual inspection was not required. Build products were kept outside the project and removed.
+\item
+  All local file links in the investigation were checked after the final additions; no auxiliary build files remain in this directory.
+\item
+  No canonical project note, strategy, status register, or earlier research artifact was changed by this investigation. All new work is in this directory. The earlier preprint-incorporation edits remain separate.
+\end{itemize}
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} extend the new simply connected boundary methods toward Dirichlet Pólya on every bounded open planar set, using the previous interface and deformation work.
+\item
+  \textbf{Status:} the exact Dirichlet and Neumann phase identities, derivative-removal theorem, completed source density, interface examples, and finite-rank stability are internally proved. The ordinary relative annular counting comparison is refuted. The full conjecture and coupled estimate (4) remain open.
+\item
+  \textbf{Hypotheses, conventions, and domain or data regime:} unrestricted Dirichlet target; smooth finite-hole domains for the remaining reduction and new analytic constructions; strict counts off all relevant poles; Neumann zero mode included. Both phase theorems are only asserted for smooth simply connected domains at positive nonresonant energy.
+\item
+  \textbf{Inputs read and canonical dependencies:} README, strategy, source map and failed mechanisms; the new Note 32 and supplied preprint analytic inputs; simplified Dirichlet proof; Note 25 and its September 26 successors; the regularized-optimizer and fixed-rank feedback reports linked above. Bessel primary-source references are recorded in the annulus report. Earlier unrestricted certificates were not re-executed.
+\item
+  \textbf{Established result or first unresolved implication:} the full phases recover both the exact outer Dirichlet deficit and the hole Neumann surpluses. There is no estimate controlling the interacting boundary index by their sum, and the existing relative transport does not count the missing annular modes.
+\item
+  \textbf{Attempts ruled out, with the precise obstruction:} unchanged relative annular count, delayed at order \(s^2\) versus the physical \(s^4\) resonance shift; bounded scalar derivative reweightings, which fill the holes; finite period lists, which miss infinitely many hole moments; bounded per-hole or norm-remainder payments, contradicted by exact square frames.
+\item
+  \textbf{Files created or changed:} this report and the three branch directories listed above, including their analytic reports, independent audit, and annular computations. All lie under \texttt{research/circular-holes/2026-10-09-holes-boundary-transport/}.
+\item
+  \textbf{Numerical evidence and unavailable material:} retained ordinary floating-point annular diagnostics; no missing data needed for the analytic conclusions. No explicit small-hole threshold or certified finite-radius instance is claimed.
+\item
+  \textbf{Checks actually completed and their limits:} internal analytic derivations and independent model audit as detailed above; scoped exact arithmetic and diagnostic computations. No Lean build, interval certificate, human referee review, or literature-novelty determination.
+\item
+  \textbf{Next decisive calculation or lemma:} compute the inner-boundary phase correction using both annular radial channels and determine whether it can be paid by the exact full Neumann phase, with the order-two small-hole failure as the first mandatory test. A sharp geometry-uniform coupled estimate is still missing.
+\end{itemize}
+
+\protect\hypertarget{f-annulus-result-md}{}{}
+
+\emph{Originally \texttt{annulus/RESULT.md} in the run folder.}
+
+\hypertarget{the-ordinary-relative-transport-undercounts-a-small-annulus}{%
+\subsection{The ordinary relative transport undercounts a small annulus}\label{the-ordinary-relative-transport-undercounts-a-small-annulus}}
+
+9 October 2026.
+
+The positive relative transport from Note 32 does not, by itself, dominate the Dirichlet count of an annulus. This failure is analytic, not merely numerical. For sufficiently small inner radius, an annulus has five eigenvalues at or below energy one while its relative transport has at most four complete phase turns. The positive generator and exact area trace remain valid.
+
+The obstruction is a difference of scales. Removing the small inner transport changes a relevant phase by order the square of the inner radius. Removing the same disk from an angular mode of order two changes its Dirichlet eigenvalue only at fourth order. One of the two required phase turns is consequently delayed beyond the physical resonance.
+
+\hypertarget{1-the-operator-being-tested}{%
+\subsubsection{1. The operator being tested}\label{1-the-operator-being-tested}}
+
+Set the energy equal to one; arbitrary energy is recovered by scaling the radii. On \(\mathcal H= \ell^2(\mathbb N_0)\), let \(S e_n=e_{n+1}\) and \(P_0=e_0\otimes e_0\). For the circle \(\gamma _t(\theta )=t \exp(i\theta )\), use the Dirichlet transport
+
+\[
+ W_t'=-\frac i2(\gamma_t'S^*+\overline{\gamma_t'}S)W_t,
+ \qquad V_t=W_t(2\pi),\qquad
+ R_t=e^{-it(S+S^*)/2},\qquad U_t=R_t^*V_t^*R_t.
+\]
+
+For \(0<s<t\), put
+
+\[
+ Q_{s,t}=U_s^*U_t,\qquad
+ T(s,t)=\frac\pi2(t^2-s^2).
+\]
+
+The path \(r\mapsto Q_{s,r}\), \(s\leq r\leq t\), starts at the identity and has the same positive, injective, trace-class generator as \(U_r\). Its integrated trace is \(T(s,t)\), exactly half the annular area. This is the relative transport proposed in Note 32, without any change of Hilbert space or boundary representation.
+
+For a unitary \(Q\) on this path, define
+
+\[
+ \Theta(Q)=\sum_{\lambda\in\operatorname{spec}_p Q,\ \lambda\ne1}
+             \operatorname{Arg}_{[0,2\pi)}\lambda,
+ \qquad
+ M(s,t)=\frac{T(s,t)-\Theta(Q_{s,t})}{2\pi}.
+ \tag{1}
+\]
+
+Multiplicity is included and the argument of \(1\) is zero. The sum converges: the positive-path lemma in the simplified proof gives finitely many lower-semicircle eigenvalues, while the remaining arguments are bounded by a constant times \(|\lambda -1|\). The Fredholm determinant identity makes \(M(s,t)\) an integer.
+
+This integer counts complete turns. Indeed, choose \(\alpha <2\pi\) above every final lower-semicircle phase and off the endpoint spectrum. The logarithm with arguments in \((\alpha -2\pi ,\alpha )\) has zero argument at \(1\); its trace at the endpoint equals \(i\Theta (Q)\). The determinant along the path identifies the signed number of crossings of \(\exp(i\alpha )\) with (1). All crossings are positive. In particular, (1) is the eventual crossing count as \(\alpha \uparrow 2\pi\); it does not ignore the essential spectral point \(1\).
+
+The proposed sufficient comparison would be
+
+\[
+ N^{\leq}_{A_{s,t}}(1)\leq M(s,t).
+ \tag{2}
+\]
+
+Together with positivity and the area trace, (2) would prove Pólya on annuli by this mechanism. We prove that (2) is false.
+
+\hypertarget{2-an-exact-jacobi-model-for-circular-transport}{%
+\subsubsection{2. An exact Jacobi model for circular transport}\label{2-an-exact-jacobi-model-for-circular-transport}}
+
+Let
+
+\[
+ Ne_n=ne_n,\qquad Ge_n=i^ne_n,\qquad
+ K=\frac{S^*-S}{2},\qquad
+ J_t=N+\frac t2(S+S^*).
+\]
+
+The circular transport can be solved in a rotating frame. Since
+
+\[
+ W_t(\theta)=e^{-i\theta N}
+   \exp\!\left(i\theta\left[N+\frac{it}{2}(S-S^*)\right]\right),
+\]
+
+we have
+
+\[
+ G^*U_tG=e^{-2\pi i A_t},\qquad
+ A_t=e^{-tK}J_te^{tK}.
+ \tag{3}
+\]
+
+The rotating-frame identity is first checked on the finite-sequence core and then extends by unitarity. Equivalently, the interaction-picture equation has the original bounded continuous coefficient.
+
+The commutators are
+
+\[
+ [N,K]=-(S+S^*)/2,\qquad
+ [(S+S^*)/2,K]=-P_0/2.
+\]
+
+Therefore
+
+\[
+ A_t'=-\frac t2 e^{-tK}P_0e^{tK},\qquad
+ A_t=N-B_t,\qquad
+ B_t=\int_0^t\frac r2 b_r\otimes b_r\,dr,
+ \tag{4}
+\]
+
+where
+
+\[
+ b_r=e^{-rK}e_0,\qquad
+ (b_r)_n=J_n(r)+J_{n+2}(r)
+         =\frac{2(n+1)}rJ_{n+1}(r).
+ \tag{5}
+\]
+
+The value at \(r=0\) is obtained by continuity. The recurrence in (5) verifies the evolution equation and initial value directly. Since \(K\) is skew-adjoint, \(\|b_r\|=1\), and hence \(\operatorname{Tr} B_t=t^2/4\).
+
+In particular, the exact relative operator is unitarily equivalent to
+
+\[
+ e^{2\pi i A_s}e^{-2\pi i A_t}.
+ \tag{6}
+\]
+
+This is useful for computation. Directly truncating \(S\) would add a spurious opposite commutator at the last coordinate; compressing the positive perturbation \(B_t\) avoids that problem.
+
+The Jacobi eigenvalue equation has square-summable solution
+
+\[
+ x_n=(-1)^nJ_{n-\mu}(t),
+\]
+
+and the missing \(n=-1\) row imposes \(J_{-\mu -1}(t)=0\). The growing second solution cannot lie in \(\ell^2\). The Jacobi operator has simple discrete spectrum because its off-diagonal entries are nonzero and \(N\) has compact resolvent.
+
+Consequently its integer eigenvalues occur exactly when a disk Bessel factor vanishes. At a zero of \(J_n\), \(n\geq 1\), the two integers are \(\mu =n-1\) and \(\mu =-n-1\). At a zero of \(J_0\) there is the single integer \(\mu =-1\). Formula (4) makes the eigenvalues decrease with \(t\), so these give positive phase turns in (3).
+
+For completeness, if the eigenvalues of \(A_t\) are \(\mu _j(t)\), \(j\geq 0\), ordered increasingly, then
+
+\[
+ \sum_{j\geq0}(j-\mu_j(t))=\operatorname{Tr}B_t=t^2/4.
+ \tag{7}
+\]
+
+One can prove (7) without a relative-trace theorem: compress \(N-B_t\) to the first \(q\) coordinates, use the finite-dimensional trace identity, and apply min-\/-max and monotone convergence. The ordered eigenvalues of these increasing principal sections decrease to those of \(A_t\). The nonnegative deficits \(j-\mu _j\) then exhaust the trace of \(B_t\). Strict decrease follows similarly because \(B_t-B_s\) is positive definite on every finite-dimensional subspace. Its kernel is zero: analyticity of \(b_r\) and cyclicity of \(e_0\) for the tridiagonal operator \(K\) show that a vector orthogonal to \(b_r\) throughout any interval is zero.
+
+Thus the circular complete-turn integer is exactly the disk Dirichlet count, including an endpoint crossing. This exact statement is used only for the disk; no such identification is made for relative transport or a slit annulus.
+
+\hypertarget{3-the-small-hole-counterexample-to-the-comparison}{%
+\subsubsection{3. The small-hole counterexample to the comparison}\label{3-the-small-hole-counterexample-to-the-comparison}}
+
+\textbf{Proposition.} Let \(\beta =j_{2,1}\) be the first positive zero of \(J_2\). For every sufficiently small \(s>0\), let \(t_s\) be the annular angular-order-two root near \(\beta\):
+
+\[
+ J_2(s)Y_2(t_s)-Y_2(s)J_2(t_s)=0.
+ \tag{8}
+\]
+
+Then
+
+\[
+ N^{\leq}_{A_{s,t_s}}(1)=5,
+ \qquad M(s,t_s)\leq4.
+ \tag{9}
+\]
+
+The same conclusions hold if \(t_s\) is increased by \(s^5\), for sufficiently small \(s\). This latter choice is off the annular spectrum and has strict count five as well.
+
+\hypertarget{the-physical-resonance-moves-only-at-fourth-order}{%
+\paragraph{The physical resonance moves only at fourth order}\label{the-physical-resonance-moves-only-at-fourth-order}}
+
+The small-argument expansions give
+
+\[
+ J_2(s)=s^2/8+O(s^4),\qquad
+ Y_2(s)=-4/(\pi s^2)+O(1),\qquad
+ \frac{J_2(s)}{Y_2(s)}=-\frac\pi{32}s^4+O(s^6).
+\]
+
+Since \(J_2'(\beta )\ne 0\), (8) and the implicit-function theorem imply
+
+\[
+ t_s=\beta+O(s^4).
+ \tag{10}
+\]
+
+The Wronskian gives a positive leading displacement, but its sign is not needed for the transport calculation. It is also immediate from strict Dirichlet domain monotonicity that the punctured-disk resonance is above the disk resonance.
+
+The first disk resonances have angular orders \(0,1,2\), with multiplicities \(1,2,2\). Their ordering is
+
+\[
+ j_{0,1}<j_{1,1}<j_{2,1}<j_{0,2}.
+\]
+
+The adjacent-order interlacing gives the first two inequalities. For the last one, \(J_2=2J_1/r-J_0\) is negative at \(j_{0,2}\) because \(J_1=-J_0'\) is negative there; its first positive zero occurs earlier. Higher angular orders have larger first roots by the radial min-\/-max principle. The annular roots of orders zero and one converge to \(j_{0,1}\) and \(j_{1,1}\) as \(s\downarrow 0\), by the corresponding small-argument Bessel ratios. Thus they lie below \(t_s\), and order two supplies two eigenfunctions at \(t_s\). Domain monotonicity with the filled disk gives the reverse count bound five. This proves the first assertion in (9), and also its stated off-spectrum variant.
+
+\hypertarget{a-disk-fixed-vector-sees-the-removed-rank-one-phase}{%
+\paragraph{A disk fixed vector sees the removed rank-one phase}\label{a-disk-fixed-vector-sees-the-removed-rank-one-phase}}
+
+Consider the entire Helmholtz solution
+
+\[
+ u(r,\theta)=J_2(r)\cos(2\theta).
+\]
+
+It is a Herglotz wave and vanishes on the circle of radius \(\beta\). Its normalized positive-derivative vector
+
+\[
+ f=(2i\partial u,(2i)^2\partial^2u,\ldots)
+\]
+
+therefore evolves homogeneously around that circle. Consequently
+
+\[
+ v=R_\beta^*f(\beta)\ne0,\qquad U_\beta v=v.
+\]
+
+Along the positive real axis, the forced radial equation gives
+
+\[
+ R_\beta^*f(\beta)=f(0)-\frac i2\int_0^\beta
+           R_r^*e_0J_2(r)\,dr.
+\]
+
+The zeroth component of \(f(0)\) is zero. The vacuum matrix element of \(R_r^*\) is \(J_0(r)+J_2(r)\); this follows from the same half-line recurrence as (5), with the factors \(i^n\). Thus
+
+\[
+ v_0=-\frac i2\int_0^\beta[J_0(r)+J_2(r)]J_2(r)\,dr
+     =-\frac{5i}{2}\int_0^\beta\frac{J_2(r)^2}{r^2}\,dr\ne0.
+ \tag{11}
+\]
+
+For the second equality use \(J_0+J_2=2J_1/r\), \(J_2'=J_1-2J_2/r\), and integration by parts. The boundary term \(J_2(r)^2/r\) vanishes at both endpoints. In particular, the relevant disk fixed space is not orthogonal to \(e_0\).
+
+\hypertarget{removing-the-inner-transport-creates-a-lower-arc-phase}{%
+\paragraph{Removing the inner transport creates a lower-arc phase}\label{removing-the-inner-transport-creates-a-lower-arc-phase}}
+
+The exact positive generator at zero gives
+
+in operator norm. Smooth dependence on the outer radius and (10) therefore yield
+
+\[
+ Q_{s,t_s}=U_\beta-\frac{i\pi s^2}{2}P_0U_\beta+O(s^3).
+ \tag{12}
+\]
+
+After normalizing \(v\), (11) implies
+
+\[
+ \operatorname{Im}\langle Q_{s,t_s}v,v\rangle
+    =-\frac\pi2|v_0|^2s^2+O(s^3)<0.
+ \tag{13}
+\]
+
+The fixed spectral point \(1\) is essential, so ordinary perturbation theory for an isolated two-dimensional eigenspace would be invalid here. We instead use a spectral projection onto a small arc that contains \(1\) and the positive tail.
+
+Fix a small \(\varepsilon >0\) such that the two ends of the arc \(|\arg z|<\varepsilon\) miss the spectrum of \(U_\beta\), and such that the lower half of this arc contains no spectrum of \(U_\beta\) other than \(1\). Such a choice exists because the lower semicircle has finite rank. Write \(P\) for this arc projection and \(P_s\) for the corresponding projection of \(Q_{s,t_s}\). These may have infinite rank, but their defining spectral sets are separated from the remaining spectrum. The resolvent identity gives
+
+\[
+ \|P_s-P\|=O(s^2),\qquad Pv=v.
+\]
+
+Set \(w_s=P_sv=v+O(s^2)\). Since \(U_\beta v=v\), the linear correction to the imaginary quadratic form vanishes, and (12) gives
+
+\[
+ \operatorname{Im}\langle Q_{s,t_s}w_s,w_s\rangle
+    =-\frac\pi2|v_0|^2s^2+O(s^3)<0.
+ \tag{14}
+\]
+
+Explicitly, if \(d=w_s-v\), the two terms \(\langle U_\beta d,v\rangle +\langle U_\beta v,d\rangle\) are real; all remaining cross terms are \(O(s^4)\). Since \(Q_{s,t_s}\) is normal and \(Q_{s,t_s}-I\) is compact, (14) forces at least one eigenphase in \((-\varepsilon ,0)\). In the argument convention of (1), this phase contributes more than \(2\pi -\varepsilon\) to \(\Theta (Q_{s,t_s})\).
+
+\hypertarget{the-trace-leaves-room-for-at-most-four-turns}{%
+\paragraph{The trace leaves room for at most four turns}\label{the-trace-leaves-room-for-at-most-four-turns}}
+
+The disk has exactly five complete turns at \(\beta\), by Section 2. Hence
+
+\[
+ \Theta(U_\beta)=\frac{\pi\beta^2}{2}-10\pi.
+ \tag{15}
+\]
+
+Fix \(\delta >0\). Choose finitely many nonfixed eigenvalues of \(U_\beta\) whose positive arguments sum to at least \(\Theta (U_\beta )-\delta\). Shrink \(\varepsilon\) above so this finite collection is outside the small arc. The collection persists for \(Q_{s,t_s}\), and its argument sum is at least \(\Theta (U_\beta )-2\delta\) for small \(s\). The additional lower-arc phase from (14) is distinct from this collection. Every remaining term in \(\Theta\) is nonnegative. Consequently
+
+\[
+ \Theta(Q_{s,t_s})\geq
+ \frac{\pi\beta^2}{2}-8\pi-2\delta-\varepsilon.
+\]
+
+On the other hand,
+
+\[
+ T(s,t_s)=\frac{\pi\beta^2}{2}-\frac{\pi s^2}{2}+O(s^4).
+\]
+
+Choose, for example, \(2\delta +\varepsilon <\pi\). Equations (1) and the preceding bounds give \(M(s,t_s)<5\) for all sufficiently small \(s\). Since \(M\) is an integer, \(M(s,t_s)\leq 4\). This proves (9). The replacement \(t_s\mapsto t_s+s^5\) leaves every estimate unchanged.
+
+Unseen phases close to the essential point \(1\) cannot invalidate this argument: they only add nonnegative terms to \(\Theta\), further reducing the possible winding integer. No spectral gap at \(1\), and no claim that the numerically observed spectrum is complete, is used.
+
+\hypertarget{4-computation-and-error-boundary}{%
+\subsubsection{4. Computation and error boundary}\label{4-computation-and-error-boundary}}
+
+The scripts compute (4), followed by the finite matrix exponentials in (6). They use Gauss--Legendre quadrature and the platform C library's Bessel functions, with NumPy for Hermitian diagonalization. All saved numbers are ordinary floating-point diagnostics, not interval certificates.
+
+At \(s=0.25\), the first angular-order-two annular root is approximately
+
+\[
+ t_s=5.136025671321644,
+ \qquad \beta=5.135622301840682.
+\]
+
+At \(t=t_s+10^{-6}\), the separated annular count is five and the computed relative winding is four. The negative phase nearest zero is approximately \(-0.0138490046616\). Dimensions \(24,32,48,80,120\) and quadrature orders \(60,80,120,160,240\) all give these values. The winding is recovered from (1), retaining the final phase sum, rather than inferred from the distance of an eigenvalue to \(1\).
+
+For decreasing \(s\), the computation records
+
+\begin{longtable}{@{}rrrr@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedleft
+\(s\)\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedleft
+\((t_s-\beta )/s^4\)\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedleft
+nearest negative phase divided by \(s^2\)\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedleft
+numerical winding\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedleft
+0.25\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+0.1032625871\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+−0.2216507772\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedleft
+0.125\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+0.1049294674\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+−0.2510475951\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedleft
+0.0625\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+0.1053437982\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+−0.2586437835\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedleft
+0.03125\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+0.1054470185\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+−0.2605585915\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
+4\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The wider diagnostic tested every separated resonance up to \(t=s+16\) for \(s=.25,1,3,6,10\). It found deficits of one for the first three inner radii. Those scans are exploratory; their root bracketing and arithmetic are not certified. The small-hole proof above supplies the rigorous conclusion independently of these scans.
+
+There is an explicit bound for the \emph{analytic finite-section error}. Let \(P_q\) project onto coordinates \(0,\ldots ,q-1\), and let \(U_{t,q}\) be obtained by replacing \(B_t\) in (3) with \(P_qB_tP_q\), extending the finite exponential by the identity. If \(t<2(q+1)\), set
+
+\[
+ H(t,q)=\frac{(t/2)^{2q}}{(q!)^2}
+   \frac{\exp(t^2/[2(q+2)])}{1-t^2/[4(q+1)^2]}.
+\]
+
+The Bessel series gives \(\sum _{n\geq q}|(b_r)_n|^2\leq H(t,q)\) for \(r\leq t\). Therefore
+
+\[
+ \operatorname{Tr}((I-P_q)B_t)\leq\frac{t^2}{4}H(t,q),
+\]
+
+and Hilbert--Schmidt factorization and Duhamel's formula give
+
+\[
+ \|U_t-U_{t,q}\|_1
+ \leq4\pi\sqrt{\operatorname{Tr}B_t\,
+                    \operatorname{Tr}((I-P_q)B_t)}.
+ \tag{16}
+\]
+
+The two endpoint bounds add for \(Q\). At the displayed test, this bound is below \(5\times10^{-21}\) for \(q=32\). It does not bound quadrature error, library error, roundoff or the ignored tiny eigenangles in the diagnostic winding extraction. Those limitations are why the reported value at \(s=.25\) is numerical evidence rather than a certified instance of (9). The asymptotic proposition is independent of all of them.
+
+Reproduction, from this directory, with any Python environment containing NumPy:
+
+\begin{verbatim}
+python computations/relative_transport.py
+python computations/compare_counts.py
+python computations/small_hole_check.py
+\end{verbatim}
+
+Each script writes its corresponding \texttt{\_results.json} beside itself. No numerical inputs besides the parameters in the scripts are required. The platform must expose the standard C \texttt{jn} and \texttt{yn} functions. The execution used Python 3 from the bundled runtime and NumPy; no SciPy dependency is needed.
+
+\hypertarget{5-consequence-for-the-research-direction}{%
+\subsubsection{5. Consequence for the research direction}\label{5-consequence-for-the-research-direction}}
+
+There are two separate obstructions. Note 32 already identified missing hole-centered solutions in the ordinary derivative Hilbert space. The present result shows that one cannot bypass that representation problem by asserting only a global inequality between the physical count and the winding of \(U_s^*U_t\). That weaker inequality also fails.
+
+The result concerns this particular relative transport. It does not refute a coupled boundary construction, an exact quotient that incorporates hole-centered solutions, a different rebase or Hilbert space, or a proof using a different comparison. Positivity and the correct total area are insufficient to choose the correct counting object. The next useful construction must change the relative spectral count itself, not just reprove its trace formula.
+
+\hypertarget{sources-and-verification}{%
+\subsubsection{Sources and verification}\label{sources-and-verification}}
+
+\begin{itemize}
+\tightlist
+\item
+  Internal derivation: the operator reduction, small-hole obstruction, treatment of the essential point \(1\), and finite-section estimate above.
+\item
+  Read in full for the relevant argument: \texttt{proof/simply\_connected\_polya.tex}; Note 32's Dirichlet mechanism and annulus discussion in \texttt{research/simply-connected/2026-10-12-note-32-simply-connected-boundary-transport.tex}.
+\item
+  Bessel recurrences and derivatives: \href{https://dlmf.nist.gov/10.6}{NIST DLMF 10.6.1--10.6.2}.
+\item
+  Small-argument asymptotics: \href{https://dlmf.nist.gov/10.7}{NIST DLMF 10.7.3--10.7.4}.
+\item
+  Simplicity and adjacent-order interlacing of positive zeros: \href{https://dlmf.nist.gov/10.21.i}{NIST DLMF 10.21(i)}.
+\item
+  Independent model review: the first review checked the Jacobi trace/count, Bessel ordering, nonzero fixed-vector coupling, spectral projection at the essential point, and finite-phase trace argument on 9 October 2026. This is an analytic model review, not a formal proof certificate or human referee report.
+\item
+  New numerical evidence: the three retained scripts and their JSON outputs. No Lean verification, interval certificate, or external human audit is claimed in this report.
+\end{itemize}
+
+\hypertarget{handoff-1}{%
+\subsubsection{Handoff}\label{handoff-1}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: test whether the ordinary positive relative circle transport supplies the annular Dirichlet count at energy one.
+\item
+  Status: \textbf{refuted} for the comparison \(N_A^\leq (1)\leq M(s,t)\); the counterexample is proved for all sufficiently small inner radii near the first angular-order-two resonance. The unrestricted Pólya conjecture remains open.
+\item
+  Hypotheses, conventions, and domain or data regime: circular annuli \(s<|z|<t\), energy one, Dirichlet counts with multiplicity; phase arguments in \([0,2\pi )\) and argument zero at \(1\). An off-spectrum variant gives the same failure for strict counts.
+\item
+  Inputs read and canonical dependencies: the simplified Dirichlet proof and Note 32; their positive-path lemma, exact trace, and bounded derivative transport. DLMF supplies the stated Bessel identities.
+\item
+  Established result or first unresolved implication: exact model (3)--(6) and the asymptotic failure (9). A replacement boundary representation and count are still missing.
+\item
+  Attempts ruled out, with the precise obstruction: simply subtracting the inner circular transport and claiming physical count domination. The subtraction delays a relevant phase at order \(s^2\), whereas the physical angular-order-two resonance shifts at order \(s^4\).
+\item
+  Files created or changed: this \texttt{RESULT.md}; \texttt{computations/relative\_transport.py}, \texttt{compare\_counts.py}, \texttt{small\_hole\_check.py} and their three \texttt{\_results.json} outputs. No canonical source was edited.
+\item
+  Numerical evidence and unavailable material: full separated-mode scans and dimension/quadrature convergence are retained. No external data were needed. Finite-section error has an analytic bound, but floating arithmetic and quadrature were not certified.
+\item
+  Checks actually completed and their limits: exact algebra and the complete asymptotic argument were derived; diagnostic scripts were executed, with convergence in dimensions up to 120 for the decisive numerical example. The analytic statement does not assert an explicit threshold for ``sufficiently small''.
+\item
+  Next decisive calculation or lemma: construct a boundary count incorporating singular hole modes whose annular angular-order-two count remains five after the hole is introduced; an unchanged relative transport cannot meet this test.
+\end{itemize}
+
+\protect\hypertarget{f-gluing-dirichlet-phase-audit-md}{}{}
+
+\emph{Originally \texttt{gluing/DIRICHLET\_PHASE\_AUDIT.md} in the run folder.}
+
+\hypertarget{independent-audit-of-the-exact-dirichlet-phase-count}{%
+\subsection{Independent audit of the exact Dirichlet phase count}\label{independent-audit-of-the-exact-dirichlet-phase-count}}
+
+9 October 2026. Independent analytic review by the gluing branch of \protect\hyperlink{f-representation-dirichlet-phase-md}{the Dirichlet supplement}. The complete argument was read, including its new observation-kernel reconstruction, the pole comparison, and the small-energy normalization. The Dirichlet boundary formulas in the simplified proof and the relevant Neumann transmutation, quotient, and coercivity inputs were also checked.
+
+\textbf{Conclusion:} no mathematical gap was found in the claimed identity
+
+\[
+N_D^<(G,E)=\frac{E|G|/2-\Phi_+^D(E)}{2\pi}
+\]
+
+for bounded smooth simply connected planar domains and positive non-Dirichlet energies. This is an internal mathematical audit, not a formal certificate, independent human review, or claim of novelty. No statement about phase sums on domains with holes or rough boundaries follows.
+
+\hypertarget{checks}{%
+\subsubsection{Checks}\label{checks}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Endpoint sign and domain.} With the ordinary shift and observation \(Ov=\gamma'(Wv)_0\), the forced ladder gives \[
+   O^*h=\frac{2i}{k}(V^*-I)v,\qquad
+   A_Eh=-\frac2k O(I+V^*)v=OK_EO^*h.
+   \] This confirms the positive sign in the Dirichlet form identity, opposite to the Neumann identity. Every initial positive-derivative vector comes from an \(L^2\) Herglotz density, so the range is exactly \(\operatorname{Dom}K_E\). The proof never applies the unbounded Cayley operator outside its asserted domain.
+\item
+  \textbf{Basic Cauchy reconstruction at resonance.} For \(h\in H^{1/2}\cap\ker O^*\), the driven vector has zero endpoint values, hence is periodic. Its equation upgrades it from \(H^1\) to \(H^{3/2}(\mathbb T;\ell^2)\). The conormal datum \(g=ih'-k\gamma'f_0\) belongs to \(H^{-1/2}\). The integrated pairing with Herglotz vectors is precisely Green compatibility. The layer-potential reconstruction uses the pair \(H^{1/2}\times H^{-1/2}\) and connected exterior uniqueness, without an inverse of a resonant boundary-value problem.
+\item
+  \textbf{All derivative rows, with a summable estimate.} The generalized trace identity \[
+   2\gamma'\operatorname{Tr}(\partial u)=h'+ig
+   \] gives \(\operatorname{Tr}u_1=f_0\). Elliptic regularity applies to the initially \(L^2\) Helmholtz derivative, including at resonance. Induction gives every subsequent trace and conormal row. Crucially, the estimate used for summation is the full Cauchy estimate \[
+   \|w\|_{H^2}\leq C\bigl(\|\operatorname{Tr}w\|_{H^{3/2}}+
+   \|\partial_\nu^\gamma w\|_{H^{1/2}}\bigr),
+   \] with one constant at the fixed energy. Thus no uncontrolled sum of interior \(L^2\) norms is left over by a Dirichlet-only regularity estimate. The displayed square-summable \(H^2\) derivative bound follows, including the separate zeroth trace contribution.
+\item
+  \textbf{Inverse transmutation and exact kernel.} The derivative estimate permits the inverse series in \(H^1\) at order zero and in \(H^2\) at positive orders. Boundary evaluation at the origin is legitimate at those positive orders and yields the normalized primitives. The binomial inverse gives the full kernel, not only one inclusion. The forward inclusion uses polynomial Herglotz data and continuous approximation. If the transmuted Dirichlet trace is zero, the driven vector and conormal trace are also zero; Cauchy uniqueness proves injectivity even at resonance.
+\item
+  \textbf{Correct Sobolev quotient.} Normalization sends the actual boundary input to \(H^{1/2}\), where the exact kernel has already been proved. Consequently \(O_E^*\Lambda_0^{-1/2}R\) is injective on the entire fixed complement, including at resonance. No counterpart of the Neumann dual-space bootstrap is missing. The raw cut kernel only needs to be bounded on \(L^2\) before sandwiching; a periodic correction is unnecessary at this Sobolev order.
+\item
+  \textbf{Pole, independence, and both sides.} Green's identity gives the Dirichlet-to-Neumann residue with sign \(+(E-\lambda)^{-1}\). Multiplication by \(4/E\) yields the normalized residue \(4/[\lambda(E-\lambda)]\), with the remaining finite-rank term absorbed into the regular part. The normal traces annihilate the transmutation range at resonance; the fixed direct-sum complement makes their projected vectors independent. Compact coercivity gives a uniform Cayley lower bound just above the pole and at most its multiplicity of negative escapes on either side. Approximation of the finite pole subspace by Herglotz traces in \(H^{1/2}\), with bounded boundary norms, forces the full multiplicity of negative escapes just below the pole.
+\item
+  \textbf{Integer jump and normalization.} The Cayley convention maps those negative escapes to the arc immediately below \(1\). A logarithm cut off the spectrum gives a trace-continuous determinant integer through the resonance, hence an upward jump equal to the full multiplicity. At small energy, the positive-complement operator has the exact leading term \(8E^{-1}D_+(1+D_+)^{-1}\), which is uniformly positive. The original determinant identity is only modulo \(2\pi\); the final supplement explicitly uses \(\mathfrak S_1\) continuity at zero to obtain \(\Phi_+^D(E)\to0\), fixing the integer at zero. No individual eigenvector is continued through the essential point \(1\).
+\end{enumerate}
+
+\hypertarget{scope-and-remaining-problem}{%
+\subsubsection{Scope and remaining problem}\label{scope-and-remaining-problem}}
+
+Together with the independently audited exact Neumann count, this gives exact transport representations for both scalar margins in a smooth one-hole gluing formula. It does not control the interacting interface index. Inequality (25) of the supplement is still an unproved inequality equivalent to the desired Pólya count for that partition.
+
+No numerical calculation, compilation, new external theorem search, or formal verification forms part of this audit. The review does not re-audit every analytic lemma of the two preprints.
+
+\protect\hypertarget{f-gluing-result-md}{}{}
+
+\emph{Originally \texttt{gluing/RESULT.md} in the run folder.}
+
+\hypertarget{can-the-two-simply-connected-theorems-pay-for-a-hole}{%
+\subsection{Can the two simply connected theorems pay for a hole?}\label{can-the-two-simply-connected-theorems-pay-for-a-hole}}
+
+9 October 2026. This is a bounded analytic investigation toward planar Dirichlet Pólya on every bounded open set. No change to the unrestricted coefficient or resolution of that target is claimed.
+
+The exact Neumann phase theorem and its full proof are also available as a four-page PDF and standalone TeX source. The \protect\hyperlink{f-representation-neumann-phase-audit-md}{independent analytic audit} records its verification scope.
+
+\hypertarget{results}{%
+\subsubsection{Results}\label{results}}
+
+The Dirichlet theorem for a filled domain and the Neumann theorem for its hole do not combine by subtraction. The exact missing term is a difference of two boundary negative indices. On an explicit family with one square hole, that difference is unbounded while the frame's area times energy stays constant. A finite correction depending only on the number of holes therefore cannot repair this subtraction.
+
+More specifically, the Dirichlet strict remainder together with the Neumann paper's operator-norm remainder does not pay this boundary term, even if one adds one for the hole's Neumann zero mode. This is proved by exact counts on one fixed square frame, without numerical eigenvalues.
+
+Keeping the Neumann \emph{full phase sum} avoids that particular bounded-remainder obstruction. We prove a strengthening of the preprint's count: on a smooth simply connected domain, its integer phase invariant equals the entire Neumann count at every nonresonant positive energy. The proof uses the sign of the resolvent pole on both sides, a finite-dimensional Schur complement, and an \(L^2\) version of the Herglotz density argument. This preserves the full hole margin; the comparison with the coupled boundary index remains open.
+
+There is also a positive consequence valid for holes of arbitrary topology: the new strict Dirichlet theorem makes every fixed finite range of ranks stable under sufficiently small removal of area from a fixed simply connected domain. The amount is explicit in terms of that domain's spectral margins.
+
+\hypertarget{1-the-exact-subtraction-identity}{%
+\subsubsection{1. The exact subtraction identity}\label{1-the-exact-subtraction-identity}}
+
+Let \(D\) be a bounded simply connected Lipschitz domain, let \(H\) be a simply connected Lipschitz domain with closure contained in \(D\), and let
+
+\[
+\Omega=D\setminus\overline H.
+\]
+
+For the identities below it suffices that this gives a Lipschitz partition. Counts are strict, include multiplicity, and the Neumann count includes the constant mode. Fix \(E>0\) outside the Dirichlet spectra of \(D\), \(H\), and \(\Omega\), and outside the Neumann spectrum of \(H\). These exclusions can later be treated by one-sided limits; no boundary operator is evaluated at a pole.
+
+Let \(\Lambda_H(E)\) be the outward Dirichlet-to-Neumann form of \(H\). Let \(\Lambda_\Omega(E)\) be the corresponding form on the inner boundary of \(\Omega\), with zero Dirichlet data on its outer boundary. Both act on the same trace space of the common boundary, with each region's own outward normal. Set
+
+\[
+\mathcal S(E)=\Lambda_H(E)+\Lambda_\Omega(E).
+\]
+
+The usual Helmholtz extension gives the \(q_E\)-orthogonal decomposition of \(H^1(H)\) into \(H_0^1(H)\) and the space of Helmholtz extensions, where
+
+\[
+q_E(u)=\int(|\nabla u|^2-E|u|^2).
+\]
+
+The corresponding decomposition of \(H_0^1(D)\) separates the two Dirichlet piece spaces and the common interface traces. Negative indices add in both decompositions. Hence
+
+\[
+\begin{aligned}
+N_N^<(H,E)&=N_D^<(H,E)+n_-(\Lambda_H(E)),\\
+N_D^<(D,E)&=N_D^<(\Omega,E)+N_D^<(H,E)+n_-(\mathcal S(E)).
+\end{aligned}                                                    \tag{1}
+\]
+
+This uses precisely the quotient trace space and nonresonant splitting of Note 25; the traces are not independent data on separate copies of the interface. Subtracting gives
+
+\[
+\boxed{\quad
+N_D^<(\Omega,E)=N_D^<(D,E)-N_N^<(H,E)+T(E),\qquad
+T(E)=n_-(\Lambda_H(E))-n_-(\mathcal S(E)).
+\quad}                                                         \tag{2}
+\]
+
+There is no general assertion that \(T\) is nonnegative. It is positive in the examples below. It measures how many of the hole's negative boundary directions are lost when continuation through the surrounding region is required.
+
+Write the \emph{actual} simply connected spectral margins as
+
+\[
+\delta_D(D,E)=\frac{|D|E}{4\pi}-N_D^<(D,E),\qquad
+\delta_N(H,E)=N_N^<(H,E)-\frac{|H|E}{4\pi}.
+\]
+
+Then (2) is equivalent to
+
+\[
+N_D^<(\Omega,E)-\frac{|\Omega|E}{4\pi}
+=T(E)-\delta_D(D,E)-\delta_N(H,E).                            \tag{3}
+\]
+
+The newly available theorems make both margins positive. Their signs alone do not control the size of \(T\). Bounding it by their sum would be Pólya for this partition, so (3) is a bookkeeping identity, not a new proof. The tests below identify which more concrete attempts at that bound fail.
+
+\hypertarget{2-an-unbounded-subtraction-cost-for-one-hole}{%
+\subsubsection{2. An unbounded subtraction cost for one hole}\label{2-an-unbounded-subtraction-cost-for-one-hole}}
+
+Put \(D=(0,1)^2\). For an integer \(q\geq 1\), set
+
+\[
+R_q^2=q^2+\tfrac12,\qquad E_q=\pi^2R_q^2,\qquad
+s_q^2=\frac{q^2+1/4}{q^2+1/2},\qquad d_q=\frac{1-s_q}{2}.
+\]
+
+Take the concentric square hole
+
+\[
+H_q=(d_q,1-d_q)^2,
+\qquad \Omega_q=D\setminus\overline{H_q}.
+\]
+
+The unit square's Dirichlet spectrum is \(\pi^2(m^2+n^2)\), \(m,n\geq 1\). Its Neumann spectrum has \(m,n\geq 0\). Because
+
+\[
+\frac{s_q^2E_q}{\pi^2}=q^2+\tfrac14,
+\qquad \frac{E_q}{\pi^2}=q^2+\tfrac12,
+\]
+
+and \(m^2+n^2\) is an integer, all four square counts avoid poles and
+
+\[
+N_D^<(H_q,E_q)=N_D^<(D,E_q),\qquad
+N_N^<(H_q,E_q)=N_N^<(D,E_q).
+\]
+
+The extra Neumann lattice points are \((0,0)\) and the two axis copies of \(1,\ldots,q\). Consequently
+
+\[
+N_N^<(H_q,E_q)-N_D^<(D,E_q)=2q+1.                           \tag{4}
+\]
+
+The frame has no Dirichlet eigenvalue below \(E_q\). To see this without approximation, partition it into the top and bottom rectangles of thickness \(d_q\) and the two intervening side rectangles. Release the matching at the partition interfaces and retain only the outer Dirichlet side of each rectangle. The transverse Dirichlet--Neumann interval inequality gives
+
+\[
+\lambda_1(\Omega_q)\geq\frac{\pi^2}{4d_q^2}
+=\frac{\pi^2}{(1-s_q)^2}>E_q.                              \tag{5}
+\]
+
+Indeed,
+
+\[
+1-s_q=\frac{1}{4R_q^2(1+s_q)}<\frac1{4R_q^2},
+\]
+
+which proves the final comparison. This partition is used only for the lower bound (5); it is not asserted to preserve the frame's full spectrum.
+
+Equations (1), (4), and (5) now give exact boundary indices:
+
+\[
+\boxed{\quad
+n_-(\mathcal S(E_q))=0,\qquad
+n_-(\Lambda_{H_q}(E_q))=T(E_q)=2q+1.
+\quad}                                                       \tag{6}
+\]
+
+Moreover,
+
+\[
+\frac{|\Omega_q|E_q}{4\pi}
+=\frac{(1-s_q^2)\pi R_q^2}{4}=\frac\pi{16}.               \tag{7}
+\]
+
+Thus the cost is unbounded for a single hole even with a fixed remaining area--energy product. In particular there is no finite constant \(C\) such that
+
+\[
+N_D^<(\Omega,E)\leq N_D^<(D,E)-N_N^<(H,E)+C
+\]
+
+holds for every such one-hole partition. Removing the Neumann zero mode changes the proposed correction by one and does not repair the failure. Nor can a fixed correction based on the number of holes and on \(|\Omega|E\) do so.
+
+This is not a Pólya counterexample: the frame has zero count at the tested energy. It refutes a proposed way of combining the two simply connected inequalities. Unlike the September 26 three-rectangle obstruction, it tests a genuine hole and the Neumann subtraction made newly tempting by the companion preprint.
+
+\hypertarget{3-the-displayed-strict-remainders-are-too-small-for-gluing}{%
+\subsubsection{3. The displayed strict remainders are too small for gluing}\label{3-the-displayed-strict-remainders-are-too-small-for-gluing}}
+
+The Dirichlet argument supplies positive remainder bounds \(r_D(D,E)\) satisfying
+
+\[
+N_D^<(D,E)\leq\frac{|D|E}{4\pi}-r_D(D,E).
+\]
+
+Whether one keeps the whole permitted tail or only a fixed interior radial interval, necessarily
+
+\[
+r_D(D,E)\leq\delta_D(D,E).
+\]
+
+The quantitative Neumann bound displayed in Note 32 uses
+
+\[
+r_N^{\rm norm}(H,E)=\frac{\|U_H(E)-I\|}{2\pi}
+\leq\frac1\pi,                                            \tag{8}
+\]
+
+since \(U_H(E)\) is unitary. This boundedness is the relevant limitation, not the positivity or correctness of that theorem.
+
+For one completely explicit example, take the unit square, its centered hole of side \(s=9/10\), and
+
+\[
+E=25\pi^2/4.
+\]
+
+The exact counts are
+
+\[
+N_D^<(D,E)=3,\qquad N_D^<(H,E)=3,\qquad
+N_N^<(H,E)=8,\qquad N_D^<(\Omega,E)=0.                     \tag{9}
+\]
+
+For \(D\), the contributing positive-coordinate pairs are \((1,1),(1,2),(2,1)\). For \(H\), its rescaled squared radius is \(81/16\), so the same pairs contribute, together with the origin and four axis points for Neumann. No threshold equals the energy. The frame thickness is \(1/20\); the same bracketing as (5) gives \(\lambda_1(\Omega)\geq 100 \pi^2>E\).
+
+The index cost is therefore \(T=5\). However,
+
+\[
+1+r_D(D,E)+r_N^{\rm norm}(H,E)
+\leq 1+\frac{25\pi}{16}-3+\frac1\pi<5.                    \tag{10}
+\]
+
+For an entirely rational comparison, \(3<\pi<22/7\) bounds the right side by
+
+\[
+\frac{275}{56}-2+\frac13=\frac{545}{168}<5.
+\]
+
+Hence even adding one for the Neumann zero mode does not let these two remainders pay the actual boundary index. Any claim of the form \(T\leq r_D+r_N^{\mathrm{norm}}\), or its zero-mode-corrected version, is false.
+
+The full spectral margins in (3) do pay it in this example:
+
+\[
+\delta_D(D,E)+\delta_N(H,E)
+=\left(\frac{25\pi}{16}-3\right)
+ +\left(8-\frac{81\pi}{64}\right)
+=5+\frac{19\pi}{64}.
+\]
+
+The unresolved issue is recovering the necessary amount from the boundary mechanism, not obtaining another merely positive remainder.
+
+\hypertarget{4-the-full-neumann-integer-counts-every-eigenvalue}{%
+\subsubsection{4. The full Neumann integer counts every eigenvalue}\label{4-the-full-neumann-integer-counts-every-eigenvalue}}
+
+Here the domain \(G\) is bounded, smooth, and simply connected. We use the Neumann preprint's transport and analytic lemmas, with the notation of Note 32. At a nonresonant positive energy,
+
+\[
+\Phi_-^G(E)=\sum\operatorname{Arg}_- z,\qquad
+M_G(E)=\frac{|G|E/2-\Phi_-^G(E)}{2\pi}\in\mathbb Z,
+\]
+
+where the arguments lie in \((-2\pi,0)\), with multiplicity. The preprint proves \(M_G(E)\leq N_N^<(G,E)\). In fact its ingredients give the following stronger conclusion:
+
+\[
+\boxed{\quad
+M_G(E)=N_N^<(G,E),\qquad
+-\frac{\Phi_-^G(E)}{2\pi}
+=N_N^<(G,E)-\frac{|G|E}{4\pi}.
+\quad}                                                       \tag{11}
+\]
+
+The assertion is restricted to smooth simply connected domains and nonresonant energies. No claim about the phase sum at a resonance or on a Lipschitz limit is made here.
+
+\hypertarget{41-density-in-the-topology-needed-for-the-lower-bound}{%
+\paragraph{4.1 Density in the topology needed for the lower bound}\label{41-density-in-the-topology-needed-for-the-lower-bound}}
+
+At a non-Neumann energy, the normal traces of Herglotz waves are dense in \(L^2\) of the smooth boundary, as well as in the weaker topology used in Lemma 2.2 of the preprint.
+
+Indeed, suppose \(h\in L^2\) annihilates all such traces. The outgoing double-layer potential with density \(h\) has zero far field. Rellich uniqueness and the connected exterior make it zero outside. Its exterior Dirichlet jump relation gives
+
+\[
+\left(\pm\tfrac12 I+\mathcal K_E\right)h=0,
+\]
+
+where \(\mathcal K_E\) is the boundary double-layer integral operator; its sign is immaterial here. On a smooth planar curve, \(\mathcal K_E:L^2\to H^1\). This particular regularity gain can be checked directly: the leading kernel is a smooth multiple of
+
+\[
+\frac{\nu(y)\cdot(x-y)}{|x-y|^2},
+\]
+
+which extends smoothly across the diagonal in a smooth curve parameter, since its numerator vanishes to second order. The Helmholtz correction has the form \(O((t-s)^2\log|t-s|)\) with a square-integrable first derivative. The kernel and its first derivative therefore define bounded maps from \(L^2\) into \(L^2\), giving the claimed \(H^1\) gain. Thus \(h\in H^1\).
+
+Now Lemma 2.2 applies to the Cauchy pair \((h,0)\): its pairing condition is exactly the annihilation assumption. It reconstructs an interior Helmholtz solution with zero Neumann data. Nonresonance makes that solution zero, so \(h=0\). The orthogonal-complement characterization of closure proves \(L^2\) density. This argument uses the same layer-potential jump and exterior uniqueness input as the preprint; it does not infer strong density merely from weak density.
+
+\hypertarget{42-no-phases-escape-above-1-just-below-a-neumann-pole}{%
+\paragraph{4.2 No phases escape above 1 just below a Neumann pole}\label{42-no-phases-escape-above-1-just-below-a-neumann-pole}}
+
+Fix a positive Neumann eigenvalue \(\mu\) of multiplicity \(m\). In a fixed local cut, Lemmas 4.1--5.3 of the preprint give a fixed quotient complement \(R\), the operators
+
+\[
+H(E)=R^*\widehat P(E)R
+=-\frac{2}{E-\mu}B_\mu+H_{\rm reg}(E),\qquad
+B_\mu=\sum_{j=1}^m\eta_j\otimes\eta_j,
+\]
+
+and \(S(E)=T^\sharp(E)\Lambda^{1/2}R\). Here \(\Lambda=1+|D_\theta|\), the vectors \(\eta_j\) are linearly independent, and \(H_{\mathrm{reg}}\) and \(S\) are norm-continuous through \(\mu\). Put
+
+\[
+F=\operatorname{span}\{\eta_1,\ldots,\eta_m\},\qquad Z=F^\perp.
+\]
+
+The compact-coercivity lemma, including its strict lower bound, gives constants \(a,\varepsilon>0\) such that
+
+\[
+\langle H_{\rm reg}(E)z,z\rangle+a\|S(E)z\|^2
+\geq\epsilon\|z\|^2\qquad(z\in Z)
+\]
+
+for all nearby \(E\), after decreasing \(\varepsilon\) if necessary. The bounded operator \(H_{\mathrm{reg}}(E)+aS(E)^*S(E)\) has uniformly bounded blocks in \(Z\oplus F\). Since \(B_\mu\) is strictly positive on the finite-dimensional space \(F\), its positive coefficient \(2/(\mu-E)\) dominates the \(F\) block and the off-diagonal Schur term as \(E\) increases to \(\mu\). Explicitly, if all regular blocks have norm at most \(C\) and \(B_\mu|_F\geq bI\), the quadratic form on \(z+f\) is bounded below by
+
+\[
+\frac\epsilon2\|z\|^2+
+\left(\frac{2b}{\mu-E}-C-\frac{2C^2}{\epsilon}\right)\|f\|^2.
+\]
+
+Hence, just below \(\mu\),
+
+\[
+H(E)+aS(E)^*S(E)\geq0                                    \tag{12}
+\]
+
+on the whole quotient, with one fixed \(a\).
+
+For any boundary datum \(g\), decompose its normalized trace as
+
+\[
+\Lambda^{-1/2}g=\widehat J(E)v+Rz.
+\]
+
+The periodic corrected form \(P(E)\) and observation \(T^\sharp(E)\) annihilate the first summand exactly. Equation (12) therefore gives
+
+\[
+\langle P(E)g,g\rangle\geq-a\|T^\sharp(E)g\|^2.
+\]
+
+For \(g\in L^2\), subtract the bounded correction \(O(E)B(E)O(E)^*\) defining \(P\) from the raw form
+
+\[
+A(E)=2N(E)+i(T(E)-T(E)^*).
+\]
+
+Because \(T^\sharp=\Pi_{c^\perp}O^*\), we obtain, uniformly just below \(\mu\),
+
+\[
+\langle A(E)g,g\rangle\geq-C_0\|O(E)^*g\|^2.
+\]
+
+The preprint's endpoint and range identities
+
+\[
+\langle A(E)g,g\rangle=-\langle K(E)O(E)^*g,O(E)^*g\rangle,
+\qquad \{O(E)^*g:g\text{ Herglotz normal data}\}=\operatorname{Dom}K(E)
+\]
+
+now imply \(K(E)\leq C_0 I\) just below \(\mu\). Here \(K\) is the Cayley transform; an eigenvalue \(e^{i \theta}\) of \(U\) corresponds to \(\cot(\theta/2)\). There is therefore a fixed empty upper arc immediately above \(1\) on that side of the resonance.
+
+\hypertarget{43-exactly-m-phases-escape-above-1-just-above-the-pole}{%
+\paragraph{4.3 Exactly m phases escape above 1 just above the pole}\label{43-exactly-m-phases-escape-above-1-just-above-the-pole}}
+
+Let \(h_1,\ldots,h_m\) be the boundary traces of an orthonormal basis of the Neumann eigenspace at \(\mu\). They are smooth and linearly independent. Formula (4.10) of the preprint gives, as bounded operators on \(L^2\),
+
+with \(A_{\mathrm{reg}}\) uniformly bounded near \(\mu\). The regular Neumann-to-Dirichlet part has order \(-1\), and the cut transport term has a uniformly bounded integral kernel, so there is no periodic Sobolev issue in this \(L^2\) assertion.
+
+At each nonresonant \(E>\mu\), choose Herglotz normal data \(g_{E,j}\) close to \(h_j\) in \(L^2\), using Section 4.1. A fixed sufficiently small approximation tolerance suffices: invertibility of the Gram matrix of the \(h_j\) gives constants \(b,C>0\), independent of nearby \(E\), such that for
+
+\[
+g_{E,c}=\sum_{j=1}^m c_jg_{E,j}
+\]
+
+one has
+
+\[
+\sum_{j=1}^m|\langle g_{E,c},h_j\rangle|^2\geq b|c|^2,
+\qquad \|g_{E,c}\|\leq C|c|.
+\]
+
+No bound on the Herglotz direction densities is needed. Moreover, \(O(E)v=(W(E,\theta)v)_0\) and \(W\) is unitary, so
+
+\[
+\|O(E)\|\leq\sqrt{2\pi}.
+\]
+
+Set \(x_{E,c}=O(E)^*g_{E,c}\in\operatorname{Dom}K(E)\). The endpoint identity and (13) give
+
+\[
+\langle K(E)x_{E,c},x_{E,c}\rangle
+\geq\left(\frac{2b}{E-\mu}-C_1\right)|c|^2,
+\qquad \|x_{E,c}\|^2\leq C_2|c|^2.                         \tag{14}
+\]
+
+For \(E\) sufficiently close to \(\mu\) from above, positivity in (14) makes \(c\to x_{E,c}\) injective. Given any fixed \(L\), shrinking the one-sided interval further makes its quadratic form exceed \(L\|x\|^2\) on this \(m\)-dimensional subspace. If the spectral subspace of \(K(E)\) above \(L\) had dimension less than \(m\), a nonzero vector in the constructed subspace would be orthogonal to it, contradicting that inequality. Therefore
+
+\[
+\operatorname{rank}1_{(L,\infty)}(K(E))\geq m
+\]
+
+just above \(\mu\). Proposition 5.4 of the preprint supplies the reverse inequality for all sufficiently large fixed \(L\). Exactly \(m\) upper phases approach \(1\) on that side.
+
+\hypertarget{44-the-jump-is-exactly-the-multiplicity}{%
+\paragraph{4.4 The jump is exactly the multiplicity}\label{44-the-jump-is-exactly-the-multiplicity}}
+
+Choose \(\varepsilon>0\) with \(\cot(\varepsilon/2)\) larger than both local Cayley bounds and with \(e^{i \varepsilon}\) outside the spectrum of \(U(\mu)\). The preprint's local logarithm argument, equation (7.2), gives
+
+\[
+M(E)=J_\epsilon+n_{(0,\epsilon)}(U(E)),
+\]
+
+where the integer \(J_\varepsilon\) is constant through \(\mu\). Sections 4.2 and 4.3 give zero for the arc count just below \(\mu\) and exactly \(m\) just above it. Thus
+
+\[
+M(\mu+)-M(\mu-)=m.
+\]
+
+The small-energy normalization in Lemma 6.1 gives \(M=1\) below the first positive Neumann eigenvalue. Adding these exact jumps proves (11), with the zero mode included. The proof does not continue individual eigenvectors through the essential spectral point \(1\).
+
+\hypertarget{45-what-the-strengthening-does-and-does-not-supply-for-holes}{%
+\paragraph{4.5 What the strengthening does and does not supply for holes}\label{45-what-the-strengthening-does-and-does-not-supply-for-holes}}
+
+The full phase remainder is therefore the \emph{entire} Neumann surplus, not just a positive lower bound:
+
+\[
+r_N^{\rm phase}(H,E)=-\frac{\Phi_-^H(E)}{2\pi}=\delta_N(H,E)             \tag{15}
+\]
+
+for smooth simply connected \(H\) at nonresonance. This removes a possible integer loss in combining the new method with the interface formula. It does not give a bound on \(T(E)\).
+
+One can see why equality, rather than the preprint's one-sided bound, matters. Let \(D\) be smooth and strictly star-shaped about the origin, and let \(H_s=sD\) tend to \(D\). For a fixed energy outside both spectra, the Dirichlet and Neumann counts of \(H_s\) stabilize to those of \(D\), while the frame count is zero for large \(s\). Indeed, with radial boundary function \(\rho\), weighted interval Poincaré gives
+
+\[
+\lambda_1(D\setminus\overline{sD})
+\geq\frac{s\pi^2}{(1-s)^2\rho_{\max}^2}\longrightarrow\infty.
+\]
+
+The transport scales exactly as \(U_{H_s}(E)=U_D(s^2E)\), hence \(M_{H_s}(E)=M_D(E)\) for \(s\) near one. A proposed full-phase budget
+
+\[
+T(E)\leq\delta_D(D,E)-\frac{\Phi_-^{H_s}(E)}{2\pi}
+\]
+
+would consequently force
+
+\[
+N_N^<(D,E)-M_D(E)\leq\frac{(1-s^2)|D|E}{4\pi}\longrightarrow0.
+\]
+
+The exact-count theorem proves this necessary saturation condition. The remaining budget is still the coupled estimate
+
+\[
+T(E)\leq\delta_D(D,E)-\frac{\Phi_-^H(E)}{2\pi},             \tag{16}
+\]
+
+which by (3) and (15) is equivalent to the desired count for the perforated domain. A proof now needs a genuine comparison with the interacting DtN form, not another improvement of the scalar Neumann count.
+
+The \protect\hyperlink{f-representation-dirichlet-phase-md}{Dirichlet companion} also gives the exact outer margin \(\delta_D(D,E)=\Phi_+^{D}(E)/(2\pi)\) on smooth simply connected domains. The \protect\hyperlink{f-gluing-dirichlet-phase-audit-md}{independent audit} found no gap in that extension. Both terms on the right of (16) therefore have exact transport representations; the interacting index estimate itself remains open.
+
+\hypertarget{5-a-consequence-that-does-survive-arbitrary-holes}{%
+\subsubsection{5. A consequence that does survive arbitrary holes}\label{5-a-consequence-that-does-survive-arbitrary-holes}}
+
+Let \(D\) be any fixed nonempty bounded simply connected open set, without a boundary regularity assumption. For every finite \(K\), define
+
+\[
+\eta_K(D)=\min_{1\leq j\leq K}
+\left(|D|-\frac{4\pi j}{\lambda_j(D)}\right)>0.             \tag{17}
+\]
+
+Positivity follows from the newly incorporated strict Dirichlet theorem. If \(\Omega\) is any nonempty open subset of \(D\) with
+
+\[
+|D\setminus\Omega|\leq\eta_K(D),
+\]
+
+then Dirichlet domain monotonicity proves
+
+\[
+|\Omega|\lambda_j(\Omega)
+\geq(|D|-|D\setminus\Omega|)\lambda_j(D)
+\geq4\pi j,\qquad 1\leq j\leq K.                          \tag{18}
+\]
+
+A strict area inequality makes all the conclusions strict. The removed set may produce any number of holes, irregular boundaries, or disconnected components; (18) imposes no capacity or smoothness condition on it. This is a direct consequence, with no novelty claim.
+
+Equivalently, a rank-\(j\) counterexample lying in the simply connected container \(D\) must remove more area than
+
+\[
+|D|-\frac{4\pi j}{\lambda_j(D)}.
+\]
+
+This does not give a single positive area threshold valid at every rank. Weyl's leading asymptotic makes the individual margins in (17) tend to zero as \(j\) tends to infinity. The useful scope is a fixed finite spectral window, uniformly over all configurations of the removed set.
+
+\hypertarget{relation-to-the-earlier-investigations}{%
+\subsubsection{Relation to the earlier investigations}\label{relation-to-the-earlier-investigations}}
+
+The boundary splitting in Section 1 is the same exact quotient construction as \href{../general-routes/2026-09-11-note-25-stepped-domains-and-interface-obstruction.tex}{Note 25}; it does not supply its unresolved sharp interface estimate. The wrong-sign Dirichlet complement subtraction was already recorded in \href{../general-routes/2026-09-11-note-05-07-geometric-reductions.tex}{Note 05}. The present test changes that proposal by using the now available \emph{Neumann} theorem on the hole and quantifies the missing continuation cost.
+
+The \href{../all-domains/2026-09-26-new-endpoint-ingredients.tex\#f-interfaces-result-md}{September 26 interface report} already rules out graph-only corrections for isolated pair indices. Its \href{../all-domains/2026-09-26-new-endpoint-ingredients.tex\#f-interfaces-phase-replacement-md}{phase successor} rules out the stated local phase-rate budget on actual trajectories. Neither result is being repeated as a new general obstruction. Here the new conclusions concern an actual hole, the particular Dirichlet--Neumann subtraction, the bounded published strict remainder, and the exact Neumann integer count.
+
+The full phase in Section 4 belongs to the new boundary transport of \href{../simply-connected/2026-10-12-note-32-simply-connected-boundary-transport.tex}{Note 32}, not the old Robin or scalar-channel phase. The strengthening (11) uses the supplied Neumann v3 preprint, specifically Lemma 2.2, identity (2.11), Lemmas 4.1--5.3, Proposition 5.4, the normalization in Lemma 6.1, and the logarithm argument (7.2). The \(L^2\) density proof adds the smooth-boundary gain explained in Section 4.1; the pole Schur argument retains the strict coercivity already supplied by Lemma 5.3.
+
+\hypertarget{handoff-2}{%
+\subsubsection{Handoff}\label{handoff-2}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: test whether the new simply connected Dirichlet and Neumann arguments combine into a sharp upper count for a domain obtained by removing a hole.
+\item
+  Status: the exact identities (1)--(3), the explicit obstruction families (4)--(10), the exact Neumann integer count (11) derived from the preprint's analytic lemmas, and the finite-rank stability (17)--(18) are proved here. The full all-domain target and the coupled comparison (16) remain open. An independent analytic audit found no gap in the strengthening; see \protect\hyperlink{f-representation-neumann-phase-audit-md}{the audit receipt}.
+\item
+  Hypotheses, conventions, and domain or data regime: strict spectral counts, Neumann zero mode included; Lipschitz nested regions for the DtN identity; exact square spectra for the counterexamples; smooth simply connected domains at positive non-Neumann energies for (11); smooth strictly star-shaped domains for the thin-frame consistency test; arbitrary open subsets of a fixed simply connected domain for finite-rank stability.
+\item
+  Inputs read and canonical dependencies: README, strategy, source map, Note 32's transport/counting argument, the relevant complete analytic passages of the Neumann preprint identified above, Note 05's packing/bracketing/complement sections, complete Note 25, the September 26 exact interface report and phase successor, and the relevant entries in the failed-approach register. The layer-potential input is the same as in the preprint, with the extra \(L^2\) regularity step proved above.
+\item
+  Established result or first unresolved implication: the exact Neumann phase now retains the full hole surplus. Subtraction still requires the unbounded continuation index in (2), and the bounded norm remainder cannot pay it. The first unresolved estimate is the comparison (16) with the interacting DtN form.
+\item
+  Attempts ruled out, with the precise obstruction: a fixed correction per hole; a correction depending only on hole count and remaining area--energy product; paying the index by the displayed Dirichlet and Neumann norm remainders, even with one zero-mode correction. These are method obstructions on genuine planar domains, not counterexamples to Pólya.
+\item
+  Files created or changed: this \texttt{RESULT.md}, \texttt{neumann\_exact\_phase\_count.tex}, its compiled PDF, and \texttt{DIRICHLET\_PHASE\_AUDIT.md}. No canonical source was modified.
+\item
+  Numerical evidence and unavailable material: none needed; all lattice thresholds and comparisons are exact. No floating spectral solve or certificate execution is claimed. The new strengthening received an \protect\hyperlink{f-representation-neumann-phase-audit-md}{independent analytic audit}, separate from the original preprint review.
+\item
+  Checks actually completed and their limits: the two quotient decompositions, outward-normal signs, strict endpoints, complete square counts, mixed bracketing estimate, exact thin-frame area, and scaling of the Neumann transport were checked directly. A short exact-rational replay checked the fixed example, the displayed rational comparison, and the lattice difference and area formula for \(q=1,\ldots,20\); the all-\(q\) proof is analytic above. Relative source links and distinct equation labels were checked. The new exact-count argument checks \(L^2\) density, the pole sign on each side, the finite-dimensional Schur complement, the endpoint form on its proper domain, and the existing local logarithm count. The standalone exposition compiled in two passes to four pages, without unresolved references or overfull/underfull boxes; temporary build files were removed. This is a bounded mathematical derivation, not a fresh audit of either full preprint.
+\item
+  Next decisive calculation or lemma: test an operator comparison paying the cost in (2) by the outer Dirichlet margin and the exact hole phase (15), retaining the full coupled DtN form. It must pass the thin-frame limit and the unbounded square-frame cost, rather than replacing the full phase by its bounded operator norm.
+\end{itemize}
+
+\protect\hypertarget{f-representation-dirichlet-phase-md}{}{}
+
+\emph{Originally \texttt{representation/DIRICHLET\_PHASE.md} in the run folder.}
+
+\hypertarget{the-full-dirichlet-phase-also-counts-exactly}{%
+\subsection{The full Dirichlet phase also counts exactly}\label{the-full-dirichlet-phase-also-counts-exactly}}
+
+9 October 2026. Bounded analytic continuation of the Neumann exact-count argument. The domain in this report is smooth and simply connected. No claim about holes, rough-boundary phase sums, formal verification, or novelty is made.
+
+The Dirichlet shift admits an exact boundary kernel parallel to the Neumann kernel. At the Dirichlet Sobolev order the cut term is already harmless after normalization, so no finite-rank periodic correction is needed. This gives the exact full-phase identity
+
+\[
+N_D^<(G,E)=\frac{E|G|/2-\Phi_+^D(E)}{2\pi},
+\qquad
+\Phi_+^D(E)=\sum_{z\in\sigma_p U_D(E)}\operatorname{Arg}_+z,
+\tag{1}
+\]
+
+for positive energies outside the Dirichlet spectrum, where \(\operatorname{Arg}_+z\in(0,2\pi)\) and multiplicities are included. In particular
+
+\[
+\frac{\Phi_+^D(E)}{2\pi}
+=\frac{E|G|}{4\pi}-N_D^<(G,E).
+\tag{2}
+\]
+
+The proof uses the analytic transmutation from the Neumann preprint, the Dirichlet boundary identity from the Dirichlet preprint, and the elementary compact-coercivity lemma. It does not compare the two weighted shifts by rank-one perturbation.
+
+\hypertarget{1-exact-definitions-and-existing-boundary-identity}{%
+\subsubsection{1. Exact definitions and existing boundary identity}\label{1-exact-definitions-and-existing-boundary-identity}}
+
+Let \(G\) be a bounded smooth Jordan domain, with a smooth positive conformal parametrization \(\gamma:[0,2\pi]\to\partial G\), translated so that \(\gamma(0)=0\). Put \(k=\sqrt E>0\), \(\mathcal H=\ell^2(\mathbb N_0)\), \(Se_n=e_{n+1}\), and
+
+\[
+C_E=-\frac{ik}{2}(\gamma'S^*+\overline{\gamma'}S),\qquad
+W_E'=C_EW_E,\quad W_E(0)=I,\quad
+V_E=W_E(2\pi),\quad U_D(E)=V_E^*.
+\]
+
+Inner products are linear in the first variable. To avoid confusing the transport with transmutation, the latter is written \(\mathcal V_E\).
+
+The energy-variation calculation of Lemma 2.1 of the Neumann preprint applies with \(S\) in place of \(S_N\): its only trace input is \([S^*,S]=P_0\), with trace one. Consequently
+
+\[
+U_D(E)-I\in\mathfrak S_1,\qquad
+\det_F U_D(E)=e^{iE|G|/2},
+\tag{3}
+\]
+
+with trace-norm continuity down to \(E=0\) and analyticity for \(E>0\). Positivity of the energy generator is not asserted.
+
+Define the observation and Volterra operators by
+
+\[
+(O_Ev)(\theta)=\gamma'(\theta)(W_E(\theta)v)_0,
+\qquad
+O_E^*h=\int_0^{2\pi}\overline{\gamma'(s)}W_E(s)^*e_0h(s)\,ds,
+\tag{4}
+\] \[
+(T_Eh)(\theta)
+=\gamma'(\theta)\int_0^\theta
+ (W_E(\theta)W_E(s)^*e_0)_0\,
+ \overline{\gamma'(s)}h(s)\,ds.
+\]
+
+These are bounded on the indicated \(\mathcal H\) and \(L^2\) spaces, locally uniformly in positive energy, and \(T_E+T_E^*=O_EO_E^*\). Their interval kernels need not be periodic.
+
+Let \(\Lambda_D(E)\) be the conormal Dirichlet-to-Neumann map. At nonresonance set
+
+\[
+K_E=i(I+V_E)(I-V_E)^{-1},\qquad
+\operatorname{Dom}K_E=\operatorname{ran}(I-V_E),
+\] \[
+A_E=\frac4E(\Lambda_D(E)-i\partial_\theta)-i(T_E-T_E^*).
+\tag{5}
+\]
+
+The Dirichlet preprint, Proposition 4.3, gives on Herglotz Dirichlet traces
+
+\[
+A_Eh=O_EK_EO_E^*h.
+\tag{6}
+\]
+
+The range is exactly the Cayley domain:
+
+\[
+\{O_E^*h:h\text{ is a Herglotz Dirichlet trace}\}
+=\operatorname{Dom}K_E.
+\tag{7}
+\]
+
+Indeed, every initial derivative vector \(v\in\mathcal H\) is obtained by choosing the positive Fourier coefficients of a Herglotz density at the boundary origin, and the endpoint identity is \[
+O_E^*h=\frac{2i}{k}(V_E^*-I)v.
+\] The ranges of \(V_E^*-I\) and \(I-V_E\) agree. No extension of the unbounded composition in (6) by density is used.
+
+The fixed-space injection into Dirichlet eigenfunctions can also be proved at resonance. For \(V_Ev=v\), the homogeneous vector \(f=W_Ev\) is periodic. Its pairing against driven Herglotz vectors gives Green compatibility for the data \(h=0\), \(g=-k\gamma'f_0\). The layer-potential reconstruction gives an interior Dirichlet eigenfunction. If it is zero, \(g=0\), and the transport rows give \(f=0\), hence \(v=0\). Thus \[
+\dim\ker(V_E-I)\leq \dim\ker(-\Delta_D-E).
+\tag{8}
+\] In particular \(K_E\) is self-adjoint with compact resolvent at nonresonance, as in Section 4.2 of the Dirichlet preprint.
+
+\hypertarget{2-the-exact-dirichlet-observation-kernel}{%
+\subsubsection{2. The exact Dirichlet observation kernel}\label{2-the-exact-dirichlet-observation-kernel}}
+
+Let \(\mathcal A^{1/2}\) be the antiholomorphic functions on \(G\) with boundary trace in \(H^{1/2}\). Their conformal traces are the nonpositive Fourier space. Let \(J\) be the antiholomorphic primitive normalized to vanish at the boundary origin, and use the Neumann preprint's transmutation
+
+\[
+\mathcal V_Ea
+=\sum_{j\geq0}\frac{(-E/4)^j}{j!}z^jJ^ja,
+\qquad \mathcal D_Ea=\operatorname{Tr}\mathcal V_Ea.
+\tag{9}
+\]
+
+Lemma 3.1 there proves \(\mathcal V_E:\mathcal A^{1/2}\to H^1(G)\), injectivity, and a gain of one boundary derivative for \(\mathcal D_E-I\).
+
+\textbf{Kernel lemma.} At every \(E>0\), including Dirichlet resonances,
+
+\[
+\ker(O_E^*:H^{1/2}(\mathbb T)\to\mathcal H)
+=\mathcal D_E\mathcal A^{1/2}.
+\tag{10}
+\]
+
+Moreover \(\mathcal D_E:\mathcal A^{1/2}\to H^{1/2}\) is injective at every such energy.
+
+\textbf{Forward inclusion.} For an antiholomorphic polynomial \(a\), \(\mathcal V_Ea\) is a finite linear combination of the explicit Herglotz waves in the proof of Neumann Lemma 3.1. Its normalized positive holomorphic derivatives all vanish at the boundary origin, because \(\partial^n\mathcal V_Ea=(-E/4)^n\mathcal V_EJ^na\) and \(J^na(0)=0\) for \(n\geq1\). The initial Dirichlet derivative vector is therefore zero. The endpoint identity gives \(O_E^*\mathcal D_Ea=0\). Antiholomorphic polynomial approximation in \(\mathcal A^{1/2}\), the bounded transmutation, and boundedness of \(O_E^*:H^{1/2}\to\mathcal H\) prove the inclusion. Polynomial approximation follows by conformal radial smoothing and the stronger \(H^1\) approximation established in the proof of Neumann Lemma 3.1.
+
+\textbf{Reverse inclusion, with the trace regularity retained.} Let \(h\in H^{1/2}\) satisfy \(O_E^*h=0\), and solve
+
+\[
+f'=C_Ef-\frac{ik}{2}\overline{\gamma'}h e_0,\qquad f(0)=0.
+\tag{11}
+\]
+
+Variation of constants and (4) give \(f(2\pi)=0\). Initially \(f\in H^1(\mathbb T;\mathcal H)\). Since the coefficient is smooth and periodic and the right side in (11) belongs to \(H^{1/2}(\mathbb T;\mathcal H)\), Fourier regularity for the derivative gives \[
+f\in H^{3/2}(\mathbb T;\mathcal H).
+\tag{12}
+\] Set \[
+g=ih'-k\gamma'f_0\in H^{-1/2}.
+\tag{13}
+\]
+
+Pair (11) with the derivative vector of any Herglotz wave and integrate. Periodicity gives \[
+\int_{\mathbb T}
+ \left(\overline{\gamma'}h\,\overline{f_{a,0}}
+       -\gamma'f_0\,\overline{h_a}\right)d\theta=0.
+\] Using the same formula (13) for the wave's normal trace and integrating \(h'\) weakly gives \[
+\langle g,h_a\rangle-\langle h,g_a\rangle=0.
+\tag{14}
+\]
+
+The layer-potential proof of Neumann Lemma 2.2 works at the basic trace pair \(H^{1/2}\times H^{-1/2}\): the outgoing single layer minus double layer belongs to \(H^1\) on each side; (14) makes its far field zero; the connected exterior and jump relations reconstruct a unique \(u\in H^1(G)\) with Cauchy data \((h,g)\). This argument does not invert a Dirichlet or Neumann realization, so it is valid at resonance.
+
+Put \(u_n=(2i/k)^n\partial^nu\), \(u_0=u\). The boundary derivative identity \[
+2\gamma'\operatorname{Tr}(\partial u)=h'+ig=-ik\gamma'f_0
+\] first gives the generalized trace \(\operatorname{Tr}u_1=f_0\). Since \(u_1\) is an \(L^2\) Helmholtz solution and \(f_0\in H^{3/2}\), zero-Dirichlet Poisson regularity gives \(u_1\in H^2\). Inductively the transport rows give, for \(n\geq1\), \[
+u_n\in H^2(G),\qquad
+\operatorname{Tr}u_n=f_{n-1},\qquad
+\partial_\nu^\gamma u_n
+=\frac k2\left(\overline{\gamma'}f_{n-2}-\gamma'f_n\right),
+\tag{15}
+\] where \(f_{-1}=h\). The formula follows from \(\partial u_n=-iku_{n+1}/2\) and \(\bar\partial u_n=-iku_{n-1}/2\).
+
+At this fixed energy, the Cauchy estimate \[
+\|w\|_{H^2(G)}
+\leq C\left(\|\operatorname{Tr}w\|_{H^{3/2}}
+             +\|\partial_\nu^\gamma w\|_{H^{1/2}}\right)
+\tag{16}
+\] holds for Helmholtz solutions, including at eigenvalues. Its proof is the same compactness and zero-Cauchy-data argument as Neumann Lemma 3.2, after the standard zero-Dirichlet \(H^2\) estimate. The constant is independent of the derivative number. Equations (12), (15), and (16) imply \[
+\sum_{n\geq1}\|u_n\|_{H^2(G)}^2
+\leq C\left(\|f\|_{H^{3/2}(\mathbb T;\mathcal H)}^2
+                    +\|h\|_{H^{1/2}}^2\right)<\infty.
+\tag{17}
+\]
+
+Define \[
+H_j=\sum_{\ell\geq0}\frac{(-z)^\ell}{\ell!}
+                          \partial^{j+\ell}u.
+\] The geometric derivative bound from (17) makes the series converge in \(H^1\) for \(j=0\), and in \(H^2\) for \(j\geq1\), with the corresponding trace convergence. Differentiation gives \[
+\partial H_j=0,\qquad \bar\partial H_j=-\frac E4H_{j-1}\quad(j\geq1).
+\] For \(j\geq1\), evaluation at the boundary origin is legitimate and \(H_j(0)=\partial^ju(0)=0\), by (12) and \(f(0)=0\). Therefore \[
+H_j=(-E/4)^jJ^jH_0.
+\] The absolutely convergent binomial inverse series yields \(u=\mathcal V_EH_0\). Its trace is \(h=\mathcal D_EH_0\), with \(H_0\in\mathcal A^{1/2}\), proving (10).
+
+\textbf{Injectivity.} The boundary relation (13) for \(u=\mathcal V_Ea\), with \(f\) defined by (11), holds first for polynomials and then for every \(a\in\mathcal A^{1/2}\). Indeed the transmuted solutions converge in \(H^1\), their conormal data in \(H^{-1/2}\), and the driven vectors continuously in \(H^{3/2}\). If \(\mathcal D_Ea=0\), then \(h=f=g=0\). Cauchy uniqueness gives \(\mathcal V_Ea=0\), and injectivity of the transmutation gives \(a=0\). This proves the final assertion. \(\square\)
+
+\hypertarget{3-the-quotient-and-the-dirichlet-poles}{%
+\subsubsection{3. The quotient and the Dirichlet poles}\label{3-the-quotient-and-the-dirichlet-poles}}
+
+Write \(D=-i\partial_\theta\), \(\Lambda_0=1+|D|\), and \(H_+=\operatorname{span}\{e^{in\theta}:n>0\}\). On \(L^2\), define \[
+\widehat A_E=\Lambda_0^{-1/2}A_E\Lambda_0^{-1/2},
+\qquad
+\widehat J_E=\Lambda_0^{1/2}\mathcal D_E\Lambda_0^{-1/2}
+             :H_{\leq0}\to L^2.
+\]
+
+The transmutation gain gives \(\widehat J_E=\text{inclusion}+\text{compact}\), injective at every positive energy. The Dirichlet-to-Neumann principal part is \(|D|\), so \[
+\widehat A_E=\frac8E\Pi_++\text{compact}.
+\tag{18}
+\] Here \(i\partial_\theta=-D\), which fixes the sign. The terms involving \(T_E\) are compact after sandwiching by \(\Lambda_0^{-1/2}\), since \(T_E\) is bounded on \(L^2\). There is no need to make their interval kernels periodic: \(L^2\) already embeds into the form's target \(H^{-1/2}\).
+
+For completeness, the Dirichlet resolvent gives \(\Lambda_D(E)-|D|:H^{1/2}\to H^{3/2}\) off the spectrum. At a Dirichlet eigenvalue \(\lambda>0\) with an orthonormal eigenbasis \(\phi_j\), put \(g_j=\partial_\nu^\gamma\phi_j\). Green's identity and the resolvent give \[
+\Lambda_D(E)=\frac1{E-\lambda}\sum_{j=1}^m g_j\otimes g_j
+                         +\Lambda_{\mathrm{reg}}(E).
+\tag{19}
+\] The pole sign is negative below \(\lambda\). The normalized regular part is norm-continuous through \(\lambda\) and has the same principal part as (18).
+
+As in Neumann Lemma 5.1, choose a fixed map \(R:H_+\to L^2\), the inclusion plus a finite-rank correction, such that \[
+(a,z)\longmapsto\widehat J_Ea+Rz
+\tag{20}
+\] is an isomorphism locally in \(E\), including at a resonance. Put \[
+H(E)=R^*\widehat A_ER,\qquad
+S(E)=O_E^*\Lambda_0^{-1/2}R.
+\] The exact kernel (10) and direct sum (20) imply that \(S(E)\) is injective at every energy. It is compact and norm-continuous. At nonresonance, \(A_E\mathcal D_E=0\) follows without extending (6): for \(h=\mathcal D_Ea\), pair \(A_Eh\) with a Herglotz trace \(g\). Self-adjointness of the form and (6) give \[
+\langle A_Eh,g\rangle
+=\langle h,A_Eg\rangle
+=\langle O_E^*h,K_EO_E^*g\rangle=0.
+\] Density of Herglotz traces in \(H^{1/2}\) then gives \(A_Eh=0\) in \(H^{-1/2}\). Thus for \(\Lambda_0^{1/2}h=\widehat J_Ea+Rz\), \[
+\langle A_Eh,h\rangle=\langle H(E)z,z\rangle,\qquad
+O_E^*h=S(E)z.
+\tag{21}
+\]
+
+At a pole let \(\eta_j=R^*\Lambda_0^{-1/2}g_j\). These vectors are independent: Green's identity makes each \(g_j\) annihilate \(\operatorname{ran}\mathcal D_\lambda\), and a linear combination annihilating \(\operatorname{ran}R\) as well would vanish by (20). Their independence then follows from zero-Cauchy-data uniqueness for the original eigenfunctions. Splitting \(4/[E(E-\lambda)]\) into its pole and regular parts gives \[
+H(E)=\frac{4}{\lambda(E-\lambda)}
+           \sum_{j=1}^m\eta_j\otimes\eta_j+H_{\mathrm{reg}}(E),
+\qquad
+H_{\mathrm{reg}}(E)=\frac8E I+\text{compact}.
+\tag{22}
+\]
+
+The compact-coercivity lemma applied to \(H_{\mathrm{reg}}(\lambda)\) and the injective \(S(\lambda)\) gives \[
+H_{\mathrm{reg}}(E)+aS(E)^*S(E)\geq\epsilon I
+\] locally with fixed \(a,\epsilon>0\). Above \(\lambda\) the pole is positive, so the same lower bound holds for the whole \(H(E)\). On either side it holds on the fixed codimension-\(m\) space perpendicular to the \(\eta_j\). At a nonresonant reference energy the same argument applies without a pole.
+
+Using (21) and lifting spectral subspaces by (7) proves \[
+K_E\geq-CI\quad\text{locally off the Dirichlet spectrum},
+\] \[
+\operatorname{rank}1_{(-\infty,-C)}(K_E)\leq m
+\quad\text{near }\lambda,\qquad
+K_E\geq-CI\quad\text{just above }\lambda.
+\tag{23}
+\] These are uniform bounds, stronger than the pointwise lower bound obtained in the original Dirichlet proof from positive radial transport.
+
+Just below \(\lambda\), choose Herglotz Dirichlet traces close to \(g_1,\ldots,g_m\) in \(H^{1/2}\), using Dirichlet Lemma 4.1. Their Gram matrix stays uniformly nondegenerate and their boundary norms stay bounded. Equations (6) and (19) give an \(m\)-dimensional subspace \(x=O_E^*h\) on which \[
+\langle K_Ex,x\rangle
+\leq-\left(\frac{c}{\lambda-E}-C_1\right)|v|^2,\qquad
+\|x\|^2\leq C_2|v|^2.
+\] The map is injective once the first form is strictly negative. Therefore, for every sufficiently large fixed \(L\), exactly \(m\) eigenvalues of \(K_E\) lie below \(-L\) just below \(\lambda\). Just above it there are none. This argument uses only the asserted domain identity, not an extension of \(O_EK_EO_E^*\) to arbitrary boundary data.
+
+\hypertarget{4-phase-count-and-normalization}{%
+\subsubsection{4. Phase count and normalization}\label{4-phase-count-and-normalization}}
+
+An eigenphase \(e^{i\theta}\) of \(U_D(E)\), \(0<\theta<2\pi\), corresponds to \(\cot(\theta/2)\) for \(K_E\). The uniform lower bounds in (23) give a locally empty arc immediately below \(1\), away from the Dirichlet spectrum. They also imply that only finitely many phases lie in the lower semicircle. The positive-argument sum \(\Phi_+^D\) is therefore absolutely convergent, since its upper-semicircle terms are controlled by \(|z-1|\).
+
+The determinant makes \[
+M_D(E)=\frac{E|G|/2-\Phi_+^D(E)}{2\pi}
+\] an integer. At nonresonance it is locally constant, using a logarithm cut in the empty lower arc.
+
+Near a resonance \(\lambda\), choose a small \(\epsilon>0\) such that \(e^{-i\epsilon}\) is outside the spectrum at \(\lambda\) and \(\cot(\epsilon/2)>C\). This cut remains outside the spectrum nearby. The logarithm with arguments in \((-\epsilon,2\pi-\epsilon)\), normalized to vanish at \(1\), has a trace-norm continuous trace through \(\lambda\). Its determinant integer \(J_\epsilon\) is constant. At nonresonant nearby energies, \[
+M_D(E)=J_\epsilon-n_{(2\pi-\epsilon,2\pi)}(U_D(E)).
+\] Section 3 gives arc count \(m\) just below and zero just above. Hence \(M_D\) jumps upward by exactly \(m\).
+
+It remains to start at zero. For small \(E>0\), \(\widehat J_E\) is an \(O(E)\) perturbation of the inclusion, so \(R\) can be the ordinary positive Fourier inclusion in (20). On this space, \[
+R^*\widehat A_ER
+=\frac8E D_+(1+D_+)^{-1}+O(1)\geq\frac4E I-CI>0.
+\tag{24}
+\] The \(O(1)\) bound follows from \(\Lambda_D(E)-|D|=O(E)\) between the stated trace spaces and boundedness of \(T_E\) near zero. Exact annihilation of the kernel summand makes the entire boundary form nonnegative. Equation (7) then gives \(K_E\geq0\). Since \(U_D(E)\to I\), all its small principal phases are positive. Their sum tends to zero because \(U_D(E)-I\to0\) in trace norm. The determinant (3) makes the difference between that sum and \(E|G|/2\) an integer multiple of \(2\pi\); this integer is therefore zero for sufficiently small \(E\). Hence \(M_D(E)=0\) there.
+
+Adding the exact jumps proves (1). This argument never continues an eigenvector through the essential point \(1\).
+
+\hypertarget{5-the-remaining-coupled-target}{%
+\subsubsection{5. The remaining coupled target}\label{5-the-remaining-coupled-target}}
+
+Combine (2) with the exact Neumann identity proved in the adjacent gluing report. For smooth simply connected \(H\Subset G\), at an energy avoiding the relevant spectra, the required interface comparison becomes \[
+n_-(\Lambda_H(E))
+-n_-(\Lambda_H(E)+\Lambda_{G\setminus\overline H}(E))
+\leq
+\frac{\Phi_+^{D,G}(E)-\Phi_-^{N,H}(E)}{2\pi}.
+\tag{25}
+\]
+
+Both scalar margins on the right now have exact transport representations. The interaction estimate (25) is still unproved and is equivalent to the desired count for this partition through the exact interface identity. Representing both margins does not by itself establish the comparison.
+
+\hypertarget{handoff-3}{%
+\subsubsection{Handoff}\label{handoff-3}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: determine whether the Dirichlet deficit also has an exact full-phase representation.
+\item
+  Status: the smooth simply connected, nonresonant identity (1) is proved here from the supplied analytic transport/transmutation inputs; the hole comparison (25) remains open.
+\item
+  Hypotheses and conventions: positive energy, smooth Jordan domain, strict Dirichlet count, positive phase branch \((0,2\pi)\), conormal density in the boundary-coordinate pairing.
+\item
+  Inputs: Dirichlet preprint Sections 2--4, especially its Herglotz density and Proposition 4.3; Neumann preprint Lemmas 2.1, 3.1--3.2, 5.1 and 5.3, and its local logarithm argument; Note 32; the exact Neumann count in the adjacent report.
+\item
+  New analytic step: the Dirichlet observation kernel at \(H^{1/2}\), reconstructed through a periodic \(H^{3/2}(\mathbb T;\ell^2)\) driven vector and a square-summable \(H^2\) derivative family.
+\item
+  Files created or changed: this supplement only.
+\item
+  Checks and limits: direct algebra, endpoint signs, Sobolev orders, pole residues, uniform Cayley bounds, and phase normalization; no numerical or formal verification and no literature novelty claim.
+\item
+  Next decisive lemma: the coupled index inequality (25), with the two transports compared through their common interface rather than through their separate scalar traces.
+\end{itemize}
+
+\protect\hypertarget{f-representation-neumann-phase-audit-md}{}{}
+
+\emph{Originally \texttt{representation/NEUMANN\_PHASE\_AUDIT.md} in the run folder.}
+
+\hypertarget{independent-audit-of-the-exact-neumann-phase-count}{%
+\subsection{Independent audit of the exact Neumann phase count}\label{independent-audit-of-the-exact-neumann-phase-count}}
+
+9 October 2026.
+
+\textbf{Result:} no mathematical gap found in Section 4 of the adjacent \protect\hyperlink{f-gluing-result-md}{gluing report}. Its strengthening
+
+\[
+M_G(E)=N_N^<(G,E)
+\]
+
+is supported for every bounded smooth simply connected planar domain \(G\) and every positive energy outside its Neumann spectrum, using the analytic inputs proved in the supplied Neumann preprint. The zero Neumann mode is included in the count. This is an internal analytic audit, not a Lean verification, external review, or extension to Lipschitz phase sums.
+
+\hypertarget{material-inspected}{%
+\subsubsection{Material inspected}\label{material-inspected}}
+
+\begin{itemize}
+\tightlist
+\item
+  The complete proposed proof in Section 4 of the adjacent gluing report.
+\item
+  The complete supplied Neumann preprint, Sections 2--7, with particular attention to Lemma 2.2, the range identity (2.11), Lemmas 3.1--3.3, Lemmas 4.1--4.2, Lemmas 5.1--5.3, Proposition 5.4, Lemma 6.1, and equation (7.2).
+\item
+  The full common-transport and Neumann argument in Note 32.
+\end{itemize}
+
+The audit checked how the new steps use these inputs. It did not rerun the formalization or separately re-prove every standard elliptic mapping theorem used by the preprint.
+
+\hypertarget{checks-1}{%
+\subsubsection{Checks}\label{checks-1}}
+
+\textbf{The stronger density statement is justified.} Weak density in \(H^{-1/2}\) would not by itself imply the required density in \(L^2\). The added argument repairs that issue. An \(L^2\) annihilator defines an outgoing double-layer potential with zero far field, hence zero field in the connected exterior. The exterior trace equation has the form \((\pm I/2+\mathcal K_E)h=0\). For a smooth planar curve, the leading Laplace kernel is smooth after removing its diagonal singularity: its numerator vanishes to second order along the curve, as does the denominator. The Helmholtz correction is \(O((t-s)^2\log|t-s|)\); it and its first parameter derivative are square integrable. Therefore \(\mathcal K_E:L^2\to H^1\), so the annihilator belongs to \(H^1\). Lemma 2.2 then identifies it as the Dirichlet trace of a zero-Neumann Helmholtz solution. Nonresonance makes it zero. Smooth coordinate Jacobians do not alter this mapping argument.
+
+\textbf{The pole below the eigenvalue has the needed sign.} In the fixed quotient of Lemma 5.1,
+
+\[
+H(E)=\frac{2}{\mu-E}B_\mu+H_{\mathrm{reg}}(E),\qquad
+B_\mu\geq0,\quad \operatorname{rank}B_\mu=m.
+\]
+
+The kernel of \(B_\mu\) is the fixed space \(Z\) on which Lemmas 5.2--5.3 give \[
+H_{\mathrm{reg}}+aS^*S\geq\epsilon I.
+\] On its finite-dimensional orthogonal complement, the positive pole dominates the regular diagonal block and the bounded off-diagonal Schur term. This proves the full lower form bound below \(\mu\), with a fixed constant. Exact annihilation of the transmutation summand transfers it to \(P(E)\). Subtracting the bounded cut correction transfers it to \(A(E)\), and the range identity (2.11) then gives a uniform full upper bound on \(K(E)\). Thus the small upper arc is empty below the pole.
+
+\textbf{The pole above the eigenvalue produces all \(m\) directions.} The raw \(L^2\) operator has the bounded pole decomposition \[
+A(E)=-\frac{2}{E-\mu}\sum_{j=1}^m h_j\otimes h_j+A_{\mathrm{reg}}(E).
+\] The boundary eigenfunction traces \(h_j\) are independent. Approximation by Herglotz normal data at each nearby nonresonant energy preserves a uniform lower Gram bound and a uniform \(L^2\) bound. The approximation tolerance need not tend to zero with \(E-\mu\), because the leading Gram bound is already positive; no bound on the direction densities is used. The observation norm is uniformly bounded by \(\sqrt{2\pi}\). Equation (2.11) therefore creates an \(m\)-dimensional subspace of \(\operatorname{Dom}K(E)\) with Rayleigh quotients tending to \(+\infty\). The map into this subspace is injective because its quadratic form is strictly positive. The spectral theorem gives at least \(m\) eigenvalues above every fixed sufficiently large threshold. Proposition 5.4 gives at most \(m\). There is no density extension of an unbounded operator composition in this argument.
+
+\textbf{The essential spectral point is handled correctly.} Choose one small \(\epsilon>0\) with \(\cot(\epsilon/2)\) above both Cayley bounds such that \(e^{i\epsilon}\notin\sigma(U(\mu))\). The cut stays outside the spectrum in a neighborhood by operator-norm continuity. The logarithm with this cut is holomorphic near the spectra, satisfies \(\log_\epsilon(1)=0\), and gives a trace-norm continuous logarithm of \(U(E)\). Its determinant integer \(J_\epsilon\) is constant across the resonance. The preprint's exact identity \[
+M(E)=J_\epsilon+n_{(0,\epsilon)}(U(E))
+\] now gives a jump of exactly \(m\): zero upper-arc count below, \(m\) above. Actual fixed vectors at \(E=\mu\) do not affect the continuous logarithm. No limiting eigenvector at the essential point is required.
+
+\textbf{Normalization and endpoints are consistent.} The small-energy count is one by Lemma 6.1. Adding the exact multiplicity jumps yields \(M=N_N^<\) at every positive nonresonant energy. The proposed proof deliberately makes no assertion about the negative-branch phase sum at a resonance, where the point \(1\) is omitted; no endpoint equality is silently inferred.
+
+\hypertarget{scope-of-the-consequence}{%
+\subsubsection{Scope of the consequence}\label{scope-of-the-consequence}}
+
+At nonresonance the full negative phase sum equals the actual Neumann spectral surplus:
+
+\[
+-\frac{\Phi_-^G(E)}{2\pi}
+=N_N^<(G,E)-\frac{|G|E}{4\pi}.
+\]
+
+This removes an integer loss in that scalar invariant. It does not prove the coupled interface inequality needed to subtract a hole, and it does not upgrade the bounded operator-norm remainder into an interface estimate.
+
+The report's author was asked to refresh stale handoff/status references and repeated equation numbers after adding the strengthening, and reports that these corrections are complete. Those were presentation corrections, not mathematical objections.
+
+\hypertarget{handoff-4}{%
+\subsubsection{Handoff}\label{handoff-4}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: independently audit the proposed equality of the Neumann integer invariant and the strict Neumann count.
+\item
+  Status: the proposed strengthening passes this analytic audit within its stated smooth simply connected, nonresonant scope.
+\item
+  Inputs and dependencies: the adjacent Section 4 proof; supplied Neumann preprint Sections 2--7; Note 32.
+\item
+  Established result: full multiplicity jumps follow from the two-sided pole sign and a finite-rank Schur complement, using the stronger \(L^2\) density argument.
+\item
+  Remaining gap: no bound on the coupled hole interface index is supplied.
+\item
+  Files created or changed: this audit receipt only.
+\item
+  Checks and limits: mathematical proof and dependence audit; no formal build, numerical computation, or novelty search.
+\item
+  Next decisive lemma: compare the coupled DtN interface index with the actual Dirichlet and Neumann margins, preserving their dependence on the same boundary geometry.
+\end{itemize}
+
+\protect\hypertarget{f-representation-result-md}{}{}
+
+\emph{Originally \texttt{representation/RESULT.md} in the run folder.}
+
+\hypertarget{a-bounded-derivative-ladder-fills-the-holes}{%
+\subsection{A bounded derivative ladder fills the holes}\label{a-bounded-derivative-ladder-fills-the-holes}}
+
+9 October 2026. Internal analytic investigation; no numerical calculation or claim of literature novelty.
+
+The new Neumann transmutation gives a stronger obstruction than the divergence of the derivative ladder for the single example \(Y_0(k|z|)\). At positive energy, \textbf{every Helmholtz solution with a locally exponentially bounded holomorphic derivative sequence extends through all holes}. Consequently, changing the scalar weights cannot include the missing hole solutions while keeping the raising operator bounded. The obstruction concerns this derivative representation; it does not exclude a different boundary transport.
+
+A later bounded followup is recorded separately in \protect\hyperlink{f-representation-dirichlet-phase-md}{The full Dirichlet phase also counts exactly}. It proves the exact Dirichlet observation kernel at \(H^{1/2}\) and the resulting full-phase count on smooth simply connected domains. The \protect\hyperlink{f-representation-neumann-phase-audit-md}{Neumann phase audit} checks the adjacent report's exact Neumann count. These strengthen the scalar phase descriptions without proving the coupled hole estimate.
+
+\hypertarget{1-the-removal-theorem}{%
+\subsubsection{1. The removal theorem}\label{1-the-removal-theorem}}
+
+Let \(\Omega\) be a bounded connected planar domain with finitely many smooth boundary components. Write \(\widehat\Omega\) for the domain obtained by filling its bounded complementary components. Put
+
+\[
+\partial=\frac{\partial_x-i\partial_y}{2},\qquad
+\bar\partial=\frac{\partial_x+i\partial_y}{2}.
+\]
+
+\textbf{Theorem.} Suppose \(E>0\), \(u\in C^\infty(\Omega)\), and
+
+\[
+(-\Delta-E)u=0.
+\tag{1}
+\]
+
+Assume that for every compact \(K\Subset\Omega\) there are finite constants \(C_K,A_K>0\) such that
+
+\[
+\sup_K|\partial^n u|\leq C_K A_K^n,\qquad n\geq0.
+\tag{2}
+\]
+
+Then \(u\) has a unique smooth extension \(\widehat u\) to \(\widehat\Omega\) satisfying \((-\Delta-E)\widehat u=0\).
+
+No extension past the outer boundary is asserted. The energy condition \(E>0\) is essential: at \(E=0\), an antiholomorphic function with a pole in a hole has \(\partial u=0\) and satisfies (2).
+
+\textbf{Proof.} Fix an origin in the plane. For \(n\geq0\), define
+
+\[
+h_n(z)=\sum_{j=0}^{\infty}\frac{(-z)^j}{j!}
+                 \partial^{n+j}u(z).
+\tag{3}
+\]
+
+On a fixed compact \(K\), this series has the bound
+
+\[
+|h_n(z)|\leq C_K A_K^n e^{A_K|z|}.
+\tag{4}
+\]
+
+Differentiation is legitimate locally. Indeed, every \(\partial^m u\) satisfies the same Helmholtz equation, so interior elliptic estimates on \(K\Subset K'\Subset\Omega\), followed by (2) on \(K'\), bound any fixed number of additional real derivatives by a constant times \(A_{K'}^m\). The factorial in (3) makes the differentiated series converge locally uniformly.
+
+The two terms obtained by differentiating (3) with \(\partial\) cancel. Equation (1) gives the other identity:
+
+\[
+\partial h_n=0,\qquad
+\bar\partial h_{n+1}=-\frac E4 h_n.
+\tag{5}
+\]
+
+Thus \(h_n\) is antiholomorphic, and for every \(q\geq1\), the function \((-4/E)^q h_{n+q}\) is a single-valued \(q\)-fold antiholomorphic primitive of \(h_n\).
+
+We use the following elementary fact.
+
+\textbf{Primitive lemma.} An antiholomorphic function on a finitely connected planar domain that has single-valued antiholomorphic primitives of every order extends antiholomorphically across every hole.
+
+To prove the lemma, conjugate the coordinate and write \(f\) for the resulting holomorphic function. Let \(\Gamma\) be a smooth Jordan curve in the domain surrounding one hole and no other hole. For each integer \(p\geq0\), choose a \((p+1)\)-fold primitive \(F\) of \(f\). Repeated integration by parts gives
+
+\[
+\int_\Gamma z^p f(z)\,dz
+=(-1)^p p!\int_\Gamma F'(z)\,dz=0.
+\tag{6}
+\]
+
+The exterior Cauchy integral
+
+\[
+\frac1{2\pi i}\int_\Gamma\frac{f(\zeta)}{\zeta-z}\,d\zeta
+\]
+
+therefore vanishes near infinity by expansion in \(1/z\), and hence on the entire exterior of \(\Gamma\). Its interior value agrees with \(f\) in the collar just inside \(\Gamma\), by the Cauchy jump formula. It gives the required extension through the hole. Applying this to each boundary component proves the lemma.
+
+Apply the lemma to every \(h_n\), and denote its extension by \(\widehat h_n\). Choose the curve \(\Gamma\) in the proof of the lemma within a compact subset of \(\Omega\). Bound (4) and the maximum principle show that, on the whole region enclosed by \(\Gamma\),
+
+\[
+|\widehat h_n|\leq C A^n e^{AM},
+\tag{7}
+\]
+
+where \(M=\sup_\Gamma|z|\), and \(C,A\) are independent of \(n\). Consequently,
+
+\[
+\widehat u(z)=\sum_{n=0}^{\infty}\frac{z^n}{n!}\widehat h_n(z)
+\tag{8}
+\]
+
+converges locally uniformly on the filled domain. It agrees with \(u\) on \(\Omega\): substituting (3) gives an absolutely convergent double series, and the coefficient of \(z^m\partial^m u\) is
+
+\[
+\sum_{n+j=m}\frac{(-1)^j}{n!j!}
+=\begin{cases}1,&m=0,\\0,&m\geq1.\end{cases}
+\tag{9}
+\]
+
+The identities (5) continue across the holes. Differentiating (8), using local Cauchy estimates for the antiholomorphic functions \(\widehat h_n\), gives
+
+\[
+\partial\bar\partial\widehat u
+=\sum_{n\geq0}\frac{z^n}{n!}\bar\partial\widehat h_{n+1}
+=-\frac E4\widehat u.
+\]
+
+This proves smoothness and the Helmholtz equation. Uniqueness follows from unique continuation. \(\square\)
+
+The smooth finite-connectivity assumption is enough for the present research decision. No assertion about arbitrary infinitely connected domains is needed here.
+
+\textbf{Dirichlet eigenfunction corollary.} Suppose that \(\Omega\) has at least one hole and that a nonzero smooth Dirichlet eigenfunction \(u\) at energy \(E>0\) satisfies (2). Then \(E\) is a Dirichlet eigenvalue of every hole, and also of the filled domain \(\widehat\Omega\).
+
+Indeed, the extension \(\widehat u\) is smooth across each inner boundary and has zero value there, since it agrees with the Dirichlet eigenfunction on the \(\Omega\) side. Its restriction to a hole therefore solves the hole's Dirichlet problem. This restriction cannot vanish identically: unique continuation on the connected filled domain would force \(\widehat u=0\), contradicting \(u\ne0\). The original outer boundary is also Dirichlet, so \(\widehat u\) is a nonzero Dirichlet eigenfunction of the filled domain. In particular, if \(E\) is outside the Dirichlet spectrum of even one hole, \textbf{no nonzero Dirichlet eigenfunction of \(\Omega\) at that energy can belong to this bounded derivative-ladder class}.
+
+The simultaneous spectral conditions are necessary, not sufficient. They distinguish possible exceptional extendible eigenfunctions from the generic hole-dependent eigenfunctions excluded by this representation.
+
+\hypertarget{2-consequences-for-the-transport-representation}{%
+\subsubsection{2. Consequences for the transport representation}\label{2-consequences-for-the-transport-representation}}
+
+Put \(k=\sqrt E\). If
+
+\[
+z\longmapsto\left(\left(\frac{2i}{k}\right)^n
+                 \partial^n u(z)\right)_{n\geq0}
+\tag{10}
+\]
+
+is locally bounded as an \(\ell^2\)-valued map, then (2) holds with \(A_K=k/2\). The theorem applies. The same conclusion holds if the ladder begins at \(n=1\), as in the Dirichlet proof; the zeroth derivative is locally bounded separately.
+
+This covers more than Herglotz waves. It also applies to the Neumann kernel reconstruction in Note 32, where the proved estimate is
+
+\[
+\sum_{n\geq0}\left\|\left(\frac{2i}{k}\right)^n\partial^n u
+                  \right\|_{H^{3/2}(\Omega)}^2<\infty.
+\]
+
+The Sobolev embedding \(H^{3/2}\hookrightarrow C^0\) in dimension two supplies (2). Reusing that same completed derivative space on a domain with holes necessarily gives only solutions that extend to the filled domain.
+
+There is also a reweighting obstruction.
+
+\textbf{Corollary.} Let \(c_n>0\) and represent solutions by
+
+\[
+F_n(z)=c_n\partial^n u(z),\qquad n\geq0.
+\]
+
+Assume that \(F\) is locally bounded in \(\ell^2\), and that holomorphic differentiation acts by a bounded weighted backward shift. In coordinates this means
+
+\[
+\partial F_n=a_nF_{n+1},\qquad
+a_n=\frac{c_n}{c_{n+1}},\qquad \sup_n a_n=M<\infty.
+\tag{11}
+\]
+
+Then \(u\) extends to \(\widehat\Omega\).
+
+\textbf{Proof.} The ratio bound gives \(c_n\geq c_0M^{-n}\). Hence
+
+\[
+|\partial^n u(z)|\leq c_0^{-1}M^n\|F(z)\|_{\ell^2},
+\]
+
+which is (2). \(\square\)
+
+This rules out every positive scalar reweighting that preserves a bounded raising operator and includes genuine hole-singular solutions. A factorial reweighting can admit such solutions only by making this operator unbounded. Neither the theorem nor the corollary rules out an unbounded-generator construction with carefully specified domains, a representation in different variables, or a boundary quotient that does not carry all holomorphic derivatives through one bounded shift.
+
+There is a further issue with scalar reweighting even when boundedness is abandoned. Write \(u_n=(2i/k)^n\partial^n u\) and \(F_n=c_nu_n\). The exact interior rows along a curve are
+
+\[
+F_n'=-\frac{ik}{2}\left(
+ \gamma'\frac{c_n}{c_{n+1}}F_{n+1}
+ +\overline{\gamma'}\frac{c_n}{c_{n-1}}F_{n-1}\right).
+\tag{11a}
+\]
+
+For this matrix to be skew-adjoint in the usual \(\ell^2\) norm, the adjacent upper and lower coefficients must agree after conjugation. Positive weights therefore require \(c_n/c_{n+1}=c_{n+1}/c_n\), hence \(c_{n+1}=c_n\). The two reciprocal couplings of a factorial reweighting are not adjoints. Such a reweighting alone supplies neither a bounded nor an unbounded unitary transport; a successor needs a different metric/representation with a new domain and curvature analysis. The special Neumann first row in Note 32 does not change this conclusion for the interior ladder rows.
+
+\hypertarget{3-the-period-defect-is-infinite-dimensional}{%
+\subsubsection{3. The period defect is infinite dimensional}\label{3-the-period-defect-is-infinite-dimensional}}
+
+On the annulus \(a<|z|<b\), write an antiholomorphic function as
+
+\[
+h(z)=\sum_{m\in\mathbb Z}c_m\bar z^m.
+\]
+
+Existence of one single-valued antiholomorphic primitive requires \(c_{-1}=0\). Existence of primitives through order \(q\) requires
+
+\[
+c_{-1}=c_{-2}=\cdots=c_{-q}=0.
+\tag{12}
+\]
+
+Indeed, \(q-1\) integrations of \(\bar z^{-q}\) produce a nonzero multiple of \(1/\bar z\); the next integration produces a logarithm. Conversely, termwise integration introduces no logarithm when the listed coefficients vanish. For primitives of every order, every negative Laurent coefficient vanishes, precisely the condition for extension through the inner disk.
+
+The first primitive has one period obstruction per hole. \textbf{The whole derivative/transmutation hierarchy has infinitely many independent moment obstructions even for a single hole.} Adding a fixed finite list of period coordinates to the existing primitive construction does not account for that hierarchy. This statement concerns direct repair by finitely many period conditions; it does not preclude a different representation whose finite-dimensional topological part is coupled to an infinite-dimensional boundary space.
+
+\hypertarget{4-an-annular-check-without-transmutation}{%
+\subsubsection{4. An annular check without transmutation}\label{4-an-annular-check-without-transmutation}}
+
+There is a second direct verification. Suppose \(u\) solves (1) in \(a<r<b\), and for some interior circle \(r=R\),
+
+\[
+\sum_{q\geq0}\left(\frac2k\right)^{2q}
+       \|\partial^q u(R,\cdot)\|_{L^2(\mathbb T)}^2<\infty.
+\tag{13}
+\]
+
+Its \(m\)-th angular component has the form
+
+\[
+u_m(r)e^{im\theta}
+=\bigl(\alpha_mJ_m(kr)+\beta_mY_m(kr)\bigr)e^{im\theta}.
+\]
+
+The Bessel derivative recurrence gives
+
+\[
+\left(\frac{2i}{k}\right)^q
+\partial^q\bigl(u_m(r)e^{im\theta}\bigr)
+=i^q e^{i(m-q)\theta}
+ \bigl(\alpha_mJ_{m-q}(kr)+\beta_mY_{m-q}(kr)\bigr).
+\tag{14}
+\]
+
+For fixed \(q\), distinct \(m\) give distinct angular frequencies, so Parseval prevents cancellation between different angular components in (13). For fixed \(m\) and \(q\to\infty\), \(J_{m-q}(kR)\) tends to zero factorially, whereas \(Y_{m-q}(kR)\) grows factorially in absolute value. Therefore (13) forces \(\beta_m=0\) for every \(m\).
+
+The remaining \(J\) expansion extends through the inner disk. For all sufficiently large \(|m|\), the ratio \(J_{|m|}(kr)/J_{|m|}(kR)\) has geometric decay on \(r\leq R'<R\); the finitely many exceptional orders cause no convergence issue. This independently checks the removal conclusion under the circle assumption (13). The Bessel formulas are the recurrence and fixed-argument large-order formulas already cited and used in Note 32; no new external estimate is assumed.
+
+\hypertarget{5-research-consequence-and-next-test}{%
+\subsubsection{5. Research consequence and next test}\label{5-research-consequence-and-next-test}}
+
+The relative annular Dirichlet transport still has a positive generator and the exact trace \(E|A|/2\). That calculation is untouched. What cannot work is to complete its boundary representation by adding singular Helmholtz waves to the same bounded derivative-shift Hilbert space. The missing directions are excluded structurally, before any phase estimate is attempted.
+
+The Neumann paper helps explain the obstruction rather than immediately removing it: its inverse transmutation turns exponential derivative control into an antiholomorphic function with primitives of every order. Single connectivity supplies those primitives. Across holes their entire moment tower must be represented.
+
+The next useful representation test must therefore change an identified assumption. One concrete version is to use annular Cauchy data with both \(J_m\) and \(Y_m\) components and seek a self-adjoint realization in different variables or a different metric. Before using any area count, it must establish a well-defined unitary evolution on a common domain and a trace-class curvature or quotient generator with the desired trace. Merely retaining the formal commutator of a bounded shift after factorial reweighting would be invalid; (11a) shows that even skew-adjointness is lost. An alternative could avoid derivative ladders altogether; the present theorem imposes no restriction on that alternative.
+
+The earlier impedance flow is an example of a representation that already includes arbitrary boundary data, but its raw generator has a trace-class obstruction and the sharp integrated budget remains unproved. The new obstruction does not remove either difficulty, and it does not establish the old stronger Robin estimate.
+
+\hypertarget{6-a-complete-source-family-that-does-include-the-holes}{%
+\subsubsection{6. A complete source family that does include the holes}\label{6-a-complete-source-family-that-does-include-the-holes}}
+
+The density step itself has a direct replacement. Let \(H_1,\ldots,H_q\) be the bounded complementary components of \(\Omega\), and fix \(p_j\in\operatorname{int}H_j\). Denote the outgoing Helmholtz fundamental solution by
+
+\[
+G_k(x)=\frac i4 H_0^{(1)}(k|x|).
+\]
+
+\textbf{Source-density lemma.} At an energy \(E=k^2\) outside the Dirichlet spectrum of \(\Omega\), the boundary traces of the following solutions span a dense subspace of \(H^{1/2}(\partial\Omega)\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  entire Herglotz waves;
+\item
+  the multipoles \(\partial_p^\alpha G_k(x-p_j)\), for all real multi-indices \(\alpha\) and all holes \(j\).
+\end{enumerate}
+
+The source points can be fixed once and for all. No nonresonance assumption on the filled domain or on the individual holes is required.
+
+\textbf{Proof.} Let a distribution \(g\in H^{-1/2}(\partial\Omega)\) annihilate every listed trace, using bilinear duality. Form the outgoing single-layer potential
+
+\[
+v(y)=\int_{\partial\Omega}G_k(y-x)g(x)\,ds_x.
+\]
+
+Annihilation of Herglotz waves makes the far field of \(v\) zero; continuity in the direction gives the same conclusion starting from \(L^2\) Herglotz densities. Outgoing uniqueness and unique continuation give \(v=0\) in the unbounded complementary component. Annihilation of the multipoles says that every derivative of \(v\) vanishes at \(p_j\). The potential is real analytic inside \(H_j\), so it vanishes there as well. Its Dirichlet traces agree across every boundary component. Hence its trace on \(\partial\Omega\) is zero. Nonresonance in \(\Omega\) gives \(v=0\) in \(\Omega\), and the normal derivative jump is \(g=0\). Hahn--Banach proves density. \(\square\)
+
+For each fixed finite-dimensional pole subspace and each positive approximation tolerance, finitely many of these multipoles and finitely many Herglotz waves suffice to approximate a basis. This follows by applying the density result to each basis vector. It is the same finite-subspace approximation step used in the simply connected proof. There is no geometry-uniform bound on the required multipole order or on the source coefficients in this argument.
+
+This is a positive completion of the boundary source space. The removal theorem identifies exactly why one cannot insert that completed source space into the existing shift transport.
+
+\hypertarget{7-a-finite-energy-index-using-both-annular-channels}{%
+\subsubsection{7. A finite-energy index using both annular channels}\label{7-a-finite-energy-index-using-both-annular-channels}}
+
+For a circular annulus, both radial sectors can be retained in an exact finite-energy boundary index. This provides a concrete test for a new transport comparison, with no omitted high angular modes.
+
+Write \(A=A_{a,b}\), \(k=\sqrt E\). For angular order \(m\geq0\), let \(d_m(r;k)\) be the number of Dirichlet eigenvalues below \(k^2\) in the \(m\)-th angular sector of the disk of radius \(r\). Equivalently, it is the number of positive zeros of \(J_m\) below \(kr\). Let \(a_m(a,b;k)\) denote the corresponding annular count. These counts have angular multiplicity one; the full multiplicity is \(\epsilon_0=1\) and \(\epsilon_m=2\) for \(m\geq1\).
+
+Assume temporarily that \(k^2\) belongs to none of the three Dirichlet spectra. Put
+
+\[
+D_m(k)=J_m(ka)Y_m(kb)-Y_m(ka)J_m(kb).
+\]
+
+The inner disk Dirichlet-to-Neumann multiplier is
+
+\[
+\Lambda_{H,m}=k\frac{J_m'(ka)}{J_m(ka)}.
+\]
+
+The annular solution with outer Dirichlet value zero is proportional to
+
+\[
+f_m(r)=J_m(kr)Y_m(kb)-Y_m(kr)J_m(kb).
+\]
+
+Its inner outward conormal multiplier is \(\Lambda_{A,m}=-f_m'(a)/f_m(a)\). The sum simplifies by the Bessel Wronskian:
+
+\[
+T_m:=\Lambda_{H,m}+\Lambda_{A,m}
+=\frac{2J_m(kb)}{\pi a\,J_m(ka)D_m(k)}.
+\tag{15}
+\]
+
+\textbf{Exact index identity.}
+
+\[
+a_m(a,b;k)
+=d_m(b;k)-d_m(a;k)-\mathbf1_{\{T_m<0\}}.
+\tag{16}
+\]
+
+To prove it, impose the extra condition \(v(a)=0\) on the radial Dirichlet form of the disk of radius \(b\). Its constrained space splits into the inner disk and annular Dirichlet form spaces. Complete this space by the piecewise Helmholtz function \(w\) with \(w(a)=1\), regular at (0) and zero at \(b\). Integration by parts makes \(w\) form-orthogonal to the constrained space, and its energy minus \(k^2\) times its mass is \(aT_m\). Taking negative indices proves (16). Multiplying the form by the positive angular normalization does not change its index.
+
+All relevant angular orders are finite. If \(|m|\geq kb\), the annular Dirichlet form satisfies
+
+\[
+\int_a^b\left(|v'|^2+\left(\frac{m^2}{r^2}-k^2\right)|v|^2\right)r\,dr>0
+\quad(v\ne0),
+\]
+
+and the corresponding disk forms are positive as well. Thus \(a_m=d_m(a;k)=d_m(b;k)=0\) and \(T_m>0\). Consequently
+
+\[
+N_{<,A}(E)=\sum_{m=0}^{\lceil kb\rceil-1}
+\epsilon_m\left(d_m(b;k)-d_m(a;k)-\mathbf1_{\{T_m<0\}}\right).
+\tag{17}
+\]
+
+At resonances the required strict or inclusive counts follow by the appropriate one-sided energy limit; the pole-valued expression (15) itself is not evaluated there.
+
+Formula (17) is a complete Cauchy-data replacement for counting on an annulus. It includes both Bessel sectors and proves the cutoff rather than assuming it. It does not yet relate the count to the area trace of the new relative transport. Such a relation must control the explicit interface term in (17), not merely the two separate disk counts.
+
+There is a simple failure of a proposed Neumann shortcut. The interface index is not always at least \(N_{N,H}^<(E)-N_{D,H}^<(E)\). At sufficiently small \(E>0\), the latter difference is one because of the hole's constant Neumann mode. But all three Dirichlet counts in (16) are zero, so every interface multiplier has positive sign and the interface index is zero. Even the sign needed to subtract the sharp Neumann count of the hole is therefore not automatic.
+
+\hypertarget{handoff}{%
+\subsubsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: Test whether the new bounded derivative transport can be enlarged to include hole-centered Helmholtz solutions. Prove a structural obstruction and specify what a successor must change.
+\item
+  Status: The removal theorem, the scalar reweighting corollary, the infinite period-tower calculation, the completed source-density lemma, and the exact finite-energy annular index are proved here. Full planar Dirichlet Pólya remains open.
+\item
+  Hypotheses, conventions, and domain or data regime: Positive energy; smooth bounded connected finitely connected planar domains; locally exponential holomorphic derivative bounds. The direct annulus calculation uses the summed boundary \(L^2\) bound (13). Neither arbitrary rough-domain removal nor zero-energy removal is claimed.
+\item
+  Inputs read and canonical dependencies: \texttt{README.md}; \texttt{research/overview/strategy.tex}; complete \texttt{research/simply-connected/2026-10-12-note-32-simply-connected-boundary-transport.tex}; the density, derivative transport, and pole argument in \texttt{proof/simply\_connected\_polya.tex}; \texttt{research/overview/research-map.tex}; relevant entries of \texttt{research/overview/failed-approaches.tex}; Sections 1--3 of \texttt{research/early-investigations/2026-09-11-new-mechanisms.tex}. The local preprints were used through the newly recorded exposition; they were not independently reread or formally checked in this subtask.
+\item
+  Established result or first unresolved implication: Any locally bounded derivative ladder with bounded scalar-weighted raising shift contains only solutions extending through the holes. A successor must change this representation before attempting the eigenvalue-to-phase bridge.
+\item
+  Attempts ruled out, with the precise obstruction: Adjoining hole-singular waves to the same \(\ell^2\) ladder; any positive scalar reweighting preserving a bounded raising operator; assuming a factorial reweighting remains skew-adjoint; replacing the primitive hierarchy by a fixed finite list of vanishing periods; subtracting the hole's Neumann count using an unproved interface-index sign. No general impossibility theorem for boundary transport is asserted.
+\item
+  Files created or changed: This \texttt{representation/RESULT.md} only.
+\item
+  Numerical evidence and unavailable material: None; no numerical or formal computation was performed.
+\item
+  Checks actually completed and their limits: Derived the inverse transmutation, checked both differential identities, the Cauchy-moment removal argument, the maximum-principle convergence across holes, the independent angular-mode obstruction, the source-family annihilator, and the scalar interface multiplier and form decomposition. This is an internal analytic proof, not a computer certificate or external review.
+\item
+  Next decisive calculation or lemma: Compare a new boundary phase with the complete finite sum (17), retaining its interface correction; any representation must contain both radial sectors without reusing the excluded bounded derivative ladder. The desired area budget remains unproved.
+\end{itemize}
+
+\end{document}

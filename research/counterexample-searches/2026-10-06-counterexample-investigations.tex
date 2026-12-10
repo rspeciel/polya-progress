@@ -1,0 +1,1398 @@
+% Created: 2026-10-06
+% Edited: 2026-10-09, 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; counterexample_record.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,longtable,array}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\nneg}{n_-}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Nr}{N^{\mathrm{Ritz}}}
+\newcommand{\av}{\overline n}
+\newcommand{\Polya}{P\'olya}
+\title{Three counterexample investigations for the\texorpdfstring{\\}{ }planar Dirichlet \Polya\ conjecture}
+\author{}
+\date{6 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+This report consolidates three attempts to construct a bounded planar
+Dirichlet counterexample to \Polya's conjecture. No counterexample was
+obtained. The first attempt completed a prescribed high-rank conformal Ritz
+experiment and tested a second univalent polynomial map. The second developed
+an endpoint-Schur method for complete Bloch counts, investigated corridors
+modeled on a one-dimensional \(\sech^2\) well, and derived a negative second
+variation for an area-renormalized boundary-scattering phase. The third tested
+periodic square holes placed at a double nodal zero. Cutoff arguments prove quartic and octic protection of selected
+eigenbranches, but the computed full counts
+remain unfavorable. A new twist-averaging argument removes the phase-sampling
+loss from the earlier finite-cell promotion theorem and extends it to
+rectangular two-dimensional arrays. Exact statements, conditional
+counterexample criteria, floating-point observations, and omitted
+certification steps are distinguished throughout. No literature-priority
+claim is made for the reductions or identities.
+\end{abstract}
+
+\paragraph{Evidence.} The companion archives, scripts, matrices, pivot data, spectra and execution manifests were unavailable here. The numerical tables and checks are reported evidence. The 6 October handoff is identified as an input, not a
+
+
+new verification of inherited project claims.
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Problem, scope, and evidence}
+\label{sec:scope}
+For a nonempty bounded open set \(\Omega\subset\R^2\), let
+\(\lambda_j(\Omega)\) be the eigenvalues of the Friedrichs Dirichlet
+Laplacian, with form domain \(H_0^1(\Omega)\), counted with multiplicity.
+The target is
+\begin{equation}\label{eq:polya}
+ |\Omega|\lambda_k(\Omega)\ge 4\pi k\qquad(k\ge1).
+\end{equation}
+We use energy, rather than frequency, in
+\[
+ N_{<,\Omega}(E)=\#\{j:\lambda_j(\Omega)<E\}.
+\]
+A strict counterexample can be established either by
+\(\lambda_k<4\pi k/|\Omega|\), or by finding \(E>0\) with
+\(N_{<,\Omega}(E)>|\Omega|E/(4\pi)\). The normalized eigenvalue ratio and
+count occupation have opposite favorable directions:
+\[
+ t_k=\frac{|\Omega|\lambda_k}{4\pi k}<1,
+ \qquad
+ \mathcal O(E)=\frac{4\pi N_{<,\Omega}(E)}{|\Omega|E}>1.
+\]
+At an eigenvalue cluster, its last index gives the strongest eigenvalue test.
+
+The starting document was \path{MODEL_HANDOFF.md}~\cite{handoff}. It
+records a much broader prior investigation. In particular, it supplies the
+first conformal candidate below, warns against discarding lower modes or
+Jacobian cross terms, and distinguishes numerical Ritz evidence from
+certificates. Its reported unrestricted coefficient
+\[
+ \lambda_k\ge c_D\frac{\pi k}{|\Omega|},\qquad
+ c_D=\frac{2198486384640}{716879970431}=3.066742656\ldots
+\]
+is an \emph{inherited project claim}: its omitted witness and continuum
+certificates were neither reproduced nor used here. The shadow inequalities,
+homogenization reports, and other prior project results are likewise not
+new results of this study. This report records the work performed
+\emph{after} that handoff, not a new audit of the entire originating project.
+
+The two earlier stages are supported by their retained notes, scripts,
+matrices or pivot data, and spectra~\cite{stage1,stage2}. Their large
+computations were not rerun during the third stage. The numerical tables
+below reproduce those records. The third-stage experiments were assembled
+and executed separately. All numerical computations use ordinary floating
+point. No favorable validated inertia, interval phase integral, or bounded
+counterexample was obtained. Negative numerical observations do not prove
+\eqref{eq:polya}, even on the tested domains.
+
+For relevant external context, Filonov--Levitin--Polterovich--Sher prove
+\Polya's conjecture for all planar annuli~\cite[Theorem~1.1]{annuli}.
+Neither the polynomial conformal domains nor a square with a square hole is
+a round annulus, so that theorem does not exclude the experiments below.
+
+\section{The variational certificate and its direction}
+\label{sec:certificate}
+Let \(V\subset H_0^1(\Omega)\) be finite dimensional, with an independent
+basis and exact stiffness and consistent mass matrices \(K\) and \(M\).
+Write \(\Lambda_1\le\cdots\le\Lambda_{\dim V}\) for its generalized
+Ritz eigenvalues. Min--max gives
+\begin{equation}\label{eq:ritz-direction}
+ \lambda_j(\Omega)\le\Lambda_j,
+ \qquad N_{<,\Omega}(E)\ge\nneg(K-EM)=:\Nr_V(E).
+\end{equation}
+Thus \(\nneg(K-EM)>|\Omega|E/(4\pi)\), established with validated
+arithmetic, is sufficient for a counterexample. The converse is false.
+
+For a rational polygon of exact area \(A\), rational conforming trial
+functions can give rational \(K,M\). If \(\pi_-<\pi\) is a rigorously
+justified rational lower bound, positivity of
+\begin{equation}\label{eq:rational-certificate}
+ (4\pi_-k/A)M-K
+\end{equation}
+on a certified \(k\)-dimensional subspace proves a violation. Geometry,
+conformity, linear independence, full mass, and all cross terms are part of
+this certificate. Small residuals or numerical agreement under refinement
+are not substitutes for its sign verification.
+
+For a periodic cell, the analogous count is the negative index of its full
+Bloch trial form. A positive averaged surplus still requires passage to an
+actual bounded domain. Section~\ref{sec:promotion} gives that passage with an
+explicit trace-rank cost.
+
+\section{First attempt: high-rank conformal domains}
+\label{sec:conformal}
+\subsection{The prescribed adjacent-frequency map}
+Consider
+\begin{equation}\label{eq:f-map}
+ f(z)=z+\frac9{1460}z^{73}+\frac9{1480}z^{74},\qquad \Omega=f(\D).
+\end{equation}
+Since
+\[
+ f'(z)=1+\frac9{20}z^{72}+\frac9{20}z^{73},\qquad
+ \Rea f'(z)\ge\frac1{10}\quad(|z|\le1),
+\]
+for distinct \(z,w\in\overline\D\),
+\[
+ \frac{f(z)-f(w)}{z-w}=\int_0^1f'(w+t(z-w))\dd t
+\]
+has positive real part. Hence \(f\) is injective on \(\overline\D\), and
+its derivative does not vanish there. Its image has analytic Jordan boundary.
+Monomial orthogonality gives
+\begin{equation}\label{eq:f-area}
+ A=\pi\left(1+\frac{81}{400\cdot73}+\frac{81}{400\cdot74}\right)
+   =\pi\frac{2172707}{2160800}.
+\end{equation}
+At \(k=22500\), the threshold is rational:
+\begin{equation}\label{eq:f-threshold}
+ E_*:=\frac{4\pi k}{A}
+ =\frac{194472000000}{2172707}=89506.7765695052\ldots.
+\end{equation}
+Conformal pullback preserves energy and changes mass by the weight
+\begin{align}\label{eq:f-weight}
+ |f'(re^{i\theta})|^2
+ ={}&1+\frac{81}{400}(r^{144}+r^{146})\notag\\
+ &+\frac9{10}\bigl(r^{72}\cos72\theta+r^{73}\cos73\theta\bigr)
+ +\frac{81}{200}r^{145}\cos\theta.
+\end{align}
+The difference-one term was retained in every reported calculation.
+
+The entire space
+\begin{equation}\label{eq:poly-space}
+ V_d=(1-r^2)\mathcal P_d(x,y),\qquad
+ \dim V_d=\frac{(d+1)(d+2)}2,
+\end{equation}
+was used, not selected angular modes. In an energy-orthonormal basis the
+finite threshold count is \(\nneg(I-E_*M_d)\).
+
+\subsection{Energy orthogonality and angular folding}
+Let \(Y_\ell\) be an \(L^2(0,2\pi)\)-normalized cosine or sine of frequency
+\(\ell\); the constant mode belongs only to the cosine sector. Set
+\begin{equation}\label{eq:jacobi-basis}
+ \psi_{\ell,n}(r,\theta)=
+ \frac{\sqrt{(2n+\ell+2)/2}}{n+1}
+ r^\ell(1-r^2)P_n^{(1,\ell)}(2r^2-1)Y_\ell(\theta),
+ \qquad \ell+2n\le d.
+\end{equation}
+These functions form an energy-orthonormal basis of \eqref{eq:poly-space}.
+Indeed, for the unnormalized radial-angular factor \(F_{\ell,n}\),
+\[
+ -\Delta F_{\ell,n}
+ =4(n+1)(n+\ell+1)r^\ell P_n^{(1,\ell)}(2r^2-1)Y_\ell,
+\]
+and Jacobi orthogonality after \(t=r^2\) gives
+\[
+ \int_\D|\nabla F_{\ell,n}|^2
+ =\frac{2(n+1)^2}{2n+\ell+2}.
+\]
+The angular modes and the Jacobi degrees therefore diagonalize the energy.
+
+For the more general derivative
+\(f'=1+az^m+bz^{m+1}\), with real \(a,b\), the mass weight has only
+frequencies \(0,1,m,m+1\). Its off-diagonal angular couplings require
+\[
+ |\ell-h|\in\{1,m,m+1\}
+ \quad\hbox{or}\quad \ell+h\in\{1,m,m+1\}.
+\]
+Define
+\[
+ \eta(\ell)=\min\{\ell\bmod m,\ m-(\ell\bmod m)\}.
+\]
+Every such coupling satisfies \(|\eta(\ell)-\eta(h)|\le1\): modulo \(m\),
+the allowed differences are \(0,\pm1\) and the allowed sums are \(0,1\).
+Folding is distance to zero on the residue cycle. Ordering each reflection
+sector by \(\eta\) makes the \emph{full} mass matrix block tridiagonal,
+with \(\lfloor m/2\rfloor+1\) blocks. For \(m=72\), there are 37 blocks.
+
+If the successive Schur complements are invertible,
+\[
+ S_0=H_{00},\qquad
+ S_j=H_{jj}-H_{j,j-1}S_{j-1}^{-1}H_{j-1,j},
+ \qquad \nneg(H)=\sum_j\nneg(S_j).
+\]
+The implementation used symmetric pivoting within each block and counted
+both scalar and two-by-two pivots. This is a congruence reduction, not a
+trial-space truncation.
+
+\subsection{Results of the full experiment}
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Degree & Dimension & Even count & Odd count & Total & Shortfall\\
+\midrule
+400 & 80601 & 11211 & 11115 & 22326 & 174\\
+440 & 97461 & 11213 & 11119 & 22332 & 168\\
+480 & 115921 & 11214 & 11120 & 22334 & 166\\
+\bottomrule
+\end{tabular}
+\end{center}
+The handoff's previously unperformed degree-400 test was completed, and two
+refinements added eight modes without reaching the required rank. A
+shift-invert computation at degree 440, with sector ranks fixed by full
+inertia before merging their common spectral interval, gave
+\[
+ \Lambda_{22500}^{(440)}\approx90166.01076302865,
+ \qquad \frac{A\Lambda_{22500}^{(440)}}{4\pi\cdot22500}
+ \approx1.007365187517523.
+\]
+These are finite Ritz quantities, not certified continuum eigenvalues.
+
+After \(t=r^2\), the relevant radial integrands have degree at most \(d+75\).
+The 239-, 259-, and 279-node Gauss--Legendre rules used at the respective
+degrees are consequently exact in exact arithmetic. Evaluating them in
+floating point still introduces arithmetic error.
+
+\subsection{A second univalent map beyond the small-coefficient condition}
+The second map was
+\begin{equation}\label{eq:g-map}
+ g(z)=z+\frac{19}{1095}z^{73}+\frac{19}{4350}z^{145},\qquad
+ g'(z)=1+\frac{19}{15}z^{72}+\frac{19}{30}z^{144}.
+\end{equation}
+The nonconstant coefficient moduli sum to 1.9. Nevertheless,
+\[
+ \Rea g'(e^{i\theta})=\frac1{20}+\frac{19}{60}
+ |1+e^{72i\theta}+e^{144i\theta}|^2\ge\frac1{20}.
+\]
+The minimum principle and segment argument prove injectivity on the closed
+disk. Thus this is an actual analytic planar domain, not an arbitrary
+positive-weight model. Its area and threshold are
+\[
+ A_g=\pi\frac{9762233}{9526500},\qquad
+ E_{g,*}=\frac{857385000000}{9762233}=87826.7298065924\ldots.
+\]
+All mass frequencies are multiples of 72; angular folding now produces
+block-diagonal matrices. At degree 400, the threshold count was
+\(11133+11036=22169\), a shortfall of 331. Direct block diagonalization
+independently reproduced the count and computed all 80601 Ritz eigenvalues:
+\begin{align*}
+ \min_{1\le j\le80601}\frac{A_g\Lambda_j^{(400)}}{4\pi j}
+ &=1.0125856953207346\quad\hbox{numerically, at }j=11991,\\
+ \frac{A_g\Lambda_{22500}^{(400)}}{4\pi\cdot22500}
+ &=1.0145755819148645\quad\hbox{numerically}.
+\end{align*}
+No Ritz violation occurred at any rank in this space. This second map was
+not refined beyond degree 400.
+
+\subsection{Independent checks and limitations}
+For the single-frequency map \(z+z^{73}/146\), the implementation reproduced
+the handoff count 22350, split as 11223 and 11127. Increasing the
+adjacent-frequency quadrature from 239 to 280 nodes preserved both sector
+counts. At degree 50 and frequency parameter 12, dense diagonalization,
+sparse inertia, and block-Schur inertia agreed on the cosine count 146.
+
+At degree four, independent Cartesian assembly used exact rational disk
+integrals:
+\[
+ \frac1\pi\int_\D x^{2u}y^{2v}\dd x\dd y
+ =\frac{(2u)!(2v)!}{4^{u+v}u!v!(u+v+1)!},
+\]
+with odd monomials integrating to zero. The rational stiffness and mass
+matrices are retained. Their floating-point generalized spectra agreed with
+the Jacobi implementation to relative discrepancies about
+\(3.19\times10^{-15}\) and \(1.78\times10^{-14}\), for the two low-degree
+analogues. The archives also retain pivot arrays, residuals, and local
+spectra. No exact large-matrix inertia or outward-rounded certificate was
+produced. In particular, the omitted infinite-dimensional contribution was
+not bounded from above.
+
+\section{Periodic cells: exact finite reductions}
+\label{sec:cell}
+Let \(w,c\) be smooth real \(L\)-periodic functions with \(w>0\), and let
+\[
+ G=\{(x,y):0<x<L,\ c(x)-w(x)/2<y<c(x)+w(x)/2\},
+ \qquad A_0=\int_0^Lw(x)\dd x.
+\]
+Choose a finite-dimensional conforming space on \(G\), vanishing on its
+upper and lower boundaries. Assume that the two end traces are independent
+copies of a fixed space \(\mathcal T\) of dimension \(d_\partial\).
+Tensor-polynomial spaces with horizontal endpoint functions have this
+property. The exact form is
+\[
+ \mathfrak h_E[u]=\int_G|\nabla u|^2-E\int_G|u|^2.
+\]
+Partition its matrix into interior and endpoint coordinates. When the
+interior block \(A\) is invertible, elimination by congruence gives
+\[
+ T=\begin{pmatrix}T_{LL}&T_{LR}\\T_{RL}&T_{RR}\end{pmatrix}.
+\]
+For the Bloch condition \(u_R=zu_L\), \(z=e^{i\theta}\), the full trial
+negative index is
+\begin{equation}\label{eq:bloch-schur}
+ n(E,\theta)=\nneg(A)+\nneg\bigl(D+zC+z^{-1}C^*\bigr),
+ \qquad D=T_{LL}+T_{RR},\quad C=T_{LR}.
+\end{equation}
+The interior negative index contains all eliminated lower cell modes.
+Discarding it, or discarding \(C\), changes the problem.
+
+The only possible phase crossings occur at unit-circle roots of
+\begin{equation}\label{eq:root-poly}
+ p(z)=\det(z^2C+zD+C^*).
+\end{equation}
+Its degree is at most \(2d_\partial\), independently of the number of
+interior functions. When this polynomial is not identically zero, the count is constant
+between its finitely many unit-circle roots, so the exact
+finite-dimensional phase integral is a finite sum of interval lengths times
+integer inertias. The implementations locate roots in floating point;
+\eqref{eq:root-poly} is not by itself a validated phase integral.
+
+An earlier implementation used periodic Fourier functions and the gauge
+\(e^{i\theta x/L}\). The resulting full form is quadratic in \(\theta\),
+and its determinant has degree at most twice the full fiber dimension.
+That construction was checked against flat strips. The endpoint reduction
+replaces the full dimension by the much smaller trace dimension.
+
+\section{Third-stage improvement: promotion by twist averaging}
+\label{sec:promotion}
+The earlier report proved a one-dimensional criterion
+\(N\Delta>2d_\partial\) by paying both a phase-grid discrepancy and an
+outer-trace cost. The following argument removes the first payment.
+It does not require a nonsingular Schur complement or a nonzero determinant
+polynomial.
+
+\begin{lemma}[Shifted-grid averaging]\label{lem:shift}
+For real-valued \(n\in L^1(\T^q)\), with normalized Haar average \(\av\), and positive
+integers \(N_1,\ldots,N_q\), there is a shift \(\alpha\in\T^q\) such that
+\[
+ \sum_{0\le j_r<N_r}
+ n\left(\alpha+2\pi(j_1/N_1,\ldots,j_q/N_q)\right)
+ \ge\left(\prod_{r=1}^qN_r\right)\av.
+\]
+\end{lemma}
+\begin{proof}
+Integrate the left side over \(\alpha\). Translation invariance gives
+\((\prod_rN_r)\av\). A measurable function cannot be strictly below its
+mean everywhere up to a null set. In the application the summands are
+bounded integer-valued counts, so one can choose a shift outside all
+irrelevant null sets.
+\end{proof}
+
+\begin{theorem}[Finite-cell promotion without a sampling loss]
+\label{thm:promotion}
+Suppose an actual periodic planar cell of material area \(A_0\) has
+Bloch subspaces of a fixed finite-dimensional conforming cell space,
+vanishing on the physical boundary, with exact negative indices \(n(E,\theta)\).
+Assume the cell and its finite material arrays are Lipschitz domains, and
+the translated trial functions match across cell interfaces.
+For a rectangular array of \(N_1\cdots N_q\) cells, \(q=1\) or \(2\),
+let \(b_{\boldsymbol N}\) bound, uniformly in the global twist, the rank of
+the exposed trace map on the corresponding globally twisted trial space. Put
+\[
+ \Delta(E)=\av(E)-\frac{A_0E}{4\pi}.
+\]
+If
+\begin{equation}\label{eq:general-promotion}
+ \left(\prod_rN_r\right)\Delta(E)>b_{\boldsymbol N},
+\end{equation}
+then the bounded material array, with Dirichlet conditions on all exposed
+boundaries, violates \eqref{eq:polya} at some rank.
+\end{theorem}
+\begin{proof}
+Choose a shift by Lemma~\ref{lem:shift}. In each sampled Bloch fiber take its
+entire strictly negative subspace, and translate it throughout the array
+using that fiber's character. Adjacent traces agree. All sampled phases
+have the same total twist \(e^{iN_r\alpha_r}\) in direction \(r\).
+
+Different sampled fibers are orthogonal for both energy and mass: each
+cross term contains a sum of distinct characters of the finite product of
+cyclic groups. Their direct sum \(W\) is therefore strictly negative and
+\[
+ \dim W\ge\left(\prod_rN_r\right)\av(E).
+\]
+Impose zero exposed trace. This has codimension at most
+\(b_{\boldsymbol N}\), and the resulting functions belong to the bounded
+array's \(H_0^1\) space. Consequently there is an integer
+\[
+ k\ge\dim W-b_{\boldsymbol N}
+ >\frac{(\prod_rN_r)A_0E}{4\pi}
+\]
+and a \(k\)-dimensional strictly negative subspace. Compactness of its unit
+sphere makes its largest Rayleigh quotient strictly less than \(E\).
+Min--max gives
+\[
+ \lambda_k<E<\frac{4\pi k}{(\prod_rN_r)A_0}.
+\]
+Complex trial spaces do not alter the eigenvalue multiplicities or negative
+index of the real Dirichlet form after complexification.
+\end{proof}
+
+\begin{corollary}[Corridors]\label{cor:corridor}
+For the cell in Section~\ref{sec:cell}, a strict surplus gives a bounded
+counterexample for every integer \(N\) satisfying
+\begin{equation}\label{eq:improved-promotion}
+ \boxed{N\Delta(E)>d_\partial.}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The two outer traces differ by the common scalar twist \(e^{iN\alpha}\).
+They vanish together; their joint rank is at most \(d_\partial\).
+\end{proof}
+
+For a two-dimensional \(N\times N\) array, suppose each vertical cell face
+has trace dimension at most \(d_x\), and each horizontal face at most
+\(d_y\). Imposing zero trace on the left and bottom sides costs at most
+\(N(d_x+d_y)\); the opposite sides vanish by the global twists. Thus
+\begin{equation}\label{eq:2d-promotion}
+ \boxed{N\Delta(E)>d_x+d_y}
+\end{equation}
+is sufficient. Shared corner values can only reduce this upper bound.
+
+\begin{remark}[What was superseded, and what remains useful]
+The earlier fixed-grid proof used the superlevel sets of
+\(\nneg(D+e^{i\theta}C+e^{-i\theta}C^*)\). Their total number of nontrivial
+arc components, counted over all levels, is at most \(d_\partial\), because
+each component has two endpoints and \eqref{eq:root-poly} has at most
+\(2d_\partial\) zeros with multiplicity. Tangencies count twice. Each arc
+loses at most one point against an equally spaced grid, giving
+\(\sum_j n(2\pi j/N)\ge N\av-d_\partial\). A second trace loss gave
+\(N\Delta>2d_\partial\). The argument remains a valid fixed-grid bound,
+but it is unnecessary for existence: the common twist is free. Root
+partitions remain useful for computing \(\av\), not for paying a sampling
+loss in the promotion theorem.
+\end{remark}
+
+\section{Second attempt: release-inspired corridors}
+\label{sec:corridors}
+\subsection{Precisely what was borrowed}
+The October 6 OpenAI release was checked against its publication
+announcement~\cite{release}. Two manuscript constructions, at the pinned
+revision recorded in the references, motivated the second attempt.
+The Sidorenko manuscript's introduction describes cancellation of first
+sign moments while retaining a higher-order signed overlap~\cite{sidorenko}.
+This suggested computing the first surviving boundary-scattering term after
+subtracting exact area. Section~\ref{sec:scattering} shows that the quadratic
+term has the unfavorable sign.
+
+The spectral section of the matrix Lieb--Thirring manuscript exhibits a
+scalar \(\sech^2\) potential and its eigenfunction~\cite{matrixLT}. Only the
+following elementary identity was used; neither the manuscript's action
+theorem nor its sharp-constant claim is assumed. A positive-order spectral
+moment inequality is not an unsmoothed counting estimate.
+
+For \(\rho>1\), \(\kappa>0\), let
+\[
+ V_0(x)=(\rho+1)\kappa^2\sech^2(\rho\kappa x),\qquad
+ \psi(x)=\sech^{1/\rho}(\rho\kappa x).
+\]
+Since
+\[
+ \frac{\psi'}\psi=-\kappa\tanh(\rho\kappa x),\qquad
+ \frac{\psi''}\psi=\kappa^2-V_0(x),
+\]
+we have \(( -\partial_x^2-V_0)\psi=-\kappa^2\psi\).
+
+\subsection{The geometric family and its full form}
+The \(m\)-th transverse Dirichlet level of an interval of width \(w(x)\) is
+\((m\pi/w(x))^2\). This motivated
+\begin{equation}\label{eq:sech-width}
+ w(x)=\frac{m\pi}{\sqrt{v-(\rho+1)\kappa^2
+ \sech^2\left(\frac{\rho\kappa L}{\pi}\cos\frac{\pi x}{L}\right)}},
+ \qquad v=1+\kappa^2-\eta.
+\end{equation}
+The width is smooth and \(L\)-periodic, and is positive if
+\(1-\eta-\rho\kappa^2>0\). The search parameterized
+\(\kappa=f/\sqrt\rho\) and used
+\[
+ 3\le L\le20,\quad 1.1\le\rho\le5,\quad
+ 0.15\le f\le0.75,\quad 0.002\le\eta\le0.15.
+\]
+Thus the denominator squared is at least \(0.2875\) throughout the search
+box. The actual cell is \(|y|<w(x)/2\). Its exact area is
+\(A_0=\int_0^Lw(x)\dd x\); numerical area values were computed by quadrature.
+
+The isolated scalar model suggests a level at \(1-\eta\), but this is only
+a design heuristic. With \(y=w(x)(t-1/2)\), the full planar form at \(E=1\)
+is
+\begin{align}\label{eq:corridor-form}
+ \mathfrak h_1[v]=\int_0^L\int_0^1\Bigl[
+ &w|v_x|^2-2(t-\tfrac12)w'\Rea(v_x\overline{v_t})\notag\\
+ &+\frac{1+(t-\tfrac12)^2(w')^2}{w}|v_t|^2-w|v|^2
+ \Bigr]\dd t\dd x.
+\end{align}
+All terms were retained. Transverse functions vanish at \(t=0,1\), and
+horizontal endpoint functions plus interior bubble polynomials provide
+independent traces. The full interior negative index was retained in
+\eqref{eq:bloch-schur}; no adiabatic or selected-channel approximation was
+used for these experiments.
+
+\subsection{Searches, selected parameters, and refinements}
+There were 168, 312, and 312 objective evaluations for \(m=2,3,4\),
+respectively: 792 in total. The initial spaces had 28 horizontal and 18
+transverse functions. Selected candidates were refined to \(36\times24\)
+and then \(44\times30\). The largest local form was \(1320\times1320\),
+with Bloch-matched dimension 1290 and final reduced dimension 30.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(m\)&Area \(A_0\)&Averaged count&Occupation&Surplus\\
+\midrule
+2&45.4315565211&2.8414980992&0.7859585044&$-0.7738302972$\\
+3&72.3444103563&4.8955757613&0.8503714258&$-0.8614094954$\\
+4&104.4733012831&7.3186202928&0.8803062013&$-0.9951008674$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The selected \((L,\rho,f,\eta)\) were, to the displayed precision,
+\begin{align*}
+ m=2:&\quad(6.5009042933,\ 2.3846987317,\ 0.5278276500,\ 0.1252995937),\\
+ m=3:&\quad(7.0619866738,\ 1.4522468256,\ 0.4852747908,\ 0.0896704037),\\
+ m=4:&\quad(7.7208735965,\ 3.0596936082,\ 0.3746227067,\ 0.0971780296).
+\end{align*}
+Full-precision parameters and all objective evaluations are retained.
+The largest occupation change from first to final refinement was about
+\(1.3\times10^{-8}\), not a rigorous error bound.
+
+For each selected candidate, nine random phases were checked by full Bloch
+matrix diagonalization independently of Schur condensation. Another 101
+phases checked the root partition against reduced inertia. All agreed.
+Three straight corridors reproduced their separable averaged counts with
+errors below \(2\times10^{-14}\).
+
+A 336-evaluation search used positive-polynomial widths
+\[
+ w(x)=h+a\frac{|\sum_{j=0}^4c_je^{2\pi ijx/L}|^2}{\sum_{j=0}^4c_j^2},
+ \qquad h>0,
+\]
+with exact area \(L(h+a)\). Its selected candidate's refined occupation was
+\(0.8590988494794\). An abandoned preliminary objective, surplus per length,
+had drifted toward empty spectra of very small area and is not evidence for
+an interesting mechanism.
+
+A separate 624-evaluation harmonic width/centerline search selected a
+candidate with refined count \(3.288536854843\), against budget
+\(4.301695141695\). The straight corridor of the same mean width and period
+has exact averaged count approximately \(2.477167810165\). Modulation
+therefore improved this numerical count substantially, but not enough.
+That search optimized surplus per length, not maximum occupation; its
+selected point must not be described as the best occupation in the family.
+
+\section{A negative boundary-scattering second variation}
+\label{sec:scattering}
+\subsection{Statement and convention}
+Let \(h\) be a real trigonometric polynomial of period \(L\), and fix a
+frequency \(s>0\). Consider the periodic graph domain
+\[
+ \mathcal H_\varepsilon=\{(x,y):y<\varepsilon h(x)\}.
+\]
+For Floquet phase \(\theta\), let \(R_\varepsilon(\theta;s)\) be the
+reflection matrix on propagating channels, referenced to \(y=0\), so
+\(R_0=-I\). Use the logarithm continued from \(\varepsilon=0\), and put
+\[
+ \Phi_\varepsilon(s)=\frac1{2\pi}\int_{-\pi}^{\pi}
+ \frac{\Ima\log\det(-R_\varepsilon(\theta;s))}{2\pi}\dd\theta.
+\]
+An empty propagating space contributes zero. Write
+\[
+ h(x)=\sum_jh_je^{2\pi ijx/L},\qquad
+ I_s(a)=\int_{-s}^s\sqrt{s^2-p^2}\,
+             \sqrt{((p+a)^2-s^2)_+}\dd p.
+\]
+
+\begin{proposition}\label{prop:phase-hessian}
+For fixed \(h,L,s\),
+\begin{equation}\label{eq:phase-hessian}
+ \Phi_\varepsilon(s)-\frac{s^2\varepsilon Lh_0}{4\pi}
+ =-\frac{\varepsilon^2L}{2\pi^2}
+     \sum_{j\ne0}|h_j|^2I_s(2\pi j/L)+O(\varepsilon^3).
+\end{equation}
+For \(a\ne0\), \(I_s(a)>0\). Consequently the flat wall is a strict local
+maximizer of this area-renormalized phase in every fixed nonconstant
+trigonometric direction.
+\end{proposition}
+
+\subsection{Calculation}
+For one phase, set
+\[
+ p_n=(2\pi n+\theta)/L,\qquad q_n=\sqrt{s^2-p_n^2},\quad
+ \Ima q_n\ge0,\qquad Q=\diag(q_n).
+\]
+Multiplication by \(h\) is the Toeplitz matrix \((h_{n-m})\). Split the
+indices into propagating \(P\), where \(q_n>0\), and evanescent \(F\),
+where \(q_n=i\kappa_n\), \(\kappa_n>0\). For the flat wall, the incoming
+wave plus its negative reflected wave has normal derivative \(2iq_n\) and
+zero second normal derivative at the wall. Taylor expansion of the actual
+Dirichlet condition gives
+\[
+ -R_\varepsilon=I+2i\varepsilon hQ
+                   -2\varepsilon^2hQhQ+O(\varepsilon^3)
+\]
+on incoming propagating columns, before restricting outgoing rows. With
+\(B=hQ\), restriction and expansion of the logarithm give
+\[
+ \log\det(-R_{\varepsilon,PP})
+ =2i\varepsilon\tr B_{PP}
+   -2\varepsilon^2\tr(B_{PF}B_{FP})+O(\varepsilon^3).
+\]
+The purely propagating quadratic contribution cancels exactly. Reality of
+\(h\) gives
+\[
+ \tr(B_{PF}B_{FP})
+ =i\sum_{p\in P,\ f\in F}|h_{p-f}|^2q_p\kappa_f.
+\]
+The remaining imaginary part therefore has the negative sign.
+Floquet averaging uses
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}
+ \sum_nF((2\pi n+\theta)/L)\dd\theta
+ =\frac{L}{2\pi}\int_\R F(p)\dd p.
+\]
+The linear term is exactly \(s^2\varepsilon Lh_0/(4\pi)\); the quadratic
+term is \eqref{eq:phase-hessian}. For every nonzero shift \(a\), a positive
+measure interval inside \((-s,s)\) is shifted outside it, proving positivity
+of \(I_s(a)\).
+
+\subsection{Uniformity at grazing channels}
+The calculation need not assume a convergent Rayleigh series. Truncate at a
+fixed line below the graph and impose the exact outgoing Fourier
+Dirichlet-to-Neumann condition there. Flatten the moving top by a
+diffeomorphism equal to the identity near this lower line. The forms on the
+fixed strip are analytic in \(\varepsilon\) as maps from \(H^1\) to its
+dual.
+
+At \(\varepsilon=0\), separation of variables proves invertibility. For
+nonzero vertical momentum, the homogeneous Dirichlet/outgoing problem has
+no nonzero solution. At zero momentum the vertical solution is affine, and
+Dirichlet at the top together with Neumann at the bottom forces it to vanish.
+High horizontal modes are coercive. In periodic gauge the forms and their
+transparent symbols depend continuously on \(\theta\); compactness gives a
+uniform inverse bound. The analytic inverse expansion then supplies uniform
+derivatives and a third-order remainder for sufficiently small
+\(\varepsilon\).
+
+The incident forcing of a grazing channel is proportional to its vertical
+momentum. The unnormalized reflected matrix stays uniformly close to
+\(-I\), without dividing by an outgoing grazing momentum. Flux
+normalization is a diagonal similarity and does not change its determinant.
+The number of propagating channels is uniformly bounded; the first two
+Taylor coefficients involve only finitely many intermediate modes because
+\(h\) is a trigonometric polynomial. This justifies the averaged remainder.
+The neighborhood is for each fixed profile, not uniform over growing
+trigonometric degrees or degenerating geometries.
+
+\subsection{Scale and numerical check}
+Boundary-layer rescaling at \(p=\pm s\), and then dominated convergence for
+large shifts, give
+\[
+ I_s(a)\sim\frac{\pi s a^2}{4}\quad(a\to0),\qquad
+ I_s(a)\sim\frac{\pi s^2|a|}{2}\quad(|a|\to\infty).
+\]
+Also \(I_s(2s)=\tfrac83s^3\); at \(s=1\) this reduces to
+\(\int_0^2u\sqrt{4-u^2}\dd u=8/3\).
+For \(L=\pi\) and \(h(x)=\cos2x\), the quadratic coefficient per period
+length is \(-2/(3\pi^2)=-0.0675474557616\ldots\). Independent conforming
+scattering calculations gave
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+\(\varepsilon\)&\(\Phi_\varepsilon/(L\varepsilon^2)\)\\
+\midrule
+0.1000&$-0.0670182841283$\\
+0.0500&$-0.0674136786550$\\
+0.0250&$-0.0675139252784$\\
+0.0125&$-0.0675390758902$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is a consistency check, not the proof of the coefficient.
+Changing Fourier signs cannot cancel the quadratic cost, since only
+\(|h_j|^2\) occurs. Finite amplitude, overhanging chambers, two-wall
+interaction, and nonuniform many-mode limits are not excluded.
+
+\section{A branch-free phase identity and the chamber diagnostics}
+\label{sec:phase-identity}
+\begin{proposition}\label{prop:phase-inertia}
+For invertible Hermitian \(H\) and \(B=Z^*Z\ge0\), define the dissipative
+phase by starting at negative inertia and continuously turning on \(-iB\).
+Then
+\begin{equation}\label{eq:phase-inertia}
+ \begin{split}
+ \mathfrak n(H,B)
+ &=\nneg(H)+\frac1\pi\tr\arctan(ZH^{-1}Z^*)\\
+ &=\frac1\pi\int_\R\frac{\nneg(H-tB)}{1+t^2}\dd t.
+ \end{split}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The determinant identity
+\[
+ \det(H-itZ^*Z)=\det H\det(I-itZH^{-1}Z^*)
+\]
+and the real spectrum of \(ZH^{-1}Z^*\) give the first formula. The initial
+argument is \(-\pi\nneg(H)\), not the principal argument of \(\det H\).
+For \(B>0\), congruence reduces \(H-tB\) to
+\(B^{-1/2}HB^{-1/2}-tI\). For each eigenvalue \(\lambda\),
+\[
+ \frac1\pi\int_\lambda^\infty\frac{\dd t}{1+t^2}
+ =\frac12-\frac1\pi\arctan\lambda.
+\]
+This gives the second formula. Replace a semidefinite \(B\) by
+\(B+\epsilon I\) and pass to the limit. Since \(H\) is invertible,
+\(\det(H-tB)\) is a nonzero polynomial; its real zeros form a finite set.
+Dominated convergence applies away from those zeros, and the first formula
+is continuous under this regularization.
+\end{proof}
+
+Restriction to a trial subspace decreases every negative index in the
+integral, hence decreases \(\mathfrak n\). Adding a positive form to \(H\)
+also decreases it. Therefore \emph{deleting} a positive high-mode
+Dirichlet-to-Neumann tail may increase the phase. Conformity of aperture
+functions alone does not make such a truncated modal calculation a lower
+bound for the complete phase.
+
+For a bounded core with a finite-rank radiation form, the same variational
+direction follows by approximation. A uniform dominating index is
+\(\nneg(H)+\rank B\), which justifies monotone passage along nested dense
+conforming spaces. The finite identity was also checked on 40 random matrix
+examples; the largest numerical discrepancy was about
+\(7.1\times10^{-15}\).
+
+The second-stage archive records a 585-evaluation outgoing one-room search,
+a 770-evaluation three-unequal-room search retaining mouth interactions, a
+finite-strip room search, and 18 finite-amplitude graph profiles with three
+saved refinements. None supplied a favorable diagnostic or certificate.
+The outgoing modal calculations omitted a positive tail and have a distinct
+evidence status from the exact-form corridor computations. Selected modal
+candidates were refined in aperture dimension, transverse cutoff, and phase
+quadrature. Those refinements do not resolve the opposing effects of
+restriction and tail deletion.
+
+The finite-strip room run had a maximum of 432 requested objective
+evaluations, but its exact final evaluation count was not logged. The graph
+job completed all 18 profiles and three refinements before its execution
+limit; remaining planned refinements were not completed. No claim is based
+on those uncompleted runs.
+
+\section{Third attempt: nodal-site square perforations}
+\label{sec:nodal}
+\subsection{Why this is a different mechanism}
+Removing a hole at a point where an eigenfunction vanishes to high order
+can protect the corresponding eigenvalue much more strongly than a generic
+hole. This dependence on vanishing order is established in the
+small-capacity literature~\cite{AFHL,ABLM}. Rather than importing a
+fixed-eigenvalue asymptotic into a varying-rank problem, we prove a direct
+cutoff estimate and then compute complete Bloch counts.
+
+Let
+\[
+ Q=(-\tfrac12,\tfrac12)^2,\qquad
+ K_a=[-a/2,a/2]^2,\qquad G_a=Q\setminus K_a,\quad0<a<1.
+\]
+Repeat \(K_a\) at every lattice point. The material cell area is exactly
+\(A_0=1-a^2\). On the unperforated cell,
+\[
+ u_0(x,y)=2\sin(\pi x)\sin(\pi y),\qquad E_0=2\pi^2,
+\]
+is normalized and antiperiodic in both directions. At the hole center it
+has a double zero. Let \(e_{\mathrm{oo}}(a)\) be the lowest energy in the
+antiperiodic subspace odd in both variables. Equivalently, work on
+\((0,1/2)^2\setminus[0,a/2]^2\), with Dirichlet conditions on the axes and
+hole, and natural Neumann conditions on the two outer edges.
+
+\begin{proposition}[Explicit quartic protection]\label{prop:nodal}
+For \(0<a\le1/4\),
+\begin{equation}\label{eq:quartic}
+ 0\le e_{\mathrm{oo}}(a)-2\pi^2
+ \le\frac{(21\pi^5/8)a^4}{1-(4\pi^5/3)a^6}.
+\end{equation}
+In particular,
+\[
+ (1-a^2)e_{\mathrm{oo}}(a)=2\pi^2-2\pi^2a^2+O(a^4)
+ \quad(a\downarrow0).
+\]
+This is an area-normalized \emph{branch} improvement, not a \Polya\ violation.
+\end{proposition}
+\begin{proof}
+Domain monotonicity within the odd--odd subspace gives the lower bound.
+Put \(R=a/\sqrt2\), so \(K_a\subset\overline B_R\), and let \(\chi\) be
+zero on \(B_R\), linear in the radial variable from zero to one on
+\(R<r<2R\), and one outside \(B_{2R}\). For \(a\le1/4\), this latter
+disk is contained in \(Q\). The function \(\chi u_0\) is an admissible
+odd--odd antiperiodic trial function. Testing the equation for \(u_0\)
+against \(\chi^2u_0\) gives the exact identity
+\[
+ \int_Q|\nabla(\chi u_0)|^2-E_0\int_Q\chi^2u_0^2
+ =\int_Q|\nabla\chi|^2u_0^2.
+\]
+Since \(u_0^2\le4\pi^4x^2y^2\), its angular integral at radius \(r\) is
+at most \(\pi^5r^4\). Thus
+\begin{align*}
+ \int_Q|\nabla\chi|^2u_0^2
+ &\le\frac{\pi^5}{R^2}\int_R^{2R}r^5\dd r
+   =\frac{21\pi^5}{8}a^4,\\
+ \int_Q(1-\chi^2)u_0^2
+ &\le\pi^5\int_0^{2R}r^5\dd r
+   =\frac{4\pi^5}{3}a^6.
+\end{align*}
+The denominator in \eqref{eq:quartic} is positive in the stated range.
+The Rayleigh quotient proves the result.
+\end{proof}
+
+
+\begin{proposition}[Higher-order cancellation]\label{prop:octic}
+Let \(e_{\mathrm{oo},-}(a)\) be the lowest antiperiodic energy in the subspace
+odd in each variable and antisymmetric under \((x,y)\mapsto(y,x)\).
+For \(0<a\le1/4\),
+\begin{equation}\label{eq:octic}
+ 0\le e_{\mathrm{oo},-}(a)-10\pi^2
+ \le\frac{(1023\pi^9/80)a^8}{1-(32\pi^9/5)a^{10}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The normalized lowest unperforated function in this subspace is
+\begin{align*}
+ v_0(x,y)&=\sqrt2\bigl(\sin\pi x\sin3\pi y-\sin3\pi x\sin\pi y\bigr)\\
+ &=4\sqrt2\sin\pi x\sin\pi y(\sin^2\pi x-\sin^2\pi y).
+\end{align*}
+It has energy \(10\pi^2\) and vanishes to order four at the origin.
+The identity \(|\sin^2\pi x-\sin^2\pi y|\le\pi^2|x^2-y^2|\) yields
+\[
+ v_0^2\le32\pi^8x^2y^2(x^2-y^2)^2.
+\]
+Its angular integral is at most \(2\pi^9r^8\). The same radial cutoff as
+above preserves all three symmetries and gives
+\begin{align*}
+ \int|\nabla\chi|^2v_0^2
+ &\le\frac{2\pi^9}{R^2}\int_R^{2R}r^9\dd r
+ =\frac{1023\pi^9}{80}a^8,\\
+ \int(1-\chi^2)v_0^2
+ &\le2\pi^9\int_0^{2R}r^9\dd r
+ =\frac{32\pi^9}{5}a^{10}.
+\end{align*}
+The energy identity and domain monotonicity in this symmetry subspace prove
+\eqref{eq:octic}. Its denominator is positive for \(a\le1/4\).
+\end{proof}
+
+The higher-order cancellation was also checked in independently restricted
+quadrant spaces at degrees \(8,12,16,20\) for \(a=0.04,0.08,0.16\).
+These are branch computations only. Even octic protection at a single phase
+cannot be substituted for the complete count used below.
+
+\subsection{The rank obstruction is visible in the exact accounting}
+For the unperforated square, averaging the complete Bloch spectrum unfolds
+reciprocal cells:
+\begin{equation}\label{eq:free-ids}
+ \frac1{(2\pi)^2}\int_{[-\pi,\pi]^2}
+ \sum_{m\in\Z^2}\mathbf1_{\{|2\pi m+\theta|^2<E\}}\dd\theta
+ =\frac E{4\pi}.
+\end{equation}
+For the perforated cell let \(\av_a(E)\) denote the exact continuum
+averaged count and define its lost count
+\[
+ \mathcal L_a(E)=\frac E{4\pi}-\av_a(E)\ge0.
+\]
+The inequality follows fiberwise by zero extension through the hole.
+The surplus needed for a counterexample is precisely
+\begin{equation}\label{eq:loss-budget}
+ \Delta_a(E)=\frac{a^2E}{4\pi}-\mathcal L_a(E).
+\end{equation}
+Protection of one branch at \(\theta=(\pi,\pi)\) says nothing by itself
+about \(\mathcal L_a\): that phase has measure zero in the average, and all
+lower bands must be paid for. Keeping the old rank after perforation is the
+unsupported implication in the tempting argument based only on
+Proposition~\ref{prop:nodal}.
+
+The full computations below use conforming counts
+\(\av_a^{(p)}\le\av_a\) for the exact forms. Hence
+\(E/(4\pi)-\av_a^{(p)}\) is an \emph{upper}, not lower, bound on the true
+lost count. Even a numerically large observed loss does not establish a
+continuum exclusion without a complementary error estimate.
+
+\subsection{Conforming spectral elements and nested condensation}
+Partition \(Q\) using coordinate cuts
+\(-1/2,-a/2,a/2,1/2\), omitting the central rectangle. On each of the eight
+remaining rectangles use all tensor polynomials of degree at most \(p\)
+in each variable, with matching traces. Impose zero trace on the square
+hole. Gauss--Lobatto interpolation is only a basis choice; mass is
+\emph{consistent}, not lumped. On a rectangle of side lengths \(h_x,h_y\),
+reference one-dimensional stiffness and mass \(K_1,M_1\) give
+\begin{equation}\label{eq:sem-local}
+ K=\frac{h_y}{h_x}K_1\otimes M_1+\frac{h_x}{h_y}M_1\otimes K_1,
+ \qquad M=\frac{h_xh_y}{4}M_1\otimes M_1.
+\end{equation}
+The \((p+2)\)-point Gauss rule integrates these polynomials exactly in exact
+arithmetic. Values of \(a\) in the main scan are rational, so geometry and
+area are exact independently of numerical interpolation nodes.
+
+First eliminate all functions with zero trace on the cell's outer square,
+retaining their full negative index. For each fixed \(\theta_y\), identify
+top and bottom traces, then eliminate the remaining horizontal-edge
+interior values. The remaining left/right trace dimension is \(3p\).
+The \(\theta_x\) dependence has the form \eqref{eq:bloch-schur}, with a
+root polynomial of degree at most \(6p\). Thus one phase is integrated by
+root partitions; the other is integrated by Gauss quadrature. This is not a
+selected-band model: every eliminated negative direction is restored in
+the count.
+
+Protected design energies are upper Ritz values from an independently
+assembled odd--odd quadrant problem. Its reflected trial space need not
+coincide with the full-cell polynomial space at the same degree. Therefore
+an extremely narrow band can be poorly resolved if tested exactly at that
+quadrant Ritz threshold. The threshold is nevertheless a legitimate
+chosen energy for the full-cell test; no identification of the two finite
+spaces is assumed.
+
+Every one-phase root partition was checked at seven pseudorandom phases.
+Selected cases were independently checked against full, uncondensed Bloch
+inertias at three phase pairs. Refinement changes the polynomial degree and
+also the design energy, so monotonicity is asserted only at a \emph{fixed}
+energy, not along the displayed varying-energy sequence.
+
+\subsection{Completed full-count tests and refinements}
+The first scan used degree \(p=12\), 96 Gauss nodes in the second phase,
+and the 13 hole side lengths
+\[
+ 0.005,\ 0.01,\ 0.02,\ 0.04,\ 0.08,\ 0.12,\ 0.2,\ 0.3,\ 0.4,
+ \ 0.5,\ 0.6,\ 0.7,\ 0.8.
+\]
+Every observed occupation was below one. Four selected small-hole cases
+were refined to degree 20 and 192 phase nodes; the full local forms then
+had dimension 3280, versus 1200 at degree 12. Their final values are:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Hole side & Design energy & Averaged count & Budget & Occupation\\
+\midrule
+0.005&19.739208956&1.480545124&1.570757069&0.942567857\\
+0.02&19.739241581&1.439751069&1.570170616&0.916939251\\
+0.08&19.747225047&1.290330629&1.561377060&0.826405525\\
+0.2&20.028797002&1.000000000&1.530087383&0.653557445\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are evaluated finite-space quantities, not interval enclosures or
+certified continuum counts. For example, at \(a=0.02\), with 192 phase
+nodes, degrees \(12,16,20\) gave occupations
+\(0.9164185835\), \(0.9167898263\), and \(0.9169392512\), respectively.
+At degree 12, changing the phase rule from 96 to 192 nodes changed the
+averaged count from \(1.4393033268\) to \(1.4389337541\). These changes
+are retained rather than suppressed as though convergence were certified.
+
+For the degree-20 \(a=0.02\) calculation, the exact area-saving budget at
+the chosen energy is
+\[
+ \frac{a^2E}{4\pi}\approx0.0006283196,\qquad
+ \frac E{4\pi}-\av_a^{(20)}(E)\approx0.1310478667.
+\]
+Thus the observed full-trial loss is much larger than the area saving,
+despite quartic protection of the selected branch. The variational direction
+in \eqref{eq:loss-budget} prevents turning that observation into a continuum
+no-go theorem.
+
+To test more than the first branch, 36 further full-count evaluations used
+the first nine distinct odd--odd quadrant Ritz energies for each of
+\(a=0.04,0.08,0.16,0.24\), multiplied by \(1.00001\) to choose the testing
+energy. The initial discretization was \(p=12\), with 72 phase nodes.
+All occupations were below one. The largest sampled value was
+\(0.9879103664\), at \(a=0.04\) and \(E=493.48517096165165\).
+This selected energy was then held \emph{fixed} during the following
+independent degree and phase refinements:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Degree & Phase nodes & Averaged count & Occupation\\
+\midrule
+12&144&38.7337595898&0.9879178615\\
+16&144&38.7351704609&0.9879538463\\
+20&144&38.7358153726&0.9879702950\\
+20&288&38.7354147323&0.9879600765\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final count surplus was approximately \(-0.4720549348\). The degree change at fixed phase quadrature is consistent with nested
+conforming spaces. The change on doubling the phase rule is not a
+validated integration error. Neither refinement produces a positive
+surplus.
+
+In total, the primary third-stage record contains 64 complete full-count
+evaluations: 13 initial cells, 11 selected refinements, 36 higher-threshold
+tests, and four refinements of the selected higher-threshold case. Separate
+pilot and interrupted duplicate runs are marked in the manifest and are
+not added to this total.
+
+An independent rational-moment check integrated the squared function
+\((x^2-a^2/4)(y^2-a^2/4)\) and its energy over the frame at
+\(a=1/5,2/25\). At degrees four and eight, the assembled consistent mass
+and stiffness agreed with exact rational integrals to relative discrepancies
+at most \(3.7\times10^{-16}\) and \(6.0\times10^{-15}\), respectively.
+A separate empty-cell implementation reproduced the first six plane-wave
+eigenvalues at three phase pairs with maximum absolute discrepancy below
+\(1.2\times10^{-11}\). The saved full-versus-condensed inertias and all
+random root-partition checks agreed. These are implementation checks, not
+validated spectral bounds.
+
+
+\subsection{What this attempt does and does not decide}
+The small-hole branch is genuinely protected to fourth order, while its
+area gain is second order. However, none of the computed complete counts
+beats the reduced area budget. The mechanism does not fail because of an
+outer-boundary gluing loss: Theorem~\ref{thm:promotion} already pays that
+loss explicitly. The missing inequality is \(\mathcal L_a(E)<a^2E/(4\pi)\)
+for an actual cell and energy, or its favorable conforming analogue.
+
+The calculations do not exclude non-square holes, multiple sites per cell,
+other protected clusters, or jointly varying geometry and energy. They also
+do not establish a uniform small-hole asymptotic for the Bloch average.
+The fixed-eigenvalue capacity literature is not being silently promoted to
+such a uniform statement.
+
+\section{Conclusions and the remaining certificate}
+\label{sec:conclusions}
+No domain, rank, and rigorously certified strict inequality violating
+\eqref{eq:polya} have been obtained. The exact progress consists of the
+conformal geometry and full angular reductions, finite-cell count
+reductions, the twist-averaged promotion theorem, the boundary-phase
+Hessian, the phase--inertia identity, and the explicit protected-branch
+estimates. The numerical progress consists of completing the prescribed
+high-rank test, refining it twice, computing a complete second-candidate
+Ritz spectrum, searching several full-form corridor families, and testing
+nodal-site periodic perforations with all lower bands retained.
+
+The principal improvement in the third stage is conceptual as well as
+quantitative: a phase-grid discrepancy is not intrinsic when proving
+existence of a bounded counterexample. A common global twist can be chosen
+by averaging, then removed by a finite-rank boundary constraint. In one
+dimension the required number of cells is controlled by
+\(N\Delta>d_\partial\); in two dimensions by
+\(N\Delta>d_x+d_y\). Neither statement assumes a uniform Weyl remainder.
+
+The high-rank two-amplitude optimization suggested after the first stage
+was not performed. The many-mode ultraflat-polynomial suggestion in the
+starting handoff also remains untested; the two fixed conformal maps do not
+exclude either larger family.
+
+The next decisive event for this periodic route is a \emph{positive exact
+conforming cell surplus}. A favorable numerical candidate would require
+validated geometric integration, matrix inertia, and phase integration
+before invoking the promotion theorem. For the square-hole cells one may
+use the safe face dimensions \(d_x=d_y=3p+1\), giving the sufficient
+condition \(N\Delta>6p+2\). At present there is no such candidate. A failed
+finite parameter search is not an exclusion of the family or a proof of
+the conjecture.
+
+\appendix
+\section{Evidence inventory and reproducibility}
+\label{app:inventory}
+The source file is self-contained: its bibliography, tables, and proofs
+are included, and it has no external figure or bibliography dependency.
+The supplied files were read but not edited. The two earlier archives remain
+unchanged. The companion evidence bundle contains them, the new third-stage
+scripts and records, and this report.
+
+\paragraph{Stage one.}
+The archive \path{Polya_counterexample_reproducibility.zip} contains
+\path{conformal_inertia.py}, the local and full-spectrum assembly and
+merging scripts, exact low-degree Cartesian matrices, JSON count records,
+NPZ pivot data, \path{fejer_full_spectrum.npz}, and software information.
+The large mass matrices are regenerated from retained formulas rather than
+stored as bulky duplicates. Generic sparse-LU attempts that did not complete
+were replaced by angular folding; no incomplete run contributes to a table.
+
+\paragraph{Stage two.}
+The archive \path{Polya_new_methods_Oct6_2026.zip} contains
+\path{cell_schur.py}, \path{floquet_pencil.py}, the corridor searches,
+all 792 completed \(\sech\)-family objective evaluations, selected root
+partitions and refinements, and three saved \(504\times504\) coarse cell
+forms. It also contains the graph-phase checks, outgoing chamber diagnostics,
+and an experiment manifest marking the partial runs. In particular, modal
+truncations with an omitted positive tail are not relabeled as conforming
+lower bounds in this consolidation.
+
+\paragraph{Stage three.}
+The directory \path{Polya_third_attempt} contains
+\path{nodal_perforation.py}, the additional-experiment runner, degree and
+phase refinements, higher-threshold scans, saved condensed cell forms, and
+an execution manifest. The recorded phase partitions are floating-point
+objects, not interval certificates. Interrupted duplicate refinement runs
+are identified separately from completed records. Exact-form polynomial
+integration does not make floating-point roots or pivots exact.
+
+\paragraph{Interpretation of reproducibility.}
+Agreement with a saved numerical value tests an implementation, not the
+continuum conjecture. A rigorous counterexample would require the strict
+signs in Section~\ref{sec:certificate}, or a validated positive cell surplus
+followed by Theorem~\ref{thm:promotion}. No such favorable sign is asserted
+in this report.
+
+\begin{thebibliography}{10}
+\bibitem{handoff}
+\emph{Planar Dirichlet P\'olya: self-contained research handoff}.
+Supplied file \path{MODEL_HANDOFF.md}, 6 October 2026.
+Earlier project inputs and evidence qualifications; not an independently
+reproduced certificate here.
+
+\bibitem{stage1}
+\emph{Planar Dirichlet Polya: two explicit counterexample attempts}.
+Research note \path{Polya_counterexample_attempt.md},
+with \path{Polya_counterexample_reproducibility.zip}, 6 October 2026.
+
+\bibitem{stage2}
+\emph{Planar Dirichlet Polya: new methods and experiments}.
+Research note \path{Polya_new_methods_Oct6_2026.md},
+with the identically named ZIP archive, 6 October 2026.
+
+\bibitem{annuli}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J.~London Math.~Soc. (2026), e70425, Theorem~1.1.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+
+\bibitem{release}
+OpenAI, \emph{Sharing AI progress in mathematics}, 6 October 2026.
+\url{https://openai.com/index/sharing-ai-progress-in-mathematics/}.
+
+\bibitem{sidorenko}
+OpenAI, \emph{A counterexample to Sidorenko's conjecture},
+release manuscript dated 23 September 2026, introduction.
+The full pinned repository revision is specified by the following link.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/build/sections/introduction.tex}{Pinned introduction source}.
+Used as construction motivation, not as an assumed theorem.
+
+\bibitem{matrixLT}
+OpenAI, \emph{Sharp one-dimensional Lieb--Thirring inequalities for matrix
+potentials}, release manuscript dated 5 October 2026, spectral section.
+The full pinned repository revision is specified by the following link.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Sharp-one-dimensional-Lieb-Thirring-inequalities-for-matrix-potentials-October-5-2026/build/sections/spectral.tex}{Pinned spectral-section source}.
+Only its displayed scalar eigenfunction identity is used, with a direct
+verification in Section~\ref{sec:corridors}.
+
+\bibitem{AFHL}
+L.~Abatangelo, V.~Felli, L.~Hillairet, and C.~L\'ena,
+\emph{Spectral stability under removal of small capacity sets and
+applications to Aharonov--Bohm operators},
+J.~Spectr.~Theory \textbf{9} (2019), 379--427.
+\href{https://doi.org/10.4171/JST/251}{doi:10.4171/JST/251}.
+
+\bibitem{ABLM}
+L.~Abatangelo, V.~Bonnaillie-No\"el, C.~L\'ena, and P.~Musolino,
+\emph{Asymptotic behavior of $u$-capacities and singular perturbations for
+the Dirichlet-Laplacian}, ESAIM Control Optim.~Calc.~Var.
+\textbf{27} (2021), S25.
+\href{https://doi.org/10.1051/cocv/2020078}{doi:10.1051/cocv/2020078};
+\href{https://arxiv.org/abs/1911.06686}{arXiv:1911.06686}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{three-counterexample-investigations}{%
+\section{Three counterexample investigations}\label{three-counterexample-investigations}}
+
+Report dated 6 October 2026; integrated 8 October 2026.
+
+The complete supplied report (PDF) records three counterexample investigations: high-rank conformal domains, periodic corridors and scattering, and nodal-site square perforations. \textbf{No counterexample or favorable full-count candidate was obtained.} Its written propositions are supplied arguments, not independently audited results of this incorporation. Numerical values and original implementation checks are reported evidence only: the named companion notes, archives, scripts and data were not delivered. No experiment or external-source audit was repeated during integration.
+
+The report's prescribed adjacent-frequency test supersedes the earlier \emph{unperformed} frontier as a \textbf{reported completed, unfavorable calculation}, with reproduction still unavailable. At rank 22,500 the reported full threshold counts are 22,326, 22,332 and 22,334 at polynomial degrees 400, 440 and 480. At degree 440 its normalized rank-22,500 Ritz value is approximately 1.00736519. The second univalent map has degree-400 count 22,169 and a reported full-spectrum minimum normalized ratio approximately 1.01258570. These finite Ritz outcomes exclude neither continuum domain.
+
+The principal supplied analytic additions are an endpoint Schur reduction, finite-array promotion by choosing a common twist, a negative area-renormalized graph-scattering second variation, a phase--inertia identity, and explicit quartic and octic protection of selected square-hole eigenbranches. The promotion criteria are conditional on an \textbf{exact positive conforming cell surplus}: \texttt{NΔ\textgreater{}d∂} for a corridor and \texttt{NΔ\textgreater{}dx+dy} for an \texttt{N×N} array. No such surplus is established. Branch protection at one Bloch phase does not supply the required integrated count.
+
+\hypertarget{section-ownership-and-evidence}{%
+\subsection{Section ownership and evidence}\label{section-ownership-and-evidence}}
+
+This report is the owner of its new supplied arguments and numerical claims. Earlier mathematical owners retain their results, dates and evidence boundaries; repeated setup stays here to keep the report standalone.
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Section\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Contribution and relation to prior owners\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Exact evidence boundary\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§1: problem and evidence\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Restates the arbitrary bounded-open Dirichlet target and inherits the 6 October handoff.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Neither the unrestricted coefficient nor earlier certificates are reproduced or used to certify a new outcome.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§2: variational certificate\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Restates the conforming Ritz direction and rational certificate already owned by Note 10, Note 29 and the earlier counterexample synthesis.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Geometry, conformity, independent trial functions, exact area, full mass and all cross terms remain necessary; negative numerical results give no continuum exclusion.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§3: high-rank conformal domains\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Completes, as reported, the earlier degree-400 adjacent-frequency proposal and adds degree-440/480 refinements, angular folding into full block matrices, and a second explicit univalent map beyond the small-coefficient condition.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Original computations and checks are not locally reproducible from this delivery. No large exact inertia or bound on the omitted infinite-dimensional contribution is supplied. The reported one-frequency control remains distinct from the new two-frequency calculation.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§4: periodic-cell reductions\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Full endpoint Schur count, retaining every eliminated negative direction; phase-crossing polynomial has degree at most twice the trace dimension.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Schur elimination assumes an invertible interior block; finite root partitioning assumes the determinant polynomial is not identically zero. Floating roots do not validate a phase integral.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§5: twist-averaged promotion\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+A common shifted phase grid removes the earlier sampling loss before imposing the exposed Dirichlet traces; rectangular one- and two-dimensional arrays are covered.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Requires actual conforming periodic cells and matching traces, Lipschitz finite material arrays, and the stated trace-rank bound. Unlike the root-partition reduction, it does not require nonsingular Schur blocks. No positive exact surplus is provided.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§6: corridor experiments\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Full transformed planar forms for the \texttt{sech²}, positive-polynomial-width and harmonic width/centerline families; reports 792, 336 and 624 objective evaluations respectively.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+All selected results are unfavorable floating-point calculations. The harmonic search optimized surplus per length, not maximum occupation. Release manuscripts motivate construction; no sharp-count theorem is imported from them.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§7: scattering second variation\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied negative second variation for graph reflection phase after subtracting exact area, with a grazing-channel argument and four numerical consistency values.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Fixed profile, period and frequency; no uniform conclusion for increasing trigonometric degree or degenerating geometry. Finite amplitude, overhangs and two-wall interactions are not excluded.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§8: phase identity and chamber diagnostics\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied phase--inertia/Cauchy-average identity and monotonicity directions; reports 585 one-room and 770 three-room evaluations, a finite-strip search and 18 graph profiles with three refinements.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Omitting a positive outgoing tail can increase phase: those modal diagnostics are not conforming lower bounds for the complete phase. The finite-strip final evaluation count was not logged; unfinished graph refinements contribute no result.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§9: nodal-site square perforations\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Explicit quartic and octic branch estimates, full lost-count accounting, nested spectral-element condensation, and 64 reported complete count evaluations.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Protection at an individual phase does not control the average or preserve rank. All occupations are below one; the selected refined higher-threshold occupation is about 0.98796008. No continuum exclusion or uniform small-hole asymptotic for the average is established here.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+§10: conclusions\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Preserves the missing positive full conforming cell surplus and the requirements for its certification.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+High-rank two-amplitude optimization and the many-mode ultraflat-polynomial suggestion remain untested. No unrestricted coefficient changes.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Appendix and bibliography\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Records the earlier study's evidence inventory and literature references.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+All named companion packages are absent from this import. The bibliography is preserved, not newly verified. The TeX source itself has no external figure or bibliography dependency.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{predecessors-and-inherited-provenance}{%
+\subsection{Predecessors and inherited provenance}\label{predecessors-and-inherited-provenance}}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{2026-09-10-two-frequency-conformal.tex}{September 10 adjacent-frequency investigation} owns the smaller completed full-space searches, exact low-rank exclusion and original large-test stopping point. The new report's §3 supplies the later reported large computation; its missing companions do not replace the older retained computation package.
+\item
+  \href{2026-09-11-counterexample-synthesis.tex}{Earlier counterexample synthesis} and its \href{2026-09-11-counterexample-synthesis.tex\#f-polya-boundary-resonators-research-note-md}{Stage III note} own the one-frequency rank-22,500 calculation and the proposed adjacent-frequency successor. Their dated and checksummed sources remain unchanged.
+\item
+  \href{../early-investigations/2026-09-13-density-profile-continuations.tex}{Density-profile Report I} records a separate interrupted large adjacent-frequency run. Its original outcome remains historical evidence; the new report does not recover that report's missing computation companions.
+\item
+  \href{2026-09-08-note-10-counterexample-search-plan.tex}{Note 10}, \href{2026-09-10-note-17-periodic-bloch-counterexample-attempt.tex}{Note 17}, \href{2026-09-11-note-29-conformal-polynomial-counterexample-search.tex}{Note 29} and \href{../circular-holes/2026-09-11-note-30-dilute-hole-ids-obstruction.tex}{Note 30} retain ownership of the rational certificate, periodic/nodal framework, earlier conformal searches and exclusions, and fixed-energy dilute-hole IDS obstruction. The new protected-branch estimates do not contradict Note 30's full-average loss result.
+\item
+  The report identifies a supplied \texttt{MODEL\_HANDOFF.md}, dated 6 October, as its input. The project's \href{../overview/model-handoff.tex}{maintained handoff} is the current continuation guide; integration did not establish byte identity with the exact handoff supplied to the earlier study. The cited coefficient is inherited context, not independently reproduced evidence in this report.
+\end{itemize}
+
+\hypertarget{missing-companions}{%
+\subsection{Missing companions}\label{missing-companions}}
+
+None of the following named companions was delivered with the two TeX files in \texttt{to\_merge}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Polya\_counterexample\_attempt.md} and \texttt{Polya\_counterexample\_reproducibility.zip}, described as containing \texttt{conformal\_inertia.py}, assembly/merging scripts, exact small matrices, count records, pivot data, \texttt{fejer\_full\_spectrum.npz} and software information.
+\item
+  \texttt{Polya\_new\_methods\_Oct6\_2026.md} and \texttt{Polya\_new\_methods\_Oct6\_2026.zip}, described as containing \texttt{cell\_schur.py}, \texttt{floquet\_pencil.py}, corridor searches, objective records, root partitions, saved cell forms, chamber/graph diagnostics and an execution manifest.
+\item
+  \texttt{Polya\_third\_attempt/}, described as containing \texttt{nodal\_perforation.py}, additional-experiment and refinement runners, higher-threshold scans, saved forms and an execution manifest.
+\end{itemize}
+
+The report's references to retained archives and executed checks describe its earlier investigation. They do not assert local availability. Its mathematical formulas and numerical tables remain available in the TeX source; absent evidence has not been reconstructed or treated as verified.
+
+\hypertarget{incorporation-changes-and-checks}{%
+\subsection{Incorporation changes and checks}\label{incorporation-changes-and-checks}}
+
+The incoming \texttt{Polya\_research\_record.tex} was copied to \texttt{counterexample\_record.tex}. 
+
+Only three source changes were made: remove the optional \texttt{\textbackslash{}usepackage\{enumitem\}} line and its \texttt{\textbackslash{}setlist\{nosep\}} setting because the package is unavailable in the local build environment; insert a clearly labeled \textbf{Integration note (8 October 2026)} immediately after the abstract. The note explains missing companions and the absence of a fresh audit. All original mathematical statements, proofs, tables, citations, notation, organization and wording remain unchanged; no source reformatting was performed. This guide is new.
+
+The incorporation read the complete supplied report, compared its content with the predecessor routing and relevant evidence boundaries, and checked that reversing the three documented source changes recovers the incoming source exactly. No spectral computation, numerical certificate, Lean build, proof audit or literature verification was performed by this incorporation. Three pdfLaTeX passes compiled the retained source to a 19-page PDF with no errors, unresolved references/citations, missing glyphs or overfull boxes; one underfull paragraph warning remains. This checks document buildability, not the mathematics. The incorporation record records the complete checks.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} integrate the supplied October 6 counterexample record without losing its arguments, numerical claims or limits; the mathematical objective remains a bounded planar Dirichlet Pólya counterexample.
+\item
+  \textbf{Status:} full conjecture open; no counterexample. New analytic propositions are supplied and unaudited, the promotion statements are conditional on an unmet positive surplus, and numerical observations are unvalidated and unreproduced here.
+\item
+  \textbf{Hypotheses, conventions, and domain or data regime:} the global target allows every nonempty bounded open planar set; experiments use the report's analytic conformal images or conforming periodic corridor/square-hole spaces. Counts use strict energy thresholds, with negative inertia counting full trial directions. The finite-array promotion assumes Lipschitz cells/arrays and matching traces.
+\item
+  \textbf{Inputs read and canonical dependencies:} complete incoming report; source map, research index and current status guides; predecessor conformal/synthesis/nodal/hole records linked above. The 6 October handoff is inherited provenance, not a new certificate.
+\item
+  \textbf{Established result or first unresolved implication:} integration preserves the written record and identifies its successors. No positive exact full conforming cell surplus is supplied; selected-branch protection cannot replace the missing full count.
+\item
+  \textbf{Attempts ruled out, with the precise obstruction:} the stated graph-phase Hessian has the unfavorable sign in fixed nonconstant directions; nodal branch protection does not pay lower-band loss; deleting a positive outgoing tail reverses the claimed lower-bound direction. These are supplied scoped arguments. Unfavorable finite searches exclude no continuum family.
+\item
+  \textbf{Files created or changed:} \texttt{counterexample\_record.tex} and this \texttt{RESULT.md}; shared project navigation is updated separately. The incoming copy was removed after content, dependency and build verification.
+\item
+  \textbf{Numerical evidence and unavailable material:} supplied tables and execution descriptions only; all listed companion archives, scripts, spectra, matrices, pivot data and manifests are absent.
+\item
+  \textbf{Checks actually completed and their limits:} complete report reading, content/provenance accounting, missing-file inventory and exact source-difference check; no independent mathematical, external-source, computational or formal verification.
+\item
+  \textbf{Next decisive calculation or lemma:} for the mathematical route, establish a rigorously validated positive full conforming periodic-cell surplus, including area, mass, inertia and phase integration. Before reproducing the reported experiments, obtain their named companion evidence.
+\end{itemize}
+
+\end{document}

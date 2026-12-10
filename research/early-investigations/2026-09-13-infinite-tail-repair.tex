@@ -1,0 +1,1097 @@
+% Created: 2026-09-13
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Dom}{\operatorname{Dom}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf1}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Planar P\'olya: a finite geometric obstruction and an infinite-tail repair}
+\author{}\date{}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\maketitle
+
+\section{Result and scope}
+The target is
+\begin{equation}\label{target}
+ |\Omega|\lambda_k(\Omega)\ge4\pi k
+\end{equation}
+for every nonempty bounded open planar set, with the Friedrichs Dirichlet
+spectrum counted with multiplicity. This account does \emph{not} prove or
+disprove \eqref{target}. It gives two complete partial results.
+
+First, an explicit union of a square and 106 disks, at a complete cut of rank
+530, violates the proposed area inequality
+\begin{equation}\label{falsebridge}
+ |\Omega|\bigl[J+\sqrt{J^2+Q^2}\bigr]\ge4\pi m^2.
+\end{equation}
+This is a finite, simpler version of the mixed-domain obstruction in supplied
+file 07, Section 6.2:\footnote{Supplied \texttt{07\_density\_defect.tex}, Section 6.2, Proposition on mixed domains. See also reference~\cite{S07}.} monotonicity eliminates the need to estimate the square's Fisher
+energy. The displayed domain satisfies P\'olya at the cut in question.
+
+Second, the scalar model of supplied file 09 can be perturbed to give
+\emph{divergent third coordinate moments in every row}, while retaining both
+exact lower moment identities, positive summable trace sources, the assigned
+area trace, the Weyl coefficient, sharp first-order Riesz and heat bounds, and
+strict feasibility of all the specified shifted and convex joint-frame tests
+at a complete nonflat violating cut. Eigenvalues are allowed to move; their
+movement is quantified below. This resolves affirmatively the perturbation
+test posed in \texttt{START\_HERE.md}, with that explicit scope. A
+fixed-spectrum perturbation of the two-copy model is not proved here.
+
+The new construction is still \emph{not a domain spectrum}. Its significance
+is that qualitative third-moment divergence cannot repair the listed scalar
+relaxation. No improvement of the supplied unrestricted coefficient is
+claimed. All new proof arguments appear below. None is a Lean proof or an
+independently audited certificate.
+
+\section{Actual-domain tests before scalar continuation}
+For an initial cut put
+\[
+ E=\lambda_m,\quad S=\sum_{j\le m}\lambda_j,\quad
+ \rho=\sum_{j\le m}u_j^2,\quad Q=\int|\nabla\sqrt\rho|^2,
+ \quad J=S-Q,\quad\tau=mE-S,\quad T=mE-Q.
+\]
+The functions are real and orthonormal; a partial selection at a threshold
+multiplicity is permitted unless a complete cut is explicitly specified.
+Sobolev composition gives $0\le Q\le S$ on arbitrary bounded open sets.
+
+\subsection{The modulation route does not bypass its quantitative deficit}
+The supplied local-mean argument gives
+\[
+ T^2+2\mathrm e\,mW\le2\mathrm e\,S\tau,
+ \qquad W=\int\rho(r-S/m)^2,
+ \qquad r=\frac{\sum\lambda_j u_j^2}{\rho}.
+\]
+Its two decisive steps are Jensen plus heat domination,
+$\rho e^{-tr}\le (4\pi t)^{-1}$ and hence
+$\rho\le\mathrm e r/(4\pi)$, and the modulation inequality
+$T^2/(8\pi m)\le\int\rho\sigma$, where $\sigma=\rho(E-r)$.
+These steps, including the initial-cut condition, are proved in supplied
+files 04 and 09. They were checked here; no stronger constant is inferred.
+
+In particular, the replacement $\int\rho\sigma\le E\tau/(4\pi)$ is false.
+On $(0,1)^2$, the complete first-three-mode cut has
+\[
+ E=5\pi^2,\quad S=12\pi^2,\quad \tau=3\pi^2,\quad
+ \sigma=\tau u_{11}^2,
+ \qquad \int\rho u_{11}^2=\frac94+\frac32+\frac32=\frac{21}4>
+ \frac{5\pi}4.
+\]
+This is the supplied file-08 example \cite[Section 6]{S08}, recomputed by separated sine integrals.
+The full modulation remainder in that file is nonnegative, but the proposed
+constant $2$ requires the larger, specified budget
+$\mathcal D\ge\int\rho\sigma-E\tau/(4\pi)$. That budget is not proved here.
+Even proving it would leave the false area step \eqref{falsebridge}.
+
+\subsection{A finite mixed-domain counterexample to the area step}
+Write $j=j_{0,1}$, the first positive zero of $J_0$.
+
+\begin{proposition}\label{finitegeometry}
+Let $B=(0,24\pi)^2$ and let $D_1,\ldots,D_{106}$ be disks of radius $j$
+with centers $(24\pi+6r,3)$, $1\le r\le106$. For
+$\Omega=B\sqcup D_1\sqcup\cdots\sqcup D_{106}$, the complete cut at $E=1$
+has rank $m=530$ and satisfies
+\begin{equation}\label{finitebridge}
+ \frac{|\Omega|\bigl[J+\sqrt{J^2+Q^2}\bigr]}{4\pi m^2}
+ <\frac{185993753}{188764800}<\frac{99}{100}.
+\end{equation}
+Nevertheless $|\Omega|/(4\pi m)>269/265>1$.
+\end{proposition}
+\begin{proof}
+The square eigenvalues are $(p^2+q^2)/576$, $p,q\ge1$. Exact lattice counting
+and summation give
+\[
+ M=\#\{p^2+q^2\le576\}=424,
+ \qquad S_B=\frac1{576}\sum_{p^2+q^2\le576}(p^2+q^2)=\frac{61507}{288}.
+\]
+The script and the full list of 424 pairs are delivered. An alternative
+hand-check is the row-length list, for $p=1,\ldots,23$,
+\[
+ (23,23,23,23,23,23,22,22,22,21,21,20,20,19,18,17,16,15,14,13,11,9,6).
+\]
+Summing these lengths gives $M$; summing
+$p^2q_{\max}+q_{\max}(q_{\max}+1)(2q_{\max}+1)/6$
+gives the squared-frequency sum. Each disk contributes exactly one mode at
+energy 1, so $m=M+106=530$, $S=S_B+106$, and $Q=Q_B+106\ge106$.
+
+For fixed $S>0$, the function
+\[
+ F_S(q)=S-q+\sqrt{(S-q)^2+q^2}
+\]
+is nonincreasing on $[0,S]$. Indeed,
+$(2q-S)^2\le(S-q)^2+q^2$, so $F_S'(q)\le0$.
+Consequently
+\[
+ J+\sqrt{J^2+Q^2}\le S_B+\sqrt{S_B^2+106^2}<S_B+239.
+\]
+The last comparison is exact:
+$239^2-S_B^2-106^2=22774391/82944>0$.
+Since $\pi<22/7$ and $j^2<6$,
+\[
+ \frac{|\Omega|}{4\pi m^2}
+ =\frac{576\pi+106j^2}{4\cdot530^2}
+ <\frac{4281}{1966300}.
+\]
+Multiplication gives \eqref{finitebridge}; its gap below $99/100$ is
+$883399/188764800$.
+
+For completeness, $J_0(\sqrt6)=\sum_{k\ge0}(-1)^k(3/2)^k/(k!)^2$.
+Terms decrease in magnitude from $k=1$ onward, and the even truncation at
+$k=8$ is the negative upper bound $-118004783/5138022400$. Thus $j^2<6$.
+Also $J_1(t)\ge t/2-t^3/16>0$ on $(0,2]$, and
+$J_0(2)>1/4-1/36>0$, so $j>2$. The disks are disjoint because $j<3$.
+Finally $\pi>3$ and $j^2>4$ give
+\[
+ \frac{|\Omega|}{4\pi m}>
+ \frac{576\cdot3+106\cdot4}{2120}=\frac{269}{265}.
+\]
+All threshold disk modes are included. No Fisher-energy asymptotic,
+boundary regularization, or eigenvalue approximation enters the proof.
+\end{proof}
+
+The first unsupported implication in the density-to-P\'olya route is therefore
+not merely an unestimated positive remainder: the proposed area comparison
+itself is false. The finite example changes that input rather than assuming
+that an improvement of the density constant will fix it.
+
+\section{Moment algebra and the obstruction to keeping a saturated spectrum}
+Consider positive levels $\lambda_i\to\infty$ with finite multiplicities and
+symmetric coefficients $a_{ij}\ge0$ satisfying
+\begin{equation}\label{moments}
+ \sum_j(\lambda_j-\lambda_i)a_{ij}=2,
+ \qquad \sum_j(\lambda_j-\lambda_i)^2a_{ij}=4\lambda_i.
+\end{equation}
+All first sums below are absolutely convergent; this holds for the
+constructions used here.
+
+\begin{lemma}[Exact Yang remainder]\label{yang}
+For every $z>0$,
+\begin{align}\label{yangid}
+ 2\sum_{\lambda_i<z}(z-\lambda_i)(3\lambda_i-z)
+ =\sum_{\lambda_i<z\le\lambda_j}
+ (z-\lambda_i)(\lambda_j-\lambda_i)(\lambda_j-z)a_{ij}\ge0.
+\end{align}
+If every row has positive entries at arbitrarily high levels, the inequality
+is strict whenever $z>\lambda_1$.
+\end{lemma}
+\begin{proof}
+Multiply the second equation in \eqref{moments} by $z-\lambda_i$, the first
+by $(z-\lambda_i)^2$, subtract, and sum over $\lambda_i<z$. Terms with both
+indices below $z$ cancel in pairs. The remaining terms are exactly the right
+side of \eqref{yangid}. Row second moments justify the rearrangement; the
+number of lower indices is finite. The strict assertion follows by taking
+$i$ at the lowest level and one $j$ strictly above $z$.
+\end{proof}
+
+For actual Dirichlet eigenfunctions $a_{ij}=|\int(x+iy)u_i u_j|^2$ satisfies
+\eqref{moments}. The unavoidable third-moment divergence in file 09 follows
+as follows. The form product rule gives
+$(H-\lambda_i)((x+iy)u_i)=-2(\partial_x+i\partial_y)u_i$. If
+$\sum_j\lambda_j(\lambda_j-\lambda_i)^2a_{ij}<\infty$, then both real
+first derivatives belong to $H_0^1(\Omega)$. Zero extension makes $u_i$ an
+$H^2(\R^2)$ solution of $-\Delta u_i=\lambda_i u_i$ on the whole plane.
+Its Fourier transform is supported on a circle and belongs to $L^2$, hence
+vanishes. This contradiction proves divergence for arbitrary bounded open
+sets. No smooth boundary is being assumed.
+
+The original single-block model in file 09 has only nearest-level edges after
+level 3. At $z=\Lambda_{l+1}$, $l\ge3$, every crossing edge therefore ends
+exactly at $z$, and \eqref{yangid} is an equality. Any nonnegative coefficient
+array on \emph{that unchanged spectrum} satisfying \eqref{moments} must have
+$a_{ij}=0$ whenever $\lambda_i<\Lambda_{l+1}<\lambda_j$. Every row then has
+finite spectral support. Thus that fixed-spectrum single-block repair is
+impossible. This is an exact obstruction, not an LP conclusion.
+
+The next construction changes the eigenvalues by a controlled amount while
+preserving the exact moment equations. It does not assert the analogous
+fixed-spectrum impossibility for the two-copy model.
+
+\section{The infinite-tail theorem}
+\begin{theorem}\label{main}
+There exist a positive discrete spectrum $(\lambda_i)$ with integer
+multiplicities, symmetric coefficients $a_{ij}\ge0$, and $A>0$ with all of
+the following properties:
+\begin{align}
+ &\text{both identities \eqref{moments} hold in every row;}\label{p1}\\
+ &r_i:=\sum_j\left(\frac{\lambda_j}{\lambda_i}
+                  -\frac{\lambda_i}{\lambda_j}\right)a_{ij}>0,
+   \qquad \sum_i r_i=A/\pi;\label{p2}\\
+ &N_\le(E)/E\longrightarrow A/(4\pi),\qquad
+   \sum_{i\le k}\lambda_i>\frac{2\pi}{A}k^2;\label{p3}\\
+ &\sum_i(E-\lambda_i)_+\le\frac{AE^2}{8\pi},\qquad
+   \sum_i e^{-t\lambda_i}\le\frac{A}{4\pi t};\label{p4}\\
+ &\sum_j\lambda_j(\lambda_j-\lambda_i)^2a_{ij}=\infty
+   \quad\text{for every }i.\label{p5}
+\end{align}
+After an overall rescaling, a complete cut has $m=6$, $E=9$, and
+\begin{equation}\label{violating}
+ \frac{AE}{4\pi m}<\frac{97}{100}.
+\end{equation}
+At this cut there are profiles satisfying all the nonnegative directional
+shifted caps and all the convex joint-frame comparisons specified in file 09,
+with a single positive coordinate-derived Gram family. The mixture weight
+is less than $999/1000$, and its Schur complement is at least $I/5$.
+
+The coefficients can also be realized as squared matrix entries of a bounded
+self-adjoint operator. This is only an abstract operator realization; it is
+not multiplication by $x+iy$ on a planar open set. No common spatial support,
+coherent Fourier realization, or full polarized differential commutator
+identity is asserted.
+\end{theorem}
+
+\section{The starting block and its margins}
+Use the supplied file-09 levels and flows,\footnote{Supplied \texttt{09\_combined\_scalar\_obstruction.tex}, Section 4, equations for levels, multiplicities and flows; the one-cut frame witness is in Section 5. The perturbation question is at the end of Section 8. See reference~\cite{S09}.} recording all estimates needed for
+the perturbation. Put
+\[
+ n_l=4l-3,\quad M_l=2l^2-l,\quad f_l=4l^2-6l+5,
+\]
+\[
+ \Lambda_1=93/23,\quad\Lambda_2=9,\quad\Lambda_3=549/23,
+ \quad\Lambda_4=5347/115,
+\]
+and continue by
+\begin{equation}\label{baseRec}
+ M_l\Lambda_{l+1}=3n_l\Lambda_l+M_{l-1}\Lambda_{l-1},\qquad l\ge4.
+\end{equation}
+The nonzero upward flows are
+\begin{equation}\label{baseb}
+ b^0_{12}=30/19,\quad b^0_{13}=8/19,\quad b^0_{23}=220/19,
+ \qquad b^0_{l,l+1}=2M_l\ (l\ge3).
+\end{equation}
+Net flow at level $l$ is $2n_l$, and
+\begin{equation}\label{skewbase}
+ \sum_{h>l}b^0_{lh}\Lambda_h-\sum_{i<l}b^0_{il}\Lambda_i
+ =6n_l\Lambda_l.
+\end{equation}
+The first three rows are direct rational checks; the rest are
+\eqref{baseRec}.
+
+Here are uniform margins, not merely limiting assertions. With
+$D_0=-1632/23$, subtraction of the recurrence for $f_l$ gives
+\begin{equation}\label{basealpha}
+ \frac{\Lambda_{l+1}}{f_{l+1}}-\frac{\Lambda_l}{f_l}
+ =\frac{(-1)^{l-3}D_0}{M_l f_l f_{l+1}},\qquad l\ge3.
+\end{equation}
+The terms decrease in magnitude. Hence, for the limit $\alpha_0$,
+\begin{align}\label{basemargins}
+ &1<\frac{5347}{5175}<\alpha_0<\frac{20809}{20125}<\frac{207}{200},\\
+ &\Lambda_l=\alpha_0f_l+e_l^0,\qquad |e_l^0|<18l^{-4}\quad(l\ge3).
+\end{align}
+In particular the levels strictly increase; for $l\ge3$ their gaps exceed
+$7l$, and the first two gaps are explicit.
+
+Let $R_l^0$ be the sum of scalar sources over level $l$. The first three are
+\[
+ R_1^0=\frac{11704}{17019},\quad R_2^0=\frac{2280}{1891},\quad
+ R_3^0=\frac{786152}{91000593}.
+\]
+For $l\ge4$, set
+$F_l^0=2M_l(\Lambda_l^{-1}+\Lambda_{l+1}^{-1})$;
+then $R_l^0=F_l^0-F_{l-1}^0$. The polynomial identity
+\[
+ 2M_l(f_l^{-1}+f_{l+1}^{-1})=2-\frac{30}{f_lf_{l+1}}
+\]
+and \eqref{basealpha} yield
+\[
+ R_l^0\ge
+ \frac{120n_l/\alpha_0-4|D_0|(f_{l-1}/f_l+f_{l+1}/f_{l-1})}
+ {f_{l-1}f_lf_{l+1}}.
+\]
+Indeed the error in $F_l^0$ relative to its polynomial value divided by
+$\alpha_0$ is at most $4|D_0|/(f_l^2f_{l+1})$; subtract the two adjacent
+errors. Since $|D_0|<71$, $\alpha_0<21/20$, and
+$f_{l+1}/f_{l-1}<10/3$, the numerator is at least $(1339/21)l$ for $l\ge4$.
+The denominator is at most $80l^6$. Including the head rows gives
+\begin{equation}\label{sourceMargin}
+ R_l^0>\frac1{2l^5}\qquad(l\ge1).
+\end{equation}
+
+Finally, summing the moments through a complete level gives, for $l\ge3$,
+\[
+ S^0_{M_l}=\frac{M_l}{4}(\Lambda_l+\Lambda_{l+1}),
+ \qquad
+ \left|S^0_{M_l}-\alpha_0(M_l^2+2M_l)\right|<1.
+\]
+The error bound follows from \eqref{basealpha}, since
+$(f_l+f_{l+1})/4=M_l+2$. The same bound at $l=1,2$ follows from the displayed
+head and the bounds on $\alpha_0$. These establish the precise input margins
+from file 09; its unavailable diagnostic scripts or audit reports are not
+being assumed.
+
+\section{Long jumps with unchanged flow divergence}
+Fix
+\begin{equation}\label{eps}
+ 0<\varepsilon\le10^{-40}.
+\end{equation}
+For $h\ge2i+4$ introduce the upward shortcut flow
+\begin{equation}\label{shortcuts}
+ c_{ih}=\varepsilon 2^{-i}h^{-5}.
+\end{equation}
+Route its mass away from the old nearest-neighbour path $i,i+1,\ldots,h$.
+Precisely, define
+\[
+ g_l=\sum_{i\le l}2^{-i}
+       \sum_{h\ge\max(l+1,2i+4)}h^{-5},\qquad g_0=0,
+\]
+keep $b_{13}=b^0_{13}$, and put
+\begin{equation}\label{newb}
+ b_{l,l+1}=b^0_{l,l+1}-\varepsilon g_l,
+ \qquad b_{ih}=c_{ih}\quad(h\ge2i+4).
+\end{equation}
+All other non-adjacent flows vanish. These sets of edges are disjoint.
+Every flow remains positive. Indeed $0\le g_l\le1/(4l^4)$, whereas the
+unperturbed adjacent flows are positive and at least $30/19$.
+
+Each shortcut removes the same amount from a path with the same endpoints.
+Thus the net flow at every level remains exactly $2n_l$. Equivalently,
+\begin{equation}\label{gdiff}
+ g_l-g_{l-1}=2^{-l}\sum_{h\ge2l+4}h^{-5}
+ -l^{-5}\sum_{i\le(l-4)/2}2^{-i}.
+\end{equation}
+Empty sums vanish. Useful elementary bounds, for $l\ge4$, are
+\begin{equation}\label{gbounds}
+ 0\le g_l\le\frac1{4l^4},\quad
+ |g_l-g_{l-1}|\le2l^{-5},\quad
+ |g_{l+1}-2g_l+g_{l-1}|\le200l^{-6}.
+\end{equation}
+The first uses the integral bound for $\sum_{h>l}h^{-5}$. For the others use
+\eqref{gdiff}: the outgoing term is at most $2^{-l}/(64l^4)$, the incoming
+term at most $l^{-5}$, and its successive change is at most
+$5l^{-6}+l^{-5}2^{-(l-3)/2}$. The elementary bounds
+$l2^{-l}\le1$, $l^22^{-l}\le3$, and
+$l2^{-(l-3)/2}\le8$ give \eqref{gbounds}, with room to spare.
+
+The remaining task is to change the levels so that their second moment
+identity is exact, rather than only approximately true.
+
+\section{A controlled inverse for the level recurrence}
+Let $X$ be the Banach space of real sequences of the form
+\[
+ x_l=\alpha(x)f_l+e_l(x)\quad(l\ge3),
+\qquad
+ \norm{x}_X=|x_1|+|x_2|+|\alpha(x)|+
+       \sup_{l\ge3}l^4|e_l(x)|<\infty.
+\]
+The decomposition is unique. Let $Y$ have norm
+\[
+ \norm{r}_Y=|r_1|+|r_2|+|r_3|+
+ \sup_{l\ge4}l^3|r_l|+
+ \sup_{l\ge4}l^4|r_{l+1}-r_l|.
+\]
+Define the coordinatewise operator
+\[
+ (L_0x)_l=\sum_{h>l}b^0_{lh}x_h-\sum_{i<l}b^0_{il}x_i-6n_lx_l.
+\]
+No assertion that $L_0$ maps all of $X$ boundedly into $Y$ is needed.
+
+\begin{lemma}\label{inverse}
+There is a linear map $S:Y\to X$ with $(Sr)_1=0$,
+$L_0Sr=r$, and $\norm{S}_{Y\to X}\le10^5$.
+\end{lemma}
+\begin{proof}
+With $x_1=0$, the first two equations give exactly
+\[
+ x_2=\frac{209}{558}r_1-\frac{19}{1395}r_2,
+ \qquad x_3=\frac{361}{372}r_1+\frac{19}{372}r_2.
+\]
+The third gives $30x_4=r_3+(220/19)x_2+54x_3$.
+Thereafter solve the recurrence forward. Put $v_l=x_l/f_l$ and
+\[
+ d_l=M_lf_lf_{l+1}(v_{l+1}-v_l).
+\]
+For $l\ge4$ the equation $L_0x=r$ becomes
+\begin{equation}\label{dinverse}
+ d_l=-d_{l-1}+\tfrac12 f_lr_l.
+\end{equation}
+Writing $h=\norm{r}_Y$ and $k_l=f_lr_l/2$, we have
+$|k_l|\le2h/l$ and $|k_{l+1}-k_l|\le8h/l^2$.
+The alternating series $\sum_{l\ge4}(-1)^lk_l$ therefore converges by
+summation by parts, with tails bounded by $10h/l$. The head formulas imply
+$|d_3|\le10^4h$. Thus
+\[
+ d_l=(-1)^l B+\eta_l,
+ \qquad |B|\le11000h,\quad |\eta_l|\le10h/l.
+\]
+Since $M_lf_lf_{l+1}\ge6l^6$ and increases, $v_l$ has a limit $\alpha$.
+The alternating tail of $B/(M_lf_lf_{l+1})$ and the absolutely summable
+$\eta_l$ tail give
+\[
+ |v_l-\alpha|\le1835h\,l^{-6},\qquad
+ l^4|x_l-\alpha f_l|\le7340h.
+\]
+Also $|\alpha|\le20h$ and $|x_2|\le h$. These estimates prove the stated,
+more generous, constant. The formulas solve every row, not only a truncated
+system, and establish the claimed bounded map.
+\end{proof}
+
+Define the shortcut perturbation without its factor $\varepsilon$ by
+\begin{align}\label{Kdef}
+ (Kx)_l={}&g_{l-1}x_{l-1}-g_lx_{l+1}
+ +2^{-l}\sum_{h\ge2l+4}h^{-5}x_h
+ -l^{-5}\sum_{i\le(l-4)/2}2^{-i}x_i.
+\end{align}
+The first term at $l=1$ is zero.
+
+\begin{lemma}\label{Kbound}
+$K:X\to Y$ is bounded and $\norm K\le10^5$.
+\end{lemma}
+\begin{proof}
+For $h=\norm{x}_X$, $|x_l|\le5hl^2$ for every $l$.
+For $l\ge4$, decompose the first two terms of \eqref{Kdef} as
+\[
+ (g_{l-1}-g_l)x_{l-1}-g_l(x_{l+1}-x_{l-1}).
+\]
+Its polynomial part has size at most $15hl^{-3}$, using
+\eqref{gbounds} and $f_{l+1}-f_{l-1}=16l-12$.
+Its successive difference is at most $2000hl^{-4}$ by the last bound in
+\eqref{gbounds}. Its error part has size at most $3hl^{-8}$; its successive
+difference is at most $6hl^{-8}$, without any regularity assumption on $e_l$.
+
+The outgoing long-jump term has size at most
+$(5/8)h2^{-l}l^{-2}$; its successive difference is bounded by the sum of two
+such magnitudes. For the incoming term use
+$\sum_{i\ge1}2^{-i}i^2=6$. Its size is at most $30hl^{-5}$.
+Its successive difference is at most $150hl^{-6}$ plus
+$5hl^{-5}2^{-k}k^2$, when the new index $k=(l-3)/2$ is an integer.
+These estimates imply
+\[
+ |(Kx)_l|\le100hl^{-3},\qquad
+ |(Kx)_{l+1}-(Kx)_l|\le10^4hl^{-4}.
+\]
+The first three rows have total magnitude at most $100h$, directly from
+\eqref{Kdef}. Their sum with the two supremum bounds is less than $10^5h$.
+\end{proof}
+
+\section{Exact levels and all row moments}
+The starting sequence satisfies $\norm\Lambda_X<40$. Define
+\begin{equation}\label{fixedpoint}
+ x=(I+\varepsilon SK)^{-1}\Lambda
+   =\sum_{q=0}^\infty(-\varepsilon SK)^q\Lambda.
+\end{equation}
+This converges in $X$, because
+$\varepsilon\norm S\norm K\le10^{-30}$. Moreover
+\begin{equation}\label{close}
+ x_1=93/23,\qquad \norm{x-\Lambda}_X<10^{-25}.
+\end{equation}
+Applying $L_0$ coordinatewise gives $L_0x+\varepsilon Kx=0$.
+Write $\alpha=\alpha(x)$; then $\alpha>1$,
+$x_l=\alpha f_l+O(l^{-4})$, and all levels are positive and strictly
+increasing. For example $2l^2\le x_l\le5l^2$ for every $l$, and
+$x_{l+1}-x_l\ge l$. These follow from \eqref{basemargins}, the explicit
+head, and \eqref{close}.
+
+Give each level $l$ multiplicity $n_l$. For states $s$ at $l$ and $t$ at
+$h>l$, set
+\begin{equation}\label{acoef}
+ a_{st}=a_{ts}=\frac{b_{lh}}{n_l n_h(x_h-x_l)}.
+\end{equation}
+All within-level entries are zero. Divergence of the flows gives the first
+row identity in \eqref{moments}. The equation for $x$ is
+\[
+ \sum_{h>l}b_{lh}x_h-\sum_{i<l}b_{il}x_i=6n_lx_l.
+\]
+Subtracting $x_l$ times the flow divergence gives
+\[
+ \sum_{h>l}b_{lh}(x_h-x_l)+\sum_{i<l}b_{il}(x_l-x_i)=4n_lx_l,
+\]
+which proves the second row identity after division by $n_l$.
+All sums converge absolutely: outgoing long-jump terms are bounded by
+constants times $h^{-5}$ in the first identity and $h^{-3}$ in the second.
+
+For any state at level $l$, the long jumps alone give
+\begin{equation}\label{thirdnew}
+ \sum_t x_t(x_t-x_l)^2a_{st}
+ \ge\frac{\varepsilon2^{-l}}{n_l}
+ \sum_{h\ge2l+4}x_h(x_h-x_l)h^{-5}=\infty.
+\end{equation}
+Indeed the summand is asymptotic to
+$16\alpha^2\varepsilon2^{-l}/(n_lh)$. Thus every row has the required
+infinite third moment. Its truncated long-jump contribution has the precise
+size
+\begin{equation}\label{logtail}
+ \sum_{x_t\le R}^{\text{long jumps}}x_t(x_t-x_l)^2a_{st}
+ =\frac{8\alpha^2\varepsilon2^{-l}}{n_l}\log R+O_l(1).
+\end{equation}
+The finite lower moments can be arbitrarily close to their unperturbed
+values as $\varepsilon\downarrow0$, while \eqref{thirdnew} remains infinite.
+
+\section{Positive trace sources, area, Weyl law, and smoothing}
+For general levels $x$ define the level source
+\begin{equation}\label{Rdef}
+ R_l=\sum_{h>l}b_{lh}(x_l^{-1}+x_h^{-1})
+     -\sum_{i<l}b_{il}(x_i^{-1}+x_l^{-1}).
+\end{equation}
+Each individual state at level $l$ has source $r_s=R_l/n_l$.
+
+\begin{lemma}\label{sourcepert}
+For the construction above,
+\begin{equation}\label{Rpositive}
+ R_l\ge\frac1{4l^5}>0\qquad(l\ge1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here are uniform bounds making positivity an infinite statement.
+If $x$ satisfies $\norm{x-\Lambda}_X=\eta\le10^{-25}$, keep first the old
+flows. For $l\ge3$ write
+\[
+ x_l^{-1}=(\alpha f_l)^{-1}+z_l,
+ \qquad z_l=-\frac{e_l}{\alpha f_lx_l}.
+\]
+The estimates $x_l\ge2l^2$, $f_l\ge(5/2)l^2$, $|e_l|\le19l^{-4}$ show
+that the change in $z_l$ from its unperturbed value is at most
+$100\eta l^{-8}$. Therefore the change in
+$2M_l(z_l+z_{l+1})$ is at most $800\eta l^{-6}$.
+For $l\ge4$, subtracting adjacent fluxes and using the exact polynomial flux
+identity shows that the source change is at most
+$10^4\eta l^{-5}$. The three explicit head rows obey the more generous
+common bound $10^6\eta l^{-5}$.
+
+Now change the flows while holding $x$ fixed. The two adjacent terms in the
+source change are bounded by
+$g_l(x_l^{-1}+x_{l+1}^{-1})+
+ g_{l-1}(x_{l-1}^{-1}+x_l^{-1})$.
+For $l\ge4$ this is $O(l^{-6})$, with constant 2. The outgoing long-jump
+source is exponentially small. The magnitude of the incoming source is at
+most
+\[
+ l^{-5}\sum_{i\ge1}2^{-i}(x_i^{-1}+x_l^{-1})\le l^{-5}.
+\]
+Checking the first three rows directly gives, uniformly in $l$, a bound
+$100\varepsilon l^{-5}$ for the flow contribution. Combining these estimates
+with \eqref{sourceMargin} and \eqref{close} proves
+\[
+ R_l\ge\left(\tfrac12-10^6\eta-100\varepsilon\right)l^{-5}
+ >\tfrac14l^{-5}.
+\]
+\end{proof}
+
+For $l\ge3$, the total crossing flux is
+\begin{align}\label{Fnew}
+ F_l={}&(2M_l-\varepsilon g_l)(x_l^{-1}+x_{l+1}^{-1})\\
+ &+\varepsilon\sum_{i\le l<h,\ h\ge2i+4}
+       2^{-i}h^{-5}(x_i^{-1}+x_h^{-1}).\notag
+\end{align}
+The last term is $O(\varepsilon l^{-4})$, and the subtracted adjacent term
+is $O(\varepsilon l^{-6})$. Thus $F_l\to2/\alpha$. Finite-cut cancellation
+and positivity yield
+\begin{equation}\label{trace}
+ \sum_lR_l=\frac2\alpha.
+\end{equation}
+One may also read off the source asymptotic
+\[
+ R_l=\left(\frac{15}{2\alpha}-\varepsilon
+                 \sum_{i\ge1}\frac{2^{-i}}{x_i}\right)l^{-5}
+       +o(l^{-5}).
+\]
+The incoming tails use only a small part of the existing positive source
+budget; this is why the exponent $h^{-5}$ works.
+
+Set $A_*=2\pi/\alpha$ for this block. Since $M_l\sim2l^2$,
+$x_l\sim4\alpha l^2$, and $x_{l+1}/x_l\to1$, the full step counting function,
+not just the complete levels, satisfies $N_\le(E)/E\to1/(2\alpha)$.
+
+To retain the sum bound, use the polynomial identity
+\[
+ \sum_{h\le l}n_h f_h=M_l^2+2M_l.
+\]
+The starting error from this identity is less than 1 at every complete level,
+as proved above. Its change is bounded by $64\norm{x-\Lambda}_X$: the first
+two levels contribute at most $53\eta$, and the rest at most
+$4\eta\sum_{h\ge3}h^{-3}$. Hence
+\[
+ \left|\sum_{h\le l}n_hx_h-\alpha(M_l^2+2M_l)\right|<2,
+ \qquad \sum_{h\le l}n_hx_h>\alpha M_l^2.
+\]
+Between complete levels, $S_k-\alpha k^2$ is a concave quadratic in $k$;
+its endpoint values imply $S_k>\alpha k^2$ for every positive integer $k$.
+Legendre duality and positive integration now give
+\[
+ R_1(E)\le\sup_{t\ge0}(tE-\alpha t^2)=\frac{E^2}{4\alpha},
+ \qquad \Tr e^{-tH}\le\frac1{2\alpha t}.
+\]
+For the heat inequality, integrate $R_1(E)$ against $t^2e^{-tE}\dd E$.
+All series are nonnegative in this step.
+
+\section{The violating cut and simultaneous frame feasibility}
+Take the direct sum of the repaired block and a copy with eigenvalues
+multiplied by 3 and coefficients divided by 3. The two moments, all positive
+sources, and divergence persist. The formal area is
+\begin{equation}\label{Atotal}
+ A=\frac43A_* =\frac{8\pi}{3\alpha}.
+\end{equation}
+Riesz and heat bounds add; minimizing
+$\alpha k_1^2+3\alpha k_2^2$ with $k_1+k_2=k$ gives the corresponding sum
+bound $S_k>3\alpha k^2/4=2\pi k^2/A$.
+
+The second block starts at $3x_1>x_2$. Thus the first six eigenvalues are
+$x_1$ once and $E=x_2$ five times, a complete cut. At this cut
+\[
+ \mathcal Q=\frac{AE}{4\pi}=\frac{2E}{3\alpha},\qquad
+ \frac{AE}{4\pi m}=\frac{E}{9\alpha}<\frac{97}{100}.
+\]
+The last inequality follows from $\alpha_0>5347/5175$, $E=9+O(10^{-25})$,
+and \eqref{close}; it has a margin greater than $10^{-3}$.
+Rescale all eigenvalues by $9/E$ and all coefficients by $E/9$ to obtain
+exactly $E=9$ if desired. None of the normalized assertions changes.
+
+\subsection{One family of profiles for every shift}
+The function $2\log(1+y)-y$ is strictly decreasing for $y>1$.
+Its value at $5/2$ is positive: putting $u=5/9$, the first four
+positive terms of $2\sum_{k\ge0}u^{2k+1}/(2k+1)=\log(7/2)$ exceed
+$5/4$ by $168565/133923132$. Its value at $3$ is negative, because
+$\log2=\int_1^2t^{-1}\dd t<3/4$ by the trapezoid bound.
+Thus there is a unique root $y\in(5/2,3)$. Put $b=y/2$ and
+\[
+ f_0(q)=\frac{\one_{[0,\sqrt y]}(q)}{1+q^2}.
+\]
+Then $\int2qf_0(q)\dd q=\int2q^3f_0(q)\dd q=b$.
+For $a\ge1$, $r\ge0$, and unit vectors $\omega,\theta$, it satisfies
+\begin{equation}\label{basecap}
+ \frac{r^2+a^2-1}{2a^2}
+ [f_0(|r\omega-a\theta|)+f_0(|r\omega+a\theta|)]\le1.
+\end{equation}
+Here is the full algebraic verification. If only one argument $q$ is active,
+$r\le a+q$, and the desired inequality follows from
+$(2a^2-1)q^2-2aq+1\ge0$, whose discriminant is $4(1-a^2)\le0$.
+If both are active, put $u=r^2$, $v=a^2$, $R=1+u+v$.
+Then $u+v\le y$. The largest sum of reciprocals occurs at aligned directions,
+and the relevant numerator difference is
+\[
+ v(R^2-4uv)-(u+v-1)R
+ =(v+1-u)\bigl(v^2+1-(v-1)u\bigr)\ge0.
+\]
+The first factor is at least $3-y>0$. The second is at least 2, by
+$u\le y-v$, $v\ge1$, and monotonicity in $v$. The zero-active case is immediate.
+
+Set $\sigma_1=x_1/E$ and $\sigma_2=\cdots=\sigma_6=1$, and define
+\begin{equation}\label{profiles}
+ t_j=(\mathcal Q b\sigma_j)^{-1},\qquad
+ f_j(q)=t_jf_0(q/\sqrt{\sigma_j}).
+\end{equation}
+At the unperturbed values the sum of weights is bounded by
+$3864/3875$, using $b>5/4$ and $\alpha_0<207/200$, exactly as in file 09.
+The expression is
+\[
+ \sum_jt_j=\frac{3\alpha}{2b}\left(\frac1{x_1}+\frac5E\right).
+\]
+Its change under \eqref{close} is at most $2\cdot10^{-25}$; hence
+$\sum_jt_j<999/1000$. The profiles obey
+\[
+ \sum_jf_j(q)\le1,\quad
+ \int2qf_j=\mathcal Q^{-1},\quad
+ \int2q^3f_j=\sigma_j\mathcal Q^{-1}.
+\]
+Scaling \eqref{basecap} for each $j$ gives, simultaneously for all
+$\tau\ge0$ and all directions,
+\begin{equation}\label{shiftall}
+ \frac{r^2+\tau}{2}\sum_{j=1}^6
+ \frac{f_j(|r\omega-\sqrt{\sigma_j+\tau}\theta|)
+      +f_j(|r\omega+\sqrt{\sigma_j+\tau}\theta|)}{\sigma_j+\tau}
+ \le\sum_jt_j<1.
+\end{equation}
+No sampling of shifts is involved.
+
+\subsection{The coordinate-derived Gram family and every convex statistic}
+Choose the internal coordinate entries real and positive. Define the
+skew-symmetric star $C$ by $C_{1j}=-c$, $C_{j1}=c$, $2\le j\le6$, where
+\[
+ c^2=\frac{b_{12}(E-x_1)}{20E},\qquad
+ \Sigma=\diag(x_1/E,1,1,1,1,1).
+\]
+This is the required squared-modulus formula from \eqref{acoef}.
+At the base point the Schur complement $\Sigma-C^*C$ has eigenvalues
+$16/69$, $18/23$, and four copies of 1. The displayed formulas show that the Schur complement changes in norm by at most $10\norm{x-\Lambda}_X+\varepsilon$. Therefore \eqref{close} gives, conservatively,
+\begin{equation}\label{schur}
+ \Sigma-C^*C\ge I/5.
+\end{equation}
+Moreover $\norm C_{\mathrm{HS}}^2=b_{12}(E-x_1)/(2E)<(E-x_1)/E=m\delta$,
+since $b_{12}<2$ and $\delta=(E-x_1)/(6E)$.
+For $a>0$ put
+\[
+ G_a=\begin{pmatrix}I&\sqrt a C\\ \sqrt a C^*&a\Sigma\end{pmatrix}>0.
+\]
+For every finite convex $h:\R\to\R$ with $h(0)=0$,
+\begin{equation}\label{convex}
+ \mathcal Q\int_0^\infty
+ h\left((1+ax)\sum_{j=1}^6f_j(\sqrt x)\right)\dd x\le\Tr h(G_a).
+\end{equation}
+Indeed, on $0\le x\le\sigma_j y$, put
+$\theta_j=(1+x/\sigma_j)^{-1}$. Then
+$(1+ax)/(1+x/\sigma_j)=\theta_j+(1-\theta_j)a\sigma_j$.
+Apply scalar convexity to the weights $t_j$, adding the missing weight at
+zero, and then to this chord. Both integrals of $\theta_j$ and
+$1-\theta_j$ on the interval equal $\sigma_j b$.
+The left side of \eqref{convex} is therefore at most
+$6h(1)+\sum_jh(a\sigma_j)$. Scalar spectral Jensen in the coordinate basis
+of $G_a$ bounds this by $\Tr h(G_a)$. Operator convexity is not required.
+
+This proves the one-cut assertions of Theorem~\ref{main}. It does not supply
+profiles for every cut or phases whose Fourier transforms realize these
+profiles on common bounded planar support.
+
+\section{A bounded normal realization is still not a spatial realization}
+This section is an optional strengthening of the scalar obstruction, not an
+identification with a Dirichlet operator.
+
+On the Hilbert space with $n_l$ basis states at level $l$, realize the block
+between levels $l<h$ by a real matrix whose entries have modulus
+$\sqrt{b_{lh}/[n_l n_h(x_h-x_l)]}$. For adjacent blocks, take signs from a
+rectangular submatrix of the Sylvester Hadamard matrix of order the least
+power of 2 not smaller than $\max(n_l,n_h)$. Its norm is at most
+$\sqrt{2\max(n_l,n_h)}$. Use its transpose for the reverse block and zero
+diagonal blocks. The first row of the head block can be all positive, as
+required for the preceding Gram matrix.
+
+Every adjacent block has norm at most 3, since $b_{l,l+1}\le4l^2$,
+$n_l\ge l$, and $x_{l+1}-x_l\ge l$. Thus their block-tridiagonal sum is
+bounded by 6. The extra head block is bounded. For a long-jump block even
+its Hilbert--Schmidt norm is at most
+\[
+ \sqrt{\frac{\varepsilon2^{-l}h^{-5}}{x_h-x_l}}
+ \le2\sqrt\varepsilon\,2^{-l/2}h^{-3},\qquad h\ge2l+4,
+\]
+because $x_h-x_l\ge(3/4)h^2$. These norms are summable over all long blocks.
+The resulting operator $Z$ is bounded and self-adjoint, with
+$|Z_{ij}|^2=a_{ij}$; a conservative bound is $\norm Z\le10$.
+Its columns belong to $\Dom H$ but not to $\Dom H^{3/2}$, by the moment and
+divergence statements. For the scaled copy use $Z/\sqrt3$.
+
+Even diagonal complex isotropy can be added without changing any normalized
+ratio. Double every state and set
+\[
+ U=\frac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix},
+ \qquad\widehat Z=Z\otimes U,\qquad\widehat H=H\otimes I_2.
+\]
+Then $U$ is symmetric and unitary, $U^2$ has zero diagonal, and
+$\widehat Z$ is symmetric and normal. Its squared entries split every
+$a_{ij}$ equally between the two new states. The moment identities, sources,
+Weyl coefficient, smoothing bounds and divergent tails persist; both area
+and the violating rank double. The cut now has $m=12$ and the same ratio.
+Its Gram family is unitarily equivalent to two copies of the previous one.
+Also
+\[
+ \sum_j(\lambda_j-\lambda_i)\widehat Z_{ij}^{\,2}=0
+\]
+for every row. The real and imaginary coordinate matrices commute, and their
+individual diagonal first-moment sums are each 1.
+
+These are still insufficient operator conditions. Actual multiplication by
+$z=x+iy$ satisfies the \emph{full polarized} identity
+\begin{equation}\label{polarized}
+ \sum_j(2\lambda_j-\lambda_i-\lambda_k)z_{ij}z_{jk}=0
+ \qquad\text{for all }i,k.
+\end{equation}
+It follows from $[z,[H,z]]=0$, since $\nabla z\cdot\nabla z=0$; products by
+bounded smooth coordinates preserve the required Dirichlet form and operator
+domains. The series converges by weighted Cauchy--Schwarz. Our specified
+normal realization fails this stronger condition. Interpreting double commutators
+as matrix quadratic forms on basis vectors, all their defining sums converge
+absolutely. In the doubled realization they factor as
+$[Z,[H,Z]]\otimes U^2$, whose entry
+between the two copies of a single state is $4i$, not zero. No invariance of the full operator domain under the abstract $Z$ is needed for this computation. The off-diagonal identities have not been imposed or disguised as scalar moments.
+
+\section{Completed checks, evidence boundaries, and next decision}
+\subsection{Computations actually performed}
+Three scripts and their outputs accompany this account.
+
+\texttt{domain\_checks.py/json} uses exact rational arithmetic. It verifies the
+first-three-square-mode overlap, a power-series certificate for $j_{0,1}^2<6$,
+and eight complete lattice counts for square-plus-disks domains. At $R=24$
+it retains every square mode used in Proposition~\ref{finitegeometry}.
+
+\texttt{flow\_probe.py/json} records a preliminary floating linear program on
+the \emph{fixed} two-copy spectrum. It searches for finite moment-preserving
+coefficient perturbations on $L$ levels in each copy. The largest increment
+found on the specified head-to-level-$L$ edge was approximately
+\[
+\begin{array}{c|rrrr}
+L&4&6&10&16\\\hline
+\text{increment}&0.00393327&0&0.0000510667&0.00000682112
+\end{array}
+\]
+The $L=24$ solver returned an unknown/infeasible status. These are diagnostic
+LP outputs, not exact feasibility or infeasibility certificates. In particular
+the zero at $L=6$ proves no infinite obstruction. The subsequent proof changes
+the spectrum and does not depend on these outputs.
+
+\texttt{tail\_repair\_checks.py/json} checks the altered flow divergence and
+both moment identities exactly for a ten-level rational truncation at
+$\varepsilon=1/1000$. It also verifies the polynomial recurrence and flux
+identity symbolically. Four 90-digit finite-truncation solves were completed:
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Last shortcut level & $\varepsilon$ & two-copy ratio & profile-weight sum\\
+\midrule
+16 & $10^{-2}$ & 0.967262640666 & 0.990947464463\\
+32 & $10^{-2}$ & 0.967262661893 & 0.990947117025\\
+64 & $10^{-2}$ & 0.967262668170 & 0.990947022850\\
+32 & $10^{-40}$ & 0.967262798954 & 0.990950300490\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest altered-row residual in these high-precision solves was below
+$2.5\cdot10^{-83}$. The asymptotic coefficient of each finite truncation is
+computed by its exact post-truncation recurrence; the separately recorded
+alternating-series tail bound is below $1.6\cdot10^{-18}$. This is \emph{not}
+a bound on the difference between a finite shortcut truncation and the
+infinite model. The $10^{-2}$ and $10^{-3}$ tests are outside the conservative
+proved range \eqref{eps}; they are not numerical extensions of the theorem.
+Only the infinite argument proves divergence and uniform positivity in all
+rows. No validated domain eigensolver was run.
+
+\subsection{Dependencies and distinctions}
+The supplied files 01--03 describe the multishift theorem and its scalar
+ceilings; no multishift certificate or external audit executable was rerun.
+Files 04--06 contain the mean-flat localization theorem and its graph and
+continuum dependencies. Their mean-flat conclusion is not used as a reduction
+of the unrestricted problem. Files 07--09 supply the area, band and scalar
+starting points used above. Their status as supplied, rather than previously
+independently audited, arguments is retained. The pertinent arguments were
+read and the scalar dependencies needed for the new theorem were rederived
+in this account. \texttt{Statement.lean} specifies the target; no Lean
+compilation or formal proof is claimed.
+
+The new tail theorem uses elementary sequence estimates, the contraction
+mapping principle, scalar convexity and finite matrix algebra. Its proof does
+not import the planar partition theorem, a Bergman--Hankel area theorem,
+scattering input, or a disk Riesz-mean comparison. For actual domains, only
+standard Dirichlet form calculus is used in the auxiliary moment discussion;
+the new geometric counterexample is evaluated by separated eigenvalues.
+
+Current primary-source checks found the published annulus theorem of Filonov,
+Levitin, Polterovich and Sher \cite[Theorem 1.1]{annuli} and the quantitative $\varepsilon$-loss work of
+Jiang and Lin \cite{JL}. They are not inputs to the new results, and no claim of a new
+literature-best all-domain coefficient is made. The AVP and commutator
+bibliographic records \cite{HPS,HS} are included for attribution; their general frameworks
+are not substitutes for the explicit derivations above.
+
+\subsection{Precise remaining gap and one next test}
+The all-domain inequality \eqref{target} remains unproved and undisproved in
+this attempt. The finite geometric result rules out the specific quadratic
+area bridge. The infinite construction proves that adding qualitative third
+coordinate-moment divergence to the specified scalar package still does not
+force sharp counting, even when a bounded normal square-root realization and
+diagonal complex isotropy are available. It does not rule out quantitatively
+stronger tail estimates or full spatial/phase compatibility.
+
+One informative next test is the following \emph{polarized phase-completion
+problem}. On the doubled repaired model, retain the eigenvalues and every
+squared modulus $|z_{ij}|^2=a_{ij}/2$. Determine whether phases can be chosen
+so that a bounded symmetric normal $Z$ satisfies \eqref{polarized} for every
+pair of indices in the complete first-twelve-state cut, while retaining its
+positive joint Gram condition. All tail sums must be included, not replaced
+by a finite Galerkin restriction. The explicitly constructed phases fail by
+$4i$ on a degenerate pair. An impossibility proof for \emph{all} phase choices
+would isolate a genuinely stronger compatibility constraint; a completion
+would show that this finite set of polarized identities is still insufficient.
+Neither outcome alone is a planar-domain realization.
+
+
+The infinite-tail perturbation and finite-domain simplification are additions to the source model. These arguments have not received an independent external audit.
+
+\begin{thebibliography}{99}
+\bibitem{brief} Supplied \texttt{START\_HERE(1).md}, updated 13 September 2026,
+particularly ``Subsequent density-profile work'' and the two concrete tests.
+\bibitem{S07} Supplied \texttt{07\_density\_defect.tex}, Sections 1--6;
+Section 6.2 is the original mixed-domain area obstruction.
+\bibitem{S08} Supplied \texttt{08\_spatial\_variance.tex}, Sections 2--7;
+Section 6 gives the square overlap counterexample and exact modulation remainder.
+\bibitem{S09} Supplied \texttt{09\_combined\_scalar\_obstruction.tex},
+Sections 2 and 4--6; Section 8 poses the infinite-tail perturbation test.
+\bibitem{S04} Supplied \texttt{04\_mean\_flat\_localization(1).md}, with
+\path{05_density_localization_bridge(1).md} and
+\path{06_planar_disjointization(1).md}.
+\bibitem{HPS} E. M. Harrell II, L. Provenzano and J. Stubbe,
+\emph{Complementary asymptotically sharp estimates for eigenvalue means of
+Laplacians}, IMRN 2021(11), 8405--8450, Theorem 2.1.
+\url{https://arxiv.org/abs/1806.10366}.
+\bibitem{HS} E. M. Harrell II and J. Stubbe,
+\emph{Trace identities for commutators, with applications to the distribution
+of eigenvalues}, Trans. AMS 363 (2011), 6385--6405.
+\url{https://arxiv.org/abs/0903.0563}.
+\bibitem{annuli} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. 113(2) (2026), e70425, Theorem 1.1.
+\url{https://doi.org/10.1112/jlms.70425}.
+\bibitem{JL} R. Jiang and F. Lin,
+\emph{P\'olya's conjecture up to $\varepsilon$-loss and quantitative estimates
+for the remainder of Weyl's law}, CPAM (2026), e70058.
+\url{https://arxiv.org/abs/2507.04307}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{planar-polya-research-account-and-reproducible-checks}{%
+\section{Planar Polya: research account and reproducible checks}\label{planar-polya-research-account-and-reproducible-checks}}
+
+The all-domain conjecture is not proved or disproved in this account.
+
+\hypertarget{results}{%
+\subsection{Results}\label{results}}
+
+The report contains an explicit rank-530 counterexample to an auxiliary quadratic area inequality, not to Polya. It also gives an infinite scalar construction with exact lower coordinate moments, strictly positive summable trace sources, the assigned Weyl coefficient, sharp positive-order smoothing bounds, divergent third coordinate moments in every row, and all the specified one-cut frame constraints. The eigenvalues are permitted to move by an explicitly controlled small amount. The model is not a Dirichlet-domain realization.
+
+The infinite result is an analytic proof. Finite computations are checks, not a replacement for its uniform estimates. No independent external audit or Lean formalization is claimed.
+
+\hypertarget{file-index}{%
+\subsection{File index}\label{file-index}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+File\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Contents\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{research\_account.pdf}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Complete 15-page mathematical account, proofs, dependencies, unsuccessful mechanisms, and one next test. No special software beyond a PDF reader is needed.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{research\_account.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Standalone editable LaTeX source of the report.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{domain\_checks.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Standard-library exact rational calculations for the square overlap obstruction, Bessel bound, eight complete square counts, and the explicit rank-530 certificate.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{domain\_checks.json}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+All 424 square modes in the rank-530 example, all other tested lattice counts, and exact certificate fractions.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{tail\_repair\_checks.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact rational finite-flow and symbolic checks, followed by four 90-digit finite-truncation diagnostics.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{tail\_repair\_checks.json}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact finite eigenvalues and flows, high-precision levels, sources, residuals, frame margins, and asymptotic-coefficient tail bounds.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{flow\_probe.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Preliminary floating linear programs for the fixed two-copy spectrum. These do not enter the proof.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{flow\_probe.json}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Completed solver records, including zero and failed/unknown results; none is an exact LP certificate.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{environment.json}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Python and package versions actually used.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{source\_manifest.json}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Names, byte sizes, and SHA-256 hashes of the eleven supplied inputs. No input is redistributed or modified in this package.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{SHA256SUMS}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Hashes of the delivered files, other than this hash list itself.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{reproducing-the-exact-geometric-calculation}{%
+\subsection{Reproducing the exact geometric calculation}\label{reproducing-the-exact-geometric-calculation}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Unzip the package. The resulting folder is named \texttt{polya\_research}.
+\item
+  On a Mac, open Terminal. Type \texttt{cd}, including the trailing space, drag the \texttt{polya\_research} folder from Finder into the Terminal window, then press Return. This selects the folder containing the scripts.
+\item
+  Enter \texttt{python3\ -\/-version}. The successful result is a Python 3 version number. The scripts were tested with the version recorded in \texttt{environment.json}.
+\item
+  Run:
+\end{enumerate}
+
+\begin{verbatim}
+python3 -B domain_checks.py
+\end{verbatim}
+
+The script uses only Python's standard library. It checks every exact assertion, prints the eight tested domain summaries, and recreates \texttt{domain\_checks.json} in the same folder. The \texttt{rank\_530\_certificate} entry must contain:
+
+\begin{verbatim}
+m: 530
+S_square: 61507/288
+auxiliary_ratio_strict_upper: 185993753/188764800
+gap_below_99_over_100: 883399/188764800
+actual_polya_ratio_strict_lower: 269/265
+all_assertions_passed: true
+\end{verbatim}
+
+This demonstrates why the example refutes the auxiliary inequality while satisfying Polya at that cut.
+
+\hypertarget{reproducing-the-remaining-computations}{%
+\subsection{Reproducing the remaining computations}\label{reproducing-the-remaining-computations}}
+
+These two scripts need additional Python packages. From the same folder, the following commands create a separate local Python environment and install them:
+
+\begin{verbatim}
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install numpy scipy sympy mpmath
+\end{verbatim}
+
+Then run:
+
+\begin{verbatim}
+python3 -B tail_repair_checks.py
+python3 -B flow_probe.py
+\end{verbatim}
+
+Each script writes only its correspondingly named JSON output next to itself. The first prints four finite-truncation summaries. Its exact finite checks must pass without an assertion error. The second prints five solver records. Numerical LP details can vary with SciPy/HiGHS versions; in the recorded run, the 24-level case did not return a successful solution. This is a retained unsuccessful diagnostic, not a rigorous infeasibility result.
+
+The original output JSON files are already supplied, so no rerun is needed to inspect the data. Save a copy first to compare a rerun with the delivered numerical output. The \texttt{-B} option prevents creation of Python bytecode cache files. Run \texttt{deactivate} to leave the optional local environment.
+
+\hypertarget{evidence-boundaries}{%
+\subsection{Evidence boundaries}\label{evidence-boundaries}}
+
+The exact ten-level flow test uses epsilon = 1/1000. Three high-precision runs use epsilon = 1/100, and a fourth uses epsilon = 10\^{}(-40). Only the analytic proof establishes the infinite construction for 0 \textless{} epsilon \textless= 10\^{}(-40). The larger finite parameters do not extend that theorem.
+
+The recorded alternating-series error bounds concern the asymptotic coefficient of each \emph{finite shortcut truncation}, after its unperturbed recurrence resumes. They do not estimate the error between a finite shortcut truncation and the infinite construction.
+
+No conforming finite-element eigenvalue calculation, validated continuum spectrum, periodic count, external certificate replay, or Lean build was performed. The complete infinite proof does not depend on the linear programs or the high-precision solves.
+
+\end{document}

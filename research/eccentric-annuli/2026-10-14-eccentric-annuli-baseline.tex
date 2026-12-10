@@ -1,0 +1,164 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\hypertarget{concentric-benchmark-and-rigorous-eccentric-annulus-disk-screens}{%
+\section{Concentric benchmark and rigorous eccentric-annulus disk screens}\label{concentric-benchmark-and-rigorous-eccentric-annulus-disk-screens}}
+
+Prepared 14 October 2026 (America/Los\_Angeles).
+
+This branch supplies the concentric comparator for the concurrent eccentric-annulus counterexample search. It also proves a finite-region exclusion by a fresh interval computation:
+
+\[
+  \lambda_k\!\left(B(0,1)\setminus\overline{B((d,0),r)}\right)
+  >\frac{4k}{1-r^2}
+  \quad
+  (0<r\le2/5,\ 0\le d<1-r,\ 1\le k\le2000).
+\]
+
+The radius interval and all offsets are covered, not merely sampled. This statement does not cover larger ranks, larger holes, or the entire eccentric-annulus family. The independent numerical concentric search found no violation, as expected from the published concentric theorem; its spectra and local minima are diagnostic floating-point results, separately from the rigorous disk screen.
+
+\hypertarget{1-exact-comparison-and-finite-certificate}{%
+\subsection{1. Exact comparison and finite certificate}\label{1-exact-comparison-and-finite-certificate}}
+
+Write \(\mathcal D(E)=N_{B(0,1)}(E)\) for the \textbf{inclusive energy count} in this report. Extending by zero the Dirichlet form domains of the perforated domain and its removed disk gives an orthogonal subspace of the outer-disk form domain. The min--max principle therefore gives
+
+\[
+ N_{r,d}(E)+\mathcal D(r^2E)\le\mathcal D(E).
+\]
+
+For a rational interval \(a\le r\le b\), put \(E_k(r)=4k/(1-r^2)\). Both \(E_k(r)\) and \(r^2E_k(r)\) increase with \(r\), so
+
+\[
+ N_{r,d}(E_k(r))
+ \le\mathcal D(E_k(b))-\mathcal D(a^2E_k(a)).
+\]
+
+The certificate checks that the right side is at most \(k-1\), simultaneously for every integer \(1\le k\le2000\), on \textbf{24 rational intervals} whose exact endpoints join to cover \([0,2/5]\). The zero-radius endpoint serves only as the disk comparison endpoint. Every admissible positive-radius eccentric annulus is covered uniformly in its center.
+
+The \href{2026-10-14-eccentric-annuli-baseline/computations/certify_disk_screen.py}{root-count script} evaluates Bessel functions using Arb, then isolates every relevant positive zero. Its completeness argument is elementary. For \(u(x)=\sqrt{x}J_m(x)\),
+
+\[
+ u''+\left(1-\frac{m^2-1/4}{x^2}\right)u=0.
+\]
+
+For \(m\ge1\), the coefficient is at most one. Integrating between two successive zeros and applying the interval Poincaré inequality gives a zero spacing of at least \(\pi\). Positivity and convexity, starting with \(u(x)\sim c x^{m+1/2}\), exclude a zero before \(\sqrt{m^2-1/4}\). The scan starts at \(m-1\) for \(m\ge2\), and at \(1/2\) for \(m=1\), both before this threshold. For \(m=0\), the alternating series proves \(J_0>0\) on \([0,2]\); thereafter the transformed coefficient is at most \(17/16\), so consecutive zeros have separation at least \(4\pi/\sqrt{17}>3\).
+
+Thus every mesh cell of length at most two contains at most one zero. Arb signs at every mesh endpoint identify exactly the cells containing a root. A second pair of certified signs encloses each root in a narrow interval with exact dyadic endpoints. No root is inferred solely from a floating-point root finder. Modes \(m\ge T\) cannot contribute below frequency \(T\), since their disk Rayleigh quotient is strictly greater than \(m^2\). The core catalog reaches \(T=100\), beyond every threshold needed for the radius cover.
+
+The \href{2026-10-14-eccentric-annuli-baseline/computations/certified_disk_screen_core.json}{core receipt} records 5,186 successful certified signs at 128-bit precision, all root brackets, and exact counts at the nine selected radii through \(2/5\). The \href{2026-10-14-eccentric-annuli-baseline/computations/certify_radius_cover.py}{radius-cover script} uses floating arithmetic only to propose count indices. It verifies every proposed outer upper count and inner lower count by exact rational comparison with the squared dyadic root brackets, and checks every interval join exactly. Its \href{2026-10-14-eccentric-annuli-baseline/computations/certified_radius_cover.json}{receipt} retains every interval and every count used. It tested 47 boxes and accepted 24, with no uncovered box.
+
+The certificate depends on the displayed min--max/Sturm arguments, the implementations, exact Python rational arithmetic, and Arb's certified special-function enclosures. It is not a proof-assistant formalization. No asymptotic disk remainder, supplied small-hole theorem, simply connected preprint theorem, or eccentric-domain numerical eigensolver enters this finite-region proof.
+
+A separate \href{2026-10-14-eccentric-annuli-baseline/computations/certified_disk_screen_wide.json}{wide-radius receipt} certifies the disk screen at the exact radii \(0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.925,0.95,0.975,0.99\), through rank 2,000. It uses 204,043 signed evaluations, adaptive precision up to 512 bits, and frequency cutoff 637. Unlike the core cover, this part concerns only the listed radii. The respective numbers of ranks left unresolved by disk subtraction are \textbf{1, 2, 3, 5, 11, 13, 30, 48, 105, 218, 344, 476, 675, 857}. Every other rank through 2,000 is certified for every offset at the stated radius. All residual ranks and the required additional negative indices are saved explicitly.
+
+An independent check replayed the core signed root mesh and obtained the identical complete root-bracket catalog. An independent check also verified all 48,000 rank/interval count inequalities and exact radius-cover joins. These independent computational replays strengthen implementation checking; they are not a proof-assistant formalization.
+
+\hypertarget{2-concentric-spectra-and-comparison-conventions}{%
+\subsection{2. Concentric spectra and comparison conventions}\label{2-concentric-spectra-and-comparison-conventions}}
+
+For a concentric annulus the positive frequencies are the zeros of
+
+\[
+ J_m(t)Y_m(rt)-Y_m(t)J_m(rt)=0,
+\]
+
+with angular multiplicity one when \(m=0\) and two when \(m\ge1\). The script enumerates roots for every contributing angular mode, merges all modes, and retains the first 2,000 eigenvalues with multiplicities. The ratio and additive deficit are
+
+\[
+ R_k(r)=\frac{(1-r^2)\lambda_k(r,0)}{4k},
+ \qquad D_k=k(R_k-1).
+\]
+
+A violation requires \(R_k<1\). Relative closeness across rank ranges must use the same rank cap: Weyl asymptotics make \(R_k\to1\) at large rank on each fixed smooth annulus. A minimum over all unbounded ranks is consequently not a useful finite-search comparator. For a same-radius, same-rank eccentric comparison, the fraction of concentric gap removed is \((R_k(r,0)-R_k(r,d))/(R_k(r,0)-1)\).
+
+The initial broad scan covers 97 radii, supplemented by four exact FEM-matching radii, with full first-2,000 spectra saved in \texttt{computations/spectrum\_r*.npz}. Each archive contains \texttt{r} and the array \texttt{modes}, whose columns are eigenvalue, nonnegative angular order, radial index, and real angular parity. Additional local minimization used five independent radius seeds at each rank cap 100, 256, 512, 1000 and 2000. These optimizations are local numerical refinements, not certificates of a global minimum in the radius variable.
+
+The \href{2026-10-14-eccentric-annuli-baseline/computations/verification.json}{verification receipt} repeats the five selected optimized spectra with an independent frequency mesh spacing. The maximum relative difference is below \(2.1\times10^{-13}\); angular/radial labels agree. This is a numerical enumeration/convergence check, not a lower spectral enclosure for an eccentric domain. The best grid point can be better than the best locally optimized point; comparisons must take both into account.
+
+An additional \textbf{881-radius scan} concentrates on rank cap 256, using radius increments 0.001 through 0.8, increments 0.0025 through 0.99, small-radius controls, and 0.995/0.999. Eighteen local refinements near the best separated minima check the restricted comparator \(r\ge0.145\). The full spectra are in \href{2026-10-14-eccentric-annuli-baseline/computations/dense_cap256_spectra.npz}{dense\_cap256\_spectra.npz}, with its \href{2026-10-14-eccentric-annuli-baseline/computations/dense_cap256_summary.json}{summary}. The combined best observed positive-radius concentric values are:
+
+\begin{longtable}{@{}rrrrr@{}}
+\toprule
+Rank cap & Radius & Witness rank & Smallest observed \(R_k\) & Relative gap\tabularnewline
+\midrule
+\endhead
+100 & 0.000598707302 & 90 & 1.068850054585 & 6.885005\%\tabularnewline
+256 & 0.005315579511 & 248 & 1.045941897116 & 4.594190\%\tabularnewline
+512 & 0.077919152453 & 412 & 1.036262879841 & 3.626288\%\tabularnewline
+1000 & 0.049289038419 & 975 & 1.027171208952 & 2.717121\%\tabularnewline
+2000 & 0.005000000000 & 1938 & 1.019504717466 & 1.950472\%\tabularnewline
+\bottomrule
+\end{longtable}
+
+At caps 1000 and 2000 the disk limit is slightly closer, with ratios 1.027059916034 at rank 938 and 1.019477069757 at rank 1483. The positive-radius rows are minima \textbf{found}, not globally optimality-certified minima. At cap 256 with \(r\ge0.145\), the dense search and refinements instead find \(r=0.206332276167\), \(k=246\), \(R=1.057292433881\). Thus a moderately sized eccentric hole can improve that restricted concentric benchmark without improving the unrestricted small-hole benchmark. The \href{2026-10-14-eccentric-annuli-baseline/computations/combined_summary.json}{combined summary} keeps these comparisons separate.
+
+For the coordinating search's supplied comparison point \(r=0.17580432573879845\), the same-radius concentric value at rank 249 is 1.080889439600; its best value through rank 256 is 1.060867522644 at rank 248. The supplied eccentric value 1.056607010615 would reduce the same-radius/same-rank gap by 30.0193\%, the same-radius minimum gap by 6.99965\%, and the restricted optimized annulus gap by 1.19636\%. It remains farther from one than the unrestricted small-hole annulus above. The \href{2026-10-14-eccentric-annuli-baseline/computations/eccentric_finalist_concentric.npz}{matching archive}, \href{2026-10-14-eccentric-annuli-baseline/computations/eccentric_finalist_matching.json}{comparison receipt}, and \href{2026-10-14-eccentric-annuli-baseline/computations/compare_finalist.py}{reproduction script} retain the computation. The eccentric value was supplied by the coordinating investigation, not recomputed here; that investigation may find better later candidates.
+
+A later comparison point has \(r=0.14674082964423674\), \(\eta=d/(1-r)=0.09921393181052812\), and refined supplied eccentric ratio \(R_{252}=1.0541275169446926\). At that exact radius, the concentric ratio is \(R_{252}=1.078352963005255\), and the concentric minimum through rank 256 is \(R_{167}=1.060503842034531\). The respective reductions in distance from the bound are therefore \textbf{30.9184\%} at the same radius and rank, \textbf{10.5387\%} against the same-radius minimum, and \textbf{5.52414\%} against the optimized concentric comparator restricted to \(r\ge0.145\). The unrestricted small-hole concentric comparator remains closer. The \href{2026-10-14-eccentric-annuli-baseline/computations/eccentric_refined_finalist_concentric.npz}{new matching archive} and \href{2026-10-14-eccentric-annuli-baseline/computations/eccentric_refined_finalist_matching.json}{new receipt} preserve this distinct point; the eccentric numerical convergence checks belong to the coordinating investigation. The 40-radial/64-angular refinement changed its earlier 30-radial/48-angular value by approximately \(1.18\times10^{-9}\); the concentric values were unchanged.
+
+At \(r=0.175\), the concentric value at rank 978 is 1.039500416730; its minima through ranks 1000 and 1024 are respectively 1.032963486212 at rank 940 and 1.030524130304 at rank 1013. These distinct caps should not be interchanged in a high-rank eccentric comparison; \href{2026-10-14-eccentric-annuli-baseline/computations/highrank_matching.json}{highrank\_matching.json} records the numbers.
+
+\hypertarget{3-parameter-selection-consequences}{%
+\subsection{3. Parameter-selection consequences}\label{3-parameter-selection-consequences}}
+
+The certified interval \(0<r\le0.4\) removes every eccentricity through rank 2,000. It is therefore unnecessary to spend eccentric-domain eigensolves on a counterexample in this region at those ranks, although such solves remain useful controls and closeness comparisons.
+
+The floating-point preliminary screen in \href{2026-10-14-eccentric-annuli-baseline/computations/disk_screen.json}{disk\_screen.json} retains only rank 16 at \(r=0.425\), and only rank 3 at \(r=0.475\). The later rigorous wide-radius computation retains only rank 3 at \(r=0.45\), only ranks 3 and 11 at \(r=0.5\), and only ranks 1, 5, 17, 30 and 96 at \(r=0.6\). Survival of this necessary screen indicates loss in disk subtraction, not evidence of a counterexample. The first two ranks are also subject to the familiar universal isoperimetric bounds, independently of this screen.
+
+The first floating-point disk-screen loss below \(r\approx0.447\) occurs near \(r=0.410087080427838\), rank 16, when its Pólya threshold meets the disk eigenvalue \(\lambda_{17}\approx76.9389283336474\). The next occurs near \(r=0.427400311281417\), rank 3. These event locations are diagnostic calculations, not additional certified radius boundaries.
+
+Above \(r=0.8\), residual ranks become more numerous, and at thin radii they persist through rank 2,000. For example, the certified screen leaves 68 ranks in 1001--2000 at \(r=0.9\), 184 at \(r=0.95\), and 409 at \(r=0.99\). Full rank lists are retained. Thin annuli can have quite large relative gaps at modest rank, so large reductions caused by displacement should also be reported in absolute distance from \(R=1\), not only as a percentage improvement over their concentric counterpart.
+
+\hypertarget{4-reproduction-and-evidence-limits}{%
+\subsection{4. Reproduction and evidence limits}\label{4-reproduction-and-evidence-limits}}
+
+Use Python 3.9 with \href{2026-10-14-eccentric-annuli-baseline/computations/requirements.txt}{requirements.txt}. From \texttt{research/eccentric-annuli/2026-10-14-eccentric-annuli-baseline/computations/}, run \texttt{annulus\_baseline.py\ -\/-stage\ broad}, then \texttt{-\/-stage\ extras}, \texttt{-\/-stage\ optimize}, and \texttt{-\/-stage\ verify}. Run \texttt{refine\_cap256.py} for the denser rank-256 comparator, then \texttt{summarize.py} to collect all observed minima. Run \texttt{annulus\_baseline.py\ -\/-stage\ screen} for the preliminary floating count lists. For the rigorous finite-region result, run \texttt{certify\_disk\_screen.py\ -\/-group\ core}, followed by \texttt{certify\_radius\_cover.py}; the second receipt hashes the first, so replay the cover after regenerating the core receipt. \texttt{-\/-group\ wide} separately handles the larger selected radii. All scripts locate output beside themselves.
+
+The concentric reference spectra use exact circular geometry and numerical separated roots. They do not inherit finite-element boundary approximation error, but root enumeration and optimization remain floating-point diagnostics unless explicitly covered by the Arb disk certificate. No external literature proof was newly audited or used to declare the eccentric family solved. No shared project guide, prior research source, or concurrent investigator's artifact was edited.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: supply complete-multiplicity concentric benchmarks and necessary disk-count screens for the eccentric-annulus counterexample search; prove the finite parameter region stated at the beginning.
+\item
+  Status: \textbf{proved by a computer-assisted certificate} for every \(0<r\le2/5\), every admissible center, and \(k\le2000\); \textbf{diagnostic numerical evidence} for the concentric optimization; the full eccentric-annulus conjecture remains \textbf{open}.
+\item
+  Hypotheses, conventions, and domain or data regime: unit outer disk; one strictly interior closed circular hole; Friedrichs Dirichlet eigenvalues; inclusive counts; angular multiplicities retained.
+\item
+  Inputs read and canonical dependencies: project README/strategy and relevant source-map/research-index/failed-route entries; circular-contact report; eccentric-annulus roadmap's disk subtraction and parameter definitions; prior separated annulus computation. The finite certificate's needed mathematical arguments are reproduced above.
+\item
+  Established result or first unresolved implication: 24 exact rational radius boxes certify all offsets and ranks through 2,000 for \(r\le0.4\). Outside this region, neither a failed disk screen nor favorable approximate eccentric eigenvalues constitute a proof or a counterexample.
+\item
+  Attempts ruled out, with the precise obstruction: rank-independent comparison of closeness confuses the ordinary large-rank approach to one with geometric improvement; disk-screen failure only reflects the inequality's loss; local minimization does not certify a global radial minimum.
+\item
+  Files created or changed: only this new investigation directory, its report, scripts, receipts, complete separated spectra and console logs.
+\item
+  Numerical evidence and unavailable material: broad and locally refined concentric spectra through 2,000; exact disk-root enclosures and full rational cover receipts. No eccentric spectral lower enclosures or all-rank finite cutoff supplied here.
+\item
+  Checks actually completed and their limits: signed complete disk root meshes, rational threshold comparisons and interval coverage; alternate-mesh separated-root agreement. Numerical and rigorous portions remain explicitly distinct.
+\item
+  Next decisive calculation or lemma: evaluate the genuinely residual ranks for intermediate/large holes using an eccentric-domain method with complete modes, then validate any near-threshold candidate with conforming trial spaces or independent spectral bounds.
+\end{itemize}
+
+\end{document}

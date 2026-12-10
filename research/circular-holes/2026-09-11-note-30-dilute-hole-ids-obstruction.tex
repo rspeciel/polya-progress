@@ -1,0 +1,451 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+\newcommand{\BZ}{\mathcal B}
+\newcommand{\T}{{\mathbb T_\Lambda}}
+\newcommand{\IDS}{\mathcal N}
+\title{The full counting cost of dilute planar Dirichlet holes\\
+\large A fixed-energy obstruction for periodic counterexample searches}
+\author{Working research notes}
+\date{5 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For finitely many separated Dirichlet holes shrinking at fixed power
+rates in a fixed planar lattice, we compute the first correction to
+the integrated density of states at every fixed positive energy.
+Each hole costs \(1/(2p|\log r|)\) states per cell when its linear scale
+is \(r^p\). The area saving is smaller than this logarithmic cost.
+The proof includes the mass correction, uniform finite-rank control,
+and the contribution near intersections of free Bloch energy curves.
+This excludes a fixed-energy dilute-hole counterexample mechanism,
+but gives neither a usable finite-radius threshold nor control of a
+joint high-energy and shrinking-hole limit.
+\end{abstract}
+
+\section{Statement and scope}
+\status{\StatusProved\ under the fixed-geometry hypotheses below}
+Fix a lattice \(\Lambda\subset\R^2\) of covolume \(A_0\), and identify
+its quotient with the flat torus \(\T\). Fix \(s\ge1\), and let
+\(x_1,\ldots,x_s\) be
+distinct torus points. Let each \(K_\ell\) be a fixed bounded Lipschitz
+open set containing the origin, and fix \(p_\ell>0\).
+For sufficiently small \(r>0\) the holes
+\[
+ H_{\ell,r}=x_\ell+r^{p_\ell}\overline{K_\ell}
+\]
+are disjoint and contained in disjoint coordinate neighborhoods.
+Their complement is the material domain on the torus, periodically
+extended to the plane. Define
+\[
+ \mathcal V_r=\{u\in H^1(\T):u=0\text{ a.e. on every }H_{\ell,r}\},
+\]
+with zero extension across holes, and let \(A_r(q)\) be the Dirichlet
+operator associated with
+\[
+ a_q(u,v)=\int_\T(\nabla+iq)u\cdot
+                          \overline{(\nabla+iq)v},\qquad u,v\in\mathcal V_r.
+\]
+Here \(q\) ranges over a physical Brillouin cell \(\BZ\) for the
+reciprocal lattice \(\Lambda^*\), where
+\(|\BZ|=4\pi^2/A_0\).
+Write
+\[
+ \IDS_r(E)=\frac1{|\BZ|}\int_\BZ
+        \#\{j:\lambda_{j,r}(q)<E\}\dd q,\qquad
+ S=\sum_{\ell=1}^s\frac1{p_\ell}.
+\]
+
+\begin{theorem}\label{thm:ids}
+For each fixed \(E>0\), as \(r\downarrow0\),
+\begin{equation}\label{eq:ids}
+ \IDS_r(E)=\frac{A_0E}{4\pi}
+             -\frac{S}{2|\log r|}
+             +o(|\log r|^{-1}).
+\end{equation}
+The exact material area is
+\[
+ A_r=A_0-\sum_{\ell=1}^s|K_\ell|r^{2p_\ell}.
+\]
+In particular, \(\IDS_r(E)<A_rE/(4\pi)\) for every sufficiently
+small \(r>0\), with \(E\) and the displayed geometry fixed.
+\end{theorem}
+
+The remainder and the threshold may depend on \(E,\Lambda,K_\ell,x_\ell\)
+and \(p_\ell\). The theorem is not uniform as \(E\to0\), \(E\to\infty\),
+centers approach one another, shapes degenerate, or exponents vary.
+In particular it does not decide a wavelength-scale regime such as
+\(E\asymp r^{-2}\), or the finite parameter \(r=.14\) tested in note 28.
+No claim of novelty is made.
+
+\section{Capacity and the full mass correction}
+Put \(\eps=|\log r|^{-1}\) and
+\[
+ b_q(u,v)=a_q(u,v)+\langle u,v\rangle_{L^2(\T)}.
+\]
+For \(q\) in a compact set these forms are uniformly equivalent to
+the \(H^1\) norm. Let \(P_{r,q}\) be the \(b_q\)-orthogonal projection
+of \(H^1(\T)\) onto \(\mathcal V_r\).
+The free eigenfunctions and eigenvalues are
+\[
+ u_G(x)=A_0^{-1/2}e^{iG\cdot x},\qquad
+ \lambda_G(q)=|G+q|^2,\qquad G\in\Lambda^*.
+\]
+For fixed \(G\), set
+\[
+ f=u_G-P_{r,q}u_G,\qquad c=b_q(f,f),\qquad w=P_{r,q}u_G.
+\]
+Only finitely many \(G\)'s are relevant to any fixed energy window.
+
+\begin{lemma}\label{lem:capacity}
+Uniformly for \(q\) in compact sets and \(G\) in any fixed finite set,
+\begin{equation}\label{eq:cap}
+ c=\frac{2\pi}{A_0}S\eps+o(\eps),\qquad
+ \|f\|_{L^2}^2=o(c).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose pairwise disjoint fixed balls of radius \(R\) around the centers.
+There are positive constants \(\alpha_\ell,\beta_\ell\) such that
+\[
+ B(0,\alpha_\ell)\subset K_\ell\subset B(0,\beta_\ell).
+\]
+In the \(\ell\)-th ball let \(\chi_{\ell,r}\) equal one up to radius
+\(\beta_\ell r^{p_\ell}\), decrease logarithmically to zero at \(R\),
+and vanish outside. Then
+\begin{align*}
+ \int|\nabla\chi_{\ell,r}|^2
+  &=\frac{2\pi}{p_\ell|\log r|+O(1)},\\
+ \int|\chi_{\ell,r}|^2&=O(\eps^2)+O(r^{2p_\ell}).
+\end{align*}
+The function \(\sum_\ell\chi_{\ell,r}u_G\) has the same prescribed
+values as \(u_G\) on the holes. Projection minimizes \(b_q(f,f)\)
+among functions with those values. Since \(\chi_{\ell,r}\) is real,
+the mixed term between \(\nabla\chi_{\ell,r}\) and
+\(i(G+q)\chi_{\ell,r}\) has zero real part. Therefore
+\[
+ c\le \frac1{A_0}\sum_\ell\left(
+ \int|\nabla\chi_{\ell,r}|^2+
+ (\lambda_G(q)+1)\int|\chi_{\ell,r}|^2\right)
+ =\frac{2\pi S}{A_0}\eps+o(\eps).
+\]
+In particular \(c=O(\eps)\), uniformly as asserted.
+
+For the mass assertion, consider \(g=f/\sqrt c\); \(c>0\) since
+\(u_G\) is nonzero on every hole. This is uniformly bounded in \(H^1\).
+Along any sequence \(r\to0\), pass to a subsequence with \(q\to q_*\),
+constant \(G\), and weak \(H^1\), strong \(L^2\) limit \(g_*\).
+Every smooth test function vanishing near all the centers belongs to
+\(\mathcal V_r\) for sufficiently small \(r\). Orthogonality gives
+\(b_{q_*}(g_*,v)=0\) for all such tests. Finite sets have zero
+\(H^1\)-capacity in dimension two, as the same logarithmic cutoffs
+show, so these tests are dense in \(H^1(\T)\).
+Coercivity implies \(g_*=0\). Compactness then proves
+\(\|f\|_2^2=o(c)\); the subsequence argument also proves uniformity.
+It follows that
+\[
+ c=\int|\nabla f|^2+o(c),
+\]
+since the magnetic cross term is bounded by
+\(2|q|\|f\|_2\|\nabla f\|_2=o(c)\).
+
+For the lower bound use the disjoint annuli with inner radii
+\(\alpha_\ell r^{p_\ell}\) and outer radius \(R\). The angular mean
+\(\bar f_\ell(\rho)\) obeys the radial Cauchy--Schwarz estimate
+\[
+ \int_{\text{annulus }\ell}|\nabla f|^2
+ \ge
+ \frac{2\pi|\bar f_\ell(R)-
+       \bar f_\ell(\alpha_\ell r^{p_\ell})|^2}
+      {\log(R/(\alpha_\ell r^{p_\ell}))}.
+\]
+The outer trace tends to zero because \(\|f\|_{H^1}=O(\sqrt\eps)\).
+The inner trace equals that of \(u_G\), since \(f=u_G\) in the hole,
+and its mean tends to \(u_G(x_\ell)\). Its modulus squared is
+\(1/A_0\), independently of \(q,G,\ell\).
+Summing the annular bounds gives
+\[
+ \int|\nabla f|^2\ge\frac{2\pi S}{A_0}\eps+o(\eps).
+\]
+Together with the upper bound and mass estimate this proves
+\eqref{eq:cap}.
+\end{proof}
+
+Projection orthogonality yields the exact identities, with
+\(\lambda=\lambda_G(q)\),
+\begin{align}
+ b_q(f,u_G)&=c,\qquad
+ \langle f,u_G\rangle=c/(\lambda+1),\label{eq:cross}\\
+ \|w\|_2^2&=1-\frac{2c}{\lambda+1}+\|f\|_2^2,\label{eq:mass}\\
+ \frac{a_q(w,w)}{\|w\|_2^2}-\lambda
+ &=\frac{c-(\lambda+1)\|f\|_2^2}{\|w\|_2^2}
+ =c+o(c).\label{eq:rayleigh}
+\end{align}
+Here \eqref{eq:cross} is real; the same formulas hold under either
+consistent complex inner-product convention.
+Thus even this simple-mode calculation includes the lower-order change
+in the denominator and the nonzero energy and mass cross terms.
+
+\section{Uniform finite-rank control and simple branches}
+Before using \eqref{eq:rayleigh} as an eigenvalue asymptotic, we need
+both a spectral gap and a bound that remains valid at crossings.
+
+\begin{lemma}\label{lem:uniform}
+For each fixed energy window and all relevant ordered free eigenvalues,
+uniformly in \(q\in\BZ\),
+\[
+ 0\le\lambda_{j,r}(q)-\lambda_{j,0}(q)\le C\eps.
+\]
+\end{lemma}
+\begin{proof}
+Restriction to \(\mathcal V_r\) gives the lower inequality. Choose the
+finite set of reciprocal vectors containing all free eigenfunctions
+needed throughout the window and throughout \(\BZ\).
+Multiply their span by \(1-\sum_\ell\chi_{\ell,r}\), using the same
+cutoffs as above. This is a conforming trial space. On the finite
+span, the full mass matrix differs from the identity by \(O(\eps)\):
+the integrals of \(\chi_{\ell,r}\) are \(O(\eps)\).
+The full energy matrix differs from the free diagonal by \(O(\eps)\).
+Indeed, \(\int|\nabla\chi_{\ell,r}|^2=O(\eps)\),
+\(\int|\nabla\chi_{\ell,r}|=O(\eps)\), and all plane waves and their
+derivatives in this finite set are uniformly bounded.
+These estimates include all off-diagonal entries and are uniform in
+\(q\). The mass matrix is positive definite for small \(r\), so the
+trial dimension is preserved. Applying min--max to the image of each
+free initial eigenspace proves the upper inequality, including at
+multiple eigenvalues.
+\end{proof}
+
+On a compact set of phases where the free eigenvalue \(\lambda_G(q)\)
+is simple and separated from the other free eigenvalues by a fixed
+positive gap, Lemma~\ref{lem:uniform} preserves that gap for small \(r\).
+Moreover \(w\) belongs to the operator domain of \(A_r(q)\), since
+the projection identity against \(v\in\mathcal V_r\) gives
+\begin{equation}\label{eq:residual}
+ (A_r(q)-\lambda)w=(\lambda+1)f
+ \quad\text{on the material domain}.
+\end{equation}
+The squared \(L^2\) residual is \(o(c)\) by Lemma~\ref{lem:capacity}.
+The same holds after centering at the Rayleigh quotient, because
+its difference from \(\lambda\) is \(O(c)\).
+For completeness, expand the normalized \(w\) in the eigenbasis of
+\(A_r(q)\). All coefficients outside the unique eigenvalue near
+\(\lambda\) contribute to the expectation error by at most a constant
+times the squared residual divided by the preserved gap.
+This follows from
+\(|t-\lambda_{j,r}|\le C|t-\mathcal R(w)|^2\) on the remaining
+spectrum, with \(C\) uniform for the fixed gap. Thus
+\(\mathcal R(w)-\lambda_{j,r}=o(c)\), with no ground-state
+assumption. We conclude uniformly on this compact phase set that
+\begin{equation}\label{eq:branch}
+ \lambda_{j,r}(q)=\lambda_G(q)+d\eps+o(\eps),
+ \qquad d=\frac{2\pi S}{A_0}.
+\end{equation}
+We have not asserted \eqref{eq:branch} at a free multiple eigenvalue.
+The next step accounts for those phases in the full count.
+
+\section{Averaging over all branches and their crossings}
+\begin{proof}[Proof of Theorem~\ref{thm:ids}]
+Unfolding reciprocal translates gives the free count exactly:
+\[
+ \IDS_0(E)
+ =\frac1{|\BZ|}\sum_G\int_\BZ
+                \mathbf1_{\{|G+q|^2<E\}}\dd q
+ =\frac{\pi E}{|\BZ|}=\frac{A_0E}{4\pi}.
+\]
+For fixed \(E>0\), only finitely many free energy circles
+\(|G+q|^2=E\) meet \(\BZ\). Distinct circles have finitely many
+intersections and no common arc. Work in finitely many local charts
+to avoid artificial Brillouin-cell seams.
+
+Remove radius-\(\eta\) neighborhoods of all circle intersections.
+On the remaining arcs, the free eigenvalue at energy \(E\) has a
+uniform positive spectral gap. The expansion \eqref{eq:branch}
+therefore holds uniformly in a fixed neighborhood of those arcs.
+It follows by coarea that the lost count there is
+\[
+ \frac{d\eps}{|\BZ|}
+ \sum_G\int_{\substack{|G+q|^2=E\\
+                       \text{outside the removed neighborhoods}}}
+              \frac{\dd\sigma(q)}{2\sqrt E}
+ +o_\eta(\eps).
+\]
+One can justify this directly by squeezing the removed sublevel strip
+between strips of energy thickness \(d\eps\pm o_\eta(\eps)\);
+no derivative of the perturbed bands is needed.
+
+Lemma~\ref{lem:uniform} bounds the loss near the excluded crossings
+by the number of free eigenvalues in the strip
+\([E-C\eps,E]\). Within the radius-\(\eta\) neighborhoods, that strip
+has total area \(O(\eta\eps)+O(\eps^2)\). Indeed each contributing
+circle has nonzero normal energy derivative \(2\sqrt E\), the arc
+length in each such neighborhood is \(O(\eta)\), and there are only
+finitely many circles. This remains true for tangential intersections.
+The lost count is nonnegative by Dirichlet monotonicity. Hence these
+neighborhoods change the normalized first-order coefficient by at
+most \(O(\eta)\).
+
+First let \(r\to0\) with \(\eta\) fixed and then let \(\eta\to0\).
+Unfolding the full free energy circle gives
+\[
+ \frac1{|\BZ|}\sum_G
+       \int_{|G+q|^2=E}\frac{\dd\sigma(q)}{2\sqrt E}
+ =\frac{\pi}{|\BZ|}=\frac{A_0}{4\pi}.
+\]
+Consequently
+\[
+ \IDS_0(E)-\IDS_r(E)
+ =d\eps\,\frac{A_0}{4\pi}+o(\eps)
+ =\frac S2\eps+o(\eps),
+\]
+which proves \eqref{eq:ids}. Strict versus weak counting at the
+perturbed endpoint can also be squeezed between the same strips and
+has no effect on this asymptotic.
+Finally, every \(r^{2p_\ell}=o(\eps)\), so
+\[
+ \IDS_r(E)-\frac{A_rE}{4\pi}
+ =-\frac S2\eps+o(\eps)<0
+\]
+for sufficiently small \(r\).
+\end{proof}
+
+\section{Consequences for the executed family}
+In note 28's original lattice, \(A_0=4\). Two triangular holes with
+common scale \(t=r\) give
+\[
+ \IDS_r(E)=E/\pi-|\log r|^{-1}+o(|\log r|^{-1}),
+ \qquad A_r=4-r^2.
+\]
+If the two scales are \(r\) and \(r^p\), the loss is instead
+\[
+ \IDS_0(E)-\IDS_r(E)
+ =\frac{1+1/p}{2|\log r|}+o(|\log r|^{-1}).
+\]
+A single hole costs \(1/(2|\log r|)\) at leading order. Thus concentrating
+the holes can reduce the leading penalty, consistent with the numerical
+improvement of asymmetric and one-hole configurations. But each of these
+fixed-energy dilute families still approaches the area-normalized
+P\'olya threshold from below. Lattice height, fixed shape and fixed
+placement do not change the displayed leading coefficient.
+
+As a related \emph{heuristic diagnostic}, for \(t<e^{-2}\) the function
+\(g(t)=1/\log(1/t)\) has
+\[
+ g''(t)=\frac{2-\log(1/t)}{t^2\log^3(1/t)}<0.
+\]
+At fixed mean linear scale, size imbalance decreases the leading sum
+of logarithmic penalties and increases removed quadratic area.
+This suggests concentrating holes in discovery searches. It is not
+a quantitative finite-parameter eigenvalue theorem; the actual
+periodic conclusion is the fixed-geometry asymptotic already proved.
+
+\section{A full-count shape diagnostic not yet executed}
+\status{\StatusConditional\ on regular shape and band hypotheses}
+For a smooth periodic hole boundary, assume the relevant Bloch bands
+are simple and smooth near a fixed energy \(E\), with nonvanishing
+quasi-momentum gradient on their energy surfaces. Let \(u_{j,q}\)
+be normalized in cell \(L^2\), and let \(V\) be outward normal velocity
+from the material. Hadamard's formula and coarea formally, and under
+these hypotheses differentiably, give
+\begin{align*}
+ \delta\left(\IDS(E)-\frac{AE}{4\pi}\right)
+ &=\int_{\partial\Omega_{\rm cell}}
+       V(s)\left(\rho_E(s)-\frac{E}{4\pi}\right)\dd s,\\
+ \rho_E(s)&=\frac1{|\BZ|}\sum_j
+       \int_{\{\lambda_j(q)=E\}}
+       \frac{|\partial_\nu u_{j,q}(s)|^2}
+            {|\nabla_q\lambda_j(q)|}\dd\sigma(q).
+\end{align*}
+The normal derivative can equivalently be computed before undoing the
+periodic gauge because the Dirichlet boundary value is zero.
+The sum over every Fermi surface is essential; optimizing a single
+band's normal flux does not optimize the full count.
+No such gradient optimization was executed in the present search.
+The polygonal meshes of note 28 would require a justified shape
+derivative or direct differentiation of their full finite matrices.
+A smoothed spectral objective could guide discovery but would not
+certify the discontinuous counting inequality.
+
+\section{Source boundary and next calculation}
+The primary bounded-domain result
+of Abatangelo--Bonnaillie-No\"el--L\'ena--Musolino
+\cite[Theorem 1.1]{ABLM} identifies the leading shift of a simple
+Dirichlet eigenvalue with a relative \(u\)-capacity.
+Its statement was inspected in the primary preprint during the
+research. It is not a periodic IDS theorem. The uniform projection,
+mass, finite-rank and crossing arguments above are supplied here;
+they are not attributed to that bounded-domain theorem.
+No multiple-eigenvalue perturbation theorem is used at the crossings.
+
+The decisive missing quantitative input for the closest finite
+numerical candidate is a usable error bound, uniform over its relevant
+energy window, or a certified full finite-element occupation count.
+The asymptotic sign alone cannot supply a radius cutoff for
+\(r=.14,E\approx97.844679\).
+The theorem excludes the whole stated dilute regime at each fixed
+energy; it excludes neither the whole periodic family nor an energy
+that increases while the holes shrink.
+
+\begin{thebibliography}{9}
+\bibitem{ABLM}
+L. Abatangelo, V. Bonnaillie-No\"el, C. L\'ena and P. Musolino,
+\emph{Asymptotic behavior of \(u\)-capacities and singular perturbations
+for the Dirichlet-Laplacian}, ESAIM Control Optim. Calc. Var.
+\textbf{27} (2021), S25.
+\href{https://doi.org/10.1051/cocv/2020078}{doi:10.1051/cocv/2020078};
+\href{https://arxiv.org/abs/1911.06686}{arXiv:1911.06686},
+Theorem 1.1, p.~3 of the inspected preprint.
+\end{thebibliography}
+\end{document}

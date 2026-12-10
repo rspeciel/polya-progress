@@ -1,0 +1,644 @@
+% Created: 2026-10-12
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; coefficient_improvement.tex
+\documentclass[11pt,reqno]{amsart}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{A small improvement of the unrestricted P\'olya coefficient}
+\author{}
+\date{12 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{\mathrm{1}}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\section{Result and its scope}
+
+Throughout, $\Omega\subset\R^2$ is nonempty, bounded and open,
+$A=|\Omega|$, and $\lambda_k$ is its $k$th Friedrichs Dirichlet eigenvalue,
+with multiplicity. No regularity, connectedness or topological assumption
+is imposed. The coefficient sought is $4$ in
+$\lambda_k\ge c\pi k/A$. A certified value of $c$ is a lower bound for the
+optimal universal coefficient; it does not establish that coefficient's
+optimality.
+
+\begin{theorem}\label{thm:best}
+For every such $\Omega$ and every $k\ge1$,
+\[
+ \boxed{\displaystyle\lambda_k(\Omega)>
+ \frac{6596868440064}{2150618428331}\frac{\pi k}{A}.}
+\]
+The coefficient is $c_*=3.067428583871820677\ldots$.
+\end{theorem}
+
+This improves the starting recorded coefficient by
+$0.0006859277501356\ldots$, or approximately $0.02237\%$.
+The proof combines the Doppler scalar implication with a refined rational
+witness and a complete outward-rounded interval cover. The exact data and
+the local repair are specified in Section~\ref{sec:refined}.
+This remains a small improvement, far from the target coefficient $4$.
+
+\paragraph{Verification status.}
+All bounds asserted here have completed scalar verification. The sharpened
+old witness passed two original independent implementations. Each of the
+two new witnesses has complete coverage assembled from 18 verified column
+groups, transferred by a pointwise nonnegative repair, and fresh complete
+checks of all three remaining columns. The signed experiments are separate
+and are not used in Theorem~\ref{thm:best}.
+
+The starting recorded coefficient was
+\[
+ c_{\rm old}=\frac{2198486384640}{716879970431}
+ =3.066742656121685\ldots.
+\]
+Two intermediate improvements also clarify what changed. First, retaining every
+function in the October 2 witness and using its sharper verified threshold
+gives
+\begin{equation}\label{eq:tight}
+ c_{\rm tight}=\frac{2198595436544}{716879970431}
+ =3.066894776293119\ldots.
+\end{equation}
+Second, retaining its Doppler weights but reoptimizing the ordinary cap and
+moment multiplier, and adding the gradient cap, gives a new rational witness
+whose verified payoff, after the local repair described below, is
+\begin{equation}\label{eq:new}
+ c_{\rm grad}=\frac{13192528920576}{4301263599673}
+ =3.067128673903862\ldots.
+\end{equation}
+The latter exceeds $c_{\rm old}$ by $0.000386017782176\ldots$.
+In particular, Proposition~\ref{prop:dual} and the verified witness prove
+the strict inequality $\lambda_k>c_{\rm grad}\pi k/A$ on the full domain class.
+This is a modest numerical improvement. The recent simply connected and
+holonomy results do not, by themselves, supply a uniform stronger coefficient
+for arbitrary domains. The full-spectrum identities do supply a useful
+signed extension of the scalar method, proved in Section~\ref{sec:signed};
+the signed searches recorded here remain diagnostic.
+
+\section{The scalar certificate with a gradient cap}
+
+Fix $E=\lambda_k$, put $m=\#\{j:\lambda_j\le E\}$ and $Q=AE/(4\pi)$,
+and write $s_j=\sqrt{\lambda_j/E}$. Choose real orthonormal eigenfunctions
+$u_j$ and use the Fourier normalization
+$\widehat u(\xi)=(2\pi)^{-1}\int_\Omega e^{-ix\cdot\xi}u(x)\dd x$,
+with zero extension. For $M=A/(4\pi^2)$ define
+\[
+ f_j(q)=\frac1{2\pi M}\int_0^{2\pi}
+ |\widehat u_j(\sqrt E q(\cos\theta,\sin\theta))|^2\dd\theta.
+\]
+Ordinary Bessel and Plancherel give
+\begin{equation}\label{eq:moments}
+ \sum_{j\le m}f_j\le1,\qquad
+ \int_0^\infty2qf_j\dd q=Q^{-1},\qquad
+ \int_0^\infty2q^3f_j\dd q=s_j^2Q^{-1}.
+\end{equation}
+The additional inequality is
+\begin{equation}\label{eq:gradient}
+ \sum_{j\le m}\frac{q^2}{s_j^2}f_j(q)\le1.
+\end{equation}
+Indeed, $D=\partial_1+i\partial_2$ is an isometry from the Dirichlet
+energy space into $L^2(\Omega)$: zero extension and Plancherel give
+$\ip{Du}{Dv}=\ip{\nabla u}{\nabla v}$ for $u,v\in H_0^1(\Omega;\mathbb C)$.
+Thus $Du_j/\sqrt{\lambda_j}$ are orthonormal. Bessel against the restricted
+plane wave $(2\pi)^{-1}e^{ix\cdot\xi}$, followed by angular averaging,
+proves \eqref{eq:gradient}. This argument is valid on arbitrary bounded open
+sets, and includes every vector in a multiple eigenspace.
+
+For $\kappa\in\R$ and a nonnegative compactly supported weight $W$, set
+\[
+ a=\sqrt{\kappa^2+s^2},\qquad B=a+\kappa,\qquad B'=a-\kappa,
+ \qquad g(r)=r^3W(r)\quad(r\ge0),
+\]
+and extend $g$ by zero to negative arguments. The Doppler kernel is
+\begin{equation}\label{eq:kernel}
+ K_{\kappa,W}(q,s)=
+ \frac{g(q+B)+g(B-q)}{2qaB}
+ +\frac{g(q-B')}{2qaB'}.
+\end{equation}
+The October 2 argument~\cite{doppler} proves
+\begin{equation}\label{eq:doppler}
+ \sum_{j\le m}\int_0^\infty2qK_{\kappa,W}(q,s_j)f_j(q)\dd q
+ \le\int_0^\infty2rW(r)\dd r.
+\end{equation}
+Its input is energy orthogonality of
+$e^{ib_j^\pm\theta\cdot x}u_j$, where
+$b_j^\pm=\kappa\pm\sqrt{\kappa^2+\lambda_j}$.
+The weak pencil equation is
+$H w_j^\pm=2b_j^\pm(p_\theta-\kappa)w_j^\pm$.
+Symmetry proves orthogonality for distinct roots; the coordinate commutator
+makes the momentum matrix vanish inside a repeated eigenspace. Bessel for
+their $D$-images then gives \eqref{eq:doppler} by radial change of variables.
+All these operations preserve $H_0^1$ and require no boundary traces.
+
+\begin{proposition}[Certificate implication]\label{prop:dual}
+Let $V,G,W_\kappa$ be nonnegative bounded compactly supported functions,
+with finitely many $\kappa$, and let $\mu$ be bounded on $(0,1]$.
+If
+\begin{equation}\label{eq:certificate}
+ V(q)+\frac{q^2}{s^2}G(q)+\sum_\kappa K_{\kappa,W_\kappa}(q,s)
+ +\mu(s)(q^2-s^2)\ge\rho>0
+ \quad(q>0,\ 0<s\le1),
+\end{equation}
+then
+\[
+ \lambda_k(\Omega)\ge\frac{4\rho}{C}\frac{\pi k}{A},\qquad
+ C=\int_0^\infty2q\left(V(q)+G(q)+\sum_\kappa W_\kappa(q)\right)\dd q.
+\]
+If $V$ is continuous and $V(0)>0$, the eigenvalue inequality is strict.
+\end{proposition}
+\begin{proof}
+Multiply \eqref{eq:certificate} by $2qf_j(q)$, integrate and sum over
+$j\le m$. The two moments in \eqref{eq:moments} cancel each multiplier
+term; all sums are finite and the relevant integrals are absolutely
+convergent. Equations~\eqref{eq:moments}, \eqref{eq:gradient} and
+\eqref{eq:doppler} give $\rho m/Q\le C$. Since $m\ge k$, the claim follows.
+
+For strictness, equality in ordinary Bessel at frequency zero would put the
+nonzero constant function on $\Omega$ in the finite span of $u_1,\ldots,u_m$,
+hence in $H_0^1(\Omega)$. Poincar\'e's inequality rules this out, since its
+weak gradient on $\Omega$ is zero. The finite Bessel deficit is continuous
+in frequency, so it is positive on a neighborhood of zero. Integrating it
+against the positive continuous $V$ gives $\rho m/Q<C$.
+\end{proof}
+
+\section{Exact data and verification}
+
+All witness functions are linear splines with knots $i/32$. The functions
+$V,G,W_\kappa$ vanish after $13/2$, while $\mu$ has 33 knots on $[0,1]$.
+All knot values are nonnegative integers divided by $2^{30}$. For the old
+and gradient witnesses, $\kappa=j/8$ for $-28\le j\le28$.
+Of these 57 Doppler weights, 33 are
+nonzero. For a compact spline with integer numerators $N_i$, its cost is
+exactly
+\begin{equation}\label{eq:cost}
+ \int_0^\infty2qW(q)\dd q=
+ \frac{1}{3072\,2^{30}}\sum_{i=0}^{207}
+ \bigl((3i+1)N_i+(3i+2)N_{i+1}\bigr).
+\end{equation}
+
+For the unchanged October 2 witness, $G=0$ and
+\[
+ C_{\rm old}=\frac{716879970431}{549755813888},\qquad
+ \rho_{\rm tight}=1-\frac{51}{262144}.
+\]
+The sharper threshold was already present in the supplied audit receipts;
+the new step here is its explicit payoff \eqref{eq:tight} and fresh complete
+replays. Both original C++ implementations passed, inspecting respectively
+$43\,287\,816$ and $40\,885\,346$ boxes. Their maximal depths were 34 and 33.
+The exact elementary far-field residual bound is
+\[
+ \min\mu\left((55/32)^2-1\right)-1
+ =\frac{17779750081}{549755813888}>0.
+\]
+
+The repaired data are in \path{research/all-domains/2026-10-12-doppler-coefficient-improvement/computations/gradient_repaired.json}. Their
+SHA-256 digest is
+\begin{center}\small\ttfamily
+81810292935609f986b41cc02d2f5597a\allowbreak
+502da1075a59dff55a095f8e0f406a9.
+\end{center}
+The Doppler weights are unchanged. Exact arithmetic gives
+\begin{align*}
+ C_V&=\frac{378186628699}{3298534883328},&
+ C_G&=\frac{6040177}{274877906944},&
+ C_W&=\frac{653834081475}{549755813888},\\
+ C&=\frac{4301263599673}{3298534883328},&
+ \rho&=1-\frac1{8192}.&&
+\end{align*}
+Consequently $4\rho/C$ is exactly \eqref{eq:new}. Both the addition of $G$
+and the reoptimization of $V,\mu$ are part of this change; the experiment
+does not isolate the gain attributable to the gradient cap alone.
+
+The new verifier \path{research/all-domains/2026-10-12-doppler-coefficient-improvement/computations/verify_gradient.cpp} checks
+\eqref{eq:certificate} on $(0,55/32]\times(0,1]$. It encloses
+$B,B'$ using $BB'=s^2$ to avoid cancellation, bounds each nonnegative
+$g$ on $[r_0,r_1]$ below by $r_0^3\min W$, and uses
+\[
+ \frac{q^2}{s^2}G(q)\ge
+ \frac{q_0^2}{s_1^2}\min_{[q_0,q_1]}G
+\]
+on a box $[q_0,q_1]\times[s_0,s_1]$. Every floating operation in these
+enclosures is rounded outward. The bounds remain valid for boxes touching
+either axis; there is no positive cutoff in $q$ or $s$. The positive
+multiplier gives, for $q\ge55/32$,
+\[
+ R(q,s)\ge\min\mu\left((55/32)^2-1\right)-1
+ =\frac{4365539341}{137438953472}>0,
+\]
+where $R$ denotes the left side of \eqref{eq:certificate} minus one.
+The compact region is partitioned into 19 disjoint column groups covering
+all 55 initial columns. The first candidate passed 18 groups and failed to
+certify columns 24--26. A local search from the unresolved box found
+$R\approx-0.0001390862653$ at
+$(q,s)\approx(0.826923076923,0.809154040171)$, below $-1/8192$.
+The repair increases only the $V$ numerators at knots 26 and 27 by $2^{15}$.
+Its exact cost is $53/16777216$. Since a nonnegative linear combination
+of hats has been added to $V$, all previously verified inequalities are
+preserved pointwise. All of columns 24, 25 and 26 then passed fresh interval
+checks. This proves full coverage; no partially completed failed cover is
+used. The unrepaired candidate and its failed receipt remain separately
+identified in the computation records. An independent rational check at
+$q=43/52$, $s=80915404/10^8$ proves
+\[
+ -0.000017015844420<R(q,s)+1/8192<-0.000017015844419<0
+\]
+for the unrepaired data. The repair's completed receipts account for
+$68\,441\,662$ boxes and $34\,221\,711$ accepted leaves; the exact audit
+checks their hashes, binary-tree accounting and dyadic areas without
+rerunning the interval computations.
+
+The arithmetic assumptions are IEEE binary64 round-to-nearest operations,
+correctly rounded square roots, and compilation with fast math and
+floating-point contraction disabled. Dyadic parameters, integer ranges,
+nonnegativity, support endpoints and the exact cost are checked separately.
+This is a computer-assisted scalar certificate, not a Lean formalization.
+Optimization samples and local minimizations are used only to find a
+witness; they do not establish its continuum inequality.
+
+\section{The strongest verified witness}\label{sec:refined}
+
+The final improvement reoptimizes the Doppler weights themselves, using
+the 43-element set
+\[
+ \left\{\frac j8:-6\le j\le28\right\}
+ \ \cup\ 
+ \left\{\frac j{16}:j\in\{-7,-5,-3,-1,1,3,5,7\}\right\}.
+\]
+Thus the grid of small Doppler shifts is refined. Of the resulting weights,
+41 are nonzero. Here $G=0$; the final theorem uses only nonnegative Doppler
+weights and the original scalar implication. A joint optimization was
+followed by a fixed-weight optimization of $V,\mu$ and a local repair.
+All functions still have the 209-point radial grid $i/32$ through $13/2$,
+the 33-point multiplier grid, and denominator $2^{30}$.
+
+The canonical new data are
+\begin{center}\small
+\path{research/all-domains/2026-10-12-doppler-optimization/polish43_repaired.json}.
+\end{center}
+Their SHA-256 digest is
+\begin{center}\small\ttfamily
+baf3dd8bb81d3613ba5ee7533c601fb28\allowbreak
+f58f17dd3b54e44b83b0a0afe0af28c.
+\end{center}
+The exact constants are
+\begin{align*}
+ C_V&=\frac{186880431989}{1649267441664},&
+ C_W&=\frac{327289666057}{274877906944},\\
+ C_*&=\frac{2150618428331}{1649267441664},&
+ \rho_*&=\frac{32767}{32768}.
+\end{align*}
+The verifier described above allows these dyadic shifts and checks the
+same lower bounds, with $G=0$ and tolerance $\delta=1/32768$.
+For the unbounded part of the quadrant,
+\[
+ \min\mu=\frac{71375687}{134217728},\qquad
+ R(q,s)\ge\frac{5383796215}{137438953472}>0
+ \quad(q\ge55/32,\ 0<s\le1).
+\]
+
+The unpatched data are retained as \path{polish43_r04.json} in the same
+directory. Their interval cover passed all 18 groups outside columns
+24--26. A subsequent local diagnostic found a narrow valley near
+$(q,s)=(0.7578125,0.6946098978)$ with residual approximately
+$-0.00018836166$, while the target tolerance was $1/32768$.
+The repair adds $2^{18}$ to each of the $V$ numerators at knots 24 and 25,
+changing no other datum. Its height is $1/4096$ and its exact cost is
+$49/2097152$. The full residual therefore increases pointwise.
+All of columns 24, 25 and 26 passed fresh checks with this repair.
+The exact coverage join accounts for each of the 55 initial columns once,
+verifies the source/data/receipt hashes, and retains only complete
+successful covers. Its record is
+\begin{center}\small
+\path{polish43_repaired_complete_verification.json}.
+\end{center}
+The 21 successful receipts account for $122\,332\,990$ inspected boxes and
+$61\,167\,375$ accepted leaves. Their exact binary-tree identity is
+$122\,332\,990=2(61\,167\,375)-1760$, with $1760=55\cdot32$ initial boxes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:best}]
+The complete compact cover and the positive far-field bound prove
+\eqref{eq:certificate} with the displayed witness and $\rho=\rho_*$.
+Equation~\eqref{eq:cost} gives $C=C_*$, so Proposition~\ref{prop:dual} yields
+$4\rho_*/C_*=6596868440064/2150618428331$.
+Finally $V(0)=960698668/2^{30}>0$, giving strictness by the same proposition.
+\end{proof}
+
+\section{Why merely tightening the old threshold soon stops}
+
+The exact rational checker \path{research/all-domains/2026-10-12-doppler-coefficient-improvement/computations/point_obstruction.py} evaluates
+the old residual at
+\[
+ q=\frac{57}{56},\qquad s^2=\frac{22185}{50176}.
+\]
+It encloses square roots using integer square roots and rational intervals,
+and proves
+\[
+ -0.000189047855966<R(q,s)<-0.000189047855965.
+\]
+Hence the unchanged functions, with unchanged cost, cannot give a coefficient
+as large as
+\[
+ \frac{13419235442628910645248}{4375488100775146484375}
+ =3.066911652725465\ldots.
+\]
+In particular, $\delta=198/1048576$ is impossible for that witness.
+This is an obstruction to threshold tightening of fixed functions, not to
+other Doppler witnesses or to the domain conjecture.
+
+\section{What the newest identities add}\label{sec:signed}
+
+The full-spectrum completeness identity in the October 6 record~\cite{full}
+allows a more substantial change of the admissible certificate class.
+For this section $s_i=\sqrt{\lambda_i/E}$ runs over the entire spectrum,
+with $E>0$ arbitrary. Define
+\[
+ T_0(q)=q^2\sum_i\frac{f_i(q)}{s_i^2}\le1.
+\]
+Completeness of the Doppler energy basis gives, for every signed bounded
+compactly supported weight,
+\begin{equation}\label{eq:full}
+ \sum_i\int_0^\infty2qK_{\kappa,W}(q,s_i)f_i(q)\dd q
+ =\int_0^\infty2qW(q)T_0(q)\dd q.
+\end{equation}
+Absolute convergence follows by replacing $W$ with $|W|$ and using the
+nonnegative cap. This justifies the signed summation below.
+
+\begin{proposition}[Signed weights with a nonnegative omitted tail]
+\label{prop:signed}
+Let $\mathcal K=\sum_\kappa K_{\kappa,W_\kappa}$ and
+$\mathcal A=\sum_\kappa W_\kappa$, now allowing signed weights.
+Suppose $\mathcal A+G\ge0$ and
+\[
+ \mathcal K(q,s)+\frac{q^2}{s^2}G(q)\ge0
+ \qquad(q>0,\ s>1).
+\]
+Then
+\[
+ \sum_{s_i\le1}\int_0^\infty2q
+ \left(\mathcal K(q,s_i)+\frac{q^2}{s_i^2}G(q)\right)f_i(q)\dd q
+ \le\int_0^\infty2q(\mathcal A+G)(q)\dd q.
+\]
+Consequently Proposition~\ref{prop:dual} still applies, with the same
+cost formula, if its nonnegative Doppler-weight assumption is replaced
+by these two conditions and the corresponding integrability assumptions.
+\end{proposition}
+\begin{proof}
+The full sum equals $\int2q(\mathcal A+G)T_0$ by \eqref{eq:full} and the
+definition of $T_0$. The aggregate is nonnegative, so $T_0\le1$ bounds this
+by its cost. The omitted part $s_i>1$ is nonnegative by hypothesis and can
+be dropped. The ordinary cap and moment cancellation proceed as before.
+\end{proof}
+
+\begin{lemma}[A pair whose omitted tail has the correct sign]\label{lem:pair}
+Fix $\kappa>0$, $0\le c<1$ and a nonnegative bounded function $\phi$
+compactly supported in $(0,\infty)$, extended by zero elsewhere. Put
+\[
+ g_+(v)=\phi(v-2\kappa),\qquad g_-(v)=-c\phi(v),\qquad
+ W_\pm(v)=g_\pm(v)/v^3.
+\]
+If $(1-c)^2\ge4\kappa^2c$, then
+$K_{\kappa,W_+}+K_{-\kappa,W_-}\ge0$ for all $q>0$, $s\ge1$.
+\end{lemma}
+\begin{proof}
+Set $a=\sqrt{\kappa^2+s^2}$ and
+\[
+ \alpha=\frac{(1-c)a-(1+c)\kappa}{s^2},\qquad
+ \beta=\frac{(1-c)a+(1+c)\kappa}{s^2}.
+\]
+Direct substitution in \eqref{eq:kernel} gives
+\[
+ K_{\kappa,W_+}+K_{-\kappa,W_-}
+ =\frac{\alpha}{2qa}
+   \bigl(\phi(q+a-\kappa)+\phi(a-q-\kappa)\bigr)
+  +\frac{\beta}{2qa}\phi(q-a-\kappa).
+\]
+Here $\beta>0$, and $\alpha\ge0$ precisely when
+$(1-c)^2s^2\ge4\kappa^2c$. The asserted condition ensures this for $s\ge1$.
+\end{proof}
+
+The pair changes the cost by
+\begin{equation}\label{eq:paircost}
+ 2\int_0^\infty\phi(t)
+ \left(\frac1{(t+2\kappa)^2}-\frac c{t^2}\right)\dd t,
+\end{equation}
+which can be negative. This gives a concrete optimization direction whose
+low-cut feasibility still needs verification.
+For example, the diagnostic scan used
+\[
+ \kappa=\frac1{64},\qquad c=\frac{31}{32},\qquad
+ \phi(t)=t^3\frac{402726109}{2^{30}}
+ \max\left\{0,1-32\left|t-\frac{61}{32}\right|\right\}.
+\]
+The exterior sign gap is exactly $1/32768$. Its negative weight removes
+less than one hat from the original nonnegative aggregate, so aggregate
+positivity is preserved. The computed cost decrease is about
+$3.342\cdot10^{-5}$; a grid and local search did not find a worse residual
+than the old one. \emph{This is not a continuum certificate.} In particular,
+separate interval bounds on the negative and positive terms can lose their
+cancellation as $s\downarrow0$. A proof must preserve that cancellation or
+give an independent uniform bound there.
+
+The next test suggested by the newest results is to optimize such signed
+pairs together with the cap functions, enforcing the omitted-tail sign
+algebraically and certifying the remaining finite-cut inequality. The
+positive scalar result above is presently separate from that prospective gain.
+
+\section{Why the topological results do not supply a universal increment}
+
+If a connected domain admits a simply connected filled hull of area $A+h$,
+the simply connected inequality~\cite[Theorem 1.2]{tangwang} and domain monotonicity give
+$\lambda_k\ge4\pi k/(A+h)$. Combined with an unrestricted coefficient $c$,
+this gives
+\[
+ \lambda_k\ge \max\left\{c,\frac{4A}{A+h}\right\}\frac{\pi k}{A}.
+\]
+It improves $c$ when $h/A<4/c-1$. The ratio $h/A$ is unbounded even among
+smooth annuli. Likewise, applying the sharp theorem to simply connected
+components and the unrestricted theorem to the other components improves
+the bound when those simply connected components occupy positive area, but
+their area fraction has no positive uniform lower bound. These are valid
+geometry-dependent gains; neither establishes a larger universal numerical
+coefficient. The collective obstacle-loss inequality in the roadmap remains
+an unresolved route toward coefficient $4$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{doppler}
+\emph{Doppler-shifted modulation frames and a Dirichlet eigenvalue bound},
+project research record, 2 October 2026.
+Canonical source: \path{research/all-domains/2026-10-02-doppler-frames.tex};
+witness and historical receipts in that directory.
+\bibitem{full}
+\emph{Full-spectrum Doppler certificates for planar Dirichlet P\'olya:
+identities, obstructions, and three proof attempts},
+project research record, 6 October 2026, Sections 2 and 5.
+Canonical source:
+\path{research/all-domains/2026-10-06-full-spectrum-doppler.tex}.
+The supplied companion computations were not available; the signed
+specialization and new diagnostics in this note were checked separately.
+\bibitem{tangwang}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+arXiv:2610.13139v1, 9 October 2026, Theorem 1.2 and Remark 1.4.
+\url{https://arxiv.org/html/2610.13139v1}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{unrestricted-coefficient-improvement--12-october-2026}{%
+\section{Unrestricted coefficient improvement --- 12 October 2026}\label{unrestricted-coefficient-improvement--12-october-2026}}
+
+This investigation establishes a modest improvement and derives a signed-weight extension from the October 6 completeness identities. These are separate outcomes: no new universal numerical increment follows from the simply connected/holonomy results alone.
+
+\hypertarget{strongest-proved-coefficient-from-this-investigation}{%
+\subsection{Strongest proved coefficient from this investigation}\label{strongest-proved-coefficient-from-this-investigation}}
+
+For every nonempty bounded open \texttt{Ω\ ⊂\ R²} and every \texttt{k\ ≥\ 1}, with Friedrichs Dirichlet eigenvalues counted with multiplicity,
+
+\[
+\lambda_k(\Omega)>
+\frac{6596868440064}{2150618428331}\frac{\pi k}{|\Omega|}
+=3.067428583871820677\ldots\frac{\pi k}{|\Omega|}.
+\]
+
+This exceeds the starting recorded coefficient \texttt{2198486384640/716879970431\ =\ 3.066742656121685\ldots{}} by \texttt{0.0006859277501356\ldots{}}, approximately \texttt{0.02237\%}. It is a certified lower bound for the optimal universal coefficient, not a determination of that optimum. The target coefficient 4 remains open.
+
+The proof and comparison with the new signed identities are in coefficient\_improvement.tex, with a compiled PDF. The strongest witness and its complete verification are owned by \href{2026-10-12-doppler-optimization.tex}{the optimization investigation}: \href{2026-10-12-doppler-optimization/polish43_repaired.json}{exact data}, \href{2026-10-12-doppler-optimization/polish43_repaired_complete_verification.json}{complete proof receipt}. This directory owns the analytic note, shared interval checker, intermediate gradient result and signed extension.
+
+\hypertarget{results-and-evidence-boundaries}{%
+\subsection{Results and evidence boundaries}\label{results-and-evidence-boundaries}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Sharper consequence of unchanged October 2 data --- proved, freshly replayed.} Using \texttt{δ=51/262144} instead of \texttt{1/4096} gives \texttt{c=2198595436544/716879970431\ =\ 3.0668947762931196\ldots{}}. Both original C++ interval implementations completed. This sharper tolerance already appeared in the historical audit receipts; it is not a new analytic mechanism.
+\item
+  \textbf{Reoptimized ordinary and gradient caps --- intermediate bound proved after a local repair.} Keep the 57 original Doppler weights (33 active), reoptimize \texttt{V,μ}, and add the gradient term \texttt{q²G(q)/s²}. The first proposed witness failed a full interval check in one column group. A nonnegative local increase of \texttt{V} repairs it. All remaining groups transfer by exact pointwise domination; the entire unresolved group was reverified. Exact final cost \texttt{C=4301263599673/3298534883328}, \texttt{ρ=8191/8192}, giving \texttt{13192528920576/4301263599673\ =\ 3.067128673903862\ldots{}}. No part of an unfinished failed cover is counted as proof.
+\item
+  \textbf{Refined Doppler weights --- strongest bound proved after a local repair.} Reoptimize the weights on the 43 shifts \texttt{\{j/8:\ −6≤j≤28\}\ ∪\ \{j/16:\ j=−7,−5,−3,−1,1,3,5,7\}}. There are 41 active weights; \texttt{G=0}. The final cost is \texttt{2150618428331/1649267441664}, with \texttt{ρ=32767/32768}, giving the main displayed coefficient. All 55 columns have complete verified coverage, assembled by the same monotone-repair argument. The gain uses the existing positive Doppler method, not an unproved topological or signed inequality.
+\item
+  \textbf{Signed weights from full-spectrum completeness --- analytic extension proved; numerical benefit unverified.} If the aggregate weight plus gradient weight is nonnegative and the combined kernel is nonnegative for all omitted spectral ratios \texttt{s\textgreater{}1}, a signed finite-cut certificate has the same eigenvalue implication. An explicit signed pair enforces the omitted-tail sign algebraically and has negative cost in a tested direction. Its low-cut inequality has not been certified, so its sampled coefficients are not bounds.
+\end{enumerate}
+
+The gradient experiment changes \texttt{V,μ} and introduces \texttt{G} together; it does not isolate how much of the numerical gain is caused by \texttt{G} alone.
+
+\hypertarget{proof-and-exact-bookkeeping}{%
+\subsection{Proof and exact bookkeeping}\label{proof-and-exact-bookkeeping}}
+
+The old analytic implication was reread in full in \href{2026-10-02-doppler-frames.tex}{doppler\_frames.tex}, including the weak-form modulation argument, repeated eigenspaces, Fourier normalization, moment cancellation, and arbitrary-open-set scope. The new gradient term follows from Bessel for \texttt{D\ u\_j/sqrt(λ\_j)} with \texttt{D=∂₁+i∂₂}. The scalar implication retains every eigenvalue at the cutoff. Strictness follows from ordinary Bessel slack near frequency zero and the positive value of \texttt{V(0)}; a nonzero constant on a bounded open set cannot belong to \texttt{H¹₀} by Poincaré.
+
+The unchanged witness has SHA-256 \texttt{d393ca93a9dfb37786d0386edc7a6896309f2dd901606d91bdd85a220313b2a7}. Its exact cost is \texttt{716879970431/549755813888}. The two fresh complete replays inspected 43,287,816 and 40,885,346 boxes, respectively; see \href{2026-10-12-doppler-coefficient-improvement/computations/verification.json}{verification.json} and its two linked receipts.
+
+The unrepaired gradient candidate has SHA-256 \texttt{66ec85e70236dd8772d198fbdc1a65de639ced7de7a3d76dfb8b64096a200b30}. Eighteen groups passed at \texttt{δ=1/8192}; group 24--26 reached the subdivision limit. A subsequent diagnostic localized a narrow valley near \texttt{(q,s)=(0.826923076923,0.809154040171)} with residual approximately \texttt{−0.0001390862653}. The failed data and logs are retained; no full proof is claimed for this candidate.
+
+The repaired witness \href{2026-10-12-doppler-coefficient-improvement/computations/gradient_repaired.json}{gradient\_repaired.json}, SHA-256 \texttt{81810292935609f986b41cc02d2f5597a502da1075a59dff55a095f8e0f406a9}, changes only the \texttt{V} numerators at knots 26 and 27, each by \texttt{+2\^{}15}. This adds nonnegative hats of height \texttt{1/32768} and exact total cost \texttt{53/16777216}. All previously verified boxes remain valid, since their scalar left sides only increase. Fresh complete covers of columns 24, 25 and 26 passed. \href{2026-10-12-doppler-coefficient-improvement/computations/gradient_repair_verification.json}{gradient\_repair\_verification.json} records this proof assembly and all hashes; \href{2026-10-12-doppler-coefficient-improvement/computations/gradient_verification.json}{gradient\_verification.json} intentionally retains the original unresolved status.
+
+For \texttt{q\ ≥\ 55/32}, the repaired residual is at least the exact positive rational \texttt{4365539341/137438953472}. The finite covers include \texttt{q→0} and \texttt{s→0} with no positive cutoff. Arithmetic assumes IEEE binary64 round-to-nearest, correctly rounded square roots, and the recorded strict compiler flags. The checker validates dyadic inputs and exact integer ranges, and rounds every enclosure operation outward. This is a computer-assisted scalar proof; no Lean build or formal all-domain theorem was produced.
+
+The strongest witness has SHA-256 \texttt{baf3dd8bb81d3613ba5ee7533c601fb28f58f17dd3b54e44b83b0a0afe0af28c}. Its unpatched predecessor passed 18 groups; columns 24--26 were reverified after increasing only the \texttt{V} numerators at knots 24 and 25 by \texttt{2\^{}18}. The exact repair cost is \texttt{49/2097152}. The completed join verifies the hashes and covers each column exactly once. Its exact far-field residual lower bound is \texttt{5383796215/137438953472\ \textgreater{}\ 0}, and \texttt{V(0)=960698668/2\^{}30\ \textgreater{}\ 0} gives strictness. All reproduction commands and exploratory evidence for this stronger witness are retained in its owning optimization directory.
+
+The independent exact audit \href{2026-10-12-doppler-coefficient-improvement/computations/repair_exact_checks.json}{repair\_exact\_checks.json} validates the gradient proof's recorded hashes, converted inputs, exact cost, tree accounting and dyadic areas: 68,441,662 boxes and 34,221,711 accepted leaves across 21 complete receipts. It also proves actual failure of the unrepaired candidate at \texttt{q=43/52,\ s=80915404/10\^{}8}: \texttt{−0.000017015844420\ \textless{}\ R+1/8192\ \textless{}\ −0.000017015844419\ \textless{}\ 0}. This audits stored executions, without rerunning them. The stronger 43-shift witness's \href{2026-10-12-doppler-optimization/final_artifact_audit.json}{final artifact audit} accounts for 122,332,990 boxes and 61,167,375 accepted leaves across its 21 complete receipts.
+
+\hypertarget{what-the-unsuccessful-tests-established}{%
+\subsection{What the unsuccessful tests established}\label{what-the-unsuccessful-tests-established}}
+
+\begin{itemize}
+\tightlist
+\item
+  Exact rational interval evaluation of the unchanged old witness at \texttt{q=57/56}, \texttt{s²=22185/50176} proves \texttt{−0.000189047855966\ \textless{}\ R\ \textless{}\ −0.000189047855965}. Consequently that fixed witness cannot exceed coefficient \texttt{3.066911652725465\ldots{}} merely by tightening its threshold. This is a witness obstruction, not a limit on Pólya or the full method. See \href{2026-10-12-doppler-coefficient-improvement/computations/point_obstruction.py}{point\_obstruction.py} and its JSON receipt.
+\item
+  The initial fixed-weight search used the old floating evaluator. It suffered cancellation in \texttt{sqrt(κ²+s²)−\textbar{}κ\textbar{}} at very small \texttt{s}. It was stopped, and its diagnostic files are explicitly prefixed \texttt{unstable\_}. The final search rationalizes the small root using \texttt{BB′=s²}. The interval verifiers already use rigorous enclosures; this numerical discovery did not invalidate the old completed certificates.
+\item
+  Even the stable dense grid and local search missed the narrow valley in the first gradient witness. The full interval cover found it; the recorded local repair was necessary. Sampled optimization alone is insufficient.
+\item
+  The October 6 signed pair at \texttt{κ=1/64,c=31/32}, using the aggregate hat centered at \texttt{61/32}, has exact exterior-sign gap \texttt{1/32768} and a diagnostic cost decrease about \texttt{3.342×10\ensuremath{^{\mathrm{-5}}}}. Its low-cut feasibility remains unproved. Naive separate interval bounds can lose cancellation as \texttt{s→0}; a signed verifier must handle that explicitly.
+\item
+  The sharp simply connected theorem plus filled-hull monotonicity gives \texttt{max(c,4A/(A+h))}, useful when \texttt{h/A\textless{}4/c−1}. There is no uniform bound on \texttt{h/A}, even for smooth annuli. The simply connected component fraction likewise has no positive universal lower bound. These consequences do not raise a universal numerical constant by themselves.
+\end{itemize}
+
+\hypertarget{reproduction-and-retained-evidence}{%
+\subsection{Reproduction and retained evidence}\label{reproduction-and-retained-evidence}}
+
+The standard-library scripts are self-contained except for explicit references to the unchanged October 2 source/data and the local checker:
+
+\begin{verbatim}
+python3 -B research/all-domains/2026-10-12-doppler-coefficient-improvement/computations/replay.py
+python3 -B research/all-domains/2026-10-12-doppler-coefficient-improvement/computations/point_obstruction.py
+python3 -B research/all-domains/2026-10-12-doppler-coefficient-improvement/computations/verify_new.py
+python3 -B research/all-domains/2026-10-12-doppler-coefficient-improvement/computations/repair_gradient.py
+python3 -B research/all-domains/2026-10-12-doppler-coefficient-improvement/computations/repair_exact_checks.py
+\end{verbatim}
+
+The third command intentionally returns an unsuccessful status for the unrepaired candidate; the fourth uses only its successfully completed groups and rechecks the whole failed group after increasing \texttt{V}. The scripts write their named receipts, so use a separate reproduction checkout if the dated receipts must remain untouched. Executables and converted inputs use automatically removed temporary directories. Mathematical justification of the monotone transfer is also given in the TeX note.
+
+\texttt{gradient\_polish.py} and \texttt{signed\_pair\_scan.py} are discovery tools requiring NumPy and SciPy; their outputs are diagnostics until verified. The search runtime used NumPy 2.5.4 and SciPy 1.18.1. Exact witness verification itself requires only Python's standard library and a C++17 compiler. The source hashes, certificate hashes, compiler version and floating-point flags are recorded with the relevant execution metadata. The unsuccessful diagnostic inputs are retained as provenance, not as competing proved results.
+
+The TeX compiled twice with shell escape disabled. There were no unresolved references, missing glyphs or box warnings; the sole warning concerned disabled shell escape. Compilation does not validate mathematics. No detailed visual inspection was requested or performed.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} Raise the recorded unrestricted coefficient in \texttt{λ\_k\ ≥\ cπk/A}; the refined 43-shift certificate proves the strict coefficient stated above for every bounded nonempty planar open set and every rank.
+\item
+  \textbf{Status:} Proved by analytic reduction and complete outward-rounded scalar certificates. Full coefficient 4 remains open. Signed numerical gains remain unverified.
+\item
+  \textbf{Hypotheses, conventions, and domain or data regime:} Friedrichs Dirichlet Laplacian on \texttt{H¹₀(Ω)}, all multiplicities, no smoothness/connectedness/topology assumption. The computer proof uses the explicitly recorded binary64 arithmetic conditions.
+\item
+  \textbf{Inputs read and canonical dependencies:} Project README/strategy/source map and previous full-folder assessment; the complete October 2 Doppler argument/data/verifiers and corrective reproduction notes; the October 6 full-spectrum identities and signed-pair proofs; the October 12 simply connected audit and holonomy record for geometry-dependent limitations. The broader search has its own separate investigation directory.
+\item
+  \textbf{Established result or first unresolved implication:} Improved unrestricted coefficient; exact ceiling for threshold tightening of the old witness; signed finite-cut extension. The signed candidate's continuum low-cut inequality is unresolved.
+\item
+  \textbf{Attempts ruled out, with the precise obstruction:} Old threshold-only tightening above 3.066911653 is excluded by an exact point witness. Scalar samples missed a narrow negative valley. Filled hull/component bounds lack a uniform geometric fraction. No domain conjecture is refuted by any auxiliary failure.
+\item
+  \textbf{Files created or changed:} Only this new investigation directory and the separate new optimization directory were created. Existing canonical project records, the October 2 package and the earlier roadmap were not rewritten.
+\item
+  \textbf{Numerical evidence and unavailable material:} New exploratory arrays, scripts and logs are retained here and in the optimization directory. The missing original October 6 companion archives were not recovered or silently reconstructed.
+\item
+  \textbf{Checks actually completed and their limits:} Full old analytic read; two complete old-witness replays at the sharper tolerance; exact rational point obstruction; complete scalar coverage for both new witnesses by completed groups plus monotone local repairs; TeX compilation. Tang--Wang's Theorem 1.2 and Remark 1.4 were checked again at the primary arXiv source for the geometry-dependent comparison. No Lean build, spectral domain computation, novelty claim or human-refereeing claim.
+\item
+  \textbf{Next decisive calculation or lemma:} Certify a cost-reducing signed perturbation while preserving cancellation uniformly at \texttt{s→0}, then optimize that enlarged certificate class. The currently sampled signed payoff is not a theorem.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,1063 @@
+% Created: 2026-10-20
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; polya_analytic_progress.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Unproved target}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\HS}{HS}
+\newcommand{\Id}{I}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Schat}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\polya}{P\'olya}
+\numberwithin{equation}{section}
+\title{Analytic progress from the area trace identity\\
+toward planar Dirichlet \polya}
+\author{Research summary}
+\date{}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{0304}{\={}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The goal is the full Dirichlet inequality
+\(N_D(E)\le |D|E/(4\pi)\) for every bounded planar open set.
+This note does \emph{not} prove that inequality.  It develops an analytic
+route beyond the previously assembled finite relaxation: a factorial
+quasinilpotence estimate, an exact description of every rotated
+self-adjoint part of the derivative operator, and a polarized Fredholm
+determinant equal to the Fock kernel.  Together these reduce the sharp
+counting problem to a precise logarithmic index inequality.  The latter
+remains unproved.  We also give a scalar model showing why all shifted
+scalar trace and resolvent-moment bounds are insufficient, and disprove
+the natural constant and graph holonomy identifications.  All the
+arguments below are analytic; no semidefinite optimization or numerical
+evaluation of the proposed bound is used.
+\end{abstract}
+
+\section{The goal and the status of the attempt}
+
+Let \(D\subset\R^2\) be a bounded nonempty open set, let
+\(H=-\Delta_D\) be its Friedrichs Dirichlet Laplacian, and put
+\[
+ C=\frac{|D|}{4\pi},\qquad
+ N_D(E)=\#\{j:\lambda_j(D)\le E\}.
+\]
+Eigenvalues are counted with multiplicity.  For a compact self-adjoint
+operator \(A\) and \(t>0\), \(n_{\ge}(A,t)\) denotes the number of its
+eigenvalues at least \(t\), including multiplicities.
+Inner products are linear in their first variable.  The target is
+\begin{equation}\label{eq:polya}
+ N_D(E)\le CE\quad(E>0),
+ \qquad\text{equivalently}\qquad
+ \lambda_j(D)\ge j/C\quad(j\ge1).
+\end{equation}
+No connectivity or boundary regularity is imposed in the operator
+arguments.  This is the Dirichlet half of \polya's conjecture; no
+Neumann conclusion is asserted.
+
+The area commutator identity and the general \(2/3\) bound are established
+in \cite{Speciel}.  The recent preprint \cite{TangWang} states a sharp,
+strict result for simply connected planar domains.  Its topology
+assumption cannot simply be discarded.  The developments here concern
+an analytic route to \eqref{eq:polya} without that assumption.
+
+The principal result of this attempt is the exact identity
+\begin{equation}\label{eq:headline}
+ \det\!\left(\Id+z\bar w(\Id-zT)^{-1}B
+                       (\Id-\bar wT^*)^{-1}\right)
+       =\exp(Cz\bar w),\qquad z,w\in\C,
+\end{equation}
+with \(T,B\) defined below.  The same operators give an exact expression
+for \(N_D(E)\) as a singular-value count.  What is missing is an
+inequality comparing that count with the logarithm of the determinant.
+Thus the advances provide additional structure and exclude several
+false proof strategies, but they do not establish a new universal
+coefficient approaching \(1\), or the coefficient \(1\) itself.
+
+\section{The bounded operator framework}
+
+For \(\sigma\ge0\), define
+\begin{equation}\label{eq:operators}
+ R_\sigma=(H+\sigma)^{-1},\qquad
+ T_\sigma=R_\sigma^{1/2}D_+R_\sigma^{1/2},\qquad
+ D_\pm=\partial_x\pm i\partial_y .
+\end{equation}
+The form space is \(H_0^1(D)\) with squared norm
+\(q_\sigma(u)=\norm{\nabla u}_2^2+\sigma\norm{u}_2^2\).
+Multiplication by \(z=x+iy\) and \(\bar z\), transported from this space
+to \(L^2(D)\), gives bounded operators
+\[
+ M_\sigma=R_\sigma^{-1/2}Z R_\sigma^{1/2},\qquad
+ N_\sigma=R_\sigma^{-1/2}Z^*R_\sigma^{1/2}.
+\]
+These expressions mean transported bounded form-space operators;
+they are not instructions to multiply arbitrary unbounded operators.
+For example,
+\(\norm{D_+u}_2=\norm{\nabla u}_2\) and \(D_+(zu)=zD_+u\)
+show \(\norm{M_\sigma}\le\sup_D|z|\).
+
+Suppress \(\sigma\) when it is fixed, and set
+\[
+ B=R-TT^*,\qquad B'=R-T^*T.
+\]
+The prime distinguishes the two defects; it is not differentiation.
+The bounded identities are
+\begin{align}
+ N&=M^*+2T^*, & [M,N]&=0, \label{eq:MN}\\
+ [M,R]&=-2TR, & [T,M]&=2T^2, \label{eq:MT}\\
+ [M,T^*]&=2B, & [M^*,M]&=4B. \label{eq:MB}
+\end{align}
+Moreover
+\begin{equation}\label{eq:defects}
+ B\ge0,\quad B'\ge0,\quad
+ B,B'\in\Schat_1,\quad
+ \Tr B=\Tr B'=C .
+\end{equation}
+Complex conjugation \(J\) satisfies
+\begin{equation}\label{eq:real}
+ JRJ=R,\qquad JTJ=-T^*,\qquad JBJ=B'.
+\end{equation}
+In a real Laplace eigenbasis, \(T\) is complex skew-symmetric.
+
+For completeness, positivity follows from the subnormal realizations
+of the two coordinate multipliers.  The first is intertwined with
+normal multiplication by \(z\) through the isometry
+\[
+ u\longmapsto (D_+u,\sqrt{\sigma}\,u)
+ \quad\text{from }(H_0^1(D),q_\sigma)\text{ into }L^2(D)\oplus L^2(D).
+\]
+The analogous realization uses \(D_-\) for multiplication by \(\bar z\).
+The trace at \(\sigma=0\) is \cite[Proposition 2]{Speciel}, with the
+normalization \([M^*,M]=4B\).  Appendix~\ref{app:shift} gives the
+extension to all nonnegative shifts.
+
+There are also exact form identities
+\begin{equation}\label{eq:derivative}
+ T^*R^{-1}T=\Id-\sigma R,\qquad
+ TR^{-1}T^*=\Id-\sigma R.
+\end{equation}
+For example, the first denotes
+\((R^{-1/2}T)^*(R^{-1/2}T)=\Id-\sigma R\);
+\(R^{-1/2}T=D_+R^{1/2}\) is bounded.  The second uses
+\(R^{-1/2}T^*=-D_-R^{1/2}\).  At \(\sigma=0\) both right sides are
+\(\Id\).  Keeping only their diagonal entries loses substantial
+information.
+
+Finally, \(R\in\Schat_p\) for \(p>1\) and \(T\in\Schat_p\) for \(p>2\).
+In particular, \(R^2\) and all products of four factors \(T,T^*\) are
+trace class.  Usually \(R,TT^*,T^*T\) themselves are not trace class.
+We never subtract their divergent traces.
+
+\section{Quasinilpotence and an exact spectral pencil}
+
+\begin{proposition}[Factorial quasinilpotence]\label{prop:quasi}
+For every \(n\ge0\),
+\begin{equation}\label{eq:factorial}
+ \norm{T^{n+1}}\le
+       \frac{\norm T\,\norm M^n}{n!}.
+\end{equation}
+Consequently \(\spec T=\{0\}\), and
+\(F_z=(\Id-zT)^{-1}\) is entire in \(z\), with
+\begin{equation}\label{eq:Fgrowth}
+ \norm{F_z}\le 1+|z|\norm T\,e^{|z|\norm M}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(\delta(A)=[A,M]\).  The identity
+\(\delta(T)=2T^2\), the derivation rule, and induction give
+\(\delta^n(T)=2^n n!T^{n+1}\).  Since
+\(\norm\delta\le2\norm M\), \eqref{eq:factorial} follows.
+Taking roots proves that the spectral radius is zero.  Summing the
+resulting everywhere-convergent resolvent series proves
+\eqref{eq:Fgrowth}.
+\end{proof}
+
+In particular, \(\Tr T^k=0\) for integers \(k\ge3\): these powers are
+trace class and all their eigenvalues are zero.  The factorial estimate
+is stronger than merely knowing that the spectrum vanishes.
+
+\begin{proposition}[All rotated real parts have the same spectrum]
+\label{prop:pencil}
+For \(\theta\in\R\), put
+\[
+ K_\theta=e^{i\theta}T_\sigma+e^{-i\theta}T_\sigma^*.
+\]
+Its nonzero eigenvalues, including multiplicities, are exactly
+\begin{equation}\label{eq:Kspec}
+ \left\{\,(\lambda_j+\sigma)^{-1/2},
+              -(\lambda_j+\sigma)^{-1/2}:j\ge1\,\right\}.
+\end{equation}
+More precisely, for \(a>0\),
+\begin{equation}\label{eq:index}
+ n_{\ge}(K_\theta,1/a)=N_D(a^2-\sigma),
+\end{equation}
+where the right side is zero when \(a^2-\sigma\le0\).
+\end{proposition}
+
+\begin{proof}
+Let \(\omega=(\sin\theta,\cos\theta)\).  Then
+\[
+ K_\theta=2iR_\sigma^{1/2}\partial_\omega R_\sigma^{1/2}.
+\]
+Multiplication \(U_a u=e^{ia\omega\cdot x}u\) is unitary on \(L^2(D)\)
+and an invertible bounded map of \(H_0^1(D)\).  Its form identity is
+\[
+ q_\sigma(U_a u)-a^2\norm u_2^2
+   =q_\sigma(u)-2a\ip{i\partial_\omega u}{u}.
+\]
+Thus the negative index and nullity of \(\Id-aK_\theta\) equal those of
+\(H+\sigma-a^2\).  This proves \eqref{eq:index}, including eigenvalues
+at the endpoint.  Vary \(a\), then replace \(a\) by \(-a\), to obtain
+both halves of \eqref{eq:Kspec}.
+\end{proof}
+
+This is an operator statement, not a bound obtained by discarding the
+relative phases of matrix entries.  For instance, for integers \(k\ge2\),
+\[
+ \Tr K_\theta^{2k}=2\Tr R_\sigma^k .
+\]
+Taking the constant Fourier coefficient at \(k=2\) gives
+\begin{equation}\label{eq:fourth}
+ \Tr R_\sigma^2
+   =\Tr\!\bigl((T_\sigma T_\sigma^*)^2\bigr)
+       +2\norm{T_\sigma^2}_{\HS}^2 .
+\end{equation}
+
+\section{An exact Fredholm determinant with area as its coefficient}
+
+\subsection{The factorization}
+
+For this section fix \(\sigma\ge0\).  First let \(a\in\R\) and put
+\[
+ G_a=e^{a(M-N)/2}.
+\]
+On the energy space this is multiplication by \(e^{iay}\), so
+\begin{equation}\label{eq:Gram}
+ G_a^*G_a=\Id-a(T+T^*)+a^2R
+       =(\Id-aT)(\Id-aT^*)+a^2B .
+\end{equation}
+There is also an exact exponential factorization
+\begin{equation}\label{eq:Riccati}
+ \Id-aT^*=e^{aM^*/2}e^{-aN/2}.
+\end{equation}
+To check it, differentiate the product on the right.  The proposed
+solution \(\Id-aT^*\) obeys the same bounded-operator differential
+equation because \(N=M^*+2T^*\) and
+\([M^*,T^*]=2(T^*)^2\), and both sides are \(\Id\) at \(a=0\).
+
+Since \(M,N\) commute, \eqref{eq:Riccati} gives
+\[
+ G_a=
+ \bigl(e^{aM/2}e^{-aM^*/2}\bigr)(\Id-aT^*).
+\]
+Combining this with \eqref{eq:Gram} yields the positive operator
+\begin{align}
+ Q_a&=\Id+a^2F_aBF_a^* \label{eq:Q}\\
+ &=e^{-aM/2}e^{aM^*/2}e^{aM/2}e^{-aM^*/2}.
+ \notag
+\end{align}
+Here \(Q_a-\Id\) is positive trace class, so its usual Fredholm
+determinant and its trace-class logarithm are well defined.
+
+\subsection{The determinant and its polarization}
+
+\begin{lemma}[Multiplicative commutator formula]\label{lem:detcomm}
+If \(X,Y\) are bounded and \([X,Y]\) is trace class, then
+\[
+ \det(e^Xe^Ye^{-X}e^{-Y})=\exp(\Tr[X,Y]).
+\]
+\end{lemma}
+
+\begin{proof}
+Set \(L(t)=e^{tX}e^Ye^{-tX}e^{-Y}\).  Duhamel's formula shows
+\(L(t)-\Id\in\Schat_1\), differentiably in trace norm.  Its logarithmic
+determinant derivative is
+\[
+ \Tr(L^{-1}L')
+   =\Tr\bigl(L^{-1}XL-e^YXe^{-Y}\bigr)
+   =\Tr\bigl(X-e^YXe^{-Y}\bigr)
+   =\Tr[X,Y].
+\]
+The first cancellation uses \(L-\Id\in\Schat_1\), and the last equality
+uses Duhamel and cyclicity of trace-class products.  Integrating from
+zero to one proves the formula.  No trace of \(X\) or \(Y\) is taken.
+\end{proof}
+
+\begin{theorem}[Polarized area determinant]\label{thm:det}
+For all \(z,w\in\C\),
+\begin{equation}\label{eq:polar}
+ \boxed{\;
+ \det\!\left(\Id+z\bar w F_zBF_w^*\right)=e^{Cz\bar w}.
+ \;}
+\end{equation}
+In particular,
+\begin{equation}\label{eq:logdet}
+ \boxed{\;
+ \Tr\log(\Id+|z|^2F_zBF_z^*)=C|z|^2.
+ \;}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:detcomm} to \eqref{eq:Q} with
+\(X=-aM/2\) and \(Y=aM^*/2\).
+Then \([X,Y]=a^2B\), hence \(\det Q_a=e^{Ca^2}\).
+Replacing \((M,T)\) by \((e^{i\theta}M,e^{i\theta}T)\) leaves \(B\)
+unchanged and gives the identity on the full diagonal \(w=z\).
+Both sides of \eqref{eq:polar} are entire in \(z\) and antiholomorphic
+in \(w\); equality on the diagonal determines all coefficients
+uniquely.  Positivity of \(Q_z\) identifies its logarithm and gives
+\eqref{eq:logdet}.
+\end{proof}
+
+\subsection{Positive coefficient identities}
+
+Define the entire Hilbert--Schmidt-valued function
+\[
+ \mathcal D(z)=zF_zB^{1/2}.
+\]
+The determinant kernel in \eqref{eq:polar} is the scalar Fock kernel
+\(e^{Cz\bar w}\).  Its exterior-power expansion makes this more than
+a formal analogy.  Write
+\[
+ \bigwedge\nolimits^k\mathcal D(z)
+    =\sum_{n\ge k}z^nW_{k,n}\quad(k\ge1).
+\]
+The Hilbert--Schmidt Cauchy--Binet identity gives
+\[
+ \left\langle
+   \bigoplus_{k\ge0}\bigwedge\nolimits^k\mathcal D(z),
+   \bigoplus_{k\ge0}\bigwedge\nolimits^k\mathcal D(w)
+ \right\rangle
+ =e^{Cz\bar w},
+\]
+where the \(k=0\) component is the scalar \(1\).
+Consequently,
+\begin{equation}\label{eq:exterior}
+ \sum_{k=1}^{n}\norm{W_{k,n}}_{\HS}^2=\frac{C^n}{n!},
+ \qquad n\ge1,
+\end{equation}
+and coefficient vectors of distinct total degrees are orthogonal.
+Since \(W_{1,n}=T^{n-1}B^{1/2}\), this proves the area-controlled
+factorial estimates
+\begin{equation}\label{eq:areafactorial}
+ \boxed{\;
+ \norm{T^{n-1}B^{1/2}}_{\HS}^2\le\frac{C^n}{n!}
+ \quad(n\ge1).
+ \;}
+\end{equation}
+At degree two the equality is especially simple:
+\begin{equation}\label{eq:BT}
+ \Tr(BT^*T)=\norm{TB^{1/2}}_{\HS}^2
+       =\frac12\Tr(B^2).
+\end{equation}
+Degree one against higher degrees also gives \(\Tr(BT^n)=0\) for
+\(n\ge1\).
+
+Equivalently, the graph of \(\mathcal D(z)\) defines a holomorphic
+Grassmannian curve with exact trace curvature
+\begin{equation}\label{eq:curvature}
+ \Tr\!\left[
+  (\Id+\mathcal D\mathcal D^*)^{-1}\mathcal D'
+  (\Id+\mathcal D^*\mathcal D)^{-1}(\mathcal D')^*
+ \right]=C.
+\end{equation}
+This is obtained by applying \(\partial_z\partial_{\bar z}\) to
+\(\log\det(\Id+\mathcal D\mathcal D^*)=C|z|^2\).
+The formula does not, by itself, identify a Dirichlet eigenvalue with
+a holonomy crossing.
+
+There is a useful direct check on these coefficient identities.
+The bounded algebra implies
+\[
+ [M,B]=-4TB,\qquad [M^*,B]=4BT^*.
+\]
+For \(\psi(W)=C^{-1}\Tr(BW)\), cyclicity applied only to the
+trace-class operators \(BW\) gives, for every bounded \(W\),
+\begin{equation}\label{eq:ward}
+ \psi([M,W])=4\psi(WT),\qquad
+ \psi([M^*,W])=-4\psi(T^*W).
+\end{equation}
+Taking \(W=T^*\) in the first identity recovers \eqref{eq:BT}.
+
+\subsection{The defect generates the whole space and has infinite rank}
+
+\begin{proposition}\label{prop:cyclic}
+The pair \((T,B^{1/2})\) is cyclic in the sense that
+\[
+ \overline{\operatorname{span}}\{T^n\Ran B^{1/2}:n\ge0\}=L^2(D).
+\]
+Moreover \(B\) has infinite rank.
+\end{proposition}
+
+\begin{proof}
+Let \(\mathcal G\) be the closed span on the left.  Relative to
+\(\mathcal G\oplus\mathcal G^\perp\), write
+\[
+ T=\begin{pmatrix}A&D_0\\0&E_0\end{pmatrix},
+ \qquad
+ B=\begin{pmatrix}B_{\mathcal G}&0\\0&0\end{pmatrix}.
+\]
+The lower-right block of \(B'=TT^*+B-T^*T\ge0\) gives
+\[
+ E_0E_0^*-E_0^*E_0-D_0^*D_0\ge0.
+\]
+Thus \(E_0^*\) is hyponormal.  It is a restriction of \(T^*\) to an
+invariant subspace, so its spectral radius is zero by
+Proposition~\ref{prop:quasi}.  A hyponormal operator has norm equal to
+its spectral radius: the inequality
+\(\norm{Ax}^2\le\norm{A^2x}\norm x\) makes its orbit norms
+log-convex and proves this assertion directly.  Hence \(E_0=0\),
+then \(D_0=0\).  Now \(R=TT^*+B\) vanishes on \(\mathcal G^\perp\).
+Since \(R\) is injective, \(\mathcal G^\perp=0\).
+
+If instead \(\rank B=m<\infty\), then
+\[
+ C|z|^2
+ \le m\log\!\left(1+|z|^2\norm B\,\norm{F_z}^2\right)
+ =O(|z|+\log(2+|z|))
+\]
+by \eqref{eq:logdet} and \eqref{eq:Fgrowth}.  This contradicts \(C>0\).
+\end{proof}
+
+In particular, for every finite-rank spectral projection \(P\) of \(R\),
+\begin{equation}\label{eq:tailpositive}
+ \Tr((\Id-P)B)>0.
+\end{equation}
+Indeed, a zero tail for a positive trace-class operator would imply
+\(B=PBP\), contradicting infinite rank.  This is a qualitative
+statement; it supplies no uniform numerical size for the tail.
+
+At shift zero the geometric meaning is also explicit.  The isometry
+\(V=D_+H^{-1/2}\) has range orthogonal to the \(L^2\) antiholomorphic
+Bergman space, so
+\[
+ B_0=H^{-1/2}P_{\overline{\mathrm{Berg}}}H^{-1/2}.
+\]
+That space contains all polynomials in \(\bar z\).  This gives an
+independent geometric explanation of infinite rank and shows that the
+defect retains analytic data associated with the whole domain.
+
+\section{The exact remaining inequality}
+
+Now set \(\sigma=0\), fix \(a>0\), and introduce
+\[
+ A_a=aF_aT,\qquad \mathcal D_a=aF_aB^{1/2}.
+\]
+A bounded congruence gives
+\begin{equation}\label{eq:congruence}
+ F_a\bigl(\Id-a(T+T^*)\bigr)F_a^*
+       =\Id-A_aA_a^*.
+\end{equation}
+To check this, use
+\[
+ \Id-a(T+T^*)=(\Id-aT)(\Id-aT^*)-a^2TT^*.
+\]
+Thus Proposition~\ref{prop:pencil}, including nullities, proves
+\begin{equation}\label{eq:exactcount}
+ \boxed{\quad
+ N_D(a^2)=n_{\ge}(A_aA_a^*,1),\qquad
+ Ca^2=\Tr\log(\Id+\mathcal D_a\mathcal D_a^*).
+ \quad}
+\end{equation}
+Both equalities hold exactly for the same bounded domain.
+
+\begin{problem}[The logarithmic index inequality]\label{prob:gap}
+Prove, for the pairs \(T,B\) arising from bounded planar Dirichlet
+domains,
+\begin{equation}\label{eq:missing}
+ n_{\ge}(A_aA_a^*,1)
+ \le \Tr\log(\Id+\mathcal D_a\mathcal D_a^*)
+ \qquad(a>0).
+\end{equation}
+\end{problem}
+
+\noindent
+By \eqref{eq:exactcount}, this is \emph{equivalent} to the sharp
+Dirichlet conjecture.  The useful point is that the right side is
+already evaluated exactly, and the full operator identities constrain
+the two operators on the left and right.  It would be circular to
+regard this reformulation alone as a proof or as a weaker established
+lemma.
+
+The attempted proof through the Fock kernel stops at a specific
+place.  The one-particle part of \eqref{eq:exterior} gives a contraction
+from scalar Fock coefficient space into the Hilbert space of
+Hilbert--Schmidt operators:
+\[
+ e_n\longmapsto
+ \sqrt{\frac{(n+1)!}{C^{n+1}}}\,T^nB^{1/2}\quad(n\ge0).
+\]
+It intertwines left multiplication by \(T\) with the weighted shift
+\(e_n\mapsto\sqrt{C/(n+2)}\,e_{n+1}\).
+This does \emph{not} give a coisometry on the original \(L^2(D)\)
+space, or a min--max comparison for \(R\).
+
+More generally, scalar trace kernel domination does not imply
+operator-valued kernel domination.  For example, the two
+Hilbert--Schmidt operators
+\[
+ U_0=|h\rangle\langle e_0|,\qquad
+ U_1=|h\rangle\langle e_1|
+\]
+are orthonormal in Hilbert--Schmidt norm when \(e_0,e_1,h\) are unit
+vectors and \(e_0\perp e_1\).  Nevertheless
+\(\norm{U_0e_0+U_1e_1}^2=4>2\).
+The scalar orthogonality cannot be upgraded to the needed block
+operator inequality.  Cyclicity in Proposition~\ref{prop:cyclic}
+does not fix this problem.
+
+A second way to display the missing quantitative information uses
+the original spectral cut.  Put
+\[
+ m_k=\frac1k\sum_{j=1}^k\lambda_j,\qquad
+ \tau_k=\Tr((\Id-P_k)B_0).
+\]
+Here \(P_k\) projects onto the first \(k\) eigenvectors in a chosen
+real orthonormal eigenbasis, including a chosen part of an eigenspace
+if \(k\) falls inside a multiple eigenvalue.
+The partial-trace estimate in \cite[Lemma 5]{Speciel} gives
+\begin{equation}\label{eq:tailcut}
+ C\ge\tau_k+\frac{k}{2}
+       \left(\frac1{\lambda_k}
+                    +\frac1{4m_k-\lambda_k}\right),
+ \qquad 4m_k-\lambda_k>0.
+\end{equation}
+Consequently the following \emph{unproved sufficient} tail bound
+would imply \eqref{eq:polya}:
+\begin{equation}\label{eq:tailtarget}
+ \tau_k\ge\frac{k}{\lambda_k}
+     \frac{(2m_k-\lambda_k)_+}{4m_k-\lambda_k}.
+\end{equation}
+The positivity \(\tau_k>0\) established above is not a substitute for
+\eqref{eq:tailtarget}.
+
+\section{Why the scalar hierarchy cannot settle the sharp problem}
+
+The following obstruction concerns an abstract collection of scalar
+data.  It is not the spectrum of a planar domain and is not a
+counterexample to \polya.
+
+\begin{proposition}[A scalar model with a \(50\%\) surplus]
+\label{prop:scalar}
+There are spectral shells and nonnegative scalar shifted defect
+masses satisfying the two coordinate-flow sum rules, every shifted
+area trace identity, and all convex decreasing spectral integral
+bounds, while
+\[
+ N(1)=3>\frac{|D|}{4\pi}\,1
+\]
+with the formal area normalization \(C=2\).
+\end{proposition}
+
+\begin{proof}
+Take
+\begin{equation}\label{eq:shell}
+ \lambda_n=\frac{n(n+1)}2,\qquad
+ m_n=2n+1,\qquad F_n=2n(n+2),\qquad F_0=0.
+\end{equation}
+Here \(m_n\) is a shell multiplicity, unrelated to the average
+eigenvalue \(m_k\) in the previous section.  Couple only adjacent
+shells, with total positive flow \(F_n\) from shell \(n\) to shell
+\(n+1\), distributed uniformly among pairs of states.  Reverse flows
+are negative.  The identities
+\begin{align*}
+ F_n-F_{n-1}&=2m_n,\\
+ (\lambda_n+\lambda_{n+1})F_n
+  -(\lambda_{n-1}+\lambda_n)F_{n-1}
+    &=8m_n\lambda_n
+\end{align*}
+are precisely the two scalar coordinate-flow rules.
+
+For \(\sigma>0\), write \(a_n=\lambda_n+\sigma\).  The diagonal
+defect per state in shell \(n\) is
+\begin{equation}\label{eq:scalarb}
+ b_n(\sigma)=
+ \frac{\sigma(a_n+1)}
+      {a_n(a_n-n)(a_n+n+1)}.
+\end{equation}
+For \(n=1\), cancel the removable factor to obtain
+\[
+ b_1(\sigma)=\frac{\sigma+2}{(\sigma+1)(\sigma+3)}.
+\]
+All these quantities are nonnegative.  Their partial sums telescope:
+\begin{equation}\label{eq:telescoping}
+ 4\sum_{j=1}^n m_jb_j(\sigma)
+   =F_n\left(\frac1{\lambda_n+\sigma}
+                 +\frac1{\lambda_{n+1}+\sigma}\right)
+   \longrightarrow8.
+\end{equation}
+Hence \(\sum m_nb_n(\sigma)=2=C\) for every \(\sigma\ge0\).
+At \(\sigma=0\), \(b_1=2/3\) and \(b_n=0\) for all \(n\ge2\).
+All scalar defect mass then lies in the first three-dimensional shell.
+
+The spectral integral inequalities also hold.  Define
+\[
+ I_n=\left[\frac{n^2-1}{2},
+                \frac{(n+1)^2-1}{2}\right].
+\]
+These intervals partition \([0,\infty)\); their lengths are \(m_n/2\)
+and their midpoints are \(\lambda_n-1/4\).
+If \(f\) is nonnegative, convex and decreasing with finite integral,
+Jensen's inequality gives
+\[
+ m_nf(\lambda_n)
+ \le 2\int_{I_n}f(t)\dd t.
+\]
+Thus
+\begin{equation}\label{eq:convexmodel}
+ \sum_n m_nf(\lambda_n)\le2\int_0^\infty f(t)\dd t.
+\end{equation}
+In particular, every positive-shift resolvent-power bound is satisfied.
+
+Finally,
+\[
+ N(\lambda_n)=\sum_{j=1}^n(2j+1)=n(n+2),\qquad
+ C\lambda_n=n(n+1).
+\]
+The quotient is \((n+2)/(n+1)>1\), and is \(3/2\) at the first shell.
+\end{proof}
+
+The same model passes the scalar weighted-defect power cuts
+\[
+ \sum_n m_nb_n(\sigma)(\lambda_n+\sigma)^{-k}
+ \le\frac{k}{k+1}\sum_n m_n(\lambda_n+\sigma)^{-k-1}
+ \le\frac{C}{(k+1)\sigma^k},\qquad k\ge1,\quad \sigma>0.
+\]
+One can check the first inequality by the same symmetric weighted
+arithmetic--geometric mean argument used in Appendix~\ref{app:power}.
+The underlying power sum identity already telescopes from the
+scalar flow rule: if
+\[
+ w_{ij}=\frac{(r_i-r_j)d_{ij}}4,\qquad
+ r_i=(\lambda_i+\sigma)^{-1},
+\]
+then
+\[
+ \sum_{\ell=0}^k\sum_{i,j}r_i^\ell r_j^{k-\ell}w_{ij}
+ =\frac14\sum_{i,j}d_{ij}(r_i^{k+1}-r_j^{k+1})
+ =\sum_i r_i^{k+1}.
+\]
+Thus increasing the number of these scalar identities cannot exclude
+the model.
+
+The full operator constraints \emph{do} exclude it.
+If it had a realization with \(B_0\ge0\), its zero diagonal entries
+outside the first shell would force \(B_0\) to be supported on that
+finite shell.  Proposition~\ref{prop:cyclic} forbids this.  More
+generally, the exact off-diagonal identities
+\eqref{eq:derivative} rule out any purely adjacent-shell realization;
+a proof is recorded in Appendix~\ref{app:band}.
+
+The consequence for the earlier computational approach is precise:
+the scalar portion alone cannot prove the sharp inequality, or a
+universal coefficient greater than \(2/3\).  The additional operator
+relations and positivity constraints are essential.  This does not
+invalidate a relaxation that retains those relations.
+
+\section{A natural holonomy proof attempt fails}
+
+\subsection{The constant coordinate connection}
+
+The full energy-space coordinate \(M\) suggests moving the holonomy
+problem into the simply connected momentum plane.  Its natural
+constant skew-adjoint coefficients are
+\[
+ \mathcal A_x=\frac{i}{2}(M+M^*),\qquad
+ \mathcal A_y=\frac12(M-M^*).
+\]
+Their commutator is
+\[
+ [\mathcal A_x,\mathcal A_y]=2iB.
+\]
+After choosing orientation, the curvature is positive times \(i\).
+Its trace flux through a disk of radius \(a\) is
+\(2\pi iCa^2\), exactly the normalization one would want if each
+Dirichlet resonance consumed a full \(2\pi\) phase.
+
+Unfortunately that proposed resonance identification is false.
+
+\begin{proposition}[Failure already at the first resonance]
+\label{prop:holonomyfails}
+For the constant connection above, based at the momentum origin by
+radial paths, no lifted eigenphase can complete a \(2\pi\) turn by
+\(a^2=\lambda_1+\sigma\).  Hence its full phase crossings cannot
+represent all Dirichlet resonances.
+\end{proposition}
+
+\begin{proof}
+The anchored radial variation formula expresses its logarithmic
+generator \(L_a\) as an integral of unitary conjugates of the curvature
+over the circle.  In particular,
+\[
+ \norm{L_a}\le4\pi a\norm{B_\sigma}.
+\]
+Every continuous phase lift starting at zero is therefore bounded
+in absolute value by
+\[
+ \int_0^a\norm{L_r}\dd r
+ \le2\pi a^2\norm{B_\sigma}.
+\]
+
+We claim that
+\begin{equation}\label{eq:Bstrict}
+ \norm{B_\sigma}<\frac1{\lambda_1+\sigma}.
+\end{equation}
+Indeed, \(T_\sigma^*\) is injective.  If \(T_\sigma^*f=0\), then
+\(v=R_\sigma^{1/2}f\in H_0^1(D)\) satisfies \(D_-v=0\).
+Since \(\norm{D_-v}_2=\norm{\nabla v}_2\), this forces \(v=0\).
+The positive compact operator \(B_\sigma\) attains its nonzero norm
+at some unit vector \(f\).  Consequently
+\[
+ \norm{B_\sigma}
+ =\ip{R_\sigma f}{f}-\norm{T_\sigma^*f}^2
+ <\norm{R_\sigma}=\frac1{\lambda_1+\sigma}.
+\]
+At the first resonance, the phase bound is strictly less than \(2\pi\).
+\end{proof}
+
+For a concrete check, on the unit disk at \(\sigma=0\) the nonzero
+eigenvalues of \(B\) are
+\(1/[4(n+1)(n+2)]\), \(n\ge0\), so \(\norm B=1/8\).
+Indeed, for the normalized antiholomorphic monomials \(h_n\),
+\[
+ H^{-1}h_n=\frac{1-r^2}{4(n+1)}h_n,\qquad
+ \ip{H^{-1}h_n}{h_n}=\frac1{4(n+1)(n+2)}.
+\]
+Angular orthogonality diagonalizes the antiholomorphic compression
+of \(H^{-1}\), which has the same nonzero eigenvalues as \(B\).
+The phase bound prevents a full turn before \(a^2=8\).
+The radial trial function \(u=1-r^2\) already gives \(\lambda_1\le6\).
+This example illustrates the general obstruction without numerical
+eigenvalue calculations.
+
+\subsection{The natural graph connection has the same obstruction}
+
+It is tempting to replace the constant connection by the seemingly
+nonconstant Grassmannian connection of \(\mathcal D(z)\).
+In fact this does not evade Proposition~\ref{prop:holonomyfails}.
+Here is the exact gauge calculation.
+
+Put \(Q(z)=\Id+\mathcal D(z)\mathcal D(z)^*\).
+The quotient map
+\[
+ [\,\Id,\mathcal D(z)\,]:L^2(D)\oplus L^2(D)\longrightarrow L^2(D)
+\]
+is holomorphic and surjective; its induced quotient metric is
+\(h(z)=Q(z)^{-1}\).
+By the complex version of \eqref{eq:Q},
+\[
+ Q(z)=e^{-zM/2}e^{\bar zM^*/2}
+                     e^{zM/2}e^{-\bar zM^*/2}.
+\]
+Let \(A(z)=e^{zM/2}\) and
+\(h_0(z)=e^{-zM/2}e^{-\bar zM^*/2}\).  Then
+\[
+ h(z)=A(z)^*h_0(z)A(z).
+\]
+This is a holomorphic change of frame.  In the orthonormal
+coordinates \(K(z)=e^{-\bar zM^*/2}\), where \(h_0=K^*K\),
+the Chern connection of \(h_0\) is
+\begin{equation}\label{eq:graphconnection}
+ -\frac12\bigl(M\dd z-M^*\dd\bar z\bigr).
+\end{equation}
+It has constant curvature \(B\dd z\wedge\dd\bar z\).
+Up to a rotation and orientation of the momentum coordinates, this
+is exactly the preceding constant connection.
+
+The other natural bundle is the holomorphic kernel graph
+\(\{(-\mathcal D(z)v,v):v\in L^2(D)\}\).
+In orthonormal frames, the second fundamental form gives the two
+curvatures as \(SS^*\) and \(-S^*S\), with
+\[
+ S=(\Id+\mathcal D\mathcal D^*)^{-1/2}\mathcal D'
+                (\Id+\mathcal D^*\mathcal D)^{-1/2}\in\Schat_2.
+\]
+They have the same nonzero
+eigenvalues in absolute value.  Hence the curvature norm of either
+bundle is \(\norm B\) in complex area units, or \(2\norm B\) in real
+area units.  The same radial phase estimate applies to both.
+The curvature and radial integrals are trace-class operator-valued
+Bochner integrals, so these statements do not require finite rank.
+
+Thus neither of these natural graph holonomies can assign a full
+\(2\pi\) turn to the first Dirichlet resonance.  The exact determinant
+and its total curvature remain valid.  What fails is the proposed
+interpretation of individual full phase crossings as Dirichlet
+eigenvalue counts.
+
+\subsection{Why cutting holes does not supply a substitute}
+
+A second possible shortcut is to cut a multiply connected domain
+into simply connected pieces with negligible area loss.  Negligible
+area loss does not imply negligible spectral loss.
+
+For the annulus \(A_\rho=\{\rho<|x|<1\}\), \(0<\rho<1\), every nonempty open
+\(V\subset A_\rho\) whose components are simply connected satisfies
+\begin{equation}\label{eq:annuluscut}
+ \lambda_1(V)\ge\frac{\pi^2}{(1-\rho)^2},\qquad
+ \lambda_1(A_\rho)\le\frac{\pi^2}{(1-\rho)^2}-\frac14.
+\end{equation}
+Here is a direct proof.  Extend \(u\in C_c^\infty(V)\) by zero to
+the annulus.  On every concentric circle there is a zero: otherwise
+one component of \(V\) would contain a loop winding around the hole.
+The angular Dirichlet interval inequality gives
+\(\int|u_\theta|^2\dd\theta\ge\frac14\int|u|^2\dd\theta\).
+Putting \(v=\sqrt r\,u\) transforms the radial form into
+\[
+ \int\left(|v_r|^2+r^{-2}|v_\theta|^2
+                         -\frac{|v|^2}{4r^2}\right)\dd r\dd\theta.
+\]
+The angular estimate cancels the last term; radial Poincar\'e gives
+the first inequality in \eqref{eq:annuluscut}.  Conversely, the radial
+trial \(v(r)=\sin(\pi(r-\rho)/(1-\rho))\) gives the second, since
+\(r^{-2}\ge1\).
+
+Likewise, a uniform large-box estimate with limiting coefficient
+\(1\) cannot be inferred from Weyl asymptotics for each fixed domain.
+If
+\[
+ \mu(L)=\sup_{\varnothing\ne U\subset(-L/2,L/2)^2\ {\rm open}}
+             \frac{N_U(1)}{|U|/(4\pi)},
+\]
+then \(\mu(L)\) is nondecreasing, and its limit is the supremum of
+the \polya\ quotient over \emph{all} bounded planar domains and
+energies, by scaling and translation.  Proving
+\(\mu(L)\le1+o(1)\) would already prove the full conjecture.
+It is not a free consequence of making a localization box large.
+
+\section{What has and has not been achieved}
+
+The analytic additions are the exact rotated spectral pencil,
+the area-normalized Fredholm determinant and its polarization,
+the positive exterior-power identities, and the cyclic/infinite-rank
+structure of the defect.  They apply without a simply connectedness
+assumption and contain information absent from scalar spectral
+moment bounds.
+
+The proof attempt has also identified two rigorous obstructions.
+All shifted scalar data considered above admit a spectral model
+violating the target by a factor \(3/2\).  The natural constant
+coordinate holonomy fails to register even the first resonance.
+Neither obstruction is a counterexample to \polya.
+
+The sharp task is therefore still to prove
+\eqref{eq:missing}, or an equally strong relation connecting the
+unsmoothed spectral index to the operator-valued determinant geometry.
+No such relation has been established in this note.  The advances
+make a substantially more constrained analytic problem available;
+they do not complete the conjecture.
+
+\appendix
+\section{The shifted area identity}\label{app:shift}
+
+In a real orthonormal Laplace eigenbasis write
+\(c_{jk}=\ip{Zu_j}{u_k}\) and
+\[
+ d_{jk}=(\lambda_k-\lambda_j)|c_{jk}|^2=-d_{kj}.
+\]
+The coordinate identities give
+\[
+ \sum_kd_{jk}=2,\qquad
+ \sum_k(\lambda_j+\lambda_k)d_{jk}=8\lambda_j.
+\]
+For the first \(n\) eigenvectors,
+\[
+ 4\Tr(P_nB_\sigma)
+ =\sum_{j\le n<k}
+ \left(\frac1{\lambda_j+\sigma}
+              +\frac1{\lambda_k+\sigma}\right)d_{jk}.
+\]
+Every displayed cross-cut summand is nonnegative.  Hence this
+quantity is bounded above by its value at \(\sigma=0\), which tends
+to \(4C\) by the unshifted trace identity.
+On the other hand, Cauchy--Schwarz and the two sum rules give
+\[
+ 4\Tr(P_nB_\sigma)
+ \ge
+ \frac{4(2n)^2}{8n m_n+4\sigma n}
+ =\frac{4n}{2m_n+\sigma}\longrightarrow4C
+\]
+by Weyl asymptotics \(m_n\sim n/(2C)\).
+Positivity of \(B_\sigma\) proves
+\(\Tr B_\sigma=C\).  Conjugation gives the same identity for
+\(B_\sigma'\).  This proof never forms \(\Tr R_\sigma-\Tr T_\sigma
+T_\sigma^*\).
+
+\section{Exact remainders in the resolvent power cuts}\label{app:power}
+
+The constant shifted trace contains the identities, for \(k\ge1\),
+\begin{equation}\label{eq:powerid}
+ \Tr R^{k+1}
+   =\sum_{\ell=0}^k
+        \Tr(R^\ell T R^{k-\ell}T^*).
+\end{equation}
+One way to justify coefficient extraction is to write
+\[
+ R_{\sigma+h}=R(\Id+hR)^{-1},\qquad
+ T_{\sigma+h}=(\Id+hR)^{-1/2}T(\Id+hR)^{-1/2}.
+\]
+Expand \(B_{\sigma+h}-B_\sigma\) in trace norm near \(h=0\).
+Every coefficient of positive degree is trace class, using
+\(R\in\Schat_2\) and \(T\in\Schat_4\).
+After cyclic regrouping, the trace of the degree \(k\) coefficient is
+\((-1)^k\) times the difference in \eqref{eq:powerid}.
+For a precise justification of that regrouping, put
+\(F_h=(\Id+hR)^{-1}\) and \(A_h=F_h^{1/2}\).
+Then
+\[
+ \Tr(B_{\sigma+h}-B_\sigma)
+ =\Tr(RF_h-R)-\Tr(F_hTF_hT^*-TT^*).
+\]
+Both differences are trace class.  Moving the two outer half-powers
+in the original expression changes its trace by that of
+\([A_hTF_hT^*,A_h-\Id]\), which is zero because both factors are
+Hilbert--Schmidt.  This proves \eqref{eq:powerid} without tracing
+the degree zero terms separately.
+
+In a real eigenbasis, \(|T_{ij}|^2=|T_{ji}|^2\).  The scalar identity
+\[
+ \frac{k+1}{2}(a^k+b^k)-\sum_{\ell=0}^k a^\ell b^{k-\ell}
+ =\frac{(a-b)^2}{2}
+   \sum_{j=0}^{k-2}(j+1)(k-1-j)a^j b^{k-2-j}
+\]
+therefore upgrades the usual power cut to the exact formula
+\begin{align}
+ \Tr(BR^k)
+ &=\frac{k}{k+1}\Tr R^{k+1} \label{eq:remainder}\\
+ &\quad-\frac1{2(k+1)}
+   \sum_{j=0}^{k-2}(j+1)(k-1-j)
+   \norm{R^{j/2}[R,T]R^{(k-2-j)/2}}_{\HS}^2,
+ \qquad k\ge2. \notag
+\end{align}
+For example,
+\[
+ \Tr(BR^2)=\frac23\Tr R^3-\frac16\norm{[R,T]}_{\HS}^2.
+\]
+At \(k=1\), \eqref{eq:powerid} and conjugation give
+\[
+ \Tr(BR)=\frac12\Tr R^2,\qquad
+ \Tr\!\bigl((TT^*)^2\bigr)=\Tr(B^2).
+\]
+For \(\sigma>0\), the convex decreasing Fourier--Berezin inequality
+implies
+\[
+ \Tr R^{k+1}\le C\int_0^\infty(t+\sigma)^{-k-1}\dd t
+                  =\frac{C}{k\sigma^k}.
+\]
+Dropping the explicit squared norms recovers
+\(\Tr(BR^k)\le C/((k+1)\sigma^k)\).
+Keeping them retains quantitative noncommutativity, but no lower
+bound strong enough to deduce \eqref{eq:missing} is proved here.
+
+\section{Adjacent-shell couplings cannot satisfy the full identities}
+\label{app:band}
+
+Let \(R\) have distinct positive eigenvalues
+\(r_1>r_2>\cdots\downarrow0\), with finite-dimensional eigenspaces.
+Suppose a complex skew-symmetric \(T\) has only adjacent-shell
+blocks
+\[
+ T_{n+1,n}=A_n,\qquad T_{n,n+1}=-A_n^{\mathsf T}.
+\]
+At shift zero impose \(TR^{-1}T^*=\Id\) and \(TT^*\le R\).
+All columns used below have finite spectral support, so the form
+identity has no domain ambiguity.
+
+The \((n+1,n-1)\) block of the exact derivative identity gives
+\(A_n\overline{A_{n-1}}=0\).  On shell \(n\), set
+\[
+ V_n=A_{n-1}A_{n-1}^*,\qquad
+ L_n=A_n^{\mathsf T}\overline{A_n}.
+\]
+Then \(V_nL_n=0\), and the diagonal block gives
+\[
+ \frac{V_n}{r_{n-1}}+\frac{L_n}{r_{n+1}}=\Id
+ \quad(n\ge2).
+\]
+Multiplication by \(V_n\) shows \(V_n^2=r_{n-1}V_n\).
+But \(TT^*\le R\) gives
+\(V_n+L_n\le r_n\Id\).  Since \(r_{n-1}>r_n\), it follows that
+\(V_n=0\).  Hence every \(A_n=0\), contradicting the first-shell
+diagonal derivative identity.  Purely adjacent-shell models therefore
+cannot represent planar Dirichlet operators.
+
+\begin{thebibliography}{9}
+\bibitem{Speciel}
+R. Speciel,
+\emph{Planar Dirichlet eigenvalue bounds from a trace identity},
+arXiv:2610.05636, v1, 2026.
+\url{https://arxiv.org/abs/2610.05636}.
+
+\bibitem{TangWang}
+Q. Tang and Z. Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected
+Planar Domains},
+arXiv:2610.13139, v1, 2026.
+\url{https://arxiv.org/abs/2610.13139}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{analytic-progress-from-the-area-trace-identity}{%
+\section{Analytic progress from the area trace identity}\label{analytic-progress-from-the-area-trace-identity}}
+
+The standalone manuscript develops an operator route to the sharp inclusive Dirichlet count on every nonempty bounded planar open set. The archived source comparison preserves its original intake location, \texttt{polya\_analytic\_progress.tex}. The source was moved byte for byte on 19 November 2026. Its SHA-256 is \texttt{262132c0a048fb590aa40d90a4ebe97f367c91b921d9ad359853e7b40c6f8585}.
+
+The manuscript derives a factorial bound on powers of the transported derivative, an exact rotated self-adjoint pencil that retains the Dirichlet count with multiplicities, and a polarized Fredholm determinant \texttt{exp(C\ z\ w̄)}, where \texttt{C=\textbar{}D\textbar{}/(4π)}. The exterior-power coefficients give area-controlled Hilbert--Schmidt bounds. The cyclic defect has infinite rank, and the shifted resolvent-power identities retain explicit Hilbert--Schmidt commutator remainders.
+
+The sharp problem reduces to a logarithmic index comparison between two operators from the same domain. The scalar kernel identities omit the block-operator control this comparison requires. An abstract adjacent-shell scalar model satisfies the shifted scalar identities and has count-to-budget ratio \texttt{3/2} at its first shell. The full derivative-isometry identity and \texttt{TT*≤R} exclude the purely adjacent-shell realization. The constant coordinate connection and its graph-bundle variants fail to register a full turn by the first Dirichlet resonance.
+
+Section 5 presents a sufficient tail bound as open. For the regime \texttt{2m\_k\textgreater{}λ\_k}, multiplication by four gives the full-shadow bound already refuted on actual domains. See the \href{../all-domains/2026-10-04-shadow-perforation-convex.tex}{full-shadow obstruction} and the normalization in the comprehensive October handoff. The logarithmic index comparison remains open. The \href{2026-10-20-shifted-trace-certificate.tex}{shifted-trace package} and \href{2026-10-20-polya-099-program.tex}{0.99 certificate program} use the common bounded operator data for a separate quantitative target.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and status.} Retain the supplied analytic argument and its precise obstructions. The full conjecture and the logarithmic index comparison remain open.
+\item
+  \textbf{Regime.} Friedrichs Dirichlet on nonempty bounded planar open sets, inclusive counts with multiplicity, nonnegative shifts where used. The manuscript cites the unshifted area trace and derives its shifted version in Appendix A.
+\item
+  \textbf{Checks.} The complete manuscript was read for incorporation and compared with the existing correction and related reports. Three scratch pdfLaTeX passes with shell escape disabled compiled 14 pages, using \texttt{enumitem} 3.11 from CTAN in the temporary build directory. The final log's sole warning concerns disabled shell escape. No PDF was added, and no independent proof audit, optimization, or spectral calculation was performed.
+\item
+  \textbf{Next decisive lemma.} Control the threshold index of the derivative pencil by the common operator-valued determinant data. Scalar positive kernels alone leave the needed coupling uncontrolled.
+\end{itemize}
+
+\end{document}

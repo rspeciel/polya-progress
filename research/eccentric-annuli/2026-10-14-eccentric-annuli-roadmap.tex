@@ -1,0 +1,2286 @@
+% Created: 2026-10-14
+% Edited: 2026-10-15, 2026-11-19
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A roadmap to Polya for eccentric annuli},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Research target}
+\newtheorem{inputthm}[theorem]{Recorded input}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\nnonpos}{n_{\leq0}}
+\newcommand{\nneg}{n_{-}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\title{A roadmap to P\'olya's inequality for eccentric annuli}
+\author{}
+\date{15 October 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The target is strict Dirichlet P\'olya for a disk with one strictly
+interior disk removed, with arbitrary radius and displacement. The
+new results change the remaining investigation: an exact common-phase
+comparison has certified the first 64 ranks throughout the family;
+small holes of relative radius at most $41/200$ are covered at every
+rank; and transported angular thresholds, combined with elementary
+sectors, give a high-frequency cutoff uniform in both geometric
+parameters. The cutoff exists but has not been evaluated. In particular,
+all sufficiently thin annuli and all sufficiently large ranks are now
+covered qualitatively. The principal unfinished tasks are to make the
+cutoff effective and to certify the remaining bounded range, or to
+prove an exact phase inequality there. This document supplies the
+comparisons, constants that are already known, proof mechanisms,
+certification algorithms, precise obstructions, and alternative routes.
+It distinguishes imported internal results, completed computer-assisted
+ranges, newer assertions awaiting review, and open targets. The full
+eccentric-annulus theorem remains open. No other project document is
+needed to understand or continue this program.
+\end{abstract}
+\tableofcontents
+
+\section{Exact objective and recommended route}
+\label{sec:target}
+
+After translation, rotation, and dilation, write
+\begin{equation}\label{eq:domain}
+ \Omega_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},
+ \qquad 0<r<1,\quad 0\le d<1-r.
+\end{equation}
+Let $\lambda_j(r,d)$ denote the Friedrichs Dirichlet eigenvalues, with
+multiplicity. Put
+\begin{equation}\label{eq:parameters}
+ A=\pi(1-r^2),\quad P=2\pi(1+r),\quad
+ h=1-r,\quad \eta=d/h,\quad g=h-d=h(1-\eta).
+\end{equation}
+Thus $h$ measures the thin limit, $\eta\in[0,1)$ the relative displacement,
+and $g$ the minimum boundary separation. The desired theorem is
+\begin{equation}\label{eq:target}
+ \lambda_j(r,d)\ge\frac{4j}{1-r^2}\qquad(j\ge1).
+\end{equation}
+For an outer radius $R$, this becomes
+$\lambda_j\ge4j/(R^2-r_{\rm inner}^2)$.
+The roadmap seeks the stronger strict inequality on the open parameter
+set. This strengthening is a research objective, not an assumption.
+
+Use the inclusive count
+\[
+ N_{r,d}(E)=\#\{j:\lambda_j(r,d)\le E\},\qquad
+ W_r(E)=\frac{1-r^2}{4}E.
+\]
+Weak P\'olya is equivalent to $N_{r,d}(E)\le W_r(E)$ for every $E>0$;
+strict P\'olya is equivalent to strict inequality at every positive
+energy. Never drop multiplicities or change to a strict spectral count
+without taking the appropriate one-sided limit.
+
+\paragraph{What is now established, and what is not.}
+The following are the current internally established ranges, with the
+analytic dependencies and computational status explained below.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Radius or frequency regime & Ranks & Evidence\\
+\midrule
+$0<r<1$ & $1$--$64$ & Phase/radial interval certificate\\
+$0<r\le41/200$ & All & Disk deficits and interval certificate\\
+$0<r\le4/5$ & $1$--$2000$ & Complete radius cover\\
+$0<r\le17/20$ & $1$--$512$ & Completed radius-cover prefix\\
+$k\ge\overline K$ & Every count & Analytic; $\overline K$ unevaluated\\
+$h\le h_*$ & All & Analytic; $h_*$ unevaluated\\
+Any radius & $j\ge J_*$ & Analytic; $J_*$ unevaluated\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every row is uniform in $0\le d<1-r$. The old low-frequency sector
+window remains a fully explicit input. The all-rank theorem on the
+entire two-parameter family does not follow merely from this table:
+there is a bounded, but not yet quantitatively delimited and certified,
+remaining range.
+
+\paragraph{Recommended proof architecture.}
+\begin{enumerate}
+\item Use the exact common-phase count
+$N_{r,d}(k^2)\le C_a(k)-C_a(rk)$, which removes the displacement from
+the sufficient test. Preserve one common phase for all angular orders.
+\item Treat the universal frequency theorem in
+Section~\ref{sec:high-thin} as the primary qualitative reduction.
+It combines a transported angular profile with the explicit elementary
+sector theorem. The old thin bridge is no longer an open existence task.
+\item Make that reduction effective. The preferred next calculation is
+the explicit remainder budget \eqref{eq:effective-budget} for a broad
+profile, together with an evaluated smallness constant in the improved
+sector window. A direct effectivization of the shrinking-layer proof
+is a more conservative alternative.
+\item Cover every remaining rank and radius by the rational-cell phase
+test \eqref{eq:phase-cell}, using the already completed ranges first.
+The scalar exact-rank criterion \eqref{eq:rank-phase} is still open;
+proving it outright would bypass the cutoff computation.
+\item For cells where that sufficient test loses too much, use
+transported profiles, commuting operator thresholds, or the actual
+boundary negative-index/cylinder Schur certificates in
+Section~\ref{sec:certificate}. Only these latter methods reintroduce
+the displacement parameter. An analytic interior-minimum exclusion is
+another possible replacement for the finite certificate.
+\end{enumerate}
+The main next investment is effective remainder control, followed by a
+finite proof with a known termination range. Extending favorable grids
+without an analytic cutoff does not address the remaining quantifiers.
+
+\paragraph{Status convention and scope of this update.}
+Displayed proofs establish their conclusions from their stated inputs.
+``Recorded input'' identifies an internal analytic or computer-assisted
+result adopted here with its hypotheses and evidence limits; it does
+not claim a new independent audit during this update. ``Research target''
+is open. The new reports, corrective successors, certificate summaries
+and relevant source formulas were compared during preparation. Selected
+certificate provenance hashes and completion flags were checked, but the
+large special-function certificates were not rerun. The scalar proof,
+elementary reductions and assembly are included; external microlocal
+constructions and large certificate tables are not reproduced.
+Thus this is a self-contained research handoff, not a replacement for
+all arithmetic receipts or a claim that full P\'olya has been proved.
+
+\section{Starting results and their exact roles}
+\label{sec:inputs}
+
+\subsection{External theorems}
+
+The following statements are imported, with their hypotheses intact.
+\begin{enumerate}
+\item \textbf{Concentric annuli.} For every $0<r<1$ and $E>0$,
+\begin{equation}\label{eq:concentric}
+ N_{r,0}(E)<\frac{1-r^2}{4}E.
+\end{equation}
+This is Filonov--Levitin--Polterovich--Sher
+\cite[Theorem~1.1]{FLPSann}. Their annuli are concentric. The theorem does
+not already address $d>0$.
+\item \textbf{Simply connected domains.} For every nonempty bounded
+simply connected planar domain $U$,
+\begin{equation}\label{eq:SC}
+ N_U(E)<\frac{|U|E}{4\pi}\qquad(E>0).
+\end{equation}
+This is Tang--Wang \cite[Theorem~1.2]{TW}, an imported preprint theorem.
+There is no boundary-regularity assumption in that statement. This is
+important at a tangency cusp. The theorem should be independently
+accepted or audited as a dependency; the present roadmap does not
+reprove it.
+\item \textbf{Disk remainder.} With
+$\mathcal D(t)=N_{B(0,1)}(t^2)$, one can fix $C_D\ge1$ such that
+\begin{equation}\label{eq:disk-remainder}
+ \mathcal D(t)=\frac{t^2}{4}-\frac t2+R_D(t),\qquad
+ |R_D(t)|\le C_D(1+t^{2/3})\quad(t\ge0).
+\end{equation}
+The asymptotic statement is Colin de Verdi\`ere
+\cite[Theorem~1]{CdV}; enlargement of the constant gives the global form.
+Its existence is enough for compactness arguments. An executed finite
+certificate needs a certified numerical $C_D$, or a different effective
+bound with the same function.
+\end{enumerate}
+The first two ranks also satisfy strict P\'olya on every planar domain
+by Faber--Krahn and Krahn--Szeg\H{o}; they are useful checks, not the
+essential reduction here.
+
+\subsection{Exact disk subtraction}
+
+\begin{lemma}\label{lem:disk-bracket}
+For every admissible $(r,d)$ and every $t>0$,
+\begin{equation}\label{eq:disk-bracket}
+ N_{r,d}(t^2)+\mathcal D(rt)\le\mathcal D(t).
+\end{equation}
+If $\delta_D(t)=t^2/4-\mathcal D(t)$, then
+\begin{equation}\label{eq:disk-deficit}
+ W_r(t^2)-N_{r,d}(t^2)\ge\delta_D(t)-\delta_D(rt).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Extend functions by zero from the annulus and from its removed disk.
+The direct sum of the two Dirichlet form domains embeds in
+$H_0^1(B(0,1))$, orthogonally for both mass and energy. Min--max gives
+\eqref{eq:disk-bracket}, including the entire eigenspace at a threshold.
+Subtract the two Weyl terms to obtain \eqref{eq:disk-deficit}.
+\end{proof}
+This bound is independent of $d$. At any frequency where its right-hand
+deficit is positive, it settles \emph{every} placement of the hole.
+Use exact disk counts as an inexpensive first screen before any
+eccentric-domain computation.
+
+\begin{proposition}[Uniform high-frequency cutoff away from $r=1$]
+\label{prop:disk-tail}
+Assume \eqref{eq:disk-remainder}. Set
+\begin{equation}\label{eq:Tr}
+ T(r)=\left(\frac{16C_D}{1-r}\right)^3.
+\end{equation}
+For every $d<1-r$ and $t\ge T(r)$,
+\begin{equation}\label{eq:uniform-tail}
+ N_{r,d}(t^2)\le\frac{1-r^2}{4}t^2-\frac{1-r}{4}t.
+\end{equation}
+In particular, for $r\le1-h_*$ one may use
+$T_*=(16C_D/h_*)^3$ and
+$K_*=\mathcal D(T_* )$. Only ranks $j\le K_*$ require further work.
+\end{proposition}
+\begin{proof}
+For $t\ge1$, disk subtraction gives a deficit at least
+\[
+ \frac{(1-r)t}{2}
+ -C_D\bigl(2+(1+r^{2/3})t^{2/3}\bigr)
+ \ge\frac{(1-r)t}{2}-4C_Dt^{2/3}.
+\]
+The last error is at most $(1-r)t/4$ when $t\ge T(r)$.
+Below $T_*^2$, domain monotonicity bounds the number of eigenvalues by
+$\mathcal D(T_*)$; above it use \eqref{eq:uniform-tail}.
+\end{proof}
+The scale $T(r)=O(h^{-3})$ is a limitation of disk subtraction, not the
+expected transition scale of the actual thin annulus.
+
+\subsection{Small holes: the improved all-rank exclusion}
+
+\begin{inputthm}[Certified small-hole range]\label{input:small-improved}
+For every $0<r\le41/200$ and $0\le d<1-r$, strict P\'olya holds
+at every rank. This uses disk subtraction and validated disk counts;
+no simply connected theorem or eccentric eigensolve is required.
+\end{inputthm}
+For a reconstruction, set
+\[
+ a_0=\frac12-\frac1\pi,\qquad
+ b_0=\frac3{10}(9/8)^{1/3}(\pi/4)^{2/3},\qquad
+ c_0'=\frac8{15}+\frac1\pi,
+\]
+\[
+ B_0=(23\pi/30)^{2/3}\bigl((9/8)^{1/3}-23/25\bigr).
+\]
+The analytic disk-deficit inputs are
+\[
+ \delta_D(t)>a_0t-b_0t^{1/3}-\frac14\quad(t\ge\pi),
+ \qquad
+ \delta_D(s)<c_0's+B_0s^{1/3}+\frac7{30}\quad(s\ge4),
+\]
+together with $\delta_D(s)<s$ for every $s>0$. Write
+$U(s)=c_0's+B_0s^{1/3}+7/30$, an increasing function. For $t\ge80$
+and $r\le R_0=41/200$, one has $\delta_D(rt)<U(R_0t)$: use the
+displayed upper bound when $rt\ge4$, and otherwise use
+$\delta_D(rt)<4<U(80R_0)$. The phase
+inequalities in \cite{FLPSphase} and convex quadrature supply the
+analytic estimates. Put $R_0=41/200$. For $t\ge512$,
+\[
+ \delta_D(t)-\delta_D(rt)>
+ L(t):=(a_0-c_0'R_0)t-(b_0+B_0R_0^{1/3})t^{1/3}-\frac{29}{60}.
+\]
+The function $L(t)/t$ is increasing. At its initial endpoint the retained
+interval calculation gives
+\[ L(512)>0.01126627574910>0. \]
+For $80\le t\le512$, check the deficit immediately after every outer
+disk root; between jumps the bounding expression is increasing. Inner
+counts only improve the comparison when they jump. Below frequency
+80 the certified rank-$2000$ disk cover suffices because
+$\mathcal D(80)=1563$. The complete small-hole receipt uses 32,726
+root brackets, 132,010 ball-arithmetic sign evaluations with up to
+512 bits, and 48,000 rational rank/cell tests on 24 radius cells.
+These finite data were inspected through their retained summaries and
+provenance during this update, not recomputed.
+
+\paragraph{A simpler analytic fallback.}
+The following smaller radius cutoff remains useful if one wants to
+avoid the improved finite certificate. Its explicit inequality package
+also fixes all normalizations for reconstructing the disk estimates.
+
+Put
+\[
+ a_0=\frac12-\frac1\pi,\qquad
+ b_0=\frac3{10}\left(\frac98\right)^{1/3}
+                   \left(\frac\pi4\right)^{2/3},
+\]
+and define $r_*$ by
+\begin{equation}\label{eq:rstar}
+ \frac{17}{16}r_*+b_0(r_*/4)^{2/3}=a_0.
+\end{equation}
+Its approximate value is $0.1437762132$; the simpler exact cutoff $1/7$
+is sufficient.
+
+\begin{inputthm}[Small-hole exclusion]\label{input:small}
+Every $\Omega_{r,d}$ with $r\le r_*$ satisfies strict P\'olya.
+The statement is uniform in the center of the removed disk.
+\end{inputthm}
+Here is the precise auxiliary package behind this assertion, so that it
+can be reconstructed without another manuscript:
+\begin{equation}\label{eq:small-estimates}
+\begin{aligned}
+ \delta_D(t)&<t &&(t>0),\\
+ \delta_D(t)&>a_0t-b_0t^{1/3}-\tfrac14 &&(t\ge\pi),\\
+ \delta_D(t)&>\tfrac9{1600}t^2 &&(0<t\le5).
+\end{aligned}
+\end{equation}
+These estimates can be derived from the Bessel phase enclosures in
+\cite[Theorem~1.4 and Corollary~1.7]{FLPSphase}. A useful intermediate
+form is
+\[
+ \sum_{m\in\Z}\left\lfloor G_t(|m|)+\frac7{30}\right\rfloor
+ \le\mathcal D(t)\le
+ \sum_{m\in\Z}\left\lfloor G_t(|m|)+\frac14\right\rfloor,
+\]
+where
+\[
+ G_t(x)=\frac{\sqrt{t^2-x^2}-x\arccos(x/t)}\pi\quad(0\le x\le t),
+ \qquad G_t(x)=0\quad(x>t).
+\]
+Count lattice points by their second coordinate and apply convex
+quadrature to the inverse of $G_t$. The proof obligations in using
+\eqref{eq:small-estimates} are those inequalities, including low
+frequencies and inclusive Bessel-zero endpoints.
+
+For clarity, their implication is elementary. The hole cost is bounded
+by $\min\{r^2t^2/4,rt\}$, with crossover $T=4/r$.
+For $t\le5$, use $r_*<3/20$ and the third estimate.
+On $[5,T]$, the function
+\[
+ a_0-b_0t^{-2/3}-\frac1{4t}-\frac{r^2t}{4}
+\]
+is concave and nonnegative at both endpoints; the endpoint $T$ is exactly
+\eqref{eq:rstar} with $r\le r_*$. For $t\ge T$, use that
+$a_0-b_0t^{-2/3}-1/(4t)$ is increasing. Thus
+$\delta_D(t)>\delta_D(rt)$ throughout. One may instead choose any
+smaller independently certified small-hole cutoff; the roadmap is
+insensitive to the numerical optimization of $r_*$.
+
+\subsection{Contact and concentric neighborhoods}
+
+At $d=1-r$, the hole touches the outer circle. The remaining crescent is
+a nonempty simply connected open domain for $0<r<1$, and hence satisfies
+\eqref{eq:SC}. Fixed-rank Dirichlet spectral continuity through this
+finite circular contact, together with area continuity, transfers each
+strict inequality to a neighborhood. Combining this with
+Proposition~\ref{prop:disk-tail} transfers \emph{all} ranks at once when
+$r$ stays in a compact subset of $(0,1)$.
+
+The required continuity can be obtained by Mosco convergence of the
+zero-extended Dirichlet form spaces. For the upper eigenvalue bound,
+compactly supported test functions eventually lie in the varying
+domains. For the lower bound, bounded zero-extended eigenfunctions are
+weakly compact in $H_0^1(B(0,1))$; their limit vanishes in the limiting
+hole. Away from the contact point the usual zero-trace characterization
+applies, and a point has zero $H^1$ capacity in two dimensions. This
+identifies the limiting form domain. The same argument applies uniformly
+along a compact interval of positive radii.
+
+\begin{corollary}[Compact residual region]\label{cor:core}
+Fix $0<a\le b<1$. Assuming the simply connected theorem, there exist
+$d_0,g_0>0$ such that every failure of weak P\'olya with $a\le r\le b$
+lies in
+\begin{equation}\label{eq:core}
+ \mathcal K=\{(r,d):a\le r\le b,\ d\ge d_0,\ 1-r-d\ge g_0\}
+\end{equation}
+and has a witnessing rank at most $\mathcal D(T_b)$, where
+$T_b=(16C_D/(1-b))^3$.
+\end{corollary}
+\begin{proof}
+Use the preceding contact continuity argument and the uniform tail.
+At $d=0$ use \eqref{eq:concentric} and ordinary smooth-domain continuity.
+Each boundary family is compact, so a finite subcover supplies common
+neighborhoods. The tail supplies the common rank bound.
+\end{proof}
+This is an existence reduction. It does not certify numerical values of
+$d_0,g_0$, and it does not establish positivity in $\mathcal K$.
+
+\begin{inputthm}[Quantitative tangency regime]\label{input:cubic}
+Assuming \eqref{eq:SC}, there exists an absolute $c_0>0$ such that
+\begin{equation}\label{eq:cubic}
+ 0<g\le c_0h^3
+\end{equation}
+implies strict P\'olya at every rank.
+\end{inputthm}
+This is a supplied auxiliary assertion, not a numerically certified
+constant. Its mechanism is a thin-neck cut below the transverse
+threshold, overlapped with \eqref{eq:uniform-tail}. For an independent
+reconstruction use the following concrete budget. A neck here means
+$\{(s,t):|s|<L,\ a(s)<t<b(s)\}$ in Euclidean coordinates, with both
+lateral graphs actual Dirichlet boundary portions. If its width is
+at most $w$, its half-length satisfies $L>2w$, and $Ew^2\le\pi^2/4$, the available
+whole-spectral-subspace estimate is
+\[
+ \int_{\{|s|<L/2\}}|v|^2\le\varepsilon\norm v^2,
+ \quad
+ \varepsilon=9\exp\left[-\pi\left(\frac L{2w}-1\right)\right],
+ \quad v\in\Ran\mathbf1_{[0,E]}(-\Delta_D).
+\]
+Removing its central band of area $\beta$ with a cutoff of gradient at
+most $4/L$ gives the sufficient area--energy condition
+\begin{equation}\label{eq:cut-budget}
+ \varepsilon+\frac{16\varepsilon}{L^2E}<\frac\beta A.
+\end{equation}
+The cut domain is simply connected. The spectral comparison is
+$\lambda_j(\text{cut})\le
+(\lambda_j(D)+16\varepsilon/L^2)/(1-\varepsilon)$ for the whole
+subspace in question. A proof must establish this subspace estimate,
+not sum estimates for individual eigenfunctions. For an explicit neck,
+take the lateral graphs
+\[
+ a(s)=1-r-g+\sqrt{r^2-s^2},\qquad b(s)=\sqrt{1-s^2}.
+\]
+When $g<r/16$, set $L=\sqrt{rg}$ and $w=2g$. On $|s|\le L$,
+$g\le b(s)-a(s)\le g+s^2/r\le2g$, and the removed band has
+$\beta\ge\sqrt r\,g^{3/2}/2$. A concrete sufficient condition is
+\[
+ 9e^{-\pi(\frac14\sqrt{r/g}-1)}
+ \left(1+\frac{32}{\pi^2rg}\right)
+ <\frac{\sqrt r\,g^{3/2}}{2\pi(1-r^2)}.
+\]
+It gives strict P\'olya through $E\le\pi^2/(16g^2)$; the factor in
+parentheses uses $\lambda_1(D)\ge\pi^2/2$ from the enclosing square.
+For $r\ge r_*$ the exponential inequality holds uniformly for all
+sufficiently small $g$. Its energy window overlaps the disk tail if
+\[
+ g\le\frac{\pi h^3}{4(16C_D)^3}.
+\]
+For $r\le r_*$ use the small-hole assertion. This specifies how to
+select $c_0$ after auditing the subspace localization and cut estimates;
+no numerical $c_0$ is asserted.
+
+The primary phase route avoids this stronger contact assertion entirely.
+Its practical value is to remove poorly conditioned small-gap boxes if
+a displacement-dependent finite certificate becomes necessary.
+
+\section{A proved reduction at the thin endpoint}
+\label{sec:thin}
+
+This section gives a complete bracketing argument. It does not use the
+simply connected theorem, a shifted-moment assertion, or a high-energy
+asymptotic for varying domains.
+
+\subsection{Exact radial geometry and sector comparison}
+
+Use polar coordinates about the \emph{hole center}. Since $d<h<1$, the
+outer boundary on the ray of angle $\theta$ has radius
+\[
+ R_d(\theta)=-d\cos\theta+\sqrt{1-d^2\sin^2\theta}.
+\]
+The domain is $r<\rho<R_d(\theta)$. With $d=\eta h$, write
+\begin{equation}\label{eq:width}
+ w_h(\theta)=R_d(\theta)-r,\qquad
+ 0<w_h(\theta)\le h q_\eta(\theta),\qquad
+ q_\eta(\theta)=1-\eta\cos\theta.
+\end{equation}
+Also $1-h\le\rho\le1+h$ and $\int_0^{2\pi}q_\eta\dd\theta=2\pi$.
+The upper width bound, unlike a Taylor expansion, is exact.
+
+Partition the angular circle into intervals $I_\ell$ of lengths
+$b_\ell$, and put $q_\ell=\max_{I_\ell}q_\eta$.
+Insert Neumann conditions on the radial cuts. On each piece, extend by
+zero across the actual outer Dirichlet boundary to the rectangle
+\[
+ (0,hq_\ell)\times I_\ell
+\]
+in coordinates $x=\rho-r,\theta$. Its radial endpoints are Dirichlet and
+its angular endpoints Neumann. The extension is legitimate because the
+crossed physical boundary has zero trace. The polar Rayleigh quotient
+satisfies
+\begin{equation}\label{eq:metric-bound}
+ \frac{\int(\rho|u_x|^2+\rho^{-1}|u_\theta|^2)\dd x\dd\theta}
+      {\int\rho|u|^2\dd x\dd\theta}
+ \ge c_h
+ \frac{\int(|u_x|^2+|u_\theta|^2)\dd x\dd\theta}
+      {\int|u|^2\dd x\dd\theta},
+ \qquad c_h=\frac{1-h}{1+h}.
+\end{equation}
+Indeed both numerator coefficients are at least $1-h$, and the mass
+coefficient is at most $1+h$.
+
+For $s>0$ and $q\ge0$, define the continuous function
+\begin{equation}\label{eq:Psi}
+ \Psi(s,q)=\sum_{n\ge1}\left(s-\frac{\pi^2n^2}{q^2}\right)_+^{1/2},
+ \qquad \Psi(s,0)=0.
+\end{equation}
+On bounded $s,q$ sets the sum has only finitely many nonzero terms.
+Counting the rectangle modes $(n,m)\in\N\times\{0,1,\ldots\}$ gives
+the following exact upper bound, with $s=h^2E$:
+\begin{equation}\label{eq:sector-bound}
+\begin{split}
+ hN_{r,d}(s/h^2)
+ \le {}&\frac1\pi\sum_\ell b_\ell
+           \Psi(s/c_h,q_\ell)\\
+ &+h\sum_\ell\left\lfloor
+                  \frac{q_\ell\sqrt{s/c_h}}\pi\right\rfloor.
+\end{split}
+\end{equation}
+The last term pays the Neumann angular zero modes. It is essential at
+transverse thresholds, where a summand in $\Psi$ is zero but an actual
+rectangle mode can still be counted. Both the geometric enlargement and
+the artificial Neumann cuts have the correct direction for an upper
+count bound.
+
+\subsection{A uniform positive gap in bounded scaled energy}
+
+Define
+\begin{equation}\label{eq:F}
+ F(s,\eta)=\frac1\pi\int_0^{2\pi}
+                    \Psi(s,q_\eta(\theta))\dd\theta.
+\end{equation}
+For $s>0,q>0$, decreasing right-endpoint quadrature gives the strict bound
+\begin{equation}\label{eq:strip-gap}
+ \Psi(s,q)<\int_0^\infty
+          \left(s-\frac{\pi^2x^2}{q^2}\right)_+^{1/2}\dd x
+          =\frac{qs}{4}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:F-gap}
+ F(s,\eta)<s/2\qquad(s>0,\ 0\le\eta\le1).
+\end{equation}
+At $\eta=1$, the sole zero-width angle has measure zero and causes no
+problem. The function $F$ is continuous on compact subsets of
+$(0,\infty)\times[0,1]$. Therefore, for each $M\ge1$,
+\begin{equation}\label{eq:deltaM}
+ \delta_M=\min_{1\le s\le M,\,0\le\eta\le1}
+                  \bigl(s/2-F(s,\eta)\bigr)>0.
+\end{equation}
+This is a genuine positive margin, not just a leading Weyl coefficient.
+
+\begin{theorem}[Bounded scaled-energy thin exclusion]\label{thm:thin-bounded}
+For every finite $M\ge1$ there exists $h_M>0$ such that, for every
+$0<h<h_M$, $0\le d<h$, and $0<E\le M/h^2$,
+\begin{equation}\label{eq:thin-count}
+ N_{1-h,d}(E)<\frac{(2h-h^2)E}{4}.
+\end{equation}
+The conclusion is uniform in $d/h$, including $d/h\to1$.
+\end{theorem}
+\begin{proof}
+Use equal angular intervals with length tending to zero and with
+$h$ times their number tending to zero, for example a number comparable
+to $h^{-1/2}$. Because $q_\eta$ is uniformly Lipschitz and $\Psi$ is
+uniformly continuous on bounded sets, the first term of
+\eqref{eq:sector-bound} converges to $F(s,\eta)$ uniformly for
+$(s,\eta)\in[1,M]\times[0,1]$. The second term tends to zero uniformly,
+since each floor is bounded independently of $h$ and there are
+$O(h^{-1/2})$ intervals. Also $c_h\to1$ uniformly. Thus, for small $h$,
+\[
+ hN_{1-h,d}(s/h^2)\le F(s,\eta)+\delta_M/3
+ \le s/2-2\delta_M/3.
+\]
+Decrease $h_M$ so that $hM/4<\delta_M/3$. The required scaled Weyl term
+is $(2-h)s/4=s/2-hs/4$, proving the strict bound for $1\le s\le M$.
+
+For $0<s\le1$ there is no spectrum when $h\le1/4$: the same form
+comparison, with maximal width $2h$, gives
+\[
+ h^2\lambda_1(1-h,d)\ge c_h\pi^2/4
+ \ge3\pi^2/20>1.
+\]
+The count is zero and the Weyl term is positive. This completes all
+energies in the stated range.
+\end{proof}
+
+\paragraph{Making the lemma effective.}
+An implementation need not estimate a subtle asymptotic remainder.
+For a chosen $M$, bound $\delta_M$ from below by interval quadrature of
+the finite sum \eqref{eq:Psi}; subdivide at its transverse thresholds.
+Choose finitely many angular cells and estimate the right side of
+\eqref{eq:sector-bound} over $(s,\eta)$ boxes. Refine until its distance
+from $(2-h)s/4$ is certified for a specified interval $0<h\le h_M$.
+Uniform continuity proves such choices exist; no numerical value is
+claimed here. One can retain the exact $w_h$ to improve the enclosure.
+
+\begin{corollary}[A necessary escape under the bounded-window argument]\label{cor:thin-escape}
+Suppose $h_\nu\to0$ and there are strict violations at ranks $j_\nu$.
+Then
+\begin{equation}\label{eq:thin-escape}
+ h_\nu^2\lambda_{j_\nu}(1-h_\nu,d_\nu)\longrightarrow\infty,
+ \qquad h_\nu j_\nu\longrightarrow\infty.
+\end{equation}
+The same conclusion holds for a sequence of equalities in the strict
+target.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:thin-bounded} excludes every bounded subsequence of the
+first expression. At a violation or equality,
+$j_\nu\ge(2h_\nu-h_\nu^2)\lambda_{j_\nu}/4$; multiply by $h_\nu$.
+\end{proof}
+Fixed-rank thin coercivity alone would only force $j\to\infty$.
+This conclusion also excludes the natural transition scale $j=O(h^{-1})$.
+
+\subsection{An explicit growing window: energies through \texorpdfstring{$h^{-4}$}{h to the power minus four}}
+
+Retaining the quadrature deficit gives a stronger, effective result.
+First, the elementary quarter-circle estimate is
+\begin{equation}\label{eq:quartercircle}
+ \sum_{n\ge1}(R^2-n^2)_+^{1/2}
+ <\frac{\pi R^2}{4}-\frac R4\qquad(R\ge1/2).
+\end{equation}
+For $1/2\le R<1$ this is immediate. For $R\ge1$, put
+$m=\lfloor R\rfloor$, $v=R-m$, $f(x)=\sqrt{R^2-x^2}$.
+Concave trapezoid quadrature gives
+\[
+ \int_0^R f-\sum_{n=1}^m f(n)
+ \ge\frac{R-(1-v)f(m)}2>\frac R4.
+\]
+For the strict inequality use
+\[
+ \frac{(1-v)f(m)}R
+ \le\frac{(1-v)\sqrt{v(2+v)}}{1+v}<\frac12.
+\]
+After squaring, the last assertion follows from
+$(1-3v)^2+4v^2(1-v^2)>0$ for $0\le v<1$.
+
+Consequently, with $\gamma=(\pi-2)/(4\pi)>1/12$,
+\begin{equation}\label{eq:F-quantitative}
+ F(s,\eta)\le s/2-\gamma\sqrt s
+ \qquad(s\ge1,\ 0\le\eta\le1).
+\end{equation}
+If $s\ge\pi^2/4$, apply \eqref{eq:quartercircle} with
+$R=q_\eta\sqrt s/\pi$ on the half-circle $q_\eta\ge1$; it gives a
+deficit at least $\sqrt s/4$ in $F$. If $1\le s\le\pi^2/4$, use instead
+the half-circle $q_\eta\le1$, where all transverse modes vanish. Its
+missing Weyl term is
+$s(\pi-2\eta)/(4\pi)\ge\gamma s\ge\gamma\sqrt s$.
+On the complementary half-circle use \eqref{eq:strip-gap}.
+
+For an even uniform angular partition of mesh $b$ starting at zero,
+monotonicity of $q_\eta$ on each half-circle and monotonicity of
+$\Psi(s,q)$ in $q$ give
+\[
+ \frac1\pi\sum_\ell b\Psi(s,q_\ell)-F(s,\eta)
+ \le\frac{bs}\pi,\qquad
+ \sum_\ell q_\ell\le\frac{2\pi}{b}+4.
+\]
+Indeed the total variation of $\Psi(s,q_\eta)$ is at most
+$2\Psi(s,2)\le s$, and that of $q_\eta$ is at most four.
+For $s\ge1$, putting $Z=s/c_h$ in \eqref{eq:sector-bound} yields
+\begin{equation}\label{eq:sector-effective}
+ hN_{1-h,d}(s/h^2)
+ \le\frac Z2-\frac{\sqrt Z}{12}
+       +\frac{bZ}\pi+h\sqrt Z\left(\frac2b+\frac4\pi\right).
+\end{equation}
+
+\begin{theorem}[Explicit uniform thin window]\label{thm:thin-growing}
+If $0<h\le2^{-12}$ and $0\le d<h$, then
+\begin{equation}\label{eq:growing-window}
+ N_{1-h,d}(E)<\frac{2h-h^2}{4}E
+ \qquad(0<E\le2^{-24}h^{-4}).
+\end{equation}
+For $1\le h^2E\le2^{-24}h^{-2}$, the deficit is at least
+$7\sqrt E/256$.
+\end{theorem}
+\begin{proof}
+Take $K=256$, an even number of cells
+$J=2\lceil\pi/(Kh)\rceil$, and $b=2\pi/J$. Then
+$Kh/2\le b\le Kh$. The last coefficient in
+\eqref{eq:sector-effective} satisfies
+\[
+ h\left(\frac2b+\frac4\pi\right)
+ \le\frac4K+\frac{4h}\pi<\frac1{48},
+\]
+leaving a saving of at least $\sqrt Z/16$. For $h\le1/4$,
+$c_h\ge3/5$, and
+\[
+ \frac Z2+\frac{bZ}\pi-\frac{(2-h)s}{4}
+ \le\left(\frac{19}{12}+\frac{5K}{3\pi}\right)hs
+ <144hs.
+\]
+If $1\le s\le2^{-24}h^{-2}$, then
+$144hs\le9\sqrt s/256$, whereas
+$\sqrt Z/16\ge16\sqrt s/256$. Division by $h$ gives the asserted
+deficit. For $s<1$, use the zero-count argument in the proof of
+Theorem~\ref{thm:thin-bounded}.
+\end{proof}
+These constants are deliberately conservative exact choices. No
+numerical experiment or unproved uniform Weyl theorem enters this result.
+Before using the newer global tail, this argument alone forces any
+violating or equality sequence with $h\to0$ to satisfy
+\begin{equation}\label{eq:strong-escape}
+ \liminf h^4\lambda_j\ge2^{-24},\qquad
+ \liminf h^3j\ge2^{-25}.
+\end{equation}
+The older comparison left the frequency band
+\begin{equation}\label{eq:bridge-band}
+ 2^{-12}h^{-2}<k<(16C_D)^3h^{-3}
+\end{equation}
+uncovered. The next section now closes it qualitatively, uniformly as
+$h\to0$. Thus \eqref{eq:strong-escape} records a useful intermediate
+restriction, not a surviving possible thin failure sequence.
+
+\section{Boundary phases and the uniform frequency theorem}
+\label{sec:high-thin}
+\label{sec:phase}
+
+The previous thin bridge is now closed qualitatively. The argument uses
+an exact interface comparison, angularly varying thresholds, and the
+explicit sector theorem. The analytic results in this section are
+adopted from the new internal investigations, with their proof mechanisms
+and remaining quantitative obligations stated below. This synthesis is
+not a new end-to-end audit of all their analytic inputs.
+
+\subsection{One common scalar phase: an exact upper count}
+
+Throughout this section put
+\[
+ k=\sqrt E,\qquad \mu=rk,\qquad \delta=k-\mu=hk,\qquad x=kd<\delta.
+\]
+On $\ell^2(\Z)$ define $Ue_m=e_{m+1}$ and
+\[
+ K=(U-U^*)/2,\qquad T_x=e^{xK},\qquad
+ (T_x)_{mn}=J_{m-n}(x).
+\]
+The generating function for Bessel functions makes $T_x$ unitary;
+see \cite[\S10.12]{DLMF}. Write
+\[
+ q_m(t)=Y_{|m|}(t)/J_{|m|}(t),\quad
+ Q(t)=\operatorname{diag}(q_m(t)),\quad
+ B(t)=\operatorname{diag}(J_m(t)).
+\]
+At regular endpoints the Green matrix \eqref{eq:green-matrix} factors as
+\begin{equation}\label{eq:phase-factor}
+ S_{k^2}=\frac{\pi r}{2}B(\mu)
+       \bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)B(\mu).
+\end{equation}
+All unbounded diagonal expressions are quadratic forms. A translated
+finite sequence lies in the outer form domain: the factorial Bessel
+asymptotics leave a polynomial factor times $d^{2|m|}$ in its weighted
+square sum. This does not assert membership in the operator domain.
+In particular, never treat $B(\mu)^{-1}$ as a bounded operator.
+
+For one real number $a$, common to every angular order, let
+\begin{equation}\label{eq:Ca}
+ C_a(t)=\sum_{m\in\Z}
+ \#\{s\in(0,t]:Y_{|m|}(s)-aJ_{|m|}(s)=0\}.
+\end{equation}
+The sum is finite. Away from ratio poles and threshold equalities,
+\[
+ C_a(t)=\mathcal D(t)+M_t(a),\qquad
+ M_t(a)=\#\{m:q_m(t)>a\}.
+\]
+At exceptional endpoints use the inclusive zero count in \eqref{eq:Ca},
+not the last formula without its one-sided correction.
+
+\begin{theorem}[Common-phase comparison]\label{thm:phase}
+For every admissible $(r,d)$, $k>0$ and $a\in\R$,
+\begin{equation}\label{eq:phase-count}
+ N_{r,d}(k^2)\le C_a(k)-C_a(\mu).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First avoid all endpoint resonances. Intersect the finite-dimensional
+positive spectral space of $Q(\mu)-aI$ with the inverse translate of
+the nonpositive space of $Q(k)-aI$. Its dimension is at least
+$M_\mu(a)-M_k(a)$. On it the middle form in \eqref{eq:phase-factor}
+is strictly negative. Pull it back through $B(\mu)$ only on its finite
+angular support. Hence
+\[
+ \nneg(S_{k^2})\ge\max\{0,M_\mu(a)-M_k(a)\}.
+\]
+Insert this into the inclusive Green identity
+\eqref{eq:green-count}. Taking regular frequencies decreasing to the
+target frequency proves the result at every endpoint; the zero counts
+in \eqref{eq:Ca} are right-continuous. Their jumps and multiplicities
+must be retained simultaneously at $k$ and $rk$.
+\end{proof}
+
+An exact, still open sufficient target is therefore
+\begin{equation}\label{eq:rank-phase}
+ \inf_{a\in\R}\{C_a(k)-C_a(\mu)\}\le j-1,
+ \qquad k^2-\mu^2=4j.
+\end{equation}
+One may restrict to $j\ge65$ using the certificates below. Optimizing
+$a$ separately for different $m$ is invalid. On a finite regular
+angular range the exact common optimum is found by sorting the combined
+inner and outer ratios and sweeping the intervals between them, with
+multiplicity two for positive angular orders.
+
+\subsection{Radial exclusion and a continuum certificate}
+
+The substitution $v=\sqrt\rho\,u$ in hole-centered polar coordinates
+retains the potential $-1/(4\rho^2)$. Every radial interval has length
+at most $h+d<2h$. Discarding the nonnegative angular energy gives
+\begin{equation}\label{eq:radial-exclusion}
+ \lambda_1(r,d)\ge\frac{\pi^2}{4h^2}-\frac1{4r^2}.
+\end{equation}
+The normalized right side is increasing in $r$, and at
+$r=j/(j+1)$ it equals
+\[
+ \frac{2j+1}{4}\left(\pi^2-\frac1{j^2}\right)>4j.
+\]
+Thus all ranks through $j$ satisfy strict P\'olya whenever
+$r\ge j/(j+1)$. The estimate is a lower bound on the \emph{first}
+eigenvalue at the $j$th P\'olya threshold; it does not identify the
+higher eigenvalues.
+
+For a closed radius cell $[\alpha,\beta]$, set
+\[
+ k_+=\sqrt{\frac{4j}{1-\beta^2}},\qquad
+ \mu_-=\alpha\sqrt{\frac{4j}{1-\alpha^2}}.
+\]
+Both true endpoint frequencies increase with $r$. Since $C_a$ is
+nondecreasing, the single integer inequality
+\begin{equation}\label{eq:phase-cell}
+ C_a(k_+)-C_a(\mu_-)\le j-1
+\end{equation}
+certifies the whole cell and every admissible displacement. The choice
+of $a$ can depend on the cell and rank.
+
+A reproducible certificate needs the following data, rather than
+sampled eccentric eigenvalues:
+\begin{enumerate}
+\item Exact rational cell endpoints with no gaps, the rank range and a
+rational $a$ for each successful phase test. Apply disk subtraction and
+\eqref{eq:radial-exclusion} first.
+\item Complete disk-root counts at the two endpoints, including their
+multiplicities; rigorous signs of $J_m$ and $Y_m-aJ_m$ at every retained
+order. Outward-rounded special-function arithmetic is suitable.
+\item An analytic terminal angular test. For $m>t$, $J_m(t)>0$ and
+\[
+ q_{m+1}(t)-q_m(t)
+ =-\frac{2}{\pi tJ_m(t)J_{m+1}(t)}<0.
+\]
+This is the adjacent-order Wronskian \cite[\S10.5]{DLMF}.
+Extend the calculation until an order beyond both endpoint frequencies
+has ratio below $a$. All later orders then contribute zero.
+\item A proof that no disk roots were skipped. One method brackets
+successive roots by signs and uses their separation: for $m\ge1$ the
+gap exceeds $\pi$; for $m=0$ beyond frequency two it exceeds
+$4\pi/\sqrt{17}>3$. Start below the first root, with its small-frequency
+sign certified. A mesh of width one or two, together with the eventual
+absence of roots at orders beyond the frequency, proves completeness.
+\end{enumerate}
+
+\begin{inputthm}[Completed finite certificates]\label{input:finite}
+Strict P\'olya holds uniformly in displacement in each of these ranges:
+\[
+\begin{array}{c|c}
+\text{hole radius}&\text{ranks}\\\hline
+0<r<1&1\le j\le64\\
+0<r\le4/5&1\le j\le2000\\
+0<r\le17/20&1\le j\le512.
+\end{array}
+\]
+These are imported computer-assisted results with continuum radius
+coverage, not numerical sampling assertions.
+\end{inputthm}
+The global ranks $4$--$64$ certificate uses 593 contiguous rational
+cells covering $[0,64/65]$ and 36,173 rank/cell tests. Of these, 13,568
+use radial exclusion, 9,293 disk subtraction and 13,312 phase comparison.
+The producer uses 192-bit ball arithmetic for 1,195,637 Bessel pairs.
+A recorded independent 256-bit replay checks the same pairs, exact cell
+joins and integer inequalities, and reconstructs the 1,095 required disk
+root brackets below frequency 94 with a different mesh. Its minimum
+integer margin is one. Ranks one and two follow from the classical
+isoperimetric inequalities; rank three has a separate short phase proof
+using threshold $a=19/20$ and a finite rational Bessel-sign table.
+The large certificates and that table are \emph{not embedded or rerun}
+in this document. Their conclusions may be used as stated inputs;
+an independent final proof must replay them or regenerate the finite
+tests by the procedure just specified. The larger unfinished radius run
+is used only through its completed prefix $r\le17/20$ at rank 512.
+
+\subsection{Transporting an angular profile}
+\label{sec:transport}
+
+A scalar threshold discards too much angular information in thin
+shells. Let $v=(v_m)_{m\in\Z}$ be a bounded real sequence with
+$\Delta v\in\ell^2$ and $\Delta^2v\in\ell^1$, and write
+\[
+ V=\operatorname{diag}(v_m),\quad
+ f(s)=\tfrac12+\pi^{-1}\arctan s,\quad
+ \mathcal F_v(t)=\mathcal D(t)+\Tr f(Q(t)-V).
+\]
+Here $\Delta v_m=v_{m+1}-v_m$ and
+$\Delta^2v_m=v_{m+1}-2v_m+v_{m-1}$. The trace converges by the
+large-order Bessel tail, and $\mathcal F_v$ extends continuously through
+ratio poles: the jump in the disk count cancels the arctangent jump.
+The profile $v$ is the \emph{same sequence} at the two endpoints.
+
+\begin{inputthm}[Transported-threshold inequality]\label{input:transport}
+For the preceding profiles and every admissible eccentric annulus,
+\begin{equation}\label{eq:transport}
+\begin{split}
+ N_{r,d}(k^2)\le{}&\mathcal F_v(k)-\mathcal F_v(\mu)\\
+ &+\frac{x^2}{4\pi}
+ \left(\frac9{8\sqrt3}\|\Delta v\|_2^2+\|\Delta^2v\|_1\right).
+\end{split}
+\end{equation}
+The coefficient $9/(8\sqrt3)$ can be replaced by one for a weaker bound.
+\end{inputthm}
+The proof has three specific steps. First, the same negative-space
+intersection argument compares $Q(\mu)-V-aI$ with
+$Q(k)-T_xVT_x^*-aI$. Average $a$ against
+$\dd a/[\pi(1+a^2)]$ to obtain the corresponding trace difference.
+Second, for a finite Hermitian pair use
+\[
+ |\Tr(f(A+H)-f(A)-f'(A)H)|
+ \le\tfrac12\|f''\|_\infty\|H\|_{\rm HS}^2,
+\]
+where $\|f'\|_\infty=1/\pi$ and
+$\|f''\|_\infty=9/(8\sqrt3\pi)$. Finally the Bessel translation gives,
+for $H=V-T_xVT_x^*$,
+\[
+ \|H\|_{\rm HS}^2\le\frac{x^2}{2}\|\Delta v\|_2^2,
+ \qquad \sum_m|H_{mm}|\le\frac{x^2}{4}\|\Delta^2v\|_1.
+\]
+Use $\sum_\ell J_\ell(x)^2=1$ and
+$\sum_\ell\ell^2J_\ell(x)^2=x^2/2$. The diagonal first-order
+translation cancels; estimating the full perturbation in operator norm
+loses this gain. Finite compressions and summable tails justify passage
+to the unbounded diagonal forms. At resonant frequencies, \emph{freeze
+the target profile} while taking right limits in the comparison.
+Recomputing a frequency-dependent profile during that limit can change
+its ceiling parameters and does not justify the endpoint assertion.
+
+\subsection{The glancing layer and the large-shell overlap}
+
+Let
+\[
+ \chi(u)=\begin{cases}0&u\le0,\\3u^2-2u^3&0<u<1,\\1&u\ge1,\end{cases}
+ \qquad R=\frac3{\sqrt{13}},\qquad
+ M=\left\lceil\frac{2\log(k+2)}{\log(1/R)}\right\rceil,
+\]
+\[
+ w_0=\frac1{64M^2},\qquad L=kw_0/2,\qquad
+ v_m=3\chi\left(\frac{|m|-k(1-w_0)}{L}\right).
+\]
+For $0<\delta\le kw_0/2$ the shell orders lie on the plateau $v_m=3$.
+The established estimate is, for absolute unevaluated $C,K>0$,
+\begin{equation}\label{eq:glancing}
+\begin{split}
+ N_{r,d}(k^2)\le{}&\frac{k^2-\mu^2}{4}-c\delta
+ +C k^{1/3}\log^{2/3}(k+2)
+ +\frac{99}{5\pi}\frac{x^2}{kw_0},\qquad k\ge K,\\
+ c={}&\frac2\pi\arctan(3/2)-\frac12>0.
+\end{split}
+\end{equation}
+The following ingredients specify how to reconstruct and then make
+this estimate effective.
+
+Choose the continuous phase $J_m+iY_m=|J_m+iY_m|e^{i\theta_m}$ with
+$\theta_m(0+)=-\pi/2$, and put $b_m=\theta_{|m|}/\pi+1/2$.
+The uniform Bessel-phase estimates in \cite[Theorem~1.4]{FLPSphase},
+summed through the turning point, give
+\begin{equation}\label{eq:phase-errors}
+\begin{aligned}
+ \sum_{0\le m<t}|b_m(t)-G_t(m)-1/4|&=O(t^{1/3}),\\
+ \sum_{m\ge t}b_m(t)&=O\bigl(t^{1/3}\log^{2/3}(t+2)\bigr).
+\end{aligned}
+\end{equation}
+The second bound includes the entire evanescent tail. A direct route is
+\[
+ b_m(t)\le\tfrac t2J_{m-1}(t)J_m(t)\quad(m-1\ge t),\qquad
+ |J_m(t)|\le e^{-I_t(m)},
+\]
+\[
+ I_t(m)=m\operatorname{arcosh}(m/t)-\sqrt{m^2-t^2},\qquad
+ I_t(t+s)\ge\frac{4s^{3/2}}{3\sqrt{3t}}\quad(0\le s\le t).
+\]
+For a scalar $v\in[0,3]$, set $z(v)=v/(v+2i)$. Cauchy averaging gives
+the exact Fourier identity, with $\mathcal D_m$ the radial disk count,
+\begin{equation}\label{eq:profile-fourier}
+ \mathcal D_m(t)+f(q_m(t)-v)
+ =b_m(t)+\sum_{n\ge1}
+ \frac{\Im\{\overline{z(v)}^{,n}(e^{2\pi inb_m(t)}-1)\}}{\pi n}.
+\end{equation}
+The associated phase density is uniformly bounded and $|z(v)|\le R<1$.
+The first $M$ harmonics have no nonzero stationary lattice derivative
+in this thin glancing layer. After discarding $O(t^{1/3})$ turning
+orders, a first-derivative bound controls them; the remaining harmonic
+tail is bounded by $kR^M\le1$. Using the same profile at $k$ and $\mu$
+cancels the interior nonoscillatory terms and leaves the shell saving
+$-c\delta$. The discrete differences of the cubic taper, followed by
+\eqref{eq:transport}, give the last term of \eqref{eq:glancing}.
+A later qualitative improvement of the evanescent tail to $O(t^{1/3})$
+has been derived, but its independent audit, evaluated constant and
+propagation through this theorem are unfinished. Retain the logarithm
+in the current usable result.
+
+For larger shells a positive degree-three scalar phase density suffices.
+For a reproducible choice put
+\[
+\begin{split}
+ p(z)={}&-\frac3{2\sqrt{13}}
+ +\left(-\frac1{\sqrt{13}}+\frac i2\right)z
+ +\left(\frac1{\sqrt{13}}+\frac i2\right)z^2
+ +\frac3{2\sqrt{13}}z^3,
+\end{split}
+\]
+and average \eqref{eq:phase-count} with density
+$|p(e^{2\pi i\alpha})|^2\dd\alpha$, where $a=\cot(\pi\alpha)$.
+This is nonnegative and has integral one. The required signed sums are
+\[
+ B(t)=\sum_{m\in\Z}b_m(t),\qquad
+ S_n(t)=\sum_{m\in\Z}(e^{2\pi inb_m(t)}-1).
+\]
+Their fixed-harmonic expansions are
+\begin{equation}\label{eq:fixed-phases}
+\begin{aligned}
+ B(t)&=t^2/4+t/2+O(t^{2/5}),\\
+ S_1(t)&=-2t+O(t^{2/5}),\\
+ S_2(t)&=-2t-\sqrt{\pi t/2}\,e^{i(4t+\pi/4)}+O(t^{2/5}),\\
+ S_3(t)&=-2t+\sqrt{2\pi t/\sqrt3}\,
+                   e^{i(3\sqrt3t-\pi/4)}+O(t^{2/5}).
+\end{aligned}
+\end{equation}
+The positive angular orders have multiplicity two; the diameter orbit
+has an endpoint half-Gaussian. Losing either factor changes the bridge.
+Stationary-phase windows of size $t^{3/5}$ and the phase enclosures
+above give the stated remainders. The averaged count is at most
+\begin{equation}\label{eq:large-shell}
+ \frac{k^2-\mu^2}{4}-c_3\delta+2P_3\sqrt k+C_3(1+k^{2/5}),
+ \quad c_3=\frac{\sqrt{13}}{2\pi}-\frac12>\frac7{100},
+ \quad P_3<\frac{13}{100}.
+\end{equation}
+In particular $4c_3-2P_3>0$, so $\delta\ge4\sqrt k$ is covered
+for all sufficiently large $k$. A subsequently optimized weight lowers
+four to $17/5$; this improvement is unnecessary for the assembly.
+The expansion can be made global in $t\ge0$ by enlarging its constants,
+so a bounded inner frequency causes no missing case.
+
+\begin{inputthm}[Uniform shell theorem]\label{input:shell}
+There are absolute $A_1,K_1>0$ such that
+\begin{equation}\label{eq:shell}
+ k\ge K_1,\quad \delta\ge A_1 k^{1/3}\log^{2/3}(k+2)
+ \quad\Longrightarrow\quad
+ N_{r,d}(k^2)<\frac{k^2-\mu^2}{4}.
+\end{equation}
+The constants have not been evaluated.
+\end{inputthm}
+Indeed use \eqref{eq:large-shell} above $4\sqrt k$. Below it,
+$\delta\le kw_0/2$ eventually and the transport penalty is
+$O(\log^2 k)$, absorbed into the remainder of \eqref{eq:glancing}.
+Choose $A_1$ to absorb that remainder in $c\delta$. This proves the
+\emph{real-energy} count statement. Although an initial application
+used integer values of $(k^2-\mu^2)/4$, the averaged upper bound itself
+is strictly below that real number; no integrality assumption is needed.
+
+\begin{theorem}[Universal high-frequency cutoff]\label{thm:universal}
+Assume the analytic shell theorem just stated. There is an absolute
+$\overline K<\infty$ such that
+\begin{equation}\label{eq:universal}
+ N_{r,d}(k^2)<\frac{(1-r^2)k^2}{4}
+ \quad(0<r<1,\ 0\le d<1-r,\ k\ge\overline K).
+\end{equation}
+Consequently there are $h_*>0$ and an integer $J_*<\infty$ such that
+every $h\le h_*$ satisfies strict P\'olya at every rank, and every
+admissible annulus satisfies it at every rank $j\ge J_*$.
+\end{theorem}
+\begin{proof}
+Set $a_*=2^{-12}$ and $\varepsilon_*=1/64$, so
+$\varepsilon_*^2=a_*$. Choose $\overline K\ge\max\{4096,K_1\}$ such that
+\[
+ A_1 k^{1/3}\log^{2/3}(k+2)\le\varepsilon_*\sqrt k
+ \qquad(k\ge\overline K).
+\]
+If $\delta\ge\varepsilon_*\sqrt k$, apply \eqref{eq:shell}. Otherwise
+$h<\varepsilon_*/\sqrt k\le a_*$ and $h^2k<a_*$, exactly the hypotheses
+of Theorem~\ref{thm:thin-growing} in frequency notation. This proves
+\eqref{eq:universal}. One may take
+\begin{equation}\label{eq:universal-constants}
+ h_*=\min\{a_*,\sqrt{a_*/\overline K}\},\qquad
+ J_*=\left\lceil\overline K^2/4\right\rceil.
+\end{equation}
+For $h\le h_*$, frequencies below $\overline K$ obey $h^2k\le a_*$
+and the sector theorem; higher ones obey \eqref{eq:universal}.
+At rank $j\ge J_*$ the threshold
+$k_j=\sqrt{4j/(1-r^2)}\ge\overline K$, giving the rank assertion.
+\end{proof}
+This proof uses neither the simply connected theorem nor a Weyl theorem
+for varying eccentric domains. It closes the qualitative thin endpoint.
+It supplies no numerical $\overline K$, $h_*$ or $J_*$, and therefore
+no known terminal rank for a finite computation.
+
+\subsection{Preferred quantitative continuation: a broad fixed profile}
+\label{sec:effective}
+
+The shrinking glancing layer proves existence but can produce enormous
+constants. A more promising quantitative profile is
+\begin{equation}\label{eq:broad-profile}
+ v_m=3\chi\left(\frac{|m|-(\mu-L)}L\right),\qquad L=3k/10.
+\end{equation}
+For $\delta/\sqrt k$ in a fixed positive compact interval this has
+limiting profile $v_*(u)=3\chi((u-7/10)/(3/10))$. The complete leading
+polygon amplitude is the absolutely convergent series
+\begin{equation}\label{eq:polygon-amplitude}
+ P_b=\sum_{n=2}^\infty\frac1{\pi n}
+ \sum_{\ell=1}^{\lfloor n/2\rfloor}
+ \epsilon_{n\ell}\sqrt{\frac{\pi\sin(\pi\ell/n)}n}
+ \left|z\bigl(v_*(\cos(\pi\ell/n))\bigr)\right|^n,
+\end{equation}
+where $\epsilon_{n\ell}=2$ for $\ell<n/2$ and one for $\ell=n/2$.
+A retained 256-bit interval certificate through $n=128$, with tail
+\[
+ \sum_{n>N}(\text{amplitudes})
+ \le\frac{R^{N+1}}{(1-R)\sqrt{\pi(N+1)}},
+\]
+gives $P_b<3/100$ (approximately $0.0297855283$). The tail at 128 is
+less than $1.48\times10^{-11}$. This certifies a leading coefficient,
+not an onset frequency or a finite-frequency spectral inequality.
+
+The new analytic continuation proves
+\begin{equation}\label{eq:broad-asymptotic}
+ \mathcal F_v(k)-\mathcal F_v(\mu)
+ \le\frac{k^2-\mu^2}{4}-c\delta+2P_b\sqrt k+o(\sqrt k),
+\end{equation}
+uniformly for $1/2\le\delta/\sqrt k\le4$. Its independent end-to-end
+audit remains pending. The crucial summable estimate is as follows.
+For $\phi_n(u)=2n\pi G_t(u)+n\pi/2$ and every angular subinterval,
+\[
+ \left|\sum_m e^{i\phi_n(m)}\right|
+ \le C\bigl(\sqrt{nt}+\sqrt{t/n}+1\bigr).
+\]
+Decompose $t-u$ into dyadic strips and use
+$\phi_n''(u)\asymp n/\sqrt{t(t-u)}$ and the second-derivative sum
+bound on each strip. The amplitude has
+\[
+ \left\|\frac{\overline{z(v)}^{,n}}{\pi n}\right\|_\infty
+ +\operatorname{Var}\left(\frac{\overline{z(v)}^{,n}}{\pi n}\right)
+ \le C R^n/n.
+\]
+Partial summation therefore bounds the $n$th weighted harmonic by
+$C\sqrt t\,R^n/\sqrt n$. This permits dominated convergence across all
+harmonics. For each fixed harmonic, stationary phase gives the polygon
+amplitudes in \eqref{eq:polygon-amplitude} and an $O_n(k^{2/5})$ error;
+freezing the profile costs only $O_n(k^{1/5})$. The Bessel-phase error
+\eqref{eq:phase-errors} is also $o(\sqrt k)$. The plateau on
+$\mu<|m|\le k$ leaves the exact mean saving $-c\delta$.
+
+For \eqref{eq:broad-profile}, even the weaker transport bound costs at
+most
+\begin{equation}\label{eq:broad-cost}
+ \frac{33}{\pi}\frac{\delta^2}{k}\le\frac{528}{\pi}.
+\end{equation}
+Moreover $c>1/8$: equivalently $\arctan(3/2)>5\pi/16$, which follows
+from $\tan^2(5\pi/16)<9/4$ using the half-angle formula. Thus
+\[
+ c/2-2P_b>1/16-3/50=1/400.
+\]
+A concrete next task is to replace the $o(\sqrt k)$ in
+\eqref{eq:broad-asymptotic} by an explicit $\mathcal R(k)$ and prove
+\begin{equation}\label{eq:effective-budget}
+ \frac{\mathcal R(k)}{\sqrt k}+\frac{528}{\pi\sqrt k}<\frac1{400}
+ \qquad(k\ge K_b).
+\end{equation}
+Track the constant in the all-harmonic bound, choose a finite harmonic
+cutoff using its exponential tail, then evaluate the finitely many
+stationary-phase and Bessel-phase errors. The existing amplitude
+certificate alone does not accomplish this step.
+
+The broad profile starts at $\delta/\sqrt k=1/2$. The stronger sector
+window in Section~\ref{sec:geometry} ends at $h^2k=1/2$, or
+$\delta/\sqrt k=1/\sqrt2$. Thus there is an actual overlap once that
+sector theorem's smallness constant is made effective. Combining only
+the old explicit sector cutoff $\delta/\sqrt k\le1/64$ with the broad
+profile would leave a gap; it is not an effective global proof.
+
+\subsection{Stronger threshold algebras and precise limitations}
+\label{sec:commutant}
+
+The common-phase target \eqref{eq:rank-phase} remains viable. The
+stronger all-energy assertion is false: at
+\[
+ r=17/25,\quad k^2=74/5,\quad
+ \inf_a(C_a(k)-C_a(rk))=2>6216/3125=W_r(k^2).
+\]
+This is a certified failure of a sufficient comparison, not a P\'olya
+counterexample. Uniform scalar phase averaging also fails already at
+rank four. More sharply, there are actual integer-area Bessel shells
+$k_\nu^2-\mu_\nu^2=4j_\nu$, with
+$(k_\nu-\mu_\nu)/\sqrt{k_\nu}\to1$, on which \emph{every} normalized
+nonnegative scalar trigonometric phase density of degree at most eight
+has mean exceeding $j_\nu+\sqrt{k_\nu}/100$. The finite Toeplitz limit
+has a certified margin $G>I/50$, checked by independent interval
+factorization and principal determinants. Torus recurrence and an
+integer-rank adjustment give the asymptotic shells; no finite witness
+frequency was located. This rules out that fixed-degree averaging
+class, including adaptive choices within it. It does not rule out the
+minimum over individual phases or angularly varying profiles.
+
+Allowing two scalar thresholds in the reflection sectors gives exactly
+the original optimum. If the nonzero-order contribution is $H(a)$,
+the zeroth-order correction $e(a)$ has one fixed sign and values in
+$\{0,1\}$ or $\{0,-1\}$. Consequently
+\[
+ \max_a(2H(a)+e(a))=\max_aH(a)+\max_a(H(a)+e(a)).
+\]
+This apparent extra freedom supplies no gain.
+
+By contrast a bounded self-adjoint $C$ commuting with every $T_x$ gives
+\begin{equation}\label{eq:commuting-threshold}
+ \nneg(S_{k^2})\ge
+ n_+(Q(\mu)-C)-n_+(Q(k)-C).
+\end{equation}
+Approximate the finite inner positive space in form norm before using
+the intersection argument. Self-adjoint convolution operators are one
+such class. They can strictly improve the scalar bound: at the preceding
+$(r,k)$, the polynomial
+\[
+ C=\tfrac73I-2(U+U^*)+\tfrac25(U^2+(U^*)^2)
+\]
+gives physical upper count zero, with certified finite inertias and
+analytic tails. Radial exclusion already proves zero there, so this is
+methodological improvement, not additional parameter coverage.
+
+Convolution optimization cannot always recover the exact concentric
+index. Its gain $\Gamma$ obeys the angular-shift ceiling
+\[
+ \Gamma\le\inf_{s\in\Z}
+ \#\{m:q_{|m|}(\mu)>q_{|m+s|}(k)\}.
+\]
+At the certified rank-65 point
+$r=98/125$, $k^2=4062500/6021$, one has
+$3\le\Gamma\le18<25$, where 25 is the concentric interface deficit.
+But the disk difference there is already $158-94=64<65$; this ceiling
+is no obstruction to P\'olya at that point.
+
+The full common commutant is larger. With
+$(Rf)(\theta)=f(\pi-\theta)$ and $Re_m=(-1)^me_{-m}$,
+\[
+ \mathcal A=\{K\}'=\{f(U)+g(U)R:f,g\in L^\infty(\mathbb S^1)\},
+ \qquad \mathcal A'=\{\psi(\sin\theta)\}.
+\]
+At regular endpoint frequencies the relevant form norm is
+\[
+ \|u\|_{\mathcal H_t}^2\asymp |u_0|^2+
+ \sum_{n\ne0}\frac{(|n|!)^2}{|n|}
+                  (2/t)^{2|n|}|u_n|^2,
+\]
+and the exact translation condition is
+$T_x:\mathcal H_\mu\to\mathcal H_k$ bounded if and only if
+$|x|+\mu\le k$, including equality. The internally proved classification
+of whole-space admissible central unitaries is
+\[
+ W\in\mathcal A'\text{ unitary},\quad
+ W\mathcal H_\mu\subset\mathcal H_k
+ \quad\Longleftrightarrow\quad
+ W=e^{i\gamma}T_x,\quad |x|\le k-\mu.
+\]
+Thus the artificial angular-shift symmetry of convolution thresholds
+is absent. No minimax theorem identifying the optimized full-algebra
+gain with the worst physical translation has been proved. Rational
+multipliers may act on finite-codimension subcores after pole
+cancellation, so the whole-space classification is not such a theorem.
+
+A concrete finite dual asks for positive matrices $X,Y$ matching both
+ordinary diagonal sums and twisted antidiagonal sums:
+\[
+ \sum_mX_{m,m+j}=\sum_mY_{m,m+j},\qquad
+ \sum_m(-1)^mX_{m,j-m}=\sum_m(-1)^mY_{m,j-m}.
+\]
+A sharp Bessel trace inequality under this stronger matching is an
+alternative analytic target if the effective finite bridge resists
+scalar or transported thresholds. It remains a research target.
+
+\section{Stronger sectors and an independent geometric thin proof}
+\label{sec:geometry}
+
+\subsection{An order-one sector window}
+
+The explicit theorem in Section~\ref{sec:thin} is enough for the
+qualitative universal cutoff. A sharper elementary version is valuable
+for making the broad-profile route effective.
+
+\begin{inputthm}[Improved elementary thin window]\label{input:thin-half}
+There exists an absolute $h_0>0$ such that, for
+$0<h<h_0$, $0\le d\le h$, and $0<k\le1/(2h^2)$,
+\[
+ N_{1-h,d}(k^2)<\frac{(2h-h^2)k^2}{4}.
+\]
+Tangency is allowed in this assertion. No numerical $h_0$ is supplied.
+For every fixed $\epsilon>0$, the deficit is at least $k/160$ on
+$\epsilon\le h^2k\le1/2$, for sufficiently small $h$.
+\end{inputthm}
+Here is the sharper comparison needed to reconstruct it. For a flat
+rectangle with Dirichlet width $w$ and Neumann length $b$, set
+$a=w\kappa/\pi$. Concave trapezoid quadrature gives, when $a\ge1$,
+\[
+ \sum_{n=1}^{\lfloor a\rfloor}\sqrt{1-(n/a)^2}
+ \le\frac{\pi a}{4}-\frac12+\frac1{\sqrt{2a}},
+\]
+so its inclusive count is bounded by
+\begin{equation}\label{eq:rectangle-sharp}
+ N_{DN}(\kappa^2)\le\frac{wb\kappa^2}{4\pi}
+ -\frac{b\kappa}{2\pi}
+ +\frac{b\kappa}{\pi\sqrt{2a}}+\frac{w\kappa}{\pi}.
+\end{equation}
+For $a<1$ omit the saving and its remainder. The last term pays the
+angular zero modes at all transverse thresholds.
+
+Use the exact width $w_h(\theta)$ from \eqref{eq:width}, an equal
+angular mesh $\ell$, and $w_j=\max_{I_j}w_h$, $R_j=r+w_j$.
+The unitary substitution $v=\sqrt\rho\,u$ changes the polar form to
+\[
+ \int\left(|v_\rho|^2+\rho^{-2}|v_\theta|^2
+                       -\frac{|v|^2}{4\rho^2}\right)\dd\rho\dd\theta.
+\]
+Enclose by mixed rectangles of dimensions $w_j$ and $b_j=R_j\ell$,
+with $\kappa^2=k^2+1/(4r^2)$. The exact area loss is
+\[
+ \sum_jb_jw_j-A
+ \le2\eta h\ell+\frac{\pi h^2}{2}(2+\eta^2)
+       +C(h\ell^2+h^2\ell+h^3).
+\]
+The first term is the maximum-width envelope; the second is the frozen
+angular metric. Neither can be dropped. Take
+$J=2\lceil\sqrt{\pi k}/2\rceil$ and $\ell=2\pi/J$.
+Separate narrow sectors $w_j<\tau h$, for a fixed small $\tau>0$;
+their total angular length is $O(\sqrt\tau)$ uniformly in $\eta$.
+The good sectors have transverse remainder
+$O(\sqrt{h/(\tau\epsilon)})$ on $\epsilon\le h^2k\le1/2$.
+With $a_s=h^2k$, the resulting normalized upper bound is
+\begin{equation}\label{eq:thin-half-budget}
+ \frac{N_{1-h,d}(k^2)-W_{1-h}(k^2)}k
+ \le-1+\sqrt\tau+\frac{3a_s}{8}
+                 +2\sqrt{a_s/\pi}+o(1),
+\end{equation}
+uniformly in $\eta$. At $a_s=1/2$ the expression without $\sqrt\tau$
+and $o(1)$ is negative. Choose $\tau$ first, then make the explicit
+remainders small by choosing $h_0$; use Theorem~\ref{thm:thin-growing}
+for $a_s\le2^{-12}$. This proves the asserted window. Two bounded
+internal analytic reviews checked the endpoint and area bookkeeping.
+The task for an effective proof is to evaluate the constants in the
+geometric Taylor bounds, narrow-sector estimates and remainders.
+The existing theorem supplies their existence, not those numerical data.
+
+\subsection{Curved blocks with exact area}
+
+There is also an independent geometric proof of all-rank strict
+P\'olya for sufficiently thin eccentric annuli. It uses a substantial
+microlocal input, so the elementary phase assembly remains preferable
+as the main route.
+
+For a rectangle $R_L=(0,L)\times(0,1)$, impose Dirichlet conditions
+on the two sides of length $L$ and Neumann conditions on the two ends.
+For $L>4$, the quarter-circle estimate gives
+\[
+ N_{R_L}^{DN}(k^2)<\frac{Lk^2}{4\pi}
+                         -\frac{(L-4)k}{4\pi}\quad(k\ge\pi),
+\]
+and the count is zero below $\pi$. The angular zero mode at $k=\pi$
+is included in this strict estimate.
+
+The key imported analytic lemma is the following sequential version
+of the mixed two-term law: if smooth side-preserving, corner-preserving
+maps take $R_{L_n}$ to $Q_n$, converge in every derivative to the
+identity, and $L_n\to L\in[8,16]$, then for every $k_n\to\infty$,
+\begin{equation}\label{eq:sequential-weyl}
+ N_{Q_n}^{DN}(k_n^2)
+ =\frac{|Q_n|k_n^2}{4\pi}
+  +\frac{P_{N,n}-P_{D,n}}{4\pi}k_n+o(k_n).
+\end{equation}
+The leading area is the \emph{exact moving area}. There is no assumed
+relation between the geometric convergence rate and $k_n$.
+Together with finite-rank spectral continuity and the strict rectangle
+bound, this proves all-rank openness uniformly near this compact family
+of rectangles. A fixed-domain Weyl law by itself would not prove it.
+
+To reconstruct the sequential lemma, use the finite-time Tauberian
+estimate, reflected propagation away from grazing rays, smooth-face
+boundary strips and transverse mixed-corner estimates in
+\cite{Ivrii}. Fix a corner neighborhood, a boundary collar, a finite
+propagation time and a small exceptional phase set \emph{before}
+passing to the geometric limit. Periodic rectangle directions form a
+null set, and its finite-time good ray set persists under perturbation;
+nonperiodicity is required only of the limiting rectangle. Dyadic
+corner neighborhoods cost $O(\beta k)+O(\log k)$, and the wavelength
+core costs $O(1)$ by a uniform mixed-boundary Nash estimate. Dirichlet
+heat domination cannot be substituted for this mixed estimate. The
+real Weyl quantization retains the exact principal-symbol area.
+The new investigations record source-level checks of these inputs;
+the full parametrix constructions were not rederived here.
+
+Apply this local result with the adaptive coordinate
+\[
+ s(\theta)=\int_0^\theta\frac r{w_h(u)}\dd u,\qquad S=s(2\pi).
+\]
+For each strictly positive gap, $S<\infty$ and $S\ge\pi r/h$.
+Take $M=\lfloor S/8\rfloor$ equal $s$-blocks, so their length
+$a=S/M$ lies in $[8,16]$ once $h$ is small. If $w_0$ is the width at
+the beginning of a block, then
+\[
+ \frac\dd{\dd s}\log\frac{w_h(\theta(s))}{w_0}
+       =\frac{w_h'(\theta(s))}{r}=O(h).
+\]
+Every derivative of the normalized width is controlled uniformly,
+even when the minimum gap tends to zero faster than every power of $h$.
+The actual block, translated, rotated and dilated by $w_0^{-1}$, has map
+\[
+ (s,y)\longmapsto
+ \frac{(r+yw_h(\theta(s)))e^{i(\theta(s)-\theta_0)}-r}{w_0},
+ \qquad0<s<a,\quad0<y<1,
+\]
+converging in every derivative to $y+is$. Preserve both actual
+Dirichlet curves and put Neumann conditions only on the cuts.
+The number of blocks is finite for each annulus, though unbounded
+across degenerating families. Apply the uniform local theorem to each
+and sum their exact areas. This proves the all-rank thin conclusion
+without affine enclosures or an inverse minimum-gap constant.
+
+\subsection{What stronger local claims remain open}
+
+\begin{target}[Optional quantitative signed tail]\label{target:H}
+Find numerical $h_1,L,c_1>0$ such that
+\begin{equation}\label{eq:H}
+ N_{1-h,d}(k^2)\le W_{1-h}(k^2)-c_1k
+ \quad(0<h\le h_1,\ d<h,\ hk\ge L).
+\end{equation}
+\end{target}
+This is a useful strengthening, not the missing qualitative thin
+bridge. The universal frequency theorem does not assert this precise
+uniform deficit, and no such inference should be made from it.
+
+Two precise obstructions prevent returning to earlier shortcuts.
+First, an optimal straight affine enclosure of a concentric circular
+cell of angular half-width $\ell$ already has excess area
+\[
+ \left(\frac13+\frac2{3r}\right)\ell^3+O(\ell^5).
+\]
+After summation it contributes $O(\ell^2k^2)$, without an extra factor
+$h$. The Neumann cuts cost $O(hk/\ell)$. This enclosure method only
+reaches frequency of order $h^{-2}$; arbitrarily fine cuts do not fix it.
+
+Second, exact area and zero diagonal first variation do not imply an
+$o(K)$ form error. In the affine-width strip
+\[
+ 0<x<8,\qquad |z|<\tfrac12(1+\epsilon(x-4)),
+\]
+with Dirichlet long sides and Neumann ends, an exact determinant-one
+flattening makes every product-mode diagonal first variation zero.
+Nevertheless the modes $(m,n)$ and $(m+1,n-2)$ with $m=128(n-1)$ have
+unperturbed gap $\pi^2/64$ and first-order coupling asymptotic to
+$32n^2$. At $\epsilon=A_0/K_n$ the lower two-mode compression shifts by
+\[
+ -\frac{32}{257\pi^2}A_0K_n+o(K_n).
+\]
+This disproves the proposed modewise lower-form shortcut. It does not
+prove a count violation: the opposite compression shift and all other
+nearby modes must be retained.
+
+Mixed wedges provide a separate useful test model. On
+$\{a<\rho<b,\ 0<\theta<\alpha\}$ with Dirichlet rays and Neumann
+circular ends, the established endpoint comparison gives
+\[
+ N(k^2)<\frac{|W|k^2}{4\pi}
+ -\frac{k}{4\pi}\bigl(\min\{b-a,b/2\}-9\alpha b\bigr)
+ \quad(k\ge\pi/(\alpha b)).
+\]
+The count is zero at and below that threshold. Thus
+$\alpha\le1/18$, $b-a\ge9\alpha b$ suffice for strict mixed P\'olya.
+A newer real-order Neumann calculation improves nine to four, with
+$\alpha\le1/8$ and $b-a\ge4\alpha b$; its independent review is pending.
+These labels differ from the physical Dirichlet curves of the adaptive
+annular blocks. Transferring the wedge theorem requires a proved
+comparison preserving those labels and the exact area.
+
+\section{Exact conformal model for the finite region}
+\label{sec:mobius}
+
+The eccentric circular geometry has an explicit conformal reduction.
+This is useful both for analysis and for certification; conformal
+equivalence alone does not preserve Dirichlet eigenvalues.
+
+Set
+\begin{equation}\label{eq:mobius-parameters}
+\begin{split}
+ \Delta&=\sqrt{\bigl(1-(d+r)^2\bigr)\bigl(1-(d-r)^2\bigr)},\\
+ q&=\frac{2d}{1+d^2-r^2+\Delta},\qquad
+ a=\frac{2r}{1-d^2+r^2+\Delta}.
+\end{split}
+\end{equation}
+Then $0\le q<1$, $0<a<1$, and
+\begin{equation}\label{eq:mobius}
+ z\longmapsto F(z)=\frac{z+q}{1+qz}
+\end{equation}
+maps $a<|z|<1$ onto $\Omega_{r,d}$. One can verify the circle data by
+\[
+ d=\frac{q(1-a^2)}{1-q^2a^2},\qquad
+ r=\frac{a(1-q^2)}{1-q^2a^2}.
+\]
+These formulas avoid cancellation in the small-$d$ limit: $q=0,a=r$
+when $d=0$.
+
+Put $z=e^{x+i\theta}$, $\ell=-\log a$, so that
+$-\ell<x<0$. The pulled-back eigenproblem is
+\begin{equation}\label{eq:weighted-cylinder}
+ (-\partial_x^2-\partial_\theta^2)u=E\,w(x,\theta)u,
+ \qquad u(-\ell,\theta)=u(0,\theta)=0,
+\end{equation}
+with periodic angular coordinate and
+\begin{equation}\label{eq:weight}
+ w(x,\theta)=\frac{(1-q^2)^2e^{2x}}
+ {|1+qe^{x+i\theta}|^4},\qquad
+ \int_{-\ell}^0\int_0^{2\pi}w\dd\theta\dd x=A.
+\end{equation}
+The Dirichlet energy is the flat-cylinder energy; $w$ is the mass density.
+Useful exact bounds are
+\begin{equation}\label{eq:weight-bounds}
+ w_{\max}=\left(\frac{1+q}{1-q}\right)^2,
+ \qquad
+ w_{\min}=\frac{(1-q^2)^2a^2}{(1+qa)^4}.
+\end{equation}
+Indeed
+\begin{equation}\label{eq:loggrowth}
+ \partial_x\log w=
+ \frac{2(1-q^2e^{2x})}{|1+qe^{x+i\theta}|^2}
+ \ge2\frac{1-q}{1+q}>0,
+\end{equation}
+so the extrema in $x$ occur at the endpoints, with the angular extrema
+at $\theta=\pi,0$, respectively.
+
+For the Fourier convention
+$w(x,\theta)=\sum_{k\in\Z}w_k(x)e^{ik\theta}$, let $z_0=qe^x$.
+An explicit formula is
+\begin{equation}\label{eq:weight-fourier}
+ w_k(x)=(1-q^2)^2e^{2x}(-z_0)^{|k|}
+ \frac{(|k|+1)+(1-|k|)z_0^2}{(1-z_0^2)^3}.
+\end{equation}
+It follows by multiplying the two geometric derivative series for
+$(1+z_0e^{i\theta})^{-2}$ and its conjugate. It reduces all Galerkin
+entries to one-dimensional integrals. On the compact core $q$ is
+bounded away from one, giving uniform exponential angular decay.
+
+\section{A rigorous finite certificate with an explicit tail}
+\label{sec:certificate}
+
+\subsection{A count is an inertia problem}
+
+Let $H_0=-\partial_x^2-\partial_\theta^2$ on the cylinder in
+\eqref{eq:weighted-cylinder}, with Dirichlet conditions in $x$. For each
+energy $E$, define
+\[
+ H_E=H_0-Ew.
+\]
+The generalized min--max principle gives the exact equality
+\begin{equation}\label{eq:inertia}
+ N_{r,d}(E)=\nnonpos(H_E).
+\end{equation}
+In particular, to prove strict P\'olya at rank $j$, it suffices to prove
+\begin{equation}\label{eq:rank-certificate}
+ \nnonpos(H_{E_j})\le j-1,
+ \qquad E_j=\frac{4j}{1-r^2}.
+\end{equation}
+This formulation treats multiple eigenvalues without branch tracking.
+
+Use the orthonormal basis
+\[
+ \phi_{n,m}(x,\theta)=\frac1{\sqrt{\pi\ell}}
+ \sin\left(\frac{n\pi(x+\ell)}\ell\right)e^{im\theta},
+ \quad n\ge1,\quad m\in\Z,
+\]
+with $H_0$ eigenvalues $\mu_{n,m}=(n\pi/\ell)^2+m^2$.
+Let $P$ project onto a finite collection of these modes, $Q=I-P$, and
+let $\Lambda_Q$ be a certified lower bound for every omitted $\mu_{n,m}$.
+For a rectangular truncation $1\le n\le N$, $|m|\le M$ one can take
+\begin{equation}\label{eq:lambdaQ}
+ \Lambda_Q=\min\left\{
+       \left(\frac{(N+1)\pi}\ell\right)^2,
+       \left(\frac\pi\ell\right)^2+(M+1)^2\right\}.
+\end{equation}
+Define $W=PwP$, $W_2=Pw^2P$ as finite matrices and suppose
+\begin{equation}\label{eq:tailgap}
+ \gamma=\Lambda_Q-Ew_{\max}>0.
+\end{equation}
+
+\begin{proposition}[Schur-complement upper count]\label{prop:Schur}
+Set
+\begin{equation}\label{eq:Bmatrix}
+ B(E)=PH_0P-EW-\frac{E^2}{\gamma}(W_2-W^2).
+\end{equation}
+Then
+\begin{equation}\label{eq:count-upper}
+ N_{r,d}(E)\le\nnonpos(B(E)).
+\end{equation}
+A simpler, weaker choice replaces the last matrix in
+\eqref{eq:Bmatrix} by
+$E^2(w_{\max}-w_{\min})^2/(4\gamma)$ times the identity.
+\end{proposition}
+\begin{proof}
+The omitted block satisfies $QH_EQ\ge\gamma Q>0$. Completing the square
+in the quadratic form gives the finite Schur complement
+\[
+ S=PH_EP-E^2PwQ(QH_EQ)^{-1}QwP,
+ \qquad \nnonpos(H_E)=\nnonpos(S).
+\]
+Since $(QH_EQ)^{-1}\le\gamma^{-1}Q$,
+\[
+ S\ge PH_0P-EW-\frac{E^2}{\gamma}PwQwP=B(E).
+\]
+Here $PwQwP=W_2-W^2\ge0$. Finite-dimensional min--max gives the count
+inequality, including nullspaces. For the scalar alternative use
+$PwQ=P(w-c)Q$ with $c=(w_{\max}+w_{\min})/2$.
+\end{proof}
+The subtraction in \eqref{eq:Bmatrix} is indispensable: the bare
+Galerkin matrix gives a \emph{lower} count, and cannot prove an upper
+bound for the true spectrum. The tail above is quantitative and works
+at a specified energy, without appealing to a stabilization of computed
+eigenvalues.
+
+\subsection{Certified computation at a fixed geometry}
+
+For each required $j$, execute the following procedure.
+\begin{enumerate}
+\item Enclose $q,a,\ell,E_j,w_{\max}$ with outward-rounded arithmetic.
+Choose $N,M$ so that \eqref{eq:tailgap} has a positive certified margin.
+\item Compute the integrals for $W$ and $W_2$ using
+\eqref{eq:weight-fourier} or validated quadrature. Retain every angular
+coupling and both sine/cosine sectors. Reflection symmetry may split
+the matrix into even and odd blocks; both are required.
+\item Produce a Hermitian matrix $B_{\rm low}$ with a proved form bound
+$B_{\rm low}\le B(E_j)$. For example, a rational midpoint matrix minus
+a certified operator-norm error times the identity is sufficient.
+For $W_2-W^2$, bound the full expression; squaring interval entries
+without a matrix error estimate does not prove a form inequality.
+\item Certify that $B_{\rm low}$ has at least
+$\dim P-j+1$ strictly positive eigenvalues. Use verified inertia or a
+verified positive subspace. Require $\dim P\ge j$.
+This proves \eqref{eq:rank-certificate}.
+\item If inconclusive, enlarge the basis or refine the arithmetic and
+quadrature. An inconclusive matrix test is not evidence of a violation.
+\end{enumerate}
+For fixed geometry and energy, the scalar Schur penalty tends to zero
+as both cutoffs tend to infinity. If $\lambda_j>E_j$, the true
+operator has at most $j-1$ nonpositive eigenvalues and its $j$th
+eigenvalue is strictly positive, so sufficiently accurate finite
+enclosures will eventually certify this. At an exact P\'olya equality,
+strict certification cannot terminate; that case requires an analytic
+argument or a certificate aimed only at the weak inequality.
+
+\subsection{Covering every parameter, not just sample points}
+
+The simplest rigorous propagation rule uses domain inclusion. Let a
+parameter box have
+$r\in[r_-,r_+]$ and $d\in[d_0-\varepsilon,d_0+\varepsilon]$.
+Suppose $\widehat r=r_--\varepsilon>0$ and
+$d_0+\widehat r<1$. Then
+\[
+ B((d_0,0),\widehat r)\subset B((d,0),r),\qquad
+ \Omega_{r,d}\subset\widehat\Omega
+ :=B(0,1)\setminus\overline{B((d_0,0),\widehat r)}.
+\]
+Consequently,
+\begin{equation}\label{eq:box-transfer}
+ (1-r^2)\lambda_j(r,d)
+ \ge(1-r_+^2)\lambda_j(\widehat\Omega).
+\end{equation}
+Thus a certified lower bound
+\begin{equation}\label{eq:box-test}
+ \lambda_j(\widehat\Omega)>\frac{4j}{1-r_+^2}
+\end{equation}
+settles rank $j$ on the entire box. The Schur test applies at this
+right-hand energy even though it is not the anchor's own P\'olya
+threshold. This is often easier to verify than bounds for derivatives
+of individual eigenvalues.
+
+Alternatively, pull $x$ to a fixed interval and enclose all matrix
+entries and $\Lambda_Q$ uniformly over a box. That can be more efficient,
+but the moving cylinder length and all mass factors must be retained.
+
+A finished certificate consists of a finite cover of the residual
+parameter set, every required rank for each box, positive tail gaps,
+matrix enclosures and verified inertia, and a separate analytic proof
+for every part left outside the cover. A list of favorable points,
+an empirical mesh convergence plot, or a missing high-energy tail is
+not such a certificate.
+
+\subsection{Practical reductions before large matrices}
+
+Use \eqref{eq:disk-deficit} at each proposed rank threshold. If the disk
+upper count is already below the rank, there is no need to build a
+matrix. Use the concentric theorem to anchor small-$d$ boxes and the
+contact theorem or an audited neck cut to remove small-$g$ boxes.
+Use an effective version of Theorem~\ref{thm:universal} before
+committing to large matrices. The older disk tail remains a fallback
+for a fixed radius interval and a useful independent check.
+
+Near tangency $q\to1$, and \eqref{eq:weight-bounds} makes this particular
+matrix method expensive. This explains why an analytic contact
+exclusion should precede it. No conditioning difficulty in the
+M\"obius coordinate is itself a spectral obstruction.
+
+\subsection{A potentially cheaper boundary certificate}
+\label{sec:green}
+
+There is a second exact method that needs only a certified negative
+boundary trial space. It avoids the cylinder's omitted-mode penalty,
+although the entries of its finite matrix still need rigorous numerical
+enclosures.
+
+Write $D=B(0,1)$, $K=B((d,0),r)$ and $\Gamma=\partial K$. For
+$E\notin\sigma(-\Delta_D^D)$, let
+\begin{equation}\label{eq:single-layer}
+ S_E=\gamma(-\Delta_D^D-E)^{-1}\gamma^*
+\end{equation}
+on $L^2(\Gamma)$, where $\gamma$ is the interior trace. The adjoint
+$\gamma^*$ is interpreted as a surface distribution, and the resolvent
+is its variational extension. This is the single-layer operator formed
+from the outer-disk Green function. It is compact self-adjoint with
+finite strictly negative index.
+
+\begin{proposition}[Inclusive obstacle count]\label{prop:green-count}
+For $E>0$ outside the outer-disk spectrum,
+\begin{equation}\label{eq:green-count}
+ N_{r,d}(E)+\mathcal D(r\sqrt E)
+ =\mathcal D(\sqrt E)-\nneg(S_E).
+\end{equation}
+Inner-disk or eccentric-annulus resonances are allowed. The index in
+this formula is strictly negative, while all three physical counts
+are inclusive.
+\end{proposition}
+\begin{proof}
+First suppose $E$ avoids the spectra of all three domains. Decompose a
+function in $H_0^1(D)$ into zero-trace functions on $\Omega_{r,d}$ and
+$K$, and the Helmholtz extensions of their common interface trace.
+The decomposition is orthogonal for
+$q_E(u)=\int_D(|\nabla u|^2-E|u|^2)$. Its interface form is
+$T_E=\Lambda_{\Omega}(E)+\Lambda_K(E)$, using the outward normal of
+each piece. Hence
+\[
+ N_D^<(E)=N_{\Omega}^<(E)+N_K^<(E)+\nneg(T_E).
+\]
+If $v=(-\Delta_D^D-E)^{-1}\gamma^*f$, weak Green's identity states that
+the sum of its outward interface fluxes is $f$, and its common trace
+is $S_Ef$. Thus $T_ES_E=I$ on the appropriate trace spaces. Their
+negative indices agree, giving the formula off all three spectra.
+
+For $E$ merely outside the disk spectrum, $S_E$ is norm-continuous and
+\[
+ \ip{S_Ef}{f}=q_E(v),\qquad
+ \ip{S'_Ef}{f}=\norm{(-\Delta_D^D-E)^{-1}\gamma^*f}_{L^2(D)}^2\ge0.
+\]
+The first identity maps every negative boundary subspace injectively
+into a negative subspace of the disk form, proving finite negative
+index. The second gives monotonicity between disk poles. Thus the
+negative index is constant immediately to the right of $E$: no new
+negative directions can appear, and norm continuity preserves the
+finite existing negative subspace. Apply the nonresonant identity at
+$E+\varepsilon$, avoiding the other discrete spectra, and let
+$\varepsilon\downarrow0$. The physical counts become inclusive and
+the boundary index remains $\nneg(S_E)$, proving \eqref{eq:green-count}.
+\end{proof}
+
+Let $S_E^{(M)}$ be its compression to boundary Fourier modes $|n|\le M$.
+Any certified $p$-dimensional strictly negative subspace gives
+\begin{equation}\label{eq:green-upper}
+ N_{r,d}(E)\le\mathcal D(\sqrt E)-\mathcal D(r\sqrt E)-p.
+\end{equation}
+Thus, at $E_j=4j/(1-r^2)$, it is enough to certify
+\begin{equation}\label{eq:green-needed}
+ p\ge\mathcal D(\sqrt{E_j})-\mathcal D(r\sqrt{E_j})-j+1.
+\end{equation}
+If the right side is nonpositive, the disk screen already suffices.
+Otherwise certify the indicated number of negative directions. The
+omitted boundary modes can only increase the true negative index, so
+no assertion about their sign is needed. This differs from the
+cylinder method, where an upper index requires controlling the tail.
+
+For implementation, put $k=\sqrt E$ and use the normalized arclength
+basis $e^{in\theta}/\sqrt{2\pi r}$ on $\Gamma$. An explicit matrix is
+\begin{equation}\label{eq:green-matrix}
+\begin{split}
+ (S_E)_{n\ell}=\frac{\pi r}{2}\biggl[&
+ -J_n(kr)Y_n(kr)\delta_{n\ell}\\
+ &+J_n(kr)J_\ell(kr)
+ \sum_{m\in\Z}\frac{Y_m(k)}{J_m(k)}
+ J_{m-n}(kd)J_{m-\ell}(kd)\biggr].
+\end{split}
+\end{equation}
+To derive it, the real disk Green kernel is
+\[
+ G_E(x,y)=-\tfrac14Y_0(k|x-y|)
+ +\tfrac14\sum_{m\in\Z}\frac{Y_m(k)}{J_m(k)}
+     g_m(x)\overline{g_m(y)},\qquad
+ g_m(x)=J_m(k|x|)e^{im\arg x}.
+\]
+The first term has singularity $-(2\pi)^{-1}\log|x-y|$; the second
+cancels its outer-boundary values. The addition identity
+\[
+ g_m(d+re^{i\theta})=
+ \sum_{n\in\Z}J_{m-n}(kd)J_n(kr)e^{in\theta}
+\]
+and integration against the normalized basis give
+\eqref{eq:green-matrix}. At $d=0$ it is diagonal. As $E\to0$ the
+diagonal then tends to $-r\log r$ for $n=0$, and to
+$r(1-r^{2|n|})/(2|n|)$ for $n\ne0$, useful sign checks.
+
+For each fixed pair $(n,\ell)$ the series has a geometric large-order
+tail when $d<1$, with an additional polynomial factor. A rigorous
+implementation must supply explicit Bessel tail bounds or validated
+quadrature of the regular part of the Green kernel; merely truncating
+the series does not certify an entry. There is no division by
+$J_n(kr)$, so inner-disk resonances cause no pole in this formula.
+If a test energy is an outer-disk eigenvalue, choose a nearby larger
+energy away from the disk spectrum. A bound $N_\Omega(E')\le j-1$ with
+$E'>E_j$ still proves $\lambda_j>E_j$.
+
+For cells left after the scalar and transported-phase tests, implement
+this boundary test first if the needed
+index in \eqref{eq:green-needed} is modest. Keep the cylinder method as
+an independently structured fallback and cross-check. In both methods,
+parameter boxes still require \eqref{eq:box-transfer} or a uniform
+interval enclosure; neither method turns isolated samples into a proof.
+
+\section{Alternative analytic routes and decisive obstructions}
+\label{sec:alternatives}
+
+\subsection{The scalar shifted moment is now proved}
+
+For a concentric annulus, a short scalar proof removes the need to
+import its P\'olya theorem. More generally, let $V>0$ be $C^1$ on a
+finite interval $(a,b)$ with $V'\ge4cV$, $c\ge0$. If the nonpositive
+Dirichlet eigenvalues of $-\partial_t^2-V$ are $-\kappa_j^2$, including
+zero, then
+\begin{equation}\label{eq:scalar-moment}
+ \sum_j(\kappa_j+c)<\frac14\int_a^b V(t)\dd t.
+\end{equation}
+This scalar assertion has a complete internal proof with bounded
+analytic checks. It does not assert the same conclusion for an
+indefinite angular-operator potential.
+
+To reconstruct the proof, solve
+\[
+ w_z''+2zw_z'+Vw_z=0,\qquad w_z(a)=1,\quad w_z'(a)=0,
+ \qquad D(z)=w_z(b).
+\]
+The exact energy identity is
+\[
+ \frac\dd{\dd t}\left(|w_z|^2+\frac{|w_z'|^2}{V}\right)
+ =-\left(4\Re z+\frac{V'}V\right)\frac{|w_z'|^2}{V}.
+\]
+Hence $D$ is holomorphic and bounded by one on $\Re z\ge-c$.
+For real $R\to\infty$, the Volterra formula gives
+\[
+ w_R(t)=1-\frac1{2R}\int_a^t(1-e^{-2R(t-s)})V(s)w_R(s)\dd s,
+ \qquad \lim_{R\to\infty}R(1-D(R))=\frac12\int_a^bV.
+\]
+Order $\kappa_1>\cdots>\kappa_M\ge0$. If
+$s_j''+(V-\kappa_j^2)s_j=0$, $s_j(a)=0$, $s_j'(a)=1$, then Sturm
+oscillation and the Wronskian with $e^{\kappa_j(t-a)}w_{\kappa_j}$ give
+\[
+ D(\kappa_j)=\frac{e^{-\kappa_j(b-a)}}{s_j'(b)},
+ \qquad\operatorname{sgn}D(\kappa_j)=(-1)^j.
+\]
+There are real zeros $\xi_1>\kappa_1$ and
+$\kappa_j<\xi_j<\kappa_{j-1}$ for $j\ge2$. Successively divide $D$
+by the half-plane Blaschke factors
+$(z-\xi_j)/(z+\xi_j+2c)$. The remaining function stays bounded by one.
+The limit at positive infinity therefore yields
+\[
+ \sum_j2(\xi_j+c)\le\frac12\int_a^bV.
+\]
+Since every $\xi_j>\kappa_j$, this proves \eqref{eq:scalar-moment}.
+The case with no nonpositive eigenvalues is immediate from $V>0$.
+A zero radial eigenvalue is retained in the sign argument.
+
+For $V=Ee^{2t}$ on $(\log r,0)$ choose $c=1/2$. Angular separation
+then gives, with all multiplicities,
+\[
+ N_{r,0}(E)=\sum_j(2\lfloor\kappa_j\rfloor+1)
+ \le\sum_j(2\kappa_j+1)<\frac{E(1-r^2)}4.
+\]
+The half-unit shift exactly pays for the angular zero mode. This also
+explains why a scalar radial trace with a smaller shift is insufficient.
+
+\subsection{Why the eccentric scalar extensions fail}
+
+In the M\"obius coordinate, \eqref{eq:loggrowth} only gives
+$c=(1-q)/(2(1+q))<1/2$ when $q>0$. Absorbing transverse kinetic energy
+into $V_E=Ew+\partial_\theta^2$ makes the potential indefinite; applying
+the scalar theorem independently at each angle discards angular
+coupling. The trace of the multiplication potential on the full angular
+space is infinite. Any finite truncation has to pay for its complement.
+These are exact hypothesis failures, not evidence against P\'olya.
+
+The new investigations further isolate the following obstructions.
+\begin{enumerate}
+\item Arbitrary positive angular weights with exponential radial growth
+are too broad a class. A Poisson-weight disk trial has quotient
+$160000/42821<15/4$ while its weighted area budget at $15/4$ is
+$15/16<1$. The weight is not a conformal Euclidean density; the example
+refutes that generalized weighted theorem, not the circular-domain target.
+\item Angular averaging of the actual M\"obius weight raises the ground
+eigenvalue to second order. It therefore has the wrong sign for an
+upper bound on the original count.
+\item In homothetic coordinates the exact kinetic form has a mixed
+radial--angular derivative and determinant-one coefficient matrix.
+A determinant-one diagonal lower comparison would force zero
+eccentricity. Removing the mixed derivative by transport changes the
+potential derivative to $2W-bW'$, violating the required growth
+inequality for every nonzero eccentricity; even positivity can fail.
+\item A characteristic function divided by free transverse evolution
+need not remain holomorphic in the required shifted half-plane.
+For fixed angular order $m\ge1$ and logarithmic length $L\to\infty$,
+free zeros occur at
+\[
+ z_L=im+\frac{i\pi^2}{2mL^2}-\frac{\pi^2}{m^2L^3}+O_m(L^{-4}).
+\]
+An actual exponential potential does not cancel them for suitable
+positive energies. Thus the quotient $D_E/D_0$ has poles in every
+fixed shifted half-plane for suitable concentric examples. A new
+argument must account for the pole budget before applying Blaschke
+bounds; the scalar proof above cannot simply be reused.
+\item The angular generator $(z-p)\partial_z+1/2$ has eigenvalues
+$n+1/2$, but its spectral projections satisfy
+$\|P_n\|\ge(1+p)^n/\sqrt{n+1}$ for $p>0$. Consequently there is no
+bounded similarity making it self-adjoint. A sharp metric exists for
+one Hardy sector, but the proposed simultaneous sharp static or moving
+metrics fail when the actual coupling of the two sectors is preserved.
+These are restricted metric obstructions, not an exclusion of all
+coupled energies.
+\end{enumerate}
+
+A potentially useful coupled formulation uses $p=d/(1-r)$ and
+$J(\phi)=1-p\cos\phi$. It has constant angular operators and radial
+dependence only through $e^t$. The exceptional cross-sector angular
+coefficient can have rank one, but it remains infinite rank on the
+full radial--angular space. An effective coupled resonance count must
+control that full operator, with its area normalization and endpoint
+index. Recovering the scalar moment or the angular eigenvalues alone
+would not be new progress toward this task.
+
+\subsection{Exclude a finite-rank interior minimum}
+
+After all boundary regimes are covered, define
+\[
+ F_j(r,d)=\frac{(1-r^2)\lambda_j(r,d)}{4j}
+\]
+on the compact residual region. A strict violation gives an interior
+minimum below one for some finite $j$. For a simple normalized
+eigenfunction, Hadamard's formula, with $\phi$ the polar angle around
+the inner circle, gives
+\begin{equation}\label{eq:shape}
+ \partial_d\lambda_j=\int_{\partial B_r(d)}
+                  |\partial_nu|^2\cos\phi\dd s,
+ \qquad
+ \partial_r\lambda_j=\int_{\partial B_r(d)}
+                  |\partial_nu|^2\dd s.
+\end{equation}
+At a simple interior critical point of $F_j$,
+\begin{equation}\label{eq:stationary}
+ \int_{\partial B_r(d)}|\partial_nu|^2\cos\phi\dd s=0,
+ \qquad
+ \int_{\partial B_r(d)}|\partial_nu|^2\dd s
+ =\frac{2r\lambda_j}{1-r^2}.
+\end{equation}
+These identities are restrictions, not a contradiction.
+At multiplicity one must use the full Hermitian Hadamard matrices
+$\int\partial_nu_a\overline{\partial_nu_b}\cos\phi\dd s$ and
+$\int\partial_nu_a\overline{\partial_nu_b}\dd s$ and the appropriate
+ordered-eigenvalue directional derivatives. Following an arbitrarily
+chosen branch through a crossing is invalid.
+
+\begin{target}[Analytic replacement for the compact certificate]
+Show that no interior local minimum of $F_j$ in the residual region can
+have value below one, uniformly over its finite required rank range.
+For a strict theorem, also exclude a minimum equal to one.
+\end{target}
+The simplest possible success would be an inequality linking the two
+boundary flux constraints \eqref{eq:stationary} to $F_j>1$. No such
+inequality is currently supplied. First-eigenvalue displacement results
+or symmetry at $d=0$ do not give monotonicity for every ordered rank.
+
+\subsection{Shortcuts to reject at the outset}
+
+\begin{enumerate}
+\item \textbf{Moving the hole preserves an ordering of all ranks.}
+There is no such premise. Area is fixed but eigenbranches can move in
+different directions and cross. A proposed comparison must be proved
+for the full ordered spectrum.
+\item \textbf{Cutting the annulus settles it by simple connectivity.}
+A Dirichlet slit raises eigenvalues. The lower bound for the slit
+domain has the wrong direction for the original domain unless the
+full cut cost is paid, for example by \eqref{eq:cut-budget}.
+\item \textbf{Continuity propagates strictness across parameter space.}
+It gives openness after a uniform tail is supplied, but a path can
+reach a finite-rank equality. Openness and connectedness do not exclude
+that event.
+\item \textbf{Disk subtraction alone is enough.}
+At the first disk frequency $t=j_{0,1}$, its upper count is one for
+every $r<1$. This already exceeds $W_r(t^2)$ when
+$r>\sqrt{1-4/j_{0,1}^2}$, although the actual perforated-domain count
+there is zero. Hence failure of the disk screen is merely loss in the
+comparison, and a center-sensitive or transverse-mode input is needed.
+\item \textbf{Positive phase data automatically pay the seam index.}
+In a concentric cylinder, with radial eigenvalues $-\nu_p^2<0$ and
+away from angular thresholds, the physical count is
+$\sum_p(2\lfloor\nu_p\rfloor+1)$ whereas a radial Dirichlet slit gives
+$\sum_p\lfloor2\nu_p\rfloor$. Their difference is
+$\#\{p:\{\nu_p\}<1/2\}$, with braces denoting fractional part.
+Any phase or matching argument must pay this missing integer count.
+Positivity and an area identity do not supply that estimate by themselves.
+\item \textbf{A flat cylinder has the same P\'olya property.}
+A flat periodic direction is not a planar Euclidean domain. Product
+algebra and a heat-kernel estimate alone do not imply the desired
+count. Any cylinder comparison must retain the exact spectral and
+geometric costs, as in \eqref{eq:sector-bound}.
+\item \textbf{A conforming numerical spectrum proves a lower bound.}
+Conforming Ritz values are upper bounds. They can certify a violation
+when strictly below the P\'olya threshold, but favorable values above
+the threshold do not prove P\'olya. Use the tail-corrected upper count
+or another validated lower-bound method.
+\end{enumerate}
+
+\section{Execution order and completion criteria}
+\label{sec:execution}
+
+\paragraph{Stage 1: fix the accepted input set.}
+The proof with the fewest geometric dependencies uses the exact
+interface identity, the common and transported threshold comparisons,
+the uniform Bessel-phase estimates, and elementary sectors. Check the
+form-domain passage, inclusive endpoints and frozen-profile convention
+first. The simply connected theorem, cubic contact assertion and
+sequential mixed Weyl theorem are optional for this route. The broad
+fixed-profile continuation is newer and still needs an independent
+complete analytic review; the shrinking-layer theorem provides the
+already reviewed qualitative fallback. Replaying a finite amplitude
+certificate does not audit its surrounding asymptotic argument.
+
+\paragraph{Stage 2: obtain an explicit terminal frequency.}
+There are two concrete options.
+\begin{enumerate}
+\item Make the constants $C,K$ in \eqref{eq:glancing} and $C_3,K_0$ in
+\eqref{eq:large-shell} explicit. Choose $A_1,K_1$, then solve the
+inequality in the proof of Theorem~\ref{thm:universal} for every
+$k\ge\overline K$. Prove the relevant eventual monotonicity rather
+than checking just one large sample.
+\item Preferably, evaluate the constants in \eqref{eq:thin-half-budget}
+and \eqref{eq:effective-budget}. Let $h_0$ be the certified improved
+sector constant, $K_b$ the broad-profile onset and $K_0$ the
+large-shell onset. For $\delta/\sqrt k\le1/\sqrt2$, the sector theorem
+applies once $k>1/(2h_0^2)$. For $1/2\le\delta/\sqrt k\le4$ use the
+broad profile; for larger ratios use the large-shell theorem. Thus any
+\[
+ \overline K>\max\{K_b,K_0,1/(2h_0^2)\}
+\]
+is a valid global frequency cutoff. The overlap $[1/2,1/\sqrt2]$
+is part of the proof and must remain after numerical rounding.
+\end{enumerate}
+Deliver explicit rational bounds and a list of every remainder with its
+range. Improving the qualitative evanescent tail may help, but only
+after its constant and its propagation through the proof are supplied.
+The purpose of this stage is a usable finite terminal rank, not merely
+a restatement that some constant exists.
+
+\paragraph{Stage 3: specify the exact finite residual problem.}
+Set $J_*=\lceil\overline K^2/4\rceil$. The only ranks to consider are
+$65\le j<J_*$; discard any whose threshold is already at least
+$\overline K$. Small holes remove $r\le41/200$, and radial exclusion
+removes $r\ge j/(j+1)$. Thus a sufficient residual set is
+\begin{equation}\label{eq:residual}
+ 65\le j<J_*,\qquad
+ \frac{41}{200}<r<\frac{j}{j+1},\qquad
+ \sqrt{\frac{4j}{1-r^2}}<\overline K.
+\end{equation}
+Also remove $j\le2000$ when $r\le4/5$, and $j\le512$ when
+$r\le17/20$. The phase methods cover all displacements simultaneously;
+no contact or concentric neighborhood constants are needed if these
+one-dimensional radius tests succeed.
+
+\paragraph{Stage 4: certify or replace the sufficient comparison.}
+For each remaining rank, refine a rational radius cover and apply,
+in order, disk subtraction, radial exclusion, the common-phase
+integer test \eqref{eq:phase-cell}, and a validated transported profile.
+For the latter, enclose the \emph{full} trace difference and discrete
+norms, using $x^2\le\delta^2$ for uniformity in displacement. The exact
+Fourier identity \eqref{eq:profile-fourier} avoids catastrophic
+subtraction of two quantities of size $k^2$, but all winding numbers,
+turning orders and angular tails still require validation.
+A failed scalar test is not a physical failure. Try a finite convolution
+or full-commutant threshold with certified positive indices, then the
+actual boundary Green compression if necessary.
+
+For genuinely displacement-dependent boxes use
+\eqref{eq:box-transfer}, retain all required negative directions, and
+bound the tails of every matrix entry. The cylinder Schur method is an
+independent fallback. It must include $W_2-W^2$, a positive omitted
+mode gap and every angular sector. Near contact use an explicit
+accepted contact estimate or an appropriately conditioned boundary
+representation; the mere existence of a contact neighborhood does not
+certify the numerical boxes left out.
+
+A complete output contains the exact covered cells, rank lists, phase
+choices or matrices, all tail certificates, positive margins, and
+independently checkable joins. The existing first-64 and restricted
+larger-rank certificates should be replayed or regenerated if they are
+used as final proof dependencies. No unverified prefix of an unfinished
+run may be promoted to a completed range.
+
+\paragraph{Parallel analytic alternative.}
+Prove \eqref{eq:rank-phase} for every rank and admissible radius outside
+radial exclusion. This would give the full theorem without evaluating
+$\overline K$. A decisive test is an exact Bessel inequality controlling
+the largest common-phase jump deficit. The all-energy scalar failure,
+fixed-degree averaging obstruction and convolution ceiling are not
+counterexamples to this exact-rank target. If the scalar target is
+actually refuted, retain its exact certified witness and move to
+transported or full-commutant thresholds; do not infer a domain
+counterexample from it.
+
+\paragraph{Counterexample branch.}
+If a trial calculation produces a value below the threshold outside
+the established regions, use a conforming trial-space certificate.
+For stiffness and mass matrices $S,M$ of dimension $j$, it suffices
+to certify
+\[
+ M>0,\qquad E_0M-S>0,\qquad A_+E_0<4\pi j,
+\]
+where $A_+$ is a rigorous upper area bound. This proves a true
+counterexample. If it conflicts with an adopted result, audit both
+arguments and their hypotheses. Favorable Ritz values above the target
+are only upper bounds and prove no lower spectral inequality.
+
+\begin{theorem}[Remaining finite assembly]\label{thm:assembly}
+Accept the analytic inputs to Theorem~\ref{thm:universal} and the
+completed ranges in Recorded inputs~\ref{input:small-improved}
+and~\ref{input:finite}. Suppose an effective $\overline K$ is produced
+and every rank and radius in \eqref{eq:residual} not already excluded
+is certified, uniformly in displacement, by one of the valid count
+comparisons above. Then every eccentric annulus satisfies strict
+Dirichlet P\'olya. Alternatively, a proof of the exact-rank phase target
+for the remaining ranks and radii gives the same conclusion directly.
+\end{theorem}
+\begin{proof}
+The universal tail covers every threshold at or above $\overline K$.
+The small-hole, finite-rank and radial exclusions remove exactly their
+stated subregions. The proposed remaining certificate covers every
+other rank, radius and displacement. At each threshold it gives an
+inclusive count at most $j-1$, hence $\lambda_j>4j/(1-r^2)$.
+The alternative phase theorem supplies the same bound without the
+finite cutoff. Scaling restores arbitrary outer radius.
+\end{proof}
+These final hypotheses remain unproved. Compactness and the existence
+of a universal cutoff neither establish strictness in the residual
+range nor guarantee termination of any one sufficient phase screen.
+
+\section{Handoff for the investigator}
+
+\begin{description}
+\item[Objective and exact claim.]
+Prove $\lambda_j(\Omega_{r,d})\ge4j/(1-r^2)$ for every
+$0<r<1$, $0\le d<1-r$ and $j\ge1$; seek the strict version.
+\item[Status.]
+The full eccentric-annulus theorem remains open. The new internal
+results establish a universal high-frequency cutoff and all-rank
+coverage of sufficiently thin annuli, with unevaluated constants.
+Completed interval certificates cover ranks one through 64 everywhere,
+all ranks for $r\le41/200$, and the larger restricted ranges in the
+opening table. These are distinct from diagnostic spectral searches.
+\item[Hypotheses and conventions.]
+One strictly interior closed circular hole in an open disk; Dirichlet
+Friedrichs spectrum, full multiplicities, inclusive counts. Outer
+radius is one. Tangency is a limiting geometry except where the stronger
+sector input explicitly includes it. Nothing here proves P\'olya for
+general doubly connected domains or several holes.
+\item[Inputs and dependencies.]
+The exact disk and interface comparisons, scalar and transported phase
+inequalities, uniform Bessel-phase enclosures and elementary sectors
+form the primary route. Every needed statement and its proof mechanism
+is given above. The published concentric theorem has a short scalar
+proof here. Simply connected P\'olya and the sequential mixed Weyl
+input are optional alternative dependencies. Large numerical tables
+are not embedded; the finite tests and their completeness conditions
+are specified so that they can be regenerated independently.
+\item[Established result and first unresolved implication.]
+No sequence of possible failures can escape to arbitrarily high
+frequency. The missing practical implication is from the qualitative
+remainder bounds to an explicit universal cutoff, followed by the
+finite spectral inequalities in \eqref{eq:residual}. An exact proof of
+\eqref{eq:rank-phase} would bypass effectivity. The broad-profile
+budget \eqref{eq:effective-budget} is the preferred next calculation.
+\item[Attempts ruled out, with scope.]
+The unrestricted all-energy scalar phase inequality, degree-at-most-eight
+scalar averaging, independent reflection thresholds, naive angular
+averaging, free-normalized holomorphic characteristics, affine area
+enclosures beyond their scale, and a zero-diagonal modewise perturbation
+shortcut have precise obstructions above. None refutes P\'olya or the
+exact-rank common-phase target. The full-commutant minimax identity is
+unproved; the classification of central unitaries does not supply it.
+\item[Files and supplied evidence.]
+The deliverable is this standalone TeX document and its synchronized
+PDF. No other project file is needed to read the roadmap. Recorded
+certificates are described as inputs with numerical scope and
+reconstruction algorithms; they were not regenerated for this update.
+No effective $\overline K$, $h_0$ or full residual certificate is supplied.
+\item[Numerical evidence and its limits.]
+Broad floating searches have not produced a violating trial value.
+One resolved benchmark has normalized ratio approximately $1.032661747$
+at rank 978, radius $0.175$ and relative displacement $0.05$; its radius
+now lies inside the certified all-rank small-hole range. Thin conformal
+computations that did not stabilize, and a high-mode finite-element run
+that returned no spectrum, supply no rank certificate. Floating tests
+of transported profiles suggest useful moderate-frequency behavior but
+do not certify the continuum or their omitted tails.
+\item[Checks actually completed.]
+The update compared the new proofs, bounded audits and corrective
+successors, checked their parameter ranges and assembly, and inspected
+certificate completion summaries and selected provenance hashes.
+Primary special-function identities and cited phase statements were
+checked; the imported microlocal parametrices and large special-function
+certificates were not re-audited or rerun. The new broad-profile argument
+and sharper mixed-wedge successor retain their pending-review status.
+Compilation verifies TeX integrity, not the open mathematical targets.
+\item[Next decisive calculation.]
+Bound the normalized broad-profile remainder explicitly below
+$1/400-528/(\pi\sqrt k)$ for every $k\ge K_b$, retaining all harmonic
+and Bessel tails. In parallel, evaluate the improved sector smallness
+constant so that its $\delta/\sqrt k\le1/\sqrt2$ window overlaps the
+broad profile's $\delta/\sqrt k\ge1/2$ window. These two outputs, plus
+an effective large-shell onset, give a concrete terminal frequency for
+the final finite investigation.
+\end{description}
+
+\begin{thebibliography}{9}
+\bibitem{FLPSann}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2},
+Theorem~1.1.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar
+Domains}, preprint (2026).
+\href{https://arxiv.org/html/2610.13139v1}{arXiv:2610.13139v1},
+Theorem~1.2. Imported preprint input.
+
+\bibitem{CdV}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk}.
+\href{https://arxiv.org/pdf/1104.2233v2}{arXiv:1104.2233v2}, Theorem~1.
+
+\bibitem{FLPSphase}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives}, SIAM J. Math. Anal. \textbf{56} (2024),
+no.~6, 7644--7682.
+\href{https://doi.org/10.1137/24M1642032}{doi:10.1137/24M1642032}.
+\href{https://arxiv.org/html/2402.06956v2}{arXiv:2402.06956v2},
+Theorem~1.4 and Corollary~1.7.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.5}{\S10.5 (Wronskians)},
+\href{https://dlmf.nist.gov/10.12}{\S10.12 (generating functions)},
+and \href{https://dlmf.nist.gov/10.19}{\S10.19 (large-order asymptotics)}.
+
+\bibitem{Ivrii}
+V.~Ivrii, \emph{Microlocal Analysis, Sharp Spectral Asymptotics and
+Applications}, author manuscript, 9 July 2023.
+Finite-time Tauberian estimate: \S4.5.2, equation (4.5.32),
+printed pp.~360--362; smooth boundary strips and reflected propagation:
+pp.~681--684, especially Theorem~7.4.1; transverse mixed corners:
+Example~11.2.13, pp.~933--934, including footnote~16, and
+Example~11.2.27, pp.~945--946.
+\href{https://www.math.utoronto.ca/ivrii/}{Author's publication site}.
+These are the mapped analytic inputs for the optional sequential
+mixed-boundary argument, not a citation of the eccentric theorem itself.
+\end{thebibliography}
+\end{document}

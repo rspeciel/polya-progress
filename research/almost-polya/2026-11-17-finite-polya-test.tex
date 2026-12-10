@@ -1,0 +1,255 @@
+% Created: 2026-11-17
+% Edited: 2026-11-19, 2026-11-24
+% Merged from: RESULT.md; finite_polya_test.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{Computing the sharp planar P\'olya constant}
+\author{}
+\date{17 November 2026}
+\begin{document}
+\maketitle
+
+For a nonempty bounded open set $\Omega\subset\R^2$, let
+$\lambda_k(\Omega)$ be its $k$th Dirichlet eigenvalue, counted with
+multiplicity. The sharp constant in the inequality
+$|\Omega|\lambda_k(\Omega)\ge\mathcal P k$ is
+\[
+ \mathcal P=\inf_{\Omega,\,k\ge1}\frac{|\Omega|\lambda_k(\Omega)}{k}.
+\]
+On the unit square the eigenvalues are $\pi^2(a^2+b^2)$ for
+integers $a,b\ge1$. Counting lattice points in a quarter-disc gives
+$\lambda_k/k\to4\pi$.
+Hence $\mathcal P\le4\pi$, and P\'olya's conjecture is the assertion
+$\mathcal P=4\pi$.
+
+\begin{theorem}\label{thm:main}
+Given $\varepsilon>0$, one can compute a rational number $L$, a
+bounded polygonal open set $P$ with rational vertices, and an integer
+$j\ge1$ such that
+\[
+ L\le\mathcal P\le\frac{|P|\lambda_j(P)}{j}<L+\varepsilon.
+\]
+\end{theorem}
+
+In particular, $\mathcal P$ is a computable real number. A positive
+rational lower bound for the requested tolerance suffices as input.
+
+\begin{corollary}[A finite test for P\'olya]\label{cor:test}
+Given $0<\varepsilon<1$, one can either certify
+\[
+ |\Omega|\lambda_k(\Omega)\ge (1-\varepsilon)4\pi k
+ \qquad\text{for every nonempty bounded open $\Omega\subset\R^2$
+ and every $k\ge1$,}
+\]
+or exhibit a rational polygonal open set $P$ and a rank $j$ for which
+$|P|\lambda_j(P)<4\pi j$. One can choose $P$, $j$ and a rational
+precision $\delta>0$ in advance so that any rational approximation to
+$\lambda_j(P)$ with certified absolute error at most $\delta$ suffices
+to make the decision.
+\end{corollary}
+\begin{proof}
+Choose positive rationals $\eta,r$ with
+$(1-\varepsilon)4\pi+2\eta<r<4\pi$. Apply the theorem at tolerance
+$\eta$ and write $R=|P|\lambda_j(P)/j$. Take $\delta=\eta j/(2|P|)$.
+For a rational $x$ within $\delta$ of $\lambda_j(P)$,
+\[
+ R\le U:=|P|(x+\delta)/j\le R+\eta<L+2\eta .
+\]
+If $U<r$, the pair $(P,j)$ is a counterexample. Otherwise
+$\mathcal P\ge L>r-2\eta>(1-\varepsilon)4\pi$. This compares two
+rationals. The theorem itself supplies a valid $x$, the midpoint
+of $j[L,L+\eta]/|P|$.
+\end{proof}
+
+We work at energy one. Dilation gives
+\begin{equation}\label{eq:unit}
+ \mathcal P=\inf_{\lambda_k(D)\le1}\frac{|D|}{k}.
+\end{equation}
+Indeed, dilating $D$ by $\sqrt{\lambda_k(D)}$ makes its $k$th
+eigenvalue one and decreases its area if that eigenvalue was below one.
+We approximate both the area and the number of directions at this
+energy on a finite grid.
+
+\paragraph{Sampling on a grid.}
+For $z\in h\mathbb Z^2$, let $a_z(f)$ be the average of $f$ on
+$Q_z=z+[0,h]^2$. Split each grid square along its southwest--northeast
+diagonal and denote piecewise affine interpolation by $I_h$.
+The nodal hat at $z$ has compact support in $S_z=z+(-5h/4,5h/4)^2$.
+
+Let $f$ be a compactly supported $H^1$ function with values in a
+finite-dimensional Euclidean space, with energies summed over
+components. For each
+$1$-Lipschitz map $\Phi$ of that space fixing zero, set
+$v=I_h(\Phi(a_z(f)))$. Then
+\begin{align}
+ \|\nabla v\|_2&\le\|\nabla f\|_2,                                      \label{eq:energy}\\
+ \|v-\Phi(f)\|_2^2&\le\sum_z\int_{S_z}|f-a_z(f)|^2
+                   \le (30h)^2\|\nabla f\|_2^2.                         \label{eq:sampling}
+\end{align}
+Each right triangle contributes half the squared differences on its
+two legs, so the energy of $I_h b$ is $\sum_{z\sim w}|b_z-b_w|^2$
+over unoriented horizontal and vertical edges. Applying $\Phi$
+contracts each difference. In each coordinate direction $e$, Jensen's inequality
+gives
+\[
+ \sum_z|a_{z+he}(f)-a_z(f)|^2
+ \le h^{-2}\|f(\cdot+he)-f\|_2^2\le\|\partial_e f\|_2^2.
+\]
+On each triangle $v$ is a convex combination of its vertex values,
+which gives the first inequality in \eqref{eq:sampling}. For the
+second, average $|f(x)-f(y)|^2$ over $y\in Q_z$ for each $x\in S_z$.
+Since the cells partition the plane up to null sets and
+$x-y\in[-3h,3h]^2$, the sum is at most
+\[
+ h^{-2}\int_{[-3h,3h]^2}\|f(\cdot+t)-f\|_2^2\,dt
+ \le (30h)^2\|\nabla f\|_2^2
+\]
+by $\|f(\cdot+t)-f\|_2\le |t|\,\|\nabla f\|_2$.
+
+\paragraph{Counting directions on the grid.}
+Fix a rational $0<s<1/20$ and take $h=s^3/30$, $T=(1-2s)^{-2}$.
+For a finite set of vertices $H$, let $P_H=\bigcup_{z\in H}S_z$ and
+let $V_H$ be the span of the corresponding hats. Write $\nu(H)$ for
+the number of eigenvalues at most $T$ of the energy form on $V_H$
+relative to its $L^2$ inner product, with multiplicity.
+
+\begin{lemma}\label{lem:count}
+If $\lambda_k(D)\le1$, there is a finite set $H$ such that
+\[
+ |P_H|\le |D|+s^2k,\qquad \nu(H)\ge k-s^2|D|.
+\]
+\end{lemma}
+\begin{proof}
+Let $u_1,\ldots,u_k$ be the first $k$ orthonormal Dirichlet modes
+extended by zero in $H^1(\R^2)$. On their span $V$ we have
+$\|\nabla u\|_2\le\|u\|_2$. Write
+$\mathbf u=(u_1,\ldots,u_k)$ and mark $z$ when
+$|a_z(\mathbf u)|>s^2$. The marked set $H$ is finite since $D$ is
+bounded. Off $D$ the modes vanish, so \eqref{eq:sampling} gives
+\[
+ s^4|P_H\setminus D|\le\sum_{z\in H}\int_{S_z}|\mathbf u-a_z(\mathbf u)|^2
+ \le (30h)^2 k=s^6k .
+\]
+
+Let $Y\subset V_H$ be the spectral subspace of energies at most $T$.
+Since $k-\nu(H)\le b:=\dim(V\cap Y^\perp)$, it suffices to bound
+$b$. Orthogonality is in $L^2(\R^2)$. Choose an orthonormal basis of this intersection
+and put its elements in a vector $f$. Then $\|f\|_2=\sqrt b$ and
+$\|\nabla f\|_2\le\sqrt b$. Off $H$, Bessel's inequality gives
+$|a_z(f)|\le|a_z(\mathbf u)|\le s^2$.
+
+Shorten each vector by $s^2$ in its radial direction, sending vectors
+of length at most $s^2$ to zero. This map $\Phi$ is $1$-Lipschitz,
+since for unit vectors $e,e'$ the identity
+$|re-r'e'|^2=(r-r')^2+rr'|e-e'|^2$ shows that replacing each radius
+$r$ by $(r-s^2)_+$ decreases distances. Every component of
+$v=I_h(\Phi(a_z(f)))$ lies in $V_H$. By \eqref{eq:energy}--\eqref{eq:sampling},
+\[
+ \|\nabla v\|_2\le\sqrt b,\qquad
+ \|v-f\|_2\le 30h\sqrt b+s^2\sqrt{|D|},
+\]
+since $\Phi(f)$ differs from $f$ by at most $s^2$ on $D$ and agrees
+with it outside. The orthogonal projection onto $Y^\perp$ fixes $f$
+componentwise and sends $v$ into the high-energy part of $V_H$.
+The projected $v$ has norm at most $T^{-1/2}\|\nabla v\|_2$, so
+\[
+ (1-30h-T^{-1/2})\sqrt b\le s^2\sqrt{|D|}.
+\]
+The coefficient is $2s-s^3\ge s$, giving $b\le s^2|D|$.
+\end{proof}
+
+\paragraph{The finite minimum.}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose an integer $M$ with $4/(Mh^2)\le s^2$. In one $M\times M$
+array of vertices enumerate every subset $J$, and compute
+\[
+ B=\min_{\nu(J)>0}\frac{|P_J|T}{\nu(J)} .
+\]
+Here $\nu(J)$ is the nonpositive inertia of the rational stiffness matrix
+minus $T$ times the rational mass matrix. The matrices are obtained by
+integration on triangles and the area by counting squares of side $h/4$.
+The argument below also shows that the minimum is nonempty.
+
+In \eqref{eq:unit} we may restrict to $|D|<16k$ since
+$\mathcal P\le4\pi<16$. Take such a pair and its marked set $H$.
+Delete two consecutive rows and two consecutive columns modulo $M$.
+Averaging their positions leaves a choice deleting at most
+$4\#H/M\le s^2|P_H|$ marked vertices, since $Q_z\subset S_z$.
+Each deletion costs at most one low-energy direction, since imposing
+zero at a vertex is a single linear condition. The surviving blocks
+are translates of subsets $J$ of our array. Distinct blocks are at
+least $3h$ apart in one coordinate, so their polygons are disjoint
+and their low-energy counts add.
+
+By the lemma, $|P_H|\le |D|+s^2 k<17k$. The grid transfer and the
+deletions each cost at most $sk$ directions, since $17s^2<s$.
+The blocks therefore have total count at least $(1-2s)k$ and total
+area at most $|D|+s^2 k$. Summing $B\nu(J)\le T|P_J|$ over them
+and taking the infimum in \eqref{eq:unit} gives
+\[
+ B\le\frac{\mathcal P+s^2}{(1-2s)^3}.
+\]
+For a minimizing $J$, put $P=P_J$ and $j=\nu(J)$. Its hats belong
+to $H_0^1(P)$, so min--max gives $|P|\lambda_j(P)/j\le B$.
+Consequently
+\[
+ B-\Delta_s\le\mathcal P\le\frac{|P|\lambda_j(P)}j\le B,
+ \qquad
+ \Delta_s=\frac{16+s^2}{(1-2s)^3}-16.
+\]
+Since $\Delta_s\to0$ as $s\downarrow0$, we can choose $s$ with
+$\Delta_s<\varepsilon$ and return $L=B-\Delta_s$, $P$ and $j$.
+\end{proof}
+
+\paragraph{The earlier round-hole construction.}
+A separate November 17 argument used rational round holes in the unit disk,
+square-grid localization, torsion comparison and effective disk packing.
+Writing $p(D,k)=|D|\lambda_k(D)/(4\pi k)$, it took
+$0<d<\min(\varepsilon,1/2)$ rational and transferred $p(D,k)\le1-d$
+to $p(C,j)<1-d/4$ on a finite family of test domains and ranks.
+An absolute eigenvalue error $d/4$, added to the computed eigenvalue
+to form an upper estimate, cost at most $d/8$ in this normalized ratio.
+Two readers reported no essential gap in that version after clarification
+of multiplicities and the torsion argument. The
+\href{../finite-tests/2026-10-19-finite-epsilon-check.tex}{October source}
+contains the related round-hole proof with explicit family and rank bounds.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Compute a rational lower bound, a
+rational polygonal open set and a rank giving the bracket in
+Theorem~\ref{thm:main}.
+\item[Status.] Proved constructively for each positive tolerance.
+\item[Hypotheses, conventions, and domain or data regime.] Nonempty bounded
+open sets in the plane, Friedrichs Dirichlet spectrum with multiplicity,
+inclusive Ritz counts, and a positive rational lower bound on the tolerance.
+\item[Inputs read and canonical dependencies.] The grid proof is
+self-contained. The \href{2026-11-24-perimeter-bounded-polya-test.tex}
+{perimeter-bounded test} gives the stronger search bound using triangle support.
+\item[Established result or first unresolved implication.] A minimizing
+block gives both the polygon and the rank. Determining whether
+$\mathcal P=4\pi$ remains open.
+\item[Attempts ruled out, with the precise obstruction.] The error
+$\Delta_s$ is positive at every fixed mesh. The upper estimate for a
+single polygon alone gives no universal lower bound.
+\item[Files created or changed.] This standalone proof.
+\item[Numerical evidence and unavailable material.] The padded-square
+minimum has never been evaluated at a theorem-prescribed tolerance.
+\item[Checks actually completed and their limits.] The November 19 build
+check concerned the grid proof. The two earlier mathematical readings
+concerned the round-hole version described above.
+\item[Next decisive calculation or lemma.] For the one-percent test,
+bound the maximum over families of masks at the perimeter theorem's
+prescribed threshold and box size.
+\end{description}
+\end{document}

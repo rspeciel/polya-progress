@@ -1,0 +1,1186 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; surgery_roadmap.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{target}[theorem]{Research target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Dom}{Dom}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{A surgery roadmap to planar Dirichlet P\'olya\\
+\large Global spectral optimizers, collective cuts, and a geometric dichotomy}
+\author{Self-contained research handoff}
+\date{14 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+The objective is the Dirichlet P\'olya inequality for every nonempty bounded
+open planar set. A hypothetical strict failure can be replicated at arbitrarily
+large ranks while keeping its relative deficit fixed, then replaced by a
+connected analytic minimizer of an explicitly chosen spectral objective.
+We give two rigorous ways to pay for a finite cut: an operator-norm estimate
+preserving the entire selected spectrum, and a trace estimate that permits a
+controlled loss of rank when the cut makes the components simply connected.
+A complete subspace localization proof supplies the first certificate for
+subthreshold Dirichlet necks. Independently, elementary square bracketing
+forces a violating optimizer to have a substantial outer layer at a fixed
+deficit-dependent scale. The central unproved task is to show that such an
+outer layer forces an affordable collective surgery, or to establish a
+replacement theorem with the same payoff. A concrete program using Whitney
+cells, planar topology, spectral-density weights, and global minimality is
+specified, with all spectral errors retained. The decisive geometric
+estimate is a research target, not an established theorem.
+\end{abstract}
+\tableofcontents
+
+\section{Objective, conventions, and the logical endpoint}
+For a nonempty bounded open set $U\subset\R^2$, let
+$0<\lambda_1(U)\le\lambda_2(U)\le\cdots$ be the eigenvalues, with
+multiplicity, of the Friedrichs Dirichlet Laplacian on $H_0^1(U)$.
+Area is ordinary Lebesgue measure. The exact target is
+\begin{equation}\label{eq:polya}
+ |U|\lambda_j(U)\ge4\pi j\qquad(j\ge1).
+\end{equation}
+The original set is not assumed connected, smooth, finitely connected,
+or convex. We use the inclusive count
+\[
+ N_U(E)=\#\{j:\lambda_j(U)\le E\},\qquad E>0.
+\]
+The weak conjecture is equivalent to $N_U(E)\le |U|E/(4\pi)$.
+At an eigenvalue the count includes the entire eigenspace. An argument
+at a selected index need not assert that this index is the whole count.
+
+The route proposed here has the following architecture:
+\begin{enumerate}
+\item Preserve a fixed relative strict deficit while sending the rank
+to infinity by disjoint replication.
+\item Replace each replicated set by a regular global spectral optimizer
+that retains a specified part of the deficit.
+\item Prove a global alternative: an affordable cut exists, or the
+optimizer has a small outer layer at a specified scale.
+\item Contradict global minimality in the first case and a counting
+estimate in the second. A cut that opens all holes has a second payoff
+through the simply connected theorem, even with controlled rank loss.
+\end{enumerate}
+The third step is open. The purpose of this document is to make its
+quantifiers and the available analytic tools explicit enough to continue
+toward a full proof, rather than stop at a neck calculation.
+
+\paragraph{Status of statements.}
+The three imported results in Section~\ref{sec:inputs} are adopted external
+inputs. Lemmas and propositions below include their deductions. Statements
+labelled \emph{Research target} are unproved. Geometric heuristics and
+suggested algorithms do not constitute estimates for an actual optimizer.
+No numerical experiment, certificate, or formal verification is asserted.
+
+\section{External inputs and their hypothesis mapping}\label{sec:inputs}
+\paragraph{Simply connected P\'olya.}
+Tang--Wang \cite[Theorem~1.2]{TW} assert
+\begin{equation}\label{eq:SC}
+ |V|\lambda_j(V)>4\pi j
+ \quad\text{for every nonempty bounded simply connected planar domain }V.
+\end{equation}
+We adopt this preprint theorem as an external input. Its proof and any
+associated formalization are not audited here. Counting additivity gives
+the same strict inequality for a finite disjoint union of such domains:
+sum the strict counts at a positive energy, including zero-count components.
+
+\paragraph{Existence of bounded optimizers.}
+Mazzoleni--Pratelli \cite[Theorem~A]{MP} give a bounded area-one quasi-open
+minimizer for a lower semicontinuous function of the first $k$ Dirichlet
+eigenvalues increasing in each coordinate. The open and quasi-open infima
+agree. A quasi-open set is an admissible Sobolev-capacity relaxation of an
+open set; the regularity input below returns an open representative, so
+no later surgery is performed on a merely quasi-open boundary.
+
+\paragraph{Regularity and connectedness.}
+For the translation-invariant problem $F(\lambda_1,\ldots,\lambda_k)+|D|$,
+with $F\in C^1$ and coordinate derivatives bounded above and bounded below
+by positive constants, Kriventsov--Lin \cite[Theorem~1.1, Lemma~2.6,
+Theorem~9.4]{KL} supply a connected open minimizer with finitely many
+analytic boundary curves in dimension two. The constants can depend on
+$k$ and on the derivative bounds. Their notation $\eta=0$ in Lemma~2.6
+means absence of spatially varying volume penalties; it is unrelated to
+the spectral regularization parameter used below.
+
+These inputs do not give a rank-uniform reach, collar width, curvature
+bound, or eigenvalue gap. The objective below is homogeneous and has the
+required derivative bounds. Scaling converts its area-constrained problem
+to exactly the translation-invariant penalized problem. Every geometric
+assumption used later therefore belongs to the replacement optimizer,
+not to the original bounded open set.
+
+\section{Replication and an explicit retained optimizer}\label{sec:replacement}
+\subsection{Keep the deficit fixed while increasing the rank}
+Suppose \eqref{eq:polya} fails at index $k_0$ on $U$. Choose
+$0<\delta<1/2$ so that
+\begin{equation}\label{eq:initialdeficit}
+ |U|\lambda_{k_0}(U)\le4\pi k_0(1-\delta).
+\end{equation}
+For each positive integer $n$, place $n$ disjoint translates of $U$
+inside a sufficiently large bounded region and call their union $U_n$.
+The Dirichlet operator is a direct sum, so the ordered list repeats every
+eigenvalue $n$ times. In particular
+\begin{equation}\label{eq:replication}
+ k=nk_0,\qquad \lambda_k(U_n)=\lambda_{k_0}(U),\qquad
+ |U_n|\lambda_k(U_n)\le4\pi k(1-\delta).
+\end{equation}
+This remains true with multiplicities in the original spectrum.
+The diameter of $U_n$ need not be bounded uniformly in $n$.
+
+Thus a theorem applying for every fixed $\delta>0$ at all sufficiently
+large ranks would suffice. It need not have a uniform threshold as
+$\delta\downarrow0$. Replication supplies a subsequence of ranks, which
+is enough for any assertion valid at all ranks beyond its threshold.
+It does not preserve minimal hole number or any local shape optimality.
+
+\subsection{The finite-power objective}
+For a chosen $k$ and $\delta$, set
+\begin{equation}\label{eq:parameters}
+ \eta=\delta/8,\qquad b_j=2-j/k\quad(1\le j\le k),\qquad
+ p\in\mathbb N,\ p\ge2,\quad k^{1/p}\le1+\delta/4.
+\end{equation}
+For $k=1$ one can take $p=2$; otherwise choose, for example,
+$p\ge\max\{2,\log k/\log(1+\delta/4)\}$.
+On the positive cone define
+\begin{equation}\label{eq:G}
+ s(x)=\left(\sum_{j=1}^k x_j^p\right)^{1/p},\qquad
+ \calG(x)=s(x)+\frac\eta k\sum_{j=1}^k b_jx_j.
+\end{equation}
+When evaluated on a domain, the coordinates are its ordered first $k$
+eigenvalues. The function is positive, homogeneous of degree one,
+coordinatewise increasing, and subadditive on the positive cone.
+For ordered $x$,
+\begin{equation}\label{eq:Gbounds}
+ x_k\le\calG(x)\le(k^{1/p}+2\eta)x_k
+ \le(1+\delta/2)x_k.
+\end{equation}
+Its derivatives, on the whole positive cone, are
+\begin{equation}\label{eq:Gderivatives}
+ g_j(x)=\left(\frac{x_j}{s(x)}\right)^{p-1}+\frac\eta k b_j,
+ \qquad \frac\eta k\le g_j\le1+\frac{2\eta}{k}.
+\end{equation}
+These follow by differentiation and $1\le b_j<2$.
+A continuous monotone extension using positive parts suffices if the
+existence theorem is stated on all of $\R^k$; every spectral evaluation
+here is in the strictly positive cone, where \eqref{eq:G} is smooth.
+
+\begin{proposition}[Replacement retaining a strict deficit]\label{prop:replacement}
+Assume the existence and regularity inputs in Section~\ref{sec:inputs}.
+If an initial set at index $k$ satisfies \eqref{eq:initialdeficit}, then
+an area-one global minimizer $S$ of $\calG$ can be chosen bounded,
+connected, and analytic, and satisfies
+\begin{equation}\label{eq:retained}
+ \lambda_k(S)\le4\pi k(1+\delta/2)(1-\delta)
+ =4\pi k(1-\delta/2-\delta^2/2)<4\pi k(1-\delta/2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Normalize the initial set to area one. Its eigenvalues are multiplied
+by its original area. Minimality and \eqref{eq:Gbounds} imply
+$\lambda_k(S)\le\calG(S)\le(1+\delta/2)\lambda_k(U)$ in that
+normalization. This proves \eqref{eq:retained}.
+
+Put $f=\calG(S)$. Area-one minimality and scaling imply
+$|V|\calG(V)\ge f$ for every admissible finite-area competitor.
+Consequently $\calG(V)+|V|\ge2\sqrt f$, with equality on
+$f^{1/4}S$. The derivative bounds \eqref{eq:Gderivatives} allow the
+regularity and connectedness theorem to be applied to this penalized
+problem. Scaling back gives the asserted representative.
+\end{proof}
+
+Scale once more to $D$ with $\lambda_k(D)=1$. In this normalization put
+\begin{equation}\label{eq:normalization}
+ A=|D|,\quad x_j=\lambda_j(D),\quad g=\calG(x),\quad c=A/g.
+\end{equation}
+Then
+\begin{equation}\label{eq:global}
+ |V|\calG(V)\ge Ag\quad\text{for every admissible }V,
+ \qquad A<4\pi k(1-\delta/2),\qquad x_k=1.
+\end{equation}
+Equivalently, $D$ globally minimizes $\calJ(V)=c\calG(V)+|V|$, with
+$\calJ(D)=2A$. Here $c$ is fixed when $V$ varies.
+Moreover
+\begin{equation}\label{eq:alpha}
+ 1\le g\le1+\delta/2<5/4,\qquad
+ \alpha:=\frac{\calG(\one)}{g}<5/4.
+\end{equation}
+The surgery proofs only require monotonicity, homogeneity, subadditivity,
+and global minimality; they do not require simple eigenvalues or a shape
+Hessian. This is a useful distinction when selecting an objective.
+
+\subsection{Optional differential information}
+The chosen objective also makes simplicity available. At a tied pair of
+coordinates its derivatives satisfy $g_j-g_{j+1}=\eta/k^2>0$.
+Here is the localized reason this excludes eigenvalue clusters at a smooth
+minimizer of $c\calG+|D|$. For a block of equal eigenvalues $[r,s]$, assign
+weights $a_j=cg_j$ for $j\le k$ and $a_j=0$ for $j>k$. Its shape splitting
+matrix under speed $f$ is
+$-\int f\,v v^T$, where $v$ lists the boundary normal derivatives of an
+orthonormal basis of that block. A nonnegative boundary bump of integral
+one concentrating at a point gives the limiting matrix $-vv^T$; the
+opposite speed gives $vv^T$. Local minimality in both directions yields
+\[
+ \sum_{\text{blocks}}a_r|v|^2\le1,
+ \qquad \sum_{\text{blocks}}a_s|v|^2\ge1.
+\]
+All differences $a_r-a_s$ are nonnegative, and strictly positive for a
+multiple block intersecting the selected spectrum. Such a block would
+therefore have all its normal derivatives zero on the whole boundary.
+Dirichlet Cauchy uniqueness contradicts a nonzero eigenfunction. Thus
+$\lambda_1<\cdots<\lambda_k<\lambda_{k+1}$.
+
+For normalized real eigenfunctions and outward normal $\nu$, stationarity
+then gives
+\begin{equation}\label{eq:bernoulli}
+ \sum_{j=1}^k a_j(\partial_\nu u_j)^2=1
+ \quad\text{on }\partial D,\qquad
+ \sum_{j=1}^k a_j\lambda_j=A.
+\end{equation}
+The first formula follows from Hadamard variation, and the second from
+dilation. These identities may help locate cuts; neither one supplies
+the quantitative cut estimate below. At increasing replicated ranks,
+$p$ and the derivative ratio vary, so no uniform geometric constant is
+hidden in this reduction.
+
+\section{A general finite-cut certificate}\label{sec:abstractcut}
+Let $D$ be a bounded open set, $H=-\Delta_D$, and
+$\calE_E=\ran\one_{[0,E]}(H)$. Choose a bounded open competitor
+$V\subset D$ and a real Lipschitz cutoff $0\le\chi\le1$ such that
+multiplication by $\chi$ sends $H_0^1(D)$ into $H_0^1(V)$.
+For the geometric cuts below this follows by making $\chi$ vanish on a
+closed removed band and its new boundary. Put $\beta=|D|-|V|$.
+The following estimates always refer to the original global spectral
+subspace, rather than to spectra of pieces regarded in isolation.
+
+\begin{proposition}[Simultaneous mass and energy control]\label{prop:cutoff}
+Suppose, for every $v\in\calE_E$,
+\begin{equation}\label{eq:abstracterrors}
+ \int_D(1-\chi^2)|v|^2\le\varepsilon\norm v^2,
+ \qquad
+ \int_D|\nabla\chi|^2|v|^2\le z\norm v^2,
+ \qquad 0\le\varepsilon<1.
+\end{equation}
+Then, for each $j\le N_D(E)$,
+\begin{equation}\label{eq:cutbound}
+ \lambda_j(V)\le\frac{\lambda_j(D)+z}{1-\varepsilon}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first inequality makes multiplication by $\chi$ injective on
+$\calE_E$. On the span of the first $j$ eigenfunctions the cutoff
+identity, obtained by testing the weak equation against $\chi^2v$, is
+\[
+ \int_D|\nabla(\chi v)|^2
+ =\operatorname{Re}\ip{Hv}{\chi^2v}
+   +\int_D|\nabla\chi|^2|v|^2
+ \le(\lambda_j(D)+z)\norm v^2.
+\]
+Here $\norm{Hv}\le\lambda_j(D)\norm v$ and
+$\norm{\chi^2v}\le\norm v$. In general the first term is not at most
+$\lambda_j(D)\norm{\chi v}^2$; no such assertion is used.
+The denominator is at least $(1-\varepsilon)\norm v^2$.
+Apply min--max to the image of this $j$-dimensional space.
+\end{proof}
+
+\begin{corollary}[Exact nonlinear objective budget]\label{cor:objective}
+For the normalized optimizer in \eqref{eq:global}, let $E=1$ and let
+\eqref{eq:abstracterrors} hold. Then
+\begin{equation}\label{eq:objectivebound}
+ \calG(V)\le\frac{g+z\calG(\one)}{1-\varepsilon}.
+\end{equation}
+In particular the condition
+\begin{equation}\label{eq:budget}
+ \boxed{\quad\varepsilon+\alpha z<\frac\beta A\quad}
+\end{equation}
+contradicts global minimality. The exact sufficient inequality is
+\begin{equation}\label{eq:exactbudget}
+ (1-\beta/A)\frac{1+\alpha z}{1-\varepsilon}<1.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply monotonicity, homogeneity, and the triangle inequality to
+\eqref{eq:cutbound}, retaining all first $k$ coordinates. Multiplication
+by $A-\beta$ gives \eqref{eq:exactbudget}. Its rearrangement is
+$\varepsilon+(1-\beta/A)\alpha z<\beta/A$, so \eqref{eq:budget}
+is sufficient. This proves a comparison for the nonlinear objective
+itself; no second-variation term is dropped.
+\end{proof}
+
+Only one advantageous removal is needed to contradict a global optimizer;
+it need not open every hole. The cut may disconnect $D$ and need not
+preserve circular boundaries, since the competing class is unrestricted.
+This freedom is absent in optimization over a fixed collection of radii
+or centers. No optimality from such a restricted class is used here.
+
+\section{Rank-free localization in an actual Dirichlet neck}\label{sec:neck}
+Suppose $D$ contains a neck in Euclidean coordinates
+\begin{equation}\label{eq:neck}
+ C=\{(s,t):-L<s<L,\ a(s)<t<b(s)\},\qquad
+ 0<b(s)-a(s)\le w.
+\end{equation}
+Assume the two lateral graphs are smooth actual Dirichlet boundary
+portions of $D$. The ends $s=\pm L$ are artificial sections. No slope
+or curvature bound for the lateral graphs is imposed.
+
+\begin{theorem}[Entire-subspace localization]\label{thm:localization}
+Let $0<E<\pi^2/w^2$, $0<\ell<L/2$, and
+$0<\gamma^2<\pi^2/w^2-E$. Define
+\begin{equation}\label{eq:epsilon}
+ \varepsilon_C=
+ \left(\frac{3\sqrt E/\ell+6/\ell^2}
+ {\pi^2/w^2-E-\gamma^2}\right)^2
+ e^{-2\gamma(L/2-\ell)}.
+\end{equation}
+Then
+\begin{equation}\label{eq:localization}
+ \int_{C\cap\{|s|<L/2\}}|v|^2
+ \le\varepsilon_C\norm v_{L^2(D)}^2
+ \quad(v\in\calE_E).
+\end{equation}
+No dimension of $\calE_E$ or eigenvalue gap occurs.
+\end{theorem}
+\begin{proof}
+Let $H_C$ have Dirichlet conditions on all of $\partial C$, including
+the ends. One-dimensional Poincar\'e on every cross section gives
+$H_C\ge\pi^2/w^2$. Choose a cutoff $\eta(s)$ equal to one on
+$|s|\le L-\ell$, zero at the ends, with
+$|\eta'|\le3/(2\ell)$ and $|\eta''|\le6/\ell^2$.
+Cubic transitions, joined with their first derivatives, have these
+weak derivative bounds. Put
+\[
+ \phi(s)=\gamma(L-\ell-|s|)_+,
+ \qquad H_\phi=e^\phi H_Ce^{-\phi},
+ \qquad \mu=\pi^2/w^2-\gamma^2.
+\]
+For $z$ in the domain of the conjugated operator, integration by parts
+with the bounded Lipschitz weight gives
+\[
+ \operatorname{Re}\ip{H_\phi z}{z}
+ =\int_C|\nabla z|^2-\int_C|\nabla\phi|^2|z|^2
+ \ge\mu\norm z^2.
+\]
+The bounded similarity defines its semigroup. Differentiating the squared
+norm on the operator domain and then taking a density limit proves
+$\norm{e^{-tH_\phi}}\le e^{-\mu t}$.
+
+Let $H_E=H|_{\calE_E}$ and define $Xv=e^\phi\eta v|_C$.
+The function $\eta v$ has zero trace on $\partial C$ and a weak
+Laplacian in $L^2$, so $Xv\in\Dom(H_\phi)$.
+The commutator identity is
+\begin{equation}\label{eq:sylvester}
+ H_\phi X-XH_E=B,\qquad
+ Bv=-2\eta'\partial_sv-\eta''v.
+\end{equation}
+There is no weight missing in $B$: $\phi=0$ on the supports of
+$\eta'$ and $\eta''$. On $\calE_E$ the spectral theorem gives
+$\norm{\nabla v}\le\sqrt E\norm v$, and hence
+$\norm B\le3\sqrt E/\ell+6/\ell^2$.
+Since $\mu>E$, integration of the derivative of
+$e^{-tH_\phi}Xe^{tH_E}$ yields
+\[
+ X=\int_0^\infty e^{-tH_\phi}Be^{tH_E}\dd t,
+ \qquad \norm X\le\frac{\norm B}{\mu-E}.
+\]
+The terminal term vanishes by exponential decay. In the central half of
+the neck, $\eta=1$ and $\phi\ge\gamma(L/2-\ell)$.
+Squaring the resulting norm inequality proves \eqref{eq:localization}.
+The semigroup argument is of the weighted-resolvent type associated with
+Combes--Thomas \cite{CT}, but the proof above is complete for this use.
+\end{proof}
+
+\begin{corollary}[Convenient explicit constants]\label{cor:explicitneck}
+If $L>2w$ and $Ew^2\le\pi^2/4$, one may take
+\begin{equation}\label{eq:expneck}
+ \varepsilon_C=9\exp\left[-\pi\left(\frac{L}{2w}-1\right)\right].
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $\ell=w$ and $\gamma=\pi/(2w)$. The unsquared prefactor in
+\eqref{eq:epsilon} is at most $(3\pi+12)/\pi^2<3$.
+\end{proof}
+
+\subsection{Remove a band and retain the entire first spectrum}
+Remove $R=C\cap\{|s|\le L/4\}$ and take $V=D\setminus\overline R$.
+A Lipschitz cutoff can be zero on $R$, one outside the central half-neck,
+and satisfy $|\nabla\chi|\le4/L$.
+Its transitions have no interior discontinuity across the lateral
+graphs, which are physical boundary. Theorem~\ref{thm:localization}
+and Proposition~\ref{prop:cutoff} apply with
+\begin{equation}\label{eq:neckerrors}
+ \varepsilon=\varepsilon_C,\qquad z=16\varepsilon_C/L^2.
+\end{equation}
+For finitely many necks with disjoint central regions, a simultaneous
+cutoff gives
+\begin{equation}\label{eq:multierrors}
+ \varepsilon=\sum_i\varepsilon_i,
+ \qquad z=16\sum_i\varepsilon_i/L_i^2,
+ \qquad\beta=\sum_i|R_i|.
+\end{equation}
+Thus a normalized optimizer cannot admit a collection satisfying
+\begin{equation}\label{eq:multibudget}
+ \sum_i\varepsilon_i\left(1+\frac{20}{L_i^2}\right)
+ <\frac{\sum_i|R_i|}{A}.
+\end{equation}
+The constant $20$ uses \eqref{eq:alpha}. This adds estimates for the
+same global spectral subspace. It does not add the spectral gains of
+different isolated interfaces or independently altered domains.
+
+\subsection{What the neck estimate does not say}
+It requires $E$ below the transverse threshold. At or above that
+threshold propagating transverse modes are present and the displayed
+decay argument fails. An edge of a Whitney grid is an artificial
+interface, not a Dirichlet side, so an arbitrary chain of cells is not
+a neck of the required type. Nor does the theorem guarantee that any
+optimizer has even one sufficiently long narrow neck.
+
+For a cut in an unnormalized domain, all quantities are dimensionally
+consistent: $E$ and $z$ have dimension length$^{-2}$, $L,w$ have dimension
+length, and $\varepsilon,\beta/A$ are dimensionless. The factor $z/E$
+must be retained when comparing a single eigenvalue. Normalizing $E=1$
+is the only reason it disappears in \eqref{eq:budget}.
+
+\section{An alternative certificate: pay for a loss of rank}\label{sec:rankloss}
+Operator-norm control can be excessively strong for a long collective
+cut: a few modes may concentrate near it. If the final cut opens every
+hole, those modes can instead be discarded with an explicit accounting.
+This permits a trace estimate and makes spectral-density-weighted
+separation a more realistic target.
+
+Let $E=\lambda_k(D)$ and let $\Pi_k$ project onto an orthonormal choice
+of the first $k$ eigenfunctions. At a multiple endpoint this is still
+an invariant subspace of $H$; the argument does not require it to be
+the entire spectral subspace at $E$. Define on $\ran\Pi_k$
+\begin{equation}\label{eq:W}
+ W=\Pi_k\left[(1-\chi^2)+\frac{|\nabla\chi|^2}{E}\right]\Pi_k
+ \succeq0.
+\end{equation}
+Its trace is the explicit integral
+\begin{equation}\label{eq:traceW}
+ \tr W=\int_D\left[(1-\chi^2)+\frac{|\nabla\chi|^2}{E}\right]
+ \rho_k(x)\dd x,\qquad \rho_k(x)=\sum_{j=1}^k|u_j(x)|^2.
+\end{equation}
+
+\begin{proposition}[A cutoff with controlled rank loss]\label{prop:rankloss}
+For $0<t<1$, let $r$ be the number of eigenvalues of $W$ strictly
+greater than $t$. Then $r\le\tr(W)/t$. If $r<k$,
+\begin{equation}\label{eq:rankloss}
+ \lambda_{k-r}(V)\le\frac{E}{1-t}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+On the spectral subspace of $W$ for $[0,t]$, of dimension $k-r$, a
+unit vector $v$ satisfies $m(v)+z(v)/E\le t$, where
+$m(v)=\int(1-\chi^2)|v|^2$ and
+$z(v)=\int|\nabla\chi|^2|v|^2$.
+Its cutoff mass is $1-m(v)>0$. The cutoff identity and
+$\norm{Hv}\le E\norm v$ give Rayleigh quotient at most
+\[
+ E\frac{1+z(v)/E}{1-m(v)}
+ \le E\frac{1+t-m(v)}{1-m(v)}\le\frac E{1-t}.
+\]
+For the last inequality use $0\le m(v)\le t$.
+The image has dimension $k-r$, so min--max applies.
+Finally the $r$ discarded eigenvalues each exceed $t$, giving the trace
+bound (with strictness unless $r=0$).
+\end{proof}
+
+\begin{corollary}[A trace certificate contradicting a retained deficit]
+\label{cor:tracecertificate}
+Suppose $AE\le4\pi k(1-\delta/2)$, where $0<\delta<1/2$.
+If every component of $V$ is simply connected and
+\begin{equation}\label{eq:tracecertificate}
+ \boxed{\qquad \tr W\le\frac{\delta^2k}{64},\qquad}
+\end{equation}
+then the external strict simply connected theorem gives a contradiction.
+Here it suffices that $V$ have finitely many nonempty components.
+\end{corollary}
+\begin{proof}
+Set $t=\delta/8$. Then $r/k\le\delta/8$ and $k-r\ge1$.
+Since $|V|\le A$, Proposition~\ref{prop:rankloss} implies
+\[
+ \frac{|V|\lambda_{k-r}(V)}{4\pi(k-r)}
+ \le\frac{1-\delta/2}{(1-\delta/8)^2}<1.
+\]
+The denominator minus the numerator is $\delta/4+\delta^2/64>0$.
+This contradicts \eqref{eq:SC} and count additivity.
+\end{proof}
+
+More generally, if $AE=4\pi k(1-d)$ and $\beta=A-|V|$, it is enough
+that
+\begin{equation}\label{eq:rankexact}
+ (1-\beta/A)(1-d)\le(1-r/k)(1-t).
+\end{equation}
+Even equality contradicts the strict simply connected input. This
+version can use area savings to pay for a larger discarded subspace.
+The trace certificate is not a comparison for $\calG$ and must not be
+inserted into \eqref{eq:global}. Its payoff is the separate simply
+connected theorem at index $k-r$.
+
+\subsection{A geometric sufficient condition through heat domination}
+There is a simple universal majorant for the density in
+\eqref{eq:traceW}:
+\begin{equation}\label{eq:diagonal}
+ \rho_k(x)\le\frac{eE}{4\pi}\quad\text{for almost every }x\in D.
+\end{equation}
+Indeed, if $K_D(t,x,y)$ is the Dirichlet heat kernel, the spectral
+expansion gives
+$\rho_k(x)\le e^{tE}K_D(t,x,x)$.
+The maximum principle compares a heat solution with nonnegative initial
+data on the smooth domain $D$ to the free-plane heat solution: the latter
+has nonnegative boundary values, whereas the Dirichlet solution has zero
+boundary values. Approximating point sources gives
+$0\le K_D(t,x,y)\le(4\pi t)^{-1}e^{-|x-y|^2/(4t)}$.
+Set $t=1/E$ to obtain \eqref{eq:diagonal}. Consequently
+\begin{equation}\label{eq:geometrictrace}
+ \tr W\le\frac e{4\pi}
+ \left[E\int_D(1-\chi^2)+\int_D|\nabla\chi|^2\right].
+\end{equation}
+This is a proved sufficient bound, although using the actual spectral
+density can be much sharper in inactive regions.
+
+\begin{proposition}[A quantitative connecting-tree certificate]
+\label{prop:treecost}
+Let $D$ be a retained normalized optimizer. Suppose a finite union
+$\Gamma$ of $N$ closed line segments, of total length $L$, connects all
+complementary components of $D$ to the exterior, in the sense that its
+union with the complement of $D$ in the sphere is connected. For $w>0$
+put
+\[
+ F=\{x:\dist(x,\Gamma)\le w\},\quad V=D\setminus F,
+ \quad
+ \chi(x)=\min\{1,\max\{0,(\dist(x,\Gamma)-w)/w\}\}.
+\]
+Then every component of $V$ is simply connected. If $V$ has finitely
+many components, the condition
+\begin{equation}\label{eq:treecost}
+ \frac e{4\pi}(1+w^{-2})(4wL+4\pi w^2N)
+ \le\frac{\delta^2k}{64}
+\end{equation}
+contradicts the retained deficit. In particular, for $w=1$ it suffices
+that
+\begin{equation}\label{eq:unit-treecost}
+ L+\pi N\le\frac{\pi\delta^2}{128e}\,k.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The removed tube joins the complementary components. Its union with
+the old complement is connected on the sphere, so each connected
+component of the remaining open set is simply connected. The cutoff
+is Lipschitz, vanishes on $F$, and its product with an $H_0^1(D)$
+function belongs to $H_0^1(V)$. This follows by local zero-trace
+approximation at its piecewise smooth new boundary; the finitely many
+corner or contact points have zero planar $H^1$ capacity. Equivalently,
+one can first increase the tube radius slightly and take an $H^1$
+limit of the corresponding products.
+
+Both $1-\chi^2$ and $\nabla\chi$ are supported in the $2w$-neighborhood
+of $\Gamma$, and $|\nabla\chi|\le1/w$ almost everywhere. The
+$2w$-neighborhood of a segment of length $l$ has area
+$4wl+4\pi w^2$. Subadditivity therefore bounds the support area by
+$4wL+4\pi w^2N$; no disjointness of the tubes is required.
+Apply \eqref{eq:geometrictrace} at $E=1$ and then
+Corollary~\ref{cor:tracecertificate}. The small trace ensures that the
+cutoff image has positive dimension, so the case of an empty $V$
+cannot satisfy the displayed budget.
+\end{proof}
+
+For generic choices of the tube radius the intersection of these finitely
+many line/circle pieces with the finitely many analytic boundary curves
+has finite combinatorics, and $V$ has finitely many components. One may
+instead make that finiteness an explicit requirement of the construction,
+as in the proposition; no limiting pathological cut is needed.
+
+\begin{target}[Sublinear geometric connection complexity]
+\label{target:sublineartree}
+For every fixed $\delta$, along the arbitrarily large replicated ranks
+where retained optimizers exist, select optimizers and connecting
+segment networks satisfying $(L+N)/k\to0$, with the admissibility
+conditions of Proposition~\ref{prop:treecost}.
+\end{target}
+This target alone would prove full P\'olya: eventually
+\eqref{eq:unit-treecost} holds. It is a concrete sufficient geometric
+lemma, not a consequence of analyticity or planar graph structure.
+A positive density of holes at wavelength scale may force connection
+length of order $k$. In that regime one must use optimizer efficiency,
+the actual weighted density in \eqref{eq:traceW}, or a different
+replacement. Thus sublinear length is one possible closure, not a
+universal geometric premise of the roadmap.
+
+\section{The opposite alternative: an outer-layer counting bound}
+\label{sec:outer}
+For $R>0$ define $D^R=\{x:\dist(x,D)<R\}$.
+The following estimate requires no boundary regularity.
+
+\begin{proposition}[Square bracketing at a finite scale]\label{prop:outer}
+For every bounded open $D\subset\R^2$, $E>0$, and $R>0$,
+\begin{equation}\label{eq:outercount}
+ N_D(E)\le\frac{|D^R|}{4\pi}
+ \left(\sqrt E+\frac{2\pi}{R}\right)^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Tile the plane by squares of side $a=R/\sqrt2$ and retain all squares
+whose closures meet $D$. Changing a null set of edges is immaterial.
+Their total area is at most $|D^R|$: their diameter is $R$, and every
+point of a retained square is within $R$ of a point of $D$, except
+possibly a null set where equality is attained.
+
+Zero-extend a function in $H_0^1(D)$ to the plane and restrict it to the
+retained squares. This is an isometric form-domain embedding into the
+direct sum of the Neumann square form domains, for mass and energy.
+Min--max therefore bounds the count by the sum of the square Neumann
+counts, including threshold multiplicities.
+
+The Neumann square eigenvalues are $\pi^2(m^2+n^2)/a^2$ for
+$m,n\in\mathbb N_0$. Attach the unit square
+$[m,m+1]\times[n,n+1]$ to each counted lattice point. These squares
+are disjoint in their interiors and lie in the first-quadrant disk of
+radius $a\sqrt E/\pi+\sqrt2$. Their number is at most the area of
+that quarter disk. Thus each retained square contributes at most
+\[
+ \frac{a^2}{4\pi}\left(\sqrt E+\frac{\pi\sqrt2}{a}\right)^2.
+\]
+Sum and use $\pi\sqrt2/a=2\pi/R$.
+\end{proof}
+
+For \eqref{eq:global}, choose the fixed deficit-dependent scale
+\begin{equation}\label{eq:Rdelta}
+ R_\delta=16\pi/\delta.
+\end{equation}
+Because $k\le N_D(1)$, \eqref{eq:outercount} forces
+\begin{equation}\label{eq:outerforced}
+ \frac{|D^{R_\delta}|}{A}
+ >\frac{1}{(1-\delta/2)(1+\delta/8)^2}>1+\frac\delta4.
+\end{equation}
+Indeed
+$(1-\delta/2)(1+\delta/8)^2
+=1-\delta/4-7\delta^2/64-\delta^3/128$;
+it is positive and less than $1/(1+\delta/4)$.
+This is a finite-energy estimate at the normalized energy one, not a
+Weyl expansion with an uncontrolled remainder.
+
+\paragraph{Why local regularity does not prove the desired upper bound.}
+For a fixed-width annulus $B_L=\{L<|x|<L+w\}$ and $0<R<L$,
+\[
+ \frac{|B_L^R|}{|B_L|}=1+\frac{2R}{w}.
+\]
+The local geometry can be smooth with uniform bounds while this ratio
+stays away from one. Such annuli are not claimed to be optimizers or
+counterexamples. They refute only the proposed inference from local
+geometry to a small global outer layer. A useful estimate must use
+global spectral minimality or a quantitatively sufficient replacement.
+
+\section{An exact global dichotomy that would finish the proof}
+\label{sec:dichotomy}
+Let $\calO_{k,\delta}$ be the collection of normalized dilates of
+area-one global minimizers of \eqref{eq:G} that satisfy
+\eqref{eq:global}. Include only their bounded connected analytic
+representatives. The collection is nonempty at every replicated rank
+arising from a counterexample. By \eqref{eq:SC}, each member then has
+at least one hole.
+
+\begin{target}[Global surgery--outer-layer dichotomy]\label{target:main}
+For every $0<\delta<1/2$, there is $K(\delta)<\infty$ such that for
+every $k\ge K(\delta)$ with $\calO_{k,\delta}\ne\varnothing$, at
+least one $D\in\calO_{k,\delta}$ has one of the following properties:
+\begin{enumerate}
+\item There are an admissible removal $V\subset D$, with
+$0<\beta=A-|V|<A$, and a cutoff satisfying
+\eqref{eq:abstracterrors} at $E=1$, such that
+\begin{equation}\label{eq:dichotomycut}
+ \varepsilon+\alpha z\le\frac{\beta}{2A}.
+\end{equation}
+\item Its outer layer satisfies
+\begin{equation}\label{eq:dichotomyouter}
+ |D^{R_\delta}|\le(1+\delta/4)A.
+\end{equation}
+\end{enumerate}
+\end{target}
+The factor $1/2$ in the cut branch is deliberate slack. It is stronger
+than needed and may be replaced by any fixed factor below one, or by
+the exact strict budget. The statement only needs one selected minimizer
+at each sufficiently large rank. It does not assert any uniform bound
+over all smooth domains or over all deficit parameters simultaneously.
+
+\begin{theorem}[Conditional completion of all-domain P\'olya]
+\label{thm:completion}
+Assume the three external inputs in Section~\ref{sec:inputs}.
+If Target~\ref{target:main} holds, then \eqref{eq:polya} holds for every
+nonempty bounded open planar set and every index.
+\end{theorem}
+\begin{proof}
+A strict violation supplies $k_0,\delta$ as in
+\eqref{eq:initialdeficit}. Choose $n$ so large that $k=nk_0\ge K(\delta)$.
+Replication and Proposition~\ref{prop:replacement} give
+$\calO_{k,\delta}\ne\varnothing$. Select the optimizer furnished by
+the target. Its cut branch contradicts Corollary~\ref{cor:objective},
+since $\beta>0$ makes \eqref{eq:budget} strict.
+Its outer-layer branch contradicts \eqref{eq:outerforced}.
+Both possibilities are impossible, so the original strict violation
+does not exist. No approximation of the original boundary was needed.
+\end{proof}
+
+\begin{target}[Alternative surgery branch with rank loss]
+\label{target:rankalternative}
+In Target~\ref{target:main}, allow its first branch to be replaced by
+an admissible cut $V$ with finitely many simply connected components
+and a cutoff satisfying \eqref{eq:tracecertificate} at $E=1$.
+\end{target}
+The same completion proof works, replacing the minimality contradiction
+by Corollary~\ref{cor:tracecertificate}. One may also allow either kind
+of surgery. This larger alternative may be more accessible than an
+operator-norm certificate for a long tree of cuts.
+
+\paragraph{Equivalent next analytic obligation.}
+A useful stronger formulation is: for every retained global optimizer
+at sufficiently large rank, failure of all certified surgeries implies
+\eqref{eq:dichotomyouter}. This is a proposed global efficiency estimate.
+Its contrapositive says that the excessive outer layer forced by a
+deficit creates a useful cut. Neither the outer-layer count nor the neck
+estimate proves that implication. Simply naming the dichotomy does not
+constitute progress toward its missing estimate.
+
+\section{A concrete geometric and spectral separation program}
+\label{sec:program}
+The purpose of this section is to break the global target into analytic
+objects that can actually be estimated. The cell decomposition is a
+bookkeeping device, not an additional boundary condition.
+
+\subsection{Three scales, and a decomposition that retains its errors}
+In the normalization $\lambda_k=1$, the wavelength is order one.
+Choose a transverse scale $0<w_*<\pi/2$ for genuinely subthreshold
+passages, an intermediate scale $L_*$, and the outer scale $R_\delta$.
+Their choices may depend on $\delta$ but should not deteriorate with
+$k$. An initial useful regime is
+$w_*\ll L_*\ll R_\delta$; no theorem yet permits every part of $D$
+to be represented by necks at these scales.
+
+Construct dyadic Whitney squares in $D$, with side comparable to
+distance to $\partial D$, truncated above at a chosen macroscopic size.
+Their interiors are disjoint and their union covers $D$ up to a null
+set. A balanced subdivision makes touching side lengths comparable
+and gives a planar adjacency graph of bounded degree. Near the boundary
+there are infinitely many scales. A finite truncation must retain a
+boundary collar and estimate its mass and cutoff energy; it must not
+discard that collar silently. For one fixed analytic optimizer these
+errors can be taken to zero, but a rate uniform over growing ranks is
+a separate requirement.
+
+Classify cells by their wavelength-scale width and by which boundary
+components they separate. Candidate corridors must be inspected in the
+actual domain. Only corridors bounded laterally by physical Dirichlet
+walls are eligible for Theorem~\ref{thm:localization}. Other passages
+require the general cutoff estimates of Section~\ref{sec:abstractcut}.
+
+\subsection{Keep the spectral information as positive matrices}
+For a fixed orthonormal basis of the first $k$ modes put
+$U(x)=(u_1(x),\ldots,u_k(x))^T$. On any measurable cell $Q$ define
+\begin{equation}\label{eq:cellmatrices}
+ M_Q=\int_Q U(x)U(x)^T\dd x\succeq0,
+ \qquad \sum_Q M_Q=I_k.
+\end{equation}
+For a proposed global cutoff compute or estimate
+\begin{equation}\label{eq:cutmatrices}
+ M_\chi=\int_D(1-\chi^2)UU^T,
+ \qquad Z_\chi=\int_D|\nabla\chi|^2UU^T.
+\end{equation}
+Then $\varepsilon=\norm{M_\chi}$ and $z=\norm{Z_\chi}$ are valid
+constants in \eqref{eq:abstracterrors}. They retain every cross term.
+For the rank-loss branch only
+$\tr(M_\chi+Z_\chi)$ is needed. The trace may bound the norm, but it
+can lose a factor of order $k$; a bound on each diagonal entry alone is
+not an operator-norm bound. Any graph-based weighting should specify
+which of these two certificates it is designed to deliver.
+
+A piecewise affine cutoff on a conforming subdivision produces
+explicit mass and stiffness expressions from \eqref{eq:cutmatrices}.
+The candidate must vanish on bands that really realize the required
+topology. Optimizing a scalar graph conductance without checking its
+continuum lift, its area loss, and its transition energy is insufficient.
+
+\subsection{Use topology to choose the cuts collectively}
+Let the vertices of a complementary-component graph represent the
+exterior and the holes. An edge represents a proposed band crossing
+the material between two components. Choose embedded bands with
+disjoint interiors, or explicitly control overlaps. A tree connecting
+every hole to the exterior makes the complement connected; every
+remaining material component is then simply connected. A partial tree
+can be sufficient for a product-improving cut, since any admissible
+competitor is allowed in \eqref{eq:global}.
+
+Assign a candidate edge its removed area and its \emph{global} spectral
+cost, not an isolated-interface eigenvalue count. For disjoint actual
+necks, \eqref{eq:multierrors} gives a legitimate additive majorant.
+For general cutoffs use the joint matrices. If transitions overlap at
+multiplicity $M$, an estimate such as
+$|\sum\nabla\chi_i|^2\le M\sum|\nabla\chi_i|^2$ must be paid for;
+unbounded overlap is not harmless. A spanning tree with the fewest
+edges need not have the least spectral cost.
+
+\begin{target}[Weighted topological separation]\label{target:separator}
+For a selected retained optimizer whose outer layer violates
+\eqref{eq:dichotomyouter}, construct either a partial removal with
+$\norm{M_\chi}+\alpha\norm{Z_\chi}<\beta/A$, or a full topological
+cut with
+$\tr(M_\chi+Z_\chi)\le\delta^2k/64$.
+All cell-truncation, overlap, mass, and energy errors must fit within
+these same budgets.
+\end{target}
+This is a sharper deliverable than ``find a planar separator.'' A
+combinatorial separator controls a number or a weight of vertices;
+the required theorem controls the continuum quadratic forms and the
+area simultaneously. No external separator theorem is a premise of
+the present argument. One may introduce such a theorem later only
+after specifying its weights, balancing property, and continuum map.
+
+\subsection{Where global minimality must enter}
+Ordinary geometry allows a positive density of wavelength-scale holes
+and connections. A purely geometric bound on the cost of connecting
+all holes can therefore be extensive in area. The retained deficit is
+not a geometric separation assumption. The needed additional input is
+that such geometry cannot be efficient for the global spectral
+objective at its stated rank and deficit.
+
+There are two concrete ways to formulate this missing step.
+\begin{enumerate}
+\item \emph{Deletion and rescaling.} Locate a collection of regions whose
+spectral cost is smaller than their area benefit. The complete comparison
+is \eqref{eq:objectivebound}--\eqref{eq:exactbudget}. Prove that a large
+outer layer creates enough such regions to furnish one affordable union.
+\item \emph{Replacement of a thick network.} If no low-energy barrier is
+available, replace a thick network or a perforated cluster by another
+open set with better area--$\calG$ product. Construct trial spaces for
+all first $k$ indices and retain their Gram and stiffness matrices.
+The new region may be simply connected, or may have fewer ineffective
+holes. An upper bound only for the top eigenfunction is not enough for
+this objective comparison.
+\end{enumerate}
+The first seeks a direct proof of Target~\ref{target:separator}; the
+second is a way to replace an overstrong separation statement. Neither
+may assume that analyticity alone controls the global outer layer.
+
+\subsection{A useful quantitative starting lemma}
+Every normalized global optimizer obeys the following necessary condition
+for each disjoint collection of necks covered by Section~\ref{sec:neck}:
+\begin{equation}\label{eq:necessaryneck}
+ \sum_i\varepsilon_i(1+20/L_i^2)\ge\frac{\sum_i|R_i|}{A}.
+\end{equation}
+This is the contrapositive of a proved finite comparison. Derive its
+consequences for possible length, width, and occupied area of necks
+before undertaking a complicated search. Its right side is divided by
+$A$, so a single fixed neck may evade this test at large rank. A
+successful large-rank argument will generally need a collective
+collection, improved localized spectral weights, or the rank-loss
+certificate. Treating one fixed neck as automatically decisive is a
+quantifier error.
+
+For a trace-based tree, the relevant geometric cost is instead the
+integral of the spectral density in \eqref{eq:traceW}. This allows a
+small number of badly localized modes, but requires opening all holes
+or another class on which the sharp inequality is already known.
+The two methods should be compared on the same configurations, rather
+than forcing every cut into the stronger operator-norm estimate.
+
+\section{Failure modes and alternative closure mechanisms}
+\label{sec:failures}
+\paragraph{No fixed graph correction for lost interface modes.}
+Decoupling a domain by artificial Dirichlet interfaces increases its
+eigenvalues. The missing modes depend on energy and on the coupled
+geometry; they cannot be replaced by a fixed cost per edge or per hole.
+An interior region with two interfaces has cross responses between
+them. A local Dirichlet-to-Neumann map can also have a pole. A valid
+interface method must retain propagated coupling and one-sided limits
+at resonances. The cutoff approach avoids evaluating such maps by
+working directly in the original spectral subspace.
+
+\paragraph{Do not assume a uniform spectral gap.}
+Even if the selected optimizer has simple first eigenvalues, their gaps
+may shrink with rank or geometry. The finite-cut proofs above do not
+use them. If a replacement construction introduces a reduced resolvent,
+it must account for the new denominators and their dependence.
+
+\paragraph{Area, capacity, and topology are different.}
+A zero-area slit can have positive capacity and a nontrivial spectral
+effect. Declaring the area cost of a cut zero does not make its energy
+cost zero. Conversely, a small hole can have very small area but a
+relatively large capacitary effect. Every removal must specify an actual
+$H_0^1$ map or another valid trial-subspace construction.
+
+\paragraph{A topology-opening tree may be too expensive.}
+If the trace target fails for a full tree, try a partial product-improving
+cut. If no transverse barrier exists, the next task is an above-threshold
+replacement, not continued use of exponential decay. Spectral dependence
+of the cut is allowed: there is no requirement that one surgery work at
+all energies simultaneously.
+
+\paragraph{A finite sequence of cuts needs a single total budget.}
+For repeated removals, area and spectral errors change after each step.
+One may instead build a simultaneous cutoff on the original subspace,
+or multiply the exact factors in \eqref{eq:cutbound} and track all
+intermediate areas and ranks. Positivity of a deficit at each unquantified
+stage is not a uniform margin. The main optimizer approach deliberately
+requires only one globally paid improvement.
+
+\paragraph{If the stated dichotomy is too strong.}
+There are three legitimate replacements:
+\begin{enumerate}
+\item Prove only the outer-layer bound for one selected optimizer along
+the replicated subsequence. The same contradiction works.
+\item Produce a finite competitor $V$, not necessarily obtained by
+deletion, with $|V|\calG(V)<Ag$. Give its full first-$k$ spectral budget.
+\item Produce a domain with simply connected components and a retained
+violation, using the exact rank/area budget \eqref{eq:rankexact} or a
+different rigorous transfer. Then apply \eqref{eq:SC} directly.
+\end{enumerate}
+A precise obstruction to a proposed local geometric inequality should
+change that proposal. It is not a counterexample to P\'olya unless the
+actual original eigenvalue and area inequality is rigorously violated.
+
+\section{Work packages aimed at the full theorem}\label{sec:tasks}
+The following sequence is intended to continue beyond diagnostic model
+cases. Each step has a mathematically checkable deliverable.
+\begin{enumerate}
+\item \textbf{Verify the complete reduction.}
+Check the three imported theorem statements, their applicability to
+\eqref{eq:G}, the homogeneous scaling, and replication with multiplicity.
+Keep $\delta$ fixed throughout the large-rank argument. The output is
+the family \eqref{eq:global}, not a claim of uniform geometry.
+\item \textbf{Choose the least expensive certificate.}
+For a candidate class of cuts, compare the full-spectrum budget
+\eqref{eq:budget} with the trace/rank budget
+\eqref{eq:tracecertificate}. Identify whether a partial cut or an
+all-hole tree is needed. Retain the favorable area term if using
+\eqref{eq:rankexact}.
+\item \textbf{Prove a continuum lift for the geometric decomposition.}
+Specify cells, boundary collars, adjacency, cut bands, and cutoffs.
+Show that the cutoff maps into $H_0^1(V)$ and that the proposed topology
+is correct. Bound transition overlap. Return the exact matrices or
+integrals whose estimates would close the certificate.
+\item \textbf{Obtain an optimizer-dependent efficiency lemma.}
+Use \eqref{eq:global}, rather than regularity alone, to relate a large
+outer layer to the cost of available removals. Aim for
+Target~\ref{target:separator} or an explicit thick-network replacement.
+State exactly where $A<4\pi k(1-\delta/2)$ enters. A bound that forgets
+the rank and deficit needs an independent reason it is strong enough.
+\item \textbf{Close the complementary regime.}
+If the lemma covers only subthreshold passages, identify and handle the
+domains with propagating transverse modes, dense perforations, and no
+cheap tree. This is required work, not a footnote to a special-case
+result. Switch to the outer-layer alternative or a finite replacement
+when the original cut mechanism cannot apply.
+\item \textbf{Prove the quantified global alternative.}
+Track dependence on $\delta$, the chosen cell scales, all topology, and
+$k$. It is sufficient to obtain a finite $K(\delta)$, with no uniformity
+as $\delta\downarrow0$. Explain why at least one retained minimizer
+has the asserted property; there is no need to classify every optimizer.
+\item \textbf{Write the all-domain contradiction.}
+Apply Theorem~\ref{thm:completion}, or its rank-loss version, to an
+arbitrary initial bounded open set. Explicitly remove all introduced
+smoothness, connectedness, hole-number, and scale restrictions by the
+proved replacement and replication steps.
+\end{enumerate}
+
+\subsection{Diagnostics that are useful without becoming the endpoint}
+One may use annuli, circular near-contacts, thick perforated arrays,
+and long channels to check geometry and signs. A generic annulus is
+not a stationary optimizer of \eqref{eq:G}; failure of an optimizer-only
+estimate on that annulus is not a refutation. For a computed approximate
+optimizer retain the stationarity residual, all selected eigenpairs,
+mass matrices, energy matrices, area, and every cutoff parameter.
+Conforming Ritz eigenvalues are upper bounds, but ordinary approximate
+eigenvectors do not automatically certify the spectral-subspace matrices
+\eqref{eq:cutmatrices}. A rigorous numerical cut certificate must control
+those errors, not merely find a favorable floating-point value.
+
+Once the cutoff mechanism is validated on a model, the next output must
+be a theorem covering an explicit family of retained optimizers, with
+the complementary regime identified and attacked. Repeatedly improving
+the same special-case constants is not a substitute for the global
+efficiency lemma.
+
+\section{Handoff and exact unresolved implication}
+\paragraph{Objective and domain regime.}
+Prove \eqref{eq:polya} for every nonempty bounded open planar set and
+every positive index, with Friedrichs Dirichlet boundary conditions and
+multiplicity. The replacement optimizer is connected and analytic;
+the original set need not be.
+
+\paragraph{Available deductions.}
+Fixed-deficit replication, the finite-power replacement and exact global
+comparison, the whole-subspace cutoff bound, the full nonlinear objective
+budget, the subthreshold neck estimate, the trace certificate with rank
+loss, and the finite-scale outer-area lower bound are supplied with
+proofs. Their external inputs are stated in Section~\ref{sec:inputs}.
+
+\paragraph{Status and first unresolved step.}
+Unrestricted P\'olya remains open in this roadmap. No result supplied
+here forces a retained optimizer with excessive outer layer to admit
+either an affordable removal or an affordable full topological cut.
+Target~\ref{target:main}, its rank-loss alternative, or a replacement
+with the same exact payoff is the missing theorem.
+
+\paragraph{First decisive next lemma.}
+Derive a global efficiency inequality from product minimality that
+turns $|D^{R_\delta}\setminus D|>\delta A/4$ into one of the certified
+cut budgets. A concrete starting point is a joint Whitney/neck
+decomposition with the mass and energy matrices
+\eqref{eq:cutmatrices}, followed by an optimizer-dependent weighted
+separation bound. If that bound is false or too strong, identify its
+precise failure and prove an adequate thick-region replacement instead.
+
+\paragraph{Evidence and limits.}
+This document provides an analytic research program and explicit
+conditional completion, not a proof of its global target. No spectral
+data, numerical certification, or formal verification is used. The
+bibliography is inlined and there are no external document dependencies.
+
+\begin{thebibliography}{9}
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint, 2026, Theorem~1.2.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+
+\bibitem{MP}
+D.~Mazzoleni and A.~Pratelli,
+\emph{Existence of minimizers for spectral problems},
+J. Math. Pures Appl. \textbf{100} (2013), 433--453, Theorem~A.
+\href{https://doi.org/10.1016/j.matpur.2013.01.008}{doi:10.1016/j.matpur.2013.01.008}.
+\href{https://cvgmt.sns.it/media/doc/paper/1703/Mazzoleni_Pratelli.pdf}{Author manuscript}.
+
+\bibitem{KL}
+D.~Kriventsov and F.~Lin,
+\emph{Regularity for Shape Optimizers: The Nondegenerate Case},
+Comm. Pure Appl. Math. \textbf{71} (2018), 1535--1596.
+Theorem~1.1, Lemma~2.6, and Theorem~9.4 in
+\href{https://arxiv.org/abs/1609.02624v2}{arXiv:1609.02624v2}.
+\href{https://doi.org/10.1002/cpa.21743}{doi:10.1002/cpa.21743}.
+
+\bibitem{CT}
+J.-M.~Combes and L.~Thomas,
+\emph{Asymptotic behaviour of eigenfunctions for multiparticle
+Schr\"odinger operators},
+Comm. Math. Phys. \textbf{34} (1973), 251--270.
+\href{https://doi.org/10.1007/BF01646473}{doi:10.1007/BF01646473}.
+Historical motivation for the weighted estimate; its needed special case
+is proved in Theorem~\ref{thm:localization}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{global-optimizer-surgery-roadmap}{%
+\section{Global optimizer surgery roadmap}\label{global-optimizer-surgery-roadmap}}
+
+Prepared 14 October 2026. Standalone source · 17-page PDF.
+
+Created a self-contained research handoff aimed at the full Dirichlet Pólya conjecture for every nonempty bounded open planar set. The source has an inlined bibliography, complete statements of the imported existence, regularity, and simply connected inputs, and no dependencies on other project documents.
+
+The roadmap combines a fixed-deficit replication argument and an explicit finite-power spectral optimizer with three proved comparison tools:
+
+\begin{itemize}
+\tightlist
+\item
+  An operator-norm cutoff certificate that controls the entire first selected spectrum and the actual nonlinear objective, including mass and gradient errors.
+\item
+  A rank-free estimate for the whole low-energy subspace in a subthreshold Dirichlet neck, followed by a simultaneous finite-cut budget.
+\item
+  A trace cutoff certificate allowing a controlled loss of rank when the cut leaves simply connected components. A Dirichlet heat-kernel comparison turns it into an explicit sufficient bound for the length and number of segments of an embedded network connecting the complementary components.
+\end{itemize}
+
+The elementary finite-scale outer-parallel counting bound gives the other branch of an exact proposed dichotomy. The document proves that this dichotomy, its trace-cut variant, or the stated sublinear-network target would imply the full conjecture. It develops a concrete Whitney-cell and spectral-matrix program, identifies where global minimality must enter, and explicitly requires completion of the wavelength-scale and thick-connection regimes. The global efficiency/dichotomy statement is \textbf{unproved}; the document supplies a research route and conditional implication, not an all-domain proof.
+
+\hypertarget{verification}{%
+\subsection{Verification}\label{verification}}
+
+\begin{itemize}
+\tightlist
+\item
+  Read the complete existing circular reduction, circular exclusion/contact, hole-count, and optimizer-topology mathematical sources before drafting. Their retained analytic arguments informed the roadmap; no canonical source was changed.
+\item
+  Checked the primary statements of Tang--Wang Theorem 1.2; Mazzoleni--Pratelli Theorem A and the equality of open/quasi-open infima; and Kriventsov--Lin Theorem 1.1, Lemma 2.6, and Theorem 9.4. These are imported theorem statements, not newly audited external proofs.
+\item
+  Checked the homogeneous scaling, retained-deficit constants, inclusive endpoint conventions, whole-subspace cutoff identity, semigroup localization proof, nonlinear objective budget, trace/rank-loss algebra, heat-diagonal estimate, network-tube cost, and final quantifiers. The missing geometric alternatives remain explicitly marked as research targets.
+\item
+  The final source compiled in three passes with \texttt{pdflatex\ -no-shell-escape\ -interaction=nonstopmode\ -halt-on-error} in a temporary directory. The 17-page PDF has no unresolved references/citations, missing glyphs, overfull or underfull boxes, or compilation errors. The expected \texttt{epstopdf} shell-escape-disabled warning was the only reported warning.
+\item
+  Checked the standalone source for external document inclusions; none were present. The PDF has no JavaScript. No detailed visual inspection, numerical spectral computation, interval certification, or Lean build was performed.
+\item
+  Removed temporary build products. Only the source, PDF, and this report are retained in the new directory. No pre-existing project file was edited.
+\end{itemize}
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: Prove \texttt{\textbar{}U\textbar{}\ λ\_j(U)\ ≥\ 4πj} for every nonempty bounded open planar set and every positive index, by excluding retained global spectral optimizers at arbitrarily large fixed-deficit ranks.
+\item
+  Status: \textbf{Open}; analytic comparison lemmas and conditional completion are supplied, but the global surgery/outer-layer dichotomy is unproved.
+\item
+  Hypotheses, conventions, and domain or data regime: Friedrichs Dirichlet spectrum with multiplicity and inclusive counts; original sets are unrestricted bounded open sets. Replacement optimizers are connected and analytic. Neck localization requires actual lateral Dirichlet walls and energy below the transverse threshold. General cutoff and trace certificates do not require neck geometry.
+\item
+  Inputs read and canonical dependencies: Complete sources in \texttt{../2026-10-14-circular-counterexample-reduction/}, \texttt{../2026-10-14-circular-polya/}, \texttt{../2026-10-14-hole-count-reduction/}, and \texttt{../2026-10-14-optimizer-topology-roadmap/}; current project strategy/failure/workflow records; primary statements listed above. All mathematics needed to read the roadmap is restated inside its TeX source.
+\item
+  Established result or first unresolved implication: The finite-spectrum and rank-loss cut budgets, subthreshold localization, and outer-area count yield explicit sufficient global targets. No theorem here turns a retained optimizer's excessive outer layer into a cut meeting either spectral budget, or into an adequate replacement.
+\item
+  Attempts ruled out, with the precise obstruction: Artificial grid edges are not Dirichlet walls; independent interface gains cannot be added; a trace bound is not an operator-norm bound; zero-area seams can have positive capacity; a single fixed neck may be too expensive relative to area at growing rank; local analytic regularity does not imply the required global outer-area control; a subthreshold calculation does not cover propagating transverse modes.
+\item
+  Files created or changed: Created only \texttt{surgery\_roadmap.tex}, \texttt{surgery\_roadmap.pdf}, and \texttt{RESULT.md} in this directory.
+\item
+  Numerical evidence and unavailable material: No numerical evidence or missing computational companion. The suggested matrix diagnostics and graph constructions are research tasks, not reported computations.
+\item
+  Checks actually completed and their limits: Bounded analytic/source checks, exact displayed algebra, primary-statement mappings, standalone-source checks, and a clean three-pass compilation. No full external-proof audit, numerical certificate, or formal verification.
+\item
+  Next decisive calculation or lemma: Derive an optimizer-dependent global efficiency inequality that converts \texttt{\textbar{}D\^{}(16π/δ)\ \textbackslash{}\ D\textbar{}\ \textgreater{}\ δ\textbar{}D\textbar{}/4} into a product-improving cutoff, an all-hole cut with trace cost at most \texttt{δ²k/64}, or a rigorously budgeted thick-region replacement. Sublinear geometric connection complexity is one explicit sufficient alternative; it is not assumed to hold.
+\end{itemize}
+
+Final source and PDF SHA-256 digests:
+
+\begin{verbatim}
+surgery_roadmap.tex  1f40ac33cedc8e585a9eb06d0807c9eb04bc2ce9c9a0a4dcf42862ac55d8b694
+surgery_roadmap.pdf  0fd847d8487c239ebe7d1f576f4b8e72bbe7aae5a4a7a6c8e4c7e133f09fe319
+\end{verbatim}
+
+\end{document}

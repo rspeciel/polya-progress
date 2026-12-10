@@ -1,0 +1,442 @@
+% Created: 2026-09-08
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Status}{\par\noindent\textbf{Status.} }
+\title{Boundary Riesz Deficits at the Unsmoothing Scale\\
+\large A sharp quantitative criterion and a spectrum that saturates it}
+\author{Working research notes}
+\date{4 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This attempt tries to turn the negative boundary term in planar Dirichlet
+Riesz asymptotics into the sharp counting inequality. It proves the precise
+remainder size sufficient for this strategy: if
+\[
+ R_1(E)=\frac{A}{8\pi}E^2-\frac{P}{6\pi}E^{3/2}+cE+r(E),
+ \qquad
+ \limsup_{E\to\infty}\frac{|r(E)|}{E}<\frac{P^2}{16\pi A},
+\]
+then P\'olya holds for all sufficiently large energies. The numerical
+threshold is optimal for abstract discrete spectra, even if one also assumes
+sharp heat bounds, all sharp Riesz bounds of order at least one, and the correct
+two-term asymptotics at every positive order. An explicit construction proves
+this by collapsing sparse blocks of width comparable to $\sqrt E$ to their
+arithmetic means. Thus the boundary term by itself does not resolve the
+unsmoothing problem. Published examples show that the absolute $O(E)$
+remainder condition fails for some bounded connected Lipschitz domains;
+it is therefore a conditional criterion for subclasses. A weaker increment
+condition remains a possible route, but is not proved here. The full
+conjecture remains open in this attempt.
+\end{abstract}
+
+\section{The proposed route and its exact missing estimate}
+
+Let $\Omega\subset\R^2$ be bounded and Lipschitz, with area $A>0$ and
+boundary length $P$. For the Dirichlet eigenvalues, counted with multiplicity,
+write
+\[
+ N(E)=\#\{j:\lambda_j\leq E\},\qquad
+ R_\gamma(E)=\sum_j(E-\lambda_j)_+^\gamma,
+ \qquad C=\frac{A}{4\pi},\quad B=\frac{P}{4\pi}.
+\]
+P\'olya asks for $N(E)\leq CE$ at every $E>0$.
+The endpoint equivalence and the elementary smoothing losses are already
+treated in \path{research/all-domains/2026-09-11-note-03-04-fourier-and-riesz-obstructions.tex}, and positivity versus monotonicity of
+the order-one defect in \path{research/all-domains/2026-09-11-note-03-04-fourier-and-riesz-obstructions.tex}. The issue here is
+more specific: how much control of the \emph{boundary remainder} would make
+unsmoothing valid?
+
+Frank--Larson's two-term theorem for bounded Lipschitz domains
+\cite[Theorem 1.1]{FL} gives, for every fixed $\gamma>0$,
+\begin{equation}
+ R_\gamma(E)=\frac{C}{\gamma+1}E^{\gamma+1}
+ -b_\gamma E^{\gamma+1/2}+o(E^{\gamma+1/2}),
+ \qquad
+ b_\gamma=
+ B\frac{\Gamma(3/2)\Gamma(\gamma+1)}{\Gamma(\gamma+3/2)}.
+ \label{eq:two-term}
+\end{equation}
+In particular $b_1=2B/3$. The quantifier ``for every fixed $\gamma>0$''
+does not supply a remainder uniform as $\gamma\downarrow0$.
+
+The trial argument is to subtract $R_1(E)$ from $R_1(E+h)$, using a window
+$h\asymp\sqrt E$. The leading volume term then introduces an error of order
+$\sqrt E$, precisely the size of the favorable boundary term. Consequently
+the remainder difference must be controlled at order $E$ with a sufficiently
+small coefficient. The next theorem makes this exact.
+
+\section{A sharp convex Tauberian estimate}
+
+The following statement uses only a locally finite positive discrete spectrum;
+it does not assume that the spectrum is realized by a domain.
+
+\begin{theorem}[Quantitative unsmoothing]
+\label{thm:unsmooth}
+Suppose $C,B>0$, $c\in\R$, and
+\begin{equation}
+ R_1(E)=\frac C2E^2-\frac{2B}{3}E^{3/2}+cE+r(E),
+ \qquad K:=\limsup_{E\to\infty}\frac{|r(E)|}{E}<\infty.
+ \label{eq:remainder}
+\end{equation}
+Then
+\begin{align}
+ \limsup_{E\to\infty}\frac{N(E)-CE}{\sqrt E}
+ &\leq -B+2\sqrt{CK},\label{eq:upper}\\
+ \liminf_{E\to\infty}\frac{N(E)-CE}{\sqrt E}
+ &\geq -B-2\sqrt{CK}.\label{eq:lower}
+\end{align}
+In particular, if $K<B^2/(4C)$, then $N(E)<CE$ for all sufficiently large
+$E$. If $K=0$, the two-term counting formula
+$N(E)=CE-B\sqrt E+o(\sqrt E)$ follows.
+\end{theorem}
+
+\Status Proved.
+\begin{proof}
+For all $h>0$, direct comparison of each summand gives
+\begin{equation}
+ N(E)\leq\frac{R_1(E+h)-R_1(E)}h.
+ \label{eq:secant}
+\end{equation}
+This holds also when $E$ is an eigenvalue: every eigenvalue at most $E$
+contributes exactly $h$ to the numerator. Fix $a>0$ and put $h=a\sqrt E$.
+Taylor expansion of the explicit terms in \eqref{eq:remainder} yields
+\[
+ \frac{R_1(E+h)-R_1(E)}h
+ =CE+\left(\frac{Ca}{2}-B\right)\sqrt E+O(1)
+       +\frac{r(E+h)-r(E)}h.
+\]
+For every $\varepsilon>0$ and all sufficiently large $E$,
+\[
+ \frac{r(E+h)-r(E)}h
+ \leq (K+\varepsilon)\frac{2E+h}{h}
+ =\frac{2(K+\varepsilon)}a\sqrt E+O(1).
+\]
+Thus the left side of \eqref{eq:upper} is at most
+$Ca/2-B+2K/a$. Minimizing over $a>0$ gives
+$-B+2\sqrt{CK}$; when $K=0$ take $a\downarrow0$ after the limit.
+
+For the lower estimate use $0<h<E$ and
+\[
+ \frac{R_1(E)-R_1(E-h)}h\leq N(E).
+\]
+The same calculation gives a lower bound
+$-B-Ca/2-2K/a$ for the normalized liminf. Optimization proves
+\eqref{eq:lower}. The stated consequences are immediate.
+\end{proof}
+
+\begin{corollary}[Planar remainder target]
+\label{cor:domain}
+If a bounded planar Lipschitz domain satisfies \eqref{eq:remainder} for some
+$c\in\R$ and
+\begin{equation}
+ K<\frac{P^2}{16\pi A},
+ \label{eq:geometric-target}
+\end{equation}
+then all sufficiently high Dirichlet eigenvalues satisfy P\'olya's inequality.
+\end{corollary}
+
+\begin{proof}
+Substitute $C=A/(4\pi)$ and $B=P/(4\pi)$ into Theorem~\ref{thm:unsmooth}.
+\end{proof}
+
+The linear term $cE$ is harmless in the secant calculation: its contribution
+is $O(1)$ at the counting level. Allowing it makes the criterion insensitive
+to a third coefficient and permits centering the oscillatory remainder.
+For a disk the right side of \eqref{eq:geometric-target} is $1/4$.
+This numerical observation is a calibration, not a proof of the estimate.
+
+One needs only the \emph{increments} of $r$, rather than its absolute value.
+For example, for a fixed $a>0$, the sufficient condition
+\begin{equation}
+ \limsup_{E\to\infty}
+ \frac{r(E+a\sqrt E)-r(E)}{E}
+ <aB-\frac{Ca^2}{2}
+ \label{eq:increment}
+\end{equation}
+follows immediately from \eqref{eq:secant}. It can be useful even if a large
+slowly varying term prevents \eqref{eq:geometric-target}. No such increment
+estimate is established for general domains here.
+
+\paragraph{A source obstruction to a universal absolute remainder bound.}
+The discussion immediately after Theorem 1.1 in \cite{FL}, using
+\cite{FLslow}, gives arbitrarily slow convergence of the normalized
+two-term remainder on bounded connected Lipschitz domains. Taking its
+prescribed decay function to be $\rho(E)=E^{-1/2}$ at $d=2$, $\gamma=1$
+produces such a domain with
+\begin{equation}
+ \limsup_{E\to\infty}
+ \frac{R_1(E)-CE^2/2+(2B/3)E^{3/2}}{E}=+\infty.
+ \label{eq:lipschitz-obstruction}
+\end{equation}
+Subtracting any fixed $cE$ leaves this limsup infinite. Thus even finiteness
+of $K$ in Theorem~\ref{thm:unsmooth} is false for some Lipschitz domains;
+the absolute remainder target cannot hold throughout that class. This does
+not disprove the increment condition \eqref{eq:increment}: a remainder
+larger than $E$ can still vary by $o(E)$ over windows of width $O(\sqrt E)$.
+The absolute criterion remains useful for subclasses where its hypotheses
+can be established.
+
+\section{Why every fixed positive order still fails}
+
+We now show that the constant in Theorem~\ref{thm:unsmooth} is sharp and that
+the full family \eqref{eq:two-term} does not exclude infinitely many counting
+violations. The model is an abstract spectrum; it is \emph{not} a counterexample
+to P\'olya for domains.
+
+\begin{theorem}[Boundary asymptotics with recurring counting violations]
+\label{thm:countermodel}
+Fix $C,B>0$ and $a>B/C$. There is a positive, nondecreasing, locally finite
+sequence $(\mu_n)_{n\geq1}$ with the following properties.
+\begin{enumerate}
+\item For all $t>0$, $\sum_n e^{-t\mu_n}\leq C/t$.
+\item For all $E>0$ and all $\gamma\geq1$,
+      $\sum_n(E-\mu_n)_+^\gamma\leq CE^{\gamma+1}/(\gamma+1)$.
+\item For every fixed $\gamma>0$, the two-term formula
+      \eqref{eq:two-term} holds with the prescribed constants $C,B$.
+\item For some $E_m\to\infty$,
+\[
+ \frac{N_\mu(E_m)-CE_m}{\sqrt{E_m}}\longrightarrow Ca-B>0.
+\]
+\item With $c=-Ca^2/4$ and $r$ defined by \eqref{eq:remainder},
+\[
+ \limsup_{E\to\infty}\frac{|r(E)|}{E}=\frac{Ca^2}{4}.
+\]
+\end{enumerate}
+Consequently the upper bound \eqref{eq:upper} is attained, and no number
+strictly larger than $B^2/(4C)$ can replace the threshold in its P\'olya
+consequence, even under assumptions (1)--(3).
+\end{theorem}
+
+\subsection{A reference spectrum with a bounded order-one remainder}
+
+Define $F(E)=CE-B\sqrt E$ and let $\lambda_n$ be the larger positive solution
+of
+\[
+ F(\lambda_n)=n-\frac12,
+ \qquad
+ \lambda_n=
+ \left(\frac{B+\sqrt{B^2+4C(n-1/2)}}{2C}\right)^2.
+\]
+In particular $\lambda_n\geq(n-1/2)/C$. If $N_0$ is its counting function,
+then, for $E\geq (B/C)^2$,
+\begin{equation}
+ N_0(E)=\lfloor F(E)+1/2\rfloor=CE-B\sqrt E+O(1).
+ \label{eq:reference-count}
+\end{equation}
+Endpoint choices at eigenvalues do not affect any integrals below.
+
+The half-integer lattice $\eta_n=(n-1/2)/C$ satisfies
+\[
+ \sum_n(E-\eta_n)_+=qE-\frac{q^2}{2C}\leq\frac C2E^2,
+ \qquad
+ \sum_n e^{-t\eta_n}=\frac1{2\sinh(t/(2C))}\leq\frac Ct,
+\]
+where $q$ is the number of positive summands in the first expression.
+Since $\lambda_n\geq\eta_n$, the same upper bounds hold for $(\lambda_n)$.
+
+In fact its order-one expansion is stronger than needed:
+\begin{equation}
+ R_{1,0}(E)=\frac C2E^2-\frac{2B}{3}E^{3/2}+O(1).
+ \label{eq:reference-riesz}
+\end{equation}
+To prove this, put $q(v)=\lfloor v+1/2\rfloor-v$. This periodic function
+has mean zero and a bounded primitive. The inverse $x(v)=F^{-1}(v)$ on
+$v\geq0$ satisfies
+\[
+ x'(v)=\frac1C+\frac{B}{C\sqrt{B^2+4Cv}}.
+\]
+Thus $x'$ is bounded and decreasing, with finite total variation.
+Integration by parts with the bounded primitive of $q$ shows that
+$\int_0^Vq(v)x'(v)\dd v$ is bounded uniformly in $V$. Integrating
+\eqref{eq:reference-count}, and accounting for the fixed initial interval,
+proves \eqref{eq:reference-riesz}.
+
+For every $\gamma>0$, the layer-cake formula and
+\eqref{eq:reference-count} also give
+\begin{equation}
+ R_{\gamma,0}(E)
+ =\frac{C}{\gamma+1}E^{\gamma+1}
+ -b_\gamma E^{\gamma+1/2}+O_\gamma(E^\gamma).
+ \label{eq:reference-all}
+\end{equation}
+Indeed, integrate $CE-B\sqrt E$ against
+$\gamma(E-t)^{\gamma-1}\dd t$; the uniformly bounded counting error
+contributes $O_\gamma(E^\gamma)$.
+
+\subsection{Collapsing separated blocks}
+
+Take $x_m=4^m$, omitting sufficiently many initial terms that the intervals
+\[
+ I_m=[x_m-a\sqrt{x_m},x_m+a\sqrt{x_m}]
+\]
+are positive and pairwise disjoint. Let $J_m=\{n:\lambda_n\in I_m\}$,
+$q_m=|J_m|$, and
+\[
+ L_m=\frac1{q_m}\sum_{n\in J_m}\lambda_n.
+\]
+Replace every $\lambda_n$ in $J_m$ by $L_m$, leaving all other eigenvalues
+unchanged. Denote the resulting spectrum by $(\mu_n)$. Because the mean lies
+inside the interval and these blocks consist of consecutive eigenvalues, the
+result is still nondecreasing and locally finite.
+
+For every convex function $\phi$ on $(0,\infty)$, Jensen's inequality gives
+\begin{equation}
+ q_m\phi(L_m)\leq\sum_{n\in J_m}\phi(\lambda_n).
+ \label{eq:block-jensen}
+\end{equation}
+Taking $\phi(s)=e^{-ts}$ and $\phi(s)=(E-s)_+$ preserves both sharp upper
+bounds of the reference spectrum. The higher-order sharp Riesz inequalities
+then follow for $\gamma>1$ from
+\[
+ R_\gamma(E)=\gamma(\gamma-1)
+ \int_0^E(E-t)^{\gamma-2}R_1(t)\dd t
+ \leq\frac{C}{\gamma+1}E^{\gamma+1}.
+\]
+All sums involved are nonnegative and finite at fixed energy, or convergent
+for the heat trace, so the blockwise comparisons pass to the full sequence.
+
+Equation~\eqref{eq:reference-count} implies weak convergence on $[-a,a]$:
+\begin{equation}
+ \frac1{\sqrt{x_m}}
+ \sum_{n\in J_m}\delta_{(\lambda_n-x_m)/\sqrt{x_m}}
+ \ \longrightarrow\ C\,\mathbf1_{[-a,a]}(s)\dd s.
+ \label{eq:empirical}
+\end{equation}
+For completeness, the mass of any interval $[u,v]\subset[-a,a]$ tends to
+$C(v-u)$ by subtracting \eqref{eq:reference-count} at
+$x_m+u\sqrt{x_m}$ and $x_m+v\sqrt{x_m}$ and dividing by $\sqrt{x_m}$.
+The possible endpoint error is $O(x_m^{-1/2})$. This proves the asserted
+weak convergence. In particular,
+\[
+ q_m=2Ca\sqrt{x_m}+o(\sqrt{x_m}),\qquad
+ L_m=x_m+o(\sqrt{x_m}).
+\]
+At $E_m=L_m$, all members of the collapsed block are counted. Thus
+\[
+ N_\mu(E_m)=N_0(x_m+a\sqrt{x_m})
+ =Cx_m+(Ca-B)\sqrt{x_m}+O(1),
+\]
+whereas $CE_m=Cx_m+o(\sqrt{x_m})$. This proves property (4).
+
+\subsection{Every positive-order boundary asymptotic survives}
+
+There are $O(\sqrt{x_m})$ eigenvalues in block $m$, and each moves by
+$O(\sqrt{x_m})$. If $0<\gamma\leq1$, the function $s\mapsto(E-s)_+^\gamma$
+is H\"older continuous with constant one, so the change from this block is
+$O_\gamma(x_m^{(1+\gamma)/2})$ in absolute value. Only blocks with
+$x_m=O(E)$ can contribute. Summing the geometric series gives a total error
+\[
+ O_\gamma(E^{(1+\gamma)/2})=o(E^{\gamma+1/2}).
+\]
+For $\gamma\geq1$, the same function is Lipschitz on $s\geq0$ with
+constant $\gamma E^{\gamma-1}$. The block error is
+$O_\gamma(E^{\gamma-1}x_m)$; summing gives
+$O_\gamma(E^\gamma)=o(E^{\gamma+1/2})$.
+Combining these estimates with \eqref{eq:reference-all} proves property (3).
+The constants may depend on $\gamma$; no uniform assertion at $\gamma=0$
+is being made.
+
+\subsection{The exact order-one oscillation and sharpness}
+
+Let $\Delta_m(E)$ be the change in $R_1(E)$ caused by block $m$. It is zero
+below $I_m$. Above $I_m$ it is also zero, since the number and sum of the
+block eigenvalues are unchanged. On $I_m$ it is nonpositive by
+\eqref{eq:block-jensen}. Consequently at any energy at most one block
+contributes to $R_{1,\mu}-R_{1,0}$.
+
+With $y=(E-x_m)/\sqrt{x_m}$, convergence \eqref{eq:empirical} gives, uniformly
+for $y\in[-a,a]$,
+\begin{align}
+ \frac{\Delta_m(x_m+y\sqrt{x_m})}{x_m}
+ &\longrightarrow
+ C\left(2ay_+-\int_{-a}^{a}(y-s)_+\dd s\right)\notag\\
+ &=-\frac C2(a-|y|)^2.\label{eq:triangle}
+\end{align}
+Uniformity follows because the integrands are uniformly Lipschitz in $y$,
+the total masses in \eqref{eq:empirical} are bounded, and $[-a,a]$ is compact.
+Equivalently, use convergence on a finite mesh and the uniform Lipschitz bound.
+Thus the normalized perturbation ranges between $0$ and $-Ca^2/2+o(1)$,
+with its minimum achieved asymptotically at the block mean.
+
+Let $k_a=Ca^2/4$ and choose $c=-k_a$. Equations
+\eqref{eq:reference-riesz} and \eqref{eq:triangle} show that
+\[
+ r(E)=R_{1,\mu}(E)-\frac C2E^2+\frac{2B}{3}E^{3/2}+k_a E
+\]
+satisfies $|r(E)|/E\leq k_a+o(1)$ globally. Outside the blocks the ratio
+$r(E)/E$ tends to $k_a$; at their means it tends to $-k_a$. Hence
+$\limsup|r(E)|/E=k_a$, proving property (5).
+
+Finally $2\sqrt{Ck_a}=Ca$. Property (4) therefore attains the upper bound
+of Theorem~\ref{thm:unsmooth}. Letting $a\downarrow B/C$ proves sharpness
+of the threshold $B^2/(4C)$. This completes the proof of
+Theorem~\ref{thm:countermodel}.
+
+\section{What would turn this attempt into a domain theorem?}
+
+\Status The quantitative unsmoothing theorem and the abstract construction
+are proved. The absolute remainder criterion is conditional for subclasses
+and cannot cover all Lipschitz domains by \eqref{eq:lipschitz-obstruction}.
+The weaker increment route remains unresolved.
+
+The construction identifies the missing information concretely. It hides
+$O(\sqrt E)$ eigenvalues in a window of width $O(\sqrt E)$, contracts that
+window to a single level, and preserves every global convex spectral upper
+bound used above. The Riesz error from the contraction is only $O(E)$, which
+is smaller than the boundary term $E^{3/2}$. At every fixed positive order it
+is likewise invisible to the two-term expansion.
+
+For arbitrary Lipschitz domains the surviving proposed implication is
+\[
+ \text{Dirichlet boundary structure}
+ \quad\Longrightarrow\quad
+ \text{the increment estimate \eqref{eq:increment}}.
+\]
+The available fixed-order asymptotic \eqref{eq:two-term} does not give this:
+the Lipschitz examples above rule out replacing it by an absolute $O(E)$
+bound in general, and the abstract countermodel shows that imposing all the
+positive-order expansions simultaneously still does not control the required
+oscillation. A domain-specific restriction on wavelength-scale spectral
+concentration would be needed. The abstract example does not rule out such
+a restriction. In a more regular subclass, the stronger absolute criterion
+\eqref{eq:geometric-target} can still serve as a sufficient target.
+
+Even proving \eqref{eq:geometric-target} would settle only the sufficiently
+high eigenvalues of each fixed domain. It would leave a finite range depending
+on the domain, and no argument here controls that range uniformly over shapes.
+Rescaling does not remove it: both the spectrum and the domain-dependent
+threshold scale by the same inverse square factor. Thus this attempt supplies
+a precise, sharp intermediate target and a tested obstruction, rather than a
+proof of the full conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{FL}
+R.~L.~Frank and S.~Larson,
+\emph{Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz
+domains}, Invent. Math. \textbf{241} (2025), 999--1079.
+\href{https://doi.org/10.1007/s00222-025-01352-x}{doi:10.1007/s00222-025-01352-x};
+\href{https://arxiv.org/abs/2407.11808}{arXiv:2407.11808}.
+\bibitem{FLslow}
+R.~L.~Frank and S.~Larson,
+\emph{On the error in the two-term Weyl formula for the Dirichlet Laplacian},
+J. Math. Phys. \textbf{61} (2020), 043504.
+\href{https://doi.org/10.1063/1.5145003}{doi:10.1063/1.5145003};
+\href{https://arxiv.org/abs/2001.01876}{arXiv:2001.01876}.
+\end{thebibliography}
+\end{document}

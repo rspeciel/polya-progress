@@ -1,0 +1,1780 @@
+% Created: 2026-10-16
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; eccentric_annuli_research_notes.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Eccentric annuli: compact-core reduction, scalar obstructions, and retained Cayley phases}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{inputthm}[theorem]{Accepted input}
+\newtheorem{task}[theorem]{Open proof obligation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nneg}{n_{-}}
+\newcommand{\nnonpos}{n_{\leq0}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\Om}{\Omega}
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\title{Eccentric annuli:\\compact-core reduction, scalar obstructions,\\and retained Cayley phases}
+\author{}
+\date{16 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note consolidates an investigation of the strict Dirichlet
+\Polya\ inequality for eccentric circular annuli. It records the
+conditional compact-core reduction supplied in the original roadmap,
+a quantitative obstruction to its baseline effective cutoff, an exact
+scalar-threshold comparison and a certified obstruction to a proposed
+scalar strengthening. The principal subsequent result is a counting
+inequality that retains a Hilbert--Schmidt remainder of relative Cayley
+phases. Its proof includes the finite-dimensional phase identity, the
+weighted form-core argument, and the passage to the annular boundary
+operator. A Bessel translation identity gives an all-displacement
+relaxation over integer shifts, with a fully controlled numerical test
+at the scalar obstruction. All three supplied certificate scripts have
+been replayed. The global \Polya\ inequality is \emph{not proved} here:
+the remaining uniform quantitative estimate, or an alternative complete
+compact-core certificate, is identified explicitly.
+\end{abstract}
+
+\paragraph{Receiving-project note, 16 October 2026.}
+The original archive manifest mentioned in Appendix~\ref{app:certificates}
+was not supplied with this manuscript. The roadmap remains a separate
+source. All three accompanying scripts were replayed again at integration;
+the new receipts document those local executions. The operator arguments
+received bounded consistency checks and still await independent analytic
+audit. The script font and certificate-table alignment were adjusted for
+the receiving TeX installation; the mathematical content is unchanged.
+
+\tableofcontents
+
+\section{The target and the status of the inputs}
+\label{sec:target}
+
+\subsection{Geometry and counting conventions}
+
+By scaling and rigid motion, the domain is
+\begin{equation}\label{eq:domain}
+ \Om_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},
+ \qquad 0<r<1,\quad 0\leq d<1-r.
+\end{equation}
+Write
+\[
+ A_r=\pi(1-r^2),\qquad h=1-r,\qquad g=1-r-d.
+\]
+The Laplacian is the positive Dirichlet Friedrichs operator. Its
+eigenvalues are ordered with multiplicity, starting at $j=1$. Physical
+counting functions are inclusive:
+\[
+ N_{r,d}(E)=\#\{j:\lambda_j(r,d)\leq E\},\qquad
+ D(t)=N_{B(0,1)}(t^2).
+\]
+The weak target and the stronger target pursued in the investigation are,
+respectively,
+\begin{equation}\label{eq:targets}
+ \lambda_j(r,d)\geq\frac{4j}{1-r^2},
+ \qquad
+ \lambda_j(r,d)>\frac{4j}{1-r^2}.
+\end{equation}
+Set
+\[
+ F_j(r,d)=(1-r^2)\lambda_j(r,d)-4j,
+ \qquad E_j(r)=\frac{4j}{1-r^2}.
+\]
+Then
+\begin{equation}\label{eq:strict-test}
+ F_j(r,d)>0
+ \quad\Longleftrightarrow\quad
+ N_{r,d}(E_j(r))\leq j-1.
+\end{equation}
+Strict \Polya\ at every rank is equivalently
+\begin{equation}\label{eq:count-target}
+ N_{r,d}(k^2)<\frac{(1-r^2)k^2}{4}\qquad(k>0).
+\end{equation}
+For an outer radius $R$, the eigenvalues are multiplied by $R^{-2}$
+and the area by $R^2$.
+
+\subsection{Accepted information from the roadmap}
+
+The following statements are accepted hypotheses of this investigation,
+as in the supplied roadmap \cite{Roadmap}. They are not all independently
+proved or computationally certified by the files accompanying this note.
+The new operator estimates below do not require the accepted finite-rank
+coverage or the uniform eventual-frequency theorem.
+
+\begin{inputthm}[Boundary families]\label{in:boundary}
+Strict \Polya\ holds at all ranks on the concentric annulus $\Om_{r,0}$
+and on the tangent crescent
+\[
+ \Om_r^{\mathrm{tan}}
+ =B(0,1)\setminus\overline{B((1-r,0),r)},\qquad 0<r<1.
+\]
+\end{inputthm}
+The concentric result is \cite[Theorem~1.1]{FLPSannuli}. The tangent
+statement uses \cite[Theorem~1.2]{TW}, applied to the resulting bounded
+simply connected open set. It is not a consequence of domain
+monotonicity alone: removing a hole also changes the area in
+\eqref{eq:targets}. The contact point is not a Lipschitz boundary point,
+which is why the open-set formulation matters.
+
+\begin{inputthm}[Previously covered regions]\label{in:finite}
+Uniformly over every admissible displacement, strict \Polya\ holds in
+all of the following regions:
+\begin{align*}
+ &0<r\leq41/200, &&j\geq1,\\
+ &0<r<1, &&1\leq j\leq64,\\
+ &0<r\leq4/5, &&1\leq j\leq2000,\\
+ &0<r\leq17/20, &&1\leq j\leq512.
+\end{align*}
+\end{inputthm}
+The complete certificates for these continuous parameter ranges were
+not supplied with the roadmap. They remain dependencies, rather than
+outputs, of the present investigation. None of the three replayed
+scripts below verifies all these regions.
+
+\begin{inputthm}[Uniform eventual frequency]\label{in:global}
+There is an absolute finite $\overline K\geq1$ such that
+\eqref{eq:count-target} holds for every admissible $(r,d)$ whenever
+$k\geq\overline K$. A numerical value of $\overline K$ is not supplied.
+\end{inputthm}
+
+\begin{inputthm}[Explicit low-energy thin region]\label{in:sector}
+If $0<h\leq10^{-4}$, $0\leq d<h$, and $h^2k\leq10^{-6}$, then
+\eqref{eq:count-target} holds. This includes the case of zero count.
+\end{inputthm}
+
+\begin{inputthm}[Spectral continuity]\label{in:continuity}
+Every fixed ordered Dirichlet eigenvalue is continuous through the
+concentric and tangent families for $0<r<1$, and at a disappearing
+circular hole when the limiting outer domain has positive area.
+\end{inputthm}
+The appropriate formulation is Mosco convergence of zero-extended
+$H^1_0$ spaces in the outer disk. No assertion at the empty-domain
+vertex $r=1$ is needed.
+
+\section{The compact core and the effective-cutoff obstruction}
+\label{sec:core}
+
+\subsection{What the qualitative reduction actually proves}
+
+Put
+\begin{equation}\label{eq:h0-rankcap}
+ h_0=\min\{10^{-4},\sqrt{10^{-6}/\overline K}\},\qquad
+ J_*=\left\lceil\frac{\overline K^2}{4}\right\rceil.
+\end{equation}
+For $j\geq J_*$ the testing frequency
+$2\sqrt{j/(1-r^2)}$ is at least $\overline K$, so Input~\ref{in:global}
+settles every such rank on the whole family. If $h\leq h_0$, the
+frequencies below $\overline K$ satisfy $h^2k\leq10^{-6}$, while the
+remaining frequencies use the uniform tail. Thus this entire thin
+region is covered at every rank.
+
+For any compact radius interval $[a,b]\subset(0,1)$, only finitely many
+ranks remain on its concentric and tangent boundaries. Strictness and
+continuity give common positive collar widths $d_0,g_0$. This finite
+intersection is essential: fixed-rank continuity alone would not give
+an all-rank collar.
+
+Take $a=41/200$ and $b=1-h_0$. After shrinking the collar widths if
+necessary, define
+\begin{equation}\label{eq:core}
+ \mathcal K=\{(r,d):a\leq r\leq b,\ d\geq d_0,
+                                      \ 1-r-d\geq g_0\}.
+\end{equation}
+
+\begin{proposition}[Conditional finite reduction]\label{prop:core}
+Assume Inputs~\ref{in:boundary}--\ref{in:continuity}. It is sufficient
+to prove
+\[
+ F_j(r,d)>0\qquad((r,d)\in\mathcal K,\quad65\leq j<J_*),
+\]
+omitting pointwise the additional ranks covered by Input~\ref{in:finite}.
+\end{proposition}
+\begin{proof}
+The small-hole, thin, concentric, and contact regions cover the
+complement of $\mathcal K$. The accepted low-rank ranges and the
+uniform tail remove the stated ranks. These exclusions leave exactly
+the displayed finite list on the compact core.
+\end{proof}
+This proves neither positivity on the remaining list nor an effective
+value of any collar width. Compactness gives a positive minimum only
+\emph{after} strict positivity has been established.
+
+\subsection{A local disk tail}
+
+Dirichlet bracketing at the inner circle gives the inclusive inequality
+\begin{equation}\label{eq:disk-subtract}
+ N_{r,d}(k^2)+D(rk)\leq D(k).
+\end{equation}
+Indeed, the zero-extended low-energy spectral spaces on the annulus and
+inner disk are orthogonal in both mass and energy.
+
+The disk remainder theorem \cite{CdV} gives some finite $C_D\geq1$ with
+\[
+ D(t)=\frac{t^2}{4}-\frac t2+R(t),\qquad
+ |R(t)|\leq C_D(1+t^{2/3}).
+\]
+For $r\leq b<1$ and $k\geq1$, this yields
+\begin{equation}\label{eq:local-tail}
+ N_{r,d}(k^2)
+ \leq\frac{(1-r^2)k^2}{4}-\frac{1-b}{2}k+4C_Dk^{2/3}.
+\end{equation}
+Hence $k\geq(16C_D/(1-b))^3$ is sufficient once $C_D$ is numerical.
+This avoids a radius-uniform annular Weyl theorem on a fixed radius
+interval, but its cutoff deteriorates as $b\uparrow1$.
+
+\subsection{Why the baseline Route A was not pursued unchanged}
+
+For the notation used later, put
+\[
+ \mu=rk,\qquad \delta=k-\mu=hk,\qquad x=kd<\delta,
+ \qquad W=\frac{k^2-\mu^2}{4}.
+\]
+The roadmap supplies a shell estimate with unspecified absolute
+constants $C,K_t$:
+\begin{equation}\label{eq:shell-input}
+ N_{r,d}(k^2)\leq W-c\delta
+ +Ck^{1/3}\log^{2/3}(k+2)+\frac{99}{5\pi}\frac{x^2}{kw},
+\end{equation}
+for $k\geq K_t$, $0<\delta\leq kw/2$, where
+\begin{equation}\label{eq:profile-constants}
+ c=\frac2\pi\arctan\frac32-\frac12>0,\quad
+ M(k)=\left\lceil\frac{4\log(k+2)}{\log(13/9)}\right\rceil,
+ \quad w(k)=\frac1{64M(k)^2}.
+\end{equation}
+It also accepts a large-shell threshold $K_L$ for
+$\delta\geq4\sqrt{k}$. Its proposed sufficient global-cutoff conditions
+are
+\begin{align}
+ K_0&\geq\max\{100,K_t,K_L\},\qquad
+ 4\sqrt{k}\leq kw/2,\label{eq:routeA-eligibility}\\
+ Ck^{1/3}\log^{2/3}(k+2)+\frac{1584}{5\pi w}
+ &\leq\frac{c}{2000}\sqrt{k}
+ \qquad(k\geq K_0).\label{eq:routeA-absorption}
+\end{align}
+These cover the middle shells; larger shells use $K_L$, and smaller
+ones use Input~\ref{in:sector}. The standard phase enclosure available
+for an eventual evaluation of constants is, for $0\leq\nu<t$,
+\begin{equation}\label{eq:phase-enclosure}
+\begin{aligned}
+ \theta_\nu(t)&<\sqrt{t^2-\nu^2}-\nu\arccos(\nu/t)-\frac\pi4,\\
+ \theta_\nu(t)&>
+ \max\left\{-\frac\pi2,
+ \sqrt{t^2-\nu^2}-\nu\arccos(\nu/t)-\frac\pi4
+ -\frac{3t^2+2\nu^2}{24(t^2-\nu^2)^{3/2}}\right\}.
+\end{aligned}
+\end{equation}
+where the unwrapped phase starts at $-\pi/2$; see
+\cite[Theorem~1.4]{FLPSphase}. The turning region must be separated
+before summing the singular lower error.
+
+\begin{proposition}[Obstruction to this particular cutoff criterion]
+\label{prop:routeA}
+Any $K_0$ satisfying \eqref{eq:routeA-absorption} throughout
+$[K_0,\infty)$ is larger than $10^{27}$, even if the nonnegative
+$C$-term is discarded.
+\end{proposition}
+\begin{proof}
+At $k=10^{27}$, the first certificate in Appendix~\ref{app:certificates}
+verifies, with outward rounding,
+\[
+ M(k)=677,\qquad
+ \frac{1584}{5\pi w(k)}>2{,}957{,}000{,}000,
+ \qquad \frac{c}{2000}\sqrt{k}<1{,}987{,}000{,}000.
+\]
+Thus the required ray cannot contain this frequency.
+\end{proof}
+The resulting baseline global rank cap exceeds $2.5\times10^{53}$.
+This is a feasibility obstruction to the \emph{sufficient criterion},
+not a lower bound on the true eventual-frequency threshold, and not
+evidence against \Polya. Route B in the roadmap would instead need an
+explicit all-frequency thin theorem of useful width, followed by local
+disk tails. The restricted hypothesis $h^2k\leq10^{-6}$ alone does not
+supply such a theorem.
+
+\section{The exact obstacle index}
+\label{sec:index}
+
+Let $D_0=B(0,1)$, $K=B((d,0),r)$ and $\Gamma=\partial K$. For
+$E\notin\sigma(-\Delta^D_{D_0})$, let
+\begin{equation}\label{eq:single-layer}
+ S_E=\gamma(-\Delta^D_{D_0}-E)^{-1}\gamma^*
+ \quad\text{on }L^2(\Gamma),
+\end{equation}
+where the resolvent is interpreted variationally for the surface
+source $\gamma^*f$. This is the single-layer operator of the real
+Dirichlet Green kernel of the outer disk. It is compact self-adjoint.
+
+\begin{proposition}[Inclusive obstacle identity]\label{prop:index}
+For $E>0$ outside the outer-disk spectrum,
+\begin{equation}\label{eq:index}
+ N_{r,d}(E)+D(r\sqrt E)=D(\sqrt E)-\nneg(S_E).
+\end{equation}
+The index counts strictly negative directions; both physical counts
+are inclusive, even at an inner-disk or annular eigenvalue.
+\end{proposition}
+\begin{proof}
+First avoid the spectra of all three domains. The form
+\[
+ q_E(u)=\int_{D_0}(|\nabla u|^2-E|u|^2)
+\]
+splits orthogonally into the zero-trace forms on $K$ and $\Om_{r,d}$
+and the form on the common interface trace. The latter is the sum
+$T_E$ of the two Dirichlet-to-Neumann forms, using the outward normal
+of each piece. The Green solution with source $f$ has trace $S_Ef$
+and total outward interface flux $f$, so $T_ES_E=I$ on the natural
+trace spaces. Their negative indices agree, proving the nonresonant
+identity with strict counts.
+
+If $v=(-\Delta^D_{D_0}-E)^{-1}\gamma^*f$, then
+$\ip{f}{S_Ef}=q_E(v)$. A negative boundary subspace maps injectively
+into a negative disk-form subspace. Thus $\nneg(S_E)$ is finite.
+Between outer-disk poles,
+\[
+ \ip{f}{S'_Ef}
+ =\norm{(-\Delta^D_{D_0}-E)^{-1}\gamma^*f}_{L^2(D_0)}^2\geq0.
+\]
+Consequently the index cannot increase to the right. Norm continuity
+preserves its existing finite negative subspace for a sufficiently
+small positive increment, so it is constant immediately to the right.
+Taking nonresonant energies decreasing to $E$ proves the inclusive
+identity.
+\end{proof}
+
+For $k=\sqrt E$, use the arclength-normalized basis
+$e^{in\theta}/\sqrt{2\pi r}$ on $\Gamma$. The matrix is
+\begin{equation}\label{eq:green-matrix}
+\begin{split}
+ (S_{k^2})_{n\ell}=\frac{\pi r}{2}\biggl[&
+ -J_n(\mu)Y_n(\mu)\delta_{n\ell}\\
+ &+J_n(\mu)J_\ell(\mu)
+ \sum_{m\in\Z}\frac{Y_m(k)}{J_m(k)}
+ J_{m-n}(x)J_{m-\ell}(x)\biggr].
+\end{split}
+\end{equation}
+This follows from
+\[
+ G_{k^2}(z,y)=-\frac14Y_0(k|z-y|)
+ +\frac14\sum_m\frac{Y_m(k)}{J_m(k)}
+   J_m(k|z|)e^{im\arg z}J_m(k|y|)e^{-im\arg y}
+\]
+and the Bessel addition formula \cite[\S10.23]{DLMF}.
+There is no division by $J_n(\mu)$ in \eqref{eq:green-matrix};
+inner-disk resonances are not poles of this matrix. At $d=0$ it is
+diagonal. As $E\downarrow0$ the entries tend to $-r\log r$ for $n=0$
+and to $r(1-r^{2|n|})/(2|n|)$ for $n\ne0$.
+
+Define
+\begin{equation}\label{eq:Q-T}
+ q_m(t)=\frac{Y_m(t)}{J_m(t)},\qquad Q(t)=\diag(q_m(t)),\qquad
+ Ue_m=e_{m+1},\qquad T_x=\exp\bigl(x(U-U^*)/2\bigr).
+\end{equation}
+Then $(T_x)_{mn}=J_{m-n}(x)$ and $T_x$ is unitary. At regular
+frequencies, \eqref{eq:green-matrix} says, on finite angular sequences,
+\begin{equation}\label{eq:form-congruence}
+ S_{k^2}=\frac{\pi r}{2}\,
+ \diag(J_m(\mu))\bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)\diag(J_m(\mu)).
+\end{equation}
+This is a quadratic-form identity, not a claim of bounded invertibility
+of the infinite diagonal factors. For fixed boundary indices its
+translation series converges absolutely: its large-order terms have
+a factor $(x/k)^{2|m|}=d^{2|m|}$ times a polynomial. The necessary
+fixed-argument large-order estimates are given in \cite[\S10.19]{DLMF}.
+
+\section{Scalar thresholds: a valid comparison and a false strengthening}
+\label{sec:scalar}
+
+\subsection{The comparison}
+
+For a finite real $v$, let
+\begin{equation}\label{eq:Cv}
+ C_v(t)=\sum_{m\in\Z}
+ \#\{s\in(0,t]:Y_m(s)-vJ_m(s)=0\}.
+\end{equation}
+The sum is finite. Away from disk poles and threshold equalities,
+interlacing gives
+\begin{equation}\label{eq:Cv-regular}
+ C_v(t)=D(t)+p_v(t),\qquad
+ p_v(t)=\#\{m:q_m(t)>v\}.
+\end{equation}
+At a threshold equality and away from disk poles, the inclusive
+formula uses $q_m(t)\geq v$. The zero-count definition fixes all
+endpoints. For $v\geq0$, the first cylinder zero in order $|m|$
+exceeds $|m|$, by \eqref{eq:phase-enclosure}; thus orders $|m|\geq t$
+contribute nothing. For arbitrary fixed real $v$, finiteness follows
+from the large-order behavior $q_m(t)\to-\infty$ together with the
+absence of sufficiently large-order Bessel poles below $t$.
+
+\begin{proposition}[Scalar-threshold comparison]\label{prop:scalar}
+For every admissible $(r,d)$, $k>0$, and finite real $v$,
+\begin{equation}\label{eq:scalar-bound}
+ N_{r,d}(k^2)\leq C_v(k)-C_v(\mu).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Initially avoid all Bessel poles and threshold equalities. Let
+$\Pi_t=\mathbf1_{(v,\infty)}(Q(t))$, a finite-rank diagonal
+projection, and put
+\[
+ L=\operatorname{ran}\Pi_\mu\cap\ker(\Pi_kT_x).
+\]
+Then $\dim L\geq p_v(\mu)-p_v(k)$. For $0\ne u\in L$,
+\[
+ \ip{T_xu}{Q(k)T_xu}\leq v\norm{u}^2
+ <\ip{u}{Q(\mu)u}.
+\]
+All these vectors have finite inner angular support; the outer
+quadratic form is well defined by the convergence following
+\eqref{eq:form-congruence}. Pulling $L$ back through the inner Bessel
+diagonal on that finite-dimensional coordinate space gives
+\[
+ \nneg(S_{k^2})\geq p_v(\mu)-p_v(k).
+\]
+Combine this with \eqref{eq:index} and \eqref{eq:Cv-regular}.
+Finally approach any exceptional frequency from above through regular
+ones, with $r,d,v$ fixed. Right limits of all zero counts are inclusive.
+\end{proof}
+The first version of this comparison was stated for $v\geq0$.
+The same proof gives every finite real $v$; only the convenient
+omitted-order cutoff $|m|\geq t$ needs the nonnegative restriction.
+
+\subsection{A whole-region certificate outside the accepted rank ranges}
+
+For
+\[
+ r_0=\frac{49}{50},\qquad k=\frac{2277}{10},\qquad v=1,
+\]
+the first supplied script certifies
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$t$ & $D(t)$ & $p_1(t)$ & $C_1(t)$\\
+\midrule
+$2277/10$ & 12852 & 108 & 12960\\
+$111573/500$ & 12335 & 128 & 12463\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus
+\begin{equation}\label{eq:513-count}
+ N_{49/50,d}\bigl((2277/10)^2\bigr)\leq497
+ \qquad(0\leq d<1/50).
+\end{equation}
+Disk subtraction alone gives $517$ and does not settle the rank-$513$
+test. Let $r_1=98001/100000$. Domain inclusion at fixed displacement
+and \eqref{eq:513-count} give $\lambda_{513}(r,d)>k^2$ for every
+admissible displacement and $r_0\leq r\leq r_1$. The exact worst-area
+margin is
+\begin{equation}\label{eq:513-gap}
+ (1-r_1^2)k^2-4\cdot513
+ =\frac{136471931271}{10^{12}}>0.
+\end{equation}
+In particular, this certifies the genuinely eccentric box
+\[
+ [49/50,98001/100000]\times[9/1000,11/1000].
+\]
+Its significance is validation of an all-parameter test, not completion
+of a residual cover.
+
+\subsection{A certified obstruction to an unrestricted scalar proof}
+
+A tempting sufficient statement was
+\begin{equation}\label{eq:false-scalar}
+ \inf_v\bigl(C_v(k)-C_v(\mu)\bigr)
+ <\frac{k^2-\mu^2}{4}\qquad(0<\mu<k).
+\end{equation}
+It is false, even when every real threshold is allowed.
+
+\begin{proposition}[Scalar obstruction]\label{prop:scalar-obstruction}
+At
+\begin{equation}\label{eq:obstruction-parameters}
+ k=\frac{77}{20},\qquad \mu=\frac{131}{50},\qquad r=\frac{262}{385},
+\end{equation}
+one has
+\begin{equation}\label{eq:scalar-obstruction}
+ \inf_{v\in\R}\bigl(C_v(k)-C_v(\mu)\bigr)=2
+ >\frac{k^2-\mu^2}{4}=\frac{79581}{40000}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\sigma$ be the permutation of $\Z$ given by
+\[
+ 1\mapsto2\mapsto3\mapsto4\mapsto5\mapsto1,\qquad
+ \sigma(-m)=-\sigma(m),
+\]
+fixing $0$ and $|m|\geq6$. The second supplied script verifies,
+coordinatewise,
+\begin{equation}\label{eq:permutation-margins}
+ \bigl(q_{\sigma(m)}(k)-q_m(\mu)\bigr)_{m=0}^5
+ >\left(4,\frac3{1000},\frac3{20},\frac45,7,76\right),
+\end{equation}
+as well as $D(k)=3$, $D(\mu)=1$, and $q_m(k),q_m(\mu)<1$ for
+$0\leq m\leq6$.
+
+For every $m\geq4$ and $0<t\leq k$, the alternating series for
+$J_m(t)$ has decreasing absolute terms, since
+\[
+ \frac{t^2}{4(m+1)}\leq\frac{k^2}{20}<1.
+\]
+Thus $J_m(t)>0$. The Wronskian identities give
+\begin{equation}\label{eq:Wronskians}
+ q_m'(t)=\frac{2}{\pi tJ_m(t)^2}>0,\qquad
+ q_{m+1}(t)-q_m(t)=-\frac{2}{\pi tJ_m(t)J_{m+1}(t)}<0.
+\end{equation}
+These are \cite[\S10.5]{DLMF}, with signs fixed by
+$J_mY'_m-J'_mY_m=2/(\pi t)$. They complete
+$q_{\sigma(m)}(k)>q_m(\mu)$ for every omitted order, and show that
+both threshold-one counts vanish for those orders.
+
+For every real $v$, the permutation therefore injects the superlevel
+set at $\mu$ into the superlevel set at $k$, also with $\geq$ in
+place of $>$. Equation~\eqref{eq:Cv-regular}, with its inclusive
+convention, gives $C_v(k)-C_v(\mu)\geq2$. Equality holds at $v=1$.
+\end{proof}
+
+If $Pe_m=e_{\sigma(m)}$, then
+$P^*Q(k)P-Q(\mu)>0$ on finite sequences. Thus replacing the geometric
+translation by an arbitrary unitary can destroy all negative
+directions needed at this example. Unitarity alone is insufficient.
+This does \emph{not} replace $T_x$ by $P$ in any annular spectral
+identity and is not a counterexample to \Polya. The example is already
+in the accepted low-rank region; it does not disprove a scalar estimate
+restricted to the residual core.
+
+\section{Geometric positivity and the topological obstruction}
+\label{sec:geometry}
+
+\subsection{An exact first-variation identity}
+
+Let $G=(U-U^*)/2$ and $B(t)=\diag(J_m(t))$. Away from Bessel poles,
+\eqref{eq:Wronskians} gives, on finite sequences,
+\begin{equation}\label{eq:generator}
+ Q'(t)+a[G,Q(t)]
+ =\frac1{\pi t}B(t)^{-1}\bigl(2I+a(U+U^*)\bigr)B(t)^{-1}.
+\end{equation}
+The diagonal follows from $q'_m$, and the adjacent off-diagonal
+entries follow from $q_{m+1}-q_m$. Since
+\[
+ 2I+a(U+U^*)\geq2(1-|a|)I,
+\]
+the form is positive for $|a|\leq1$.
+
+For the annulus take
+\[
+ a=\frac{d}{1-r}<1,\qquad s(t)=a(t-\mu),\qquad \mu\leq t\leq k.
+\]
+Then $s(\mu)=0$, $s(k)=x$, and differentiation gives
+\begin{equation}\label{eq:moving-generator}
+\begin{split}
+ \frac{d}{dt}\bigl(T_{s(t)}^*Q(t)T_{s(t)}\bigr)
+ &=T_{s(t)}^*\bigl(Q'(t)-a[G,Q(t)]\bigr)T_{s(t)}\\
+ &=\frac1{\pi t}T_{s(t)}^*B(t)^{-1}
+       \bigl(2I-a(U+U^*)\bigr)B(t)^{-1}T_{s(t)}\geq0.
+\end{split}
+\end{equation}
+This is a between-poles statement. Its quadratic forms on translated
+finite sequences converge because $s(t)<t$.
+
+The identity retains the geometry, but does not produce the sharp
+counting budget. Already the un-conjugated positive form has diagonal
+sum
+\[
+ \sum_m\frac{2}{\pi tJ_m(t)^2}=\infty.
+\]
+It cannot simply be integrated under a trace and identified with the
+area term. Nor does between-poles positivity allow the poles to be
+ignored. A trace-class phase formulation or a sharp inertia estimate
+is still required.
+
+\subsection{Why Herglotz density cannot be transferred unchanged}
+
+The Herglotz trace-density statement used in \cite[Lemma~4.2]{TW}
+assumes a smooth Jordan domain and a nonresonant energy. Its direct
+analogue on an annulus is false. To see the obstruction without any
+operator machinery, write
+\[
+ u_a(x)=\int_{S^1}e^{ikx\cdot\omega}a(\omega)\dd\omega.
+\]
+Its radial average about the origin is
+\begin{equation}\label{eq:Herglotz-average}
+ \frac1{2\pi}\int_0^{2\pi}u_a(\rho e^{i\theta})\dd\theta
+ =J_0(k\rho)\int_{S^1}a(\omega)\dd\omega.
+\end{equation}
+Radial averaging is a bounded projection in $H^1$ on a concentric
+annulus. Its range on Herglotz waves is contained in the one-dimensional
+space spanned by $J_0(k\rho)$. It cannot approximate $Y_0(k\rho)$,
+which is a smooth Helmholtz solution on the annulus and is linearly
+independent of $J_0(k\rho)$ by their Wronskian. Thus the needed
+annular solution density fails. Off the annular Dirichlet spectrum,
+boundary-trace density would imply solution density by the continuous
+Dirichlet solution map, so that direct trace-density extension fails
+as well.
+
+Consequently, positivity of a proposed relative holonomy would not
+by itself prove that it detects every annular Dirichlet resonance.
+This is a defect in that direct extension of the method, not a proof
+that annular \Polya\ is false.
+
+\section{Retaining the relative Cayley phases}
+\label{sec:finite-cayley}
+
+Put
+\begin{equation}\label{eq:f-Cayley}
+ f(s)=\frac12+\frac1\pi\arctan s,
+ \qquad \mathcal C(A)=(A-iI)(A+iI)^{-1}.
+\end{equation}
+The latter expression is the Cayley transform, also written
+$I-2i(A+iI)^{-1}$ when $A$ is unbounded self-adjoint.
+
+\subsection{An exact finite-dimensional identity}
+
+\begin{lemma}[Relative phase identity]\label{lem:phase-identity}
+Let $A,B$ be Hermitian matrices of the same finite dimension. Let
+$\phi_\nu\in[0,2\pi)$ be the eigenphases of
+$V=\mathcal C(B)^*\mathcal C(A)$, assigning phase zero to the
+eigenvalue $1$. Then
+\begin{equation}\label{eq:phase-identity}
+ \sum_\nu\phi_\nu
+ =2\Tr(\arctan A-\arctan B)+2\pi\nneg(A-B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $D=A-B$ and $A_s=B+sD$. The resolvent identity gives
+\begin{equation}\label{eq:cayley-difference}
+ \mathcal C(A_s)-\mathcal C(B)
+ =2is(A_s+iI)^{-1}D(B+iI)^{-1}.
+\end{equation}
+Thus the multiplicity of the eigenvalue $1$ of
+$V_s=\mathcal C(B)^*\mathcal C(A_s)$ is exactly $\dim\ker D$
+for every $s>0$. No other eigenphase can cross $1$ on this interval.
+At $s=0$, the Hermitian infinitesimal generator is
+\[
+ -iV_0^*V'_0=2(B-iI)^{-1}D(B+iI)^{-1},
+\]
+whose inertia is that of $D$. The initially negative phases therefore
+contribute $2\pi\nneg(D)$ when represented in $[0,2\pi)$.
+On the other hand,
+\[
+ \det V_s=\exp\bigl(2i\Tr(\arctan A_s-\arctan B)\bigr).
+\]
+The difference between the principal phase sum and the displayed
+continuous determinant argument is an integer multiple of $2\pi$,
+constant for $s>0$. Its value near zero is $2\pi\nneg(D)$.
+Putting $s=1$ proves the identity, including a nontrivial kernel of $D$.
+\end{proof}
+
+\begin{lemma}[Elementary phase estimate]\label{lem:phase-elementary}
+For $0\leq\phi<2\pi$,
+\begin{equation}\label{eq:elementary-phase}
+ \phi\geq\frac43(1-\cos\phi).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $h(\phi)=\phi-\frac43(1-\cos\phi)$ is increasing on
+$[\pi,2\pi]$. On $[0,\pi]$ its only possible nonendpoint minimum is
+at $\beta=\pi-\arcsin(3/4)$, where
+\[
+ h(\beta)=\beta-\frac{4+\sqrt7}{3}>0.
+\]
+For an elementary rational check, $\arcsin(3/4)<7/8$, since
+$\sin(7/8)\geq7/8-(7/8)^3/6>3/4$. Together with $\pi>25/8$ this
+gives $\beta>9/4$, whereas $\sqrt7<11/4$ gives
+$(4+\sqrt7)/3<9/4$. Also $h(0)=0$ and $h(\pi)>0$.
+\end{proof}
+
+\begin{proposition}[Finite-dimensional retained-phase inequality]
+\label{prop:finite-cayley}
+For Hermitian matrices $A,B$ of the same dimension,
+\begin{equation}\label{eq:finite-cayley}
+ \nneg(A-B)\geq\Tr f(B)-\Tr f(A)
+ +\frac1{3\pi}\norm{\mathcal C(A)-\mathcal C(B)}_{\mathrm{HS}}^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Rearrange \eqref{eq:phase-identity} and use
+\[
+ \sum_\nu(1-\cos\phi_\nu)
+ =\frac12\norm{I-V}_{\mathrm{HS}}^2
+ =\frac12\norm{\mathcal C(A)-\mathcal C(B)}_{\mathrm{HS}}^2.
+\]
+Lemma~\ref{lem:phase-elementary} gives the stated constant.
+\end{proof}
+The exact identity contains more information than
+\eqref{eq:finite-cayley}. The chordal-distance term is a lower bound
+for the retained phase sum, not its exact value. No optimality of
+$1/(3\pi)$ is asserted.
+
+\section{The infinite-dimensional annular estimate}
+\label{sec:infinite}
+
+Define the pole-free diagonal unitary
+\begin{equation}\label{eq:Ct}
+ C(t)=\diag(c_m(t)),\qquad
+ c_m(t)=\frac{Y_m(t)-iJ_m(t)}{Y_m(t)+iJ_m(t)}.
+\end{equation}
+The denominator never vanishes at a positive real argument. At regular
+frequencies, $C(t)=\mathcal C(Q(t))$. Since
+\begin{equation}\label{eq:CminusI}
+ c_m(t)-1=\frac{-2iJ_m(t)}{Y_m(t)+iJ_m(t)},
+\end{equation}
+$C(t)-I$ is trace class. Indeed, for $n\to\infty$ and fixed $t>0$,
+\begin{equation}\label{eq:large-order}
+ J_n(t)\sim\frac{(t/2)^n}{n!},\qquad
+ Y_n(t)\sim-\frac{(n-1)!}{\pi}(2/t)^n,
+\end{equation}
+locally uniformly in $t$; see \cite[\S10.19]{DLMF}.
+These bounds also imply $f(Q(t))$ is trace class away from poles.
+Let
+\begin{equation}\label{eq:F0}
+ \mathcal F_0(t)=D(t)+\Tr f(Q(t)).
+\end{equation}
+When $t$ passes through a zero of $J_m$, $q_m(t)$ jumps from $+\infty$
+to $-\infty$, and $f(q_m(t))$ drops by one. The corresponding jump
+of $D(t)$ cancels it. This defines a continuous extension of
+$\mathcal F_0$ through the poles, with angular multiplicities included.
+
+\subsection{The required form core}
+
+The formal difference in \eqref{eq:form-congruence} involves unbounded
+operators. The finite-dimensional inequality must be applied to form
+compressions, with a justified limiting argument.
+
+\begin{lemma}[Finite angular sequences form a core]\label{lem:core}
+Fix a regular $k>0$ and $0\leq x<k$. Then $Q(k)$ is self-adjoint,
+bounded above, and has compact resolvent. Finite angular sequences are
+a form core for the upper-semibounded operator $T_x^*Q(k)T_x$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:large-order}, $q_m(k)\to-\infty$ as $|m|\to\infty$.
+Choose $b>1+\sup_mq_m(k)$ and put $\omega_m=b-q_m(k)\geq1$.
+The form domain of $b-Q(k)$ is $\ell^2(\omega)$, and, with $n=|m|$,
+\begin{equation}\label{eq:weight-asymptotic}
+ \omega_m\sim\frac{(n-1)!n!}{\pi}(2/k)^{2n}.
+\end{equation}
+The form-core assertion is equivalent to density of $T_xc_{00}$ in
+$\ell^2(\omega)$. For every fixed index $j$,
+\[
+ \sum_m\omega_m|J_{m-j}(x)|^2<\infty;
+\]
+for $x>0$ its tails have the geometric factor $(x/k)^{2|m|}$ times a
+polynomial, and for $x=0$ it is immediate. Thus this subspace is
+contained in the weighted space.
+
+Suppose $y\in\ell^2(\omega)$ is orthogonal to $T_xc_{00}$ in the
+weighted inner product, and set $a_m=\omega_my_m$. Since the matrix
+of $T_x$ is real, weighted orthogonality gives
+\begin{equation}\label{eq:core-zero-coefficients}
+ \sum_m a_mJ_{m-j}(x)=0\qquad(j\in\Z).
+\end{equation}
+Moreover $|a_m|\leq\norm{y}_{\ell^2(\omega)}\sqrt{\omega_m}$.
+It follows from \eqref{eq:weight-asymptotic} that
+\begin{equation}\label{eq:core-solution}
+ u(z)=\sum_{m\in\Z}a_mJ_m(|z|)e^{im\arg z}
+\end{equation}
+converges locally with derivatives on $|z|<k$. For example, on
+$|z|\leq\rho<k$ its large-order terms are bounded by a constant times
+$(\rho/k)^{|m|}/\sqrt{|m|}$; differentiation introduces only polynomial
+factors on smaller disks. Thus $u$ solves $(\Delta+1)u=0$ there.
+
+Because $x<k$, the addition formula can be applied in a small disk
+centered at the interior point $(x,0)$. Termwise angular integration,
+justified by local uniform convergence, shows that its regular Bessel
+expansion coefficients at this point are exactly the sums in
+\eqref{eq:core-zero-coefficients}. Hence $u$ vanishes in this small
+disk. Unique continuation gives $u=0$ throughout $B(0,k)$, and the
+original angular expansion then gives $a_m=0$ for every $m$.
+Therefore $y=0$, proving the asserted density.
+\end{proof}
+This use of a regular solution in an outer disk is distinct from, and
+does not require, the false annular Herglotz-density assertion discussed
+in Section~\ref{sec:geometry}.
+
+\subsection{Passing the matrix estimate to the boundary index}
+
+\begin{theorem}[Retained-phase counting inequality]\label{thm:retained}
+For every admissible eccentric annulus and every $k>0$, with
+$\mu=rk$ and $x=kd$,
+\begin{equation}\label{eq:retained}
+ \boxed{\displaystyle
+ N_{r,d}(k^2)\leq\mathcal F_0(k)-\mathcal F_0(\mu)
+ -\frac1{3\pi}\norm{C(k)T_x-T_xC(\mu)}_{\mathrm{HS}}^2.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+First suppose neither $k$ nor $\mu$ is a Bessel pole. Set
+\[
+ A=T_x^*Q(k)T_x,\qquad B=Q(\mu).
+\]
+Let $P_M$ be the projection onto $|m|\leq M$ and let $A_M,B_M$ be
+the form compressions to $P_M\ell^2$. By \eqref{eq:form-congruence},
+\[
+ P_MS_{k^2}P_M=\frac{\pi r}{2}J_{\mu,M}(A_M-B_M)J_{\mu,M},
+ \qquad J_{\mu,M}=\diag_{|m|\leq M}(J_m(\mu)).
+\]
+The finite diagonal $J_{\mu,M}$ is invertible. Thus
+\begin{equation}\label{eq:compression-index}
+ \nneg(S_{k^2})\geq\nneg(A_M-B_M).
+\end{equation}
+
+Lemma~\ref{lem:core} implies Galerkin strong-resolvent convergence for
+these upper-semibounded form compressions. Equivalently, apply the
+usual coercive variational approximation to $b-A$; density in its form
+norm gives convergence of the variational solutions, and hence of the
+resolvents. Consequently the Cayley transforms, extended by the
+identity on $P_M^\perp$, converge strongly:
+\begin{equation}\label{eq:cayley-strong}
+ \mathcal C(A_M)\oplus I\longrightarrow\mathcal C(A),\qquad
+ \mathcal C(B_M)\oplus I\longrightarrow\mathcal C(B).
+\end{equation}
+The assertion for $B$ also follows directly from diagonality.
+
+Order the eigenvalues of $A$, and those of its form compression, from
+above. By min--max the $j$th compressed eigenvalue is at most the
+$j$th eigenvalue of $A$. Since $f$ is increasing and nonnegative,
+\begin{equation}\label{eq:trace-compression}
+ \Tr f(A_M)\leq\Tr f(A)=\Tr f(Q(k)),\qquad
+ \Tr f(B_M)\longrightarrow\Tr f(Q(\mu)).
+\end{equation}
+This uses traces of $f(A_M)$, not an unjustified interchange of a
+compression with functional calculus.
+
+Apply Proposition~\ref{prop:finite-cayley} in
+\eqref{eq:compression-index}, and replace $\Tr f(A_M)$ by its upper
+bound in \eqref{eq:trace-compression}. Strong convergence in
+\eqref{eq:cayley-strong} and lower semicontinuity of the
+Hilbert--Schmidt norm give
+\begin{align*}
+ \nneg(S_{k^2})\geq{}&\Tr f(Q(\mu))-\Tr f(Q(k))\\
+ &+\frac1{3\pi}
+ \norm{T_x^*C(k)T_x-C(\mu)}_{\mathrm{HS}}^2.
+\end{align*}
+For clarity, the lower semicontinuity follows by summing the squared
+norms on finitely many basis vectors, taking the strong limit, and
+then increasing the number of vectors. It does not assume convergence
+of the Hilbert--Schmidt norms themselves.
+Substitute the resulting bound into \eqref{eq:index} and use unitary
+invariance of the Hilbert--Schmidt norm.
+
+Finally, $C(t)-I$ is continuous in trace norm on compact positive
+frequency intervals, by \eqref{eq:large-order} and the absence of
+zeros of $Y_m+iJ_m$. The same tail estimates and the cancellation at
+poles give continuity of $\mathcal F_0$. Since $T_x$ is norm-continuous
+in $x$, the right-hand side of \eqref{eq:retained} is continuous in
+$k$. Approach any exceptional frequency from above through regular
+ones, with $r,d$ fixed. The right limit of the left side is the
+inclusive physical count, proving the theorem at all frequencies.
+\end{proof}
+
+No infinite-dimensional congruence by a boundedly invertible Bessel
+diagonal has been used. Nor is a self-adjoint realization of the formal
+difference $T_x^*Q(k)T_x-Q(\mu)$ required. Its finite form
+compressions, the exact boundary matrix, and the one-sided limiting
+inequalities are sufficient.
+
+\section{Integer shifts and a certified retained-phase test}
+\label{sec:shifts}
+
+\subsection{Keeping more than arbitrary unitarity}
+
+The matrix of $C(k)T_x-T_xC(\mu)$ gives the exact identity
+\begin{equation}\label{eq:shift-identity}
+\begin{split}
+ \norm{C(k)T_x-T_xC(\mu)}_{\mathrm{HS}}^2
+ &=\sum_{m,n\in\Z}|c_m(k)-c_n(\mu)|^2J_{m-n}(x)^2\\
+ &=\sum_{\ell\in\Z}J_\ell(x)^2
+           \sum_{m\in\Z}|c_m(k)-c_{m-\ell}(\mu)|^2.
+\end{split}
+\end{equation}
+The sums are nonnegative, so reindexing is justified by Tonelli's
+theorem. Also $\sum_\ell J_\ell(x)^2=1$; see
+\cite[\S10.23]{DLMF}. Hence the right side is a convex combination
+of the integer-shift distances.
+
+\begin{corollary}[An all-displacement relaxation]\label{cor:shifts}
+For every admissible $(r,d)$ and $k>0$,
+\begin{equation}\label{eq:shift-bound}
+\begin{split}
+ N_{r,d}(k^2)\leq{}&\mathcal F_0(k)-\mathcal F_0(\mu)\\
+ &-\frac1{3\pi}\inf_{\ell\in\Z}
+             \sum_{m\in\Z}|c_m(k)-c_{m-\ell}(\mu)|^2.
+\end{split}
+\end{equation}
+\end{corollary}
+The right side is independent of $d$, but the relaxation is over
+integer shifts, not arbitrary permutations of angular orders. The
+permutation in Proposition~\ref{prop:scalar-obstruction} therefore
+does not invalidate this estimate. Conversely, failure of the shift
+relaxation would not imply failure of the sharper Bessel-weighted
+formula \eqref{eq:shift-identity}.
+
+\subsection{The scalar obstruction is passed by the retained-phase test}
+
+At the parameters \eqref{eq:obstruction-parameters}, the third supplied
+script proves
+\begin{align}
+ \mathcal F_0(k)-\mathcal F_0(\mu)
+ &<\frac{1303}{500},\label{eq:F-certified}\\
+ \inf_{\ell\in\Z}\sum_m|c_m(k)-c_{m-\ell}(\mu)|^2
+ &>\frac{57}{5}.\label{eq:shift-certified}
+\end{align}
+Therefore, uniformly in every admissible displacement,
+\[
+ N_{262/385,d}\bigl((77/20)^2\bigr)
+ <\frac{1303}{500}-\frac{57}{15\pi}<\frac75,
+\]
+and the inclusive integer count satisfies
+\begin{equation}\label{eq:retained-certified}
+ N_{262/385,d}\bigl((77/20)^2\bigr)\leq1
+ <\frac{79581}{40000}.
+\end{equation}
+This is a genuine improvement over the scalar bound $2$ at the same
+parameters. It is a test of the new estimate, not a proof of its
+uniform sufficiency on the residual core.
+
+The certificate retains $|m|\leq20$, checks the $81$ overlapping
+integer shifts, and handles all other shifts by a uniform
+disjoint-support estimate. For each endpoint frequency, the omitted
+$\ell^1$ tail of $C(t)-I$ is less than $10^{-20}$. The analytic tail
+argument and the interval arithmetic used to establish these facts are
+given in Appendix~\ref{app:certificates}; no angular or shift
+truncation is left uncontrolled.
+
+\section{What remains, and what would constitute a counterexample}
+\label{sec:closure}
+
+\subsection{The exact remaining requirement}
+
+At a testing frequency
+\[
+ k_j=2\sqrt{\frac{j}{1-r^2}},\qquad \mu_j=rk_j,
+\]
+away from outer-disk poles, the exact obstacle identity makes strict
+\Polya\ equivalent to
+\begin{equation}\label{eq:exact-remaining}
+ \nneg(S_{k_j^2})
+ \geq D(k_j)-D(\mu_j)-j+1.
+\end{equation}
+A nonpositive right side is automatically satisfied. At an outer pole
+one may use a sufficiently close larger nonpole energy for a
+sufficient test; an endpoint argument must still be justified.
+
+A sufficient, stronger way to establish the target would be
+\begin{equation}\label{eq:remaining-shift}
+\begin{split}
+ \mathcal F_0(k_j)-\mathcal F_0(\mu_j)
+ -\frac1{3\pi}\inf_{\ell\in\Z}
+    \sum_m|c_m(k_j)-c_{m-\ell}(\mu_j)|^2<j
+\end{split}
+\end{equation}
+for all radius--rank pairs not covered by the accepted exclusions.
+This inequality has \emph{not} been proved, and its truth on that
+whole set has not been established. The alternative using the actual
+Bessel-weighted sum in \eqref{eq:shift-identity}, with
+$0\leq x<k_j-\mu_j$, is less restrictive and also remains unproved
+as a global sufficient estimate.
+
+The precise loss of information is visible. The exact finite-dimensional
+phase identity is first replaced by the chordal estimate
+\eqref{eq:elementary-phase}, and the actual geometric translation may
+then be replaced by the worst integer shift. Neither relaxation is
+known to retain enough margin uniformly. A positive remainder alone
+is not enough: it must dominate the excess
+$\mathcal F_0(k_j)-\mathcal F_0(\mu_j)-j$. No statement here turns
+that quantitative obligation into an automatic consequence of
+positivity or compactness.
+
+\subsection{Why the present argument does not close}
+
+There are two unfinished routes, not a proved obstruction to all
+possible proofs. The original compact-core route lacks usable numerical
+tail and collar constants together with an exhaustive box--rank
+certificate. The retained-phase route avoids some of those losses,
+but lacks a sharp uniform estimate such as
+\eqref{eq:remaining-shift}, or a sufficient bound using the actual
+translation. The single retained-phase example establishes neither.
+
+The failed scalar strengthening was a useful diagnostic: it showed
+that an arbitrary-unitary comparison could lose essential information.
+It did not show a failure of the annular spectrum. The radial positivity
+identity similarly isolates a real structural property without
+providing its required finite trace budget. The Herglotz argument has
+a separate, explicit topological obstruction. These are distinct
+failures of proof mechanisms and should not be conflated.
+
+\subsection{Could the statement be false?}
+
+This investigation has not excluded that possibility. It has also
+produced no certified violation of either version of
+\eqref{eq:targets}. The proved counterexample is to
+\eqref{eq:false-scalar}, not to \Polya; at that very example the
+retained-phase estimate proves the desired counting inequality.
+The accepted boundary and tail inputs, if valid, localize any actual
+violation to finitely many ranks in the compact core. They do not
+rule out an interior negative minimum of some $F_j$.
+
+There is a direct falsification criterion. If a conforming
+$j$-dimensional subspace $V\subset H^1_0(\Om_{r,d})$ is rigorously
+shown to satisfy
+\begin{equation}\label{eq:counterexample-test}
+ \max_{0\ne u\in V}
+ \frac{\int_{\Om_{r,d}}|\nabla u|^2}
+      {\int_{\Om_{r,d}}|u|^2}
+ <\frac{4j}{1-r^2},
+\end{equation}
+then min--max proves a genuine counterexample to weak \Polya. More
+generally a rigorously enclosed $j$th Ritz value in a larger conforming
+space suffices. Ritz values are upper eigenvalue bounds, so this use is
+in the correct direction. A failed upper-count estimate, by contrast,
+is not a counterexample test.
+
+An equality $F_j=0$ would refute the strict version pursued here but
+not the weak inequality. It could also prevent a strict box-cover
+algorithm from terminating, even when weak \Polya\ is true. No such
+equality has been established.
+
+\subsection{Completion and reassessment}
+
+A continuation should test whether the retained-phase bounds actually
+track the exact index at difficult residual parameters, rather than
+refining a sufficient estimate indefinitely. After each substantive
+milestone, or a sustained attempt without a new proved bound, the
+assessment should distinguish analytic slack, geometric box loss,
+numerical enclosure error, and genuine small spectral margin. A change
+of method is warranted when the dominant obstruction is structural.
+In particular, a failure of \eqref{eq:remaining-shift} calls for the
+actual weighted sum or the boundary index, not a claim against \Polya.
+
+For a computational completion, the spectral certificates and the
+geometric cover must be checked separately. Every leaf of a rational
+subdivision tree must be outside the admissible core, analytically
+excluded, or certified for every outstanding rank. Strict truth plus
+compactness and a convergent verifier would imply eventual finite
+termination; it does not prove strict truth. The replay checker should
+not depend on the heuristics that selected boxes, modes, or precision.
+
+\appendix
+\section{Interval certificates and their analytic tails}
+\label{app:certificates}
+
+\subsection{Replay status and scope}
+
+The following three supplied scripts were read and replayed during the
+preparation of this note, without modifying them. They require Python
+and \texttt{mpmath}; the replay environment used \texttt{mpmath~1.3.0}.
+Each script executes its two precision runs and checks agreement of the
+certified output.
+
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.60\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\toprule
+File and content & Decimal precisions\\
+\midrule
+\path{compact_core_verified_progress.py}:
+Route A obstruction and the rank-$513$ certificate
+& 180 and 240\\[3pt]
+\path{compact_core_scalar_obstruction.py}:
+permutation obstruction for all real scalar thresholds
+& 80 and 120\\[3pt]
+\path{compact_core_retained_phase_certificate.py}:
+retained-phase test, including every angular order and integer shift
+& 100 and 160\\
+\bottomrule
+\end{tabular}
+\end{center}
+All replays succeeded with the counts and rational margins reported in
+this note. The proofs rely on outward-rounded interval enclosures and
+explicit analytic tails, not on agreement of ordinary floating-point
+answers. Repeating at higher precision is an additional consistency
+check, not a replacement for those enclosures. These are reproducible
+computer-assisted certificates with a trusted numerical software
+implementation, not independent formal proof-assistant verifications.
+
+The source archive contains these scripts, this TeX file, the original
+roadmap unchanged, and a manifest with file hashes and replay results.
+The document itself does not execute Python when typeset.
+
+\subsection{Power-series enclosures}
+
+For $n=0,1$ set $a=t^2/4$ and
+\[
+ b_\ell=\frac{(-1)^\ell(t/2)^{n+2\ell}}{\ell!(n+\ell)!},
+ \qquad H_0=0,\quad H_j=\sum_{p=1}^j\frac1p.
+\]
+The formulas used are
+\begin{align}
+ J_n(t)&=\sum_{\ell\geq0}b_\ell,\label{eq:series-J}\\
+ Y_n(t)&=\frac1\pi\left[
+ -s_n(t)+2\bigl(\log(t/2)+\gamma\bigr)J_n(t)
+ -\sum_{\ell\geq0}(H_\ell+H_{n+\ell})b_\ell\right],
+ \label{eq:series-Y}
+\end{align}
+where $s_0=0$ and $s_1=2/t$. These are the integer-order series in
+\cite[\S\S10.2, 10.8]{DLMF}. Higher orders use
+\[
+ J_{n+1}=\frac{2n}{t}J_n-J_{n-1},\qquad
+ Y_{n+1}=\frac{2n}{t}Y_n-Y_{n-1};
+\]
+see \cite[\S10.6]{DLMF}. Forward recurrence can amplify error, but
+all operations remain interval operations; a sign is accepted only
+when its resulting interval excludes zero.
+
+Suppose the sums are retained through $\ell=L$. Put
+\[
+ B=|b_L|\frac{a}{(L+1)(n+L+1)},\qquad
+ \rho=\frac{a}{(L+2)(n+L+2)}<1.
+\]
+Then the omitted $J$-series is bounded in absolute value by
+$B/(1-\rho)$. Since
+$H_\ell+H_{n+\ell}\leq n+2\ell$, the omitted harmonic-weighted
+series is bounded by
+\begin{equation}\label{eq:harmonic-tail}
+ B\left(\frac{n+2(L+1)}{1-\rho}
+                 +\frac{2\rho}{(1-\rho)^2}\right).
+\end{equation}
+These bounds enclose the entire infinite series. The three scripts use,
+respectively, $L=800$, $100$, and $150$ for their initial values.
+
+\subsection{Exact disk counts from signs}
+
+Let $z_n(t)$ be the number of positive zeros of $J_n$ through a
+nonzero, nonroot argument $t$. Adjacent-order interlacing gives
+\[
+ z_n(t)-z_{n+1}(t)\in\{0,1\}.
+\]
+Because $J_n$ is positive near zero, its sign at $t$ is
+$(-1)^{z_n(t)}$. Once a terminal order $M$ is known to have no zero
+below $t$, the recursion
+\begin{equation}\label{eq:count-sign-recursion}
+ z_M(t)=0,\qquad
+ z_n(t)=z_{n+1}(t)+
+ \mathbf1_{\{\operatorname{sgn}J_n(t)\ne
+                     \operatorname{sgn}J_{n+1}(t)\}}
+\end{equation}
+recovers every radial count. Thus
+$D(t)=z_0(t)+2\sum_{n\geq1}z_n(t)$, with both angular
+multiplicities. Interlacing is recorded in \cite[\S10.21]{DLMF}.
+
+For the first script, $M=\lceil t\rceil$ is verified by interval
+inequalities; the phase enclosure excludes all omitted Bessel and
+nonnegative-threshold cylinder zeros. The scalar-obstruction and
+retained-phase scripts use terminal orders $6$ and $20$, respectively;
+the alternating-series criterion proves absence of terminal zeros.
+They do not infer the terminal zero count from a positive endpoint
+sign alone.
+
+At regular arguments, $q_n(t)>v$ exactly when $J_n(t)$ and
+$Y_n(t)-vJ_n(t)$ have the same strict sign. This produces the scalar
+threshold counts, with all omitted orders handled analytically.
+
+\subsection{The retained-phase angular tail}
+
+For each of the two small frequencies in
+\eqref{eq:obstruction-parameters}, take $M=20$. The third script
+certifies
+\begin{equation}\label{eq:Y-tail-start}
+ Y_M(t)<0,\quad Y_{M+1}(t)<0,\quad
+ \frac{|Y_{M+1}(t)|}{|Y_M(t)|}\geq\frac{M}{t}>1,
+ \qquad \frac{t^2}{4(M+1)}<1.
+\end{equation}
+Writing $R_n=|Y_{n+1}|/|Y_n|$, recurrence gives
+\[
+ R_{n+1}=\frac{2(n+1)}t-\frac1{R_n}.
+\]
+If $R_n\geq n/t$, then
+\[
+ R_{n+1}\geq\frac{2(n+1)}t-\frac tn
+ \geq\frac{n+1}t,
+\]
+since $t^2\leq n(n+1)$; this follows already from $M/t>1$.
+The same calculation keeps all subsequent $Y_n$ negative.
+Meanwhile the alternating series gives
+\[
+ 0<J_n(t)\leq\frac{(t/2)^n}{n!}\qquad(n\geq M).
+\]
+For $n_0=M+1$, it follows that the first omitted ratio has the bound
+\[
+ \frac{J_{n_0}(t)}{|Y_{n_0}(t)|}
+ \leq b:=\frac{(t/2)^{n_0}}{n_0!}\frac{t}{M|Y_M(t)|}.
+\]
+The successive ratios of its majorant are at most
+\[
+ \rho:=\frac{t^2}{2n_0(n_0+1)}<1.
+\]
+Therefore
+\begin{equation}\label{eq:ratio-tail}
+ \sum_{n>M}\frac{J_n(t)}{|Y_n(t)|}\leq\frac b{1-\rho}.
+\end{equation}
+Since $q_n<0$ in this tail,
+\[
+ 0<f(q_n)=\frac1\pi\arctan\frac{J_n}{|Y_n|}
+ \leq\frac{J_n}{\pi|Y_n|},\qquad
+ |c_n-1|\leq2\frac{J_n}{|Y_n|}.
+\]
+Including negative angular orders gives the certified bounds
+\begin{equation}\label{eq:F-C-tails}
+ \sum_{|n|>M}f(q_n(t))\leq\frac{2b}{\pi(1-\rho)},\qquad
+ \sum_{|n|>M}|c_n(t)-1|\leq\frac{4b}{1-\rho}.
+\end{equation}
+The latter upper bound is less than $10^{-20}$ at both frequencies.
+
+\subsection{All integer shifts, not a finite sample}
+
+Put $a_m=c_m(k)-1$ and $b_m=c_m(\mu)-1$, and let $a^M,b^M$ denote
+their truncations to $|m|\leq M$. Let $q_a,q_b$ be their certified
+$\ell^1$ tail bounds. Since $|a_m|,|b_m|\leq2$, expansion of the
+squared distance gives, uniformly in every $\ell\in\Z$,
+\begin{equation}\label{eq:shift-tail}
+ \sum_m|a_m-b_{m-\ell}|^2
+ \geq\norm{a^M}^2+\norm{b^M}^2
+ -2\operatorname{Re}\sum_m a_m^M\overline{b_{m-\ell}^M}
+ -4(q_a+q_b).
+\end{equation}
+Indeed, the omitted self-norm terms are nonnegative, while the omitted
+cross sum has absolute value at most $2(q_a+q_b)$.
+For $|\ell|\leq2M$ the finite cross sum is explicitly enclosed. For
+$|\ell|>2M$ it is identically zero. Thus a finite list of $4M+1$
+checks and one uniform disjoint-support check prove a bound for
+\emph{every} integer shift. With $M=20$ they establish
+\eqref{eq:shift-certified}. The finite phase sums and
+\eqref{eq:F-C-tails} similarly give \eqref{eq:F-certified}.
+
+\section{Whole-box certification and the cylinder fallback}
+\label{app:verifiers}
+
+The following methods are retained from the roadmap for completeness.
+Their availability is not a claim that a complete boundary-matrix or
+cylinder-based compact-core computation has been carried out.
+
+\subsection{An exact geometric transfer}
+
+For a rational parameter rectangle
+\[
+ C=[r_-,r_+]\times[d_-,d_+],\qquad
+ d_c=\frac{d_-+d_+}{2},\qquad
+ \varepsilon=\frac{d_+-d_-}{2},\qquad
+ \widehat r=r_--\varepsilon,
+\]
+assume $\widehat r>0$, $r_+<1$, and $d_c+\widehat r<1$.
+Only the admissible part of $C$ is to be covered. The common-hole
+anchor is
+\[
+ \widehat\Om_C=B(0,1)\setminus\overline{B((d_c,0),\widehat r)}.
+\]
+The triangle inequality gives
+$B((d_c,0),\widehat r)\subset B((d,0),r)$ throughout $C$, and hence
+\begin{equation}\label{eq:box-inclusion}
+ \Om_{r,d}\subset\widehat\Om_C,\qquad
+ \lambda_j(r,d)\geq\lambda_j(\widehat\Om_C).
+\end{equation}
+Consequently, with
+\begin{equation}\label{eq:box-energy}
+ E_{C,j}=\frac{4j}{1-r_+^2},
+\end{equation}
+either of the equivalent tests
+\[
+ \lambda_j(\widehat\Om_C)>E_{C,j},\qquad
+ N_{\widehat\Om_C}(E_{C,j})\leq j-1
+\]
+certifies strict \Polya\ at rank $j$ throughout the admissible part
+of the box. The threshold uses the smallest area in the original box,
+not the larger area of the anchor. The anchor's own \Polya\ inequality
+alone is insufficient for this transfer.
+
+Before a more expensive test, one can use the accepted ranges, disk
+subtraction
+\[
+ D(\sqrt{E_{C,j}})-D(\widehat r\sqrt{E_{C,j}})\leq j-1,
+\]
+and the scalar or retained-phase bounds. None of these sufficient
+screens can identify a counterexample merely by failing.
+
+Near $d=0$, if $r\in[u,v]$ and $0\leq d\leq\varepsilon<u$, the
+concentric anchor has inner radius $u-\varepsilon$. A rigorous lower
+bound
+\[
+ \underline\lambda_j\bigl(B(0,1)\setminus
+                \overline{B(0,u-\varepsilon)}\bigr)
+ >\frac{4j}{1-v^2}
+\]
+certifies the strip cell. Its eigenvalues come from the positive zeros
+of
+\[
+ J_m(k)Y_m((u-\varepsilon)k)
+ -Y_m(k)J_m((u-\varepsilon)k),
+\]
+with angular multiplicity one at $m=0$ and two at $m\geq1$.
+A finite cover of the tangent curve by strictly separated common-hole
+anchors likewise avoids assuming a smooth-boundary perturbation modulus
+at the cusp. Its positive collar width must be computed from the actual
+certified boxes, not inferred from continuity or from a plot.
+
+\subsection{A boundary negative-space certificate}
+
+Compress \eqref{eq:green-matrix} to $|n|\leq M_b$ and choose a
+full-column-rank matrix $Z$ specifying $p$ boundary trial functions.
+An outward-rounded form inequality
+\[
+ -Z^*S_E^{(M_b)}Z\succeq\eta I_p,\qquad\eta>0,
+\]
+proves $\nneg(S_E)\geq p$. At a regular anchor energy, it therefore
+suffices to verify
+\[
+ p\geq\max\{0,D(\sqrt E)-D(\widehat r\sqrt E)-j+1\}.
+\]
+Omitting additional boundary trial modes is harmless for this lower
+index bound. Omitting terms of the infinite translation series inside
+an entry without a remainder bound is not harmless. Every matrix entry
+must enclose its entire series, or be obtained by an independently
+validated integral representation. Near an outer pole, a slightly
+larger certified nonpole energy can be used, provided the count there
+still satisfies the desired upper bound.
+
+\subsection{A conformal cylinder with a controlled Schur complement}
+
+For a strictly separated geometry put
+\begin{align*}
+ \Delta&=\sqrt{(1-(d+r)^2)(1-(d-r)^2)},\\
+ q&=\frac{2d}{1+d^2-r^2+\Delta},\qquad
+ \alpha=\frac{2r}{1-d^2+r^2+\Delta},\qquad\ell=-\log\alpha.
+\end{align*}
+Then $0\leq q<1$, $0<\alpha<1$, and the map
+$z\mapsto(z+q)/(1+qz)$ takes $\alpha<|z|<1$ onto $\Om_{r,d}$.
+Write $z=e^{y+i\theta}$, using $y$ for the cylinder coordinate to
+avoid confusing it with the translation parameter $x=kd$. Conformal
+invariance of the planar Dirichlet energy gives
+\[
+ H_0u=Ewu,\qquad H_0=-\partial_y^2-\partial_\theta^2,
+ \qquad-\ell<y<0,
+\]
+with Dirichlet conditions at the ends and periodic $\theta$, where
+\begin{equation}\label{eq:cylinder-weight}
+ w(y,\theta)=\frac{(1-q^2)^2e^{2y}}
+                  {|1+qe^{y+i\theta}|^4},\qquad
+ \int_{-\ell}^0\int_0^{2\pi}w\dd\theta\dd y=\pi(1-r^2).
+\end{equation}
+Thus $N_{r,d}(E)=\nnonpos(H_0-Ew)$. Exact bounds are
+\[
+ w_{\max}=\left(\frac{1+q}{1-q}\right)^2,\qquad
+ w_{\min}=\frac{(1-q^2)^2\alpha^2}{(1+q\alpha)^4}.
+\]
+Use the orthonormal basis
+\[
+ \phi_{n,m}=\frac1{\sqrt{\pi\ell}}
+ \sin\left(\frac{n\pi(y+\ell)}\ell\right)e^{im\theta},
+ \quad n\geq1,\ m\in\Z,
+ \qquad \mu_{n,m}=(n\pi/\ell)^2+m^2.
+\]
+Let $P$ retain $1\leq n\leq N$, $|m|\leq M_c$, and set $Q=I-P$
+within this subsection. Define
+\[
+ \Lambda_Q=\min\left\{\left(\frac{(N+1)\pi}\ell\right)^2,
+       \left(\frac\pi\ell\right)^2+(M_c+1)^2\right\},
+ \qquad\gamma=\Lambda_Q-Ew_{\max}.
+\]
+Choose cutoffs with certified $\gamma>0$. Then the $Q$ block is
+strictly positive. Its Schur complement is bounded below by
+\begin{equation}\label{eq:cylinder-Schur}
+ B_0=PH_0P-EPwP-
+        \frac{E^2(w_{\max}-w_{\min})^2}{4\gamma}I_P,
+ \qquad N_{r,d}(E)\leq\nnonpos(B_0).
+\end{equation}
+Indeed,
+\[
+ Q(H_0-Ew)Q\geq\gamma Q,
+\]
+and the subtracted Schur term is at most
+$E^2\gamma^{-1}PwQwP$. Since
+$PwQ=P(w-(w_{\max}+w_{\min})/2)Q$, the scalar bound in
+\eqref{eq:cylinder-Schur} follows. The sharper matrix penalty is
+$E^2\gamma^{-1}(Pw^2P-(PwP)^2)$.
+
+The mass entries reduce to one-dimensional integrals using
+\[
+ w(y,\theta)=\sum_{s\in\Z}w_s(y)e^{is\theta},\qquad
+ w_s(y)=(1-q^2)^2e^{2y}(-qe^y)^{|s|}
+ \frac{(|s|+1)+(1-|s|)q^2e^{2y}}{(1-q^2e^{2y})^3}.
+\]
+Validated quadrature and a certified lower matrix
+$B_{\mathrm{low}}\leq B_0$ reduce a rank-$j$ test to proving that
+$B_{\mathrm{low}}$ has at least $\dim P-j+1$ strictly positive
+eigenvalues. Both angular parity sectors and all mass couplings must
+be retained. The uncorrected Galerkin matrix gives the wrong direction
+for an upper count.
+
+For a strictly successful test, the $j$th eigenvalue of $H_0-Ew$ is
+positive. Every sufficiently large compression has its $j$th
+eigenvalue at least that large, by min--max, while the scalar Schur
+penalty tends to zero as both cutoffs increase. This proves convergence
+of the test at a fixed geometry and energy; it does not establish
+strict success at all remaining parameters.
+
+\section{Editorial and verification record}
+\label{app:record}
+
+This is a new document; the supplied roadmap and the three scripts were
+not edited. The roadmap's notation, counting conventions, macro style,
+and citation keys have been retained where applicable. The cylinder
+coordinate alone was renamed $y$ to avoid a local collision with
+$x=kd$.
+
+The chronological discussions have been reorganized into a mathematical
+argument. In particular, the scalar comparison is stated with its
+inclusive threshold convention; its proof is recorded for all finite
+real thresholds. The permutation example is explicitly labeled as a
+counterexample only to the proposed scalar strengthening. The
+finite-dimensional Cayley identity, the elementary phase constant,
+and the form-core and limiting arguments have been expanded. The
+analytic tails supporting the numerical checks are included rather
+than leaving the certificates as unexplained numerical outputs.
+Accepted inputs and unproved global estimates remain separated from
+proved implications and the replayed finite checks. No complete
+compact-core cover or full \Polya\ theorem is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{Roadmap}
+\emph{A compact-core roadmap to P\'olya for eccentric annuli},
+standalone research handoff supplied in this investigation,
+15 October 2026, \path{compact_core_roadmap.tex}.
+Its explicitly labeled accepted inputs are hypotheses of the
+compact-core reduction in the present note.
+
+\bibitem{FLPSannuli}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2}.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint (2026),
+\href{https://arxiv.org/html/2610.13139v1}{arXiv:2610.13139v1}.
+Theorem~1.2 is the boundary-family input; Lemma~4.2 is the
+Jordan-domain Herglotz trace-density statement discussed above.
+
+\bibitem{CdV}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+S\'eminaire de th\'eorie spectrale et g\'eom\'etrie \textbf{29}
+(2010--2011), 1--13.
+\href{https://doi.org/10.5802/tsg.283}{doi:10.5802/tsg.283};
+\href{https://arxiv.org/abs/1104.2233}{arXiv:1104.2233}.
+
+\bibitem{FLPSphase}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives},
+SIAM J. Math. Anal. \textbf{56} (2024), no.~6, 7644--7682.
+\href{https://doi.org/10.1137/24M1642032}{doi:10.1137/24M1642032};
+\href{https://arxiv.org/html/2402.06956v2}{arXiv:2402.06956v2}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Chapter~10:
+\href{https://dlmf.nist.gov/10.2}{\S10.2} (definitions),
+\href{https://dlmf.nist.gov/10.5}{\S10.5} (Wronskians),
+\href{https://dlmf.nist.gov/10.6}{\S10.6} (recurrences),
+\href{https://dlmf.nist.gov/10.8}{\S10.8} (power series),
+\href{https://dlmf.nist.gov/10.19}{\S10.19} (large order),
+\href{https://dlmf.nist.gov/10.21}{\S10.21} (zeros), and
+\href{https://dlmf.nist.gov/10.23}{\S10.23} (sums and addition formulas).
+Accessed 16 October 2026.
+
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{eccentric-annuli-retained-cayley-phases-and-compact-core-checks}{%
+\section{Eccentric annuli: retained Cayley phases and compact-core checks}\label{eccentric-annuli-retained-cayley-phases-and-compact-core-checks}}
+
+Integrated 16 October 2026. Complete supplied source · PDF.
+
+The supplied continuation gives a Hilbert--Schmidt remainder in the boundary-index count, an all-displacement relaxation over integer shifts, and three finite interval checkers. It also records a feasibility obstruction for the compact-core roadmap's particular sufficient cutoff criterion, a rank-513 radius band, and a counterexample to an unrestricted scalar strengthening. \textbf{Full eccentric-annulus Pólya remains open.} The analytic operator arguments receive bounded integration reading, not an independent proof audit; arithmetic execution and document compilation have separate scopes below.
+
+\hypertarget{exact-claims-and-evidence-boundaries}{%
+\subsection{Exact claims and evidence boundaries}\label{exact-claims-and-evidence-boundaries}}
+
+Let \[
+\Omega_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},\qquad
+0<r<1,\quad0\le d<1-r,
+\] with the positive Friedrichs Dirichlet spectrum, all multiplicities, and inclusive count \(N_{r,d}(E)=\#\{j:\lambda_j\le E\}\). Put \(\mu=rk\), \(x=kd\), \(D(t)=N_{B(0,1)}(t^2)\), and \[
+Q(t)=\operatorname{diag}_m\frac{Y_m(t)}{J_m(t)},\qquad
+C(t)=\operatorname{diag}_m\frac{Y_m(t)-iJ_m(t)}{Y_m(t)+iJ_m(t)},\qquad
+\mathcal F_0(t)=D(t)+\operatorname{Tr}\left(\frac12+\frac1\pi\arctan Q(t)\right).
+\] The last expression has a continuous extension through the Bessel poles. For the Bessel translation \((T_x)_{mn}=J_{m-n}(x)\), the source supplies \[
+N_{r,d}(k^2)\le\mathcal F_0(k)-\mathcal F_0(\mu)
+-\frac1{3\pi}\|C(k)T_x-T_xC(\mu)\|_{\mathrm{HS}}^2.
+\] It derives the remainder through finite form compressions, a weighted angular form-core proof, min--max trace bounds and strong-resolvent convergence. No bounded inverse of the infinite Bessel diagonal, nor a self-adjoint realization of the formal difference of the two unbounded operators, is assumed in this passage. These analytic implications are \textbf{supplied arguments awaiting independent audit}.
+
+The exact identity \[
+\|C(k)T_x-T_xC(\mu)\|_{\mathrm{HS}}^2
+=\sum_{\ell\in\mathbb Z}J_\ell(x)^2
+  \sum_{m\in\mathbb Z}|c_m(k)-c_{m-\ell}(\mu)|^2
+\] gives a displacement-independent lower bound by taking the infimum over integer shifts. This retains more structure than arbitrary angular permutations, but loses information from the actual translation weights. Neither bound is proved uniformly strong enough to settle all outstanding ranks.
+
+The three checkers support these finite claims, conditional on the stated analytic identities and tail arguments:
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Claim\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Exact parameters and output\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Roadmap Route A feasibility obstruction\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+At \(k=10^{27}\), its harmonic cutoff is \(M=677\); the retained transport cost exceeds \(2{,}957{,}000{,}000\), while the absorption allowance is below \(1{,}987{,}000{,}000\). Any cutoff satisfying that sufficient absorption criterion on its entire ray must exceed \(10^{27}\), giving its baseline global rank cap above \(2.5\times10^{53}\). This is not a lower bound on the true eventual-frequency threshold.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Rank-513 radius band\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+At \(k=2277/10\), \(r=49/50\), the pairs \((D,p_1,C_1)\) are \((12852,108,12960)\) outside and \((12335,128,12463)\) inside, so \(N_{49/50,d}(k^2)\le497\) at every offset. Inclusion extends the rank-513 test to \(49/50\le r\le98001/100000\), every admissible offset. The exact worst-area margin is \(136471931271/10^{12}>0\). The displayed rectangle with \(9/1000\le d\le11/1000\) is a subregion, not the full scope.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+All-real scalar obstruction\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+For \((k,\mu)=(77/20,131/50)\), \(r=262/385\), the infimum over every real common threshold is exactly 2, exceeding \(W=(k^2-\mu^2)/4=79581/40000\). A finite permutation comparison plus analytic omitted-order monotonicity covers all angular orders and thresholds. This refutes the unrestricted all-energy scalar strengthening only.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Retained-phase test at that obstruction\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+The source/checker establishes \(\mathcal F_0(k)-\mathcal F_0(\mu)<1303/500\) and every integer-shift squared distance \(>57/5\). The resulting count upper bound is \(<7/5\), hence \(N_{262/385,d}((77/20)^2)\le1\) at every admissible offset. The calculation retains \(|m|\le20\), checks 81 overlapping shifts, and controls all other shifts and angular tails analytically; each omitted \(\ell^1\) tail of \(C-I\) is below \(10^{-20}\).\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The scalar obstruction has \textbf{noninteger} \(W\), lies within previously established low-rank coverage, and does not refute the earlier exact-rank common-phase criterion. The retained-phase example validates a different sufficient estimate; it supplies no global residual-core cover or new domain counterexample.
+
+\hypertarget{complete-source-accounting-and-prior-owners}{%
+\subsection{Complete source accounting and prior owners}\label{complete-source-accounting-and-prior-owners}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Source location\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Content, overlap and status\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 1\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Target, inclusive endpoint conventions and accepted inputs: boundary families, earlier finite ranges, unevaluated uniform eventual frequency, explicit low-energy thin window and spectral continuity. These are hypotheses/imports, not freshly established outputs.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 2\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Conditional compact-core reduction and fixed-radius disk tail from the \href{2026-10-15-eccentric-compact-core-roadmap.tex}{unchanged 15 October roadmap}; distinct quantitative obstruction to its baseline Route A absorption criterion. Compactness alone proves no positivity.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 3\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Inclusive obstacle identity, exact single-layer matrix, unitary translation and form congruence, retaining the earlier roadmap/boundary-index ownership.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 4\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Existing all-real scalar comparison, distinct rank-513 application, and explicit scalar permutation obstruction. The \href{2026-10-15-eccentric-phase-comparison.tex}{phase-comparison owner} already states the comparison for every real threshold; this integration makes no first-discovery claim for it.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 5\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Translated positive Bessel evolution and divergent raw trace budget; concrete Herglotz-density failure through the annular \(Y_0\) channel. The positivity overlaps the prior global record, and missing multipoles are already identified by the \href{../circular-holes/2026-10-09-holes-boundary-transport.tex}{9 October holes investigation}. These exclude specified shortcuts, not every geometric transport method.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 6\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact finite Cayley inertia identity, elementary phase minorant and HS remainder. The identity already occurs in the \href{2026-10-15-eccentric-global-record.tex}{global eccentric record, Sections 4--5}; the explicit chordal minorant and resulting remainder are the distinct continuation here.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 7\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Weighted \(c_{00}\) form-core proof and finite-compression limiting argument for the retained-phase count. This differs from the prior global record's common-form-domain/one-sided clipping route and does not inherit an independent audit from it.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 8\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact Bessel-weighted shift decomposition, relaxation over every integer shift and the finite retained-phase test with controlled infinite tails.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Section 9\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Missing uniform quantitative budget, alternative complete compact-core certification, correct conforming Ritz counterexample direction, strict-versus-weak distinction and conditional termination.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Appendix A\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Reported original replays, interval series with explicit remainders, exact disk-count identification, angular tail and all-shift completion. Software trust and analytic assumptions remain separate from agreement between precision runs.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Appendix B\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Roadmap whole-box inclusion with full area cost, boundary negative-space certificates and cylinder Schur fallback. No exhaustive box cover or executed boundary/cylinder certification is supplied.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Appendix C and bibliography\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Editorial record and references to the roadmap, annular and simply connected theorems, disk remainder, Bessel phase bounds and DLMF formulas. No bibliography or derivation was discarded.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The \href{2026-10-15-eccentric-compact-core-roadmap.tex}{roadmap's original report and verification record} remain unchanged. It continues to own its standalone handoff and conditional reduction. The prior global record retains its distinct relative-unitary circle-minorant argument and missing area inequality. This successor does not replace either source or promote their imported hypotheses. The \href{../overview/research-map.tex}{eccentric-annulus topic guide} retains the wider certificate and audit map.
+
+\hypertarget{intake-provenance-and-file-accounting}{%
+\subsection{Intake provenance and file accounting}\label{intake-provenance-and-file-accounting}}
+
+archived source comparison preserves all four original intake files before integration. Their original bytes and hashes can be recovered there; a receipt produced during this integration has a different provenance from any claimed original replay.
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Original intake path\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Integrated owner\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{eccentric\_annuli\_research\_notes.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+eccentric\_annuli\_research\_notes.tex\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{compact\_core\_verified\_progress.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-10-16-eccentric-retained-phases/computations/compact_core_verified_progress.py}{computations/compact\_core\_verified\_progress.py}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{compact\_core\_scalar\_obstruction.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-10-16-eccentric-retained-phases/computations/compact_core_scalar_obstruction.py}{computations/compact\_core\_scalar\_obstruction.py}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{compact\_core\_retained\_phase\_certificate.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-10-16-eccentric-retained-phases/computations/compact_core_retained_phase_certificate.py}{computations/compact\_core\_retained\_phase\_certificate.py}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The source reports successful original replays at decimal precisions 180/240, 80/120 and 100/160, using mpmath 1.3.0. Original standalone receipts and the claimed archive manifest with hashes/replay results were \textbf{not supplied}. Appendix A's claim that its archive contains the unchanged roadmap describes material absent from this intake; the earlier roadmap is available at the separate owner linked above. No duplicate roadmap or invented original manifest is needed. The persistent intake README/folder remains.
+
+The integrated TeX removes the unavailable \texttt{mathrsfs} font dependency and changes all 16 occurrences of \texttt{\textbackslash{}mathscr} to \texttt{\textbackslash{}mathcal}; no existing \texttt{\textbackslash{}mathcal\ C} notation collides with the replacement. It also adds a marked receiving-project note explaining the missing original manifest and local evidence boundary, and makes the two certificate-table columns ragged right to eliminate underfull boxes. Reversing exactly these changes recovers every original source byte. No theorem, proof, bibliography entry or numerical datum was removed. All three supplied scripts remain byte-identical to their checkpointed intake versions.
+
+\hypertarget{local-execution-and-document-verification}{%
+\subsection{Local execution and document verification}\label{local-execution-and-document-verification}}
+
+All three complete scripts ran successfully on 16 October using CPython 3.9.6 and mpmath 1.3.0 in a disposable environment. Each executed both prescribed precision runs and checked their agreement. The outputs match the exact counts, rational margins and infinite-tail cases reported above. These are replays of the supplied implementations, not independently written numerical checkers.
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Script\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Decimal precisions\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+New local receipt\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{compact\_core\_verified\_progress.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+180 and 240\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\href{2026-10-16-eccentric-retained-phases/computations/compact_core_verified_progress.json}{compact\_core\_verified\_progress.json}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{compact\_core\_scalar\_obstruction.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+80 and 120\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\href{2026-10-16-eccentric-retained-phases/computations/compact_core_scalar_obstruction.json}{compact\_core\_scalar\_obstruction.json}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{compact\_core\_retained\_phase\_certificate.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+100 and 160\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\href{2026-10-16-eccentric-retained-phases/computations/compact_core_retained_phase_certificate.json}{compact\_core\_retained\_phase\_certificate.json}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The \href{2026-10-16-eccentric-retained-phases/computations/replay_environment.json}{replay environment record} stores software versions, script and receipt SHA-256 hashes, precision pairs, successful exits and verification limits. The scripts print JSON and create no files themselves. With Python and \texttt{mpmath==1.3.0} available, reproduce from the project root without overwriting the retained receipts:
+
+\begin{verbatim}
+python3 -B research/eccentric-annuli/2026-10-16-eccentric-retained-phases/computations/compact_core_verified_progress.py
+python3 -B research/eccentric-annuli/2026-10-16-eccentric-retained-phases/computations/compact_core_scalar_obstruction.py
+python3 -B research/eccentric-annuli/2026-10-16-eccentric-retained-phases/computations/compact_core_retained_phase_certificate.py
+\end{verbatim}
+
+Three final pdfLaTeX passes with shell escape disabled produced the synchronized \textbf{22-page PDF}. Final diagnostics have no errors, unresolved references/citations, missing glyphs or box warnings; the sole package warning reports disabled shell escape. Text extraction found nonempty text on all 22 pages and the receiving-project note/numerical markers. The \href{2026-10-16-eccentric-retained-phases/computations/build_receipt.json}{build receipt} stores engine, source/PDF hashes and checks. This was compilation and text validation, without detailed visual inspection.
+
+Exact reversal of the marked note/font/table changes recovers the intake TeX. All three scripts match their original hashes, and the 26 tracked files comprising the earlier roadmap and the entire simply connected manuscript/history tree remain byte-identical to the original files. The existing artifact checker passes all 12 manifests (453 entries); those are identity checks, not new mathematical executions. Central guides now route this successor, the separate roadmap and the unchanged weekend exposition. The four intake paths were relocated; no distinct research source was discarded, and \texttt{README.md} remains. Temporary build products and the disposable dependency environment were removed after use.
+
+Complete source reading and bounded dependency/consistency checks found no concrete internal error. They do not independently verify the weighted form-core argument, the infinite-dimensional limit, every imported theorem or the trusted interval implementation. No fresh literature review, global certificate execution, eccentric eigensolve, Lean build or detailed PDF visual inspection was performed by the report author.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate the complete supplied compact-core/retained-phase continuation and all three checkers while preserving ownership, provenance and evidence boundaries.
+\item
+  Status: supplied analytic retained-phase and shift arguments; finite computer-assisted claims with original replay assertions and new local execution recorded separately above; full eccentric-annulus Pólya and the required uniform quantitative budget \textbf{open}. No unrestricted coefficient or domain-counterexample change.
+\item
+  Hypotheses, conventions, and domain or data regime: one strictly interior circular hole in the unit disk; positive Friedrichs Dirichlet Laplacian; eigenvalues with multiplicity from rank one; inclusive physical and scalar zero counts; strictly negative boundary index; tangent domains appear only as accepted limiting inputs.
+\item
+  Inputs read and canonical dependencies: complete incoming 1494-line source, complete 955-line compact-core roadmap and its report; relevant prior global-record Cayley/form arguments; phase-comparison and finite-rank reports. Earlier certificates and audits retain their original scopes.
+\item
+  Established result or first unresolved implication: the supplied HS estimate and all-shift relaxation have one controlled numerical test; their sufficiency on every residual exact-rank shell is unproved. The alternative compact-core route still needs usable constants, explicit boundary coverage and every remaining box/rank certificate.
+\item
+  Attempts ruled out, with the precise obstruction: the roadmap's specified absorption budget is infeasible below the stated scale; an all-energy scalar area bound fails at a noninteger shell; arbitrary unitarity can lose essential translation structure; raw positive ratio evolution has infinite trace; unchanged Herglotz waves miss annular singular channels. None establishes a Pólya violation or refutes the exact-rank common-phase criterion.
+
+\item
+  Numerical evidence and unavailable material: exact finite claims and all six local precision runs are listed above; original replay receipts and claimed archive manifest were absent. Local replay/build receipts have their own provenance and do not recover that original manifest.
+\item
+  Checks actually completed and their limits: complete content accounting and bounded consistency/ownership review; three two-precision script replays, receipt checks, exact source-edit reversal, script/protected-source byte comparisons, artifact manifests, local links, formatting and final TeX compilation/text extraction. This is not a complete independent analytic audit, new global cover or formal verification.
+\item
+  Next decisive calculation or lemma: compare the retained-phase bound with the exact boundary index on outstanding \textbf{exact-rank} shells \(k^2-\mu^2=4j\), distinguishing loss from the chordal minorant, worst-shift relaxation and actual Bessel translation. Audit the form-core/limit before using it in a new theorem. A successful low-rank noninteger-shell example alone cannot establish uniform sufficiency.
+\end{itemize}
+
+\end{document}

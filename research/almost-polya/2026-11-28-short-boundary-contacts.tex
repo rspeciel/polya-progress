@@ -1,0 +1,665 @@
+% Created: 2026-11-28
+% Edited: 2026-11-28, 2026-12-10
+% Integrated return: short_boundary_contacts.tex
+% Original TeX SHA-256: be23ad3a2fe925d27be5adb942eb2f9684248ccbbe6a94b808f158fa71179b64
+% Original verifier SHA-256: 9787cfabed63f37d7c5709edc07bf72d7375deb144243c3853bca5d282be8816
+% Companion certificate: short_boundary_contacts.py
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathcal A}
+\newcommand{\opdiag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\gs}{g_*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{Short boundary contacts in the weighted Faber--Krahn conjecture}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the remaining short-contact estimate for the weighted
+Faber--Krahn problem on the square lattice, using the previously
+certified continuum mass bound at a single parameter. The main step
+is a Schur complement on the occupied outer sites, retaining their
+tangential Dirichlet energy. A sharp Nash inequality and a rational
+walk comparison then reduce the estimate to a finite collection of
+matrices of order at most $37$. An accompanying integer-arithmetic
+verifier treats all placements of the contacts and establishes a
+uniform strict margin.
+\end{abstract}
+
+\section{Statement and inherited input}
+
+Let $S=\{1,\ldots,n\}^2$, $n=23000$, and let $p:S\to[0,1]$ have
+nonempty support $J$. Set $M=\sum_{z\in S}p_z$. With $u$ extended by
+zero to $S$, the free-host operator $H_p$ has quadratic form
+\[
+ q_p(u)=\sum_{\substack{\{z,w\}\subset S\\|z-w|_1=1}}
+ |u_z-u_w|^2+v\sum_{z\in J}(p_z^{-1}-1)|u_z|^2,
+ \qquad v=\frac9{799}.
+\]
+Edges are unoriented and counted once. Let $B$ count occupied incidences
+with the four sides (a corner counts twice), and let $C$ count occupied
+corners. Put
+\[
+ g=\frac{7200}{718301},\qquad \alpha=\frac{10027}{10000},
+ \qquad \cost(p)=\alpha M+25B+1300C.
+\]
+For a finite field on $\Z^2$, write $H_p^D$ for the operator with zero
+extension to the whole lattice, so that
+\[
+ H_p^D=4\Id-A_J+v\opdiag_{z\in J}(p_z^{-1}-1),
+\]
+where $A_J$ denotes axial adjacency.
+
+For $\nu>0$, let $m(\nu)$ be the infimum of $\int_{\R^2}P$ over
+$0\le P\le1$ and nonzero $U\in H^1(\R^2)$ satisfying
+\begin{equation}\label{eq:admiss}
+ \int |\nabla U|^2+\nu\int |U|^2/P\le(1+\nu)\int |U|^2.
+\end{equation}
+Here $0/0=0$ and a positive numerator at $P=0$ gives $+\infty$.
+Define
+\[
+ h(e)=\frac{e+v}{1-e/6}-v\qquad(0<e<6).
+\]
+The sole inherited quantitative input used below is the continuum mass
+enclosure
+\begin{equation}\label{eq:input}
+ \frac{m(v/h(g))}{h(g)}>1257.
+\end{equation}
+The submitted proof assumes \eqref{eq:input}. Two earlier continuum
+calculations in this project supply it. The
+\href{2026-11-28-original-cutoff-interior-mass.tex}{original-cutoff estimate}
+obtains \(m(v/h(g))>12.685\) and
+\(12.685/h(g)>1261.025\). Its \(g_*\) denotes \(h(g)\).
+The \href{2026-11-28-original-cutoff-interior-mass/check_matching.py}
+{radial verifier at \(g\)} encloses the mass of the matched profile.
+The variational argument identifies that profile whenever the minimizer
+has an unsaturated region; the fully saturated case has a larger lower bound.
+
+Independently, the \href{2026-11-28-weighted-faber-krahn-interior.tex}
+{raised-cutoff proof} and its \href{2026-11-28-weighted-faber-krahn-interior/check_interval.py}
+{rational interval verifier} give \(m(v/h(E))/h(E)>1258.4\) at
+\(E=g+10^{-7}\). Indeed \(h(g)<h(E)\), and \(m\) is nondecreasing:
+after subtracting \(\nu\int |U|^2\) in \eqref{eq:admiss}, the coefficient
+of \(\nu\) is \(\int(P^{-1}-1)|U|^2\ge0\). Hence
+\[
+ \frac{m(v/h(g))}{h(g)}
+ \ge \frac{m(v/h(E))}{h(E)}>1258.4>1257 .
+\]
+Either argument supplies the continuum input directly.
+
+\begin{theorem}\label{thm:main}
+For every nonzero field $p:S\to[0,1]$,
+\[
+ \lambda_1(H_p)\le g\quad\Longrightarrow\quad
+ \cost(p)\ge\frac{4\pi}{g}.
+\]
+In particular, this holds for the alphabet
+$\{0,1/4096,\ldots,1\}$.
+\end{theorem}
+
+\section{Interior spectral estimates}
+
+We first recall the interpolation argument, and then obtain the
+stronger interior gaps needed for short contacts.
+
+\begin{lemma}\label{lem:interp}
+If $\lambda_1(H_p^D)\le e<6$, where $e>0$, then
+\[
+ M\ge \frac{m(v/h(e))}{h(e)}.
+\]
+\end{lemma}
+\begin{proof}
+Extend a corresponding trial function $u$ and the field by zero to
+$\Z^2$, and let $U,P$ be their bilinear interpolants on the unit
+squares. The one-dimensional linear interpolation mass matrix is
+$\Id-L/6$, where $L$ is the one-dimensional lattice Laplacian. Its
+tensor product gives
+\[
+ \|U\|_2^2\ge\|u\|_{\ell^2}^2-\frac16\langle u,(L_x+L_y)u\rangle
+ \ge (1-e/6)\|u\|_{\ell^2}^2.
+\]
+Here the product term $L_xL_y/36$ is nonnegative, since the two
+nonnegative operators commute. The gradient bound
+$\int|\nabla U|^2\le\langle u,(L_x+L_y)u\rangle$ follows by convexity
+on each square, or by the same tensor product formula. The convexity
+of $(a,b)\mapsto |a|^2/b$ on $b\ge0$ gives
+$\int |U|^2/P\le\sum |u_z|^2/p_z$, and $\int P=M$.
+Consequently,
+\[
+ \int|\nabla U|^2+v\int |U|^2/P
+ \le(e+v)\|u\|_{\ell^2}^2\le(h(e)+v)\|U\|_2^2.
+\]
+The rescaled pair $U(x/\sqrt{h(e)}),P(x/\sqrt{h(e)})$ is admissible
+in \eqref{eq:admiss} for $\nu=v/h(e)$, with mass $h(e)M$.
+\end{proof}
+
+\begin{lemma}\label{lem:gap}
+For $g\le e<6$,
+\begin{equation}\label{eq:lower}
+ \frac{m(v/h(e))}{h(e)}\ge
+ \max\left\{1257\frac{h(g)^2}{h(e)^2},
+ \frac{\pi j_{1,1}^2v}{(h(e)+v)^2}\right\},
+\end{equation}
+where $j_{1,1}$ is the first positive zero of $J_1$.
+\end{lemma}
+\begin{proof}
+For $0<\nu\le\nu_0$, an admissible pair $(P,U)$ for $m(\nu)$ gives
+an admissible pair $(\widetilde P,U)$ for $m(\nu_0)$, with
+\[
+ \widetilde P=\frac{\nu_0P}{\nu+(\nu_0-\nu)P},\qquad
+ \nu_0(\widetilde P^{-1}-1)=\nu(P^{-1}-1)
+\]
+on $\{P>0\}$. Since $\widetilde P\le(\nu_0/\nu)P$, taking infima
+shows that $m(\nu)\ge(\nu/\nu_0)m(\nu_0)$. Applying this with
+$\nu_0=v/h(g)$ and using \eqref{eq:input} proves the first bound.
+
+For the second, we use the sharp planar Nash inequality of Carlen and
+Loss \cite{CL}:
+\[
+ \|\nabla U\|_2^2\|U\|_1^2\ge\frac{\pi j_{1,1}^2}{4}\|U\|_2^4.
+\]
+For the normalization, put \(j=j_{1,1}\), \(b=J_0(j)\), and take
+\(f=J_0(jr)-b\) on the unit disk, zero outside. The identities
+\(\int_{B_1}J_0(jr)=0\) and \(\int_{B_1}J_0(jr)^2=\pi b^2\)
+give \(\|\nabla f\|_2^2=j^2\pi b^2\),
+\(\|f\|_1^2=\pi^2 b^2\), and \(\|f\|_2^4=4\pi^2 b^4\).
+Their ratio gives the displayed constant for the Carlen--Loss extremizer.
+Equivalently, Theorem~1.1 of Bouin, Dolbeault and Schmeiser \cite{BDS}
+gives \(4/(\pi j^2)\) in the reciprocal form when \(d=2\), since
+the unit disk has area \(\pi\) and its first positive \emph{radial}
+Neumann eigenvalue is \(j^2\).
+It suffices to consider admissible pairs with $\int P<\infty$;
+Cauchy--Schwarz and \eqref{eq:admiss} then imply $U\in L^1$.
+Writing $E=\|\nabla U\|_2^2$ and $L=\|U\|_2^2$, we obtain
+\[
+ \int P\ge\frac{\|U\|_1^2}{\int |U|^2/P}
+ \ge\frac{\pi j_{1,1}^2\nu L^2}{4E((1+\nu)L-E)}
+ \ge\frac{\pi j_{1,1}^2\nu}{(1+\nu)^2}.
+\]
+Both denominator factors are positive for a nonzero admissible $U$.
+Taking the infimum and substituting $\nu=v/h(e)$ proves the claim.
+\end{proof}
+
+Set
+\[
+ \gs=g+10^{-7},\qquad M_B=\frac{4\pi/g-25B}{\alpha}.
+\]
+For each $1\le B\le37$, the verifier chooses a rational
+$\gamma_B>\gs$ at which the right side of \eqref{eq:lower} is at
+least $M_B$. By Lemmas \ref{lem:interp} and \ref{lem:gap}, every
+nonempty finite field of mass $M<M_B$ satisfies
+\begin{equation}\label{eq:gap}
+ \lambda_1(H_p^D)>\gamma_B.
+\end{equation}
+To specify these cutoffs exactly, let
+\[
+ \pi_- = \frac{3141592653}{10^9},\quad
+ \pi_+ = \frac{3141592654}{10^9},\quad j_- = \frac{38317}{10^4}.
+\]
+The verifier takes $\gamma_B$ to be the largest multiple of $10^{-8}$
+in $[0.01,0.04]$ for which
+\begin{equation}\label{eq:rationalgap}
+ \max\left\{1257\frac{h(g)^2}{h(\gamma_B)^2},
+ \frac{\pi_-j_-^2v}{(h(\gamma_B)+v)^2}\right\}
+ \ge\frac{4\pi_+/g-25B}{\alpha}.
+\end{equation}
+Both terms on the left decrease in $\gamma_B$. The rational bounds
+$\pi_-<\pi<\pi_+$ and $j_-<j_{1,1}$ are checked as described in
+Section~\ref{sec:certificate}.
+
+\section{Localization and reflection}
+
+Suppose that $\lambda_1(H_p)\le g$ and $\cost(p)<4\pi/g$.
+Since $1300>4\pi/g$, no corner is occupied.
+
+For $1\le x\le n$, put $\theta_x=\pi(x-1)/(2(n-1))$ and use the
+four products of the two functions $\cos\theta_x,\sin\theta_x$ in
+$x$ and in $y$ as a partition $\{\chi_a\}$ with $\sum_a\chi_a^2=1$.
+The discrete IMS identity gives
+\[
+ \sum_a q_p(\chi_a u)=q_p(u)+
+ \sum_{\{z,w\}\subset S,\,|z-w|_1=1}
+ \operatorname{Re}(u_z\overline{u_w})\sum_a|\chi_a(z)-\chi_a(w)|^2.
+\]
+For an edge the inner sum is $2(1-\cos(\pi/(2(n-1))))$. Since
+$\sum_{\{z,w\}}|u_zu_w|\le2\|u\|^2$, some nonzero $\chi_a u$ has
+Rayleigh quotient at most
+\[
+ g+2\left(\frac{\pi}{2(n-1)}\right)^2<\gs.
+\]
+Each such function vanishes on one vertical and one horizontal side.
+Restricting $p$ to the nonzero support of this trial function preserves
+its energy and cannot increase its cost. We may therefore work with
+a field of cost strictly less than $4\pi/g$, with first eigenvalue
+at most $\gs$, meeting at most two adjacent sides and no corner.
+
+At the raised cutoff, the first bound in \eqref{eq:lower} gives
+$M>1256$ for a Dirichlet field; the numerical inequality
+$1257h(g)^2/h(\gs)^2>1256$ is checked rationally. Reflection across a
+free side, about the line midway between its outer row and the next
+lattice row outside $S$, doubles the mass and preserves the trial
+quotient. If exactly two adjacent sides are met, reflect across both.
+The other sides have zero trace, so the reflected field is a finite
+Dirichlet field on $\Z^2$. Thus $M>1256/2$ for one side and
+$M>1256/4$ for two adjacent sides. The rational inequalities
+\[
+ \alpha\,1256>4\pi/g,\qquad
+ \alpha\,1256/2+25\cdot25>4\pi/g,\qquad
+ \alpha\,1256/4+25\cdot38>4\pi/g
+\]
+leave only the following possibilities:
+\[
+ \begin{array}{ll}
+ \text{one side:}&1\le B\le24,\\
+ \text{two adjacent sides:}&2\le B\le37.
+ \end{array}
+\]
+In both cases the strict cost budget is precisely $M<M_B$.
+
+\section{The boundary Schur complement}
+
+Let $T=J\cap\partial S$ and $I=J\setminus T$. Order the occupied
+vertices with $T$ first. Since there are no occupied corners,
+\begin{equation}\label{eq:block}
+ H_p-\gs\Id=
+ \begin{pmatrix}
+ (3-\gs)\Id-A_T+V_T &-W^*\\
+ -W&H_{p|_I}^D-\gs\Id
+ \end{pmatrix},\qquad
+ V_T=v\opdiag_{z\in T}(p_z^{-1}-1).
+\end{equation}
+The map $W$ couples a contact site to its unique inward neighbour if
+that neighbour is occupied. In the adjacent-side case two contacts
+can have the same inward neighbour; we retain both contributions.
+If $I$ is empty, the first block is positive definite, since
+$\|A_T\|\le2$ and $V_T\ge0$. Otherwise \eqref{eq:gap} applies to the
+interior field. The Schur complement is positive definite provided
+\begin{equation}\label{eq:schur}
+ A_T+W^*(H_{p|_I}^D-\gs\Id)^{-1}W<(3-\gs)\Id.
+\end{equation}
+Unlike the direct boundary Green-matrix test, this formulation retains
+the tangential Dirichlet energy of the contact trace. This is the
+margin that closes the short-contact estimate.
+
+\section{A rational walk comparison}
+
+Fix $B$ and write $\delta=\gamma_B-\gs$, $d=4-\gs$,
+$a=1/(2d)$. Put
+\[
+ D=d\Id+v\opdiag_{z\in I}(p_z^{-1}-1),\qquad
+ Q_I=D^{-1/2}A_ID^{-1/2},\qquad P_I=\tfrac12(\Id+Q_I).
+\]
+The gap \eqref{eq:gap} gives $D-A_I\ge\delta\Id$. For every $u$ with
+$\langle u,A_Iu\rangle\ge0$,
+\[
+ \frac{\langle u,A_Iu\rangle}{\langle u,Du\rangle}
+ \le\frac{\langle u,A_Iu\rangle}
+ {\langle u,A_Iu\rangle+\delta\|u\|^2}\le\frac4{4+\delta}.
+\]
+Since $Q_I$ is symmetric and entrywise nonnegative, this bounds its
+operator norm. The spectrum of $P_I$ therefore lies in $[0,\rho]$,
+where
+\[
+ \rho=\frac12\left(1+\frac4{4+\delta}\right),\qquad
+ c=\frac1{1-\rho}=\frac{2(4+\delta)}{\delta}.
+\]
+For every integer $m\ge1$, spectral calculus gives
+\[
+ (\Id-P_I)^{-1}\le\sum_{k=0}^{m-1}P_I^k+cP_I^m.
+\]
+Let $\Omega\supset I$ be a lattice half-plane or quadrant with
+adjacency $A_\Omega$, and let $L_\Omega=\tfrac12\Id+aA_\Omega$.
+The powers of $P_I$, extended by zero, are dominated entrywise by
+those of $L_\Omega$. Using $D\ge d\Id$ and
+$D-A_I=2D^{1/2}(\Id-P_I)D^{1/2}$, we obtain, for $f\ge0$,
+\begin{equation}\label{eq:walk}
+ \langle f,(H_{p|_I}^D-\gs\Id)^{-1}f\rangle
+ \le a\left(\sum_{k=0}^{m-1}\langle f,L_\Omega^k f\rangle
+                  +c\langle f,L_\Omega^m f\rangle\right).
+\end{equation}
+The right-hand $f$ is extended by zero to $\Omega$. All the kernels
+in this comparison are nonnegative. We may also increase $f$ on the
+right by placing the boundary trace at every inward neighbour,
+including those that are vacant in the original field. At a shared
+neighbour the two trace values are added.
+
+Let $q_k(x,y)$ be the unrestricted walk kernel on $\Z^2$ defined by
+$q_0=\mathbf1_{\{(0,0)\}}$ and
+\[
+ q_{k+1}(x,y)=\tfrac12q_k(x,y)
+      +a\sum_{|(x',y')-(x,y)|_1=1}q_k(x',y').
+\]
+The verifier uses $m=\lfloor 15.2/\gamma_B\rfloor$ and the rational
+kernel
+\begin{equation}\label{eq:U}
+ U_B(x,y)=a\left(\sum_{k=0}^{m-1}q_k(x,y)+cq_m(x,y)\right).
+\end{equation}
+
+\section{Uniform comparison of contact configurations}
+
+\subsection{One side}
+
+For inward neighbours on the first row of the half-plane, the method
+of images gives the kernel of the right side of \eqref{eq:walk} as
+\[
+ F_B(s)=U_B(s,0)-U_B(s,2).
+\]
+The function $F_B$ is nonnegative and nonincreasing for integers
+$s\ge0$. Indeed, write the half-plane walk operator as the sum of two
+commuting operators, the tangential lazy walk and the normal killed
+walk. The tangential kernel $(a,1/2,a)$ is symmetric decreasing, as
+are all its convolution powers: a nonnegative symmetric decreasing
+sequence is a nonnegative linear combination of indicators of
+centered intervals, and convolution preserves this property. The
+normal boundary-to-boundary coefficients are nonnegative. The binomial
+expansion and \eqref{eq:U} now give the assertion.
+
+If the occupied boundary coordinates are $s_1<\cdots<s_B$, then
+$|s_i-s_j|\ge|i-j|$, and adjacency implies $|i-j|=1$. The matrix
+corresponding to \eqref{eq:schur}, with the right side of
+\eqref{eq:walk} in place of the resolvent, is thus bounded entrywise by
+\begin{equation}\label{eq:one}
+ Z_{ij}=F_B(|i-j|)+\mathbf1_{\{|i-j|=1\}}
+                     -(3-\gs)\mathbf1_{\{i=j\}}.
+\end{equation}
+It suffices to certify $Z\le-10^{-4}\Id$ for $1\le B\le24$.
+
+\subsection{Two adjacent sides}
+
+Use coordinates in which the interior comparison domain is
+$\{1,2,\ldots\}^2$. Write the inward neighbours on the two sides as
+$(1,s_i)$, $1\le i\le k$, and $(t_j,1)$, $1\le j\le\ell$, with
+strictly increasing positive coordinates and $k+\ell=B$. Double
+reflection gives the same-side kernel
+\begin{equation}\label{eq:same}
+ F_B(|s_i-s_j|)-F_B(s_i+s_j)
+\end{equation}
+and the cross-side kernel
+\begin{equation}\label{eq:cross}
+ \begin{split}
+ K_B(s,t)={}&U_B(s-1,t-1)-U_B(s+1,t-1)\\
+            &-U_B(s-1,t+1)+U_B(s+1,t+1).
+ \end{split}
+\end{equation}
+These identities include the case $s=t=1$, where the two inward
+neighbours coincide. The negative image term in \eqref{eq:same}
+is retained.
+
+Suppose that the possible positions on one side are enclosed by
+$l_i\le s_i\le u_i$, allowing $u_i=+\infty$. Define
+\[
+ d_{ij}=\max\{|i-j|,\ l_i-u_j,\ l_j-u_i\}.
+\]
+Then $|s_i-s_j|\ge d_{ij}$. By monotonicity, the same-side block of
+the comparison matrix is bounded entrywise by
+\begin{equation}\label{eq:interval}
+ F_B(d_{ij})-F_B(u_i+u_j)+\mathbf1_{\{d_{ij}=1\}}
+                  -(3-\gs)\mathbf1_{\{i=j\}},
+\end{equation}
+where $F_B(+\infty)=0$. For the cross-side block we use the upper
+bound
+\begin{equation}\label{eq:sup}
+ \sup\{K_B(s,t):l_i\le s\le u_i,\ l'_j\le t\le u'_j\},
+\end{equation}
+with the supremum over integer coordinates. There is no direct
+adjacency between the two sides because the corner is vacant.
+
+We enclose all configurations by partitioning each ordered coordinate
+set into bins. A bin $(b,b',r)$ specifies exactly $r$ contacts in
+$(b,b']$, with $b'=+\infty$ permitted. The $j$th coordinate in that
+bin lies between $b+j$ and $b'-r+j$ (or has infinite upper endpoint).
+Initially each side has a single bin $(0,+\infty,k)$ or
+$(0,+\infty,\ell)$. If the comparison matrix is not certified, split
+a bin at a threshold $c_0$, testing every feasible allocation of its
+contacts between $(b,c_0]$ and $(c_0,b']$. The allocation ranges from
+$\max(0,r-(b'-c_0))$ to $\min(r,c_0-b)$, with lower bound zero for
+$b'=+\infty$. Thus the children cover every configuration of the
+parent. The only splits needed are at 12 and 6, first on the first
+side and then on the second at each threshold. In particular, this
+is not an enumeration of individual contact sets or an assumption
+that consecutive sets maximize cross-side interaction.
+
+\section{The finite certificate}\label{sec:certificate}
+
+The accompanying \href{2026-11-28-short-boundary-contacts/short_boundary_contacts.py}
+{\texttt{short\_boundary\_contacts.py}} implements
+\eqref{eq:rationalgap}--\eqref{eq:sup}. We detail the arithmetic
+bounds here to make the computation independently checkable.
+
+\paragraph{Rational constants.}
+Machin's identity and the alternating arctangent series give
+$\pi_-<\pi<\pi_+$. To verify $j_->0$ and $j_-<j_{1,1}$, write
+\[
+ \frac{2J_1(x)}x=\sum_{k\ge0}\frac{(-1)^k t^k}{k!(k+1)!},
+ \qquad t=x^2/4.
+\]
+For $0\le t\le j_-^2/4<4$, the negative derivative of the series is
+bounded below by $1/2-t/6+t^2/48-t^3/720$, using the alternating
+remainder from the fourth term onward. This polynomial decreases on
+$[0,4]$ and is positive at $j_-^2/4$. The series is thus decreasing
+there; its alternating partial sum through degree nine is positive at
+that endpoint. The verifier checks the two endpoint inequalities with
+rational arithmetic.
+
+\paragraph{Spatial truncation.}
+The total weight of one unrestricted walk step is $r=1/2+4a$.
+For $m\le1600$, we have $r^{1600}<9$. The exponential moment of a
+single step in either coordinate, with tilt $5/4$, is
+$r+a/20<126/125$. Hence if either coordinate has absolute value at
+least $N$,
+\begin{equation}\label{eq:tail}
+ q_k(x,y)\le (4/5)^N(126/125)^k.
+\end{equation}
+Compute the walk on $[-256,256]^2$, killing paths on exit. A union
+bound over the exit step and four exit directions gives a uniform
+error no greater than
+\[
+ 4k(4/5)^{257}(126/125)^k<10^{-14}\qquad(0\le k\le1600).
+\]
+In this estimate the unrestricted continuation after exit is included:
+for an exit at step $j$, its total weight is bounded by the tilted
+bound at step $j$ times $r^{k-j}$, which is at most the corresponding
+bound with exponent $k$. Also, for $N=200$ the bound in
+\eqref{eq:tail} is less than $2\cdot10^{-14}$. All these strict
+inequalities are checked rationally.
+
+\paragraph{Fixed-point arithmetic.}
+With $Q_0=2^{48}$, replace $a$ by
+$a_0=Q_0^{-1}\lfloor Q_0a\rfloor$. Store the box kernel in units
+of $Q_0^{-1}$, rounding down the holding term and the sum of the
+adjacency terms separately. If $\varepsilon_k$ is the maximum error
+relative to the exact box kernel, positivity and the total weight
+bound give
+\[
+ \varepsilon_{k+1}\le r\varepsilon_k+(4r^k+2)/Q_0,
+ \qquad \varepsilon_0=0.
+\]
+Unrolling this inequality gives $\varepsilon_k\le54k/Q_0$.
+Including the spatial truncation, the stored kernel $\widetilde q_k$
+satisfies
+\[
+ 0\le q_k-\widetilde q_k\le54k/Q_0+10^{-14}.
+\]
+Consequently the approximation to $U_B$ obtained by substituting
+$\widetilde q_k$ in \eqref{eq:U} is a lower bound, and its error is
+at most
+\begin{equation}\label{eq:err}
+ a\left(\frac{54m(m-1)}{2Q_0}+m10^{-14}
+                 +c\left(\frac{54m}{Q_0}+10^{-14}\right)\right).
+\end{equation}
+The verifier stores lower and upper bounds for $U_B$ as integers in
+units of $10^{-9}$, rounding outward using \eqref{eq:err}. The
+reflection formulas give lower and upper bounds for $F_B$ and upper
+bounds for $K_B$, by using the appropriate endpoint of the interval
+for each signed term. Nonnegative kernels may have their lower
+bounds clipped at zero. For $s,t\le200$, the supremum in \eqref{eq:sup}
+is bounded by taking a maximum over the corresponding finite rectangle.
+If $s>200$ or $t>200$, the quadrant kernel is bounded by the
+unrestricted kernel $U_B(s-1,t-1)$, hence by
+$2\cdot10^{-14}a(m+c)$ using \eqref{eq:tail}. This deals with every
+unbounded bin.
+
+\paragraph{Matrix inequalities.}
+Let $Z$ be any of the resulting symmetric rational upper comparison
+matrices, formed from the rounded bounds in \eqref{eq:one},
+\eqref{eq:interval} and \eqref{eq:sup}, with its diagonal constant
+rounded upward. Its off-diagonal entries are nonnegative. If a vector
+$x>0$ satisfies
+\begin{equation}\label{eq:certificate}
+ (Z+10^{-4}\Id)x<0
+\end{equation}
+componentwise, then $Z<-10^{-4}\Id$. Indeed, for any symmetric matrix
+$Y$ with nonnegative off-diagonal entries and any real vector $y$,
+\[
+ \langle y,Yy\rangle\le\sum_i\frac{(Yx)_i}{x_i}y_i^2,
+\]
+by $2y_iy_j\le(x_j/x_i)y_i^2+(x_i/x_j)y_j^2$.
+
+In the verifier a floating-point linear solver proposes $x$, which
+is rescaled and rounded to a strictly positive integer vector of
+maximum entry at most $10^7$. After multiplying the matrix by $10^9$,
+\eqref{eq:certificate} is checked entirely by integer arithmetic.
+The solver is not a trusted part of the proof. The walk recurrence
+uses signed 64-bit integers with a split multiplication by 24-bit
+pieces, and the conversions to rational kernel bounds use arbitrary
+precision integers. The code checks the bounds excluding overflow;
+in particular every accumulated matrix-vector product has absolute
+value less than $37\cdot4\cdot10^9\cdot10^7<2^{63}$.
+
+\paragraph{Results.}
+The verifier checks all one-side sizes $1\le B\le24$ and all
+adjacent-side sizes $2\le B\le37$, with each possible allocation
+$1\le k\le\lfloor B/2\rfloor$, using symmetry to exchange sides.
+Its output is summarized below.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Single-side tests passed & $24/24$\\
+Adjacent-side totals passed & $36/36$\\
+Adjacent-side nodes visited & $9227$\\
+Adjacent-side leaves certified & $8384$\\
+Maximum subdivision depth reached & $3$\\
+Uniform Schur margin & $10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every visited leaf satisfies \eqref{eq:certificate}; all possible
+contact placements belong to at least one such leaf. To reproduce
+the computation, use Python 3.9 or later with NumPy and SciPy:
+\begin{verbatim}
+python3 -B short_boundary_contacts.py
+\end{verbatim}
+Successful completion prints \texttt{PASS} after the exact checks.
+The number of subdivisions may depend on the floating-point solver;
+any successful run certifies the same inequalities.
+
+\section{Conclusion}
+
+The interior resolvent is entrywise nonnegative, as follows from
+its convergent walk expansion. Thus the quadratic form of
+$A_T+W^*(H_{p|_I}^D-\gs\Id)^{-1}W$ can only increase upon replacing
+a trace by its componentwise absolute value. For a nonnegative trace,
+\eqref{eq:walk} and the entrywise comparison matrices constructed
+above apply, even when some inward neighbours are absent or shared.
+The finite certificate therefore proves
+\[
+ A_T+W^*(H_{p|_I}^D-\gs\Id)^{-1}W
+ \le (3-\gs-10^{-4})\Id.
+\]
+The Schur complement in \eqref{eq:block} is bounded below by
+$10^{-4}\Id+V_T>0$. Hence $H_p-\gs\Id>0$, contradicting the
+localized trial quotient. This proves Theorem~\ref{thm:main}.
+
+As a consequence, the two-mode estimate follows by taking the two
+sign parts of a real second eigenfunction on a connected component.
+The first eigenfunction is strictly positive on that component, so
+the sign parts are both nonzero. Each has Rayleigh quotient at most
+$\lambda_2(H_p)$, by the sign of the off-diagonal matrix entries,
+and their restricted fields have disjoint additive costs. Components
+can be treated separately. More precisely, writing \(D\) for a connected
+component of the occupied graph and \(N_D(g)\) for its eigenvalue count
+through \(g\), including multiplicity, gives
+\[
+ g\,\cost(p)\ \ge\ 4\pi\sum_D\min\{N_D(g),2\}.
+\]
+The one-percent lattice test asks for the same inequality with
+\(\sum_D N_D(g)\) on the right. Its first open case is a connected
+field with \(\lambda_3(H_p)\le g\), for which the required cost is
+\(12\pi/g\). A second eigenfunction supplies two disjoint sign supports;
+a third eigenfunction need not supply three.
+
+\begin{thebibliography}{9}
+\bibitem{CL}
+E.~A. Carlen and M. Loss,
+\emph{Sharp constant in Nash's inequality},
+Internat. Math. Res. Notices (1993), no.~7, 213--215.
+\href{https://doi.org/10.1155/S1073792893000224}{doi:10.1155/S1073792893000224}.
+\bibitem{BDS}
+E.~Bouin, J.~Dolbeault and C.~Schmeiser,
+\emph{A variational proof of Nash's inequality}, Theorem~1.1.
+\href{https://arxiv.org/abs/1811.12770}{arXiv:1811.12770};
+\href{https://doi.org/10.4171/RLM/886}{doi:10.4171/RLM/886}.
+\end{thebibliography}
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Finish the weighted Faber--Krahn bound on
+the \(23\,000\)-square. Theorem~\ref{thm:main} and the two continuum
+calculations following \eqref{eq:input} give it for all real cell weights.
+\item[Status.] Proved, with a finite arithmetic certificate.
+\item[Hypotheses, conventions, and domain or data regime.]
+Nonempty support, \(0\le p\le1\), free outer edges, inclusive cutoff
+\(g=7200/718301\), and no connectedness assumption. This includes the
+\(1/4096\)-spaced alphabet in the planar test.
+\item[Inputs read and canonical dependencies.]
+The short-contact assignment uses the boundary Green-matrix reduction
+in the \href{2026-11-28-weighted-faber-krahn-interior.tex}{raised-cutoff report}.
+The source and verifier hashes are in the file header. The two earlier
+radial arguments and their checkers are linked after \eqref{eq:input}.
+The external analytic input in
+Lemma~\ref{lem:gap} is the sharp Nash inequality of Carlen and Loss
+\cite{CL} on \(\mathbb R^2\), applied to \(H^1\cap L^1\); finite
+weight mass gives the required \(L^1\) bound.
+\item[Established result or first unresolved implication.]
+Localization covers every original side pattern. After localization,
+reflection leaves one free side with at most 24 contacts or two adjacent
+sides with at most 37. The certificate covers every placement in both
+families, including a pair sharing its inward neighbour.
+\item[Attempts ruled out, with the precise obstruction.]
+Reflection alone gives only half or a quarter of the interior mass.
+The Schur complement retains adjacency along the boundary, and the
+quadrant comparison retains the negative same-side image.
+\item[Files created or changed.] This integrated TeX run and the adjacent
+\href{2026-11-28-short-boundary-contacts/short_boundary_contacts.py}{submitted verifier}
+and \href{2026-11-28-short-boundary-contacts/receipt.txt}{replay output}.
+\item[Numerical evidence and unavailable material.]
+The run used Python 3.12.14, NumPy 2.3.5 and SciPy 1.18.1. All 24
+one-side sizes and 36 two-side totals passed (9,227 nodes, 8,384
+certified leaves, maximum depth three). The \(10^{-4}\) margin applies
+to the boundary Schur complement. Floating-point solves propose vectors;
+integer inequalities certify them.
+\item[Checks actually completed and their limits.]
+Independent readings checked the localization, the Schur and walk
+comparisons, placement coverage and integer implementation. The earlier
+radial arguments were checked separately, including the identification
+of the minimizing profile and the first shooting minimum. Both radial
+certificates and the complete boundary verifier were rerun. For the
+sharp Nash theorem the literature check used Theorem~1.1 and the
+constant calculation in Section~2 of the independent proof \cite{BDS}.
+\item[Next decisive calculation or lemma.]
+Prove \(\lambda_3(H_p)\le g\Rightarrow g\cost(p)\ge12\pi\) on a connected
+field. This would extend the componentwise count through three modes;
+the all-rank inequality and the planar one-percent conclusion remain open.
+\end{description}
+\end{document}

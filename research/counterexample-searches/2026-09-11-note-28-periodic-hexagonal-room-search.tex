@@ -1,0 +1,485 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05, 2026-11-19
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+\newcommand{\BZ}{\mathcal B}
+\newcommand{\Nh}{\widehat{\mathcal N}}
+\title{A periodic hexagonal-room counterexample search\\
+\large Full trial spaces, executed searches, and endpoint obstructions}
+\author{Working research notes}
+\date{5 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We test the periodic and near-contact mechanisms of notes 17--18 on one
+explicit family: a lattice with two triangular Dirichlet holes per cell,
+interpolating between isolated hexagonal rooms and the free plane.
+The test uses conforming finite elements, consistent mass matrices, and the
+whole eigenvalue count. An initial linear-element search and a subsequent
+52-run quadratic-element search found no sampled occupation surplus.
+We give an exact finite-supercell criterion, account for its lost boundary
+dimension, and prove a fixed-rank obstruction near the isolated-room limit.
+The numerical failures do not exclude intermediate parameters or increasing
+rank. Note 30 supplies the separate fixed-energy dilute-hole obstruction.
+\end{abstract}
+
+\section{Geometry and the proposed gain}
+\status{\StatusHeuristic\ for the counterexample mechanism}
+Set
+\[
+ v_1=(2,0),\quad v_2=(1,2),\quad
+ B=(v_1\ v_2),\quad \Lambda=B\mathbb Z^2,\quad |\det B|=4,
+\]
+and
+\[
+ H=\operatorname{conv}\{\pm v_1/2,\ \pm v_2/2,\
+                    \pm(v_2-v_1)/2\}.
+\]
+This hexagon has area \(3\) and perimeter \(2+2\sqrt5\). For \(0<t<1\), put
+\[
+ s=(4-t)/3,\qquad
+ \mathcal O_t=\bigcup_{\ell\in\Lambda}(\ell+s\,\operatorname{int}H).
+\]
+Equivalently, split the fundamental parallelogram into
+\(T_+=(0,v_1,v_2)\) and \(T_-=(v_1,v_2,v_1+v_2)\).
+In each face remove its medial triangle, contracted by factor \(t\)
+about the face centroid. Each hole has area \(t^2/2\), so the exact
+material area per cell is
+\begin{equation}\label{eq:area}
+ a(t)=4-t^2.
+\end{equation}
+The equivalence follows by checking the six straight sides adjacent to
+each lattice vertex. At \(t=1\) the rooms meet only at vertices; at \(t=0\)
+the removed points have zero \(H^1\)-capacity.
+
+The six contacts give triangular, rather than bipartite, adjacency.
+For equal scalar port amplitudes the proposed coupling symbol is
+\[
+ F(\theta)=|1+e^{i\theta_1}|^2+|1+e^{i\theta_2}|^2+
+ |1+e^{i(\theta_1-\theta_2)}|^2
+ =3+|1+e^{i\theta_1}+e^{i\theta_2}|^2\ge3.
+\]
+Thus a scalar toy model has no phase at which every contact gain vanishes.
+This is a reason to test the geometry, not a continuum port-frame theorem:
+normal derivatives, shell multiplicities, lower modes and mass corrections
+are absent from this symbol.
+
+Write \(\eps=1-t\). The sum of the dilated room areas per cell and the
+actual union area are respectively
+\[
+ 3s^2=3+2\eps+\eps^2/3,\qquad
+ a=3+2\eps-\eps^2.
+\]
+The first-order change is dilation, which leaves area times eigenvalue
+unchanged. Overlap saves only \(4\eps^2/3\) of area.
+As a \emph{conditional scaling diagnostic}, suppose the relevant room
+count admits the two-term Weyl inversion
+\[
+ \frac{3\mu_m(H)}{4\pi m}
+ =1+c_Hm^{-1/2}+o(m^{-1/2}),\qquad
+ c_H=\frac{2+2\sqrt5}{\sqrt{12\pi}}=1.0541006283\ldots .
+\]
+An area-only gain would then need, at leading order,
+\[
+ m\gtrsim (9c_H/4)^2\eps^{-4}
+       =5.62508618\ldots\,\eps^{-4}.
+\]
+At that scale the wavelength is \(O(\eps^2)\), smaller than the
+\(O(\eps)\) neck. A fixed-shell small-window expansion cannot justify
+this combined limit. This diagnostic does not rule out the fully coupled
+domain.
+
+\section{A criterion that counts the entire trial space}
+\status{\StatusProved\ as a variational criterion}
+Let \(K_\theta,M_\theta\) be the stiffness and consistent mass matrices of
+a conforming Bloch trial space, with all hole-boundary values zero.
+If \(P_\theta\) implements periodic nodal identification with phases
+\(e^{i\theta\cdot w}\), then
+\[
+ K_\theta=P_\theta^*K_{\rm cell}P_\theta,\qquad
+ M_\theta=P_\theta^*M_{\rm cell}P_\theta.
+\]
+For \(E>0\), the directly evaluable count is
+\begin{equation}\label{eq:inertia}
+ r_h(E,\theta)=n_+(EM_\theta-K_\theta).
+\end{equation}
+The min--max principle gives \(N_{<}(E,\theta)\ge r_h(E,\theta)\).
+In particular, the candidate periodic inequality is
+\begin{equation}\label{eq:idscriterion}
+ \frac{1}{(2\pi)^2}\int_{[0,2\pi)^2}r_h(E,\theta)\dd\theta
+       >\frac{aE}{4\pi}.
+\end{equation}
+All lower Ritz modes are included. If one splits a proposed positive
+matrix \(C=EM-K\) into lower and shell blocks, the exact test is
+\[
+ C_{LL}\succ0,\qquad
+ C_{SS}-C_{SL}C_{LL}^{-1}C_{LS}\succ0.
+\]
+A favorable shell block alone is insufficient. Neither \(M=I\) nor
+vanishing lower--shell cross terms was assumed in the computations.
+
+There is a separate geometric warning about importing the collar formulas
+of note 18. The exact collar problem there imposes Dirichlet conditions on
+its lateral sides. A generic truncated port inherits nonzero room traces
+on those sides, and adjacent full-width collars can overlap. Applying the
+formula without controlling those traces and overlaps is unsupported.
+The global conforming mesh avoids that gluing assumption.
+
+\subsection{An explicit bounded-domain endpoint}
+Take an \(L\) by \(L\) periodic supercell and the phases
+\(\theta_{rs}=2\pi(r,s)/L\). Discrete Fourier decomposition gives a
+positive trial subspace of dimension
+\[
+ K_L(E)=\sum_{r,s=0}^{L-1}r_h(E,\theta_{rs})
+\]
+on the supercell torus. Suppose the primitive cell edges have \(n_a,n_b\)
+nodal intervals for the trace space. Imposing zero values on the two
+torus cycles that become the outer boundary adds at most
+\[
+ b_L=L(n_a+n_b)-1
+\]
+independent scalar constraints; their unique common vertex was counted
+twice. The surviving subspace has dimension at least \(K_L-b_L\).
+It belongs to \(H^1_0\) of the bounded perforated parallelogram, and its
+energy and mass have not changed. Its domain area is exactly \(L^2a\).
+Consequently
+\begin{equation}\label{eq:bounded}
+ \boxed{\quad K_L(E)-b_L>\frac{L^2aE}{4\pi}\quad}
+\end{equation}
+is a sufficient bounded-domain violation criterion. A positive integer
+dimension follows automatically from this strict inequality.
+Conjugate Bloch phases yield a real trial space of the same dimension.
+
+For the linear meshes below \(n_a=n_b=2n\), hence \(b_L=4nL-1\);
+for the quadratic meshes \(n_a=n_b=4n\), hence \(b_L=8nL-1\).
+This method pays boundary constraints rather than a cutoff-energy estimate.
+If a strict integrated Ritz surplus is established, one may first lower
+the energy slightly so that the surplus persists and use continuous
+minorants of the strict band sublevel indicators. Their phase-grid
+averages converge; the \(O(L^2)\) surplus then pays the \(O(L)\) loss.
+No assertion of favorable sampling at every small \(L\) is needed.
+
+For a final certificate, choose an explicit bounded mesh and a rational
+matrix of trial coefficients approximating a strictly positive subspace.
+Exact rational local assembly and the positive-definiteness certificate
+in note 10 then give the required rigorous eigenvalue upper bound.
+A rational energy bound and certified comparison with \(\pi\) suffice.
+No such positive certificate was produced here.
+
+\subsection{Certifying phase boxes}
+The periodic gauge uses physical quasi-momentum \(q=B^{-T}\theta\).
+The min--max principle and the triangle inequality imply
+\[
+ |\sqrt{\lambda_j(q)}-\sqrt{\lambda_j(q')}|\le |q-q'|.
+\]
+For the original lattice,
+\[
+ q=(\theta_1/2,-\theta_1/4+\theta_2/2).
+\]
+A square phase box of side \(2\pi/g\) has physical radius at most
+\(\rho=\pi\sqrt{13}/(4g)\) about its center. A certified Ritz upper
+bound \(\mu_j\) there proves \(\lambda_j<E\) throughout the box if
+\[
+ (\sqrt{\mu_j}+\rho)^2<E.
+\]
+This specializes the phase-control framework of note 17. Ordinary grid
+averages, without such control or an equivalent integration certificate,
+are discovery data only.
+
+\section{Mesh and local matrix specification}
+For a triangular face with cyclic vertices \(v_i\), let \(m_i\) be the
+midpoint of \([v_i,v_{i+1}]\), let \(c\) be its centroid, and put
+\(w_i=c+t(m_i-c)\). Its complement of the inner hole has the nine triangles
+\[
+ (v_i,m_i,w_i),\quad (v_i,w_i,w_{i-1}),\quad
+ (v_i,w_{i-1},m_{i-1}),\qquad i=0,1,2.
+\]
+Uniform barycentric subdivision into \(n^2\) triangles gives \(18n^2\)
+triangles per lattice cell. All inner boundary nodes have zero value;
+opposite outer nodes are identified with their exact lattice wrap.
+For linear elements the number of free Bloch degrees of freedom is
+\(9n^2-3n-2\): \(130,550,1258\) at \(n=4,8,12\).
+For a triangle of area \(A_T\),
+\[
+ K^T_{ij}=A_T\nabla\lambda_i\cdot\nabla\lambda_j,\qquad
+ M^T=\frac{A_T}{12}
+ \begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}.
+\]
+The executed assembly used rational coordinates and element integrals
+before conversion to floating point.
+
+The continuation allowed \(v_2=(1,h)\), two different hole scales
+\(t_+,t_-\), and opposite translations of their centers when the holes
+remained inside their faces. The material area is
+\begin{equation}\label{eq:areaextended}
+ a=2h-\frac h4(t_+^2+t_-^2).
+\end{equation}
+At scale zero the corresponding face is filled. It is meshed by a
+\(2n\)-subdivision of the whole face to match the neighboring outer edges.
+Vertical rescaling from the \(h=2\) geometry gives exactly
+\[
+ K_h=(h/2)K_x+(2/h)K_y,\qquad M_h=(h/2)M_2.
+\]
+
+For quadratic elements use the nodes
+\((v_0,v_1,v_2,e_{01},e_{12},e_{20})\). The consistent local mass is
+\[
+ M^T=\frac{A_T}{180}
+ \begin{pmatrix}
+ 6&-1&-1&0&-4&0\\
+ -1&6&-1&0&0&-4\\
+ -1&-1&6&-4&0&0\\
+ 0&0&-4&32&16&16\\
+ -4&0&0&16&32&16\\
+ 0&-4&0&16&16&32
+ \end{pmatrix}.
+\]
+Writing \(G_{ij}=\nabla\lambda_i\cdot\nabla\lambda_j\), the stiffness
+entries, supplemented by symmetry, are
+\begin{align*}
+ K_{v_i v_i}&=A_TG_{ii},&
+ K_{v_i v_j}&=-A_TG_{ij}/3\quad(i\ne j),\\
+ K_{v_i e_{ij}}&=4A_TG_{ij}/3,&
+ K_{v_i e_{jk}}&=0\quad(i,j,k\text{ distinct}),\\
+ K_{e_{ij}e_{ij}}&=4A_T\operatorname{tr}G/3,&
+ K_{e_{ij}e_{jk}}&=8A_TG_{ik}/3.
+\end{align*}
+Midpoints on the holes are Dirichlet nodes too. Two-hole meshes have
+304 degrees of freedom on 162 triangles at \(n=3\), and 550 on 288
+triangles at \(n=4\). The one-hole meshes have 403 on 208 triangles at
+\(n=4\), and 917 on 468 triangles at \(n=6\).
+
+\section{Executed linear-element search}
+\status{\StatusHeuristic\ numerical discovery; no certified surplus}
+For a \(g\) by \(g\) phase grid we evaluated, at the sampled spectral jumps,
+\[
+ \Nh_g(E)=g^{-2}\sum_{\theta\ {\rm on\ grid}}
+            \#\{j:\mu_{j,h}(\theta)\le E\},\qquad
+ R_g(E)=\frac{4\pi\Nh_g(E)}{aE}.
+\]
+Here \(\mu_{j,h}\) are the generalized Ritz eigenvalues. The weak endpoint
+convention is useful for reporting the maxima; a strict success would
+require a slightly increased energy with a surviving surplus.
+The initial search used \(E\le100\). The table gives each retained
+configuration's maximum, not just the shift of a selected band.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(t\)&\(n\)&\(g\)& maximum \(R_g\)&energy at maximum\\
+\midrule
+0.10&8&9&0.916825477&30.662218463\\
+0.10&12&9&0.941816941&36.330227993\\
+0.25&8&9&0.876327837&45.725516934\\
+0.50&4&5&0.737939750&25.429962411\\
+0.50&8&9&0.837225028&64.930199938\\
+0.75&8&9&0.805249383&74.822635796\\
+0.75&12&9&0.838020485&72.542931062\\
+0.90&8&9&0.784802332&85.331193036\\
+0.97&8&9&0.780716424&89.448239193\\
+0.97&12&9&0.815988235&85.581760113\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the best refined point the mean count was \(10.864197531\), against
+the area budget \(11.535360061\), a deficit \(0.671162530\).
+At \(t=0.97,n=12\) the count \(17\) cost a budget about \(20.833634\).
+The first band there was approximately
+\([6.147869504,6.148133846]\): extremely flat, but its normalized
+area times band top divided by \(4\pi\) was about \(1.497\).
+Flatness alone was not enough.
+
+The first summary pass filtered out budgets \(aE/(4\pi)<1\). Before the
+scratch spectra were removed, those energies were explicitly rechecked.
+Their best value was \(0.644042297\), at \(t=0.1,n=12\), \(E\approx
+3.078986\), count \(51/81\). The corresponding low-budget maxima for
+\(t=0.1,n=8\) and \(t=0.25,n=8\) were about \(0.633101\) and \(0.367807\).
+They did not change the table's maxima. Thus the final reported search
+did account for the lowest modes.
+
+\section{Executed quadratic-element continuation}
+There were \textbf{52 runs and 3636 Bloch-fiber eigensolves} in this
+continuation, including pilots, refinements and repeated configurations.
+The principal 40-configuration scan used \(n=3,g=7\), normalized energy
+budget \(aE/(4\pi)\le32\), heights \(h=1.5,1.75,2,2.5\), and
+\[
+\begin{split}
+ (t_+,t_-)\in\{&(0.1,0.1),(0.14,0.02),(0.25,0.25),(0.35,0.05),\\
+ &(0.5,0.5),(0.7,0.1),(0.75,0.75),(0.97,0.4),\\
+ &(0.9,0.9),(0.97,0.97)\}.
+\end{split}
+\]
+The first three symmetric/asymmetric pairs have equal removed area,
+so their comparison did not hide an area benefit.
+Selected refinements, with energy budget at most 64, were:
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\((t_+,t_-)\)&\(h\)&\(n\)&\(g\)&maximum \(R_g\)&energy\\
+\midrule
+\((.10,.10)\)&1.75&4&13&.958313844&76.074892586\\
+\((.14,.02)\)&1.75&4&13&.963132525&74.809742425\\
+\((.14,0)\)&1.75&4&13&.976254771&24.716511991\\
+\((.14,0)\)&1.75&4&25&.972665477&43.729340836\\
+\((.14,0)\)&1.75&6&13&.982527657&97.844679021\\
+\((.70,.10)\)&1.75&4&9&.911262176&78.761495150\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The nearest sampled value to one was \(0.982527656685\), for one hole
+of scale \(0.14\), area \(3.491425\), mean count \(26.710059172\).
+Its sampled deficit is about \(1.75\%\), not a certified continuum gap.
+
+Opposite translations of the two hole centers by \((s,0)\) and \((-s,0)\)
+in lattice coordinates were tested at \(t_+=t_-=0.5,h=1.75,n=3,g=7\).
+The maxima were \(0.888873396\) at \(s=0\), \(0.873408645\) at
+\(s=\pm0.03\), and \(0.866906279\) at \(s=\pm0.06\).
+These particular translations made the sampled objective worse.
+An earlier suggestion that arbitrary relative translations must be
+stationary by inversion was withdrawn: only a common translation is
+automatically isospectral. Equal-hole size imbalance is even under the
+inversion exchanging the holes; a general relative displacement need not
+be stationary. The displayed horizontal scan is symmetric in its sign.
+
+\subsection{Controls, retained evidence, and limitations}
+The executed code used Python rational assembly and the macOS Accelerate
+LAPACK library through a foreign-function interface; NumPy and SciPy were
+not available in that environment. Checks included the free-cell spectrum,
+linear \(n=4\) to \(n=8\) nested-space decrease of the first 25 Ritz
+eigenvalues, time reversal, and phase periodicity (discrepancy about
+\(4.55\cdot10^{-12}\)). The quadratic local formulas were checked against
+independent barycentric integration, including
+\[
+ K^T\mathbf1=0,\qquad
+ M^T\mathbf1=(0,0,0,A_T/3,A_T/3,A_T/3)^T.
+\]
+Global linear-to-quadratic inclusion, reverse-wrap Hermitian symmetry,
+the upper direction of the first 20 free eigenvalues, and the filled-cell
+constant mode (about \(10^{-12}\)) were checked.
+
+These are floating-point implementation controls. They are not interval
+certificates. Ritz upper bias can suppress a true occupation surplus;
+phase quadrature has no certified error here. The \(n=8\) and \(n=12\)
+linear meshes are not nested, so their comparison is not a nested-space
+monotonicity result.
+
+All ten initial run summaries and all 52 continuation run summaries
+survived in tool outputs and are retained in
+\path{research/counterexample-searches/2026-09-11-note-28-periodic-hexagonal-room-search/28_periodic_search_records.json}.
+The original complete phase spectra, meshes, matrices, and scratch solver
+source were deleted before this recording pass. They have not been
+recovered, and the full searches were not rerun while writing this note.
+The mesh and matrix specifications above preserve the method, but are not
+a claim that the original numerical experiment is fully reproducible
+from its surviving summaries.
+
+\section{A rigorous fixed-rank obstruction near contact}
+\status{\StatusProved}
+\begin{proposition}\label{prop:contact}
+For each finite \(J\), there exists \(t_J<1\) such that for every
+\(t_J<t<1\), every Bloch phase \(\theta\), and every \(1\le j\le J\),
+\[
+ (4-t^2)\lambda_j(t,\theta)>4\pi j.
+\]
+The statement is not uniform as \(J\to\infty\).
+\end{proposition}
+\begin{proof}
+The hexagon \(H\) tiles by the lattice generated by \((3/2,1)\) and
+\((0,2)\), of covolume 3. Let \(\mu_j\) be its Dirichlet eigenvalues.
+Zero-boundary functions on \(H\) form a subspace of every free Bloch
+fiber on this tiling torus. Hence if \(\mu_j\le E\), every free fiber
+has at least \(j\) eigenvalues at most \(E\).
+The mean free count is \(3E/(4\pi)\), by unfolding reciprocal translates
+of the energy disk. This proves \(3\mu_j\ge4\pi j\).
+
+Equality is impossible. It would force the free count to equal the
+integer \(j\) almost everywhere in phase. Only finitely many reciprocal
+circles meet a compact Brillouin cell. Distinct circles have no common
+arc, so one can cross a circle away from all intersections, changing
+the count by one on sets of positive measure. The count is not almost
+everywhere constant. Therefore \(3\mu_j>4\pi j\) for every \(j\).
+
+As \(t\uparrow1\), monotone Dirichlet form convergence on the cell gives
+\(\lambda_j(t,\theta)\to\mu_j\) for each phase. The limiting contacts
+are finitely many points of zero \(H^1\)-capacity, and the limiting
+torus domain is a single hexagonal room up to those contacts. Compact
+embedding supplies eigenvalue convergence. In the periodic gauge the
+square roots of all these eigenvalues have the same Lipschitz bound
+in physical quasi-momentum. Compactness of the phase torus upgrades
+pointwise convergence to uniform convergence for each finite set of
+indices. The finitely many strict room gaps now prove the assertion.
+\end{proof}
+
+The proposition supplies no explicit \(t_J\). It excludes a fixed-rank
+near-contact realization of the proposed gain; it does not exclude a
+rank tending to infinity as the neck closes. For any fixed energy
+window, one can also control a band above that window to bound the total
+number of relevant indices, and then apply the proposition.
+At the opposite, zero-hole endpoint the exact free count is
+\(\mathcal N_0(E)=E/\pi\). The sign of approach to that endpoint at each
+fixed positive energy is proved in note 30.
+
+\section{What would change the assessment}
+The immediate numerical target is the one-hole case
+\(h=1.75,t_+=0.14,t_-=0\), near \(E=97.844679\).
+It needs joint spatial and phase refinement with the full count, followed
+by certified inertia and phase coverage or a direct bounded-supercell
+test \eqref{eq:bounded}. A numerical value below one does not exclude
+that parameter, while a value above one would still be discovery only.
+Neither endpoint theorem controls all intermediate scales or growing
+energy. No bounded-domain counterexample has been certified.
+\end{document}

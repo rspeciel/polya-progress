@@ -1,0 +1,394 @@
+% Created: 2026-11-24
+% Edited: 2026-11-28, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Optimizer instability and operator formulations of the planar Dirichlet P\'olya conjecture}
+\author{Research notes}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We record a shape-instability theorem for smooth multiply connected domains with a simple terminal Dirichlet eigenvalue. The proof uses the curvature Robin form, plane waves, and Gauss--Bonnet. At multiple eigenvalues we obtain a common-calibration index bound, an exact mixed-boundary inertia formula, and a local expression for the curvature form on gradient-generated fields. We also give a resonant interface gluing identity, investigate a positive momentum-space holonomy with the Weyl trace, and reformulate P\'olya's conjecture as a sharp weak Schatten inequality for the inverse of a Dirichlet Cauchy--Riemann operator. The full conjecture remains open in these notes; the precise missing implications are stated.
+\end{abstract}
+
+\section{Setting and inputs}
+For a bounded planar domain $D$, write $H_D$ for the Friedrichs Dirichlet Laplacian and $N_D(E)$ for the number of eigenvalues at or below $E$, with multiplicity. The conjecture is
+\[
+ |D|\lambda_j(D)\ge 4\pi j\quad(j\ge1),
+ \qquad\text{equivalently}\qquad N_D(E)\le\frac{|D|E}{4\pi}.
+\]
+The incoming handoff uses the simply connected theorem of Tang--Wang \cite{TW} and an internal attainment theorem at a strict jump in the optimal counting ratio as a function of the number of holes. Conditional on these inputs, a first-topology violation yields a connected optimizer with $h\ge1$ holes, normalized by
+\[
+ \lambda_k(D)=1,\quad k=N_D(1),\quad A=|D|,
+ \quad S=k-\frac A{4\pi}>0,\qquad \lambda_j(D)\ge j/k\quad(j\ge1).
+\]
+It minimizes $|D|\lambda_k(D)$ in its topology class, and $k$ is the last slot in its cluster. If $K$ is a nonempty union of holes and $G$ is the filled domain, the handoff deduces
+\begin{equation}\label{holedef}
+ \frac{|K|}{4\pi}-N_{\operatorname{int}K}(1)\ge S.
+\end{equation}
+The attainment theorem, the stress-regularity theorem and the earlier cluster-index theorem are inputs rather than independently verified results of this note. The shape calculations below require smooth boundary, which is stronger than the Lipschitz zero-extension regularity of the calibrated eigenfunctions supplied in the handoff.
+
+\section{Instability at a simple eigenvalue}
+\begin{theorem}\label{simple}
+Let $D\subset\R^2$ be a bounded, connected, smoothly bounded domain with at least one hole. If $\lambda_k(D)$ is simple, then $D$ is not a local minimizer of $|D|\lambda_k(D)$ under smooth ambient diffeomorphisms.
+\end{theorem}
+\begin{proof}
+Normalize $\lambda_k=1$, set $A=|D|$, and take a real eigenfunction $u$ with $\int_Du^2=1$. Write $\nu$ for the outward normal and $\kappa$ for signed curvature, positive on the boundary of a disk. By the Hadamard formula, stationarity under arbitrary smooth normal velocities $\varphi$ implies
+\begin{equation}\label{simplecal}
+ (\partial_\nu u)^2=A^{-1}\quad\text{on }\partial D.
+\end{equation}
+For any real smooth Helmholtz solution $(-\Delta-1)w=0$ on $D$, put $\varphi=-w/\partial_\nu u$ on the boundary. Green's identity gives $\int_{\partial D}w\partial_\nu u=0$, so that $\int_{\partial D}\varphi=0$ by \eqref{simplecal}. The first area and eigenvalue derivatives vanish. The Eulerian derivative $\dot u$ solves the homogeneous Helmholtz equation with trace $w$ and hence equals $w$ modulo a multiple of $u$.
+
+Use the boundary normal graph $x\mapsto x+t\varphi(x)\nu(x)$, extended to an ambient diffeomorphism. Twice differentiating the Dirichlet condition yields
+\[
+ \ddot u=-2\varphi\partial_\nu\dot u-\varphi^2\partial_{\nu\nu}u,
+ \qquad \partial_{\nu\nu}u=-\kappa\partial_\nu u.
+\]
+Differentiation of the equation and Green's identity give
+\[
+ \ddot\lambda_k=\int_{\partial D}\ddot u\,\partial_\nu u
+ =2\int_{\partial D}w\partial_\nu w+\int_{\partial D}\kappa w^2,
+ \qquad \ddot A=A\int_{\partial D}\kappa w^2.
+\]
+The multiple of $u$ in $\dot u-w$ drops out by compatibility. Therefore
+\begin{equation}\label{simplehess}
+ \frac1{2A}\frac{\mathrm d^2}{\mathrm dt^2}\bigg|_0
+ (|D_t|\lambda_k(D_t))=B(w),\quad
+ B(w)=\int_D(|\nabla w|^2-w^2)+\int_{\partial D}\kappa w^2.
+\end{equation}
+Local minimality implies nonnegativity of $B$ on all real smooth Helmholtz solutions and hence of its Hermitian complexification.
+
+For $\omega\in S^1\subset\R^2$, take $p_\omega(x)=e^{ix\cdot\omega}$. Gauss--Bonnet gives
+\[
+ B(p_\omega)=\int_{\partial D}\kappa=2\pi(1-h).
+\]
+If $h\ge2$, one real or imaginary part is a negative direction. If $h=1$, all plane waves are isotropic. Positivity and Cauchy--Schwarz imply $B(p_\omega,p_\eta)=0$ for all $\omega,\eta\in S^1$. Since $\omega\cdot\eta-1=-|\omega-\eta|^2/2$, this says
+\[
+ \int_{\partial D}\kappa e^{ix\cdot\xi}\,\mathrm ds
+ =\frac{|\xi|^2}2\int_D e^{ix\cdot\xi}\,\mathrm dx,
+ \qquad |\xi|\le2.
+\]
+Analyticity extends the equality to all $\xi\in\R^2$. Fourier injectivity gives $\kappa\,\mathrm ds=-\frac12\Delta\mathbf1_D$ as distributions. Pairing with a compactly supported smooth function $\psi$ vanishing on $\partial D$ but having $\int_{\partial D}\partial_\nu\psi\ne0$ contradicts the divergence theorem. Thus nonnegativity fails also when $h=1$. Formula \eqref{simplehess} supplies a topology-preserving descending direction.
+\end{proof}
+The proof uses at most the real or imaginary part of a linear combination of two plane waves. No counting surplus is required. At a smooth hypothetical first-violating optimizer the terminal eigenvalue is consequently multiple.
+
+\section{The multiple-eigenvalue curvature form}
+Let $u=(u_1,\ldots,u_m)^t$ be a real orthonormal basis of the full eigenspace at $1$, and assume $k$ is its last slot. Put $a=\partial_\nu u$. The calibration set is
+\[
+ \calC=\{C=C^t\succeq0:\ \Tr C=1,\ a^tCa=A^{-1}\text{ on }\partial D\}.
+\]
+At a smooth local minimizer this is nonempty by first-order separation of the cluster variation from the negative definite cone. Set
+\[
+ \mathcal K=\{\varphi:\ \int_{\partial D}\varphi aa^t=0\},\qquad
+ p=\dim\operatorname{span}\{a_i a_j\},\quad
+ \ell=\dim\operatorname{span}\calC,\quad d=m(m+1)/2.
+\]
+All velocities here can initially be taken smooth. For $\varphi\in\mathcal K$, the area and first-order cluster matrix vanish. Let $w=(w_i)$ solve
+\[
+ (-\Delta-1)w_i=0,\quad w_i|_{\partial D}=-\varphi a_i,
+ \quad w_i\perp\ker(H_D-1).
+\]
+The compatibility conditions are precisely those defining $\mathcal K$. Put
+\begin{equation}\label{response}
+ \mathcal B_C(\varphi)=\int_D(|\nabla(C^{1/2}w)|^2-|C^{1/2}w|^2)
+ +A^{-1}\int_{\partial D}\kappa\varphi^2.
+\end{equation}
+If $\mathsf H_\varphi$ is the second derivative of the area-normalized cluster matrix, then
+\begin{equation}\label{hessmatrix}
+ \Tr(C\mathsf H_\varphi)=2A\mathcal B_C(\varphi).
+\end{equation}
+Indeed, in a smoothly varying orthonormal cluster frame the first derivative is zero, and the second derivative of the eigenvalue matrix has entries
+\[
+ -2\int_{\partial D}\varphi a_j\partial_\nu w_i
+ +\int_{\partial D}\kappa\varphi^2a_i a_j.
+\]
+The compatibility equations remove the frame ambiguity. Contracting against $C$, adding the second area derivative, and using Green's identity proves \eqref{hessmatrix}.
+
+\begin{proposition}[Common calibration]\label{commoncal}
+At a smooth local minimum at the last cluster slot, there exists a single $C\in\calC$ such that
+\[
+ \ind_-(\mathcal B_C|_{\mathcal K})\le\ell-1\le d-p.
+\]
+\end{proposition}
+\begin{proof}
+The linear map $C\mapsto a^tCa$ has rank $p$, and the span of the calibrations is contained in the preimage of the constant functions. Hence $\ell\le d-p+1$.
+
+The second-order normal acceleration $\psi$ contributes the matrix $L(\psi)=\int_{\partial D}\psi(I-Aaa^t)$. Local minimality at the last slot excludes $\mathsf H_\varphi+L(\psi)\prec0$. Separation from the negative definite cone, normalization of the separating positive semidefinite matrix to trace one, and \eqref{hessmatrix} show that
+\begin{equation}\label{maxpositive}
+ \max_{C\in\calC}\mathcal B_C(\varphi)\ge0\quad(\varphi\in\mathcal K).
+\end{equation}
+Suppose every $\mathcal B_C$ has at least $\ell$ negative directions. Compactness of $\calC$ and continuity in $C$ give a common finite-dimensional real subspace $V\subset\mathcal K$ and $\delta>0$ on which the $\ell$th smallest eigenvalue of every form is at most $-\delta$. Choose finitely many $C_j\in\calC$ such that $\max_j\mathcal B_{C_j}(v)\ge-\delta/4$ on the unit sphere of $V$. Minimize
+\[
+ F_\varepsilon(v)=\varepsilon\log\sum_j\exp(\mathcal B_{C_j}(v)/\varepsilon)
+\]
+on that sphere. At a minimizer $v_0$, let $t_j$ be the exponential weights and $\bar C=\sum_jt_jC_j$. The entropy bound gives $\mathcal B_{\bar C}(v_0)\ge-\delta/2$ for small $\varepsilon$. Criticality makes $v_0$ an eigenvector of the averaged form. Its strongly negative $\ell$-dimensional eigenspace is orthogonal to $v_0$.
+
+On the tangent space, the linear functionals $v\mapsto\mathcal B_{C_j}(v_0,v)$ span a space of dimension at most $\ell-1$, since their dependence on $C_j$ is linear and their weighted average vanishes there. Choose a nonzero vector $v$ in the strongly negative eigenspace annihilating all these functionals. The variance term in the second derivative of $F_\varepsilon$ along the great circle vanishes, so that
+\[
+ F_\varepsilon''(v_0)[v,v]=2\mathcal B_{\bar C}(v)-2\mathcal B_{\bar C}(v_0)\|v\|^2
+ \le-\delta\|v\|^2<0.
+\]
+This contradicts minimality.
+\end{proof}
+
+\section{Mixed curvature Robin problem and its inertia}
+For $C=T^tT$ of rank $r$, choose $T$ with $r$ rows and put $U=Tu$, $b=Ta$. Then $|b|^2=A^{-1}$ on the boundary and $\int_D|U|^2=1$. Consider the closed semibounded form with compact resolvent
+\begin{equation}\label{robin}
+ \mathfrak b_C(W)=\int_D(|\nabla W|^2-|W|^2)+\int_{\partial D}\kappa|W|^2,
+ \qquad W\in\mathcal V_C=\{W\in H^1(D;\R^r): W|_{\partial D}\in\R b\}.
+\end{equation}
+This is Dirichlet in the directions orthogonal to the varying boundary line and curvature Robin in that line. Define
+\[
+ p_C=\dim\operatorname{span}\{b_\alpha a_j\},\qquad
+ \mathcal K_C=\{\varphi:\ \int_{\partial D}\varphi b_\alpha a_j=0\ \forall\alpha,j\}.
+\]
+Let $\beta_C$ be the form of the Helmholtz extension of trace $-\varphi b$ on this compatible trace space, orthogonal to the Dirichlet kernel. On $\mathcal K$, it agrees with $\mathcal B_C$.
+\begin{proposition}[Inertia identity]\label{inertia}
+For every calibration, including rank-deficient ones,
+\[
+ \ind_-\mathfrak b_C=r(k-m)+p_C+\ind_-(\beta_C|_{\mathcal K_C}).
+\]
+\end{proposition}
+\begin{proof}
+The Dirichlet subspace $H_0^1(D;\R^r)$ has negative index $r(k-m)$ and kernel dimension $rm$. Using a bounded right inverse of the trace, eliminate the Dirichlet orthogonal complement of the kernel, where the shifted form is invertible. The remaining pairing of $u_je_\alpha$ with trace $-\varphi b$ is $-\int_{\partial D}\varphi b_\alpha a_j$. Its rank is $p_C$. It produces $p_C$ hyperbolic pairs (a block of the form $\left(\begin{smallmatrix}0&I\\ I&M\end{smallmatrix}\right)$), each contributing one negative direction. The uncoupled Dirichlet kernel is radical. The remaining trace space is $\mathcal K_C$ with precisely the reduced Helmholtz form. This proves the identity. The smooth compatible traces are dense in their Sobolev trace spaces by finite-codimension correction, so the indices can equally be computed on smooth tests.
+\end{proof}
+Since $\mathcal K$ has codimension $p-p_C$ in $\mathcal K_C$, restriction loses at most that many negative directions. Proposition \ref{commoncal} therefore gives, for some single calibration,
+\begin{equation}\label{upperindex}
+ \ind_-\mathfrak b_C\le r(k-m)+p+\ell-1\le r(k-m)+d.
+\end{equation}
+A sufficient contradiction would be
+\begin{equation}\label{targetindex}
+ \ind_-\mathfrak b_C\ge r(k-m)+p+\ell\quad\text{for every }C\in\calC.
+\end{equation}
+The obstruction to the simple-eigenvalue proof is that vector plane waves do not generally lie in $\mathcal V_C$. Projecting onto the varying line $\R b(s)$ introduces a nontrivial tangential dependence and an uncontrolled Helmholtz energy. Calibration fixes $|b|$ but not its direction. No comparison proving \eqref{targetindex} from the hole deficit or counting surplus is currently established.
+
+\section{A local vector-field identity}
+Define $G_{ij}=\partial_iU\cdot\partial_jU$ and $P=|\nabla U|^2+|U|^2$.
+\begin{proposition}\label{local}
+For every smooth real vector field $X$ on $\overline D$,
+\begin{equation}\label{localform}
+ \mathfrak b_C(X\cdot\nabla U)=\int_D\sum_{j=1}^2(\partial_jX)^tG(\partial_jX)
+ -\int_D(P-A^{-1})\det DX.
+\end{equation}
+In particular, if $X=(\Re F,\Im F)$ with $F$ holomorphic and smooth on $\overline D$, then
+\begin{equation}\label{holform}
+ \mathfrak b_C(X\cdot\nabla U)=\int_D(A^{-1}-|U|^2)|F'|^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $V_i=\partial_iU$. Then $(-\Delta-1)V_i=0$, $V_i=b\nu_i$ on the boundary, and for a unit tangent $\tau$,
+\[
+ \partial_\nu V_i=-\kappa b\nu_i+(\partial_\tau b)\tau_i.
+\]
+Since $b\cdot\partial_\tau b=0$, one has $V_i\cdot(\partial_\nu V_j+\kappa V_j)=0$. Integration by parts in the expanded form of $X_1V_1+X_2V_2$ yields
+\[
+ \mathfrak b_C(X\cdot\nabla U)=\int_D\sum_j(\partial_jX)^tG(\partial_jX)
+ -\int_D(X_1\nabla X_2-X_2\nabla X_1)\cdot J,
+\]
+where $J_i=V_1\cdot\partial_iV_2-V_2\cdot\partial_iV_1$. The Helmholtz equation gives $J=\frac12(\partial_yP,-\partial_xP)$. Since $P=A^{-1}$ on the boundary, another integration by parts gives
+\[
+ \int_D(X_1\nabla X_2-X_2\nabla X_1)\cdot J=\int_D(P-A^{-1})\det DX.
+\]
+This proves \eqref{localform}. For holomorphic $F$, $DX(DX)^t=|F'|^2I$ and $\det DX=|F'|^2$, giving \eqref{holform}.
+\end{proof}
+A negative subspace of the right-hand side of \eqref{localform} of dimension $r(k-m)+p+\ell$ for each calibration would suffice for \eqref{targetindex}. Any negative subspace maps injectively into $\mathcal V_C$. But compactly supported vector fields only give Dirichlet tests, whose negative index is $r(k-m)$. The extra directions must involve the boundary.
+
+\subsection{Relation to the reduced resolvent}
+Let $F$ be single-valued holomorphic, $f=F'$, and use the Hermitian complexification of the form. With $\partial_z=\frac12(\partial_x-i\partial_y)$ set $W=F\partial_zU$. The Helmholtz equation gives
+\[
+ (-\Delta-1)W=fU,\qquad \mathfrak b_C(W)=\frac12\int_D(A^{-1}-|U|^2)|f|^2.
+\]
+The latter follows by applying \eqref{holform} to the real and imaginary vector fields of $W$. If $\int_Dfu_i u_j=0$ for all $i,j$, and $R_\perp$ is the reduced Dirichlet resolvent at $1$, the field $\widetilde W=W-R_\perp(fU)$ is Helmholtz with unchanged trace. Integration by parts gives exactly
+\begin{equation}\label{correction}
+ \mathfrak b_C(\widetilde W)=\frac12\int_D(A^{-1}-|U|^2)|f|^2-\ip{fU}{R_\perp(fU)}.
+\end{equation}
+The resolvent term is the exact energy correction for turning a local test into a Helmholtz solution. This is related to, but not literally identical to, the real conformal response in the handoff,
+\[
+ q_C(f)=\int_D(|U|^2-A^{-1})|f|^2+\ip{2\Re f\, U}{R_\perp(2\Re f\, U)}.
+\]
+The real response uses $2\Re f$, while \eqref{correction} uses $f$ and a complex boundary field, so a comparison must account for this difference. The handoff reduces the positive index of $q_C$ to a finite Schur complement; it does not yet give the required positive lower bound.
+
+\section{Resonant spectral gluing at a hole}
+Let $K$ be the interior of a smooth hole, $G$ the domain obtained by filling it, and $\Gamma=\partial K$. Fix $E>0$. Let $\mathcal T_E\subset H^{1/2}(\Gamma)$ consist of the traces $g$ satisfying
+\[
+ \int_\Gamma g\,\partial_{\nu_D}u=0\quad(u\in\ker(H_D-E)),\qquad
+ \int_\Gamma g\,\partial_{\nu_K}v=0\quad(v\in\ker(H_K-E)).
+\]
+We use real spaces here; the complex version uses the Hermitian pairing. For compatible $g$, let $w_D,w_K$ be its Helmholtz extensions in $D,K$, respectively, orthogonal to the corresponding Dirichlet eigenspaces at $E$, with zero trace on the other boundary components of $D$. Define
+\[
+ \mathcal L_E(g)=\int_D(|\nabla w_D|^2-E|w_D|^2)+\int_K(|\nabla w_K|^2-E|w_K|^2).
+\]
+Away from resonance, this is the sum of the two Dirichlet-to-Neumann forms.
+\begin{proposition}\label{glue}
+With inclusive counts and with the nonpositive index counting nullity,
+\begin{equation}\label{glueeq}
+ N_G(E)-N_D(E)-N_K(E)=\ind_{\le0}\mathcal L_E.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The form $\int_G(|\nabla v|^2-E|v|^2)$ on $H_0^1(G)$ restricts on $H_0^1(D)\oplus H_0^1(K)$ to a form of negative index $N_D^{<}(E)+N_K^{<}(E)$ and nullity $m_D+m_K$. Here $m_D,m_K$ are the multiplicities at $E$. Eliminate the Dirichlet orthogonal complement of the kernel using a bounded right inverse of the interface trace. The remaining pairing between the Dirichlet kernels and interface trace is
+\[
+ (u,v;g)\longmapsto\int_\Gamma g(\partial_{\nu_D}u+\partial_{\nu_K}v).
+\]
+If its rank is $p_\Gamma$, the coupled block contributes $p_\Gamma$ hyperbolic pairs. The uncoupled Dirichlet kernel has dimension $m_D+m_K-p_\Gamma$. The remaining form is exactly $\mathcal L_E$ on $\mathcal T_E$. Thus
+\begin{align*}
+ N_G^{<}(E)&=N_D^{<}(E)+N_K^{<}(E)+p_\Gamma+\ind_-\mathcal L_E,\\
+ m_G&=m_D+m_K-p_\Gamma+\dim\ker\mathcal L_E.
+\end{align*}
+Adding the identities proves \eqref{glueeq}.
+\end{proof}
+At $E=1$, for a first-topology counterexample, put $\delta_K=|K|/(4\pi)-N_K(1)$ and $\delta_G=|G|/(4\pi)-N_G(1)$. Then
+\begin{equation}\label{deficit}
+ \delta_K=S+\delta_G+\ind_{\le0}\mathcal L_1.
+\end{equation}
+The lower-topology conjecture implies $\delta_G\ge0$, so this refines \eqref{holedef}. The exact interface form is scalar and includes the response of the filled hole, whereas the optimizer form is compressed to the varying vector boundary line and includes curvature. A comparison giving \eqref{targetindex} from \eqref{deficit} has not been obtained. Extending the calibration into the hole leaves uncontrolled the tangential variation of $b/|b|$.
+
+\section{The physical-space holonomy and the topology obstruction}
+The simply connected proof of Tang--Wang \cite{TW} uses approximation by Herglotz waves, including the density of traces in its Lemma 4.2. The analogous unrestricted trace density fails on domains with holes. For example, let $D=G\setminus\overline K$ with smooth boundaries and assume the energy is outside the Dirichlet spectrum of $G$. Every entire Helmholtz solution has inner trace determined by its outer trace by the bounded operator $P_{G,K}$ obtained by solving the Dirichlet problem on $G$ and restricting to $\partial K$. Its pair of traces lies in the closed proper graph
+\[
+ \{(g,P_{G,K}g):g\in H^{1/2}(\partial G)\}
+ \subset H^{1/2}(\partial G)\oplus H^{1/2}(\partial K).
+\]
+Runge approximation by singular Helmholtz solutions with poles in the holes repairs the approximation problem but does not directly supply the same square-summable normalized derivative sequence or the same bounded skew-adjoint ODE. A new Hilbert-space realization or relative construction would be needed; simply subtracting the areas of the holes does not prove the resonance correspondence.
+
+\section{A momentum-space holonomy}
+We now consider a different construction that needs no boundary smoothness or topology restriction. The trace identity used below is the area identity for the self-commutator of multiplication on the Dirichlet energy space; we retain it as an input from the earlier research discussion rather than give an independent proof here.
+
+Equip $H_0^1(D;\C)$ with the Dirichlet norm. The map $D_0=2\partial_{\bar z}$ is an isometry onto the closed subspace $\mathcal W=\mathcal V^\perp\subset L^2(D)$, where $\mathcal V$ is the antiholomorphic Bergman space. This follows from integration by parts and the distributional adjoint. Multiplication by $z$ leaves $\mathcal W$ invariant. Write $M=M_z|_{\mathcal W}=X+iY$, with $X,Y$ self-adjoint. Then
+\begin{equation}\label{area}
+ C=[M^*,M]=2i[X,Y]\succeq0,\qquad \Tr C=A/\pi.
+\end{equation}
+The positivity follows from the normal multiplication extension; the trace equality is the stated input. In this section $C$ denotes a self-commutator, not a calibration.
+
+For $\xi=(\xi_1,\xi_2)$ put $\zeta=\xi_1+i\xi_2$ and $D_\zeta=D_0+i\zeta$. Its range is $\mathcal W_\zeta=e^{-ix\cdot\xi}\mathcal W$, by the product rule. Define parallel sections by
+\[
+ s(\theta)\in\mathcal W_{\zeta(\theta)},\qquad s'(\theta)\perp\mathcal W_{\zeta(\theta)}.
+\]
+Writing $s=e^{-ix\cdot\xi}w$ gives the bounded skew-adjoint ODE on the fixed Hilbert space $\mathcal W$,
+\begin{equation}\label{ode}
+ w'=i(X\xi_1'+Y\xi_2')w.
+\end{equation}
+Let $V_t$ be the holonomy around the positively oriented circle $|\xi|=t$, identified with the fixed base point at the origin by radial transport, and put $U_t=V_t^*$.
+\begin{proposition}\label{holonomytrace}
+The radial generator $L_t=-iU_t^*\partial_tU_t$ is nonnegative and trace class, and
+\[
+ \Tr L_t=At,\qquad \int_0^{\sqrt E}\Tr L_t\,\dd t=\frac{AE}{2}.
+\]
+\end{proposition}
+\begin{proof}
+For the parallel equation $\dd w=Bw$, the curvature of $B=iX\,\dd\xi_1+iY\,\dd\xi_2$ is
+\[
+ \dd B-B\wedge B=[X,Y]\,\dd\xi_1\wedge\dd\xi_2
+ =-\tfrac i2 C\,\dd\xi_1\wedge\dd\xi_2.
+\]
+In polar coordinates it is $-itC\,\dd t\wedge\dd\theta/2$. The variation formula for holonomy (with the radial identification canceling the endpoint terms) gives
+\[
+ iV_t^*V_t'=\frac t2\int_0^{2\pi}\mathcal U_{t,\theta}^* C\mathcal U_{t,\theta}\,\dd\theta,
+\]
+where $\mathcal U_{t,\theta}$ are unitary transports from the fixed base point. This is a nonnegative trace-class operator. The generator for the adjoint holonomy is unitarily conjugate to it. Taking traces and applying \eqref{area} proves the result.
+\end{proof}
+The integrated trace has precisely the Weyl coefficient: a multiplicity-preserving resonance correspondence with full positive phase rotations would give $2\pi N_D(E)\le AE/2$. But the direct fixed-vector correspondence is false.
+
+\begin{theorem}[Absence of fixed vectors]\label{nofixed}
+For every bounded planar domain and every $t>0$, $\ker(I-V_t)=\{0\}$, even when $t^2$ is a Dirichlet eigenvalue.
+\end{theorem}
+\begin{proof}
+A fixed vector would give a periodic parallel section $s$ for $\zeta=te^{i\theta}$. Since $D_\zeta^*s'=0$, in distributions
+\[
+ (-2\partial_z-it e^{-i\theta})s'=0.
+\]
+The Fourier expansion $s=\sum_{n\in\mathbb Z}s_ne^{in\theta}$ gives
+\[
+ -2in\partial_zs_n+t(n+1)s_{n+1}=0.
+\]
+Taking $n=0$ and proceeding inductively shows that $s_n=0$ for every $n\ge1$. Parallelism also implies $\langle s,s'\rangle=0$; integrating and using Parseval yields $\sum_n n\|s_n\|^2=0$ (with the inner product linear in the differentiated argument). Hence all $n<0$ coefficients vanish as well. The section is constant in $\theta$ and belongs to $\bigcap_{|\zeta|=t}\mathcal W_\zeta$.
+
+To see that the intersection is trivial, orthogonality to the modulated antiholomorphic Bergman space implies
+\[
+ \int_D s(z)e^{ix\cdot\xi}z^j\,\dd A=0\quad(j\ge0,\ |\xi|=t).
+\]
+Consider the entire function of two complex variables
+\[
+ F(a,b)=\int_D s(z)\exp\bigl(\tfrac i2(bz+a\bar z)\bigr)\,\dd A.
+\]
+For each $|a|=t$, every $b$-derivative at $b=\bar a$ vanishes. The identity theorem in $b$, then in $a$, gives $F\equiv0$. Fourier injectivity gives $s=0$.
+\end{proof}
+Thus the proposed direct correspondence between $\ker(H_D-E)$ and $\ker(I-V_{\sqrt E})$ is impossible. This does not by itself rule out all one-sided eigenphase accumulation or spectral-escape arguments at the essential spectral point $1$. Such an argument would require an additional result that is not supplied here.
+
+\section{A sharp weak Schatten reformulation}
+Keep the orthogonal decomposition $L^2(D)=\mathcal V\oplus\mathcal W$ of the preceding section. Let $T:\mathcal W\to L^2(D)$ be the compact inverse of $2\partial_{\bar z}$ with zero Dirichlet boundary condition. By the energy isometry and the Dirichlet spectral theorem,
+\begin{equation}\label{singular}
+ s_j(T)^2=\lambda_j(D)^{-1}.
+\end{equation}
+\begin{proposition}\label{Schatten}
+Under the trace identity \eqref{area},
+\begin{equation}\label{HS}
+ \|P_{\mathcal V}T\|_{\mathrm{HS}}^2=\frac A{4\pi}.
+\end{equation}
+Consequently P\'olya's conjecture is equivalent to the sharp weak Schatten estimate
+\begin{equation}\label{weakS}
+ \sup_{j\ge1}j\,s_j(T)^2\le\|P_{\mathcal V}T\|_{\mathrm{HS}}^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Define $B=P_{\mathcal V}M_{\bar z}|_{\mathcal W}$. Normality of the full multiplication operator and invariance of $\mathcal W$ give $[M^*,M]=B^*B$. For $g=2\partial_{\bar z}u\in\mathcal W$ with $u\in H_0^1(D)$,
+\[
+ Bg=P_{\mathcal V}(2\bar z\partial_{\bar z}u)
+ =P_{\mathcal V}(2\partial_{\bar z}(\bar zu)-2u)=-2P_{\mathcal V}u.
+\]
+Thus $B=-2P_{\mathcal V}T$. Taking traces and applying \eqref{area} gives \eqref{HS}; \eqref{singular} proves the equivalence.
+\end{proof}
+There is additional structure. Put $K_0=P_{\mathcal W}T$. The product rule gives $TM=M_zT$. In the decomposition $\mathcal V\oplus\mathcal W$, the lower-left block of $M_z$ is $B^*$ and its lower-right block is $M$. Taking the $\mathcal W$ component of the intertwining identity and using $P_{\mathcal V}T=-B/2$ yields
+\begin{equation}\label{commutator}
+ [M,K_0]=\tfrac12 C,\qquad T^*T=K_0^*K_0+\tfrac14 C.
+\end{equation}
+Equivalently the conjecture is
+\begin{equation}\label{operatorineq}
+ \sup_{j\ge1} j\,\lambda_j^\downarrow(4K_0^*K_0+C)\le\Tr C.
+\end{equation}
+This is independent of boundary smoothness, attainment, multiplicity and topology. It involves a compact operator, a hyponormal multiplication operator and a positive trace-class self-commutator. Positivity and the value of the trace alone do not control the additional term $K_0^*K_0$. The needed estimate exploiting the differential structure and \eqref{commutator} is not proved here.
+
+\section{Status and next steps}
+Theorem \ref{simple} rules out simple terminal eigenvalues at smooth multiply connected local minimizers. Propositions \ref{commoncal} and \ref{inertia} reduce the general smooth optimizer problem to the index inequality \eqref{targetindex}; Proposition \ref{local} provides a local test-field realization and Proposition \ref{glue} identifies exactly the deficit at a filled hole. The unresolved step is the construction of enough boundary-generated negative directions for every calibration, including rank-deficient ones, using the positive counting surplus. Smoothness of the hypothetical optimizer remains an independent issue.
+
+The momentum-space construction has positive radial generator and exactly the required trace, but Theorem \ref{nofixed} rules out its direct fixed-vector resonance correspondence. The weak Schatten formulation \eqref{weakS}, or equivalently \eqref{operatorineq}, is an alternative global target that would avoid the entire shape-optimization argument. Neither target has been established.
+
+These notes consolidate the two research responses following the handoff. No numerical claims or computational certificates are used. The full planar Dirichlet P\'olya conjecture is not proved. The earlier attainment and regularity inputs, and the self-commutator trace identity, have not been independently established in this document.
+
+\begin{thebibliography}{9}
+\bibitem{TW} Tang and Wang, preprint containing the simply connected planar Dirichlet P\'olya theorem, Theorem 1.2 and Lemma 4.2, \href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}, as cited in the incoming handoff.
+\bibitem{handoff} Research handoff, \emph{Can a violating P\'olya optimizer be stable?}, 24 November 2026.
+\end{thebibliography}
+\section*{Source provenance}
+Supplied as \path{polya-instability-research.tex}. SHA-256 of the supplied source
+\nolinkurl{32ea064c133dcdaed68c952c6d3a867e933d9aa9897c8f8b649c616e1374c7b0}.
+
+
+\section*{Handoff}
+\begin{description}
+\item[Objective and exact claim.] Test instability at a hypothetical first-violating optimizer and record the momentum-holonomy and weak Schatten formulations.
+\item[Status.] Supplied arguments; the optimizer contradiction is open, and the operator reformulation uses the stated area trace input. The simple-eigenvalue topology restriction also appears in prior project work.
+\item[Hypotheses, conventions, and domain or data regime.] Smooth bounded connected domains for the shape calculations, inclusive Dirichlet counts in the gluing identity, and the last slot of an isolated cluster for the common calibration. The operator construction has no smooth-boundary hypothesis.
+\item[Inputs read and canonical dependencies.] The former optimizer argument, whose signed index test is retained in the \href{2026-11-24-unrestricted-route-tests.tex}{unrestricted-route analysis}, the \href{2026-11-19-stable-simple-eigenvalue-topology.tex}{simple-eigenvalue topology argument}, and \href{2026-11-24-hole-response.tex}{resonant filling and conformal response}.
+\item[Established result or first unresolved implication.] The manuscript gives common-calibration and mixed Robin inertia formulas, a local vector-field identity, and an inclusive gluing identity. The missing step is the bound \eqref{targetindex} for every calibration, including rank-deficient ones, from the genuine surplus. The needed optimizer boundary smoothness is also open in this argument.
+\item[Attempts ruled out, with the precise obstruction.] The momentum-space holonomy has the area generator trace under \eqref{area}, but its fixed space is trivial at positive radii, even at a Dirichlet eigenvalue. Boundary-line compression blocks direct scalar plane-wave tests at multiple eigenvalues.
+\item[Files created or changed.] This standalone run and the corresponding research index entries.
+\item[Numerical evidence and unavailable material.] No numerical input or certificate was supplied.
+\item[Checks actually completed and their limits.] Read the return and checked the overlap with the earlier simple-level theorem and endpoint gluing results. The first-jump and trace inputs were not independently re-established. No independent full proof audit.
+\item[Next decisive calculation or lemma.] Derive boundary-generated negative directions in the mixed curvature Robin form from the interface deficit, with the varying direction of the boundary calibration controlled.
+\end{description}
+
+\end{document}

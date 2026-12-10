@@ -1,0 +1,379 @@
+% Created: 2026-11-19
+% Edited: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{2em}
+\title{Spectral death times under critical thinning of any finite lattice set}
+\author{}\date{19 November 2026}
+\begin{document}\maketitle
+
+For a finite nonempty $S\subset\Z^2$, let $P_S$ be nearest-neighbor
+adjacency divided by four and $L_S=4(I-P_S)$, with killing on exit.
+Counts are inclusive with multiplicities, and are zero for an empty
+set. Fix $E>0$, let $0<t<1$ and put $q=t\log(1/t)$. Give each site
+an independent exponential lifetime of rate $q$. Write $S_\alpha$
+for sites still alive at $\alpha\ge0$. Let $N=N_{L_S}(tE)$ and
+$Z(\alpha)=N_{L_{S_\alpha}}(tE)$. A single deletion decreases the
+count by at most one by principal-submatrix interlacing. Eventually
+all sites have been deleted. List the $N$ times where $Z$ drops in
+\emph{decreasing} order $T_1\ge\cdots\ge T_N$. Put
+\[
+       a_j=\frac{E-\lambda_j(L_S)/t}{4\pi},\qquad 1\le j\le N,
+\]
+where the eigenvalues are in increasing order. A level at the
+threshold has $a_j=0$.
+
+\begin{theorem}\label{main}
+For every fixed $1\le p<\infty$,
+\[
+ \lim_{t\downarrow0}\ \sup_{0<|S|<\infty}
+       \frac{1}{t|S|}\E\sum_{j=1}^{N}|T_j-a_j|^p=0.
+\]
+In particular this gives the normalized one-dimensional Wasserstein
+transport cost for the unsmoothed spectral threshold. No geometric
+or connectivity assumptions are imposed on the deterministic host.
+\end{theorem}
+
+The \href{2026-11-19-wired-forest-count.tex}{wired-forest transfer}
+identifies the supremal small-$t$ lattice counting ratio with the
+sharp continuum Dirichlet ratio. The theorem here determines how
+those lattice levels are lost under a random sequence of site
+deletions; the deterministic sharp upper count is still open.
+
+\section{A closed planar walk and the area of its range}
+
+Use a nearest-neighbor simple walk $X_j$ starting at zero, with
+transition kernel $p_j(x)=\Prob(X_j=x)$. For even $n$, write
+$\E_{\rm br}$ for conditioning on $X_n=0$. Let
+$R_n=|\{X_0,\ldots,X_n\}|$, counting the repeated endpoint only once.
+We will use
+\begin{align}
+ \left\|R_n-\frac{\pi n}{\log n}\right\|_{L^2({\rm br})}
+   &\le \frac{C n}{\log^2 n},\qquad n\ge4 \text{ even},\label{range}\\
+ \E_{\rm br}R_n^{-k}&\le (k+1)!
+       \left(\frac{C\log(2+n)}{n+1}\right)^k,
+                 \qquad k\ge1\ \text{integer}.\label{negative}
+\end{align}
+Here and below constants may increase to cover bounded times.
+
+The rotated coordinates $X_j^{(1)}+X_j^{(2)}$ and
+$X_j^{(1)}-X_j^{(2)}$ are independent one-dimensional sign walks.
+Consequently $p_{2l}(0)=\binom{2l}{l}^2/16^l=1/(\pi l)+O(l^{-2})$,
+$p_{2l+1}(0)=0$, and $\sup_x p_j(x)\le C/(j+1)$ by the same binomial
+bound. Write $G_n(x)=\sum_{j=0}^n p_j(x)$ and $u_n$ for the probability
+of avoiding the origin at times $1,\ldots,n$. The last return up to
+$n$ gives $1=\sum_{j=0}^n p_j(0)u_{n-j}$, hence
+$u_n\le1/G_n(0)$. At time $2n$ split that identity at $j=n$.
+The first part is at most $G_n(0)u_n$ and the remainder is at most
+$(C/n)\sum_{l<n}u_l=O(1/\log n)$. Since
+$G_n(0)=\pi^{-1}\log n+O(1)$, this proves
+$u_n=\pi/\log n+O(1/\log^2 n)$. Reversing the increments before
+time $j$ gives probability $u_j$ of a first visit to the site
+occupied at time $j$. Thus
+\begin{equation}\label{freefirst}
+        \E R_n=\pi n/\log n+O(n/\log^2 n).
+\end{equation}
+For example, to sum the remainder estimates split at $\sqrt n$ and
+use $\sum_{j=1}^n\log(n/j)=O(n)$ on the longer part.
+
+For $h_n(x)=\Prob(\text{hit }x\text{ by time }n)$ the strong Markov
+property gives $h_n(x)G_n(0)\le G_{2n}(x)$. By symmetry and
+convolution,
+\begin{equation}\label{hit}
+ \sum_x G_{2n}(x)^2=\sum_{i,j=0}^{2n}p_{i+j}(0)\le C(n+1),
+ \qquad \sum_x h_n(x)^2\le C(n+1)/\log^2(2+n).
+\end{equation}
+If two independent walks from zero of lengths at most $n$ have
+intersection of ranges of size $J$, then
+$\|J\|_2\le 2\sum_x h_n(x)^2$. Indeed hitting both $x,y$ has
+probability at most
+$h_n(x)h_n(y-x)+h_n(y)h_n(x-y)$ by the two hitting orders.
+Square this bound, sum in $x,y$, and use independence of the walks.
+
+Split a free walk into two halves differing in length by at most
+one. Relative to its midpoint the reversed first path and the forward
+second path are independent walks. The union range is the sum of
+the two range sizes minus the intersection. Writing
+$D_n=\|R_n-\E R_n\|_2$, independence and \eqref{hit} give
+\[
+ D_n\le (D_{\lfloor n/2\rfloor}^2+D_{\lceil n/2\rceil}^2)^{1/2}
+                       +C(n+1)/\log^2(2+n).
+\]
+Induction gives $D_n\le C'(n+1)/\log^2(2+n)$, since the ratio
+of the square root of the two squared half-scale comparison functions
+to the full-scale one tends to $1/\sqrt2$. This proves the free
+version of \eqref{range}.
+
+For a bridge, any specified arc of $m\le3n/4+3$ consecutive increments
+has a distribution dominated by a constant times the free arc law,
+for all sufficiently large $n$. For an initial arc the density is
+$p_{n-m}(-X_m)/p_n(0)$, and conditioning independent increments on
+zero total makes the law cyclically invariant. Split into four cyclic
+blocks of lengths $n/4+O(1)$. Each block range size thus obeys the
+free $L^2$ estimate at its length. Two distinct block ranges lie in
+an arc of at most three such blocks. Their intersection size is at
+most the sum of the ranges in that arc minus its union range. This
+last quantity depends only on the arc increments, by translation
+invariance, even for an arc crossing the bridge endpoint. Its free
+$L^2$ norm is $O(n/\log^2 n)$, by subtracting from each term its
+leading mean in \eqref{freefirst}: the leading means of the finitely
+many blocks sum to that of the arc within $O(n/\log^2 n)$. Arc
+domination transfers the bound. The full bridge union differs from
+the sum of its four ranges by at most the six pairwise intersections,
+proving \eqref{range}.
+
+For \eqref{negative}, let $\ell_x$ count the $n+1$ visits including
+both endpoints. Then $R_n^{-1}\le\sum_x\ell_x^2/(n+1)^2$ and
+$(\sum_x\ell_x^2)^k\le(n+1)^{k-1}\sum_x\ell_x^{k+1}$ by Jensen
+with weights $\ell_x/(n+1)$. On a free path, sorting the $k+1$ visit
+times gives
+\[
+ \E\sum_x\ell_x^{k+1}\le(k+1)!(n+1)G_n(0)^k.
+\]
+Subsequent gaps cost return probabilities; repeated times are allowed.
+For the bridge bound split into two half-arcs and use
+$(a+b)^{k+1}\le2^k(a^{k+1}+b^{k+1})$. The repeated midpoint can
+be counted in both halves for an upper bound. Dominating each half
+by its free law and absorbing constants yields \eqref{negative}.
+
+\section{Uniform mean and concentration of the heat trace}
+
+Fix $s>0$ and take $n$ to be the nearest even integer to $4s/t$.
+For $0\le\alpha\le M$ put $p=e^{-q\alpha}$. Expanding the matrix
+power in closed paths gives, exactly,
+\begin{equation}\label{paths}
+ \E\tr P_{S_\alpha}^n=
+ p_n(0)\sum_{x\in S}\E_{\rm br}
+       [\mathbf1_{x+\mathcal R\subset S}\,p^{R_n}],
+ \qquad \mathcal R=\{X_0,\ldots,X_n\}.
+\end{equation}
+The same expression without the retention factor is $\tr P_S^n$.
+By \eqref{range}, $qR_n=4\pi s+O_{L^2,s}(1/\log(1/t))$.
+Since $p_n(0)/t\to1/(2\pi s)$ along these even times, the difference
+between \eqref{paths} and $e^{-4\pi s\alpha}\tr P_S^n$, divided by
+$t|S|$, is $O_{s,M}(1/\log(1/t))$ uniformly in $S,\alpha$.
+
+For the variance take two independent bridges from $x,y\in S$.
+Their retain-event covariance is $p^{r_1+r_2-j}(1-p^j)\le (1-p)j$
+when the two range sizes are $r_1,r_2$ and their intersection has
+size $j$. The chance that a bridge from zero hits $z$ is at most
+$C h_n(z)$, by dominating its initial half and the reversal of its
+last half. Hence the expected intersection size at any displacement is
+at most $C\sum_z h_n(z-x)h_n(z-y)\le Cn/\log^2 n$ by \eqref{hit}.
+Omitting the two host indicators only increases this covariance bound.
+After the sum over $x,y$ in the trace expansion we get
+\[
+ \operatorname{Var}\!\left(\frac{\tr P_{S_\alpha}^n}{t|S|}\right)
+                     \le C_{s,M}/\log(1/t).
+\]
+This includes hosts of vanishing rescaled area.
+
+The corresponding normalized exponential heat traces obey
+\begin{equation}\label{heat}
+ \sup_{S,\,0\le\alpha\le M}\frac{1}{t|S|}
+ \E\big|\tr e^{-sL_{S_\alpha}/t}-e^{-4\pi s\alpha}
+                      \tr e^{-sL_S/t}\big|\longrightarrow0.
+\end{equation}
+Here are details of replacing the even moment. The spectrum of $P_A$
+for any finite $A\subset S$ is symmetric about zero by the two
+lattice parities. For eigenvalues $y\in(0,1]$, the positive edge
+therefore contributes exactly half of $\tr P_A^n$. Put $z=1-y$.
+Uniformly for $0\le z\le1/2$ and $n=4s/t+O(1)$,
+\[
+ |e^{-(4s/t)z}-(1-z)^n|\le C_s t\,e^{-c_s z/t}.
+\]
+Indeed $-\log(1-z)-z=O(z^2)$ and
+$(z+n z^2)e^{-c n z}\le Cn^{-1}e^{-c'nz}$. For $z\ge1/2$
+both terms cost $O_s(e^{-c_s/t})$ per positive eigenvalue; the
+nonpositive eigenvalues also have exponentially small heat cost.
+Uniformly for every $a>0$, $\tr e^{-aL_A/t}\le C_a t|A|$ for
+small $t$: on $0\le z\le1/2$ compare $e^{-4az/t}$ to
+$(1-z)^{2\lfloor a/t\rfloor}$ using $-\log(1-z)\le2z$, then
+bound that even trace by $|A|p_{2\lfloor a/t\rfloor}(0)$.
+Exponential tails handle the other eigenvalues. Thus replacing half
+the even moment by the heat trace costs $o(t|S|)$, uniformly over
+$A\subset S$. The factor $1/2$ removes the negative edge counted by
+an even power. This proves \eqref{heat}.
+
+\section{Removing the spectral smoothing and controlling late deletions}
+
+Use measures $\mu_0,\mu_\alpha$ with mass $1/(t|S|)$ at each
+rescaled eigenvalue $\lambda_j/t$ of $L_S,L_{S_\alpha}$ respectively.
+Write $\mu_0^{(\alpha)}$ for $\mu_0$ translated to the right by
+$4\pi\alpha$. For every fixed continuous compactly supported
+$f$ on $[0,\infty)$, \eqref{heat} implies
+\[
+ \sup_{S,\,0\le\alpha\le M}
+       \E|\mu_\alpha(f)-\mu_0^{(\alpha)}(f)|\longrightarrow0.
+\]
+Indeed uniformly approximate $f(x)$ to error $\epsilon e^{-x}$ by
+$e^{-x}Q(e^{-x})$ for a polynomial $Q$, by ordinary polynomial
+approximation on $[0,1]$. The normalized heat mass at one is
+bounded independently of the hosts.
+
+Let $Y(\alpha)=\#\{j:\lambda_j(L_S)/t+4\pi\alpha\le E\}$. Bound
+$\mathbf1_{[0,E]}$ above and below by continuous cutoffs differing
+only on $[E-\epsilon,E+\epsilon]$, with $0<\epsilon<E$. The
+preceding estimate, followed by integration over $[0,M]$, gives
+\begin{equation}\label{compact}
+ \lim_{t\downarrow0}\sup_S \frac{1}{t|S|}
+          \int_0^M\E|Z(\alpha)-Y(\alpha)|\,d\alpha=0.
+\end{equation}
+For each initial eigenvalue the set of $\alpha$ for which its
+translated location is in the transition interval has length at
+most $2\epsilon/(4\pi)$. Only initial values at most $E+\epsilon$
+contribute, and their normalized number is uniformly bounded by
+the heat mass. The resulting integrated error is $O_E(\epsilon)$;
+take $t\downarrow0$ before $\epsilon\downarrow0$. This step permits
+arbitrary multiplicities and atomic spectral limits.
+
+For the tail fix $s>0$ and the even $n$ above. For small $t$,
+\[
+ Z(\alpha)\le(1-tE/4)^{-n}\tr P_{S_\alpha}^n .
+\]
+The multiplier is bounded in terms of $s,E$. Put $y=qR_n$. By
+\eqref{negative} there is $c_s>0$ with
+$\E_{\rm br}\exp(c_s/y)\le C_s$ uniformly for small $t$. Formula
+\eqref{paths}, dropping host constraints, now gives for $M\ge1$
+\begin{equation}\label{tail}
+ \frac{1}{t|S|}\int_M^\infty\E Z(\alpha)\,d\alpha
+ \le C_{E,s}\E_{\rm br} [e^{-My}/y]
+ \le C_{E,s}e^{-c'_s\sqrt M}.
+\end{equation}
+For the last inequality absorb $1/y$ with part of $e^{c_s/y}$ and
+use $My+c_s/(2y)\ge\sqrt{2c_sM}$. Similarly, for every fixed
+$p\ge1$ the same bound up to changed constants holds with an extra
+weight $\alpha^{p-1}$ inside the integral: use
+$\int_M^\infty\alpha^{p-1} e^{-\alpha y}\,d\alpha
+ \le C_p y^{-p}e^{-My/2}$. All bounds are uniform in the host.
+
+For decreasing finite lists of nonnegative numbers of the same
+length, the integral of the absolute difference of their survival
+counts is the sum of absolute differences of corresponding entries.
+This follows by summing the indicators of the intervals between
+paired entries: at a given level the two lists have initial segments
+above the level, which are nested. Apply this to $(T_j)$ and $(a_j)$.
+Their survival counts are $Z,Y$ off the finitely many endpoint times.
+Equations \eqref{compact}, \eqref{tail} and $a_j\le E/(4\pi)$ give
+Theorem~\ref{main} for $p=1$. On pairs with $T_j\le M$ and
+$M>E/(4\pi)$ use $|T_j-a_j|^p\le (2M)^{p-1}|T_j-a_j|$. The sum on
+$T_j>M$ is bounded by a constant times
+$M^p Z(M)+p\int_M^\infty\alpha^{p-1}Z(\alpha)\,d\alpha$.
+Monotonicity bounds $M^p Z(M)$ by $2M^{p-1}\int_{M/2}^M Z(\alpha)d\alpha$.
+The normalized expectations vanish as $M\to\infty$ by the tail estimates.
+
+\section{Which single-site deletions change the count?}
+
+For a finite current set $A$, a site $x\in A$ is \emph{pivotal} at
+energy $e$ when $N_{L_A}(e)-N_{L_{A\setminus\{x\}}}(e)=1$.
+For non-eigenvalues of $L_A$ this is exactly
+\begin{equation}\label{green}
+              [(L_A-eI)^{-1}]_{xx}<0.
+\end{equation}
+To check it, first choose an energy avoiding both spectra. The
+one-dimensional Schur complement after removing coordinate $x$ has
+sign equal to that of its reciprocal, the displayed Green entry.
+It is negative exactly when one negative dimension is lost. For an
+inclusive threshold take $e+\epsilon$ with positive sufficiently
+small $\epsilon$. The two counts stabilize to the inclusive ones at
+$e$. If $L_A-eI$ is invertible and its Green entry is zero, the
+entry has strictly positive derivative
+$\|(L_A-eI)^{-1}\delta_x\|^2$ as a function of energy. Its sign to
+the right is positive, giving \eqref{green} also in this case. At
+an eigenvalue of $L_A$ use the right-hand sign of the resolvent in
+\eqref{green}. This includes poles and removable diagonal
+singularities. A nonintegral rational $e$ avoids all eigenvalues of
+all these integer matrices.
+
+With $J(A;e)$ the number of pivotal sites at threshold $e$, the
+memoryless death process gives the exact identity
+\[
+           -\frac{d}{d\alpha}\E Z(\alpha)
+               =q\,\E J(S_\alpha;tE).
+\]
+For each fixed finite host this follows directly from the generator
+of independent single-site deaths (or differentiating its finite
+product law). Thus, against Lipschitz functions of $\alpha$, the
+normalized measure $q\E J(S_\alpha;tE)d\alpha/(t|S|)$ is matched
+by atoms at the initial spectral locations $a_j$, each of weight
+$1/(t|S|)$, with error tending uniformly to zero by
+Theorem~\ref{main}. This conclusion integrates over the deletion
+parameter.
+
+\section{Squares and the frozen-threshold obstruction}
+
+For $S_m=\{1,\ldots,m\}^2$ let $t=\kappa/m^2$, $\kappa>0$ fixed.
+The explicit eigenvalues are $4-2\cos(\pi j/(m+1))-2\cos(\pi k/(m+1))$.
+Thus if $2\pi^2<\kappa E<5\pi^2$, eventually there is just one
+initial level and its single death time converges in $L^p$ to
+$(E-2\pi^2/\kappa)/(4\pi)>0$. At these same energies no individual
+site is initially pivotal for large $m$. Indeed the positive
+normalized ground vector $v$ is bounded by $2/(m+1)$. At any chosen
+site $x$ use the cutoff $\eta(z)=\min(1,\log(1+|z-x|)/\log(1+R))$,
+$R=\sqrt m$. Summing over distance shells gives
+$\sum_{z,i}|\eta(z+e_i)-\eta(z)|^2\le C/\log(1+R)$, since a shell
+of radius $l$ contains $O(l+1)$ edges and the difference is
+$O(((l+1)\log(1+R))^{-1})$. The trial $v\eta$ avoids $x$ and has
+mass squared at least $1-C R^2/m^2$. The discrete ground-state
+identity gives its form minus $\lambda_1\|v\eta\|^2$ as the sum of
+$v(z)v(w)|\eta(z)-\eta(w)|^2$ on interior unordered neighbor pairs.
+This is at most $C/(m^2\log(1+R))$, uniformly in $x$.
+
+In contrast take $t=\lambda_1(L_{S_m})/E$. At this initial inclusive
+threshold all $m^2$ sites are pivotal. Deleting any site strictly
+raises the first eigenvalue: equality would extend a minimizing
+vector by zero to a ground vector on the connected square, whereas
+its ground space is spanned by the strictly positive sine product.
+The only death is the first label, of mean $1/(qm^2)\to0$, in
+agreement with its target time zero. The same all-site phenomenon
+occurs at a non-eigenvalue chosen strictly between the original
+first eigenvalue and the minimum over the finitely many
+single-deletion first eigenvalues (also below the second original
+level). Thus pointwise control of the initial sign count in
+\eqref{green} by $C|S|/\log(1/t)$ is false. Integrating the actual
+pivotal events over the deletion parameter avoids this obstruction.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Match unsmoothed spectral death
+times under critical independent thinning to deterministic translates
+of the initial spectrum, uniformly over finite grid hosts.
+\item[Status.] Theorem~\ref{main}, the single-site sign criterion and
+the frozen-threshold obstruction are proved. Full P\'olya remains open.
+\item[Hypotheses, conventions, and domain or data regime.] Killed
+nearest-neighbor lattice walk, $t\downarrow0$, fixed $E>0$, full
+inclusive spectrum and exponential site clocks of rate $t\log(1/t)$.
+\item[Inputs read and canonical dependencies.] Strategy and failure
+register, and the wired-forest counting reduction. This note proves
+the bridge and thinning estimates directly.
+\item[Established result or first unresolved implication.] Normalized
+ordered death times converge in every fixed finite power. The
+averaged pivotal-site measure approaches the translated initial
+spectral atoms; a sharp upper budget for them is missing.
+\item[Attempts ruled out, with the precise obstruction.] At or just
+above the ground level of a square every site can be pivotal even
+though the initial count is one. At a fixed rescaled first-gap
+level no site need initially be pivotal.
+\item[Files created or changed.] This standalone investigation.
+\item[Numerical evidence and unavailable material.] No numerical
+evidence or external asymptotic for the range is used.
+\item[Checks actually completed and their limits.] Both band edges,
+range normalization, centered fluctuations, inverse moments, tiny
+hosts, unsmoothed endpoints, simultaneous spectral multiplicities,
+Green sign and its one-sided convention were checked. Only the
+random ordering is prescribed, not the outcome of any one deletion.
+\item[Next decisive calculation or lemma.] Couple the local Green
+signs along the actual deletion process strongly enough to bound the
+total spectral mass at the target coefficient.
+\end{description}
+\end{document}

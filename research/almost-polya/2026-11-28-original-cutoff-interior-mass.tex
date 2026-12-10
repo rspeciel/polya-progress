@@ -1,0 +1,484 @@
+% Created: 2026-11-28
+% Edited: 2026-11-28
+% Integrated return: three-conjectures-partial-results.tex
+% SHA-256: 2feceac9e5c64112ea37e71e55042804fe99918f71c99e02a1e255ba3991d78f
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathcal A}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{2em}
+\title{Weighted interior mass at the original lattice cutoff}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a killed lattice field with real weights in $[0,1]$ and a
+first eigenvalue at most $g=7200/718301$ has occupied mass greater than
+$1261.025$. Bilinear interpolation transfers the bound to a continuum
+optimization problem with a radial free boundary. The appendix gives
+an interval certificate for the matching calculation.
+\end{abstract}
+
+\paragraph{Source and scope.}
+This is the original-cutoff estimate from the supplied joint return
+\texttt{three-conjectures-partial-results.tex}. Its source digest is
+recorded in the header. The estimates for
+\href{2026-11-28-mean-loss-square-cuts.tex}{square cuts} and the formula
+for \href{2026-11-28-collective-loss-from-separated-holes.tex}{hole loss}
+are in their dedicated reports.
+The \href{2026-11-28-weighted-faber-krahn-interior.tex}{raised-cutoff estimate}
+allows an extra $10^{-7}$ in energy. The
+\href{2026-11-28-short-boundary-contacts.tex}{free-host proof}
+covers all boundary configurations and pays for two modes per component.
+
+At intake the interval assertions in Appendix~\ref{app:cert} were
+replayed using \texttt{mpmath} 1.3.0. The
+\href{2026-11-28-original-cutoff-interior-mass/check_matching.py}{runnable appendix}
+enclosed the mass expression in $[12.6850286191,12.7045998371]$,
+with endpoints rounded outward. The continuum minimization and
+uniqueness arguments were independently reviewed during the
+free-host proof.
+
+\section{Weighted Faber--Krahn bound}\label{sec:weight}
+On the host $S=\{1,\ldots,23000\}^2$, let $0\le p_z\le1$ and
+$J=\{z:p_z>0\}$. The operator and cost are
+\[
+ H_p=K_J^N+v\diag_{z\in J}(p_z^{-1}-1),\qquad
+ v=\frac9{799},\qquad g=\frac{7200}{718301},
+\]
+\[
+ \cost(p)=\frac{10027}{10000}\sum_zp_z+25B+1300C.
+\]
+Here the form of $K_J^N$ sums squared differences over the unoriented
+nearest-neighbor edges of $S$, with functions extended by zero on
+$S\setminus J$; $B$ counts side incidences and $C$ occupied corners.
+The single-mode cost target is $\cost(p)\ge4\pi/g$ if
+$\lambda_1(H_p)\le g$. The theorem below gives a larger interior cost.
+
+\begin{theorem}[Interior weighted Faber--Krahn bound]\label{thm:interior}
+If $B=0$ and $\lambda_1(H_p)\le g$, then
+\[
+ \sum_zp_z>1261.025,\qquad
+ \cost(p)>1264.40>\frac{4\pi}{g}=1253.671747\ldots.
+\]
+In particular, the conjecture holds for arbitrary interior graded fields,
+including weights not quantized in multiples of $1/4096$.
+\end{theorem}
+
+\subsection{Bilinear interpolation}
+Extend $p$ and a nonnegative first eigenvector $u$ by zero to $\Z^2$.
+Write $\mathcal E(u)=\sum_{z\sim w}(u_z-u_w)^2$, summing each unoriented
+edge once. Since $B=0$, the eigenvalue hypothesis gives
+\begin{equation}\label{eq:discrete}
+ \mathcal E(u)+v\sum_z\frac{u_z^2}{p_z}
+ \le(g+v)\sum_z u_z^2,
+ \qquad \mathcal E(u)\le g\sum_z u_z^2.
+\end{equation}
+We use the convention $0^2/0=0$, with the quotient infinite if its
+numerator is positive and its denominator zero. Let $\widetilde u$ and
+$\widetilde p$ denote the bilinear interpolants on the unit squares of
+the lattice. Then
+\begin{align}
+ \int_{\R^2}\widetilde p&=\sum_zp_z,\label{eq:massinterp}\\
+ \int_{\R^2}|\nabla\widetilde u|^2&\le\mathcal E(u),\label{eq:energyinterp}\\
+ \int_{\R^2}\widetilde u^2&\ge\sum_z u_z^2-\tfrac16\mathcal E(u).
+ \label{eq:norminterp}
+\end{align}
+Indeed, if $K_x,K_y$ are the commuting nonnegative lattice Laplacians
+in the two coordinate directions, the one-dimensional linear
+interpolation mass matrix is $I-K_x/6$ (respectively $I-K_y/6$).
+The two-dimensional mass matrix is their product, giving
+\eqref{eq:norminterp}; the stiffness matrix is
+$K_x(I-K_y/6)+K_y(I-K_x/6)$, giving \eqref{eq:energyinterp}.
+The perspective function $(u,p)\mapsto u^2/p$ is jointly convex on
+$p\ge0$ with the preceding convention. On each square, apply Jensen's
+inequality to the four bilinear basis coefficients and integrate. This gives
+\begin{equation}\label{eq:perspective}
+ \int_{\R^2}\frac{\widetilde u^2}{\widetilde p}
+ \le\sum_z\frac{u_z^2}{p_z}.
+\end{equation}
+Combining \eqref{eq:discrete}--\eqref{eq:perspective} yields
+\[
+ \int|\nabla\widetilde u|^2+v\int(\widetilde p^{-1}-1)\widetilde u^2
+ \le g_*\int\widetilde u^2,
+ \qquad g_*:=\frac{g+v}{1-g/6}-v=0.010059276024\ldots.
+\]
+The relative increase in the threshold is $g_*/g-1=0.003553\ldots$.
+
+\subsection{The continuum minimization problem}
+Put $\nu=v/g_*=1.119770455965\ldots$. After scaling coordinates by
+$\sqrt{g_*}$ and normalizing the eigenfunction in $L^2$, define
+\begin{equation}\label{eq:variational}
+ m(\nu):=\inf\left\{\int_{\R^2}p:\quad
+ \begin{array}{l}
+ 0\le p\le1,\quad u\in H^1(\R^2),\quad \|u\|_2=1,\\[2pt]
+ \displaystyle\int|\nabla u|^2+\nu\int\frac{u^2}{p}\le1+\nu
+ \end{array}\right\}.
+\end{equation}
+The interpolation argument gives
+\begin{equation}\label{eq:link}
+ g_*\sum_zp_z\ge m(\nu).
+\end{equation}
+To prove the desired cost bound, it suffices to show
+\[
+ m(\nu)>\frac{4\pi g_*}{(10027/10000)g}=12.5770720524\ldots.
+\]
+We will obtain $m(\nu)>12.685$.
+
+\paragraph{Existence and rearrangement.}
+At fixed $u\ge0$ and fixed mass of $p$, the minimum of $\int u^2/p$ is
+achieved by $p=\min\{1,u/\alpha\}$, with $\alpha>0$ chosen to give the
+prescribed mass, whenever that mass is smaller than $|\{u>0\}|$.
+Otherwise $p=1$ on $\{u>0\}$ is optimal; excess mass can be placed
+outside this set or discarded when minimizing \eqref{eq:variational}.
+This follows by pointwise minimization of $u^2/p+\alpha^2p$.
+Schwarz rearrangement of $u$, together with the corresponding optimal
+weight, preserves the mass and weighted potential term and decreases the
+Dirichlet energy. Thus a minimizing sequence can be taken nonnegative
+and radially nonincreasing in both variables, with no excess weight.
+
+A finite-mass competitor is given by a sufficiently large disk with
+$p=1$ and its normalized first eigenfunction. Along a minimizing sequence,
+Cauchy--Schwarz gives the uniform bound
+\[
+ \left(\int u\right)^2\le\int p\int\frac{u^2}{p}.
+\]
+For a radial nonincreasing function, $u(r)\le\|u\|_1/(\pi r^2)$.
+Hence the $L^2$ tails are uniformly small. Rellich compactness, the
+uniform $H^1$ bound and a diagonal subsequence give strong $L^2$
+convergence and almost-everywhere convergence of the functions. Bounded
+radial monotone weights have an almost-everywhere convergent subsequence
+by Helly's theorem. Fatou's lemma applies to both the weight mass and
+the lower semicontinuous perspective integrand $u^2/p$. This proves
+attainment of \eqref{eq:variational}.
+
+The energy constraint is saturated: a spatial contraction preserving
+$\|u\|_2$ leaves the potential term unchanged, increases the gradient
+term continuously, and strictly decreases the weight mass. This also
+shows that a minimizer of \eqref{eq:variational} minimizes the energy
+among normalized functions and weights of its fixed mass.
+If the optimal weight is saturated on the entire positivity set, the
+ordinary Faber--Krahn inequality (in its support-measure formulation)
+gives $m(\nu)\ge\pi j_{0,1}^2>18$. In this case the desired bound is
+already true. We therefore consider a minimizer with a nonempty
+unsaturated positive region.
+
+\paragraph{Euler--Lagrange equation and free boundary.}
+For a fixed mass $m$ and $u\in H^1\cap L^1$, the optimal potential term
+has the dual representation
+\begin{equation}\label{eq:dual}
+ \inf_{\substack{0\le p\le1\\\int p=m}}\int\frac{u^2}{p}
+ =\sup_{\alpha\ge0}\left\{\int\bigl(2\alpha|u|
+       +( |u|-\alpha)_+^2\bigr)-\alpha^2m\right\}.
+\end{equation}
+This is the preceding pointwise minimization, with the constraint imposed
+by $\alpha$. In the unsaturated case the maximizing $\alpha$ is unique
+and positive: it solves $\int\min\{1,|u|/\alpha\}=m$.
+For compactly supported variations $u+\epsilon\varphi$, the corresponding
+maximizer converges to $\alpha$ by this equation and $L^1$ convergence.
+The one-sided derivative of \eqref{eq:dual} is therefore obtained by
+differentiating the integrand at the original maximizing $\alpha$
+(using the original and perturbed maximizers as lower and upper bounds
+for the difference quotient).
+
+The energy is homogeneous of degree two in $u$, so its constrained
+Euler multiplier is $1+\nu$. The one-sided derivatives for $\varphi$
+and $-\varphi$ imply that the distribution
+\[
+ -\Delta u+\nu\max\{u,\alpha\}\mathbf 1_{\{u>0\}}-(1+\nu)u
+\]
+has absolute action on $\varphi$ bounded by
+$\nu\alpha\int_{\{u=0\}}|\varphi|$. In particular, its residual on the
+zero set is represented by a bounded function, with no singular part
+on the free boundary. Local elliptic regularity (first in $W^{2,2}$,
+then in $W^{2,q}$ for every finite $q$) gives
+$u\in C^{1,\beta}_{\mathrm{loc}}$ for every $\beta<1$. The function and
+its gradient vanish at the free boundary.
+
+Set $U=u/\alpha$. The radial profile satisfies
+\begin{equation}\label{eq:radial}
+ \begin{cases}
+ U''+r^{-1}U'+U=0,& U>1,\\
+ U''+r^{-1}U'+(1+\nu)U=\nu,&0<U<1.
+ \end{cases}
+\end{equation}
+The two expressions for the right-hand side of $\Delta U$ coincide at
+$U=1$, where the equation also holds. The support is compact: otherwise
+$U(r)\to0$, and for large $r$ the second equation gives
+$(rU')'\ge\nu r/2$, contradicting monotonicity.
+
+There is a nonempty saturated core. Otherwise $0<U\le1$ throughout the
+positivity set, and the mechanical energy
+\[
+ \frac12(U')^2+\frac{1+\nu}{2}U^2-\nu U
+\]
+is nonincreasing, since its derivative is $-(U')^2/r$. It is negative
+at $r=0$ (as $\nu>1$), but zero at the free boundary, a contradiction.
+The equation precludes an interval on which $U=1$. Thus, for some
+$0<a<R$, the weight equals one on the core $r\le a$, equals $U$ on
+$a<r<R$, and vanishes outside. The profile is
+\begin{equation}\label{eq:match}
+ \begin{gathered}
+ U(r)=\frac{J_0(r)}{J_0(a)}\quad (0\le r\le a),\qquad
+ 0<a<j_{0,1},\\
+ U''+r^{-1}U'+(1+\nu)U=\nu\quad(a<r<R),\\
+ U(a)=1,\qquad U'(a)=-\frac{J_1(a)}{J_0(a)},\qquad
+ U(R)=U'(R)=0.
+ \end{gathered}
+\end{equation}
+This derives the graded-disk structure of the original trial from
+continuum optimality, without any lattice rearrangement assertion.
+
+\subsection{Uniqueness of the admissible matching solution}
+Write $k^2=1+\nu$ and $b(a)=J_1(a)/J_0(a)$. For each
+$a\in(0,j_{0,1})$, let $U_a$ solve the annular equation with initial data
+$U_a(a)=1$, $U_a'(a)=-b(a)$. Let $R(a)$ be the first subsequent zero of
+$U_a'$ and $F(a)=U_a(R(a))$. This zero exists by oscillation of the
+nonconstant Bessel solution $U_a-\nu/k^2$. It is a nondegenerate minimum:
+if $U_a'=U_a''=0$, uniqueness would make $U_a$ the constant equilibrium;
+and the derivative starts negative. Thus $R$ and $F$ are continuously
+differentiable. The admissible matches are precisely the zeros of $F$.
+
+At a zero of $F$, the mechanical-energy identity on the annulus gives
+$b(a)^2>\nu-1$. Since $b$ is strictly increasing before $j_{0,1}$ and
+$b(0.6)<\sqrt{\nu-1}$, we have $a>0.6$. Monotonicity of $b$ follows, for
+example, from the Bessel product for $J_0$, or its Riccati equation
+$b'=1-b/r+b^2$ (a first zero of $b'$ would have $b''=b/r^2>0$).
+The inequality at $0.6$ follows directly from the alternating series.
+
+We also claim that
+\begin{equation}\label{eq:width}
+ R-a\le\frac{\arccos(-1/\nu)}{\sqrt{1+\nu}}<1.84.
+\end{equation}
+Indeed, put $W(x)=U_a(R-x)$. Then $W(0)=W'(0)=0$ and
+\[
+ W''+k^2W=\nu+\frac{W'}{R-x},\qquad W'\ge0.
+\]
+For $x\le\pi/k$ within the annulus, Duhamel's formula gives
+$W(x)\ge\nu(1-\cos(kx))/k^2$. The latter function reaches one at the
+right-hand side of \eqref{eq:width}; $W<1$ before the core is reached.
+This proves the claim.
+
+Differentiate $U_a$ with respect to $a$ at fixed $r$, writing
+$V=\partial_aU_a$. The initial data and the Riccati equation give
+\[
+ V''+r^{-1}V'+k^2V=0,\qquad V(a)=b(a),\qquad V'(a)=-b(a)^2.
+\]
+The Wronskian identity
+\[
+ \bigl[r(U_aV'-U_a'V)\bigr]'=-\nu rV
+\]
+has zero boundary terms at an admissible match, and hence
+\begin{equation}\label{eq:meanV}
+ \int_a^R rV(r)\dd r=0.
+\end{equation}
+But $Y=\sqrt r\,V$ solves
+$Y''+(k^2+1/(4r^2))Y=0$. Consecutive zeros on $[a,R]$ are separated by
+at least $\pi/\sqrt{k^2+1/(4(0.6)^2)}>1.87$, by Sturm comparison.
+In view of \eqref{eq:width}, $V$ has at most one zero on the annulus.
+Since $V(a)>0$, \eqref{eq:meanV} forces $V(R)<0$. Consequently
+\[
+ F'(a)=V(R(a))<0\qquad\text{at every zero of }F.
+\]
+Every zero is a strictly downward crossing, so there is at most one.
+
+\subsection{Numerical enclosure and the occupied mass}\label{sec:cert}
+We enclose the unique matching solution by
+\begin{equation}\label{eq:enclosure}
+ 1.44848<a<1.44849,\qquad 2.899<R<2.901.
+\end{equation}
+For completeness, the interval calculation is specified below and
+reproducible code is included in Appendix~\ref{app:cert}. It uses only
+power series and rational parameters, with outward-rounded arithmetic.
+
+Writing $U_a(x+h)=\sum_{n\ge0}c_nh^n$ about a positive center $x$, the
+annular equation gives the recurrence
+\begin{equation}\label{eq:recurrence}
+ \begin{aligned}
+ x(n+1)(n+2)c_{n+2}={}&-(n+1)^2c_{n+1}\\
+ &-k^2(xc_n+c_{n-1})+\nu(x\delta_{n0}+\delta_{n1}),
+ \end{aligned}
+\end{equation}
+where $c_{-1}=0$. Start from $c_0=1$, $c_1=-b(a)$, enclosing the Bessel
+ratio by its alternating series. Use Taylor polynomials through degree
+55 with two steps of length $1/2$ and a final step of length at most
+$1/2$. At each center the enclosures of $|U_a|$ and $|U_a'|$ are less
+than 3. On the complex disk of radius one about $x\ge1.44848$, the
+first-order system for $(U_a,U_a')$ has maximum-row-sum norm less than
+5 and inhomogeneity of norm less than 2. Integration along radial
+segments gives the bound $5e^5<750$ for the solution on that disk.
+Cauchy's estimate therefore bounds $|c_n|$ by 750. At $|h|\le1/2$,
+the omitted tails in the value and derivative are smaller than
+$10^{-11}$ and $10^{-9}$, respectively. These conservative errors
+are added after every step.
+
+Put $a_-=1.44848$, $a_+=1.44849$, $I=[a_-,a_+]$,
+$R_-=2.899$, $R_+=2.901$. The following table gives outward-rounded
+intervals (the indicated bounds for a range of arguments hold uniformly).
+\[
+\begin{array}{c|c|c}
+ \text{quantity}&\text{lower bound}&\text{upper bound}\\ \hline
+ U_a'(R_-),\ a\in I &-0.001437&-0.000867\\
+ U_a'(R_+),\ a\in I & 0.000801& 0.001374\\
+ U_{a_-}(2.900)&3.481\cdot10^{-6}&3.487\cdot10^{-6}\\
+ |U_{a_-}'(r)|,\ R_-\le r\le R_+&0&0.001295\\
+ U_{a_+}(2.900)&-3.239\cdot10^{-6}&-3.234\cdot10^{-6}
+\end{array}
+\]
+To verify that the critical point bracketed by the first two rows is
+indeed the first one, differentiate the annular equation in $r$:
+$\sqrt r\,U_a'$ solves the equation with coefficient
+$k^2-3/(4r^2)\le k^2$. Two consecutive zeros must be separated by at
+least $\pi/k>2.15$, whereas $R_+-a_-<1.46$. Hence $R(a)\in(R_-,R_+)$
+throughout $I$. The third and fourth rows imply
+$F(a_-)>3.481\cdot10^{-6}-0.001295\cdot0.001>0$. The last row gives
+$F(a_+)\le U_{a_+}(2.900)<0$, since the first minimum is the minimum
+on the bracket. Continuity and the uniqueness argument now establish
+\eqref{eq:enclosure}.
+
+The weight mass is determined without quadrature. Integrating
+$(rU')'+k^2rU=\nu r$ over the annulus and using the matching conditions gives
+\begin{equation}\label{eq:mass}
+ m(\nu)=\pi a^2+2\pi\int_a^R rU(r)\dd r
+ =\pi\left(a^2+\frac{\nu(R^2-a^2)-2ab(a)}{1+\nu}\right),
+\end{equation}
+provided the minimizer is in the unsaturated case; the saturated case
+was already settled. Substitution of the intervals in
+\eqref{eq:enclosure} gives the conservative enclosure
+\[
+ 12.68502<m(\nu)<12.70461.
+\]
+For orientation, the floating-point matching solution is
+$a\simeq1.44848518$, $R\simeq2.90002875$, with
+$m(\nu)\simeq12.69508844$; these approximations are not needed.
+In either case, $m(\nu)>12.685$. Thus \eqref{eq:link} yields
+\[
+ \sum_zp_z>\frac{12.685}{g_*}>1261.025,
+\]
+which proves Theorem~\ref{thm:interior}. The occupied mass required by
+the conjecture for an interior field is only
+$4\pi/((10027/10000)g)=1250.295947\ldots$.
+The rigorous lower bound retains a relative margin of approximately
+$0.86\%$ after interpolation. A sampled graded-disk trial had occupied
+mass approximately $1266.24$ in a floating-point calculation.
+
+\appendix
+\section{Reproducible interval certificate}\label{app:cert}
+The following Python code uses the outward-rounded interval arithmetic
+of \texttt{mpmath.iv}. It implements \eqref{eq:recurrence}, with degree
+55, and the error bounds proved in Section~\ref{sec:cert}. For the
+Bessel series, 25 terms suffice: the first omitted term of $J_0$ is
+less than $5\cdot10^{-58}$ for the arguments used, and that of $J_1$
+is smaller still. The added interval $[-10^{-55},10^{-55}]$ bounds
+both alternating remainders. The assertions check the numerical
+inequalities used in the proof. The interval mass calculation uses
+\eqref{eq:mass}, not quadrature.
+
+\small
+\begin{verbatim}
+from mpmath import iv
+iv.dps = 40
+I = iv.mpf
+v = I(9)/799
+g = I(7200)/718301
+gs = (g+v)/(1-g/6)-v
+nu = v/gs
+k2 = 1+nu
+err = I(['-1e-11','1e-11'])
+derr = I(['-1e-9','1e-9'])
+
+def b(a):
+    z = a*a/4
+    def j(n):
+        s, term = I(0), (a/2)**n
+        for i in range(25):
+            s += term
+            term *= -z/((i+1)*(i+n+1))
+        return s+I(['-1e-55','1e-55'])
+    return j(1)/j(0)
+
+def step(x,u,d,h):
+    assert abs(u) < 3 and abs(d) < 3
+    assert abs(h) <= I('0.5')
+    c = [u,d]
+    for n in range(54):
+        prev = c[n-1] if n else 0
+        source = x if n == 0 else 1 if n == 1 else 0
+        c.append((-(n+1)**2*c[n+1]-k2*(x*c[n]+prev)
+                  +nu*source)/(x*(n+1)*(n+2)))
+    p, q = c[-1], 55*c[-1]
+    for n in range(54,-1,-1):
+        p = p*h+c[n]
+        if n:
+            q = q*h+n*c[n]
+    return p+err, q+derr
+
+def evaluate(a,R):
+    x,u,d = a,I(1),-b(a)
+    for i in range(2):
+        u,d = step(x,u,d,I('0.5'))
+        x += I('0.5')
+    return step(x,u,d,R-x)
+
+def enclosed(x,lo,hi):
+    assert x > I(lo) and x < I(hi)
+
+a0,a1 = I('1.44848'),I('1.44849')
+a = I(['1.44848','1.44849'])
+r0,r1,rc = I('2.899'),I('2.901'),I('2.900')
+r = I(['2.899','2.901'])
+enclosed(evaluate(a,r0)[1],'-0.001437','-0.000867')
+enclosed(evaluate(a,r1)[1],'0.000801','0.001374')
+enclosed(evaluate(a0,rc)[0],'3.481e-6','3.487e-6')
+assert abs(evaluate(a0,r)[1]) < I('0.001295')
+enclosed(evaluate(a1,rc)[0],'-3.239e-6','-3.234e-6')
+M = iv.pi*(a*a+(nu*(r*r-a*a)-2*a*b(a))/k2)
+enclosed(M,'12.68502','12.70461')
+assert I('12.685')/gs > I('1261.025')
+print(M)
+\end{verbatim}
+\normalsize
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Quantify the mass required by a first
+mode at the original cutoff $g$.
+\item[Status.] Proved with an interval enclosure for the radial match.
+\item[Hypotheses, conventions, and domain or data regime.] Real cell
+weights, killed lattice edges, finite nonempty support, and an inclusive
+cutoff. The proof of Theorem~\ref{thm:interior} uses zero extension and
+applies to finite killed lattice fields independently of the host size.
+\item[Inputs read and canonical dependencies.] The original joint
+return supplies the bilinear transfer, radial minimization and interval
+program. The
+\href{2026-11-24-cell-fractions-and-neumann-cuts.tex}{cell-fraction transfer}
+already gave the one- and two-mode interior costs.
+\item[Established result or first unresolved implication.] The original
+cutoff requires $M>1261.025$. The free-host proof extends the weighted
+cost inequality through two modes per occupied component.
+\item[Attempts ruled out, with the precise obstruction.] Reflection
+alone uses twice or four times the mass, leaving insufficient cost for
+short free-side contacts. The free-host proof uses a boundary Schur
+complement for those configurations.
+\item[Files created or changed.] This TeX source and its adjacent
+\texttt{check\_matching.py}, moved with its contents unchanged.
+\item[Numerical evidence and unavailable material.] The shooting values
+reported for orientation are floating-point approximations. The mass
+lower bound uses the interval assertions in the appendix.
+\item[Checks actually completed and their limits.] The interval
+certificate was replayed at intake and again during the free-host
+proof, which independently reviewed the continuum arguments.
+\item[Next decisive calculation or lemma.] On a connected free-host
+field, determine whether $\lambda_3(H_p)\le g$ forces
+$\cost(p)\ge12\pi/g$. The all-rank test remains open.
+\end{description}
+\end{document}

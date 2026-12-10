@@ -1,0 +1,1409 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; product_modulation_roadmap.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Open target}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\nuF}{\frac{\dd p}{(2\pi)^2}}
+\title{A roadmap to full planar Dirichlet \Polya\\
+\large Global modulation, compensated Jacobians, and a common Hodge identity}
+\author{Self-contained research handoff}
+\date{14 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+The objective is $|D|\lambda_k(D)\ge4\pi k$ for every nonempty bounded
+open planar set, with all multiplicities. This document specifies a
+research program aimed at that full theorem. It contains the mathematical
+inputs needed to begin, proofs of the central reductions and identities,
+explicit uniformly bounded tail variables, two concrete analytic closure
+targets, and a sequence of tasks leading from finite certificates to an
+all-rank proof. The principal bridge is a whole-plane Hodge identity for
+eigenfunction currents: it couples first product moments to the same
+Euclidean Fourier data and negative Jacobian moments. Their joint
+spectral measure has a mass bound linear in the occupied rank. This
+removes a genuine truncation obstruction, but does not yet imply sharp
+counting. Every remaining closure assertion is labeled open or
+conditional. No access to another document or project directory is
+required.
+\end{abstract}
+\tableofcontents
+
+\section{The task and what would count as completion}
+Let $H_D=-\Delta_D$ be the Friedrichs Dirichlet Laplacian on a nonempty
+bounded open $D\subset\R^2$, let $A=|D|$, and enumerate its eigenvalues
+with multiplicities:
+\[
+ 0<\lambda_1\le\lambda_2\le\cdots.
+\]
+The objective is
+\begin{equation}\label{polya}
+ A\lambda_k\ge4\pi k\quad(k\in\N).
+\end{equation}
+Equivalently, the inclusive count
+$N_{\le}(E)=\#\{j:\lambda_j\le E\}$ must satisfy
+$N_{\le}(E)\le AE/(4\pi)$.
+The desired conclusion has no connectivity, smoothness, convexity,
+simple-connectivity, finite-hole-number, or spectral-gap assumption.
+
+The route is to combine three kinds of information \emph{on the same
+eigenfunctions}: their multiplication algebra, the global Euclidean
+modulation group, and the compensated algebra of planar Jacobians.
+Their separate inequalities are insufficient. This handoff makes the
+coupling explicit and identifies the quantitative step still missing.
+
+\paragraph{Established inputs.}
+The reductions, product identities, Wente bound, Hodge identity, and
+tail bounds proved below may be used after checking their conventions.
+They are not claims that the desired final inequality follows.
+
+\paragraph{Open assertions.}
+The positive certificates and rational-trace inequalities in
+Sections \ref{dual-route}--\ref{trace-route} are targets to prove.
+They are not available lemmas. One may replace their proposed ansatz,
+but must retain an exact implication to \eqref{polya}.
+
+\paragraph{Criteria for the unrestricted claim.}
+Do not stop after verifying a square, cylinder, annulus, low rank, or
+finite numerical instance. Those are tests of identities and
+relaxations. Completion requires one of the following:
+\begin{enumerate}
+\item a domain-independent proof of \eqref{polya};
+\item a parameterized certificate theorem which excludes every strict
+violation, with all ranks and positive margins covered;
+\item a genuine bounded planar counterexample with rigorous spectral and
+area control.
+\end{enumerate}
+An abstract feasible spectrum, a failed relaxation, or a reconstruction
+of the original domain class is not the third or first outcome.
+If a proposed intermediate statement is false, identify exactly which
+assumption it violates and continue with a corrected formulation.
+
+\section{Reductions with the correct quantifiers}\label{reductions}
+\subsection{Smooth domains and complete spectral cuts}
+It suffices to prove \eqref{polya} on smooth bounded domains, allowing
+disconnected ones. Indeed, smooth inner exhaustion and density of
+$C_c^\infty(D)$ in $H_0^1(D)$ give
+\[
+ |D_n|\longrightarrow |D|,\qquad
+ \lambda_j(D_n)\longrightarrow\lambda_j(D)
+\]
+for each fixed $j$. The min--max principle proves the eigenvalue
+convergence by approximating a finite trial space.
+
+If a strict violation exists at rank $j$, choose an energy
+\[
+ \lambda_j<E<4\pi j/A
+\]
+outside the spectrum. Set $k=N_{\le}(E)$. Then
+$AE<4\pi k$ and the occupied subspace is a complete spectral cut.
+There is a positive two-sided gap about $E$. A sufficiently advanced
+smooth inner approximation preserves that count, a smaller positive
+gap, and a positive deficit. Dilating by $\sqrt E$ normalizes the
+threshold to $1$ and changes the area to $AE$.
+
+\begin{lemma}[A sufficient parameter family]\label{parameter-family}
+To prove \eqref{polya}, it is enough to exclude, for every
+$k\in\N$ and positive rational $\delta,\gamma,R$, all smooth bounded
+domains satisfying
+\begin{equation}\label{bad-class}
+ D\subset B_R(0),\quad A\le4\pi k(1-\delta),\quad
+ \lambda_k\le1-\gamma,\quad\lambda_{k+1}\ge1+\gamma.
+\end{equation}
+The certificate and its size may depend on $k,\delta,\gamma,R$.
+\end{lemma}
+\begin{proof}
+Apply the preceding construction to a strict counterexample. Its
+normalized deficit, two-sided spectral gap, and containing radius
+admit the stated rational bounds.
+\end{proof}
+
+The lemma does \emph{not} claim a uniform bound on any of these
+parameters. In particular, a finite list of parameter values is not
+enough. One needs a proof valid for arbitrary parameters, or a
+certificate-producing procedure with a proved termination theorem
+for every admissible quadruple.
+
+Alternatively normalize $E=\lambda_k$ and work without a gap, even
+when the chosen rank cuts an eigenspace. Then exterior spectral
+localizers must be valid on the \emph{closed} interval $[1,\infty)$.
+Avoid dividing by $\lambda_{k+1}-\lambda_k$. The complete-cut route
+\eqref{bad-class} is usually simpler for a finite proof search.
+
+\subsection{Disconnected sets and inactive components}
+Counting is additive over components. If a disconnected set violates
+the counting inequality, at least one component does. Alternatively,
+at a fixed threshold discard components whose first eigenvalue exceeds
+the threshold: the count is unchanged and area decreases. At most
+$k$ active components remain in a rank-$k$ cut.
+
+Neither observation makes Jacobians nonzero on every cut. Ground
+states on disjoint components can give identically zero occupied
+Jacobian data. Any lower bound on a Jacobian quantity must allow that
+case, usually by combining it with another remainder.
+
+\subsection{A baseline bound, proved from the normalized frame}
+Let $u_1,\ldots,u_k$ be orthonormal Dirichlet eigenfunctions and define
+$b_i(p)=\int_D e^{ip\cdot x}u_i(x)\dd x$. Bessel and Plancherel give
+\[
+ F(p):=\sum_{i\le k}|b_i(p)|^2\le A,\qquad
+ \int F\,\nuF=k,\qquad
+ \int |p|^2F\,\nuF=\sum_{i\le k}\lambda_i.
+\]
+Filling a centered disk to height $A$ minimizes the last integral:
+\begin{equation}\label{li-yau}
+ \sum_{i\le k}\lambda_i\ge\frac{2\pi k^2}{A}.
+\end{equation}
+This proves the baseline $A\lambda_k\ge2\pi k$ without an external
+spectral theorem. Under \eqref{bad-class}, one can restrict to
+$2\pi k\le A<4\pi k$ and $\lambda_1\ge1/(2k)$.
+The available parameter bounds are useful for a fixed-$k$ search; they
+do not prove the factor of two still missing.
+
+\section{A single compatible system of variables}\label{variables}
+Use real orthonormal eigenfunctions throughout. Their zero extensions
+belong to $H^1(\R^2)$. Write
+\[
+ q(f,g)=\int_D\nabla f\cdot\nabla\overline g,\qquad
+ \Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\ldots).
+\]
+The Fourier convention is the \emph{plus} convention
+$\widehat f(p)=\int_{\R^2}e^{ip\cdot x}f(x)\dd x$.
+Thus $\widehat{\partial_\alpha f}=-ip_\alpha\widehat f$ and
+Plancherel uses $\dd p/(2\pi)^2$.
+
+\begin{center}
+\begin{tabular}{p{0.21\textwidth}p{0.70\textwidth}}
+$a_r$ & $\int_Du_r$: the coefficients of the constant function.\\
+$c_{ijr}$ & $\int_Du_i u_j u_r$: the symmetric multiplication tensor.\\
+$b_i(p)$ & $\widehat{u_i}(p)$.\\
+$M_{ij}(p)$ & $\widehat{u_i u_j}(p)$, the matrix of $U_pf=e^{ip\cdot x}f$.\\
+$D^\alpha_{ij}$ & $\int_Du_i\partial_\alpha u_j$: derivative matrices.\\
+$J_{ij}$ & $\Jac(u_i,u_j)=u_{i,x}u_{j,y}-u_{i,y}u_{j,x}$.\\
+$\beta_{ijr}$ & $\langle J_{ij},u_r\rangle$: an antisymmetric tensor.\\
+$B_{ij}(p)$ & $\widehat{J_{ij}}(p)$, defined directly in the plane.\\
+$V_{ij}$ & $u_i\nabla u_j-u_j\nabla u_i$: an eigenfunction current.
+\end{tabular}
+\end{center}
+
+The constant is in $L^2(D)$, but not in the Dirichlet form domain.
+Never insert $a$ as a zero-energy Dirichlet eigenvector.
+All sums without a cutoff run through the complete spectrum.
+
+\subsection{The unit, multiplication, and first energy crossing}
+The boundedness of Dirichlet eigenfunctions follows from the heat
+bound used below. Consequently $u_i u_j\in H_0^1(D)$ on every bounded
+open set, even if second derivatives are unavailable. Parseval gives
+\begin{gather}
+ \sum_r a_r^2=A,\qquad \sum_r a_rc_{ijr}=\delta_{ij},\label{unit}\\
+ Q_{ij,kl}:=\sum_r c_{ijr}c_{klr}
+ =\int_Du_iu_ju_ku_l
+ =Q_{ik,jl}=Q_{il,jk},\label{cross}\\
+ L_{ij,kl}:=\sum_r\lambda_rc_{ijr}c_{klr}
+ =q(u_i u_j,u_k u_l).\label{Ldef}
+\end{gather}
+Every displayed series is absolutely convergent. Testing each
+eigenvalue equation against the product of the other three factors
+and adding gives
+\begin{equation}\label{energy-cross}
+ L_{ij,kl}+L_{ik,jl}+L_{il,jk}
+ =(\lambda_i+\lambda_j+\lambda_k+\lambda_l)Q_{ij,kl}.
+\end{equation}
+In particular $L_{ii,ii}=(4\lambda_i/3)Q_{ii,ii}$.
+The proof uses bounded $H_0^1$ products, not unproved boundary regularity.
+
+\subsection{The normalized global modulation module}
+On the full Hilbert space,
+\begin{gather}
+ M(p+q)=M(p)M(q),\quad M(0)=I,\quad M(-p)=M(p)^*,\label{group}\\
+ b(p)=M(p)a,\quad b(p+q)=M(p)b(q),\quad \|b(p)\|_{\ell^2}^2=A,\label{orbit}\\
+ \int b_i(p)\overline{b_j(p)}\,\nuF=\delta_{ij},\label{frame}\\
+ M_{ij}(p)=\sum_r c_{ijr}b_r(p)
+ =\frac1{(2\pi)^2}\int b_i(q)b_j(p-q)\dd q.\label{factor}
+\end{gather}
+The sums in \eqref{factor} are absolutely convergent at each $p$.
+The convolution is also justified by Cauchy--Schwarz.
+The same $M$ occurs in the group, product, and energy equations; choosing
+independent realizations would remove the essential constraint.
+
+First product moments have the global representation
+\begin{equation}\label{fourier-products}
+ \int |p|^{2m}M_{ij}(p)\overline{M_{kl}(p)}\,\nuF
+ =\sum_r\lambda_r^m c_{ijr}c_{klr},\qquad m=0,1.
+\end{equation}
+For smooth domains $m=2$ also holds because $u_i u_j$ has zero value
+and zero normal derivative. The main program below uses only $m\le1$.
+
+\subsection{Derivative covariance without unbounded-coordinate mistakes}
+The derivative matrices are real skew-symmetric and satisfy, as forms
+on finite spectral vectors,
+\begin{gather}
+ \sum_{\alpha=x,y}(D^\alpha)^*D^\alpha=\Lambda,\label{Denergy}\\
+ D^\alpha_{ij}=-i\int p_\alpha
+       \overline{b_i(p)}b_j(p)\,\nuF,\label{Dfourier}\\
+ M(p)^*\Lambda M(p)=\Lambda+|p|^2I-2i\sum_\alpha p_\alpha D^\alpha.
+ \label{gauge}
+\end{gather}
+Equation \eqref{gauge} means equality of the corresponding finite
+quadratic forms, with complete weighted spectral sums. It follows by
+expanding $\nabla(e^{ip\cdot x}f)$; multiplication by the exponential
+preserves $H_0^1(D)$. It does not mean that the derivative maps
+$H_0^1(D)$ back into itself.
+
+For example every real eigenfunction satisfies
+\[
+ \sum_r\lambda_r|M_{ri}(p)|^2=\lambda_i+|p|^2.
+\]
+Neither $\sum_r\lambda_r|b_r(p)|^2<\infty$ nor a Dirichlet energy
+identity for $e^{ip\cdot x}$ alone is asserted.
+
+\section{Compensated Jacobians and their forced Fourier coupling}
+\subsection{A self-contained energy estimate}\label{wente}
+For the dual of the Dirichlet energy norm,
+\begin{equation}\label{wente-bound}
+ \|\Jac(f,g)\|_{H^{-1}_D}^2
+ \le\frac{q(f)q(g)-q(f,g)^2}{2\pi},
+ \qquad f,g\in H_0^1(D)\text{ real}.
+\end{equation}
+The same estimate holds in the whole-plane homogeneous energy dual
+for their zero extensions. The constant is explicit, not claimed
+optimal for this energy estimate.
+
+Here is a proof sufficient for all boundary regimes in this document.
+For $f,g\in C_c^\infty(\R^2)$, the logarithmic potential
+\[
+ w(x)=-\frac1{2\pi}\int\log|x-y|\Jac(f,g)(y)\dd y
+\]
+solves $-\Delta w=\Jac(f,g)$. In polar coordinates centered at $x$,
+integration by parts in radius gives
+\[
+ w(x)=\frac1{2\pi}\int_0^\infty\frac{\dd r}{r}
+       \int_0^{2\pi}(f-\overline f(r))g_\theta\dd\theta.
+\]
+The endpoint terms vanish: the angular integral is $O(r^2)$ at zero
+and vanishes at large radius. Circle Wirtinger and Cauchy--Schwarz
+give $\|w\|_\infty\le(2\pi)^{-1}\|\nabla f\|_2\|\nabla g\|_2$.
+Since the source has integral zero, the potential and its gradient
+decay sufficiently at infinity for
+\[
+ \int|\nabla w|^2=\int w\Jac(f,g)
+ \le\frac1{2\pi}\|\nabla f\|_2^2\|\nabla g\|_2^2.
+\]
+Restricting the energy-dual variational problem to zero extensions of
+$H_0^1(D)$ test functions only decreases its norm. Density and
+bilinearity extend the bound to arbitrary $H_0^1(D)$ pairs. Replacing
+$g$ by $g-q(f,g)f/q(f)$ gives \eqref{wente-bound}; the zero-energy
+case is immediate. The classical Wente estimate and its sharp
+$L^\infty$ constant are discussed in \cite{Topping}; the argument here
+does not import a boundary-regularity hypothesis from that source.
+
+\subsection{The spectral tensor and fixed-anchor bounds}
+The tensor $\beta_{ijr}$ is totally antisymmetric. This follows from
+\[
+ \int h\Jac(f,g)=\int f\Jac(g,h)=\int g\Jac(h,f)
+\]
+for compactly supported smooth triples and passage to $H_0^1$ using
+\eqref{wente-bound}. In particular,
+\begin{equation}\label{beta-bound}
+ \sum_r\frac{\beta_{ijr}^2}{\lambda_r}
+ =\|J_{ij}\|_{H^{-1}_D}^2\le\frac{\lambda_i\lambda_j}{2\pi}.
+\end{equation}
+The product rule gives the absolutely convergent crossing identity
+\begin{equation}\label{poisson-cross}
+ \sum_r c_{ijr}\beta_{rkl}
+ =\sum_r c_{ilr}\beta_{jkr}+\sum_r c_{jlr}\beta_{ikr}.
+\end{equation}
+Convergence uses the first product moment and the negative Jacobian
+moment. No nested-Jacobian identity is imposed without a separate
+domain and convergence argument.
+
+For a finite real vector $x$, let $f=\sum_i x_i u_i$, $E_x=x^T\Lambda x$,
+$v=\Lambda x$, and $\beta^x_{jr}=\sum_i x_i\beta_{ijr}$. Then
+\begin{equation}\label{anchor}
+ 0\preceq W_D^x:=
+ \left(\sum_r\frac{\beta^x_{jr}\beta^x_{lr}}{\lambda_r}\right)_{jl}
+ \preceq U^x:=\frac{E_x\Lambda-vv^T}{2\pi}.
+\end{equation}
+The same upper bound holds for the whole-plane inverse-energy Gram.
+This is a fixed-anchor statement. It must not be replaced by an
+unproved rank-independent estimate for every two-form of indices.
+
+\subsection{The Jacobian cannot be an independent free variable}
+Define $B_{ij}(p)$ as the actual plane Fourier transform of $J_{ij}$.
+The following equations tie it to the same $b,M,D^\alpha$:
+\begin{align}
+ B_{ij}(p)
+ &=-i\bigl[p_x(M(p)D^y)_{ij}-p_y(M(p)D^x)_{ij}\bigr],\label{B-MD}\\
+ &=-\frac1{(2\pi)^2}\int
+    [q\wedge(p-q)]\,b_i(q)b_j(p-q)\dd q,\label{B-convolution}\\
+ \beta_{ijr}&=\int B_{ij}(p)\overline{b_r(p)}\,\nuF.\label{beta-Fourier}
+\end{align}
+Here $q\wedge p=q_xp_y-q_yp_x$. Equation \eqref{B-MD} follows from
+$J_{ij}=\operatorname{div}(u_i\partial_yu_j,-u_i\partial_xu_j)$.
+Every entry of $MD^\alpha$ converges by $\ell^2$ Cauchy--Schwarz.
+The convolution in \eqref{B-convolution} is absolutely convergent
+because $|q|b_i(q)$ and $|p-q|b_j(p-q)$ are in $L^2$.
+Finally \eqref{beta-Fourier} is an absolutely convergent weighted
+pairing:
+\[
+ \int\frac{|B_{ij}|^2}{|p|^2}\,\nuF<\infty,\qquad
+ \int|p|^2|b_r|^2\,\nuF=\lambda_r.
+\]
+It agrees with the energy-dual pairing by approximation.
+
+An alternative useful formula is the bounded-operator pairing
+\begin{equation}\label{beta-D}
+ \beta_{ijr}
+ =\langle D^xe_i,C_rD^ye_j\rangle
+  -\langle D^ye_i,C_rD^xe_j\rangle,\qquad
+ (C_r)_{st}=c_{rst}.
+\end{equation}
+$C_r$ is multiplication by the bounded eigenfunction $u_r$.
+Interpret \eqref{beta-D} as two $\ell^2$ pairings, not an
+unjustifiably absolutely convergent triple sum.
+
+On a rough domain one must not infer
+$B_{ij}(p)=\sum_r\beta_{ijr}b_r(p)$ from \eqref{beta-bound}:
+the second factor has no finite first Dirichlet moment. Equations
+\eqref{B-MD}--\eqref{beta-Fourier} avoid that error.
+
+\section{The central bridge: a whole-plane Hodge identity}\label{hodge}
+This section supplies an exact joint identity, rather than another
+independent upper bound.
+For $i<j$ define $V_{ij}=u_i\nabla u_j-u_j\nabla u_i$ and extend it
+by zero. It is in $L^2(\R^2;\R^2)$ because the eigenfunctions are bounded.
+Distributionally on the whole plane,
+\begin{equation}\label{current-differentials}
+ \operatorname{div}V_{ij}=(\lambda_i-\lambda_j)u_i u_j,\qquad
+ \operatorname{curl}V_{ij}=2J_{ij}.
+\end{equation}
+There is no omitted boundary distribution. For the divergence identity,
+test the two eigenvalue equations against $u_j\phi$ and $u_i\phi$,
+with $\phi\in C_c^\infty(\R^2)$, and subtract. The curl identity
+follows by bounded $H_0^1$ approximation.
+
+For an integrable mean-zero source $h$, write
+\[
+ \|h\|_{\dot H^{-1}(\R^2)}^2
+ =\int\frac{|\widehat h(p)|^2}{|p|^2}\,\nuF
+\]
+when finite. Fourier orthogonal decomposition of a vector field into
+longitudinal and transverse parts gives
+\begin{equation}\label{current-hodge}
+ \|V_{ij}\|_2^2
+ =(\lambda_i-\lambda_j)^2
+       \|u_i u_j\|_{\dot H^{-1}(\R^2)}^2
+   +4\|J_{ij}\|_{\dot H^{-1}(\R^2)}^2.
+\end{equation}
+Since $i\ne j$, the product has mean zero. Its inverse-energy norm
+is finite on a bounded domain: $M_{ij}(p)=O(|p|)$ near zero and
+$M_{ij}\in L^2$ at infinity. For equal eigenvalues retain the
+zero divergence before taking the norm; never write a formal
+$0\cdot\infty$ expression for a diagonal product.
+
+\subsection{A full matrix identity using only first product moments}
+Index matrices by unordered pairs $a=(i,j)$, $i<j$. Define
+\begin{align}
+ K_{ij,kl}
+ &:=\frac14\int_{\R^2}V_{ij}\cdot V_{kl}
+   =\frac14(L_{il,jk}-L_{ik,jl}),\label{Kdef}\\
+ \Phi_{ij,kl}
+ &:=\frac{(\lambda_i-\lambda_j)(\lambda_k-\lambda_l)}4
+   \int\frac{M_{ij}(p)\overline{M_{kl}(p)}}{|p|^2}\,\nuF,\label{Phi}\\
+ W_{\R^2,ij,kl}
+ &:=\int\frac{B_{ij}(p)\overline{B_{kl}(p)}}{|p|^2}\,\nuF,\label{Wplane}\\
+ W_{D,ij,kl}
+ &:=\sum_r\frac{\beta_{ijr}\beta_{klr}}{\lambda_r}.\label{Wdomain}
+\end{align}
+All are real symmetric after integration. Then
+\begin{equation}\label{hodge-matrix}
+ \boxed{\quad K=\Phi+W_{\R^2},\qquad
+      0\preceq W_D\preceq W_{\R^2}\preceq K.\quad}
+\end{equation}
+The first equality is polarized whole-plane Hodge decomposition.
+To verify \eqref{Kdef}, expand the currents and use
+\[
+ \int u_i u_k\,\nabla u_j\cdot\nabla u_l
+ =\tfrac12\bigl[(\lambda_j+\lambda_l)Q_{ik,jl}-L_{ik,jl}\bigr].
+\]
+The zeroth-order terms cancel by crossing.
+
+The inequality $W_D\preceq W_{\R^2}$ is variational restriction.
+Equivalently, the functions $|p|b_r(p)/\sqrt{\lambda_r}$ form an
+orthonormal family in the plane momentum space, and
+$\beta_{ijr}/\sqrt{\lambda_r}$ are the corresponding coefficients of
+$B_{ij}(p)/|p|$. The difference is a positive projection remainder.
+It is \emph{not} generally zero and is not merely a scalar multiple
+of the number of holes.
+
+\paragraph{An intrinsic projected version.}
+Let $g$ be the diagonal pair-index matrix
+$g_{ij,ij}=(\lambda_i-\lambda_j)/2$, and define
+\[
+ (T_D)_{ij,kl}=\sum_r\frac{c_{ijr}c_{klr}}{\lambda_r}.
+\]
+There is also a useful necessary inequality
+\begin{equation}\label{intrinsic-hodge}
+ \boxed{\qquad W_D+gT_Dg\preceq K.\qquad}
+\end{equation}
+Indeed, the gradients and rotated gradients of $H_0^1(D)$ functions
+are orthogonal in $L^2(D;\R^2)$: integration by parts gives
+$\int_D\nabla f\cdot\nabla^\perp h=0$, first for compactly supported
+smooth functions and then by density. The squared norms of the
+projections of $V_{ij}/2$ onto these two closed subspaces are,
+respectively, $gT_Dg$ and $W_D$; apply Bessel to their orthogonal sum
+and polarize. The residual is a harmonic-field Gram and need not be
+finite-dimensional. In particular, it must not be replaced by a
+finite matrix indexed only by holes. The whole-plane equality
+\eqref{hodge-matrix} retains more information.
+
+The diagonal identity can also be written
+\begin{equation}\label{hodge-scalar}
+ 3L_{ij,ij}-2(\lambda_i+\lambda_j)Q_{ij,ij}
+ =(\lambda_i-\lambda_j)^2
+   \int\frac{|M_{ij}(p)|^2}{|p|^2}\,\nuF+4W_{\R^2,ij,ij}.
+\end{equation}
+This remains informative for equal eigenvalues, where the divergence
+term vanishes. Dividing by their difference would destroy that case.
+
+\paragraph{First research use.}
+Treat \eqref{hodge-matrix}, not separate Wente inequalities, as a
+generator of the joint certificate. Contract it with PSD matrices
+whose coefficients depend on occupied eigenvalues and modulation
+parameters. The resulting terms connect spectral product weights to
+the \emph{same} global Coulomb/Fourier correlations. Retain the
+matrix structure until the final trace estimate.
+
+\section{A uniform tail budget linear in occupied rank}\label{linear-budget}
+Fix an occupied family $u_1,\ldots,u_k$ with $\lambda_i\le E$.
+Let
+\[
+ \rho=\sum_{i\le k}u_i^2,\quad
+ \sigma=\sum_{i\le k}\lambda_i u_i^2,\quad
+ \tau=\sum_{i\le k}|\nabla u_i|^2,\quad
+ G=\int_D|\nabla\rho|^2.
+\]
+Dirichlet heat domination gives
+$K_D(t;x,x)\le(4\pi t)^{-1}$, hence at $t=1/E$,
+\begin{equation}\label{density-bound}
+ \rho(x)\le\frac{\ee E}{4\pi}.
+\end{equation}
+The domination input follows by comparing nonnegative Dirichlet
+heat solutions with the free heat solution of their zero-extended
+initial data. On smooth domains this is the parabolic maximum
+principle; smooth inner exhaustion gives the same semigroup and
+kernel inequality for arbitrary open sets. The spectral expansion
+then gives $\rho\le e^{tE}K_D(t;x,x)$ almost everywhere.
+Weak testing of $\Delta\rho=2\tau-2\sigma$ gives
+$\int\rho\tau=\int\rho\sigma-G/2$.
+More explicitly, test each eigenfunction equation against
+$u_i\rho\in H_0^1(D)$ and sum; boundedness of $\rho$ makes this
+valid without classical boundary derivatives.
+Expanding products and currents now yields the exact identities
+\begin{gather}
+ \sum_{i,j\le k}q(u_i u_j)=2\int\rho\sigma-\frac12G,\label{product-trace}\\
+ \Tr K=\frac14\sum_{i<j}\|V_{ij}\|_2^2
+       =\frac14\int\rho\sigma-\frac3{16}G.\label{current-trace}
+\end{gather}
+Therefore
+\begin{equation}\label{linear-mass}
+ \sum_{i,j\le k}q(u_i u_j)\le\frac{\ee E^2k}{2\pi},
+ \qquad
+ \Tr W_D\le\Tr W_{\R^2}\le\Tr K
+ \le\frac{\ee E^2k}{16\pi}.
+\end{equation}
+This is substantially better than summing $O(k^2)$ independent
+pairwise bounds. It is valid for arbitrary bounded open sets.
+It is not itself a P\'olya bound: the inequalities have used only
+information with a known loss.
+
+\subsection{One common spectral measure}
+For each full-spectrum index $r$, let $c_r=(c_{ijr})_{i,j\le k}$
+use ordered product pairs and let
+$\beta_r=(\beta_{ijr})_{i<j\le k}$ use antisymmetric pairs. Put
+\begin{equation}\label{joint-measure}
+ z_r=\begin{pmatrix}\sqrt{\lambda_r}\,c_r\\
+                       \beta_r/\sqrt{\lambda_r}\end{pmatrix},
+ \qquad
+ \dd\mu(\lambda)=\sum_r z_rz_r^T\,\delta_{\lambda_r}(\dd\lambda).
+\end{equation}
+Then $\mu$ is a finite PSD matrix measure and
+\begin{equation}\label{mass-bound}
+ \Tr\mu((0,\infty))\le C_0E^2k,\qquad C_0=\frac{9\ee}{16\pi}.
+\end{equation}
+Its upper block is the first product moment, its lower block is the
+negative Jacobian moment, and its off-diagonal block is the
+$c\beta$ sum appearing in \eqref{poisson-cross}.
+These blocks cannot be assigned unrelated tails.
+
+If a retained set of modes is removed exactly, the exterior measure
+remains positive with the same upper mass bound. For a fixed anchor,
+its negative block also obeys
+$W^x_{D,>}\preceq U^x-W^x_{D,\mathrm{retained}}$.
+The stronger full-pair upper bound is $W_{D,>}\preceq
+K-W_{D,\mathrm{retained}}$. Thus the common-tail Gram condition is
+\begin{equation}\label{tail-block}
+ \begin{pmatrix}
+ L_>&X_>\\X_>^T&W_{D,>}
+ \end{pmatrix}\succeq0,
+ \qquad
+ 0\preceq W_{D,>}\preceq K-W_{D,\mathrm{retained}}.
+\end{equation}
+Here $X_>=\sum_{\mathrm{exterior}}c_r\beta_r^T$.
+The scalar consequence
+$|x^TX_>y|^2\le(x^TL_>x)(y^TW_{D,>}y)$ controls a crossing error,
+without setting it to zero.
+
+\subsection{What this achieves and what it does not}
+For a bounded Hermitian matrix kernel $F$,
+\[
+ \left|\int\Tr(F\,\dd\mu)\right|
+ \le\|F\|_\infty\,C_0E^2k.
+\]
+Thus a uniform kernel approximation error $\varepsilon/C_0$ costs at
+most $\varepsilon E^2k$, independent of rank. This is the useful
+scale for an endpoint certificate.
+The estimate does not imply that the first-energy mass above a
+large spectral cutoff tends to zero uniformly in the geometry.
+Instead retain it as a measure, including possible limiting mass at
+infinite energy.
+
+\section{A finite hierarchy that retains the missing information}
+\subsection{Compactify the spectral tail rather than discard it}
+At the normalized threshold $E=1$, exterior modes in
+\eqref{bad-class} satisfy $\lambda\ge1+\gamma$. Introduce
+\[
+ t=\frac1{1+\lambda}\in[0,b],\qquad b=\frac1{2+\gamma}.
+\]
+The endpoint $t=0$ represents infinite-energy escape. It is permitted
+in a relaxed limiting measure. A valid dual kernel must be positive
+there too, or vanish there with a proved error bound.
+
+Use matrix moments of this common measure against bounded functions
+$1,t,t^2,\ldots$, or bounded rational filters. Positivity gives, for
+every matrix polynomial $V$ of compatible size,
+\begin{equation}\label{localizers}
+ \int V^*\,\dd\mu\,V\succeq0,\qquad
+ \int t\,V^*\,\dd\mu\,V\succeq0,\qquad
+ \int(b-t)\,V^*\,\dd\mu\,V\succeq0.
+\end{equation}
+Equivalently, if $S_j=\int t^j\dd\mu(t)$, the finite block matrices
+$(S_{a+b})_{a,b}$, $(S_{a+b+1})_{a,b}$, and
+$(bS_{a+b}-S_{a+b+1})_{a,b}$ are PSD. Matrix multiplication order
+matters: $\int VV^*\dd\mu$ is not the asserted positive expression.
+The variable dimension and polynomial degree may increase, but no
+divergent positive spectral moment is introduced.
+
+For example a zeroth product tail is the upper block weighted by
+$1/\lambda=t/(1-t)$, a bounded continuous function on $[0,b]$.
+First product, negative Jacobian, and mixed crossing tails are the
+unweighted blocks. This choice is designed so the basic identities
+survive compactification.
+
+\paragraph{Retain the unit's $L^2$ tail as well.}
+The constant coefficients have no first-energy budget, but they
+do have the exact tail budget
+\[
+ A_>=A-\sum_{\mathrm{retained}}a_r^2\ge0,\qquad
+ \left|\sum_{\mathrm{exterior}}a_rc_{ijr}\right|^2
+ \le A_>\sum_{\mathrm{exterior}}c_{ijr}^2.
+\]
+Thus the unit relation \eqref{unit} must not be imposed only on
+retained modes. To couple its error to all other errors, augment
+each atom by the \emph{unweighted} feature $a_r$:
+\[
+ \widetilde z_r=
+ \bigl(a_r,\sqrt{\lambda_r}\,c_r,
+                 \beta_r/\sqrt{\lambda_r}\bigr)^T.
+\]
+In the normalized violating class its total squared mass is at most
+$(4\pi+C_0)k$. The unit--product contraction is recovered from its
+cross block by the bounded exterior weight
+$\lambda^{-1/2}=\sqrt{t/(1-t)}$. All correlations can therefore
+remain in one positive measure, with an explicitly increased
+rank-linear budget. This never assigns a Dirichlet energy to $1$.
+
+\subsection{Couple spectral and momentum information at every level}
+A useful finite level should contain at least:
+\begin{enumerate}
+\item occupied eigenvalues, their Gram normalization, the common unit
+vector contractions, and the product crossing relations;
+\item selected entries or wave-packet integrals of the same $b(p)$ and
+$M(p)$, with \eqref{group}--\eqref{factor} and the polarized covariance
+\eqref{gauge};
+\item the derivative and Jacobian linkage
+\eqref{Dfourier}, \eqref{B-MD}, \eqref{beta-Fourier}, or the equivalent
+bounded-operator version \eqref{beta-D};
+\item the full current identity \eqref{hodge-matrix}, the fixed-anchor
+inequalities \eqref{anchor}, and the rank-linear trace budgets;
+\item one positive common exterior measure, with its cross blocks and
+support localizers, rather than one scalar tail for each equation.
+\end{enumerate}
+The variables are nonlinear: $c\,b$, $M(p)M(q)$, and the common
+derivative/product expressions are products of unknowns. A finite
+semidefinite \emph{relaxation} can lift monomials to moment variables,
+but must retain the corresponding consistency relations.
+There is no automatic theorem that feasible lifted data come from
+functions or a domain.
+
+\subsection{A concrete operator-word implementation}
+As a first implementation, use finite lists of form-domain vectors
+generated by
+\[
+ u_i,\qquad U_pu_i,\qquad u_i u_j,\qquad
+ U_p(u_i u_j),\qquad H_D^{-1}J_{ij}.
+\]
+Their $L^2$ and energy Gram matrices are positive. The exterior part
+of the energy form minus $(1+\gamma)$ times the $L^2$ form is
+positive. Modulation words share the same additive momentum and
+commuting multiplication operators.
+The inverse-Jacobian vectors have energy precisely $W_D$.
+Avoid $1$ as an energy vector and avoid $H(u_i u_j)$ as an object
+with a uniform energy budget.
+
+One can instead work with an exact polynomial/rational dual without
+constructing a primal optimizer. Whichever representation is chosen,
+write down the map sending every actual domain to feasible data.
+This soundness map is mandatory before numerical infeasibility has
+mathematical meaning.
+
+\section{Continuum and truncation errors}\label{errors}
+\subsection{Momentum truncation}
+Plancherel gives the explicit tails
+\begin{equation}\label{Fourier-tail}
+ \int_{|p|>P}|b_i(p)|^2\,\nuF\le\frac{\lambda_i}{P^2},
+ \qquad
+ \int_{|p|>P}|M_{ij}(p)|^2\,\nuF
+ \le\frac{q(u_i u_j)}{P^2}.
+\end{equation}
+Weighted first-energy tails need not enjoy a uniform rate. The same
+warning applies to the full Coulomb energy of $B_{ij}$.
+For those quantities retain a PSD remainder measure and its finite
+total budget; use a kernel decaying at infinity if one needs a
+quantitative small error.
+
+When $D\subset B_R$, one has
+\[
+ |\nabla_p b_i(p)|\le R\sqrt A,\qquad
+ |\nabla_p M_{ij}(p)|\le R.
+\]
+These bounds justify certified quadrature or gridding for the
+unweighted functions on compact momentum sets. There is no
+geometry-independent containing radius. Either let the hierarchy
+depend on the $R$ in \eqref{bad-class}, or use exact integrated kernels
+and avoid a diameter assumption altogether.
+
+The Coulomb singularity at $p=0$ is removable in the needed
+off-diagonal products:
+\[
+ |M_{ij}(p)|\le R|p|\quad(i\ne j),\qquad
+ |B_{ij}(p)|\le R|p|\|J_{ij}\|_1.
+\]
+For example
+$\int_{|p|<\varepsilon}|M_{ij}|^2|p|^{-2}\nuF
+\le R^2\varepsilon^2/(4\pi)$.
+Alternatively keep the gap-weighted divergence in \eqref{Phi};
+its total Gram is already bounded by $K$.
+
+\subsection{Derivative truncation and a safe mixed error}
+If derivatives in \eqref{beta-D} are truncated to modes $r\le T$,
+the missing Gram is
+\[
+ \Delta_T=\Lambda-\sum_{\alpha=x,y}
+       (D^\alpha_{\le T})^*D^\alpha_{\le T}\succeq0.
+\]
+For the $i$th column let $\tau_i=(\Delta_T)_{ii}$. Since
+$\|C_r\|\le\sqrt{\ee\lambda_r/(4\pi)}$, the error satisfies
+\begin{equation}\label{D-error}
+ |\beta_{ijr}-\beta^{(T)}_{ijr}|
+ \le\sqrt{\frac{\ee\lambda_r}{4\pi}}\,
+ \left(\sqrt{\tau_i\lambda_j}
+       +\sqrt{(\lambda_i-\tau_i)\tau_j}\right).
+\end{equation}
+This follows by subtracting the two bilinear pairings using the
+two-component derivative vectors. The swapped estimate also holds.
+Use $\Delta_T$ as a common matrix variable; do not replace it by
+independent scalar errors. No uniform $\Delta_T\to0$ is asserted.
+
+\subsection{Certification obligations}
+A numerical candidate is useful only after the following are resolved:
+\begin{enumerate}
+\item positivity for every omitted spectral value, including infinite
+energy after compactification;
+\item positivity for the full continuum of momentum and occupied
+eigenvalue parameters, not just a sampled grid;
+\item exact or outward-rounded treatment of coefficients, including
+$\pi$ and $\ee$ where they occur;
+\item absolute convergence or a common positive remainder for every
+interchange of sums, integrals, and limits;
+\item a total error proportional to at most the occupied rank, with
+constants tracked as $\delta,\gamma$ tend to zero.
+\end{enumerate}
+A positive remainder is not enough: its coefficient and size must
+pay the entire stated deficit.
+
+\section{Closure mechanism A: a quantitative positive certificate}
+\label{dual-route}
+This is the preferred direct route. Normalize $E=1$ and write
+\[
+ \mathcal D=\frac A{4\pi}-k.
+\]
+A fixed deficit class has $\mathcal D\le-\delta k$.
+
+\begin{target}[Approximate endpoint dual]\label{endpoint-dual}
+For every $\varepsilon>0$, construct from the common system a
+rigorously valid inequality
+\begin{equation}\label{dual-target}
+ \frac A{4\pi}-k
+ =\mathcal P_\varepsilon+\mathcal R_\varepsilon,\qquad
+ \mathcal P_\varepsilon\ge0,\qquad
+ |\mathcal R_\varepsilon|\le\varepsilon k,
+\end{equation}
+for every actual occupied cut, with either rank-uniform formulas or a
+proved parameterized construction covering all
+$(k,\delta,\gamma,R)$.
+\end{target}
+Letting $\varepsilon\downarrow0$ proves \eqref{polya}; for a fixed
+strict violation it suffices to take $\varepsilon<\delta$.
+This is an open quantitative theorem, not a consequence of the
+positivity already established.
+
+\subsection{An explicit class of dual expressions to search}
+Let $\mathcal E_\ell=0$ denote exact scalar or matrix entries of
+crossing, gauge covariance, Fourier linkage, and the Hodge identity.
+Let $\mathcal G_s\succeq0$ be valid Gram/localizer matrices,
+including
+\[
+ W_D,\quad W_{\R^2}-W_D,\quad K-W_{\R^2}=\Phi,\quad
+ U^x-W_{\R^2}^x,
+\]
+the common-tail blocks, and exterior spectral form localizers.
+Seek an algebraic/integral identity of the form
+\begin{equation}\label{dual-ansatz}
+ \mathcal D+\varepsilon k
+ =\sum_\ell h_\ell\mathcal E_\ell
+  +\sum_s\Tr(Z_s\mathcal G_s)
+  +\int\Tr(P(t)\dd\mu(t))
+  +\sum_\alpha\|T_\alpha\|^2,
+\end{equation}
+where $Z_s\succeq0$, $P(t)\succeq0$ on its entire support, and the
+remaining terms are justified positive Gram squares.
+The multipliers can be polynomial or bounded rational functions of
+spectral and momentum parameters. In a lifted noncommutative
+formulation, positivity and word-adjoint conventions must be explicit.
+
+This ansatz is concrete enough to implement, but it is not known to
+be complete. A failure to find a certificate at one degree refutes
+neither the conjecture nor the route.
+
+\subsection{The first genuinely useful intermediate lemma}
+Start by proving a certificate with any coefficient strictly better
+than \eqref{li-yau}, using \eqref{hodge-matrix} essentially.
+Then identify exactly which multiplier prevents the coefficient from
+approaching $4\pi$. The next theorem must eliminate that obstruction
+or produce a sequence of certified coefficients converging to $4\pi$.
+A numerical improvement at finitely many ranks is not this theorem.
+
+The rank-linear budget \eqref{mass-bound} makes bounded-kernel
+approximation plausible: approximating a matrix kernel in uniform
+operator norm by $\varepsilon/C_0$ costs at most $\varepsilon k$.
+The hard problem is to produce a positive kernel with the required
+sign and coefficient \emph{before} approximation. Approximation
+cannot create the missing inequality.
+
+\paragraph{Turn approximation error into an exact positive identity.}
+Suppose a proposed derivation has reached
+\[
+ \mathcal D=\mathcal P+\int\Tr(R(t)\dd\mu(t)),\qquad
+ \mathcal P\ge0,\quad \sup_t\|R(t)\|\le\eta.
+\]
+Here $R$ is Hermitian and the norm bound includes every compactified
+endpoint. Then the mass budget gives the exact certificate
+\begin{align*}
+ \mathcal D+C_0\eta k
+ &=\mathcal P+\int\Tr\bigl((R+\eta I)\dd\mu\bigr)
+       +\eta\bigl(C_0k-\Tr\mu\bigr)\\
+ &\ge0.
+\end{align*}
+This formula accounts for the error as two positive terms, rather
+than leaving a numerical tolerance outside the proof. Choose
+$\eta<\delta/C_0$ to contradict a fixed deficit. If several common
+measures occur, sum their explicit trace budgets. The same formula
+handles mass at spectral infinity; omitting that mass would lose
+the argument.
+
+\subsection{Replication permits additive errors and large-rank proofs}
+An alternative sufficient target is, for each $\varepsilon>0$,
+\begin{equation}\label{additive-count}
+ \frac{A}{4\pi}-N_{\le}(1)
+       \ge-\varepsilon N_{\le}(1)-C_\varepsilon,
+\end{equation}
+where $C_\varepsilon$ is independent of the domain, rank, and number
+of components. The theorem may even be restricted to
+$N_{\le}(1)\ge k_\varepsilon$, for a universal $k_\varepsilon$.
+To see why this suffices, take $n$ disjoint translated copies of any
+fixed domain with $k=N_{\le}(1)>0$. For large $n$ their rank is
+$nk\ge k_\varepsilon$. Divide \eqref{additive-count} by $n$, let
+$n\to\infty$, then let $\varepsilon\downarrow0$. The result is the
+sharp count for the original domain. If $k=0$ it is automatic.
+
+This is a potentially useful simplification of the research target:
+a uniform asymptotic-in-rank theorem is enough. More generally, an
+additive error is removable if it is $o(n)$ along the chosen
+$n$-copy arrangement. A component-linear error is generally
+extensive. Radius dependence requires a growth estimate:
+grid packing puts $n$ copies in a ball of radius $O_D(\sqrt n)$,
+so a universal error $O_\varepsilon(1+R^\alpha)$ with $\alpha<2$
+at threshold $1$ is also removable. Arbitrary uncontrolled radius
+dependence is insufficient. Weyl asymptotics on each fixed domain
+do not supply the required geometry-uniform large-rank statement.
+
+\subsection{A self-improving alternative}
+Another precise target is a universal gain principle. For some
+explicit $\kappa\in(0,1]$, prove that a valid global coefficient
+$\alpha\in[1/2,1)$,
+\[
+ A\lambda_k\ge4\pi\alpha k\quad\hbox{for all }D,k,
+\]
+implies, through the joint identities,
+\[
+ A\lambda_k\ge4\pi\bigl[\alpha+\kappa(1-\alpha)^2\bigr]k
+ \quad\hbox{for all }D,k.
+\]
+This gain principle is open. If proved, iterate from $\alpha_0=1/2$.
+The gaps satisfy
+$d_{n+1}=d_n-\kappa d_n^2$, hence decrease to zero; the limiting
+inequality is full \Polya. A gain depending on the domain or vanishing
+along the relevant geometry is not sufficient.
+
+\section{Closure mechanism B: rational filters approaching the count}
+\label{trace-route}
+This route replaces a discontinuous spectral cutoff by bounded
+rational functions, without introducing divergent product moments.
+For each integer $m\ge2$, put
+\[
+ f_m(s)=\frac1{1+s^m},\qquad
+ c_m=\int_0^\infty f_m(s)\dd s
+     =\frac{\pi/m}{\sin(\pi/m)}.
+\]
+
+\begin{target}[Sharp rational trace family]\label{rational-target}
+Prove for every bounded open planar $D$, every $E>0$, and every
+integer $m\ge2$ that
+\begin{equation}\label{trace-target}
+ \Tr f_m(H_D/E)\le\frac{AE}{4\pi}c_m.
+\end{equation}
+\end{target}
+This is another full-strength open target. Its value is an explicit
+family of rational kernels amenable to the common positive-measure
+and Hodge machinery.
+
+\begin{proposition}[Why this target closes the conjecture]
+The family \eqref{trace-target} implies \eqref{polya}. Conversely,
+\eqref{polya} implies \eqref{trace-target}.
+\end{proposition}
+\begin{proof}
+By \eqref{li-yau}, $\lambda_j\ge2\pi j/A$, so the trace is finite
+for every $m\ge2$. At a threshold $E$ outside the spectrum,
+$f_m(\lambda/E)$ converges to its sharp indicator. The tail is
+dominated by $f_2$ for $\lambda/E\ge1$, while there are only finitely
+many lower modes. Dominated convergence and $c_m\to1$ yield
+$N_{\le}(E)\le AE/(4\pi)$. Approach an eigenvalue from above to
+recover the inclusive endpoint. Conversely, integrate the counting
+bound against $-f_m'$ and use
+$\int_0^\infty-sf_m'(s)\dd s=c_m$.
+\end{proof}
+
+There is an explicit finite-$m$ contradiction for a fixed deficit
+class. Its occupied contribution is at least
+\[
+ \Tr f_m(H)\ge\frac{k}{1+(1-\gamma)^m}.
+\]
+Therefore \eqref{trace-target} excludes \eqref{bad-class} as soon as
+\begin{equation}\label{m-choice}
+ (1-\delta)\bigl[1+(1-\gamma)^m\bigr]c_m<1.
+\end{equation}
+One can choose $m$ by rigorous evaluation of this explicit expression.
+For example, take $m$ sufficiently large that both
+$(1-\gamma)^m\le\delta/4$ and $c_m\le1+\delta/4$.
+Then $(1-\delta)(1+\delta/4)^2<1$ for $0<\delta<1$.
+This is a full-margin implication, not a special-domain test.
+
+\subsection{How to attack the rational trace target}
+\begin{enumerate}
+\item Write $f_m$ by partial fractions over its nonreal poles and
+negative real poles, where present, or through an equivalent
+bounded real rational matrix pencil. Keep conjugate poles paired.
+\item Express the difference between its free phase-space trace and
+the Dirichlet trace using the common modulation/products. Seek a
+factorization whose indefinite terms are exactly the divergence
+and curl components in \eqref{hodge-matrix}.
+\item Pair signed resolvent terms \emph{before} taking absolute
+values. The goal is a positive block kernel integrated against
+the common measure \eqref{joint-measure}, with the same coefficient
+$c_m$ as the free integral.
+\item Use the matrix Wente/current inequalities only on the coupled
+blocks. Bound approximation errors by \eqref{mass-bound}.
+\item Prove the resulting factorization for arbitrary $m$, or for an
+unbounded sequence $m_\ell\to\infty$. Finitely many filters do not
+reach the counting endpoint.
+\end{enumerate}
+The kernels $f_m$ are not completely monotone for $m\ge2$:
+near zero their second derivative is negative. Thus heat-trace
+domination or a positive mixture of real resolvents cannot establish
+this family by itself. The needed signed cancellation is a genuine
+new step. Bounding each pole contribution separately is expected to
+lose the sharp constant and must be checked quantitatively.
+
+\subsection{A useful weaker intermediate target with a rigorous upgrade}
+It would suffice to prove
+\begin{equation}\label{additive}
+ \Tr f_m(H_D/E)\le\frac{AE}{4\pi}c_m+C_m
+\end{equation}
+with $C_m$ independent of $D,E$, and the number of components.
+Apply it to $n$ disjoint translated copies of $D$ and divide by $n$;
+then let $n\to\infty$. This gives \eqref{trace-target}.
+The disjoint union is bounded for every finite $n$.
+
+Errors proportional to occupied rank, area, the sum of component
+perimeters, the number of components, or the number of holes are
+generally extensive and do not disappear. Radius-dependent errors
+may disappear under grid packing if their growth is subquadratic;
+at arbitrary threshold the scale-invariant radius is $\sqrt E R$.
+State the exact dependence of every proposed error.
+
+If \eqref{additive} is proved only for connected domains, the
+universal additive constant can still be removed. For a fixed
+connected $D$, join $n$ separated copies by open corridors of
+total added area less than $\eta$. Their connected union
+$\Omega_{n,\eta}$ contains the disjoint copies, so domain
+monotonicity and the fact that $f_m$ decreases give
+\[
+ n\Tr f_m(H_D/E)
+ \le\Tr f_m(H_{\Omega_{n,\eta}}/E)
+ \le\frac{(nA+\eta)E}{4\pi}c_m+C_m.
+\]
+Let $\eta\downarrow0$ and then $n\to\infty$. No convergence
+estimate for the corridor spectrum is needed. This proves the
+sharp trace bound for connected $D$; the counting conclusion then
+extends to arbitrary bounded open sets by component additivity.
+If a proposed error depends on the corridor boundary or topology,
+its behavior must be checked before using this extension.
+
+\section{Closure mechanism C: a proved certificate hierarchy}
+This is the fallback if no short analytic dual emerges.
+For each $(k,\delta,\gamma,R)$ construct finite necessary systems
+$\mathcal F_n(k,\delta,\gamma,R)$ with increasing word length,
+spectral-filter degree, and momentum resolution. Every actual
+counterexample in \eqref{bad-class} must map into every level.
+
+\begin{target}[Parameterized termination]\label{termination}
+Prove a construction that, for every admissible quadruple, produces
+a finite $n$ and an exact positive certificate that
+$\mathcal F_n(k,\delta,\gamma,R)$ is empty.
+\end{target}
+Together with Lemma \ref{parameter-family}, this proves full \Polya.
+There need not be a universal finite $n$. There must be a proof of
+termination for all parameters, not a computational claim about a
+tested range.
+
+\subsection{Why generic hierarchy convergence is not a proof}
+A common tempting argument is: the full identities reconstruct
+planar geometry, therefore sufficiently many finite identities imply
+\Polya. This is circular. Reconstructing the original domain class
+does not establish its counting inequality.
+
+There are additional technical problems even before that logical
+gap. Positive mass may escape to infinite spectral or momentum
+energy; nonlinear products need not pass to weak limits; finite
+word data may have no strongly continuous modulation group; a
+partial Fourier frame may lose the multiplicity-one area property.
+The compactified measures above preserve these possible defects
+as variables. A valid proof must either control them or show that
+the separating dual remains positive on them.
+
+Use compactness only after stating precisely the topology, the
+normalization, all escape masses, and which equalities are closed.
+Do not invoke a general moment or Positivstellensatz theorem
+without verifying its boundedness and positivity hypotheses.
+The substantive termination argument will still need an analytic
+obstruction to every strictly violating limiting datum.
+
+\section{What global Fourier normalization actually enforces}
+The following structural lemma is useful for avoiding an unnecessary
+additional multiplicity assumption. It does not prove \Polya.
+
+\begin{proposition}[Multiplicity-one measure from the full frame]
+Suppose $U_p$, $p\in\R^2$, is a strongly continuous unitary
+representation on a separable Hilbert space, $a$ is a vector of
+squared norm $A<\infty$, and
+\[
+ \int_{\R^2}|\langle v,U_pa\rangle|^2\,\nuF=\|v\|^2
+ \quad\hbox{for every }v.
+\]
+Then the representation is unitarily equivalent to multiplication
+by $e^{ip\cdot x}$ on $L^2(S,dx)$ for a measurable set $S$ of
+Lebesgue measure $A$, with $a$ corresponding to $1_S$.
+\end{proposition}
+\begin{proof}
+The frame identity makes the span of $U_pa$ dense. The spectral
+theorem for the commuting representation therefore gives a cyclic
+model $L^2(\mu)$, with $a=1$ and $\mu(\R^2)=A$.
+Apply the frame identity to $1$: the Fourier transform of the
+finite positive measure $\mu$ lies in $L^2$. By Plancherel,
+$\mu=w\,dx$ for a nonnegative $w\in L^2$.
+Applying the same identity to bounded $f\in L^2(\mu)$ gives
+\[
+ \int |f|^2w^2\dd x=\int |f|^2w\dd x.
+\]
+Taking characteristic functions of measurable sets proves
+$w^2=w$ almost everywhere. Thus $w=1_S$.
+\end{proof}
+This lemma removes measure rescaling and spectral multiplicity of
+the coordinate representation when the \emph{complete} frame is
+available. It says nothing by itself about openness, the Friedrichs
+boundary condition, or the sharp spectrum of the operator.
+A finite sampled frame is not the complete frame in this lemma.
+
+\section{Obstructions that the investigation must preserve}\label{obstructions}
+\subsection{Homogeneous product identities do not fix area}
+On a fixed domain replace $dx$ by $s\,dx$ and multiply the energy
+form by $s$. The spectrum is unchanged while
+\[
+ A\mapsto sA,\quad a_r\mapsto s^{1/2}a_r,\quad
+ c_{ijr}\mapsto s^{-1/2}c_{ijr}.
+\]
+All homogeneous unit/product/local differential identities survive.
+Thus they cannot prove any positive area--eigenvalue lower bound.
+The full normalized Fourier frame is essential.
+
+\subsection{The cylinder separates intrinsic from global information}
+On $\mathcal C=(0,\pi)\times(\R/\pi\mathbb Z)$ with Dirichlet ends,
+\[
+ A=\pi^2,\quad
+ u_{m,n}=\frac{\sqrt2}{\pi}\sin(mx)e^{2iny},\quad
+ \lambda_{m,n}=m^2+4n^2.
+\]
+It has all intrinsic product and local rank-two identities, but
+$A\lambda_1=\pi^2<4\pi$. It even has the sharp diagonal heat cap
+and all sharp Riesz bounds of order at least one. For the latter,
+use frequency cells $[m-1,m]\times[2n-1,2n+1]$, whose mean squared
+radius is at most $m^2+4n^2$, and apply Jensen to a convex decreasing
+function. The heat cap follows from the interval diagonal's midpoint
+maximum and the reflection formulas. In detail, with
+$q_t=\exp(-\pi^2/(4t))$ and
+$\vartheta_3(q)=\sum_{n\in\mathbb Z}q^{n^2}$,
+$\vartheta_4(q)=\sum_{n\in\mathbb Z}(-1)^nq^{n^2}$,
+\[
+ K_{\mathcal C}(t;(x,y),(x,y))
+ \le K_{\mathcal C}(t;(\pi/2,y),(\pi/2,y))
+ =\frac{\vartheta_4(q_t)\vartheta_3(q_t)}{4\pi t}
+ =\frac{\vartheta_4(q_t^2)^2}{4\pi t}<\frac1{4\pi t}.
+\]
+These facts are useful stress tests, not a planar counterexample.
+
+Wente and the intrinsic inverse-energy inequalities are conformally
+invariant and hold on the cylinder, which is conformally an annulus.
+Improving their constants alone cannot repair the missing embedding.
+By contrast, multiplication by $e^{iy}$ on a square fundamental
+domain fails global form covariance. For its ground state the
+coefficients in the $m=1$ sector satisfy
+\[
+ |\alpha_n|^2=\frac4{\pi^2(1-2n)^2}.
+\]
+Just $n=-1,0,1$ contribute energy $236/(9\pi^2)>2$, while
+\eqref{gauge} would require the total to be $1+1=2$.
+The omitted terms are positive. A proposed common-module
+implementation should reproduce this finite contradiction.
+The cylinder fails componentwise planar Faber--Krahn, so it does
+not refute a system strengthened by that additional geometric input.
+
+\subsection{Higher product moments are not a uniform escape route}
+On a smooth domain,
+\[
+ H(u_i u_j)=(\lambda_i+\lambda_j)u_i u_j
+           -2\nabla u_i\cdot\nabla u_j,\qquad
+ H(u_i u_j)|_{\partial D}=-2\partial_\nu u_i\partial_\nu u_j.
+\]
+For a nonzero eigenfunction square this trace is nonzero, so
+$H(u_i^2)\notin H_0^1(D)$ and
+$\sum_r\lambda_r^3c_{iir}^2=\infty$.
+The smooth heat-content expansion gives critical exponent $5/2$
+when that boundary product is nonzero; see \cite[Theorems 1.2--1.3]{Heat}.
+The roadmap does not require that stronger asymptotic input.
+
+Even the second moment has no uniform upper budget at bounded area
+and low energy. On the slit unit disk,
+\[
+ u(r,\theta)=\sqrt{\frac2{\pi r}}\sin(\pi r)\sin(\theta/2),\quad
+ \lambda_1=\pi^2,\quad
+ -\Delta(u^2)=-\frac\pi r+O(r).
+\]
+Its squared Laplacian has logarithmically divergent integral.
+Smooth simply connected inner approximations have area tending to
+$\pi$, first eigenvalue tending to $\pi^2$, and locally convergent
+ground states. Their second product moments therefore diverge.
+Rescaling to area exactly $\pi$ preserves that conclusion.
+The first/negative-moment system and rank-linear budget were chosen
+to survive this example.
+
+\subsection{Scalarization loses the needed information}
+Let $F(p)=\sum_{i,j\le k}|M_{ij}(p)|^2\le k$ and
+$S=\int\rho^2$. Then
+\[
+ \int F\,\nuF=S,\qquad
+ \int|p|^2F\,\nuF=2\int\rho\sigma-G/2.
+\]
+The disk bathtub bound and $|\widehat\rho|\le k$ give respectively
+$2\int\rho\sigma-G/2\ge2\pi S^2/k$ and
+$G\ge2\pi S^2/k^2$. Combining with $S\ge k^2/A$ gives only
+$AE\ge\pi(k+1/2)$, weaker than \eqref{li-yau}.
+The plausible shortcut
+$\int\rho^2\le kE/(4\pi)$ is false already for the normalized
+ground state $2\sin(\pi x)\sin(\pi y)$ on the unit square:
+its two sides are $9/4$ and $\pi/2$.
+
+\section{A detailed execution sequence}\label{execution}
+\subsection*{Stage 1: establish a sound symbolic system}
+Fix the conventions above and derive every chosen constraint from
+actual bounded-open Dirichlet data. Start with
+\eqref{energy-cross}, \eqref{gauge}, \eqref{B-MD},
+\eqref{beta-Fourier}, \eqref{hodge-matrix},
+\eqref{mass-bound}, and \eqref{tail-block}.
+The output is a concise list of equality and positivity generators,
+each with its convergence proof and scaling.
+The identities already proved here should be checked and then used;
+do not spend the investigation merely rediscovering them.
+
+\subsection*{Stage 2: implement the common tails and the coupling}
+Build the compactified matrix measure, not a hard spectral
+truncation. Use a small momentum-word family first, but include at
+least one equation tying $\beta$ to the same $M,D$ or $b$.
+Reproduce the cylinder contradiction and the square identities.
+Check that slit approximants remain admissible without a bounded
+second product moment. These are validation gates, not the main
+research result.
+
+\subsection*{Stage 3: obtain the first nontrivial general dual}
+Search for a symbolic coefficient improvement valid for arbitrary
+occupied spectra and rank. Prefer sums of PSD contractions of the
+current identity and the common-tail blocks. Explore weights
+depending on $\lambda_i+\lambda_j$, bounded functions of their
+difference, and a common modulation radius. Avoid singular gap
+denominators and scalar absolute-value bounds on every pair.
+
+The output must be an explicit inequality and a checked constant
+for every domain. If only fixed-rank certificates appear, keep them
+as clues and isolate the rank dependence. Use
+\eqref{product-trace}--\eqref{mass-bound} to remove artificial
+$k^2$ losses before interpreting that dependence as fundamental.
+
+\subsection*{Stage 4: choose an endpoint mechanism}
+Proceed with one of the following according to the actual dual:
+\begin{enumerate}
+\item an approximate endpoint identity \eqref{dual-target} with
+arbitrary $\varepsilon$;
+\item a uniform self-improving coefficient principle;
+\item the rational trace family \eqref{trace-target}, possibly first
+with a domain-independent additive error;
+\item a parameterized finite certificate construction satisfying
+Target \ref{termination}.
+\end{enumerate}
+Write the missing lemma as a quantified statement before attempting
+to prove it. A coefficient bounded away from $4\pi$ is an intermediate
+result, not a completion.
+
+\subsection*{Stage 5: replace numerical evidence by a general proof}
+If a solver discovers a pattern, extract exact rational or analytic
+coefficient formulas. Prove the matrix-kernel signs on continuous
+spectral and momentum ranges, including the compactified endpoints.
+Account for every retained and omitted mode with the same measures.
+Use interval bounds only for a genuinely finite parameter remainder.
+Do not infer a continuum certificate from dense sampling.
+
+If a finite hierarchy remains feasible, determine whether the
+feasible object exploits a missing identity, an escape mass, or a
+real obstruction to that hierarchy. Only a construction satisfying
+all claimed constraints refutes their sufficiency. A few floating
+moments are not an infinite completion.
+
+\subsection*{Stage 6: close all quantifiers}
+Supply the actual argument that treats all ranks, all positive
+deficits, all gap sizes when used, and all containing radii when
+used. Apply Lemma \ref{parameter-family}, or the
+$\varepsilon\downarrow0$ / $m\to\infty$ argument with its dominated
+convergence justification. Handle eigenvalue endpoints from above
+and retain complete multiplicities. Finally pass from smooth
+domains to all bounded open sets if smoothness was used anywhere
+in the closure proof.
+
+\section{Decision rules and deliverables}
+The most promising next calculation is a positive matrix contraction
+of \eqref{hodge-matrix} and \eqref{gauge}, with the coupling
+\eqref{B-MD}--\eqref{beta-Fourier} imposed, whose loss is bounded by
+the rank-linear common measure. That is where the planar
+compensation and absolute Euclidean geometry first interact
+quantitatively.
+
+Do not divert the main effort into higher positive product moments,
+a better scalar Wente constant, or another proof of heat/Riesz
+positivity. Each misses a demonstrated obstruction. If the combined
+first/negative-moment system has a genuine violating completion,
+record it precisely and change the system rather than silently
+adding an unproved domain-realization hypothesis.
+
+The final research output should contain:
+\begin{enumerate}
+\item the exact achieved theorem and its domain/rank scope;
+\item the complete certificate or the first unresolved quantified
+closure statement;
+\item all operator-domain, tail, sign, and endpoint justifications;
+\item the status of every imported theorem and every numerical test;
+\item a proof of full \Polya, a certified planar counterexample, or
+an explicit explanation of the remaining obstruction with the next
+decisive lemma.
+\end{enumerate}
+The target is the full inequality \eqref{polya}. No assumed success
+of the open closure targets, favorable geometry, or unverified
+hierarchy convergence may be substituted for it.
+
+\begin{thebibliography}{9}
+\bibitem{Topping}
+P. Topping, \emph{The optimal constant in Wente's $L^\infty$ estimate},
+Comment. Math. Helv. 72 (1997), 316--328,
+doi:10.1007/S000140050018.
+\href{https://ems.press/content/serial-article-files/42761?nt=1}{Primary article},
+Theorem 1. Used for background and scope comparison; the all-open
+energy estimate needed here is proved in Section \ref{wente}.
+\bibitem{BB}
+F. Bertucci and J. Bonifacio, \emph{Bootstrapping Euclidean Lattices},
+arXiv:2606.13771v1 (2026),
+\href{https://arxiv.org/html/2606.13771v1}{primary manuscript},
+Sections 3.4--4.2.
+The closed-flat-manifold bootstrap is a methodological precedent;
+its boundary-free derivative reductions are not assumed here.
+\bibitem{Heat}
+M. van den Berg, P. Gilkey and R. Seeley,
+\emph{Heat content asymptotics with singular initial temperature distributions},
+J. Funct. Anal. 254 (2008), 3093--3122,
+doi:10.1016/j.jfa.2008.03.002,
+\href{https://pages.uoregon.edu/gilkey/dirPDF/S01-10gHeatContentSing.pdf}{author manuscript},
+Theorems 1.2--1.3. Only the optional smooth-boundary moment-threshold
+remark uses this input; the proposed closure system uses first and
+negative moments.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{standalone-roadmap-global-modulation-and-compensated-jacobians}{%
+\section{Standalone roadmap: global modulation and compensated Jacobians}\label{standalone-roadmap-global-modulation-and-compensated-jacobians}}
+
+Prepared 14 October 2026.
+
+The requested handoff is product\_modulation\_roadmap.tex, with a compiled 21-page PDF. The TeX contains its own definitions, proofs, conventions, bibliography, open closure targets, failure mechanisms, and execution sequence. It neither imports nor directs the reader to another project file.
+
+The route remains open. This task produces a detailed investigation roadmap, not a proof of full Pólya.
+
+\hypertarget{mathematical-content}{%
+\subsection{Mathematical content}\label{mathematical-content}}
+
+The principal common identity is the whole-plane Hodge decomposition of the zero-extended eigenfunction currents. With unordered current pairs and ordered product pairs, it gives
+
+\[
+K=\Phi+W_{\mathbb R^2},\qquad
+0\preceq W_D\preceq W_{\mathbb R^2}\preceq K.
+\]
+
+The document proves the identity, its intrinsic projection inequality, the shared Fourier/Jacobian linkage, and the collective budget
+
+\[
+\operatorname{Tr}\mu\le \frac{9e}{16\pi}E^2k
+\]
+
+for the joint first-product/negative-Jacobian measure. It also gives the unit's separate \(L^2\) tail and a safe augmented common measure. These estimates are valid for arbitrary bounded open domains; no uniform second product moment is used.
+
+The missing step is quantitative: construct positive coupled expressions that prove an arbitrarily small counting error per occupied eigenvalue, or prove the stated sharp rational trace family, or establish parameterized certificate termination for every possible strict-violation class. All three closure statements are explicitly open.
+
+The roadmap includes exact upgrades from weaker statements: positive approximation slack; disjoint replication of universal additive errors; geometry-uniform large-rank estimates; subquadratic radius errors under grid packing; connected-domain additive trace estimates via thin corridors; and a conditional coefficient self-improvement principle.
+
+\hypertarget{checks-performed}{%
+\subsection{Checks performed}\label{checks-performed}}
+
+\begin{itemize}
+\tightlist
+\item
+  Read the project guidance, target/status material, strategy/source routing, failure records, and the preceding product-bootstrap investigation.
+\item
+  Reviewed the derivations, signs, index conventions, convergence, arbitrary-open weak identities, and all-rank closure quantifiers. Three independent model reviews checked overlapping portions of the complete source. This is mathematical source review, not formal verification.
+\item
+  Corrected matrix-valued moment localizers to use \(V^*\,d\mu\,V\), specified real anchor vectors, and corrected an initially overstrong claim about radius-dependent replication errors.
+\item
+  Added explicit heat-domination reasoning and cylinder heat-kernel normalization for standalone readability.
+\item
+  Compiled the final TeX through three pdfLaTeX passes with shell escape disabled. No undefined references or citations, overfull boxes, or underfull boxes remained. The harmless package notice about disabled shell escape is recorded in the verification receipt.
+\item
+  Checked that the source has no local input/include/bibliography dependencies or unexpected control characters.
+\item
+  No numerical spectra, optimization certificates, rigorous interval calculations, or Lean builds were executed for this roadmap. No detailed visual PDF inspection was performed or requested.
+\item
+  Existing canonical documents and other investigations were not edited.
+\end{itemize}
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} Provide a self-contained roadmap for proving \( |D|\lambda_k(D)\ge4\pi k \) for every nonempty bounded open planar \(D\) and every rank, using common Euclidean modulation, products, and Jacobians.
+\item
+  \textbf{Status:} Roadmap complete; central identities and reductions proved in the document; endpoint closure open.
+\item
+  \textbf{Hypotheses, conventions, and domain or data regime:} Friedrichs Dirichlet Laplacian; eigenvalues with multiplicities; inclusive counting; plus Fourier convention with \(dp/(2\pi)^2\); arbitrary bounded open sets. Smoothness and non-spectral cuts appear only in an explicitly proved counterexample reduction. No connectedness or fixed topology is imposed on the target.
+\item
+  \textbf{Inputs:} The product-bootstrap argument and the external references in the bibliography.
+\item
+  \textbf{Established result or first unresolved implication:} The Hodge/Fourier identities and rank-linear common measure budget do not yet imply sharp counting. The first unresolved implication is the construction of positive dual kernels with the required coefficient and controllable error for arbitrary occupied spectra and rank.
+\item
+  \textbf{Attempts ruled out, with the precise obstruction:} Independent scalar Wente estimates and homogeneous products lose global geometry; the cylinder is an intrinsic countermodel. Higher product moments fail boundary/tail admissibility. Finite momentum sampling does not prove continuum positivity. Bounded total measure does not permit discarding mass at infinity. Reconstruction does not prove Pólya or hierarchy termination. Finite-rank numerical success does not close the stated quantifiers.
+\item
+  \textbf{Files created or changed:} Only this new investigation directory: the TeX, compiled PDF, this report, and verification.json.
+\item
+  \textbf{Numerical evidence and unavailable material:} No new numerical spectral evidence. No unavailable input is used as a proved endpoint lemma.
+\item
+  \textbf{Checks actually completed and their limits:} Source-level derivations and overlapping independent model reviews; final compilation and standalone-dependency checks. No formal proof certificate or full-conjecture proof.
+\item
+  \textbf{Next decisive calculation or lemma:} Find a positive matrix contraction of the common Hodge and modulation identities, retaining the forced Jacobian linkage and all tail measures, which gives a counting improvement for every domain and rank. Then prove one of the explicitly quantified endpoint mechanisms, rather than stopping at a finite family of examples.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,365 @@
+% Created: 2026-09-10
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{gap}[theorem]{Open step}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{sourceblue}{RGB}{35,75,145}
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted}}}
+\newcommand{\StatusSource}{\textcolor{sourceblue}{\textsc{Established input}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+
+\hypersetup{
+  pdftitle={Audited spin-two Berger-Shaw attempt for planar Dirichlet Polya},
+  pdfauthor={Working research notes}
+}
+
+\title{Spin-Two Spectral Transport for Planar Dirichlet P\'olya\\
+\large Withdrawn chiral module, failed complement identification, and formal endpoint algebra}
+\author{Working research notes}
+\date{9 August 2026; corrected 4 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records an unsuccessful attempt to improve the factor-\(3/2\) bound
+in \path{research/all-domains/2026-09-11-note-12-three-halves-polya-bound.tex}.  The scalar chiral Reilly isometry
+claimed below is false, and its proposed spectral coordinate matrix is not
+hyponormal even on the disk.  The exact counterexamples and the corrected
+boundary identity are proved in \path{research/general-routes/2026-09-08-note-19-spin-two-nonhyponormality.tex}.
+Thus the normal-extension route is refuted before the trace-budget step.
+An independent later obstruction is that the completed complement contains
+bianalytic vectors with no
+\(L^2\) boundary trace, already on the disk.  Consequently its identification
+with a weighted anti-bianalytic space, the asserted two-rational cyclicity, and
+the Berger--Shaw trace budget do not follow.  The first failed implication is
+exhibited explicitly below; every downstream numerical coefficient is retained
+only as formal algebra requiring an operator realization that this
+construction does not provide.  The two-component Hessian construction in
+file 09 is different and is not refuted by this correction.
+\end{abstract}
+
+\tableofcontents
+
+\section{Imported oscillator current}
+
+Let \(\Omega\subset\R^2\) be bounded and let
+\(0<\lambda_1\leq\lambda_2\leq\cdots\) be its Dirichlet spectrum.  The
+canonical oscillator note proves the exact coordinate sum rules and the
+finite-cut conservation laws.  With
+\[
+  z_{ab}=\int_\Omega z\,u_au_b\dd A,\qquad
+  J_{ba}=(\lambda_a-\lambda_b)|z_{ab}|^2\quad (b<a),
+\]
+they read
+\[
+  \sum_{b\leq m<a}J_{ba}=2m,\qquad
+  \sum_{b\leq m<a}(\lambda_a+\lambda_b)J_{ba}
+  =8\sum_{b=1}^m\lambda_b.
+\]
+They are imported here without a second proof.
+
+\section{The withdrawn scalar Reilly spin-two module}
+
+\begin{warning}[Correction of 4 September 2026]
+The following proposition and its proof are retained as the historical failed
+step.  They are not valid complex Hilbert-space identities.  File 19 gives
+$u=(1-|z|^2)z$ on the unit disk for which the two squared norms claimed equal
+are $16\pi$ and $32\pi$.  It also proves that $H M_z H^{-1}$ has a negative
+self-commutator on the vector $z$, where $H=-\Delta_D$.  No positive Hilbert
+normal extension with the displayed coordinate matrix can repair this module.
+\end{warning}
+
+Assume temporarily that \(\Omega\) is smooth and strictly convex, with
+curvature \(\kappa>0\).  Put
+\[
+  D=\partial_x+i\partial_y,\qquad
+  \cK_2=L^2(\Omega)\oplus L^2(\partial\Omega,2\kappa\dd s),
+  \qquad
+  J_2u=(D^2u,\partial_\nu u).
+\]
+
+\begin{proposition}[Withdrawn claim: Reilly isometry and coordinate covariance]
+\label{prop:module}
+For \(u,v\in H^2(\Omega)\cap H^1_0(\Omega)\),
+\[
+  \ip{J_2u}{J_2v}_{\cK_2}
+  =\ip{\Delta u}{\Delta v}_{L^2(\Omega)}.
+\]
+Moreover \(J_2(zu)=M_zJ_2u\).  Hence, with
+\[
+  e_j^{(2)}=\lambda_j^{-1}J_2u_j,\qquad
+  \cR_2=\overline{\Span\{e_j^{(2)}:j\geq1\}},
+\]
+the family \((e_j^{(2)})\) is orthonormal, \(\cR_2\) is invariant under
+\(M_z\), and for \(T_2=M_z|_{\cR_2}\),
+\[
+  \ip{T_2e_b^{(2)}}{e_a^{(2)}}
+  =\frac{\lambda_a}{\lambda_b}z_{ab}.
+\]
+\end{proposition}
+
+\status{\StatusRefuted\ by file 19}
+
+\begin{remark}[Historical argument; its first displayed identity is false]
+The claimed complex-polarized planar Reilly identity was
+\[
+  \int_\Omega D^2u\,\overline{D^2v}\dd A
+  +2\int_{\partial\Omega}\kappa\,\partial_\nu u\,
+    \overline{\partial_\nu v}\dd s
+  =\int_\Omega\Delta u\,\overline{\Delta v}\dd A.
+\]
+This gives the isometry.  Since \(Dz=0\) and \(u|_{\partial\Omega}=0\),
+both components satisfy \(J_2(zu)=zJ_2u\).  Pairing with \(J_2u_a\) and
+using self-adjointness of the Dirichlet Laplacian gives
+\(\ip{J_2(zu_b)}{J_2u_a}=\lambda_a^2z_{ab}\), which yields the displayed
+matrix after normalization.
+\end{remark}
+
+\section{An independent later failure: the completed complement}
+
+Set \(\cE_2=\cR_2^\perp\).  For smooth pairs \((f,h)\), two integrations by
+parts give
+\[
+  \int_\Omega D^2u\,\bar f\dd A
+  =\int_\Omega u\,\overline{\bar D^2f}\dd A
+   +\int_{\partial\Omega}n^2\partial_\nu u\,\bar f\dd s,
+  \qquad \bar D=\partial_x-i\partial_y.
+\]
+Thus a sufficiently regular complement vector satisfies
+\[
+  \bar D^2f=0,\qquad
+  h=-\frac{\bar n^{\,2}}{2\kappa}f|_{\partial\Omega}.
+\]
+The original attempt incorrectly asserted that every vector in the completed
+complement has such an \(L^2\) boundary trace.
+
+\begin{proposition}[Disk counterexample to the complement identification]
+\label{prop:trace-failure}
+On the unit disk, the completed complement \(\cE_2\) contains a vector
+\((f,0)\) whose first component has no \(L^2(\partial\D)\) trace.
+\end{proposition}
+
+\status{\StatusProved\ obstruction}
+
+\begin{proof}
+Let
+\[
+  f_N(z)=\sum_{n=1}^N n^{3/4}(1-|z|^2)\bar z^n.
+\]
+Each summand is bianalytic, vanishes on \(\partial\D\), and the Green identity
+places \((f_N,0)\) in \(\cE_2\).  Orthogonality of angular modes and the exact
+calculation
+\[
+  \norm{(1-|z|^2)\bar z^n}_{L^2(\D)}^2
+  =\frac{2\pi}{(n+1)(n+2)(n+3)}
+\]
+show that \(f_N\) converges in \(L^2(\D)\) to
+\[
+  f(z)=\sum_{n\geq1}n^{3/4}(1-|z|^2)\bar z^n.
+\]
+Hence \((f,0)\in\cE_2\).  On the circle of radius \(r\),
+\[
+  \norm{f(r\,\cdot)}_{L^2(\partial\D)}^2
+  =2\pi(1-r^2)^2\sum_{n\geq1}n^{3/2}r^{2n}
+  \longrightarrow\infty
+  \qquad(r\uparrow1),
+\]
+whereas every fixed boundary Fourier coefficient tends to zero.  The radial
+traces therefore do not converge in \(L^2(\partial\D)\).
+\end{proof}
+
+\begin{gap}[Actual completed complement]
+Characterize \(\cE_2\) with the correct negative-order or weighted boundary
+space, and determine whether \(M_{\bar z}|_{\cE_2}\) is rationally
+two-cyclic there.  Uniform approximation of regular bianalytic functions does
+not settle density in this completed graph norm.
+\end{gap}
+
+The following complement obstruction remains valid for the closure of the
+actual image of $J_2$, without assuming the false isometry.  It does not repair
+that isometry or identify its compression matrix with the displayed spectral
+matrix.  The Berger--Shaw theorem itself is applicable to a rationally two-cyclic
+hyponormal operator, but Proposition~\ref{prop:trace-failure} removes the
+claimed proof of that hypothesis.  Therefore
+\[
+  \Tr[T_2^*,T_2]\leq\frac{2|\Omega|}{\pi}
+\]
+cannot yield the advertised eigenvalue consequence through this construction:
+the required isometric identification has already failed.
+
+\section{Conditional endpoint algebra}
+
+The following is formal scalar algebra.  Assume an orthonormal operator
+realization with the displayed spectral coordinate matrix, a positive
+self-commutator, and the trace budget
+\[
+  \Tr[T_2^*,T_2]\leq\frac{2A}{\pi}.
+\]
+File 19 rules out such a realization on the disk.  Under these abstract
+assumptions only, finite-cut cancellation would give
+\[
+  \Tr(P_m[T_2^*,T_2]P_m)
+  =
+  \sum_{b\leq m<a}
+  \left[
+    \left(\frac{\lambda_a}{\lambda_b}\right)^2
+    -\left(\frac{\lambda_b}{\lambda_a}\right)^2
+  \right]|z_{ab}|^2.
+\]
+For \(0<x\leq L\leq y\),
+\[
+  \frac{(y/x)^2-(x/y)^2}{y-x}
+  \geq\frac1L\Psi\!\left(\frac{x+y-L}{L}\right),
+  \qquad
+  \Psi(t)=t+1+t^{-1}+t^{-2}.
+\]
+The factorization proving this inequality and the convexity
+\(\Psi''(t)>0\) were checked exactly.  They imply, conditionally,
+\[
+  \frac A\pi\geq
+  \frac m{\lambda_m}
+  \Psi\!\left(4\frac{\overline\lambda_m}{\lambda_m}-1\right).
+\]
+The scalar minimum is
+\[
+  \kappa_2=\min_{t>0}\Psi(t)
+  =3.610718613276039\ldots,
+\]
+at the positive root of \(t^3-t-2=0\).  Thus the attempted conclusion
+\[
+  \lambda_m\geq\pi\kappa_2\frac mA
+  =0.902679653319\ldots\,\frac{4\pi m}{A}
+\]
+is a \emph{formal consequence of these assumptions}, not a theorem or a
+consequence of an additional trace estimate alone.
+
+\section{All-spin and spin-three diagnostics}
+
+The abstract spin-\(q\) calculation is valid only after adding two hypotheses:
+the completed complement must be rationally \(q\)-cyclic, and the spectrum of
+its coordinate compression must have planar area at most \(A\).  The latter
+was omitted from the original definition.  Under both hypotheses,
+\[
+  \lambda_m\geq\frac{2\pi\kappa_q}{q}\frac mA,\qquad
+  \kappa_q=\inf_{r\geq1}\frac{r^q-r^{-q}}{r-1},
+\]
+and the scalar calculation
+\[
+  \frac{\kappa_q}{2q}\longrightarrow1
+\]
+is correct as scalar algebra.  An actual hierarchy satisfying the stated
+module axioms would formally recover the sharp coefficient \(4\pi\).
+However, Note 15 proves that those bounded covariance and pairing axioms
+are inconsistent for every \(q\geq3\); this hierarchy is withdrawn.
+
+For a real Dirichlet eigenfunction on a smooth strictly convex domain, the
+historical direct-third-derivative calculation gives the
+local boundary expression
+\[
+  \lambda^3\norm{u}_2^2-\norm{D^3u}_2^2
+  =16\int_{\partial\Omega}
+  \left(2\kappa q_s^2+\kappa_sqq_s+\kappa^3q^2\right)\dd s,
+  \qquad q=\partial_\nu u.
+\]
+The identity passes disk-mode checks, and the displayed quadratic form is
+indefinite for general positive curvature functions.  This rules out using
+that local form itself as a positive boundary norm.  It does not exclude a
+nonlocal completion, and the negative test is not asserted to be the normal
+trace of a Dirichlet eigenfunction.
+
+\section{Claim ledger}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.38\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.36\textwidth}}
+\toprule
+Claim & Status & Audit conclusion\\
+\midrule
+\endfirsthead
+\toprule Claim & Status & Audit conclusion\\
+\midrule
+\endhead
+Scalar chiral Reilly isometry
+& \StatusRefuted & Refuted on the disk in file 19; covariance alone survives.\\
+Complement has an \(L^2\) boundary trace
+& \StatusRefuted & False on the disk by Proposition~\ref{prop:trace-failure}.\\
+Two-rational cyclicity
+& \StatusGap & Not established for the completed complement.\\
+Berger--Shaw trace budget \(2A/\pi\)
+& \StatusConditional & Cannot repair the failed spectral identification;
+  the proposed spectral matrix is not hyponormal.\\
+Finite-cut and scalar endpoint inequality
+& \StatusConditional & Formal matrix algebra; the required positive
+  operator realization is unavailable.\\
+Coefficient \(0.9026796533\ldots\)
+& \StatusConditional & Requires the refuted operator realization as well
+  as the trace budget.\\
+All-spin module construction
+& \StatusRefuted & The bounded module axioms are inconsistent for \(q\geq3\),
+  by Note 15; the scalar implication is only formal.\\
+Direct local spin-three completion
+& \StatusGap & The natural boundary form is indefinite.\\
+Full planar Dirichlet P\'olya conjecture
+& \StatusGap & No proof obtained.\\
+\bottomrule
+\end{longtable}
+
+Correction history is recorded in
+\path{research/overview/argument-audit.tex}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BergerShaw}
+C.~A. Berger and B.~I. Shaw,
+\emph{Selfcommutators of multicyclic hyponormal operators are always trace
+class},
+Bull. Amer. Math. Soc. \textbf{79} (1973), 1193--1199.
+
+\bibitem{Feldman1997}
+N.~S. Feldman,
+\emph{The Berger--Shaw theorem for cyclic subnormal operators},
+Indiana Univ. Math. J. \textbf{46} (1997), 741--751.
+
+\bibitem{Reilly1977}
+R.~C. Reilly,
+\emph{Applications of the Hessian operator in a Riemannian manifold},
+Indiana Univ. Math. J. \textbf{26} (1977), 459--472.
+
+\end{thebibliography}
+
+\end{document}

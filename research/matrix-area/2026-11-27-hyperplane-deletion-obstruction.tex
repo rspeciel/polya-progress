@@ -1,0 +1,226 @@
+% Created: 2026-11-27
+% Edited: 2026-11-28
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{proposition}{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\J}{\mathcal J}
+\title{No hyperplane deletion with the sharp area cost}
+\author{}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+For a subspace $V$ of a diagonal site space set
+\[
+ \J_E(V)=\int_{\C} n_-\big(P_V\operatorname{diag}(|z-a_j|^2)|_V-EI_V\big)\,dz .
+\]
+One possible induction for matrix area would choose, at each step, a
+complex hyperplane $W\subset V$ for which
+$\J_E(V)-\J_E(W)\le\pi E$. Even the best choice can exceed that cost.
+
+\begin{proposition}\label{prop:all}
+Give the four fourth roots of unity equal masses. Let $V$ be the span
+of the first three Fourier modes $1,a,a^2$ in this four-point space.
+At $E=7/10$ every complex hyperplane $W$ of $V$ satisfies
+\[
+ \frac{\J_E(V)-\J_E(W)}{\pi}\ge
+        \sqrt{8/5}-\frac{564}{1000}>\frac{7}{10}.
+\]
+The upper bound on $\J_E(W)$ uses a finite integer certificate.
+\end{proposition}
+\begin{proof}
+In the Fourier basis, multiplication by $a$ compresses to the
+three-dimensional shift $S e_1=e_2$, $S e_2=e_3$, $S e_3=0$.
+At $z=re^{i\theta}$ the pencil is $(1+r^2)I-2rH_\theta$ with
+$H_\theta=(e^{i\theta}S+e^{-i\theta}S^*)/2$, after reversal
+of the angular parameter. Its eigenvalues before applying this
+affine function are $-1/\sqrt2,0,1/\sqrt2$. For a positive
+eigenvalue $x$ of a compression of $H_\theta$, integration in $r$
+contributes $4x\sqrt{(x^2+E-1)_+}$ to the angular average giving
+$\J_E/\pi$. Indeed the radial endpoints, when present, are
+$x\pm\sqrt{x^2+E-1}$, both positive as $E<1$. Nonpositive angular
+eigenvalues contribute zero. Thus $\J_E(V)/\pi=\sqrt{8/5}$.
+
+Write $W=u^\perp$. Overall phase and diagonal changes of basis
+$e_j\mapsto e^{ij\gamma}e_j$ (which just translate $\theta$) put the
+first and third coordinates of $u$ on the nonnegative real axis.
+Reversal of coordinates interchanges them and reverses $\theta$.
+Complex conjugation reverses $\theta$ and conjugates the middle
+coordinate. Multiplying the middle coordinate by $-1$ translates
+$\theta$ by $\pi$. Consequently it suffices to take
+\[
+ u=(\cos\beta\cos\alpha,\ \sin\beta\,e^{i\phi},\
+       \cos\beta\sin\alpha),\quad
+ 0\le\beta,\phi\le\pi/2,\quad 0\le\alpha\le\pi/4 .
+\]
+The statement also follows at zero coordinates by choosing their
+phases arbitrarily. By interlacing $H_\theta|_W$ has at most one
+positive eigenvalue. Its trace is $-\langle H_\theta u,u\rangle$.
+Its determinant is $\langle\operatorname{adj}(H_\theta)u,u\rangle$,
+equal to $-\tfrac14|u_1-e^{-2i\theta}u_3|^2$, using the middle
+eigenvector of $H_\theta$. After translating or reversing $\theta$
+if needed, twice the larger eigenvalue is
+\[
+ y=t+\sqrt{t^2+D},\qquad t=A\cos\theta+B\sin\theta,\qquad
+ D=\cos^2\beta(1-\sin(2\alpha)\cos(2\theta)),
+\]
+where
+\[
+ A=\tfrac12\sin(2\beta)(\cos\alpha+\sin\alpha)\cos\phi,\qquad
+ B=\tfrac12\sin(2\beta)(\cos\alpha-\sin\alpha)\sin\phi .
+\]
+Both coefficients are nonnegative. Interlacing gives $0\le y\le\sqrt2$.
+The required bound becomes
+\begin{equation}\label{eq:integral}
+ \frac1{2\pi}\int_0^{2\pi} y\sqrt{(y^2-6/5)_+}\,d\theta
+ \le \frac{564}{1000}.
+\end{equation}
+
+The \href{2026-11-27-hyperplane-deletion-obstruction/verify.cpp}{certificate}
+proves~\eqref{eq:integral} by upper sums. Details for replay follow.
+Use $128$ equal angular intervals in each quadrant. On a subinterval
+of $[0,\pi/2]$ write $a=A\cos\theta$, $b=B\sin\theta$. The four
+reflections across the axes use the four choices $\pm a\pm b$ for
+$t$ and share the same $D$. All angles for $\alpha,\beta,\phi$ are
+intervals with integer endpoints in units of $\pi/8192$.
+Sine and cosine extrema use monotonicity, with the interior maximum
+of $\sin(2\beta)$ included. On each parameter and angular box take
+an upper bound for $D$ using a lower bound on $\sin(2\alpha)\cos(2\theta)$.
+Since $t+\sqrt{t^2+D}$ is increasing in both arguments for $D\ge0$,
+substitution of their upper endpoints gives an upper bound for $y$.
+Cap it at an upper enclosure of $\sqrt2$. The integrand in
+\eqref{eq:integral} is nondecreasing on $y\ge0$. The simple mean of
+the resulting $512$ values bounds the normalized integral throughout
+the parameter box.
+
+All interval endpoints are integer multiples of $2^{-25}$. The cosine
+table uses $\cos(\theta)=\sqrt{(1+\cos(2\theta))/2}$ with sign
+reflection for the doubled angle. Square roots are enclosed by
+integer square tests; the floating estimate supplies only a starting
+integer. Products are rounded outwards. Integer intermediates fit
+in signed 64-bit arithmetic: coefficient intervals are bounded by
+$2$, $|t|\le4$, $0\le D\le3$ in these operations, and squared-root
+comparisons and the product before taking a square root are bounded
+by $32(2^{25})^2$. The accumulated angular upper sum is smaller than
+$2048\cdot2^{25}$.
+Bisect the longest parameter interval whenever the angular upper sum
+does not yet imply~\eqref{eq:integral}. Replay visits $1693$ boxes
+and accepts all $847$ leaves. The largest accepted upper endpoint is
+$18924117/33554432$. Finally $(1264/1000)^2<8/5$, which gives the
+strict claim.
+\end{proof}
+
+\begin{proposition}
+The same lower bound on the cost of every single deletion holds on
+$V_s=V\otimes\C^s$ for every $s\ge1$, with the sites repeated $s$
+times. At $E=7/10$ the minimum deletion cost is independent of $s$.
+\end{proposition}
+\begin{proof}
+Write the unit vector to delete as $u=(v,b,w)$ in three copies of
+$\C^s$. For $M=H_\theta\otimes I_s$ the characteristic polynomial on
+$u^\perp$ is $\det(\xi I-M)\langle u,(\xi I-M)^{-1}u\rangle$ by the
+cofactor formula. Hence it contains $s-1$ full angular spectra and a
+residual monic quadratic. The sum of the residual roots is
+$-\langle u,Mu\rangle$ and their product is
+$-\tfrac14\|v-e^{-2i\theta}w\|^2$, by the spectral projection onto
+the kernel of $H_\theta$. These are polynomial identities, including
+angles with repeated roots.
+
+After translating $\theta$ assume $\langle v,w\rangle$ is real and
+nonnegative. Put $d^2=\|v\|^2+\|w\|^2=\cos^2\beta$ and choose
+$h=\sin(2\alpha)$ so $d^2h=2\langle v,w\rangle$, taking $h=0$
+if $d=0$. The real vectors $v+w$ and $i(v-w)$ are orthogonal in
+the real inner product and have squared lengths $d^2(1\pm h)$.
+The coefficients of the first harmonic in the sum of roots are, up
+to signs, the real inner products of $b$ with those two vectors.
+Bessel's inequality therefore puts their absolute values in the
+ellipse with semiaxes $\|b\|d\sqrt{1\pm h}$. Thus, after reflecting
+the angle if necessary, the preceding formula for $y$ holds with
+$t$ replaced by $\kappa t$ and $D$ unchanged, for some
+$0\le\kappa\le1$ and $0\le\phi\le\pi/2$. Zero axes have zero
+coefficient.
+
+Choose $0\le\beta'\le\pi/4$ such that
+$\sin(2\beta')=\kappa\sin(2\beta)$. Then
+$\cos^2\beta'=(1+\sqrt{1-\kappa^2\sin^2(2\beta)})/2\ge\cos^2\beta$.
+The one-copy vector with parameters $\beta',\alpha,\phi$ has the
+same first harmonic and a weakly larger $D$ at every angle.
+It therefore has a weakly larger positive residual root, hence
+weakly larger residual occupation. Conversely any one-copy deletion
+can be made in one summand of $V_s$. The optimal residual occupation,
+and therefore the minimum deletion cost, is identical for every $s$.
+\end{proof}
+
+Deleting two dimensions at once already meets the combined budget in
+the one-copy example. Retain a top eigenvector of $H_0$ with real
+coordinates. Its scalar first moment is $1/\sqrt2$, its variance is
+$1/2$, and its occupied disk has area $\pi/5$. The cost is
+$\pi(\sqrt{8/5}-1/5)<2\pi E$.
+
+\paragraph{A related vector estimate.}
+Another sufficient inequality for the trace bound would be
+$\int P_z\,dz\le\pi E I_V$, where $P_z$ is the strict low spectral
+projection on $V$. This operator inequality fails. Take the six
+sixth roots of unity and the first five Fourier modes, at $E=1/2$.
+In the same angular shift calculation only the eigenvalue
+$x=\cos(\pi/6)=\sqrt3/2$ has occupied radii. In its normalized
+angular eigenvector the central coordinate has squared modulus
+$\tfrac13\sin^2(3\pi/6)=1/3$ at every angle. Its diagonal entry in
+$\int P_z\,dz$ consequently equals
+$\pi(4/3)(\sqrt3/2)(1/2)=\pi/\sqrt3>\pi E$.
+Both examples have concyclic sites, for which the sharp trace bound
+is already known.
+
+\paragraph{Sources and scope.}
+Section~4 of the \href{2026-11-24-fixed-grid-matrix-area-handoff.tex}{fixed-grid
+handoff} gives an example of distinct costs for consecutive
+specified cuts, together with the inverse-pencil identity.
+The \href{2026-11-19-cyclic-momentum-inertia.tex}{circle theorem}
+proves the trace bound for this ambient site geometry.
+K.~Fan and G.~Pall,
+\href{https://doi.org/10.4153/CJM-1957-036-1}{\emph{Imbedding
+Conditions for Hermitian and Normal Matrices}}, Canad.\ J.\ Math.\
+9 (1957), 298--304, treat interlacing for a fixed Hermitian matrix.
+Here the same hyperplane must serve every angle. All integrations
+and the finite certificate are provided above.
+
+\section*{Handoff}
+\raggedright
+\begin{description}
+\item[Objective and exact claim.] Determine whether some single
+hyperplane can always be deleted at cost at most $\pi E$.
+\item[Status.] Refuted by Proposition~\ref{prop:all}; the sharp
+matrix-area trace inequality remains open.
+\item[Hypotheses, conventions, and domain or data regime.] Finite
+complex normal compressions, Euclidean area, strict count at fixed energy.
+\item[Inputs read and canonical dependencies.] The cyclic and matrix-area
+research notes, the prescribed-rank reduction, elementary compression
+interlacing and the integer verifier linked above.
+\item[Established result or first unresolved implication.] Every
+hyperplane of the exhibited compression costs more than $\pi E$.
+This persists at every identical direct-sum multiplicity, even for
+vectors coupling all the copies.
+\item[Attempts ruled out, with the precise obstruction.] Induction by
+paying the same sharp cost on every single step fails even with an
+optimal choice of direction. A trace proof can still include credits
+from groups of deletions. Domination of the integrated spectral
+projection in operator order also fails.
+\item[Files created or changed.] This run, the adjacent C++ verifier
+and links in the two research indices.
+\item[Numerical evidence and unavailable material.] Only the integer
+upper sums enter the proof. No exploratory optimization is required.
+\item[Checks actually completed and their limits.] Separate review
+checked the angular formula, the cofactor and real Bessel reductions,
+the integer enclosures and the certificate output. The certificate
+exhausts all one-copy complex hyperplanes; the second proposition
+transfers that bound to every multiplicity.
+\item[Next decisive calculation or lemma.] Identify a quantity
+associated with a subspace that can compensate the excess deletion
+cost and telescopes along a complete flag.
+\end{description}
+\end{document}

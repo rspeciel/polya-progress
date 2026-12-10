@@ -1,0 +1,262 @@
+Write
+\[
+ c_m(t)=\frac{Y_m(t)-iJ_m(t)}{Y_m(t)+iJ_m(t)},\qquad
+ Q_n(t)=\sum_{m\in\mathbb Z}\bigl(2-|c_m(t)+c_{m-n}(t)|\bigr).
+\]
+All sums converge. The certificate described below proves
+\[
+ Q_n(t)\ge\frac{27}{20}t-5,
+ \qquad20\le t\le500,\quad n\in2\mathbb Z\setminus\{0\}.
+\tag{F.1}
+\]
+The verification is complete. The exact piecewise lower bounds are in
+\path{weighted_reflection_cells_complete.csv}, and the independent
+coverage and rational-comparison audit is recorded in
+\path{weighted_reflection_complete_audit.txt}.
+All $30720$ closed cells passed; after rounding the saved lower bounds
+down, the least margin above the target at the right cell endpoint is
+\[
+ \frac{47446033}{5242880}>9.0496.
+\tag{F.1a}
+\]
+This minimum occurs in the first cell $[20,20+1/64]$.
+
+\subsection*{1. A minorant with an elementary factorization}
+
+Put $\sigma=\sqrt5$ and
+\[
+ q(\phi)=2-2|\cos(\phi/2)|,\qquad
+ P_4(\phi)=\alpha+\sum_{h=1}^4\beta_h\cos(h\phi),
+\]
+where
+\[
+ \alpha=\frac{8-2\sigma}{5},\quad
+ (\beta_1,\beta_2,\beta_3,\beta_4)
+ =\frac1{25}(-16-2\sigma,-12+7\sigma,-8+3\sigma,-4+2\sigma).
+\]
+Then $P_4(0)=0$ and $P_4\le q$. Here is a direct algebraic proof.
+For $v=|\cos(\phi/2)|\in[0,1]$,
+\begin{align*}
+ q(\phi)-P_4(\phi)
+ &=\frac{32}{25}(1-v)
+        \left(v^2-\frac\sigma2v+\frac14\right)^2\\
+ &\quad\cdot\left\{(1+\sigma)+(5\sigma-4)v
+                       +(24-8\sigma)v^2+(8\sigma-16)v^3\right\}.
+\tag{F.2}
+\end{align*}
+Every coefficient in braces is positive, since $2<\sigma<3$.
+The script \path{weighted_p4_factorization.py} verifies (F.2)
+coefficient by coefficient in $\mathbb Q(\sqrt5)$, using only
+rational arithmetic and the Chebyshev recurrence.
+We will also use
+\[
+ S:=\sum_{h=1}^4|\beta_h|=\frac{8(1+\sqrt5)}{25}<\frac{26}{25}.
+\tag{F.3}
+\]
+
+Define $a_h(m)=c_m(t)^h-1$. Since $\alpha+\sum_h\beta_h=0$,
+\[
+ \sum_m P_4\bigl(\arg c_m-\arg c_{m-n}\bigr)
+ =\sum_{h=1}^4\beta_h
+  \left\{2\operatorname{Re}\sum_m a_h(m)
+              +\operatorname{Re}\sum_m a_h(m)\overline{a_h(m-n)}\right\}.
+\tag{F.4}
+\]
+The right side is a linear combination of four autocorrelations.
+It gives a lower bound for $Q_n(t)$ by (F.2).
+
+\subsection*{2. Certified phases at one dyadic frequency}
+
+The helper \path{weighted_phase_quantize.c} computes, at an
+exact dyadic $t$, integer coordinates for $c_m(t)$, $0\le m\le N$,
+where $N=\lceil t\rceil+100$. Its scale is $Q=2^{24}$.
+Each real and imaginary coordinate is enclosed with error at most
+$1/Q$. The C helper uses MPFR directed arithmetic at $512$ bits;
+all acceptance comparisons are performed in MPFR or integer arithmetic.
+
+Here are the details of the stable recurrence error bound. For the
+exact Bessel recurrence
+\[
+ z_{n+1}=\frac{2n}{t}z_n-z_{n-1},
+\]
+put
+\[
+ H_n=z_n^2+z_{n-1}^2-\frac{2n}{t}z_nz_{n-1}.
+\]
+Expressing $H_n$ in the transferred coordinates $(z_{n+1},z_n)$
+leaves the same quadratic form with coefficient $n/t$. Hence
+\[
+ H_{n+1}\le H_n\left(1+\frac1{t-n}\right),\qquad n<t.
+\]
+The product telescopes. Comparison with the Euclidean norm shows
+that every homogeneous propagator ending at
+$n\le M:=\lfloor t\rfloor-1$ has norm less than $2t$.
+The helper checks directly that the four initial MPFR interval
+widths and every computed local recurrence residual are at most
+$\varepsilon=2^{-470}$. Thus the absolute component error at every
+bulk order is at most
+\[
+ R=2t(M+2)\varepsilon.
+\tag{F.5}
+\]
+Indeed the initial Euclidean error is at most $\sqrt2\varepsilon$,
+and each scalar recurrence residual injects a vector of norm at
+most $\varepsilon$. At $n=M$ both consecutive components are
+restored as ordinary directed intervals of radius $R$; all
+remaining orders use ordinary interval recurrence.
+
+From the intervals for $J_m,Y_m$, direct interval arithmetic gives
+\[
+ \operatorname{Re}c_m=\frac{Y_m^2-J_m^2}{Y_m^2+J_m^2},\qquad
+ \operatorname{Im}c_m=\frac{-2J_mY_m}{Y_m^2+J_m^2}.
+\]
+For each coordinate, the helper takes the floor of its scaled lower
+endpoint and the ceiling of its scaled upper endpoint. It verifies
+that these integers differ by at most two and chooses their integer
+midpoint, clipping to $[-Q,Q]$. The coordinate error is therefore at
+most $1/Q$. A failed width, denominator, or quantization check aborts
+the certificate.
+
+\subsection*{3. Angular and harmonic quantization errors}
+
+The generating contour of radius $3/2$ and Nicholson's positive
+integral give, for $t\ge1$,
+\[
+ |c_m(t)-1|\le3\sqrt t\,e^{5t/12}(3/2)^{-|m|}.
+\]
+Consequently, throughout $20\le t\le500$,
+\[
+ \sum_{|m|>N}|c_m(t)-1|
+ \le18\sqrt t\,e^{5t/12}(3/2)^{-(N+1)}<10^{-9}.
+\tag{F.6}
+\]
+For an exact check, let $L$ be the six-term alternating lower sum
+for $\log(3/2)$. Then
+$500(5/12-L)-100L<-34$, $18\sqrt{500}<405$, and the degree-20
+positive Taylor polynomial of $e^{34}$ exceeds $405\cdot10^9$.
+These checks use rational arithmetic only.
+
+The Euclidean error of the quantized base phase is less than $3/Q$.
+Form its first four complex powers by exact integer arithmetic,
+rounding each resulting coordinate back to scale $Q$ and clipping
+to $[-Q,Q]$. Since $(1+3/Q)^3<4/3$, the error in the $h$th power
+is at most $(4h+1)/Q\le17/Q$. Negative orders are filled by evenness.
+Write $L_0=2N+1$ for the retained number of orders and let
+$\widetilde a_h$ be the resulting finite sequence, extended by zero.
+For every $h\le4$,
+\[
+ \|a_h-\widetilde a_h\|_1
+ \le\frac{17L_0}{Q}+4\cdot10^{-9}=:E.
+\tag{F.7}
+\]
+Here $|c^h-1|\le h|c-1|$ bounds the omitted harmonic tail.
+
+One has $\|a_h\|_\infty\le2$ and
+$\|\widetilde a_h\|_\infty\le\sqrt5<3$. The linear term in
+(F.4) changes by at most $2E$, while its autocorrelation changes by
+at most $(2+3)E$. Thus the total error in (F.4) is at most
+\[
+ 7SE<\frac{182}{25}
+       \left(\frac{17L_0}{Q}+4\cdot10^{-9}\right).
+\tag{F.8}
+\]
+
+\subsection*{4. Exact integer autocorrelations}
+
+Write the quantized harmonic coordinates as
+$\widetilde c_h(j)=(u_j+iv_j)/Q$ and set
+$x_j=Q-u_j$, $w_j=Q+v_j$. Both sequences are nonnegative,
+palindromic, and bounded by $2Q$. If their common length is $L_0$,
+then
+\[
+ \left(\sum_{j=0}^{L_0-1}x_j2^{64j}\right)^2
+\]
+contains their exact convolution coefficients in its base-$2^{64}$
+digits. There is no carry between coefficients because the script
+checks $L_0(2Q)^2<2^{64}$. The same applies to $w$.
+The coefficient at $L_0-1+n$ is the autocorrelation at positive
+shift $n$, since the vectors are palindromic.
+
+Let $R_x(n)$ and $R_w(n)$ be those integer autocorrelations, and
+let $W_j=\sum_{i=0}^{j-1}w_i$. The braces in (F.4), multiplied by
+$Q^2$, are exactly
+\[
+ Z_h(n)=R_x(n)+R_w(n)-2QW_{L_0-n}+Q^2(L_0-n)-2Q\sum_jx_j
+ \quad(0\le n<L_0).
+\tag{F.9}
+\]
+For $n\ge L_0$ they are the common value $-2Q\sum_jx_j$.
+Thus only the shifts $2,4,\ldots,2N$ and this one common value
+must be tested. Negative shifts give the same quantity.
+
+The resulting polynomial value is of the form
+$(A+B\sqrt5)/(25Q^2)$ with exact integers $A,B$.
+The rational bounds
+\[
+ \frac{2236067977}{10^9}<\sqrt5<\frac{2236067978}{10^9}
+\]
+are verified by squaring. Use the lower endpoint when $B\ge0$
+and the upper endpoint when $B<0$, then subtract (F.8).
+This gives a rigorous common lower bound at the anchor frequency.
+
+\subsection*{5. Covering the full frequency interval}
+
+The already certified bound
+$\mathcal B'(t)\le t/2+3/5$ holds throughout $[1,1728]$.
+Because $q$ is Lipschitz with constant one and
+$\omega_m(t)=2\pi b_m'(t)>0$,
+\[
+ |Q_n(t)-Q_n(\tau)|
+ \le\int_{\min(t,\tau)}^{\max(t,\tau)}
+       \sum_m\{\omega_m(s)+\omega_{m-n}(s)\}\,ds
+ \le2\pi(\max(t,\tau)+6/5)|t-\tau|.
+\tag{F.10}
+\]
+Tonelli's theorem justifies the summed variation bound, using the
+finite positive phase-derivative sum.
+
+Divide $[20,500]$ into the $30720$ closed cells
+$[j/64,(j+1)/64]$ and evaluate at
+$\tau=(2j+1)/128$. Subtract from the anchor lower bound the exact
+rational allowance
+\[
+ \frac{44}{7}\left(\frac{j+1}{64}+\frac65\right)\frac1{128},
+\tag{F.11}
+\]
+using $\pi<22/7$ in (F.10). The script checks that the resulting
+common lower bound exceeds $(27/20)(j+1)/64-5$.
+It also saves that lower bound rounded down to a multiple of
+$2^{-20}$ in the CSV file, for independent combination with disk
+counting bounds.
+
+All checks in this final comparison are exact rational comparisons.
+Hardware floating point is used only to print progress timings and
+human-readable approximations to margins.
+
+The full verification was partitioned into $[20,300]$, $[300,400]$,
+and $[400,500]$. The first piece is preserved as
+\path{weighted_reflection_cells_20_300.csv}; the other pieces are in
+\path{weighted_reflection_cells_300_400.csv} and
+\path{weighted_reflection_cells_400_500.csv}, with matching
+certificate logs. The independent script
+\path{weighted_reflection_merge_audit.py} checks every saved
+lower bound by exact rational comparison, verifies the consecutive
+indices $1280,1281,\ldots,31999$ without gaps or duplicates, and
+writes the merged file. Thus every frequency in the closed interval
+$[20,500]$, including every cell boundary, is covered.
+
+\subsection*{6. Consequence for mixed correlations}
+
+For every $k,\mu>0$ and every nonzero integer $\ell$, pairing
+$m$ with $2\ell-m$ and minimizing over a unit complex number gives
+\[
+ L_\ell(k,\mu)\ge Q_{2\ell}(k).
+\]
+Indeed, for unit $u,v,z$,
+$|u-z|^2+|v-z|^2\ge4-2|u+v|$; the inner phases in each paired
+summand coincide by evenness. Therefore the completed certificate (F.1)
+proves
+\[
+ L_\ell(k,\mu)\ge\frac{27}{20}k-5,
+ \qquad20\le k\le500,\quad\mu>0,\quad\ell\ne0.
+\]

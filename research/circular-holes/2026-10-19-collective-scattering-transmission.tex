@@ -1,0 +1,3934 @@
+% Created: 2026-10-19
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; polya_general_domains_research.tex
+% Self-contained source. Compile twice with pdfLaTeX.
+% No external bibliography, images, or source fragments are required.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Log}{Log}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\hypersetup{pdftitle={Toward Dirichlet Polya on general planar domains},
+ pdfsubject={Collective scattering, positive holonomy, and transmission eigenvalues},
+ pdfauthor={}}
+\title{Toward Dirichlet P\'olya on general planar domains\\[6pt]
+\large Collective scattering, positive holonomy,\\
+and a transmission counting theorem}
+\author{}
+\date{19 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^{\mathrm{4}}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{\mathrm{1}}}}
+\DeclareUnicodeCharacter{208B}{\ensuremath{_{\mathrm{-}}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\paragraph{Receiving-project note (19 October 2026).}
+This supplied research manuscript is retained as an independent argument,
+not as a replacement for the maintained eccentric-annulus proof candidate.
+Its statements about unavailable certificates describe the originating
+investigation: the complete verification bundle is now present in the
+receiving project, with partial independent verification. This integration
+read the complete source and made bounded consistency checks; it did not
+independently audit every proof or regenerate those certificates.
+
+\begin{abstract}
+We investigate how a retained-phase argument for eccentric annuli might
+extend to arbitrary planar domains.  The exact boundary-index formula
+extends to finitely many holes, and a collective relative-scattering
+identity retains their full interaction.  Explicit optimal-mean
+trigonometric minorants give stronger finite-moment bounds, with a
+necessary qualification at the infinite-channel limit.  Circular
+holonomy admits an exact positive control-Gramian representation and
+a Benjamin--Ono Lax interpretation.  An explicit perturbation determinant
+recovers the physical annular Green signs from this Jacobi spectrum,
+but small-hole counterexamples disprove both the scalar action-increment
+comparison and the comparison with actual relative circular holonomy.
+A related bilateral rank-one
+model proves a strict P\'olya-type inequality for real disk transmission
+eigenfrequencies with geometric multiplicity.  Its shrinking-hole limit
+is the buckling spectrum, yielding an unbounded obstruction to using
+that model for Dirichlet annuli.  We also examine symplectic gluing,
+Dirac and magnetic factorizations, character averaging, passive-system
+sum rules, and soft barriers.  The general Dirichlet inequality is not
+proved; the remaining physical index and phase comparisons are stated
+explicitly.
+\end{abstract}
+\clearpage
+{\small\tableofcontents}
+\clearpage
+
+% ===== foundations.tex =====
+\section{Scope, conventions, and what has actually been obtained}
+\label{sec:scope}
+
+The target is the planar Dirichlet P\'olya inequality
+\begin{equation}\label{eq:target}
+ N_\Omega(E):=\#\{j:\lambda_j(\Omega)\le E\}
+ \le\frac{|\Omega|E}{4\pi},\qquad E>0,
+\end{equation}
+or equivalently $|\Omega|\lambda_j(\Omega)\ge4\pi j$ for every $j$.
+All counts include multiplicity and the endpoint unless a different
+convention is explicitly indicated.  We write $E=k^2$, $k>0$.
+Most arguments are formulated for bounded smooth planar domains and
+finitely many disjoint smooth holes.  An approximation argument below
+explains the passage to arbitrary bounded open sets for the non-strict
+inequality.  Higher dimensions are outside the scope of this note.
+
+\paragraph{Status.}
+This note does not prove \eqref{eq:target} for general planar domains.
+It records a sustained attempt to extend the supplied eccentric-annulus
+argument, with exact reductions, independently checked operator
+identities, additional positive results, and counterexamples to several
+proposed intermediate claims.  The strongest additional positive result
+is a strict P\'olya-type bound for real transmission eigenfrequencies of
+a disk with constant refractive index
+(Theorem~\ref{thm:transmission}).  Its proof also identifies exactly why
+one appealing positive-curvature model does not detect the Dirichlet
+spectrum of an annulus.
+Two further counterexamples show that neither scalar circular action
+increments nor the product of based circular holonomies dominates the
+annular Dirichlet count
+(Propositions~\ref{prop:action-counterexample} and
+\ref{prop:relative-counterexample}).  Both fail for arbitrarily small
+holes near the first angular-order-two disk resonance.
+
+The supplied manuscript~\cite{Supplied} states a computer-assisted
+strict Dirichlet P\'olya theorem for every eccentric annulus.  Its
+operator reduction is the starting point here.  The companion numerical
+certificate bundle was not attached, so its full computational claim
+has not been independently reproduced in this work.  None of the
+new analytic statements below depends on accepting those certificates.
+
+For context, the disk and annulus P\'olya results of
+Filonov--Levitin--Polterovich--Sher are published results
+\cite{FLPS2023,FLPS2026}.  Tang--Wang's recent preprint
+\cite{TangWang2026} states the strict inequality for all simply connected
+planar domains.  Its positive boundary-holonomy construction motivates
+one of the routes examined here; the several-hole extension of its
+spectral-detection argument is not automatic.  Speciel's trace identity
+\cite{Speciel2026} gives a different general-domain approach and a
+two-thirds P\'olya lower bound.  We distinguish these external results
+and claims from the arguments proved in this note.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.29\linewidth}p{0.60\linewidth}}
+\toprule
+Structure & Outcome in this investigation\\
+\midrule
+Finite circular holes & A proof for this class would imply the general
+planar non-strict inequality.\\[3pt]
+Collective boundary response & An exact negative-index formula and an
+exact relative scattering identity retain all hole interactions.\\[3pt]
+Phase approximation & Explicit optimal-mean trigonometric minorants
+give finite-moment bounds; their infinite-channel limit needs care.\\[3pt]
+Circular holonomy & An exact Jacobi/Gramian model counts disk eigenvalues
+and has the sharp area trace.\\[3pt]
+Transmission problem & A strict finite-frequency counting bound follows
+from a bilateral rank-one model.\\[3pt]
+General Dirichlet problem & The comparison between physical boundary
+data and a positive area-budget model remains unproved.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Why finitely many circular holes are enough}
+\label{sec:circular-reduction}
+
+\begin{proposition}[A reduction to finite circular domains]
+\label{prop:circle-reduction}
+Suppose \eqref{eq:target} holds whenever
+\[
+ G=B_R\setminus\bigcup_{a=1}^h\overline{B(c_a,r_a)},
+\]
+where the closed disks are pairwise disjoint and strictly inside $B_R$,
+with no restriction on their finite number $h$.  Then
+\eqref{eq:target} holds for every bounded planar open set.
+\end{proposition}
+\begin{proof}
+First let $\Omega$ be smooth and choose $B_R$ containing
+$\overline\Omega$ in its interior.  The open set
+$O=B_R\setminus\overline\Omega$ can be packed, up to any prescribed
+area error, by finitely many disjoint closed disks contained in $O$.
+Here is an elementary finite-packing argument.  A sufficiently fine
+square grid has finitely many closed squares contained in $O$ whose
+total area is at least $|O|/2$.  In each square of side $a$, place the
+concentric closed disk of radius $a/3$.  These disks are separated and
+remove at least the fraction $\pi/18$ of the current open set's area.
+Repeat in the remaining open set.  After finitely many repetitions
+the area left is smaller than $\varepsilon$.
+
+The complementary circular domain $G_\varepsilon$ then satisfies
+\[
+ \Omega\subset G_\varepsilon,
+ \qquad |\Omega|\le |G_\varepsilon|<|\Omega|+\varepsilon.
+\]
+Domain monotonicity and the assumed inequality give
+\[
+ \lambda_j(\Omega)\ge\lambda_j(G_\varepsilon)
+ \ge\frac{4\pi j}{|G_\varepsilon|}.
+\]
+Let $\varepsilon\downarrow0$.  No spectral convergence of these outer
+approximations is needed.
+
+For an arbitrary bounded open set, take an increasing smooth
+exhaustion with finitely many components at each stage.  Such an
+exhaustion may be obtained from regular level sets of a smooth
+exhaustion function, using finitely many compact sets at a time.
+The Dirichlet form cores $C_c^\infty(\Omega)$ show by min--max that
+each eigenvalue decreases to the corresponding eigenvalue of $\Omega$;
+the areas increase to $|\Omega|$.  The inequality is additive over
+disjoint components at the level of counting functions.  Passing to
+the limit proves the assertion.
+\end{proof}
+
+Strict inequalities on the approximating class only give the
+non-strict inequality by this argument.  A uniform remainder would be
+needed to retain strictness.  The reduction shows that controlling
+arbitrarily many circular holes is a route to the full planar problem,
+even though the individual boundaries remain completely explicit.
+
+\section{The simultaneous boundary index and the annulus starting point}
+\label{sec:boundary-index}
+
+Let $D$ be a bounded smooth domain, let
+$K=\bigcup_{a=1}^h K_a\Subset D$ be a finite disjoint union of smooth
+open sets, and put $\Omega=D\setminus\overline K$ and
+$\Gamma=\partial K$.  Let $L_D=-\Delta_D$ be the positive Dirichlet
+Laplacian.  At an energy outside the Dirichlet spectra of $D$, $K$,
+and $\Omega$, define the restricted Green operator
+\begin{equation}\label{eq:restricted-green}
+ \mathcal G_{\Gamma,E}
+ =\gamma(L_D-E)^{-1}\gamma^*:
+ H^{-1/2}(\Gamma)\longrightarrow H^{1/2}(\Gamma).
+\end{equation}
+Its negative index means the maximal dimension of a subspace on
+which its real quadratic form is negative definite.  Positive Sobolev
+normalization puts this definition on $L^2(\Gamma)$ without changing
+the index.
+
+\begin{theorem}[Exact physical boundary index]\label{thm:boundary-index}
+At every such regular energy,
+\begin{equation}\label{eq:boundary-index}
+ \boxed{\displaystyle
+ N_\Omega(E)=N_D(E)-N_K(E)-n_-(\mathcal G_{\Gamma,E}).}
+\end{equation}
+In particular, at every energy, including spectral endpoints,
+\begin{equation}\label{eq:bracketing}
+ N_\Omega(E)\le N_D(E)-\sum_{a=1}^hN_{K_a}(E).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Consider
+$q_E[u]=\int_D(|\nabla u|^2-E|u|^2)$ on $H^1_0(D)$.
+Its zero-$\Gamma$-trace subspace is
+$H^1_0(\Omega)\oplus H^1_0(K)$, with negative index
+$N_\Omega(E)+N_K(E)$.  Since $E$ avoids the spectra of both pieces,
+every trace $h\in H^{1/2}(\Gamma)$ has unique Helmholtz extensions
+into $K$ and $\Omega$, vanishing on $\partial D$ on the latter side.
+These extensions form the $q_E$-orthogonal complement of the
+zero-trace subspace.
+
+Green's identity identifies the form on that complement with
+\[
+ \langle h,(\Lambda_K(E)+\Lambda_\Omega(E))h\rangle,
+\]
+where each normal points outward from its own piece.
+The sum is an elliptic self-adjoint operator of order one with
+positive principal symbol.  Its inverse is
+$\mathcal G_{\Gamma,E}$, by the layer jump relation, or directly by
+solving $(L_D-E)u=\gamma^*\varphi$.  Both inverse operators have the
+same finite negative index.  Adding the indices of the orthogonal
+decomposition gives \eqref{eq:boundary-index}.
+
+Without regularity in $E$, imposing an extra Dirichlet condition on
+$\Gamma$ restricts the form domain.  Min--max therefore gives
+$N_D(E)\ge N_\Omega(E)+N_K(E)$ with inclusive counts, which proves
+\eqref{eq:bracketing}.
+\end{proof}
+
+\subsection{Why the hole indices cannot be added independently}
+
+The operator in \eqref{eq:restricted-green} is a full matrix of
+boundary operators, with nonzero off-diagonal blocks between holes.
+Those blocks cannot be removed when computing its inertia.
+There is a particularly simple exact obstruction.
+
+Choose two or more nonempty holes.  Strict domain monotonicity of the
+first eigenvalue permits an energy just above $\lambda_1(D)$ but below
+$\lambda_2(D)$, below the first eigenvalue of each $K_a$, and below
+the first eigenvalue of every one-hole domain
+$D\setminus\overline{K_a}$.  At this energy the one-hole formula gives
+\[
+ n_-(\mathcal G_{\partial K_a,E})=1
+ \quad\hbox{for every }a.
+\]
+The simultaneous formula gives
+\[
+ n_-(\mathcal G_{\Gamma,E})=1,
+\]
+since the multiply perforated domain has no eigenvalue below this
+energy either.  Thus the sum of the individual negative indices is
+$h$, while the full negative index is one.  This is a shared global
+negative direction, counted repeatedly by separate diagonal blocks.
+
+The same obstruction has a low-frequency scattering manifestation.
+For a disk of any fixed positive radius $r$,
+\[
+ \mathcal B_{B_r}(k)
+ =\frac{1}{2\log(1/k)}
+   +O\!\left(\frac{1}{\log^2(1/k)}\right)
+ \quad(k\downarrow0).
+\]
+This follows directly from the small-argument expansions of $J_0,Y_0$;
+all higher angular channels are smaller.  Consequently
+\[
+ \mathcal B_{B_1}(k)-\sum_{a=1}^h\mathcal B_{B_{r_a}}(k)
+ =\frac{1-h}{2\log(1/k)}
+   +O\!\left(\frac{1}{\log^2(1/k)}\right)<0
+\]
+for $h\ge2$ and small $k$.  A proposed upper bound for $N_\Omega$ by
+this expression minus a nonnegative correction is therefore false.
+The union has one collective leading logarithmic channel, not one
+independent copy for each hole; the general low-energy description
+uses logarithmic capacity~\cite{CD2023}.
+
+\subsection{The circular Cayley calculation in the supplied proof}
+
+For one circular hole, write
+\[
+ \Omega_{r,d}=B_1\setminus\overline{B(de_1,r)},
+ \qquad \mu=kr,\quad x=kd.
+\]
+On the angular channel space $\ell^2(\mathbb Z)$ put
+\[
+ Q(t)=\operatorname{diag}_{m\in\mathbb Z}\frac{Y_m(t)}{J_m(t)},
+ \qquad C(t)=(Q(t)-i)(Q(t)+i)^{-1}.
+\]
+The inverse Cayley operator is unbounded below; its diagonal entries
+tend to $-\infty$ as $|m|\to\infty$.
+Let $T_x$ be the Bessel translation unitary, with entries
+$(T_x)_{mn}=J_{m-n}(x)$ in a compatible channel convention.
+The Green addition formula identifies the physical boundary form,
+initially on finite Fourier sums, as the positive congruence
+\begin{equation}\label{eq:annulus-green-cayley}
+ \mathcal G_{\Gamma,k^2}
+ =\frac{\pi r}{2}\,\mathcal J_\mu
+       (T_x^*Q(k)T_x-Q(\mu))\mathcal J_\mu,
+ \qquad \mathcal J_\mu=\operatorname{diag}_mJ_m(\mu).
+\end{equation}
+This is an identity of forms on the appropriate core, not a claim
+that $\mathcal J_\mu^{-1}$ is bounded.  The latter would be false.
+The supplied manuscript addresses the required form-core passage.
+The collective scattering proof in the next section avoids needing
+a separate translation/core argument for every new hole.
+
+The finite-dimensional algebra behind the retained correction is useful
+on its own.  Define $f(t)=\tfrac12+\pi^{-1}\arctan t$ and
+$\mathfrak C(A)=(A-i)(A+i)^{-1}$ for a Hermitian matrix.
+
+\begin{lemma}[Cayley inertia identity]\label{lem:finite-cayley}
+For Hermitian matrices $A,B$ of equal size,
+\begin{equation}\label{eq:finite-cayley}
+ n_-(A-B)=\operatorname{Tr}f(B)-\operatorname{Tr}f(A)
+ +\frac1{2\pi}\operatorname{Tr}
+ \operatorname{Arg}_{[0,2\pi)}
+       \bigl(\mathfrak C(B)^*\mathfrak C(A)\bigr).
+\end{equation}
+The argument of the eigenvalue one is zero.
+\end{lemma}
+\begin{proof}
+Set $A_t=B+t(A-B)$, $0<t\le1$.  The identity
+\[
+ \mathfrak C(A_t)-\mathfrak C(B)
+ =2it(A_t+i)^{-1}(A-B)(B+i)^{-1}
+\]
+shows that the multiplicity at one of
+$\mathfrak C(B)^*\mathfrak C(A_t)$ is constant for $t>0$.
+At $t=0$ its phase derivative is the Hermitian congruence
+\[
+ 2(B-i)^{-1}(A-B)(B+i)^{-1}.
+\]
+Thus the principal phase sum starts at $n_-(A-B)$: each negative
+direction leaves one clockwise and has principal phase approaching
+$2\pi$.  The continuous determinant lift along the path is
+$2\pi\{\operatorname{Tr}f(A_t)-\operatorname{Tr}f(B)\}$.
+No further eigenphase can cross one for $t>0$, apart from the
+permanent kernel.  Their difference is therefore the same integer
+throughout the path, proving \eqref{eq:finite-cayley}.
+\end{proof}
+
+The elementary scalar inequality
+\begin{equation}\label{eq:scalar-chord}
+ \frac{\phi}{2\pi}\ge
+ \frac{|e^{i\phi}-1|^2}{3\pi},\qquad 0\le\phi<2\pi,
+\end{equation}
+retains a quantitative part of the principal phase.  For example,
+it follows by minimizing $3\phi-4(1-\cos\phi)$; its only possible
+interior minimum is positive.  Combining the form and phase arguments
+gives the manuscript's bound
+\begin{equation}\label{eq:original-retained}
+ N_{\Omega_{r,d}}(k^2)
+ \le\mathcal B_{B_1}(k)-\mathcal B_{B_1}(\mu)
+ -\frac1{3\pi}\|C(k)T_x-T_xC(\mu)\|_{\rm HS}^2.
+\end{equation}
+The translation unitary turns the last norm into weighted circular
+correlations:
+\begin{align}
+ \|C(k)T_x-T_xC(\mu)\|_{\rm HS}^2
+ &=\sum_{\ell\in\mathbb Z}J_\ell(x)^2L_\ell(k,\mu),\label{eq:correlation-decomp}\\
+ L_\ell(k,\mu)
+ &=\sum_{m\in\mathbb Z}|c_m(k)-c_{m-\ell}(\mu)|^2,
+ \qquad \sum_\ell J_\ell(x)^2=1.
+\end{align}
+This explains the usefulness of a lower bound uniform in the shift
+$\ell$.  Reflection gives, for example,
+\[
+ L_\ell(k,\mu)\ge\max\{Q_{2\ell}(k),Q_{2\ell}(\mu)\},\qquad
+ Q_n(t)=\sum_m\{2-|c_m(t)+c_{m-n}(t)|\},
+\]
+by pairing $m$ with $2\ell-m$ and using
+$|u-z|^2+|v-z|^2\ge4-2|u+v|$ on the unit circle.
+The supplied proof combines these analytic reductions with disk
+subtraction and finite special-function certificates.  The exact
+many-hole replacement must retain a collective scattering operator.
+
+
+% ===== scattering.tex =====
+% Proof-oriented fragment. Requires amsmath, amssymb, amsthm, hyperref.
+% Bibliography keys used: EP1995, Vaaler1985, BLG2011, HSW2020, GRI2019.
+% Suggested bibliography entries are recorded at the end of this file.
+
+\section{Collective scattering: exact identity, moment bounds, and limitations}
+\label{sec:collective-scattering}
+
+This section separates three statements.  The collective counting identity
+is exact.  The finite-moment bounds below follow from explicit scalar
+inequalities.  The geometric estimate needed to deduce general Dirichlet
+P\'olya from them remains unproved.
+
+\subsection{Conventions and the exact relative identity}
+
+Let \(D\subset\mathbb R^2\) be a bounded smooth domain with connected
+complement, let \(K\Subset D\) be a finite union of smooth obstacles with
+connected complement, and put \(\Omega=D\setminus\overline K\).
+For an obstacle \(A\), write \(\mathsf S_A(k)\) for its exterior Dirichlet
+scattering matrix in one fixed free-channel normalization.  We use
+\[
+ \det\mathsf S_A(k)=\exp(-2\pi i\mathcal B_A(k)),\qquad
+ \mathcal B_A(0+)=0,
+\]
+with the continuous lift of the determinant.  For a disk, this agrees
+with the manuscript's positive Bessel phase:
+\(\mathsf S_{B_R}(k)^*=C(kR)\).
+Counts in this section are inclusive:
+\[
+ N_\Omega(E)=\#\{\lambda_j^D(\Omega)\le E\}.
+\]
+Set
+\[
+ W(k)=\mathsf S_K(k)\mathsf S_D(k)^*,\qquad
+ P(W)=\frac1{2\pi}
+ \sum_{\zeta\in\sigma(W)}
+       \operatorname{Arg}_{[0,2\pi)}\zeta,
+\]
+where eigenvalue \(1\) contributes zero and multiplicities are included.
+The displayed sum will be justified below, rather than inferred merely
+from \(W-I\) being trace class.
+
+\begin{theorem}[Exact collective identity]\label{thm:sc-exact}
+If \(k^2\notin\sigma_D(\Omega)\), then \(P(W(k))\) is finite and
+\begin{equation}\label{eq:sc-exact}
+ N_\Omega(k^2)=\mathcal B_D(k)-\mathcal B_K(k)-P(W(k)).
+\end{equation}
+At an eigenfrequency, the inclusive convention is obtained by replacing
+\(P(W(k))\) with its right limit \(P(W(k+))\).
+Only the spectrum of \(\Omega\) must be avoided in the regular-frequency
+statement; interior eigenvalues of \(D\) or \(K\) cause no additional
+exception here.
+
+\end{theorem}
+
+\begin{proof}
+Work on \(L^2(\mathbb R^2\setminus K)\), and define
+\[
+ H_0=-\Delta_{\mathbb R^2\setminus K}^D,\qquad
+ H_1=-\Delta_\Omega^D\oplus
+              -\Delta_{\mathbb R^2\setminus D}^D.
+\]
+Thus \(H_1\) is obtained by imposing one additional Dirichlet wall
+\(\Gamma=\partial D\).  Let \(\gamma\) denote restriction to \(\Gamma\),
+and write
+\[
+ V(z)=\gamma(H_0-z)^{-1}\gamma^*,\qquad z_0<0,\qquad
+ T(z)=V(z_0)^{-1/2}V(z)V(z_0)^{-1/2}.
+\]
+These formulas are interpreted between the standard boundary Sobolev
+spaces, then normalized on \(L^2(\Gamma)\).
+The principal symbol of \(V(z)\) has order \(-1\), is positive at \(z_0\),
+and is independent of \(z\).  Its normalized difference has order
+\(-2\) on the one-dimensional boundary.  Consequently
+\[
+ T(z)-I\in\mathfrak S_1,\qquad
+ T(z_0)=I,\qquad
+ \operatorname{Im}T(z)>0\quad(\operatorname{Im}z>0).
+\]
+The same boundary determinant regularization and Herglotz argument
+appear in \cite[Sections 2--4]{EP1995}; replacing the free resolvent by
+the exterior-\(K\) resolvent does not change its local singularity near
+\(\Gamma\).
+
+The resolvent gluing formula is
+\[
+ (H_1-z)^{-1}-(H_0-z)^{-1}
+ =-(H_0-z)^{-1}\gamma^*V(z)^{-1}\gamma(H_0-z)^{-1}.
+\]
+It gives the sign-sensitive relation
+\begin{equation}\label{eq:sc-log-derivative}
+ \operatorname{Tr}\bigl((H_1-z)^{-1}-(H_0-z)^{-1}\bigr)
+ =-\partial_z\log\det T(z).
+\end{equation}
+Choose the analytic logarithm with real values on the negative axis.
+For the spectral-shift convention
+\[
+ \operatorname{Tr}(f(H_1)-f(H_0))
+ =\int f'(E)\,\xi_{\rm wall}(E)\,dE,
+\]
+equation \eqref{eq:sc-log-derivative} therefore gives
+\begin{equation}\label{eq:sc-xi-log}
+ \xi_{\rm wall}(E)=\pi^{-1}
+             \operatorname{Im}\operatorname{Tr}\Log T(E+i0).
+\end{equation}
+
+There is an integer bookkeeping point in identifying this quantity.
+The full-space obstacle pair
+\[
+ (-\Delta_A^D)\oplus(-\Delta_{\mathbb R^2\setminus A}^D),
+ \quad -\Delta_{\mathbb R^2},
+\]
+has spectral shift \(\mathcal B_A-N_A\), not \(\mathcal B_A\).
+Adding the interior \(K\)-wall to the full-space \(D\)-pair contributes
+\(N_D-N_K-N_\Omega\).  Subtracting the full-space \(K\)-pair then gives
+\begin{equation}\label{eq:sc-xi-count}
+ \xi_{\rm wall}=\mathcal B_D-\mathcal B_K-N_\Omega.
+\end{equation}
+Equivalently, the same equation follows by subtracting the exterior
+trace formulas and adding the discrete trace on \(\Omega\).
+The normalization below the spectrum fixes all integer ambiguities.
+
+It remains to identify \eqref{eq:sc-xi-log} with the full principal phase
+sum, including its infinite-dimensional branch.  At a regular energy
+write \(T=A+iB\), with \(A=A^*\), \(B=B^*\).
+Here \(B\ge0\) is trace class and injective.  Indeed, a vector in
+\(\ker B\) produces a layer potential with zero far field.
+Rellich uniqueness makes it zero outside \(D\); its continuation into
+\(\Omega\) is a Dirichlet eigenfunction.  Since the energy is regular,
+it vanishes there too, and the jump relation makes the density zero.
+The converse also shows why precisely the spectrum of \(\Omega\)
+is exceptional.
+
+Since \(A=I+\text{compact}\) and \(B\) is positive and injective, there
+exist \(M,c>0\) such that
+\begin{equation}\label{eq:sc-coercive}
+ A+MB\ge cI.
+\end{equation}
+For completeness, if no such \(M\) existed, normalized vectors with
+bounded nonpositive quadratic form as \(M\to\infty\) would satisfy
+\(B^{1/2}u_M\to0\).  Every weak limit would be zero by injectivity.
+Compactness of \(A-I\) would then force
+\(\langle Au_M,u_M\rangle\to1\), a contradiction.
+
+On \(\operatorname{Ran}B^{1/2}\) consider the closed, upper semibounded
+form
+\[
+ q[B^{1/2}v]=-\langle Av,v\rangle.
+\]
+Its self-adjoint operator \(Q\) has compact resolvent and \(Q\le M\).
+With
+\[
+ \mathfrak C(Q)=(Q-iI)(Q+iI)^{-1},\qquad
+ f(s)=\frac12+\pi^{-1}\arctan s,
+\]
+the resolvent calculation gives
+\[
+ U=I-2iB^{1/2}T^{-1}B^{1/2},\qquad U^*=\mathfrak C(Q).
+\]
+Stationary scattering and the polar decomposition of the boundary
+Poisson operator identify \(U\) with the scattering matrix of
+\((H_1,H_0)\).  Its adjoint is unitarily equivalent to \(W\): in incoming
+free channels the relative matrix is \(\mathsf S_K^*\mathsf S_D\),
+whose adjoint \(\mathsf S_D^*\mathsf S_K\) is unitarily equivalent to
+\(\mathsf S_K\mathsf S_D^*\).
+
+Here is a direct check of the principal logarithm, which rules out an
+uncontrolled integer phase loss.  Compress \(A,B\) to finite-rank
+projections tending strongly to \(I\), extending \(T_n\) by \(I\) on
+the orthogonal complement.  Then \(T_n-I\to T-I\) in trace norm.
+Finite-dimensional positive congruence gives
+\[
+ \pi^{-1}\operatorname{Im}\operatorname{Tr}\Log T_n
+ =\operatorname{Tr}f(Q_n)
+ =\frac1{2\pi}\operatorname{Tr}
+       \operatorname{Arg}_{[0,2\pi)}U_n^*.
+\]
+The compressed version of \eqref{eq:sc-coercive} gives \(Q_n\le M\).
+All phases thus lie in the same arc
+\([0,2\pi f(M)]\), strictly short of \(2\pi\).
+Also \(B_n^{1/2}\to B^{1/2}\) in Hilbert--Schmidt norm and
+\(U_n-I\to U-I\) in trace norm.
+Choose one logarithm cut in the unused arc.  Trace-norm continuity of
+that holomorphic logarithm passes the last identity to the limit.
+Thus
+\[
+ \pi^{-1}\operatorname{Im}\operatorname{Tr}\Log T
+ =\operatorname{Tr}f(Q)=P(W).
+\]
+Combining this with \eqref{eq:sc-xi-count} proves
+\eqref{eq:sc-exact}.
+The coercive constants can be chosen locally uniformly away from
+\(\sigma_D(\Omega)\), so the principal sum is continuous there.
+Right limits give the claimed inclusive endpoint convention.
+\end{proof}
+
+In particular, \eqref{eq:sc-exact} is a reformulation of the counting
+problem, not by itself an area estimate.  With
+\(a_\Omega=|\Omega|/(4\pi)\), the still-missing inequality is
+\begin{equation}\label{eq:sc-missing}
+ \mathcal B_K(k)+P(W(k))
+ \ge \mathcal B_D(k)-a_\Omega k^2.
+\end{equation}
+Through \eqref{eq:sc-exact}, this is exactly Dirichlet P\'olya.
+Replacing \(P\) by an independently estimable minorant can turn it into
+a stronger sufficient condition.
+
+\paragraph{The interaction determinant of the holes.}
+There is also an exact way to isolate the part lost by treating the
+holes separately.  Let $V_K^0(k)$ be the outgoing free single-layer
+operator on $\partial K$, and let $V_{\rm diag}^0(k)$ consist of its
+diagonal blocks on the separate $\partial K_a$.  Off the individual
+interior Dirichlet spectra, the quotient below acts on
+$H^{1/2}(\partial K)$ and differs from $I$ by a smoothing operator:
+\[
+ \Xi_K(k)=\log\det\!\left[V_K^0(k)(V_{\rm diag}^0(k))^{-1}\right].
+\]
+Choose the analytic logarithm that is real on $k=i\kappa$,
+$\kappa>0$, and tends to zero there as $\kappa\to\infty$.  Then
+\begin{equation}\label{eq:sc-interaction-determinant}
+ \mathcal B_K(k)-\sum_a\mathcal B_{K_a}(k)
+ =\frac1\pi\operatorname{Im}\Xi_K(k+i0).
+\end{equation}
+This is the relative determinant formula of
+Hanisch--Strohmaier--Waters~\cite[Theorems 1.6--1.7]{HSW2020},
+with the sign adjusted to our positive scattering-phase convention.
+The interior counting functions cancel because $K$ is a disjoint
+union.  The imaginary part in \eqref{eq:sc-interaction-determinant}
+is that of the specified continuous logarithm, not the principal
+argument of a scalar determinant.  The off-diagonal blocks encode
+multiple scattering between the holes; their determinant cannot be
+discarded or assigned a favorable real-frequency sign merely from
+its imaginary-frequency positivity.
+
+\subsection{An explicit hierarchy of phase minorants}
+
+Put \(q=N+1\), where \(N\ge1\), and define
+\begin{align}
+ g_N(\phi)
+ &=\frac{N}{2q}
+   -\sum_{h=1}^N\frac{q-h}{q^2}\cos(h\phi)
+   -\sum_{h=1}^N b_{N,h}\sin(h\phi),\label{eq:sc-vaaler}\\
+ b_{N,h}
+ &=\frac1{\pi q}
+       +\frac{q-h}{q^2}\cot\frac{\pi h}{q}.
+\end{align}
+These are the one-sided sawtooth polynomials associated with Vaaler's
+construction \cite{Vaaler1985}.  The facts needed here have a short
+independent proof.
+
+\begin{proposition}[Optimal mean minorant]\label{prop:sc-minorant}
+For \(0\le\phi<2\pi\),
+\[
+ g_N(\phi)\le\frac{\phi}{2\pi},\qquad g_N(0)=0.
+\]
+Among real trigonometric polynomials of degree at most \(N\) satisfying
+this pointwise inequality, \(g_N\) is the unique one of largest mean.
+That mean is \(N/[2(N+1)]\).
+
+\end{proposition}
+
+\begin{proof}
+Finite Fourier summation in \eqref{eq:sc-vaaler} gives, at
+\(\phi_j=2\pi j/q\),
+\[
+ g_N(\phi_j)=j/q\quad(0\le j\le N),\qquad
+ g_N'(\phi_j)=1/(2\pi)\quad(1\le j\le N).
+\]
+Also \(g_N'(0)=-N/(2\pi)\).  In the latter identity, the terms
+\(h(q-h)\cot(\pi h/q)\) cancel in pairs \(h,q-h\).
+For \(F(\phi)=\phi/(2\pi)-g_N(\phi)\), we therefore have \(N+1\)
+specified zeros and \(N\) specified stationary zeros.
+Rolle's theorem supplies one more zero of \(F'\) between each pair of
+successive specified zeros of \(F\).  Since \(F'\) is a nonzero
+trigonometric polynomial of degree \(N\), these \(2N\) zeros exhaust
+its possible zeros, including multiplicity.
+They are simple, and \(F'(0)=q/(2\pi)>0\).
+The resulting alternating signs show that \(F\ge0\) on every interval
+and on the final interval up to \(2\pi\).
+
+For any admissible polynomial \(p\), exact grid quadrature gives
+\[
+ \frac1{2\pi}\int_0^{2\pi}p(\phi)\,d\phi
+ =\frac1q\sum_{j=0}^{N}p(\phi_j)
+ \le\frac1q\sum_{j=0}^{N}\frac jq
+ =\frac{N}{2q}.
+\]
+Equality forces contact at every grid point and derivative contact at
+every interior grid point.  The difference \(p-g_N\) would otherwise
+have at least \(2N+1\) zeros counted with multiplicity, impossible for
+its degree.  Hence \(p=g_N\).
+\end{proof}
+
+Reflection supplies an explicit error bound without a further
+approximation theorem.  Apply the minorant to \(2\pi-\phi\) and use
+the Fej\'er-kernel identity to obtain, for \(0<\phi<2\pi\),
+\begin{equation}\label{eq:sc-vaaler-error}
+ 0\le\frac{\phi}{2\pi}-g_N(\phi)
+ \le 1-g_N(\phi)-g_N(2\pi-\phi)
+ =\left(\frac{\sin(q\phi/2)}{q\sin(\phi/2)}\right)^2.
+\end{equation}
+
+Because \(g_N(0)=0\), \(g_N(W)\) is trace class whenever \(W-I\) is
+trace class.  Functional calculus and Theorem~\ref{thm:sc-exact} imply
+\begin{equation}\label{eq:sc-moment-bound}
+ N_\Omega(k^2)\le
+ \mathcal B_D(k)-\mathcal B_K(k)-G_N(W(k)),
+\end{equation}
+where the retained term involves only the first \(N\) moments:
+\begin{equation}\label{eq:sc-moments}
+ G_N(W)=
+ \sum_{h=1}^N\frac{q-h}{2q^2}\|W^h-I\|_{\rm HS}^2
+ -\sum_{h=1}^N b_{N,h}\operatorname{Im}\operatorname{Tr}(W^h-I).
+\end{equation}
+The right side is continuous at eigenfrequencies, so
+\eqref{eq:sc-moment-bound} holds there with inclusive counting as well.
+Mean optimality is not the same as optimizing the bound for a given
+set of nonuniform phase moments.  Equality in the scalar bound occurs
+at the \(q\)-th roots of unity; finite-dimensional unitaries supported
+at those contacts saturate the corresponding trace bound.
+
+For \(N=1\),
+\[
+ g_1(\phi)=\frac{1-\cos\phi}{4}-\frac{\sin\phi}{2\pi}.
+\]
+For \(N=2\),
+\begin{align*}
+ g_2(\phi)&=\frac13-\frac29\cos\phi-\frac19\cos2\phi
+ +\left(-\frac1{3\pi}-\frac2{9\sqrt3}\right)\sin\phi
+ +\left(-\frac1{3\pi}+\frac1{9\sqrt3}\right)\sin2\phi.
+\end{align*}
+The degree-two mean \(1/3\) exceeds the degree-one mean \(1/4\).
+For a large disk, phase equidistribution gives
+\[
+ G_N(C(k))=\frac{N}{N+1}k+o(k)
+\]
+for each fixed \(N\), by the trigonometric-polynomial consequence of
+\cite[Proposition 4.1]{GRI2019}.  This is one reason that retaining
+more than a squared chord can change the sign of an asymptotic margin.
+
+\subsection{Why increasing the degree is not automatically convergence}
+
+The signed polynomials \(g_N\) are not a monotone hierarchy.  More
+seriously, trace-class scattering alone does not justify interchanging
+\(N\to\infty\) with the channel sum.
+
+\begin{proposition}[Infinite-channel obstruction]\label{prop:sc-tail}
+Let \(W=\operatorname{diag}(e^{i/n^2})_{n\ge1}\).  Then \(W-I\) is
+trace class and \(P(W)<\infty\), but
+\[
+ \operatorname{Tr}g_N(W)\longrightarrow-\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+ w(t)=\pi t(1-t)\cot(\pi t)+t,\qquad 0<t<1.
+\]
+The elementary cotangent bound gives \(0\le w(t)\le1\), and
+\(b_{N,h}=w(h/q)/(\pi h)\).
+Consequently
+\[
+ \|g_N''\|_\infty
+ \le\frac{N(N+2)}{12}+\frac{N(N+1)}{2\pi}
+ \le N^2.
+\]
+Since \(g_N'(0)=-N/(2\pi)\), Taylor's inequality yields
+\[
+ g_N(\phi)\le-\frac{N\phi}{4\pi}
+ \quad\text{if }0\le\phi\le\frac1{2\pi N}.
+\]
+The channels \(n\ge\lceil\sqrt{2\pi N}\rceil\) thus contribute at most
+\(-c\sqrt N\).  Every other channel contributes at most
+\(\phi_n/(2\pi)\), and the sum of those upper bounds is bounded
+independently of \(N\).
+\end{proof}
+
+There are two rigorous repairs.  First,
+\[
+ h_N(\phi)=\max\{0,g_1(\phi),\ldots,g_N(\phi)\}
+\]
+increases pointwise to \(\phi/(2\pi)\) on \([0,2\pi)\), by
+\eqref{eq:sc-vaaler-error}.
+Thus \(\operatorname{Tr}h_N(W)\uparrow P(W)\) by monotone convergence.
+The cost is that \(h_N\) is not a finite trigonometric polynomial.
+
+Second, a convergent hierarchy of nonnegative polynomial minorants
+exists.  On the circle away from \(1\), set
+\[
+ a(\phi)=\frac{\phi}{2\pi(1-\cos\phi)}.
+\]
+This tends to \(+\infty\) at both ends of \((0,2\pi)\), and has a
+strictly positive minimum.  For large \(M\),
+\(\min(a,M)\), extended by \(M\) at \(1\), is a continuous positive
+function on the circle.  Uniformly approximate its square root by a
+real trigonometric polynomial, and subtract the approximation error.
+With a sufficiently small error the resulting polynomial \(p_M\) is
+nonnegative and no larger than that square root.  Then
+\[
+ 0\le (1-\cos\phi)p_M(\phi)^2\le\frac{\phi}{2\pi}.
+\]
+Choosing errors tending to zero makes these polynomial minorants
+converge pointwise to the sawtooth.  Dominated convergence now passes
+their traces to \(P(W)\).  This existence result does not give the
+unproved geometric control of the moments in \eqref{eq:sc-missing}.
+
+\subsection{A failed pure chord area estimate}
+
+The exact identity yields the manuscript-type consequence
+\[
+ N_\Omega(k^2)\le \mathcal B_D(k)-\mathcal B_K(k)
+ -\frac1{3\pi}\|\mathsf S_D(k)-\mathsf S_K(k)\|_{\rm HS}^2.
+\]
+The hoped-for universal area estimate on this right side is false,
+even for concentric annuli of arbitrarily large area rank.
+Take \(D=B_1\), \(k_j=2\sqrt{j+1}\), and
+\(r_j=(j+1)^{-1/2}\); then \(r_jk_j=2\) and
+\((1-r_j^2)k_j^2/4=j\).  Disk phase asymptotics and equidistribution
+\cite{GRI2019} give
+\[
+ \mathcal B_D(k)=k^2/4+k/2+o(k),\qquad
+ \|C(k)-I\|_{\rm HS}^2=4k+o(k).
+\]
+Since \(C(2)-I\) is a fixed trace-class perturbation,
+\[
+ \|C(k)-C(2)\|_{\rm HS}^2=4k+o(k).
+\]
+The chord upper bound minus the desired area count \(j\) is therefore
+\[
+ \left(\frac12-\frac4{3\pi}\right)k_j
+       +1-\mathcal B_D(2)+o(k_j)>0
+\]
+for large \(j\).  These examples have fixed inner frequency \(2>1\),
+so a small-inner-frequency exception does not eliminate the problem.
+Every universal pure chord coefficient has the same obstruction:
+testing \(\phi=2\pi/3\) in
+\(\phi/(2\pi)\ge c|e^{i\phi}-1|^2\) forces \(c\le1/9\), while
+\(4c\le4/9<1/2\).
+
+For comparison, the degree-two retained term in these same examples
+is \(2k_j/3+o(k_j)\), and the degree-two upper bound minus \(j\) is
+\(-k_j/6+o(k_j)\).  The higher moment is a real improvement, but it
+does not establish a universal estimate for arbitrary hole geometry.
+
+\subsection{Passivity does not impose a favorable phase distribution}
+
+The wall operator is a matrix-valued Herglotz function; its trace logarithm has nonnegative imaginary part in the upper half-plane.
+Such functions admit positive-measure representations, and their
+asymptotic coefficients lead to weighted integral sum rules.
+This is the mathematical basis of passive-system and Bode-type
+arguments; see \cite{BLG2011}.  Two elementary tests identify their
+limitations in the present problem.
+
+\begin{proposition}[Arbitrary phases in passive channels]\label{prop:sc-passive}
+Fix \(E>0\) and finitely many angles \(0<\phi_j<2\pi\).
+There is a diagonal matrix-valued Stieltjes function \(F(z)\), positive
+on the negative real axis and normalized by \(F(-1)=I\), such that
+the scattering-type Cayley construction at \(E+i0\) has principal
+eigenphases exactly \(\phi_j\).
+
+\end{proposition}
+
+\begin{proof}
+It is enough to construct one scalar channel.  Choose
+\(0<\varepsilon<E\), and let a positive density \(c\) on
+\([E-\varepsilon,E+\varepsilon]\) contribute
+\[
+ f_0(z)=c\int_{E-\varepsilon}^{E+\varepsilon}\frac{dt}{t-z}.
+\]
+At \(E+i0\), its real principal value is zero and its imaginary part
+is \(\pi c>0\).  Set \(a=\pi c\cot(\phi/2)\).
+If \(a>0\), add a positive atom of mass \(a\eta\) at \(E+\eta\).
+If \(a<0\), add an atom of mass \(|a|\eta\) at \(E-\eta>0\).
+The added real boundary value is exactly \(a\).
+Thus \(f(E+i0)=a+i\pi c\) has argument \(\phi/2\).
+Divide \(f\) by its positive value at \(-1\), which does not change
+this argument.  The scalar unitary
+\[
+ U^*=\frac{f(E+i0)}{\overline{f(E+i0)}}
+\]
+has the desired phase.  Taking the direct sum proves the claim.
+\end{proof}
+
+Therefore matrix passivity, negative-axis positivity, and normalization
+alone cannot force an additional pointwise inequality between the
+individual phases beyond the scalar inequalities already used.
+The constructed functions are not claimed to be layer operators of
+planar obstacles: the point is precisely that additional geometry is
+needed to distinguish the physical subclass.
+
+There is also a simple analytic-continuation warning for interaction
+determinants.  For \(0<a<1\) and \(L>0\),
+\[
+ d(k)=1-ae^{2ikL}
+\]
+is analytic and nonzero for \(\operatorname{Im}k>0\), and
+\[
+ 0<d(i\kappa)=1-ae^{-2\kappa L}<1.
+\]
+Nevertheless its real-frequency argument has both signs, according to
+the sign of \(-\sin(2kL)\).
+Thus positive imaginary-frequency Schur determinants and exponential
+separation estimates do not, by themselves, control the sign of the
+real-frequency interaction phase.  The rigorous obstacle relative
+determinant framework in \cite{HSW2020} is compatible with this
+distinction.
+
+\subsection{An exact Tauberian obstruction}
+
+\begin{proposition}[All convex trace tests still miss P\'olya]\label{prop:sc-tauberian}
+There is a positive self-adjoint operator with compact resolvent whose
+heat trace, all positive resolvent moments, and all Berezin-type Riesz
+means of order at least one obey their sharp one-dimensional-in-energy
+phase-space bounds, although its counting function violates
+\(N(E)\le E\) infinitely often.
+
+\end{proposition}
+
+\begin{proof}
+Take the abstract spectrum
+\[
+ \lambda_n=n-\frac12,\qquad n=1,2,\ldots.
+\]
+For every integrable convex function \(f\) on \([0,\infty)\),
+Jensen's inequality on each interval \([n-1,n]\) gives
+\[
+ f(n-\tfrac12)\le\int_{n-1}^n f(E)\,dE.
+\]
+Summing proves
+\[
+ \operatorname{Tr}f(H)\le\int_0^\infty f(E)\,dE.
+\]
+In particular,
+\[
+ \operatorname{Tr}e^{-tH}=\frac1{2\sinh(t/2)}\le\frac1t,
+\]
+\[
+ \operatorname{Tr}(H+s)^{-p}\le\frac{s^{1-p}}{p-1}
+       \quad(p>1),
+\]
+and
+\[
+ \operatorname{Tr}(E-H)_+^\gamma
+ \le\frac{E^{\gamma+1}}{\gamma+1}\quad(\gamma\ge1).
+\]
+It also has the correct leading Weyl asymptotic \(N(E)\sim E\).
+But \(N(n-\tfrac12)=n>n-\tfrac12\) for every \(n\).
+\end{proof}
+
+This is an abstract-spectrum obstruction, not a counterexample to
+Dirichlet P\'olya.  It shows that sharp positive-transform inequalities,
+even taken together, do not logically recover the unsmoothed count.
+For example, the heat estimate alone yields
+\[
+ N(E)\le\inf_{t>0}\frac{e^{tE}}t=eE,
+\]
+not the coefficient one.
+
+The exact missing strength can be expressed in a useful diagnostic
+form.  If \(Z(t)=\operatorname{Tr}e^{-tH}\) and the Weyl coefficient is
+\(a\), then
+\[
+ \frac{a/t-Z(t)}t
+ =\int_0^\infty e^{-tE}\bigl(aE-N(E)\bigr)\,dE.
+\]
+Thus P\'olya is equivalent to complete monotonicity of the left side,
+by the positive-measure characterization of completely monotone
+functions and uniqueness of Laplace transforms.  Mere nonnegativity
+of the heat deficit is much weaker.  This equivalence identifies the
+derivative hierarchy a heat-based proof would have to establish; it
+does not supply it.
+
+At the level of sum rules, finitely many prescribed transform values
+or moments also leave room for local redistribution of a positive
+spectral measure.  Given finitely many continuous kernels, choose
+more disjoint test bumps than constraints.  A nonzero linear
+combination annihilates every prescribed integral.  Adding a
+sufficiently small multiple of this signed combination to a strictly
+positive background measure preserves positivity and all those
+constraints, while changing a cumulative count at some energy.
+Fixing the entire transform would of course determine the measure;
+the limitation concerns inequalities or finitely many sum rules.
+
+\subsection{What remains a plausible geometric target}
+
+The passive wall determinant is not carrying an uncancelled area term:
+\(\xi_{\rm wall}=\mathcal B_D-\mathcal B_K-N_\Omega\).
+If the three phase/counting functions satisfy their two-term Weyl
+expansions, its leading term is
+\(|\partial D|k/(2\pi)\), since the two area terms cancel and the inner
+perimeter terms cancel as well.  A formal local-symbol calculation
+at imaginary frequency, using
+\((2\sqrt{\xi^2+\kappa^2})^{-1}\), predicts the leading logarithm
+\(-|\partial D|\kappa/2\), independently of the inner holes.
+This determinant asymptotic is not used as a proved input here.
+These observations explain why a scalar determinant sum rule naturally
+measures the inserted wall rather than allocating the remaining area.
+
+A substantive sufficient result would instead control one of the
+explicit physical moment functionals:
+\[
+ \mathcal B_K(k)+G_N(W(k))
+ \ge \mathcal B_D(k)-\frac{|\Omega|k^2}{4\pi}
+\]
+in a geometry-dependent regime where its hypotheses can be verified
+independently of the desired counting inequality.
+The pure-chord version is false, the degree-two version repairs its
+disk-limit obstruction, and the general-degree coefficients are now
+explicit.  No general obstacle estimate of this kind has been proved
+here.  Positivity and analyticity alone cannot furnish it, as the
+preceding constructions demonstrate.
+
+
+% ===== holonomy.tex =====
+% Research fragment. Requires amsmath, amssymb, amsthm, hyperref.
+% Suggested bibliography keys: TangWang2026, CoxJonesMarzuola2016, DLMF.
+% The results labelled as propositions below are proved here. Statements
+% explicitly labelled as comparison problems are not established.
+
+\section{Circular holonomy: Jacobi operators and a positive Gramian}
+\label{sec:holonomy-gramian}
+
+The circular holonomy can be analysed without using a Dirichlet-to-Neumann
+density argument.  This gives both an exact identification of its winding
+count with the disk counting function and a positive selfadjoint model
+whose trace is precisely the Weyl term.  The distinction between this
+model and relative holonomy is essential when a hole is introduced.
+
+Throughout this section, the wavenumber is absorbed into the spatial
+coordinate.  Thus a physical circle of radius $R$ has dimensionless radius
+$s=kR$.  On $\mathcal H=\ell^2(\mathbb N_0)$ set
+\[
+ Se_n=e_{n+1},\qquad Ne_n=ne_n,\qquad
+ P_0=|e_0\rangle\langle e_0|,
+ \qquad [S^*,S]=P_0.
+\]
+The domain of $N$ is
+$\{v:\sum_{n\geq0}n^2|v_n|^2<\infty\}$.
+All inner products below are linear in the second argument.
+
+\paragraph{The boundary ODE and its physical response.}
+To specify the connection before specializing to circles, let $u$ be
+a Herglotz wave satisfying $(\Delta+1)u=0$, with square-integrable
+plane-wave density.  Its normalized derivatives
+$w_n=(2i)^{n+1}\partial_z^{n+1}u$, $n\ge0$, form an $\ell^2$ vector
+at each point, by Parseval's identity for that density.  Along a
+positively oriented smooth arclength boundary $\gamma$ they satisfy
+\[
+ w'=\mathsf A w-\frac i2\overline{\gamma'}h e_0,
+ \qquad \mathsf A=-\frac i2(\overline{\gamma'}S+\gamma'S^*),
+ \qquad h=u|_{\partial\Omega}.
+\]
+The zeroth row uses the displayed forcing; the other rows follow
+from $4\partial_z\partial_{\bar z}u=-u$.  If $W'=\mathsf AW$,
+$W(0)=I$, $V=W(\ell)$, put
+\[
+ (Ob)(s)=\gamma'(s)\langle e_0,W(s)b\rangle,
+ \quad
+ (\mathcal Vh)(s)=\int_0^s\gamma'(s)
+ \langle e_0,W(s)W(t)^*e_0\rangle
+ \overline{\gamma'(t)}h(t)\,dt.
+\]
+Then $\mathcal V+\mathcal V^*=OO^*$.  Periodicity of the jet and
+$\partial_\nu u=ih'-\gamma'w_0$ give, if $\ker(I-V)=0$,
+\begin{equation}\label{eq:h-general-response}
+ \partial_\nu u
+ =ih'+\frac14 O K(V)O^*h
+       +\frac i4(\mathcal V-\mathcal V^*)h,
+ \qquad K(V)=i(I+V)(I-V)^{-1}.
+\end{equation}
+Indeed periodicity implies
+$(I-V)w(0)=-iVO^*h/2$, so that
+$w(0)=-K(V)O^*h/4+iO^*h/4$; variation of constants now proves
+\eqref{eq:h-general-response}.
+Here $O^*h\in\operatorname{ran}(I-V)$, so the unbounded Cayley
+operator is used on its actual domain.  The identity is asserted on
+these Herglotz traces.  Extending it to all physical boundary data
+requires a separate density and closed-form argument, especially
+when the domain has holes.  Restoring a physical wavenumber $k$, and
+using the corresponding $k$-dependent ODE, multiplies the last two
+terms by $k^2$ and leaves $ih'$ unchanged.
+
+For the positively oriented circle $\gamma_s(\theta)=se^{i\theta}$,
+the homogeneous normalized-jet equation is
+\begin{equation}\label{eq:h-circle-ode}
+ W_s'(\theta)=\frac{s}{2}
+ (e^{i\theta}S^*-e^{-i\theta}S)W_s(\theta),
+ \qquad W_s(0)=I.
+\end{equation}
+Define
+\begin{equation}\label{eq:h-circle-definitions}
+ A_s=N-\frac{is}{2}(S^*-S),\qquad
+ R_s=\exp\!\left[-\frac{is}{2}(S+S^*)\right],\qquad
+ B_s=R_s^*A_sR_s.
+\end{equation}
+Here $R_s$ is the unitary ODE evolution along the positive real radius.  Our conventions
+for the three unitaries are
+\begin{equation}\label{eq:h-three-unitaries}
+ V_s=W_s(2\pi),\qquad H_s=R_s^*V_sR_s,
+ \qquad U_s=H_s^*.
+\end{equation}
+It is $U_s$, rather than $H_s$, whose eigenphases move positively.
+
+\begin{proposition}[Circular Jacobi representation]
+\label{prop:h-jacobi}
+The operators in \eqref{eq:h-circle-definitions} are selfadjoint on the
+appropriate conjugated domain, and in fact $R_s$ preserves $\mathcal D(N)$.
+One has
+\begin{equation}\label{eq:h-explicit-circle}
+ W_s(\theta)=e^{-i\theta N}e^{i\theta A_s},\qquad
+ V_s=e^{2\pi iA_s},\qquad H_s=e^{2\pi iB_s},
+ \qquad U_s=e^{-2\pi iB_s}.
+\end{equation}
+The diagonal gauge $Ge_n=i^ne_n$ gives
+\begin{equation}\label{eq:h-real-jacobi}
+ G^*A_sG=J_s:=N+\frac{s}{2}(S+S^*).
+\end{equation}
+For $s>0$, $J_s$ has simple eigenvalues
+$a_0(s)<a_1(s)<\cdots$, with $a_j(0)=j$.  If $c_j(s)$ is a normalized
+eigenvector, then
+\begin{equation}\label{eq:h-eigen-derivative}
+ a_j'(s)=-\frac{s}{2}|c_j(s)_0|^2<0,
+ \qquad
+ \sum_{j\geq0}\bigl(j-a_j(s)\bigr)=\frac{s^2}{4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The perturbation of $N$ defining $A_s$ is bounded.  Also
+$[N,S+S^*]=S-S^*$ is bounded, so the exponential $R_s$ preserves
+$\mathcal D(N)$.  Differentiating the first expression in
+\eqref{eq:h-explicit-circle}, and using
+\[
+ e^{-i\theta N}S^*e^{i\theta N}=e^{i\theta}S^*,\qquad
+ e^{-i\theta N}Se^{i\theta N}=e^{-i\theta}S,
+\]
+proves \eqref{eq:h-circle-ode}.  Since $e^{-2\pi iN}=I$, the remaining
+exponential identities follow.  The diagonal gauge calculation gives
+\eqref{eq:h-real-jacobi}.
+
+The operator $J_s$ has compact resolvent.  Its three-term recurrence and
+nonzero off-diagonal entries show that an eigenvector is determined by its
+zeroth component, and that this component cannot vanish.  Thus its
+eigenvalues are simple.  Bounded analytic perturbation of $N$ gives
+analytic eigenvalue branches, which cannot cross while $s>0$.
+The useful commutator is
+\[
+ [J_s,S]=S+\frac{s}{2}P_0.
+\]
+Taking its expectation in $c_j(s)$ gives
+\[
+ \langle c_j,Sc_j\rangle=-\frac{s}{2}|c_j(s)_0|^2.
+\]
+The Feynman--Hellmann formula now proves the first equality in
+\eqref{eq:h-eigen-derivative}, including strict negativity.  For every
+$t>0$, completeness of the eigenvectors gives
+$\sum_j|c_j(t)_0|^2=1$.  Every integrand below is nonnegative, so Tonelli's
+theorem yields the exact trace identity
+\[
+ \sum_{j\geq0}(j-a_j(s))
+ =\int_0^s\frac{t}{2}\sum_{j\geq0}|c_j(t)_0|^2\,dt
+ =\frac{s^2}{4}.
+\]
+\end{proof}
+
+\paragraph{A finite-section caution.}
+For the $d$-dimensional truncated shift,
+$[S_d^*,S_d]=P_0-P_{d-1}$.  The corresponding eigenvalue derivative
+contains an additional term $+(s/2)|c_j(s)_{d-1}|^2$, and the sum of
+all $d$ eigenvalue shifts is zero because the finite matrix trace is
+unchanged.  The positive trace $s^2/4$ above is an infinite-dimensional
+boundary effect.  A finite numerical section must distinguish its
+upper-boundary artefacts from the convergent low-index spectrum;
+taking its full matrix trace would give the wrong quantity.
+
+\begin{proposition}[Exact circular winding count]
+\label{prop:h-disk-count}
+Let $D(s)$ be the number of Dirichlet eigenvalues of the unit disk that
+are at most $s^2$, with multiplicity.  Then the positive eigenphase lifts
+of $U_s$ are
+\begin{equation}\label{eq:h-circular-lifts}
+ \theta_j(s)=2\pi\bigl(j-a_j(s)\bigr),\qquad
+ \sum_j\theta_j(s)=\frac{\pi s^2}{2},
+\end{equation}
+and their completed positive turns satisfy the exact identity
+\begin{equation}\label{eq:h-exact-disk-count}
+ D(s)=\sum_{j\geq0}\left\lfloor\frac{\theta_j(s)}{2\pi}\right\rfloor.
+\end{equation}
+At an endpoint with an eigenphase equal to $2\pi q$, its $q$th turn is
+included.  In particular, for every $s>0$,
+\begin{equation}\label{eq:h-disk-polya}
+ D(s)<\frac{s^2}{4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The Jacobi eigenvalue equation is
+\[
+ (n-a)c_n+\frac{s}{2}(c_{n-1}+c_{n+1})=0,
+ \qquad n\geq0,\quad c_{-1}=0.
+\]
+Its square-summable solution at $+\infty$, up to a scalar multiple, is
+\[
+ c_n=(-1)^nJ_{n-a}(s).
+\]
+Indeed, the Bessel recurrence verifies the equation, and the large-order
+asymptotics give square summability.  The independent $Y$ solution grows
+factorially.  Consequently
+\begin{equation}\label{eq:h-order-characteristic}
+ a\in\sigma(J_s)\quad\Longleftrightarrow\quad J_{-1-a}(s)=0.
+\end{equation}
+The recurrence and asymptotic facts used here are recorded in
+DLMF~\S\S10.6(i), 10.19(i)~\cite{DLMF}.
+
+For an integer $a$, \eqref{eq:h-order-characteristic} is exactly a disk
+Dirichlet resonance.  More explicitly, $J_0(s)=0$ corresponds to $a=-1$;
+for each integer $m\geq1$, $J_m(s)=0$ corresponds to the two distinct
+integers
+\[
+ a=m-1\quad\hbox{and}\quad a=-m-1,
+\]
+using $J_{-m}=(-1)^mJ_m$.  These give respectively the angular
+multiplicities one and two.  No claim about noncoincidence of zeros of
+different orders is needed: any simultaneous zeros are counted with
+their full multiplicity on both sides.
+
+By Proposition~\ref{prop:h-jacobi}, each $a_j(s)$ decreases strictly from
+$j$.  Thus every encounter with an integer is one completed positive
+turn of $e^{-2\pi ia_j(s)}$, and every disk resonance is such an
+encounter.  This proves \eqref{eq:h-exact-disk-count}.  The exact sum in
+\eqref{eq:h-circular-lifts} also shows that only finitely many branches
+can complete a turn on a bounded $s$ interval.  Finally every
+$j-a_j(s)$ is positive, their sum is finite, and infinitely many of them
+lie strictly between zero and one.  Replacing them by their integer
+parts therefore strictly decreases their sum, proving
+\eqref{eq:h-disk-polya}.
+\end{proof}
+
+\paragraph{A trace-class Gramian.}
+The common-basepoint conjugation has an additional advantage: it turns
+the variation of an unbounded Jacobi operator into a rank-one negative
+derivative.
+
+\begin{proposition}[Monotone selfadjoint dilation]
+\label{prop:h-gramian}
+Set $\psi_s=R_s^*e_0$.  As operators on $\mathcal D(N)$,
+\begin{equation}\label{eq:h-gramian-identity}
+ B_s=N-T_s,\qquad
+ T_s=\frac12\int_0^s t\,|\psi_t\rangle\langle\psi_t|\,dt,
+ \qquad \operatorname{Tr}T_s=\frac{s^2}{4}.
+\end{equation}
+The integral converges in trace norm and $T_s\geq0$.  In particular,
+\begin{equation}\label{eq:h-B-derivative}
+ B_s'=-\frac{s}{2}|\psi_s\rangle\langle\psi_s|.
+\end{equation}
+The vector and matrix entries have the explicit Bessel representations
+\begin{align}
+ (\psi_s)_n
+ &=i^n\bigl(J_n(s)+J_{n+2}(s)\bigr)
+   =i^n\frac{2(n+1)}sJ_{n+1}(s),\label{eq:h-psi-bessel}\\
+ (T_s)_{mn}
+ &=2i^{m-n}(m+1)(n+1)
+   \int_0^s\frac{J_{m+1}(t)J_{n+1}(t)}{t}\,dt.
+   \label{eq:h-gramian-kernel}
+\end{align}
+The value at $s=0$ in \eqref{eq:h-psi-bessel} is understood by continuity.
+\end{proposition}
+
+\begin{proof}
+Write $Q=S+S^*$.  The commutators, including their signs, are
+\[
+ [Q,N]=S^*-S,\qquad [Q,S^*-S]=-2P_0,
+ \qquad [Q,A_s]=S^*-S+isP_0.
+\]
+Differentiating $B_s=R_s^*A_sR_s$ on $\mathcal D(N)$ gives
+\[
+ B_s'=R_s^*\left(A_s'+\frac{i}{2}[Q,A_s]\right)R_s
+      =-\frac{s}{2}R_s^*P_0R_s.
+\]
+The derivative is bounded and rank one.  Integration from $B_0=N$
+therefore proves \eqref{eq:h-gramian-identity}; its trace follows from
+$\|\psi_t\|=1$.  Formula \eqref{eq:h-psi-bessel} follows either from the
+sine transform for the half-line adjacency operator $S+S^*$, or by
+substituting the Bessel recurrence into the evolution equation for
+$\exp(isQ/2)e_0$.  Substitution into the integral proves
+\eqref{eq:h-gramian-kernel}.
+\end{proof}
+
+\paragraph{Control interpretation and a Weyl-function bridge.}
+The map
+\[
+ \mathcal C_s v(t)=\sqrt{t/2}\,\langle\psi_t,v\rangle,
+ \qquad 0<t<s,
+\]
+has observability Gramian $\mathcal C_s^*\mathcal C_s=T_s$.
+This is an exact positive realization of the disk Weyl budget, rather
+than an asymptotic phase-space calculation.  There is also a direct
+connection to physical radial Dirichlet-to-Neumann data.  For
+$a\notin\sigma(J_s)$, the Jacobi Weyl function is
+\begin{equation}\label{eq:h-jacobi-weyl}
+ m_s(a):=\langle e_0,(J_s-a)^{-1}e_0\rangle
+       =\frac{2}{s}\frac{J_{-a}(s)}{J_{-1-a}(s)}.
+\end{equation}
+To verify the factor and sign, solve the inhomogeneous recurrence with
+the square-summable sequence $(-1)^nJ_{n-a}(s)$: the zeroth component of
+$(J_s-a)c$ is $(s/2)J_{-1-a}(s)$.  Thus the dimensionless radial disk
+Dirichlet-to-Neumann eigenvalue in angular mode $m\geq0$ is
+\begin{equation}\label{eq:h-dtn-weyl-bridge}
+ d_m(s):=s\frac{J_m'(s)}{J_m(s)}
+       =m-\frac{s^2}{2}m_s(-m-1).
+\end{equation}
+This gives a concrete route for a future Sturm or Riccati comparison:
+the physical disk boundary response is a boundary resolvent of the
+same Jacobi operator, evaluated at integer spectral parameters.
+
+\subsection{An exact perturbation determinant for the physical annular Green signs}
+\label{subsec:h-perturbation-determinant}
+
+The common-basepoint Gramian gives a second connection to the physical
+annulus.  This one involves the full Jacobi resolvent trace rather
+than its single boundary matrix element.
+
+\begin{proposition}[Perturbation determinant and annular Green signs]
+\label{prop:h-perturbation-determinant}
+For $0<\mu<s$, put
+\begin{equation}\label{eq:h-perturbation-determinant}
+ \Delta_{\mu,s}(a)
+ :=\det\!\left[I-(T_s-T_\mu)(B_\mu-a)^{-1}\right].
+\end{equation}
+This Fredholm determinant is defined off $\sigma(B_\mu)$ and satisfies
+the exact meromorphic identity
+\begin{equation}\label{eq:h-determinant-bessel}
+ \Delta_{\mu,s}(a)
+ =\left(\frac{s}{\mu}\right)^{a+1}
+   \frac{J_{-1-a}(s)}{J_{-1-a}(\mu)}.
+\end{equation}
+Where the determinant does not vanish, write
+$\eta_{\mu,s}(a)=\Delta_{\mu,s}'(a)/\Delta_{\mu,s}(a)$.
+Then
+\begin{equation}\label{eq:h-determinant-log-derivative}
+ \eta_{\mu,s}(a)
+ =\operatorname{Tr}\left[(B_\mu-a)^{-1}-(B_s-a)^{-1}\right].
+\end{equation}
+At integer angular orders $m\geq0$, provided $J_m(\mu)J_m(s)\ne0$,
+\begin{equation}\label{eq:h-q-determinant-bridge}
+ \pi\left(\frac{Y_m(s)}{J_m(s)}-\frac{Y_m(\mu)}{J_m(\mu)}\right)
+ =2\log\frac{s}{\mu}
+  -\eta_{\mu,s}(m-1)-\eta_{\mu,s}(-m-1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The difference $T_s-T_\mu$ is trace class, so
+\eqref{eq:h-perturbation-determinant} is well defined.  Initially take
+$a$ below the spectra of all the operators in the radius interval.
+Differentiating its logarithm in $s$ and using
+\eqref{eq:h-B-derivative} and \eqref{eq:h-jacobi-weyl} gives
+\[
+ \partial_s\log\Delta_{\mu,s}(a)
+ =-\frac{s}{2}\langle\psi_s,(B_s-a)^{-1}\psi_s\rangle
+ =-\frac{J_{-a}(s)}{J_{-1-a}(s)}.
+\]
+By the Bessel derivative recurrence, this is also
+\[
+ \partial_s\log\bigl(s^{a+1}J_{-1-a}(s)\bigr).
+\]
+Both sides of \eqref{eq:h-determinant-bessel} equal one at $s=\mu$.
+Integration, followed by meromorphic continuation in $a$, proves the
+determinant formula.  Differentiation in $a$ gives
+\eqref{eq:h-determinant-log-derivative}; the resolvent difference is
+trace class by the resolvent identity.
+
+For the remaining identity, use the Bessel order-reflection formula
+\[
+ J_{-\nu}(t)=\cos(\pi\nu)J_\nu(t)-\sin(\pi\nu)Y_\nu(t).
+\]
+Differentiating with respect to the order at an integer $m$ gives
+\[
+ \left.\partial_\nu\log J_\nu(t)\right|_{\nu=-m}
+ =-\left.\partial_\nu\log J_\nu(t)\right|_{\nu=m}
+   +\pi\frac{Y_m(t)}{J_m(t)}.
+\]
+Apply this at $t=s$ and $t=\mu$ to the logarithmic derivative of
+\eqref{eq:h-determinant-bessel}.  Adding the derivatives at
+$a=m-1$ and $a=-m-1$ cancels the positive-order derivatives and
+gives \eqref{eq:h-q-determinant-bridge}.  At $m=0$ the same argument
+simply evaluates the derivative at $a=-1$ twice.
+\end{proof}
+
+For a physical concentric annulus with radii $r,R$, set
+$\mu=kr$, $s=kR$, $E=k^2$, and write
+$S_E=\mathcal G_{\partial B_r,E}$ for its restricted outer-disk
+Green operator.  In angular order $m$ this operator has eigenvalue
+\[
+ \frac{\pi r}{2}J_m(\mu)^2
+ \left(\frac{Y_m(s)}{J_m(s)}-\frac{Y_m(\mu)}{J_m(\mu)}\right).
+\]
+Consequently Proposition~\ref{prop:h-perturbation-determinant} gives
+the following exact, nonasymptotic test for its negative directions:
+\begin{equation}\label{eq:h-green-negative-test}
+ \eta_{\mu,s}(m-1)+\eta_{\mu,s}(-m-1)>2\log(s/\mu).
+\end{equation}
+Order zero has weight one, and positive orders have weight two.
+The trace in \eqref{eq:h-determinant-log-derivative} can also be
+written as the absolutely convergent spectral sum
+\[
+ \eta_{\mu,s}(a)=\sum_{j\geq0}
+ \left[\frac{1}{a_j(\mu)-a}-\frac{1}{a_j(s)-a}\right].
+\]
+For a direct proof, first take $a$ below all spectra in the interval
+and set $R_t=(B_t-a)^{-1}$.  Then
+\[
+ R_t'=\frac t2R_t|\psi_t\rangle\langle\psi_t|R_t.
+\]
+Expand its nonnegative trace in the $B_t$ eigenbasis, apply Tonelli,
+and integrate the eigenvalue derivative formula.  This gives the
+stated sum, with $R_\mu-R_s\le0$ as required by operator monotonicity.
+The summability of $a_j(\mu)-a_j(s)$ and $a_j(t)=j+O(1)$ at fixed
+radii gives normal convergence away from the poles, permitting
+analytic continuation.
+Thus the physical annular interface index is now expressed in the
+same scalar spectral data as the circular holonomy.  This does not
+prove the required inequality, but it replaces an unspecified
+Cauchy-data identification by a concrete comparison of integer
+samples of a perturbation-determinant logarithmic derivative.
+
+\subsection{An exact connection to the Benjamin--Ono nonlinear Fourier transform}
+\label{subsec:h-benjamin-ono}
+
+The real Jacobi operator is also a familiar Lax operator from integrable
+systems.  Identify $\ell^2(\mathbb N_0)$ with the Hardy space on the
+unit circle, put $D=-i\partial_\theta$, and write
+$\mathsf T_u f=\Pi_+(uf)$ for the Toeplitz operator with real symbol $u$.
+The periodic Benjamin--Ono Lax operator is
+\[
+ L_u=D-\mathsf T_u.
+\]
+For the explicit mean-zero potential $u_s(\theta)=-s\cos\theta$,
+\begin{equation}\label{eq:h-bo-identification}
+ L_{u_s}=N+\frac{s}{2}(S+S^*)=J_s.
+\end{equation}
+This is an operator identity, not an analogy.  The spectral gap lengths
+\[
+ \gamma_n(s):=a_n(s)-a_{n-1}(s)-1,\qquad n\geq1,
+\]
+are the Benjamin--Ono action variables.  The relevant primary source is
+G\'erard--Kappeler~\cite{GerardKappeler2021}, especially
+Proposition~2.1, Proposition~3.1 and Section~4.
+
+The positivity of these particular gaps has a short direct proof:
+\[
+ S^*J_sS=J_s+I.
+\]
+Compression to the codimension-one space $e_0^\perp$ and min--max
+interlacing give $a_{n+1}(s)\geq a_n(s)+1$.  Since
+$\delta_j(s):=j-a_j(s)$ tends to zero, telescoping gives
+\begin{equation}\label{eq:h-bo-actions}
+ \delta_j(s)=\sum_{n>j}\gamma_n(s),\qquad
+ \sum_{n\geq1}n\gamma_n(s)=\sum_{j\geq0}\delta_j(s)=\frac{s^2}{4}.
+\end{equation}
+With the normalized circle measure $d\theta/(2\pi)$, this is precisely
+the nonlinear Parseval identity
+$\|u_s\|_{L^2}^2=2\sum_n n\gamma_n(s)$, since
+$\|s\cos\theta\|_{L^2}^2=s^2/2$.  Thus the disk bound can be written as
+\begin{equation}\label{eq:h-bo-disk-count}
+ D(s)=\sum_{j\geq0}
+ \left\lfloor\sum_{n>j}\gamma_n(s)\right\rfloor
+ <\sum_{n\geq1}n\gamma_n(s).
+\end{equation}
+This connection makes the trace budget part of an established action
+variable theory and provides access to its inverse spectral and
+Toeplitz tools.
+
+It also suggests a purely selfadjoint comparison which has the correct
+budget but, as proved below, the wrong count.
+For $0<\mu<s$, define
+\begin{equation}\label{eq:h-action-count}
+ M_{\rm act}(\mu,s)
+ :=\sum_{j\geq0}\left\lfloor a_j(\mu)-a_j(s)\right\rfloor.
+\end{equation}
+Every difference is positive by \eqref{eq:h-eigen-derivative}, and
+\begin{equation}\label{eq:h-action-budget}
+ M_{\rm act}(\mu,s)<
+ \sum_j\bigl(a_j(\mu)-a_j(s)\bigr)
+ =\frac{s^2-\mu^2}{4}.
+\end{equation}
+The strictness again follows from the infinite positive summable tail.
+The tempting scalar spectral comparison is
+\begin{equation}\label{eq:h-action-open}
+ N_{\rm ann}(\mu,s)\leq M_{\rm act}(\mu,s)
+ \tag{False action comparison}
+\end{equation}
+It would imply the annular estimate, but
+Proposition~\ref{prop:action-counterexample} disproves it.  The
+comparison replaces the annular $J$--$Y$ Sturm count by differences
+of Bessel-order spectral curves.  This avoids an unbounded
+inverse-Cayley subtraction while losing essential spectral information.
+In particular, $M_{\rm act}$ must not be identified with the
+relative holonomy count below: the eigenbases at $s$ and $\mu$ are
+different, and relative unitary multiplication retains that
+information.  The Benjamin--Ono trace formula supplies a sharp budget;
+the required relation to physical annular Cauchy data is an additional
+statement.
+
+The failed comparison nevertheless has an informative equivalent form
+in terms of the exact perturbation determinant.  Define
+\[
+ I_{\rm act}(\mu,s):=
+ \sum_{j\geq0}\left[
+ \lfloor\delta_j(s)\rfloor-\lfloor\delta_j(\mu)\rfloor
+ -\lfloor\delta_j(s)-\delta_j(\mu)\rfloor\right].
+\]
+Each summand is either zero or one.  The physical boundary-index identity
+and \eqref{eq:h-green-negative-test} show that
+\eqref{eq:h-action-open} is equivalent, when the inner disk, outer
+disk, and physical annulus are all off their Dirichlet spectra, to
+\begin{equation}\label{eq:h-action-sampling-problem}
+ \sum_{m\geq0}(2-\mathbf1_{\{m=0\}})
+ \mathbf1_{\{\eta_{\mu,s}(m-1)+\eta_{\mu,s}(-m-1)>2\log(s/\mu)\}}
+ \ \geq\ I_{\rm act}(\mu,s).
+\end{equation}
+All terms are expressed through the single real Jacobi spectral
+family.  Proposition~\ref{prop:action-counterexample} also disproves
+\eqref{eq:h-action-sampling-problem}.  Thus even this precise sampling
+inequality cannot follow from the positivity and exact sum of the
+action increments.  The determinant identity itself remains valid
+and can support different comparisons with physical annular data.
+
+% Standalone insertion.  The scalar action comparison is false.
+% This file does not modify the circular-holonomy or transmission fragments.
+
+\subsection{A counterexample to the scalar action-increment comparison}
+\label{subsec:action-counterexample}
+
+The exact area budget for scalar action increments does not imply the
+physical annular comparison.  In fact, that comparison fails already
+at the fifth Dirichlet eigenvalue, for arbitrarily small circular holes.
+The counterexample separates two different perturbation scales.
+
+Write
+\[
+ \mathcal J_t=N+\frac t2(S+S^*),\qquad
+ a_0(t)<a_1(t)<\cdots,\qquad
+ \delta_j(t)=j-a_j(t),
+\]
+for the half-line Jacobi family from the circular construction.  Thus
+$\delta_j(t)>0$ for $t>0$,
+$\delta_j'(t)=(t/2)|c_j(t;0)|^2>0$, and the exact disk identity is
+\[
+ D(t)=\sum_{j\ge0}\lfloor\delta_j(t)\rfloor.
+\]
+Here $D(t)$ counts the Dirichlet eigenvalues of the disk of radius $t$
+that are at most one.  Likewise, $N_{\rm ann}(\mu,s)$ counts at energy
+one on $\{x:\mu<|x|<s\}$.
+
+\begin{proposition}[The scalar comparison is false]
+\label{prop:action-counterexample}
+Let $\sigma=j_{2,1}$ be the first positive zero of the Bessel function
+$J_2$, and put $s_\mu=\sigma+\mu^3$.  There is $\mu_0>0$ such that,
+for every $0<\mu<\mu_0$,
+\begin{equation}
+ N_{\rm ann}(\mu,s_\mu)=5,
+ \qquad
+ \sum_{j\ge0}\lfloor a_j(\mu)-a_j(s_\mu)\rfloor=4.
+ \label{eq:action-counterexample}
+\end{equation}
+Consequently $N_{\rm ann}\le M_{\rm act}$ is false.
+\end{proposition}
+
+\begin{proof}
+We first locate the relevant disk and Jacobi states.  Bessel zero
+interlacing and the recurrence $J_2(t)=2J_1(t)/t-J_0(t)$ give
+\[
+ j_{0,1}<j_{1,1}<\sigma<j_{0,2}.
+\]
+For example, $J_2$ is positive at $j_{1,1}$ and negative at
+$j_{0,2}$, while its first zero is larger than $j_{1,1}$ by
+monotonicity of the first zero in the angular order.  All angular
+orders at least three have their first zero strictly above $\sigma$.
+Thus the only unit-disk eigenvalues up to $\sigma^2$ are the first
+radial eigenvalues in angular orders $0,1,2$, with multiplicities
+$1,2,2$.  In particular, for some $\varepsilon>0$,
+\begin{equation}
+ D(t)=5\qquad(\sigma\le t<\sigma+\varepsilon).
+ \label{eq:action-disk-five}
+\end{equation}
+
+The square-summable Jacobi recurrence solution at spectral parameter
+$a$ is $c_n=(-1)^nJ_{n-a}(t)$, and the boundary condition is
+$J_{-1-a}(t)=0$.  At $t=\sigma$, the parameters $a=-3$ and $a=1$
+therefore belong to the Jacobi spectrum.  The parameter $-3$ is the
+lowest eigenvalue: for $a<-3$, the order $-1-a$ is greater than two,
+so $J_{-1-a}(\sigma)>0$ because the first Bessel zero increases
+strictly with order.  Hence
+\[
+ a_0(\sigma)=-3,\qquad \delta_0(\sigma)=3.
+\]
+
+We also identify the label of the eigenvalue $1$, rather than only
+its value.  The compression identity
+$S^*\mathcal J_tS=\mathcal J_t+I$ and strict rank-one interlacing
+give $a_{j+1}(t)>a_j(t)+1$ for $t>0$.  Strictness follows because
+the zeroth component of every eigenvector is nonzero.  Consequently
+$\delta_j(t)$ decreases strictly with $j$.
+If $a_q(\sigma)=1$, then $q\ge2$ because $a_q(\sigma)<q$.
+If $q\ge3$, then $\delta_q(\sigma)=q-1\ge2$ and
+$\delta_1(\sigma)>\delta_q(\sigma)\ge2$.  Together with
+$\delta_0(\sigma)=3$, this would give
+$D(\sigma)\ge3+2+2=7$, contradicting
+\eqref{eq:action-disk-five}.  Therefore
+\begin{equation}
+ a_2(\sigma)=1,\quad \delta_2(\sigma)=1,\quad
+ 1<\delta_1(\sigma)<2,\quad
+ 0<\delta_j(\sigma)<1\quad(j\ge3).
+ \label{eq:action-branch-labels}
+\end{equation}
+The remaining inequalities follow from strict gap interlacing and
+the disk count $5$.
+
+Next consider the small-radius Jacobi perturbations.  Analytic
+perturbation at $t=0$ gives
+\begin{equation}
+ \delta_0(t)=\frac{t^2}{4}+O(t^4),\qquad
+ \delta_2(t)=O(t^6).
+ \label{eq:action-small-radius}
+\end{equation}
+For the first expansion, the second-order perturbation term of the
+eigenvalue $0$ is $-t^2/4$; conjugation by
+$e_n\mapsto(-1)^ne_n$ makes the eigenvalue an even function of $t$.
+For the second, a normalized analytic eigenvector issuing from
+$e_2$ has zeroth coordinate $O(t^2)$, since the tridiagonal
+perturbation needs two steps to reach $e_0$.  Integrating
+$\delta_2'(t)=(t/2)|c_2(t;0)|^2$ proves the claim.
+
+Set $v_j=-a_j'(\sigma)>0$.  Taylor expansion at $\sigma$, followed
+by \eqref{eq:action-small-radius}, yields
+\begin{align*}
+ a_0(\mu)-a_0(s_\mu)
+ &=3-\frac{\mu^2}{4}+v_0\mu^3+O(\mu^4),\\
+ a_2(\mu)-a_2(s_\mu)
+ &=1+v_2\mu^3+O(\mu^6).
+\end{align*}
+Their integer parts are therefore $2$ and $1$, respectively.
+The $j=1$ increment tends to
+$\delta_1(\sigma)\in(1,2)$ and has integer part $1$.
+For all sufficiently small $\mu$, continuity gives
+$\delta_3(s_\mu)<1$.  Since the displacements decrease with $j$,
+every remaining increment satisfies
+\[
+ 0<a_j(\mu)-a_j(s_\mu)
+ =\delta_j(s_\mu)-\delta_j(\mu)
+ \le\delta_3(s_\mu)<1\qquad(j\ge3).
+\]
+This controls the whole infinite tail uniformly, and proves that the
+scalar action count is $2+1+1=4$.
+
+It remains to verify all five physical annular states.  For angular
+order $m$, the outer-radius Dirichlet equation at energy one is
+\[
+ J_m(s)-\rho_m(\mu)Y_m(s)=0,
+ \qquad \rho_m(\mu)=\frac{J_m(\mu)}{Y_m(\mu)}.
+\]
+For $m=0,1$, one has $\rho_m(\mu)\to0$, so the simple first
+disk zero continues to an annular zero tending to $j_{m,1}<\sigma$.
+These give one state in angular order zero and two in angular order
+one below energy one when the outer radius is $s_\mu$.
+
+For angular order two, the small-argument expansions give
+\[
+ \rho_2(\mu)=-\frac{\pi\mu^4}{32}+O(\mu^6).
+\]
+The implicit-function theorem at the simple zero $\sigma$ and the
+Wronskian identity
+$-J_2'(\sigma)Y_2(\sigma)=2/(\pi\sigma)$ show that its
+annular continuation is
+\begin{equation}
+ s_2(\mu)=\sigma+
+ \frac{\mu^4}{16\sigma J_2'(\sigma)^2}+O(\mu^6).
+ \label{eq:action-physical-shift}
+\end{equation}
+Thus $s_2(\mu)<\sigma+\mu^3=s_\mu$ for sufficiently small
+$\mu$, giving the two angular-order-two states as well.  Enlarging
+the outer radius preserves these variational lower bounds on the
+count.  Hence $N_{\rm ann}(\mu,s_\mu)\ge1+2+2=5$.
+Domain monotonicity and \eqref{eq:action-disk-five} give the matching
+upper bound $N_{\rm ann}(\mu,s_\mu)\le D(s_\mu)=5$.
+\end{proof}
+
+The obstruction is quantitative.  The physical angular-order-two
+pair is delayed by order $\mu^4$ when a small hole is opened.  In
+the scalar action model, subtracting the initial ground-branch
+displacement delays one of its two circular counting contributions
+by order $\mu^2$.  The interval between these scales contains the
+counterexample.  The perturbation-determinant identity for physical
+annular Green signs remains valid, but its proposed scalar
+integer-sampling inequality is disproved by
+\eqref{eq:action-counterexample}.
+
+These examples can be chosen away from every relevant Dirichlet
+spectrum.  They have $D(\mu)=0$ and
+$D(s_\mu)=N_{\rm ann}(\mu,s_\mu)=5$.  Consequently the physical
+boundary-index formula gives $n_-(\mathcal G_{\Gamma,1})=0$, while
+$I_{\rm act}(\mu,s_\mu)=1$.  The proposed sampling comparison
+therefore fails as $0\ge1$, with no pole or endpoint ambiguity.
+
+\subsection{Relative holonomy: the exact budget and a failed comparison}
+\label{subsec:h-relative}
+
+Fix $0<\mu<s$ and define the positive relative path by
+\begin{equation}\label{eq:h-relative-path}
+ \mathcal U_{\mu,t}=U_tU_\mu^*,\qquad \mu\leq t\leq s.
+\end{equation}
+It starts at the identity.  The inverse-Cayley convention used below is
+\[
+ K(V)=i(I+V)(I-V)^{-1}.
+\]
+For a scalar $V=e^{2\pi ia}$ it is $K(V)=-\cot(\pi a)$; this sign is
+consistent with positive phase lifts for $U=V^*$.
+
+\begin{proposition}[Relative trace budget]
+\label{prop:h-relative-budget}
+The path \eqref{eq:h-relative-path} is an analytic trace-class
+perturbation of $I$.  Its positive generator is injective for $t>0$, and
+\begin{equation}\label{eq:h-relative-area}
+ \int_\mu^s\operatorname{Tr}
+ \left(-i\mathcal U_{\mu,t}^*\partial_t\mathcal U_{\mu,t}\right)dt
+ =\frac{\pi}{2}(s^2-\mu^2).
+\end{equation}
+Let $M_{\rm hol}(\mu,s)$ count its completed positive turns, including a
+turn completed at the final endpoint.  Then
+\begin{equation}\label{eq:h-relative-strict-bound}
+ M_{\rm hol}(\mu,s)<\frac{s^2-\mu^2}{4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Bounded-perturbation Duhamel calculus applied to
+$U_t=e^{-2\pi iB_t}$ and \eqref{eq:h-B-derivative} gives
+\begin{equation}\label{eq:h-positive-generator}
+ L_t:=-iU_t^*U_t'
+ =\pi t\int_0^1
+ e^{2\pi i\tau B_t}|\psi_t\rangle\langle\psi_t|
+ e^{-2\pi i\tau B_t}\,d\tau.
+\end{equation}
+Consequently $L_t\geq0$ and $\operatorname{Tr}L_t=\pi t$.
+The vector $e_0$ is cyclic for $A_t$, by its nonzero Jacobi
+off-diagonal entries.  It follows that $\psi_t$ is cyclic for $B_t$.
+If a vector has zero quadratic form for \eqref{eq:h-positive-generator},
+it is orthogonal to $e^{2\pi i\tau B_t}\psi_t$ for every
+$\tau\in[0,1]$.  Differentiating at zero is legitimate because
+$\psi_t\in\bigcap_q\mathcal D(B_t^q)$; the vector is therefore orthogonal
+to every $B_t^q\psi_t$, and must vanish.  This proves injectivity.
+
+The generator of the relative path is $U_\mu L_tU_\mu^*$, with the
+same positivity and trace.  Integration proves
+\eqref{eq:h-relative-area}.  The positive-unitary phase-counting lemma
+(in the form used in Tang--Wang, Lemma~6.2~\cite{TangWang2026}) bounds $2\pi$ times the
+number of completed turns by the trace integral.  The inequality is
+strict here because the positive injective generator leaves an
+infinite positive phase tail; a finite trace budget allows only finitely
+many full turns.
+\end{proof}
+
+For precision, $M_{\rm hol}$ may be defined as the limit, as
+$\alpha\uparrow2\pi$, of the positive spectral flow through
+$e^{i\alpha}$.  These crossing points lie away from the essential
+spectral point $1$, so this definition does not presume that
+$\mathcal U_{\mu,t}-I$ is Fredholm.  Equivalently, with zero principal
+argument assigned to the eigenvalue one,
+\begin{equation}\label{eq:h-relative-argument-formula}
+ M_{\rm hol}(\mu,s)
+ =\frac{s^2-\mu^2}{4}
+ -\frac{1}{2\pi}\operatorname{Tr}
+   \operatorname{Arg}_{[0,2\pi)}\mathcal U_{\mu,s}.
+\end{equation}
+Positivity and the finite trace budget ensure that the principal
+argument on the right is trace class: only finitely many eigenphases
+can lie close to $2\pi$ after having approached it from below.
+
+\paragraph{The proposed physical comparison.}
+For the concentric annulus with dimensionless radii $\mu,s$, the
+proposed statement was
+\begin{equation}\label{eq:h-open-annulus-comparison}
+ N_{\rm ann}(\mu,s)\ \leq\ M_{\rm hol}(\mu,s).
+ \tag{False relative comparison}
+\end{equation}
+Proposition~\ref{prop:relative-counterexample} below disproves this
+inequality.  The preceding propositions prove that the right-hand side
+has the required area budget, but its winding count does not dominate
+the physical annular Dirichlet spectrum.
+
+At a frequency avoiding the relevant Dirichlet spectra, the exact
+physical boundary-index formula gives
+\[
+ N_{\rm ann}(\mu,s)=D(s)-D(\mu)-n_-(S_E).
+\]
+Thus, using the exact circular count already proved, the same failed
+comparison can be written precisely as
+\begin{equation}\label{eq:h-interface-comparison}
+ n_-(S_E)\ \geq\ I_{\rm hol}(\mu,s),\qquad
+ I_{\rm hol}(\mu,s):=D(s)-D(\mu)-M_{\rm hol}(\mu,s).
+\end{equation}
+This formulation compares a physical interface Morse index with a
+relative unitary index and avoids subtracting unbounded inverse Cayley
+transforms.  It is nevertheless false; defining the operators correctly
+does not force this index inequality.
+
+\paragraph{Why the Gramian increment cannot simply be exponentiated.}
+The increment
+\[
+ G_{\mu,s}:=T_s-T_\mu
+ =\frac12\int_\mu^s t|\psi_t\rangle\langle\psi_t|\,dt
+\]
+is positive and has trace $(s^2-\mu^2)/4$.  Nevertheless the exact
+relative unitary is
+\begin{equation}\label{eq:h-product-not-difference}
+ \mathcal U_{\mu,s}
+ =e^{-2\pi i(B_\mu-G_{\mu,s})}e^{2\pi iB_\mu},
+\end{equation}
+not $e^{2\pi iG_{\mu,s}}$.  This is a structural distinction, visible
+already to first order.  At $s=\mu$, the generator of
+$e^{2\pi iG_{\mu,s}}$ has rank one:
+\[
+ \pi\mu|\psi_\mu\rangle\langle\psi_\mu|.
+\]
+The generator of \eqref{eq:h-product-not-difference} is
+\begin{equation}\label{eq:h-first-order-obstruction}
+ \pi\mu\int_0^1
+ e^{-2\pi i\tau B_\mu}|\psi_\mu\rangle\langle\psi_\mu|
+ e^{2\pi i\tau B_\mu}\,d\tau,
+\end{equation}
+which is injective and has infinite rank.  Hence the two paths are not
+even locally related by a fixed unitary conjugation.
+
+The different path $e^{-2\pi i(N-G_{\mu,s})}$ does start at $I$ and
+also has a positive generator with the correct trace budget.  It is
+another natural comparison model, but
+Corollary~\ref{cor:h-gramian-failure} below disproves its physical
+domination as well.  Replacing $B_\mu$ in
+\eqref{eq:h-product-not-difference} by $N$ discards the initial spectral
+data and changes the count.
+
+\paragraph{The physical Sturm comparison in explicit terms.}
+Let $\beta_m(t)$ be a continuous argument of
+$J_m(t)+iY_m(t)$, normalized by
+$\beta_m(t)\to-\pi/2$ as $t\downarrow0$.  The Wronskian gives
+\begin{equation}\label{eq:h-bessel-prufer}
+ \beta_m'(t)=\frac{2}{\pi t(J_m(t)^2+Y_m(t)^2)}>0.
+\end{equation}
+Separation of variables in the annulus gives, exactly,
+\begin{equation}\label{eq:h-annulus-prufer-count}
+ N_{\rm ann}(\mu,s)
+ =\sum_{m\in\mathbb Z}
+ \left\lfloor\frac{\beta_{|m|}(s)-\beta_{|m|}(\mu)}{\pi}
+ \right\rfloor.
+\end{equation}
+Indeed the radial determinant is
+$J_m(s)Y_m(\mu)-Y_m(s)J_m(\mu)$, and its zeros occur when the phase
+difference is an integer multiple of $\pi$.
+The failed estimate \eqref{eq:h-open-annulus-comparison} therefore has
+a fully explicit scalar-versus-operator oscillation formulation.
+The scalar radial logarithmic derivative $p=t f'/f$ satisfies
+\[
+ t p'=m^2-t^2-p^2.
+\]
+For the annulus it is initialized by a Dirichlet pole at $t=\mu$;
+for the disk it is initialized by regularity at zero.  Resetting
+$\mathcal U_{\mu,\mu}$ to $I$ does not, by itself, prove that this
+physical Riccati boundary condition has been imposed.
+
+% Analytic counterexample to the actual relative-unitary comparison.
+% This argument uses a logarithm cut away from 1 and requires no isolated
+% eigenvalue perturbation theorem at the essential spectral point 1.
+
+\subsection{A counterexample to the actual relative-holonomy comparison}
+\label{subsec:relative-counterexample}
+
+Retaining the changing eigenvectors in the unitary product does not
+repair the annular comparison.  The same small-hole family used in
+Proposition~\ref{prop:action-counterexample} disproves the comparison
+for the actual relative holonomy.  The proof controls a finite negative
+subspace of a bounded logarithm; it does not treat the eigenvalue one of
+the unitary as an isolated spectral point.
+
+\begin{proposition}[Relative holonomy does not dominate the annular count]
+\label{prop:relative-counterexample}
+Let $\sigma=j_{2,1}$ and $s_\mu=\sigma+\mu^3$.  With the common-basepoint
+unitaries $U_t=e^{-2\pi iB_t}$ from
+\eqref{eq:h-three-unitaries}, there is $\mu_0>0$ such that
+\begin{equation}
+ N_{\rm ann}(\mu,s_\mu)=5,
+ \qquad M_{\rm hol}(\mu,s_\mu)\leq4
+ \qquad(0<\mu<\mu_0).
+ \label{eq:relative-counterexample}
+\end{equation}
+Thus the physical domination
+$N_{\rm ann}(\mu,s)\leq M_{\rm hol}(\mu,s)$ is false even for
+concentric annuli with arbitrarily small inner radius.
+\end{proposition}
+
+\begin{proof}
+The physical assertion $N_{\rm ann}(\mu,s_\mu)=5$ was proved in
+Proposition~\ref{prop:action-counterexample}.  It follows from the
+order-$\mu^4$ shift of the first angular-order-two Dirichlet root,
+which is smaller than $s_\mu-\sigma=\mu^3$.  We prove the relative
+holonomy bound.
+
+\emph{A fixed logarithm away from the essential spectral point.}
+Set $W_{\mu,s}=U_sU_\mu^*$ and extend this definition to $\mu=0$,
+where $U_0=I$.  Choose $\alpha\in(0,2\pi)$ such that
+$e^{i\alpha}\notin\sigma(U_\sigma)$, and use the logarithm whose
+arguments belong to $(\alpha-2\pi,\alpha)$.  In a neighborhood of
+$(\mu,s)=(0,\sigma)$ define
+\[
+ \mathcal L_{\mu,s}=-i\log_\alpha W_{\mu,s}.
+\]
+The same cut remains in the resolvent set throughout a sufficiently
+small neighborhood.  The operator $\mathcal L_{\mu,s}$ is
+selfadjoint and trace class, and depends continuously in trace norm
+on $(\mu,s)$.  Indeed, $W_{\mu,s}-I$ is trace class and the
+holomorphic function $-i\log_\alpha z$ vanishes at $z=1$.
+
+Write $\nu(\mu,s)=n_-(\mathcal L_{\mu,s})$.  This integer is finite.
+For the positive path $t\mapsto U_tU_\mu^*$, every terminal
+eigenvalue whose logarithm is negative has passed through
+$e^{i\alpha}$; the finite positive phase budget from
+Proposition~\ref{prop:h-relative-budget} allows only finitely many
+such eigenvalues.  Equivalently, finiteness follows from the
+trace-class principal argument in
+\eqref{eq:h-relative-argument-formula}.  That formula gives
+\begin{equation}
+ M_{\rm hol}(\mu,s)=q(\mu,s)-\nu(\mu,s),\qquad
+ q(\mu,s)=\frac{s^2-\mu^2}{4}
+             -\frac{\operatorname{Tr}\mathcal L_{\mu,s}}{2\pi}.
+ \label{eq:relative-log-count}
+\end{equation}
+Here the principal argument in $[0,2\pi)$ equals
+$\mathcal L_{\mu,s}+2\pi\mathbf 1_{(-\infty,0)}
+(\mathcal L_{\mu,s})$; an eigenvalue equal to one receives argument
+zero under both conventions.
+
+The quantity $q(\mu,s)$ is an integer and is locally constant.
+In fact, the trace budget and the Fredholm determinant identity give
+\[
+ \det W_{\mu,s}=\exp\!\left(2\pi i\frac{s^2-\mu^2}{4}\right)
+              =\exp\!\left(i\operatorname{Tr}
+                                      \mathcal L_{\mu,s}\right).
+\]
+Thus $q$ is integer valued; its trace-norm continuity makes it
+constant on the chosen neighborhood.  Put
+$\mathcal L_0=\mathcal L_{0,\sigma}$ and
+$\nu_0=n_-(\mathcal L_0)$.  The exact disk winding identity,
+with a completed turn included at the endpoint, gives
+\begin{equation}
+ q(\mu,s)=q(0,\sigma)=D(\sigma)+\nu_0=5+\nu_0.
+ \label{eq:relative-constant-q}
+\end{equation}
+
+\emph{A direction at the disk crossing couples to the small hole.}
+At $\sigma=j_{2,1}$, an unnormalized eigenvector of $A_\sigma$
+with eigenvalue $-3$ is
+\[
+ v_n=(-i)^nJ_{n+3}(\sigma),\qquad n\geq0.
+\]
+Consequently $w=R_\sigma^*v$ satisfies $B_\sigma w=-3w$,
+$U_\sigma w=w$, and $\mathcal L_0w=0$.  The radial transport
+kernel from the Gramian formula gives
+\begin{equation}
+ \langle e_0,w\rangle
+ =\sum_{n\geq0}
+       \bigl(J_n(\sigma)+J_{n+2}(\sigma)\bigr)J_{n+3}(\sigma)
+ =\frac{\sigma}{3}J_1(\sigma)^2>0.
+ \label{eq:relative-nonzero-overlap}
+\end{equation}
+For completeness, the sum can be evaluated without a special
+summation formula.  The Bessel recurrence telescopes to
+\[
+ \sum_{n\geq0}J_n(t)J_{n+m}(t)
+ =\frac{t}{2m}\bigl(J_0(t)J_{m-1}(t)+J_1(t)J_m(t)\bigr),
+ \qquad m\geq1.
+\]
+To see this, set
+$F_n=J_nJ_{n+m-1}-J_{n-1}J_{n+m}$, with all functions evaluated
+at $t$.  Then
+$mJ_nJ_{n+m}=(t/2)(F_n-F_{n+1})$; the terms at infinity vanish
+by the large-order decay of $J_n(t)$.  Apply the identity at $m=3$
+and $m=1$, subtract $J_0J_1+J_1J_2$, and use
+$J_2(\sigma)=0$, $J_0(\sigma)=2J_1(\sigma)/\sigma$, and
+$J_3(\sigma)=-J_1(\sigma)$.  This proves
+\eqref{eq:relative-nonzero-overlap}.  The strict inequality follows
+because adjacent Bessel functions cannot share a positive zero.
+
+\emph{The logarithm acquires an additional negative direction.}
+The Gramian representation and $\psi_t=e_0+O(t)$ give, in trace norm,
+\[
+ T_\mu=\frac{\mu^2}{4}P_0+O_1(\mu^3),\qquad
+ U_\mu^*=I-\frac{i\pi\mu^2}{2}P_0+O_1(\mu^3).
+\]
+For the second identity, use bounded-perturbation Duhamel calculus
+in $e^{2\pi i(N-T_\mu)}$; $P_0$ commutes with $N$ and
+$e^{2\pi iN}=I$.  Also
+$U_{s_\mu}=U_\sigma+O_1(\mu^3)$.  Therefore
+\begin{equation}
+ W_{\mu,s_\mu}
+ =U_\sigma-\frac{i\pi\mu^2}{2}U_\sigma P_0+O_1(\mu^3).
+ \label{eq:relative-unitary-expansion}
+\end{equation}
+Let $E$ be the orthogonal projection onto
+$\ker(U_\sigma-I)=\ker\mathcal L_0$.  Holomorphic functional
+calculus for the fixed logarithm gives
+\begin{equation}
+ E\mathcal L_{\mu,s_\mu}E
+ =-\frac{\pi\mu^2}{2}EP_0E+O(\mu^3).
+ \label{eq:relative-log-compression}
+\end{equation}
+This derivative formula requires no gap around the eigenvalue one.
+Indeed, in the contour formula for the derivative of a holomorphic
+function, multiplication by $E$ on both sides replaces the two
+resolvents of $U_\sigma$ by $(z-1)^{-1}E$.  The resulting derivative
+is $(-i\log_\alpha)'(1)=-i$.  Applying it to
+\eqref{eq:relative-unitary-expansion} yields the negative sign in
+\eqref{eq:relative-log-compression}.
+
+Normalize $w$ and let
+$F=\operatorname{ran}\mathbf1_{(-\infty,0)}(\mathcal L_0)$.
+This is a finite-dimensional subspace of dimension $\nu_0$,
+orthogonal to $w$.  On $F$, the operator $\mathcal L_0$ is
+strictly negative.  Moreover,
+\[
+ \|\mathcal L_{\mu,s_\mu}-\mathcal L_0\|=O(\mu^2),\qquad
+ \langle w,\mathcal L_{\mu,s_\mu}w\rangle
+ =-\frac{\pi\mu^2}{2}|\langle e_0,w\rangle|^2+O(\mu^3).
+\]
+The off-diagonal block between $F$ and $\mathbb Cw$ is
+$O(\mu^2)$.  Taking its Schur complement against the uniformly
+negative block on $F$ changes the displayed scalar quadratic form
+only by $O(\mu^4)$.  By \eqref{eq:relative-nonzero-overlap}, the
+restriction of $\mathcal L_{\mu,s_\mu}$ to
+$F\oplus\mathbb Cw$ is therefore strictly negative for all
+sufficiently small positive $\mu$.  If $F$ is zero dimensional,
+the same assertion follows directly from the scalar quadratic form.
+It follows that
+\[
+ \nu(\mu,s_\mu)\geq\nu_0+1.
+\]
+Equations~\eqref{eq:relative-log-count} and
+\eqref{eq:relative-constant-q} now give
+$M_{\rm hol}(\mu,s_\mu)\leq5+\nu_0-(\nu_0+1)=4$.
+\end{proof}
+
+The discrepancy concerns the actual product $U_sU_\mu^*$, including
+its changing eigenvectors.  The inner holonomy perturbs a direction
+at the disk crossing by order $\mu^2$, while opening the physical
+hole shifts the corresponding angular-order-two Dirichlet pair by
+order $\mu^4$.  The positive trace budget remains valid, but this
+relative holonomy cannot supply the required upper bound on the
+physical count.  At the regular frequencies in
+\eqref{eq:relative-counterexample}, the physical interface index is
+$n_-(S_E)=0$, whereas
+$I_{\rm hol}=D(s_\mu)-D(\mu)-M_{\rm hol}(\mu,s_\mu)\geq1$.
+
+\begin{corollary}[The Gramian-increment exponential also fails]
+\label{cor:h-gramian-failure}
+Put $G_{\mu,s}=T_s-T_\mu$ and let $b_j(\mu,s)$, $j\ge0$,
+be the increasingly ordered eigenvalues of
+\[
+ \widetilde B_{\mu,s}=N-G_{\mu,s}=B_s+T_\mu.
+\]
+The completed-turn count for the positive path
+$s\mapsto e^{-2\pi i\widetilde B_{\mu,s}}$, starting at $s=\mu$,
+is
+\[
+ M_G(\mu,s)=\sum_{j\ge0}\lfloor j-b_j(\mu,s)\rfloor.
+\]
+For $s_\mu=\sigma+\mu^3$, this count satisfies
+\[
+ M_G(\mu,s_\mu)=3<5=N_{\rm ann}(\mu,s_\mu)
+\]
+for every sufficiently small positive $\mu$.
+\end{corollary}
+\begin{proof}
+The family $\widetilde B_{\mu,s}$ decreases from $N$, and min--max
+gives $a_j(s)\le b_j(\mu,s)\le j$.  Thus its monotonically lifted
+phases have the displayed completed-turn count; the disk displacement
+tail bounds the whole sum.
+At $s=s_\mu$ one has
+\[
+ \widetilde B_{\mu,s_\mu}
+ =B_\sigma+\frac{\mu^2}{4}P_0+O(\mu^3).
+\]
+The eigenvalues $a_0(\sigma)=-3$ and $a_2(\sigma)=1$ of the
+selfadjoint compact-resolvent operator $B_\sigma$ are simple and
+isolated.  Their normalized eigenvectors $w_0,w_2$ both have nonzero
+zeroth component.  For $w_0$ this follows from
+\eqref{eq:relative-nonzero-overlap}.  Before normalization, the second
+overlap is
+\[
+ \sum_{n\ge0}(J_n(\sigma)+J_{n+2}(\sigma))J_{n-1}(\sigma)
+ =\frac{\sigma}{3}J_1(\sigma)^2>0,
+\]
+by the same telescoping sums.  Ordinary simple-eigenvalue perturbation
+therefore gives
+\[
+ b_0(\mu,s_\mu)=-3+c_0\mu^2+O(\mu^3),\qquad
+ b_2(\mu,s_\mu)=1+c_2\mu^2+O(\mu^3),
+ \qquad c_j=\frac14|\langle e_0,w_j\rangle|^2>0.
+\]
+Their floor contributions are $2$ and $0$.  The $j=1$ contribution
+is $1$ by \eqref{eq:action-branch-labels} and continuity.  For $j\ge3$,
+\[
+ 0\le j-b_j(\mu,s_\mu)\le\delta_j(s_\mu)
+ \le\delta_3(s_\mu)<1,
+\]
+so the entire remaining tail contributes zero.  Hence $M_G=3$.
+\end{proof}
+
+For the same family $s_\mu=j_{2,1}+\mu^3$, the proved comparisons are
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Counting object & Value for sufficiently small $\mu>0$\\
+\midrule
+Physical annular Dirichlet count $N_{\rm ann}$ & $5$\\
+Scalar action-increment count $M_{\rm act}$ & $4$\\
+Actual relative-holonomy count $M_{\rm hol}$ & $\le4$\\
+Count for $e^{-2\pi i(N-G_{\mu,s})}$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three comparison constructions have the exact area budget
+$(s^2-\mu^2)/4$ in units of full turns.  The obstruction is therefore
+the assignment of physical states to those turns, not an error in
+the trace normalization.
+
+\subsection{What symplectic gluing does and does not supply}
+\label{subsec:h-gluing}
+
+The exact Dirichlet gluing correction is already a Maslov or boundary
+triple object.  If a regular domain is split into two pieces along an
+interface, then, away from their spectra,
+\begin{equation}\label{eq:h-physical-gluing}
+ N_{\Omega}(E)=N_{\Omega_1}^{D}(E)+N_{\Omega_2}^{D}(E)
+       +n_-(\Lambda_1(E)+\Lambda_2(E)).
+\end{equation}
+This follows directly by decomposing the Dirichlet quadratic form into
+the zero-interface-trace subspace and its Helmholtz extension
+complement.  Cox--Jones--Marzuola give its symplectic formulation and
+identify the correction with a Maslov index; see their
+\emph{Manifold decompositions and indices of Schr\"odinger operators},
+Theorems~1--3 and Corollary~1~\cite{CoxJonesMarzuola2016}.
+
+There is an exact finite-dimensional Cayley identity behind the
+temptation to identify this correction with holonomy.  Let $A,B$ be
+unitary matrices, and suppose the inverses below exist.  Then
+\begin{equation}\label{eq:h-seam-cayley}
+ (I-A)K(BA)(I-A^*)-i(A-A^*)
+       =-4\bigl(K(A)+K(B)\bigr)^{-1}.
+\end{equation}
+For example,
+\[
+ K(A)+K(B)
+ =2i(I-A)^{-1}(I-AB)(I-B)^{-1},
+\]
+and the left-hand side of \eqref{eq:h-seam-cayley} simplifies to
+$2i(I-B)(I-AB)^{-1}(I-A)$, which proves the identity with its sign.
+
+To explain the second term on the left, consider a boundary walk
+consisting of a cut from outer to inner boundary, a clockwise inner
+loop, the reverse cut, and a counterclockwise outer loop.  Write $A$
+for the inner clockwise holonomy conjugated to the outer basepoint,
+and $B$ for the outer counterclockwise holonomy.  If the common scalar
+trace on the two cut sides is $h$, and $P(t)$ is the unitary ODE evolution along the
+forward cut $c(t)$, set
+\[
+ b=\int P(t)^*e_0\,\overline{c'(t)}h(t)\,dt.
+\]
+The cut contribution to the observation adjoint is $(I-A^*)b$.
+The two tangential derivative terms cancel, but the Volterra terms do
+not.  Their combined contribution is
+\begin{equation}\label{eq:h-volterra-remainder}
+ \frac{k^2}{2}\operatorname{Im}\langle b,Ab\rangle.
+\end{equation}
+More explicitly, the quadratic Volterra integral is
+$\|b\|^2-\langle b,Ab\rangle$: its forward and reverse triangular
+pieces sum to $\|b\|^2$, while the cross term is
+$-\langle b,Ab\rangle$.  Thus the formal paired-cut form is
+\[
+ \frac{k^2}{4}\left\langle b,
+ \bigl[(I-A)K(BA)(I-A^*)-i(A-A^*)\bigr]b\right\rangle.
+\]
+In finite dimensions, \eqref{eq:h-seam-cayley} evaluates it exactly.
+Discarding \eqref{eq:h-volterra-remainder} would change the form and
+can change its inertia.
+
+For the actual Hardy holonomies, however, $1$ is an essential spectral
+point, and $K(A)$ and $K(B)$ are unbounded.  One must specify a common
+form domain, establish closure of their sum or difference, and prove
+that the physical seam data map into that domain.  The matrix identity
+alone proves none of these assertions.  Even a well-defined
+unconstrained inverse-Cayley form must still be compared with its
+restriction to the physically realizable Cauchy data.
+
+\paragraph{Why a Maslov interpretation is not already a sign theorem.}
+Changing the reference Lagrangian in a Maslov index introduces an
+endpoint H\"ormander correction.  Its sign is not determined by
+positivity of the original path.  Already in the symplectic plane,
+the positive path $L(t)=\operatorname{graph}(t)$ for $0<t<2$ has no
+crossing with $\operatorname{graph}(-1)$ and one positive crossing with
+$\operatorname{graph}(1)$.  Interchanging the two references changes
+the sign of the difference.  A successful use of symplectic reduction
+here must therefore identify the physical reference and control the
+endpoint correction.  The false inequality
+\eqref{eq:h-interface-comparison} cannot be recovered simply by giving
+the two indices a symplectic interpretation.
+
+\subsection{Rigorous obstructions to simpler topology removal}
+\label{subsec:h-topology-obstructions}
+
+\paragraph{The missing Runge directions are infinite-dimensional.}
+On a concentric annulus, the traces of any entire Helmholtz wave in
+angular mode $m$ have the form
+\[
+ \bigl(\widehat h_{\rm out}(m),\widehat h_{\rm in}(m)\bigr)
+       =a_m\bigl(J_m(s),J_m(\mu)\bigr),
+\]
+up to a common harmless phase convention.  Hence the independent
+continuous functionals
+\[
+ J_m(\mu)\widehat h_{\rm out}(m)
+       -J_m(s)\widehat h_{\rm in}(m),\qquad m\in\mathbb Z,
+\]
+all vanish on the entire-wave trace space.  At regular radii its
+closure has infinite codimension in the two-boundary trace space.
+The missing solutions are the $Y_m$ components.  Thus a finite number
+of scalar corrections, one per hole, cannot repair the particular
+entire-wave density argument used for a Jordan domain.  This does not
+preclude a different quantitative comparison of counting functions.
+
+\paragraph{Reweighting the jets cannot preserve the same unitary connection.}
+There is a useful uniqueness statement for the Hilbert norm itself.
+Let $\mathcal E$ be the finite sequences, let $S$ be the forward shift,
+and let $F$ be the algebraic backward shift, with $Fe_0=0$ and
+$Fe_n=e_{n-1}$ for $n\geq1$.  Suppose a positive Hermitian inner product
+on $\mathcal E$ makes both original coordinate generators
+\[
+ X=-\frac{i}{2}(S+F),\qquad Y=\frac12(F-S)
+\]
+skew-symmetric.  Taking their sum and difference shows that $F$ is the
+adjoint of $S$ on this core.  Therefore
+\[
+ \langle e_0,e_n\rangle
+ =\langle Fe_0,e_{n-1}\rangle=0\quad(n\geq1),
+ \qquad
+ \langle e_m,e_n\rangle=\delta_{mn}\langle e_0,e_0\rangle.
+\]
+For the second identity, move copies of $S$ across the inner product
+until one index is zero.  Thus the only such positive Hilbert
+completion of the finite jets is the usual unweighted $\ell^2$, up
+to an overall scalar factor.
+
+This excludes a straightforward weighted-jet repair.  For example,
+$u(z)=Y_0(k|z|)$ solves the Helmholtz equation on every annulus about
+zero.  At a fixed nonzero $z$, its normalized jets
+$(2i/k)^{n+1}\partial^{n+1}u(z)$ have absolute values
+$|Y_{n+1}(k|z|)|$, which grow factorially by the same large-order
+Bessel asymptotics used above.  They do not belong to $\ell^2$.
+Any construction that includes these singular solutions must change
+the connection, its adjoint structure, or the state-space realization;
+changing positive weights while retaining the original two generators
+cannot do so.
+
+\paragraph{Curvature cannot be deleted inside a hole by a gauge change.}
+The circular holonomy $V_s$ is never the identity for $s>0$.
+Indeed, if $V_s=I$, every $j-a_j(s)$ would be a positive integer, in
+contradiction with their finite sum $s^2/4$.  A smooth flat connection
+on a filled disk has identity holonomy around its boundary.  Since a
+single-valued gauge change only conjugates holonomy, the normalized-jet
+connection on an annulus cannot be extended flatly into the hole
+while preserving it on the annulus up to such a gauge change.
+Consequently, deleting the hole's curvature from the trace budget
+requires a relative construction and a physical spectral comparison.
+The specific circular relative path above fails the latter requirement,
+as Proposition~\ref{prop:relative-counterexample} proves.
+
+\paragraph{Status of this route.}
+The circular winding identity, the monotone Gramian representation,
+the physical perturbation determinant, and the relative area budget
+are proved above.  The two most direct annular comparisons, using
+scalar action increments or the actual product of based circular
+holonomies, are both disproved.  Exponentiating the positive Gramian
+increment against the integer reference $N$ also fails.
+A successful holonomy extension
+therefore needs a different spectral construction or an additional
+physical correction; proving a common-domain statement for these
+particular models alone cannot repair the false count comparisons.
+
+
+% ===== transmission.tex =====
+\section{A positive result in inverse scattering: a transmission P\'olya bound}
+\label{sec:transmission}
+
+The following construction was initially considered as a model for a
+Dirichlet annulus.  Its spectral interpretation is different, and identifying
+that interpretation produces a useful theorem.  Throughout this section
+$0<r<1$ is fixed.  On the unit disk, consider
+\begin{equation}\label{eq:ite-problem}
+ (\Delta+k^2)u=0,\qquad (\Delta+r^2k^2)v=0,
+ \qquad u=v,\quad \partial_\nu u=\partial_\nu v
+ \quad\hbox{on }\partial B_1.
+\end{equation}
+A positive $k$ is an interior transmission eigenfrequency if this problem
+has a nonzero pair $(u,v)\in H^2(B_1)^2$.  Let $\mathcal N_r^{\rm tr}(k)$
+count the frequencies in $(0,k]$, with the dimension of the space of
+eigenpairs as multiplicity.  This is \emph{geometric multiplicity}; it is
+not the order of a zero of a characteristic determinant.  The distinction
+is essential.  The constant-index disk problem, its Bessel determinants,
+and its Weyl asymptotics are treated by Pham--Stefanov~\cite{PS2014}.
+
+\begin{theorem}[Transmission counting bound]\label{thm:transmission}
+For every $0<r<1$ and $k>0$,
+\begin{equation}\label{eq:ite-polya}
+ \boxed{\displaystyle
+ \mathcal N_r^{\rm tr}(k)<\frac{(1-r^2)k^2}{4}.}
+\end{equation}
+More generally, for a disk $B_R$ and a constant refractive index
+$n>0$, $n\ne1$, the real positive transmission eigenfrequencies obey
+\[
+ \mathcal N_{n,R}^{\rm tr}(k)
+ <\frac{|1-n|R^2k^2}{4}
+ =\frac{|1-n|\,|B_R|\,k^2}{4\pi}.
+\]
+The statement concerns real frequencies and geometric multiplicity.
+No assertion about the complex spectrum or algebraic multiplicities
+is being made.
+\end{theorem}
+
+\subsection{A bilateral Jacobi operator and an exact trace identity}
+
+On $\ell^2(\mathbb Z)$ let
+\[
+ Ne_j=je_j,\qquad Te_j=w_je_{j+1},\qquad
+ w_j=\begin{cases}r,&j<0,\\1,&j\ge0.\end{cases}
+\]
+The self-commutator is positive and rank one:
+\begin{equation}\label{eq:ite-commutator}
+ C=[T^*,T]=(1-r^2)|e_0\rangle\langle e_0|.
+\end{equation}
+Set
+\[
+ A_k=N+\frac{k}{2}(T+T^*),\qquad B=\frac{T-T^*}{2}.
+\]
+Here $B$ is bounded and skew-adjoint, and $A_k$ is self-adjoint on
+$\operatorname{dom}N$ with compact resolvent.  Compact resolvent follows
+from bounded perturbation of $N$, despite the fact that $N$ is unbounded
+in both directions.  The commutator calculation
+\begin{equation}\label{eq:ite-lax}
+ [A_k,B]=A'_k+\frac{k}{2}C
+\end{equation}
+gives the monotone gauge
+\begin{align}
+ e^{kB}A_ke^{-kB}&=N-Q_k,\label{eq:ite-gauge}\\
+ Q_k&=\frac12\int_0^k t\,e^{tB}Ce^{-tB}\,dt\ge0,
+ &\operatorname{Tr}Q_k&=\frac{(1-r^2)k^2}{4}.
+ \label{eq:ite-gramian}
+\end{align}
+The integral converges in trace norm.  The identity is valid on
+$\operatorname{dom}N$ because $[N,B]$ is bounded, so the gauge preserves
+that domain.  This is also a control Gramian: it is an integral of the
+rank-one observations $e^{tB}e_0$.
+
+\begin{lemma}[Eigenvalue displacement identity]\label{lem:ite-displacement}
+The eigenvalues of $A_k$ can be labeled analytically as
+$a_j(k)$, $j\in\mathbb Z$, with $a_j(0)=j$.  For $k>0$ they are simple.
+Writing $\delta_j(k)=j-a_j(k)$, one has
+\begin{equation}\label{eq:ite-displacements}
+ \delta_j(k)>0,\qquad
+ \delta_j\text{ is strictly increasing on }(0,\infty),\qquad
+ \sum_{j\in\mathbb Z}\delta_j(k)=\frac{(1-r^2)k^2}{4}.
+\end{equation}
+Strict increase allows isolated points at which the derivative vanishes.
+For every $K<\infty$ the tails of the displayed sum tend to zero uniformly
+for $0\le k\le K$.
+\end{lemma}
+\begin{proof}
+At each end of $\mathbb Z$, the second-order recurrence for
+$(A_k-a)c=0$ has a one-dimensional space of square-summable solutions.
+This follows directly from the Bessel solutions displayed below (or from
+their elementary large-order asymptotics).  Consequently the intersection
+of the two solution spaces is at most one-dimensional.  All eigenvalues
+are simple for $k>0$, and they are simple at $k=0$ as well.  Analytic
+perturbation theory and the boundedness of $A'_k$ therefore continue
+the labels $j$ globally without crossings.
+
+For a normalized analytic eigenvector $c_j(k)$, the expectation of
+$[A_k,B]$ is zero.  Feynman--Hellmann and
+\eqref{eq:ite-lax} give
+\begin{equation}\label{eq:ite-fh}
+ a'_j(k)=-\frac{k}{2}\langle c_j(k),Cc_j(k)\rangle
+ =-\frac{k(1-r^2)}{2}|c_j(k;0)|^2\le0.
+\end{equation}
+The zeroth coordinate is not identically zero on any branch.
+Near $k=0$, ordinary perturbation of the simple eigenvector $e_j$
+shows that its first nonzero contribution at coordinate zero occurs
+after $|j|$ nearest-neighbor steps, with a nonzero coefficient: all
+intermediate denominators are nonzero and all edge weights are positive.
+For $j=0$ that coordinate is already nonzero at $k=0$.
+Analyticity then excludes its vanishing on a nonempty interval.
+Integration of \eqref{eq:ite-fh} proves strict increase and positivity.
+
+At every $t$, the eigenvectors form an orthonormal basis.  Tonelli's
+theorem therefore gives
+\[
+ \sum_j\delta_j(k)
+ =\frac{1-r^2}{2}\int_0^k
+ t\sum_j|c_j(t;0)|^2\,dt
+ =\frac{(1-r^2)k^2}{4}.
+\]
+Finally $0\le\delta_j(k)\le\delta_j(K)$ for $k\le K$, and the latter
+sequence is summable.  This proves the uniform tail statement and
+precludes loss of an integer crossing through the infinite-dimensional
+tail.
+\end{proof}
+
+\subsection{Integer crossings are exactly transmission eigenfrequencies}
+
+The two square-summable solutions of the recurrence are
+\[
+ c_j=\alpha(-1)^jJ_{j-a}(k)\quad(j\ge0),\qquad
+ c_j=\beta J_{a-j}(rk)\quad(j\le0).
+\]
+Matching their common value at zero and the recurrence at zero gives
+\begin{equation}\label{eq:ite-characteristic-a}
+ F(a;k,r):=J_{-a-1}(k)J_a(rk)
+       +rJ_{-a}(k)J_{a+1}(rk)=0.
+\end{equation}
+These matching equations remain valid when one of the displayed Bessel
+values vanishes; no division by a Bessel function has been used.
+The factorial large-order decay of $J_\nu$ verifies square summability
+at both ends, and the second independent solutions grow there.
+
+For $m\ge0$ define
+\begin{equation}\label{eq:ite-Dm}
+ D_m(k,r)=J_{m+1}(k)J_m(rk)-rJ_m(k)J_{m+1}(rk).
+\end{equation}
+At $a=m$, \eqref{eq:ite-characteristic-a} is
+$(-1)^{m+1}D_m=0$.  At $a=-m$ it gives the same zero condition,
+by $J_{-m}=(-1)^mJ_m$ and the three-term recurrence.
+On the other hand, separating \eqref{eq:ite-problem} into angular modes
+gives
+\[
+ \det\begin{pmatrix}
+ J_m(k)&-J_m(rk)\\
+ kJ'_m(k)&-rkJ'_m(rk)
+ \end{pmatrix}=0,
+\]
+which is precisely $D_m=0$, up to the nonzero factor $-k$.
+The matching matrix has rank one at each zero, since $J_m$ and $J'_m$
+cannot vanish simultaneously.  It contributes one eigenpair per signed
+angular mode.  Thus $m=0$ has multiplicity one, and $m\ge1$ has
+multiplicity two.  The two Jacobi gates $a=m$ and $a=-m$ give exactly
+these two contributions.
+
+If $J_m(k)=J_m(rk)=0$, the determinant may have a triple zero.
+Nevertheless its nullspace per angular mode is still one-dimensional.
+The corresponding Jacobi branch has $a'_j(k)=0$ at that instant but
+is strictly decreasing through it.  Thus it contributes one crossing,
+as required for geometric multiplicity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transmission}]
+Starting at the integer $j$, the strictly decreasing branch $a_j$
+has reached exactly $\lfloor\delta_j(k)\rfloor$ subsequent integers
+at frequencies in $(0,k]$.  The matching argument proves the exact
+identity
+\begin{equation}\label{eq:ite-count-floor}
+ \mathcal N_r^{\rm tr}(k)
+ =\sum_{j\in\mathbb Z}\lfloor\delta_j(k)\rfloor.
+\end{equation}
+Only finitely many terms are nonzero, by
+Lemma~\ref{lem:ite-displacement}.  That lemma now implies
+\[
+ \mathcal N_r^{\rm tr}(k)
+ \le\sum_j\delta_j(k)=\frac{(1-r^2)k^2}{4}.
+\]
+The inequality is strict: infinitely many positive displacements lie
+in $(0,1)$ and therefore contribute a strictly positive remainder.
+Scaling gives radius $R$.  For $n>1$, interchange the two fields and
+replace $k$ by $\sqrt n\,k$, reducing to $r=1/\sqrt n$.
+\end{proof}
+
+This proof establishes the bound from the explicit Jacobi model.  It
+does not establish priority over the transmission-eigenvalue literature.
+The known geometric Weyl coefficient~\cite{PS2014} agrees with the
+coefficient in \eqref{eq:ite-polya}.
+
+\subsection{Why the same model cannot count a Dirichlet annulus}
+
+For $\mathcal A_r=B_1\setminus\overline{B_r}$, the actual separated
+Dirichlet condition is
+\begin{equation}\label{eq:annulus-JY}
+ J_m(k)Y_m(rk)-Y_m(k)J_m(rk)=0.
+\end{equation}
+It is a $J$--$Y$ condition, whereas \eqref{eq:ite-Dm} compares two
+regular $J$ solutions on a filled disk.  The distinction is spectral,
+not a harmless change of coordinates.
+
+\begin{proposition}[An explicit first-eigenvalue failure]\label{prop:ite-counterexample}
+For $r=1/10$,
+\[
+ N_{\mathcal A_r}(13)\ge1,
+ \qquad \mathcal N_r^{\rm tr}(\sqrt{13})=0.
+\]
+Thus positive rank-one curvature and the exact annular area trace do
+not imply detection of the annular Dirichlet spectrum.
+\end{proposition}
+\begin{proof}
+The radial trial function $f(\rho)=(\rho-r)(1-\rho)$ has Rayleigh quotient
+\[
+ \frac{\int_r^1\rho|f'|^2\,d\rho}
+ {\int_r^1\rho|f|^2\,d\rho}
+ =\frac{10}{(1-r)^2}=\frac{1000}{81}<13.
+\]
+We next show $D_m(k,r)>0$ for $0<k\le j_{1,1}$ and every $m\ge0$.
+For $m\ge1$, the elementary Lommel identity gives
+\[
+ D_m(k,r)=k(1-r^2)\int_0^1tJ_m(kt)J_m(rkt)\,dt>0,
+\]
+since $j_{m,1}\ge j_{1,1}$ and the factors are positive in the interior.
+For $m=0$, put $q(t)=tJ_1(t)/J_0(t)$.
+Away from zeros of $J_0$,
+\[
+ q'(t)=t+\frac{q(t)^2}{t}>0,\qquad
+ kD_0=J_0(k)J_0(rk)\{q(k)-q(rk)\}.
+\]
+There is just one zero $j_{0,1}$ of $J_0$ before $j_{1,1}$.
+If $k$ and $rk$ are on the same side, both factors have positive
+product and $q(k)>q(rk)$.  If they straddle $j_{0,1}$, the product
+of the two $J_0$ values is negative, while $q(k)\le0<q(rk)$.
+The endpoint cases follow directly from \eqref{eq:ite-Dm}.
+Hence no transmission gate occurs in this interval.
+
+Finally $13<j_{1,1}^2$ can be checked without numerical Bessel values.
+With $z=x^2/4\le13/4$, the alternating series gives
+\[
+ \frac{J_1(x)}{x/2}\ge
+ p(z):=1-\frac z2+\frac{z^2}{12}-\frac{z^3}{144}.
+\]
+The remainder starts with a positive term and has decreasing magnitudes.
+Moreover $p'(z)=-\{(z-4)^2+8\}/48<0$ and
+$p(13/4)=155/9216>0$.  Thus $J_1(x)>0$ for $0<x\le\sqrt{13}$,
+proving the claim.
+\end{proof}
+
+\subsection{The shrinking-hole limit is the buckling spectrum}
+
+Let
+\[
+ Z_m(k)=\#\{\ell\ge1:j_{m,\ell}\le k\},\qquad
+ D(k)=Z_0(k)+2\sum_{m\ge1}Z_m(k).
+\]
+The positive Krein Laplacian on the disk, equivalently the clamped
+buckling problem, has count
+\begin{equation}\label{eq:buckling-count}
+ K_{B}(k)=Z_1(k)+2\sum_{m\ge1}Z_{m+1}(k).
+\end{equation}
+The subscript denotes the buckling count, not an obstacle.
+One can verify the formula directly: a regular angular-$m$ buckling
+solution is $aJ_m(k\rho)+b\rho^m$; its value and radial derivative
+vanish at $\rho=1$ exactly when $J_{m+1}(k)=0$.
+The equivalence with the positive Krein spectrum is discussed in
+\cite{AGMST2013}.
+
+\begin{proposition}[An unbounded detection deficit]\label{prop:unbounded-deficit}
+At every fixed $k$ outside the disk Dirichlet and buckling frequencies,
+for all sufficiently small $r>0$,
+\begin{equation}\label{eq:shrinking-hole-counts}
+ N_{\mathcal A_r}(k^2)=D(k),\qquad
+ \mathcal N_r^{\rm tr}(k)=K_{B}(k).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:unbounded-deficit}
+ N_{\mathcal A_r}(k^2)-\mathcal N_r^{\rm tr}(k)
+ =Z_0(k)+Z_1(k)=\frac{2k}{\pi}+O(1)
+\end{equation}
+in this successive-limit sense.  In particular, no finite constant $C$
+can make
+$N_{\mathcal A_r}(k^2)\le\mathcal N_r^{\rm tr}(k)+C$
+hold for all $r,k$.  An additive correction depending only on the
+number of holes cannot repair this model.
+\end{proposition}
+\begin{proof}
+For each fixed $m$ and uniformly on compact $k$ intervals,
+\[
+ r^{-m}D_m(k,r)
+ \longrightarrow \frac{k^m}{2^m m!}J_{m+1}(k).
+\]
+The positive zeros of the limiting Bessel function are simple.
+Analytic convergence of the characteristic functions therefore gives
+one real zero near each such zero and no additional zeros on compact
+intervals bounded away from zero.  Uniform absence near zero follows
+from Proposition~\ref{prop:ite-counterexample}'s argument for arbitrary
+$r$.  Only finitely many angular orders matter at a fixed $k$:
+for $m>k$, $J_m(kt)$ and $J_m(rkt)$ are positive and the Lommel
+integral excludes a zero.  This proves the second equality in
+\eqref{eq:shrinking-hole-counts}.
+
+A point has zero $H^1$ capacity in two dimensions.  For completeness,
+use a radial cutoff that is zero on $B_r$, one outside $B_{\sqrt r}$,
+and affine in $\log\rho$ between them.  Its Dirichlet energy is
+$O(1/|\log r|)$.  Multiplying any fixed finite span of smooth disk
+eigenfunctions by this cutoff preserves all Rayleigh quotients in
+the limit.  Min--max and domain monotonicity give
+$\lambda_j(\mathcal A_r)\to\lambda_j(B_1)$ for every fixed $j$.
+The first equality follows away from eigenfrequencies.
+
+Subtracting \eqref{eq:buckling-count} from $D(k)$ gives exactly
+$Z_0(k)+Z_1(k)$.  The fixed-order Bessel zero asymptotic
+$j_{m,\ell}=\pi(\ell+m/2-1/4)+O(\ell^{-1})$
+gives the final estimate.  First choose $k$ with this difference as
+large as desired, and then choose $r$ small enough for the two count
+equalities.  This proves the impossibility of a uniform additive repair.
+\end{proof}
+
+The interpretation is useful for future constructions.  A model may
+have the correct area, positivity, and rank-one curvature while imposing
+the wrong boundary realization.  Here that realization can be identified
+exactly: transmission at positive contrast, and buckling in the
+zero-index limit.  The failure is already present with one hole.
+
+
+% ===== variational.tex =====
+% Research fragment: magnetic, Dirac, and character-averaging routes.
+% All propositions below are proved here; the final comparison is explicitly open.
+% No changes have been made to the supplied manuscript.
+
+\section{Magnetic factorization, Dirac spectral flow, and flux averaging}
+\label{sec:variational}
+
+Throughout this section, $\Omega\subset\mathbb R^2$ is a bounded connected
+smooth domain, $L=-\Delta_{\Omega,D}$, and
+$N_\Omega(E)=\#\{j:\lambda_j(L)\le E\}$.  The purpose is to determine whether
+magnetic flux, a Dirac index, or averaging over the characters of the holes
+can provide the missing sharp spectral comparison.  These constructions
+give several exact identities.  None of the identities below proves the
+general Dirichlet P\'olya inequality.
+
+\subsection{An exact Dirac encoding, and the boundary condition it requires}
+
+Define the closed operator
+\[
+ Q=-2i\partial_{\bar z},\qquad
+ \operatorname{dom}Q=H^1_0(\Omega),
+\]
+on $L^2(\Omega)$.  Its adjoint is $Q^*=-2i\partial_z$ with maximal
+distributional domain.  Integration by parts, first on
+$C_c^\infty(\Omega)$ and then by closure, gives
+\begin{equation}
+ \|Qu\|_2^2=\|\nabla u\|_2^2,
+ \qquad Q^*Q=L.
+ \label{eq:var-dirac-factorization}
+\end{equation}
+In particular, $\ker Q=\{0\}$, whereas
+$\ker Q^*=\overline{\mathcal A^2(\Omega)}$ is the anti-holomorphic
+Bergman space and has infinite dimension.
+
+\begin{proposition}[Exact Dirichlet spectral encoding]
+The self-adjoint operator
+\[
+ \mathcal D=\begin{pmatrix}0&Q^*\\Q&0\end{pmatrix},
+ \qquad
+ \operatorname{dom}\mathcal D=\operatorname{dom}Q\oplus
+ \operatorname{dom}Q^*,
+\]
+has nonzero eigenvalues $\pm\sqrt{\lambda_j(L)}$, with the same
+multiplicities as $L$, and an infinite-dimensional kernel.  Thus the
+chiral Dirac realization which gives this exact factorization is not
+Fredholm.
+
+\end{proposition}
+
+\begin{proof}
+Let $u_j$ be an orthonormal Dirichlet eigenbasis and put
+$v_j=Qu_j/\sqrt{\lambda_j}$.  The vectors $v_j$ form an orthonormal basis
+of $\overline{\operatorname{ran}Q}=(\ker Q^*)^\perp$.  On the span of
+$(u_j,0)$ and $(0,v_j)$, $\mathcal D$ is the matrix
+$\bigl(\begin{smallmatrix}0&\sqrt{\lambda_j}\\
+\sqrt{\lambda_j}&0\end{smallmatrix}\bigr)$.  On
+$\{0\}\oplus\ker Q^*$ it vanishes.  Self-adjointness is the standard
+closed-operator block construction and also follows from this
+orthogonal decomposition.
+\end{proof}
+
+This is the familiar zigzag boundary realization; see Exner--Holzmann
+\cite{ExnerHolzmann2022}, Theorem~2.1, for the spectral correspondence and its
+massive version.  A finite-dimensional flux index for a different Dirac
+boundary condition cannot automatically be substituted for this
+infinite-dimensional kernel.
+
+There is nevertheless an exact \emph{Fredholm spectral-flow} formulation.
+It is useful because it isolates what an index-based proof would still
+have to estimate.  Fix a positive reference parameter $\mu$ and define
+\[
+ \mathcal K_E=
+ \begin{pmatrix}E/\mu&Q^*\\Q&\mu\end{pmatrix}
+ \quad\hbox{on }\operatorname{dom}\mathcal D.
+\]
+The parameter $\mu$ makes the dimensions of the two diagonal entries
+consistent with those of $Q$.
+
+\begin{proposition}[A positive crossing formula]
+For $E>0$ outside the Dirichlet spectrum,
+\begin{equation}
+ \operatorname{sf}\{\mathcal K_e:0\le e\le E\}
+ =N_\Omega(E),
+ \label{eq:var-dirac-spectral-flow}
+\end{equation}
+where upward crossings are counted positively.  Every crossing form is
+positive definite.
+
+\end{proposition}
+
+\begin{proof}
+The decomposition above reduces $\mathcal K_e$ to the matrices
+\[
+ \begin{pmatrix}e/\mu&\sqrt{\lambda_j}\\
+ \sqrt{\lambda_j}&\mu\end{pmatrix}
+\]
+and to the constant eigenvalue $\mu$ on $\{0\}\oplus\ker Q^*$.
+Each matrix has positive trace and determinant $e-\lambda_j$.
+Exactly one eigenvalue crosses zero, upward, at $e=\lambda_j$.
+At a kernel vector the crossing form equals $\|u\|_2^2/\mu>0$.
+Only finitely many such crossings occur in a bounded energy interval.
+The remaining spectrum stays away from zero locally, so the path is
+Fredholm and its spectral flow is well defined.
+\end{proof}
+
+Equation~\eqref{eq:var-dirac-spectral-flow} handles any finite number of
+holes without a density assumption.  Its missing ingredient is a bound
+on this particular spectral flow by $|\Omega|E/(4\pi)$.  Its derivative
+is the infinite-rank operator
+$\operatorname{diag}(\mu^{-1}I,0)$, not a positive trace-class
+curvature with the required finite trace.  Thus the formula supplies
+the spectral detection, but not the sharp area budget.
+
+\subsection{Dirichlet Pauli factorization has no conserved flux index}
+
+Let $B>0$, $A_B=\frac B2(-y,x)$, and
+$H_{B,D}=(-i\nabla-A_B)^2$ with Dirichlet boundary condition.  For
+$Q_B=\Pi_x+i\Pi_y$, where $\Pi=-i\nabla-A_B$, the Dirichlet forms obey
+\begin{equation}
+ \|Q_Bu\|_2^2
+ =\langle u,(H_{B,D}-B)u\rangle,
+ \qquad u\in H^1_0(\Omega).
+ \label{eq:var-pauli-factorization}
+\end{equation}
+The formula follows from $[\Pi_x,\Pi_y]=iB$ and integration by parts.
+
+\begin{proposition}[Loss of the putative index at the boundary]
+Both Dirichlet Pauli operators $H_{B,D}-B$ and $H_{B,D}+B$ have trivial
+kernel.  Their heat-trace difference is
+\begin{equation}
+ S_B(t):=\operatorname{Tr}e^{-t(H_{B,D}-B)}
+       -\operatorname{Tr}e^{-t(H_{B,D}+B)}
+ =2\sinh(tB)\operatorname{Tr}e^{-tH_{B,D}},
+ \label{eq:var-pauli-supertrace}
+\end{equation}
+and satisfies
+\begin{equation}
+ \lim_{t\downarrow0}S_B(t)=\frac{B|\Omega|}{2\pi},
+ \qquad
+ \lim_{t\to\infty}S_B(t)=0.
+ \label{eq:var-pauli-limits}
+\end{equation}
+
+\end{proposition}
+
+\begin{proof}
+A vector in the kernel of $H_{B,D}-B$ satisfies $Q_Bu=0$, hence
+$u=e^{-B|z|^2/4}f(z)$ with $f$ holomorphic.  The smooth bounded
+nonvanishing weight implies $f\in H^1_0(\Omega)$.  Applying
+\eqref{eq:var-dirac-factorization} to $f$ gives $f=0$.
+The other operator is strictly positive already from its form.
+Compactness of the resolvent gives a positive spectral gap for
+$H_{B,D}-B$.  Formula~\eqref{eq:var-pauli-supertrace} is immediate from
+the constant shifts.  The short-time heat asymptotic
+$\operatorname{Tr}e^{-tH_{B,D}}=|\Omega|/(4\pi t)+O(t^{-1/2})$
+proves the first limit, and the gap proves the second.
+\end{proof}
+
+Thus using the same Dirichlet condition for the two formal Pauli
+components does not give the partner domains needed for a constant
+McKean--Singer supertrace.  The bulk flux is the short-time term, not a
+conserved finite-energy index.
+
+For comparison, genuine Atiyah--Patodi--Singer boundary conditions give
+an index of the form
+\[
+ \operatorname{ind}D_{A,+}^{\mathrm{APS}}
+ =\frac1{2\pi}\int_\Omega B\,dx
+ -\frac{\eta(\mathcal B_A)+\dim\ker\mathcal B_A}{2},
+\]
+with the appropriate canonical chiral boundary operator and convention
+at its kernel.  Fialov\'a \cite{Fialova2025}, Section~4, verifies this formula
+for circular holes.  The boundary correction has no universal sign:
+for the scalar model $-i\partial_\theta-c$, away from integer $c$,
+$\eta=2\{c\}-1$.  In that paper the inner APS condition removes
+Laurent terms so that the relevant holomorphic factor extends through
+the holes.  This is a different boundary constraint from Dirichlet
+conditions on Helmholtz eigenfunctions.  A comparison between these
+realizations remains necessary.
+
+\subsection{The Landau-level test fixes the possible magnetic constant}
+
+The full-plane constant-field levels are $(2q+1)B$, each of density
+$B/(2\pi)$.  Consequently their integrated density below $E$ is
+\[
+ \mathcal N_B(E)=\frac B{2\pi}
+ \#\{q\ge0:(2q+1)B<E\}.
+\]
+For $E=(1+\varepsilon)B$ with $0<\varepsilon<2$,
+\[
+ \frac{\mathcal N_B(E)}{E/(4\pi)}
+ =\frac{2}{1+\varepsilon}\longrightarrow2.
+\]
+The constant-field Dirichlet problem therefore does not satisfy the
+nonmagnetic P\'olya bound uniformly.  Frank--Loss--Weidl
+\cite{FLW2009} prove the sharp magnetic estimates and the failure of
+the coefficient~$1$.  In particular, an argument that first proves the
+same sharp counting bound for arbitrary constant magnetic field and
+then removes the field cannot work.  Flat fluxes through holes do not
+alter this bulk Landau density.
+
+\subsection{Character averaging has an exact covering interpretation}
+
+Suppose that $\Omega$ has $g\ge1$ holes.  Choose smooth closed real
+one-forms $a_1,\ldots,a_g$ with periods
+$\int_{\gamma_i}a_j=2\pi\delta_{ij}$, and let
+\[
+ H_\alpha=(-i\nabla-A_\alpha)^2_D,
+ \qquad A_\alpha=\sum_{j=1}^g\alpha_ja_j,
+ \qquad \alpha\in\mathbb T^g=\mathbb R^g/\mathbb Z^g.
+\]
+These are flat connections: their magnetic field vanishes in $\Omega$.
+
+Let $\widetilde\Omega_{\rm ab}$ be the maximal abelian cover, with
+deck group $\mathbb Z^g$, let $F$ be a fundamental domain, and let
+$\widetilde K_D$ be its scalar Dirichlet heat kernel.  Define
+\[
+ c_n(t)=\int_F\widetilde K_D(t;x,nx)\,dx\ge0.
+\]
+The character decomposition gives the exact identities
+\begin{align}
+ \operatorname{Tr}e^{-tH_\alpha}
+ &=\sum_{n\in\mathbb Z^g}e^{2\pi i\alpha\cdot n}c_n(t),
+ \label{eq:var-character-heat}\\
+ \int_{\mathbb T^g}\operatorname{Tr}e^{-tH_\alpha}\,d\alpha
+ &=c_0(t),
+ \qquad
+ \operatorname{Tr}e^{-tH_0}=\sum_nc_n(t).
+ \label{eq:var-character-average}
+\end{align}
+The series is absolutely convergent because its nonnegative
+coefficients sum to the untwisted heat trace.  These formulas can also
+be obtained directly by periodizing the heat kernel; the general Bloch
+framework is discussed in Gruber \cite{Gruber2000}.  Averaging keeps the
+term of zero deck translation, whereas the untwisted problem includes
+all return classes.
+
+\begin{theorem}[No uniform comparison with the flux average]
+Write $N_\alpha(E)=\#\{j:\lambda_j(H_\alpha)\le E\}$.  For every such
+fixed domain,
+\begin{equation}
+ \lim_{E\downarrow\lambda_1(H_0)}
+ \int_{\mathbb T^g}N_\alpha(E)\,d\alpha=0,
+ \qquad
+ N_0(E)=1
+ \quad\hbox{for }\lambda_1(H_0)<E<\lambda_2(H_0).
+ \label{eq:var-character-nogo}
+\end{equation}
+Consequently no finite constant $C$, even one depending on $\Omega$,
+can make
+\[
+ N_0(E)\le C\int_{\mathbb T^g}N_\alpha(E)\,d\alpha
+\]
+valid at every energy.
+
+\end{theorem}
+
+\begin{proof}
+Diamagnetism gives $\lambda_1(H_\alpha)\ge\lambda_1(H_0)$.
+If equality holds and $u$ is a magnetic ground state, equality in the
+variational argument implies $|u|=c\phi_1$, where $\phi_1>0$ is the
+ordinary Dirichlet ground state.  Locally write $u=c\phi_1e^{i\theta}$.
+The exact pointwise energy decomposition is
+\[
+ |(-i\nabla-A_\alpha)u|^2
+ =c^2|\nabla\phi_1|^2
+ +c^2\phi_1^2|\nabla\theta-A_\alpha|^2.
+\]
+Equality forces $A_\alpha=d\theta$.  Since $e^{i\theta}$ is
+single-valued, all periods of $A_\alpha$ belong to $2\pi\mathbb Z$.
+Thus equality occurs only at the trivial character $\alpha=0$ in
+$\mathbb T^g$.
+
+For every other character, $N_\alpha(E)=0$ once $E$ is sufficiently
+close to $\lambda_1(H_0)$ from above.  On a compact fundamental cube of
+flux parameters the potentials have a uniform $L^\infty$ bound $M$.
+The form inequality
+\[
+ q_\alpha[u]\ge\tfrac12q_0[u]-M^2\|u\|_2^2
+\]
+therefore bounds $N_\alpha(E_0)$ uniformly for every fixed $E_0$.
+Dominated convergence proves the first limit, since the trivial
+character has Haar measure zero.  Simplicity of the ordinary ground
+state proves the second statement.
+\end{proof}
+
+This does not rule out a flux-dependent comparison with a compensating
+boundary term.  It rules out the direct proposal of bounding the
+untwisted sharp counting function by an unweighted character average.
+It also shows why heat-trace identities obtained from character
+orthogonality cannot simply be unsmoothed into the desired counting
+inequality.
+
+\subsection{A two-input transmission ODE on a general boundary}
+\label{subsec:var-general-transmission}
+
+This subsection records a positive structural extension, with the
+spectral-count conclusion left conditional.  Suppose for now that
+$\Omega$ is simply connected.  Parametrize its positively oriented
+boundary by arclength $\gamma(s)$, $0\le s\le\ell$, identifying vectors
+with complex numbers.  Thus $\gamma'=i\nu$.  Fix $0<r<1$ and let
+$Te_n=w_ne_{n+1}$ on $\ell^2(\mathbb Z)$, with $w_n=r$ for $n<0$
+and $w_n=1$ for $n\ge0$.
+
+Let $u,v$ be Herglotz waves at frequencies $k,rk$, respectively.
+Their Fourier densities are assumed square integrable.  Define the
+boundary jets
+\[
+ c_n=(2i/k)^n\partial_z^n u\quad(n\ge0),\qquad
+ c_{-p}=(2i/(rk))^p\partial_{\bar z}^{p}v\quad(p\ge1).
+\]
+They form an $\ell^2(\mathbb Z)$-valued sequence: after taking the
+normalized derivatives, the entries are one-sided Fourier coefficients
+of the Herglotz densities multiplied by a plane-wave phase.
+Put
+\[
+ f=u-v,\quad g=\partial_\nu u-\partial_\nu v,\quad
+ h=(u+v)/2,\quad p=(\partial_\nu u+\partial_\nu v)/2
+\]
+on the boundary, and set $z=c-fe_0/2$.
+
+\begin{proposition}[Exact equations for Herglotz pairs]
+With $y=(g,f)^T$,
+\begin{align}
+ z'&=\mathsf A(s)z-\frac i2G(s)y,
+ &\mathsf A(s)&=-\frac{ik}{2}
+    \bigl(\overline{\gamma'}T+\gamma'T^*\bigr),
+ \label{eq:var-twoinput-ode}\\
+ G(s)(g,f)&=g e_0+\frac k2
+     \bigl(\overline{\gamma'}e_1-r\gamma'e_{-1}\bigr)f,
+ &G(s)^*z&=\begin{pmatrix}h\\-p+if'/2\end{pmatrix}.
+ \label{eq:var-twoinput-output}
+\end{align}
+The vector $z$ is periodic.
+
+\end{proposition}
+
+\begin{proof}
+Away from indices $-1,0,1$, these are the normalized derivative
+recurrences obtained from the two Helmholtz equations.  At index zero,
+$h'-(\mathsf Az)_0=-ig/2$.  At indices $1$ and $-1$, the differences
+are $-ik\overline{\gamma'}f/4$ and $irk\gamma'f/4$,
+respectively.  These are exactly the remaining terms in
+$-iGy/2$.  Finally
+\[
+ (G^*z)_2=i\gamma'\partial_z u
+             -i\overline{\gamma'}\partial_{\bar z}v
+          =-p+if'/2.
+\]
+All jets are single-valued, giving periodicity.
+\end{proof}
+
+Let $W'=\mathsf AW$, $W(0)=I$, and $V=W(\ell)$.  Define
+\[
+ (Ob)(s)=G(s)^*W(s)b,\qquad
+ (\mathcal Vy)(s)=\int_0^sG(s)^*W(s)W(t)^*G(t)y(t)\,dt.
+\]
+Then $\mathcal V+\mathcal V^*=OO^*$.  If $\ker(I-V)=\{0\}$,
+periodicity in \eqref{eq:var-twoinput-ode} gives, on the Herglotz jump
+data above, the exact response identity
+\begin{equation}
+ \begin{pmatrix}h\\-p+if'/2\end{pmatrix}
+ =-\frac14O K(V)O^*y
+   +\frac i4(\mathcal V^*-\mathcal V)y,
+ \qquad K(V)=i(I+V)(I-V)^{-1}.
+ \label{eq:var-twoinput-cayley}
+\end{equation}
+Here $O^*y\in\operatorname{ran}(I-V)$ by the periodic equation,
+so the unbounded Cayley operator is applied on its correct domain.
+Indeed, if $b=z(0)$, then
+$(I-V)b=-iVO^*y/2$ and
+$b=-K(V)O^*y/4+iO^*y/4$; substitution proves the formula.
+
+When the ordinary Dirichlet-to-Neumann maps are defined, set
+$D=\Lambda_{k^2}-\Lambda_{r^2k^2}$ and
+$S=\Lambda_{k^2}+\Lambda_{r^2k^2}$.  At a regular transmission
+parameter the physical response on the left is represented by the
+formally self-adjoint matrix
+\[
+ \begin{pmatrix}
+ D^{-1}&-D^{-1}S/2\\
+ -SD^{-1}/2&SD^{-1}S/4-D/4+(i/2)\partial_s
+ \end{pmatrix}.
+\]
+In particular its upper-left block is $D^{-1}$.  Using both inputs
+allows independent Herglotz approximations of $u$ and $v$; it avoids
+requiring that two dense trace ranges have a dense exact intersection.
+Formula~\eqref{eq:var-twoinput-cayley} is asserted here on the stated
+Herglotz data, not as an unqualified identity of closed unbounded
+operators on all boundary data.
+
+The constant connection matrices satisfy
+\[
+ [\mathsf A_x,\mathsf A_y]
+ =\frac{ik^2(1-r^2)}2|e_0\rangle\langle e_0|.
+\]
+Thus the curvature retains the positive rank-one structure.  On a
+strictly star-shaped domain, place the star-center at the origin and
+base the homothetic boundary loops there by radial stems.  The inverse
+holonomy $H_t$, in this based gauge, has positive generator
+\[
+ L_t=-iH_t'H_t^*
+ =\frac{(1-r^2)t}{2}
+   \int_{\partial\Omega}(x\cdot\nu)
+       U_{t,s}|e_0\rangle\langle e_0|U_{t,s}^*\,ds\ge0,
+\]
+where $U_{t,s}$ are the unitary path evolutions in the standard
+holonomy variation formula.  Indeed, the swept area element is
+$t(x\cdot\nu)\,dt\,ds$; the radial stems have zero swept area.
+Consequently
+\[
+ \int_0^k\operatorname{Tr}L_t\,dt
+ =\frac{(1-r^2)|\Omega|k^2}{2},
+\]
+using $\int_{\partial\Omega}x\cdot\nu\,ds=2|\Omega|$.
+For a domain with holes, the oriented inner boundaries contribute
+negative swept area to this particular homothety.  The signed trace
+identity alone therefore gives no positive generator for their union.
+
+The required pole direction also has an exact geometric identity.
+At a transmission eigenpair with common trace $h$, Rellich's formula
+for the two Helmholtz equations gives
+\begin{equation}
+ \|u\|_2^2-r^2\|v\|_2^2
+ =\frac{1-r^2}{2}
+   \int_{\partial\Omega}(x\cdot\nu)|h|^2\,ds.
+ \label{eq:var-transmission-rellich}
+\end{equation}
+To check the sign, subtract the two Rellich identities: all boundary
+terms involving the common gradient cancel, leaving only the
+difference of the two energy terms.  If both Dirichlet-to-Neumann maps
+are regular and $E=k^2$, differentiation at fixed boundary trace yields
+\[
+ \langle h,D'(E)h\rangle
+ =-\|u\|_2^2+r^2\|v\|_2^2.
+\]
+For $x\cdot\nu>0$, this is negative definite on a nonzero regular
+transmission kernel.  Therefore $D(E)^{-1}$ has positive poles as
+$E$ approaches such an eigenvalue from below.
+
+\paragraph{Conditional spectral-count extension.}
+The positive curvature, the exact two-input response, and the Rellich
+sign identify a plausible route to a transmission counting bound on
+strictly star-shaped domains.  A complete proof must still justify
+the passage from the Herglotz form identity to uniform estimates on
+the physical response, the charging of pole multiplicities to distinct
+completed phase turns, and the exceptional frequencies where the
+ordinary Dirichlet maps are singular.  In particular, common Dirichlet
+eigenpairs can have $h=0$, so the strict sign in
+\eqref{eq:var-transmission-rellich} cannot be invoked for them.
+No general-domain transmission counting theorem is claimed here.
+Even a successful transmission extension would require a further
+comparison to prove the original Dirichlet inequality.
+
+\subsection{The zero-index transmission problem is a buckling problem}
+
+There is a useful interpretation of the small-index limit in the
+bilateral-shift transmission construction.  At zero refractive index,
+the two interior equations become
+\[
+ -\Delta u=Eu,\qquad -\Delta v=0,
+ \qquad u=v,\quad\partial_\nu u=\partial_\nu v
+ \quad\hbox{on }\partial\Omega.
+\]
+For $E>0$, putting $w=u-v$ gives the equivalent problem
+\begin{equation}
+ \Delta^2w+E\Delta w=0,
+ \qquad w\in H^2_0(\Omega).
+ \label{eq:var-zero-index-buckling}
+\end{equation}
+Indeed, $-\Delta w=Eu$, so applying $-\Delta$ gives the equation;
+conversely $u=-\Delta w/E$ and $v=u-w$ reconstruct the transmission
+pair.  The statement is understood in the corresponding weak spaces,
+or classically after elliptic regularity on a smooth domain.
+
+Thus the limiting problem is the buckling problem, equivalently the
+positive spectrum of the Krein--von Neumann Laplacian; see
+Ashbaugh--Gesztesy--Mitrea--Shterenberg--Teschl \cite{AGMST2013}.
+This is not a Dirichlet limit.  On the unit disk a regular angular
+mode is
+\[
+ w(\rho,\theta)
+ =\bigl(aJ_m(k\rho)+b\rho^m\bigr)e^{im\theta},\qquad m\ge0.
+\]
+The two clamped boundary conditions reduce to
+$kJ_m'(k)-mJ_m(k)=-kJ_{m+1}(k)=0$.  This explains the
+$J_{m+1}$ gates obtained by sending the smaller frequency to zero in
+the transmission determinant.
+
+For completeness, its variational comparison has the unhelpful
+direction for proving a Dirichlet upper counting bound.  If $\sigma_j$
+are the buckling eigenvalues, their min--max quotient is
+\[
+ \frac{\|Lw\|_2^2}{\langle w,Lw\rangle},
+ \qquad w\in H^2_0(\Omega).
+\]
+The injection $w\mapsto L^{1/2}w$ turns this into the ordinary
+Dirichlet Rayleigh quotient on a restricted family of subspaces of
+$H^1_0(\Omega)$.  Hence
+\[
+ \sigma_j\ge\lambda_j(L),\qquad
+ N_{\rm buckling}(E)\le N_\Omega(E).
+\]
+A sharp upper bound for the limiting transmission count therefore
+does not transfer in the needed direction.
+
+\paragraph{What remains open in this direction.}
+The Dirac path \eqref{eq:var-dirac-spectral-flow} detects exactly the
+Dirichlet states on a domain with holes.  The positive holonomy models
+give the exact finite area budget.  A useful new theorem would connect
+these two structures without discarding the maximal-domain Bergman
+component or altering the physical boundary condition.  Neither an
+APS index replacement, a uniform magnetic counting estimate, nor
+unweighted averaging over flat characters supplies that theorem.
+
+
+% ===== extensions.tex =====
+\section{What positivity and an area trace do not determine}
+\label{sec:area-without-detection}
+
+The preceding examples suggest separating two requirements.  A
+\emph{budget identity} limits how much a positive operator path can move.
+A \emph{spectral comparison} makes each physical Dirichlet eigenvalue
+consume a unit of that budget.  Several constructions satisfy one
+requirement exactly and fail the other.
+
+\subsection{The Bergman commutator gives the area, but the wrong first crossing}
+
+Speciel~\cite{Speciel2026} considers multiplication by $z$ on
+$H^1_0(\Omega)$ with the Dirichlet energy inner product.  Its positive
+commutator has trace $|\Omega|/\pi$.  The resulting estimate is
+\[
+ \lambda_j\ge
+ \frac{2m_j}{4m_j-\lambda_j}\frac{4\pi j}{|\Omega|}
+ \ge\frac23\frac{4\pi j}{|\Omega|},
+ \qquad m_j=\frac1j\sum_{\ell\le j}\lambda_\ell.
+\]
+These are results of that paper, not new claims of this note.
+It is tempting to turn its commutator into a positive unitary holonomy
+with the same area trace as the physical-boundary construction.
+The simplest such replacement already fails on the disk.
+
+On the unit-disk Bergman space, multiplication by $z$ is the weighted
+shift
+\[
+ Me_n=\sqrt{\frac{n+1}{n+2}}e_{n+1},\qquad n\ge0.
+\]
+Hence
+\[
+ [M^*,M]e_n=\frac1{(n+1)(n+2)}e_n,
+ \qquad \operatorname{Tr}[M^*,M]=1,
+ \qquad \|[M^*,M]\|=\frac12.
+\]
+Write $M=X+iY$.  The constant skew-adjoint connection generated by
+$iX,iY$ has curvature $i[M^*,M]/2$.  For positively oriented frequency
+disks of radius $k$, the radial holonomy variation is an integral of
+unitary conjugates of this curvature.  With the orientation giving a
+positive generator $L_t$, nonabelian Stokes variation gives
+\begin{equation}\label{eq:bergman-budget}
+ \int_0^k\operatorname{Tr}L_t\,dt=\frac{\pi k^2}{2},
+ \qquad
+ \int_0^k\|L_t\|\,dt\le\frac{\pi k^2}{4}.
+\end{equation}
+The trace is exactly the disk Dirichlet area budget.  However no
+eigenphase can complete a turn before $k^2\ge8$, since the displacement
+of any eigenphase is at most the integrated operator norm.
+The actual disk has $\lambda_1(B_1)<6$: the radial trial function
+$1-|x|^2$ has Rayleigh quotient $6$ and is not an eigenfunction.
+At $E=6$, therefore, the Dirichlet count is nonzero while this
+holonomy has no completed turn.
+
+This failure is independent of large-frequency approximation.  The
+commutator distributes its trace among the wrong modes for Dirichlet
+detection.  The bilateral rank-one example in
+Section~\ref{sec:transmission} shows that even making the curvature
+rank one does not by itself solve that problem.
+
+\subsection{A hidden rotational symmetry in the Jacobi method}
+
+The transmission proof used more than the positivity of $[T^*,T]$:
+it used the exact grading $[N,T]=T$.  If $N$ is self-adjoint and this
+identity holds with the usual domain invariance, then
+\begin{equation}\label{eq:grading-rotation}
+ e^{i\theta N}Te^{-i\theta N}=e^{i\theta}T.
+\end{equation}
+This follows by differentiating the left side on a common core and
+then extending by boundedness.  In particular, the spectrum of $T$ is
+rotation invariant.  Every geometric invariant of $T$ which is
+unchanged by unitary conjugacy and covariant under scalar rotations
+must also be rotation invariant.  Thus a construction encoding an
+arbitrary domain cannot retain this grading unchanged while recovering
+that domain as such an invariant.
+
+The exact integer-gate reduction to Bessel functions is consequently
+a circular feature.  For general boundaries a corresponding
+operator equation would have to be nonautonomous or use additional
+boundary data.  An area-trace formula alone does not manufacture the
+missing grading.
+
+\subsection{The signal-concentration trace has no eigenvalue one}
+
+There is another natural operator with exactly the desired trace.
+Let $P_E$ be the Fourier projection onto
+$\{\xi\in\mathbb R^2:|\xi|^2\le E\}$, with the unitary Fourier
+transform normalized by $(2\pi)^{-1}$.  The time-and-band concentration
+operator on $L^2(\Omega)$ is
+\[
+ C_E=\mathbf1_\Omega P_E\mathbf1_\Omega,
+ \qquad 0\le C_E\le I,
+ \qquad \operatorname{Tr}C_E=\frac{|\Omega|E}{4\pi}.
+\]
+It cannot directly contain a rank-$N_\Omega(E)$ projection.  Indeed
+it has no eigenvalue one.  Equality
+$\langle f,C_Ef\rangle=\|f\|^2$ would imply that the zero extension
+of $f$ is both supported in the bounded set $\overline\Omega$ and
+band limited.  A band-limited function is real analytic (in fact its
+Fourier integral extends to an entire function); its vanishing on
+the open exterior then forces $f=0$.
+
+Dirichlet eigenfunctions below $E$ have a Fourier \emph{mean-energy}
+bound, not compact Fourier support.  Replacing that distinction by
+exact band limitation would turn the trace into the desired count,
+but it is false.  Quantitative use of the concentration spectrum
+would require an additional inequality retaining the energy and
+boundary information; the trace identity by itself is insufficient.
+
+\section{Topology and the remaining geometric comparison}
+\label{sec:remaining-comparison}
+
+\subsection{The precise density defect for several holes}
+
+The obstruction can be stated without circular separation of variables.
+Let $D$ be a filled outer domain and suppose $k^2$ avoids its Dirichlet
+spectrum.  Denote its Poisson solution operator by $P_D(k)$.
+Every entire Helmholtz wave restricted to
+$\Omega=D\setminus\overline K$ has boundary traces in the closed graph
+\begin{equation}\label{eq:closed-trace-graph}
+ \left\{\bigl(h,\gamma_{\partial K}P_D(k)h\bigr):
+ h\in H^{1/2}(\partial D)\right\}
+ \subset H^{1/2}(\partial D)\oplus H^{1/2}(\partial K).
+\end{equation}
+The trace-to-interior-boundary map is bounded, so this graph is closed
+and has infinite codimension whenever there is a hole.  If $D$ has
+connected complement, the usual entire-wave Runge theorem identifies
+this graph as the closure of the Herglotz traces in the displayed
+boundary norm.
+
+This also explains why a Dirichlet-to-Neumann pole can disappear after
+restricting to those data.  For the filled-domain solution
+$u=P_D(k)h$, one has the exact energy identity
+\[
+ q_{\Omega,k^2}[u]=q_{D,k^2}[u]-q_{K,k^2}[u].
+\]
+The right side varies regularly through a resonance of $\Omega$
+provided $D$ remains nonresonant.  The full Dirichlet-to-Neumann map
+of $\Omega$ may have a pole there, but its restriction to the
+extendable trace graph need not exhibit that pole.  It is therefore
+not enough to apply the simply connected resonance argument only
+to entire waves and assume that all boundary directions have been
+tested.
+
+Outgoing multipoles with poles in the holes restore the missing Runge
+directions, but their normalized derivative jets generally grow
+factorially and do not belong to the unweighted $\ell^2$ space of the
+original unitary ODE.  The norm-uniqueness lemma in
+Section~\ref{subsec:h-topology-obstructions} shows why merely choosing
+smaller jet weights cannot retain both of the same skew-adjoint
+coordinate generators.
+
+\subsection{A slit has zero area but a nonzero spectral gluing cost}
+
+Cutting $\Omega$ along finitely many arcs produces a simply connected
+slit representation.  Dirichlet conditions on the new banks impose
+additional constraints.  They give
+$N_{\rm cut}(E)\le N_\Omega(E)$, the direction that does not transfer
+an upper counting bound to the uncut domain.
+At regular energies, the exact correction is
+\begin{equation}\label{eq:cut-index}
+ N_\Omega(E)=N_{\rm cut}(E)+n_-(\mathcal T_\Sigma(E)),
+\end{equation}
+where $\mathcal T_\Sigma$ is the sum of the outward normal
+Dirichlet-to-Neumann operators on matched seam data.  Formula
+\eqref{eq:cut-index} follows from the same form decomposition as
+Theorem~\ref{thm:boundary-index}.
+
+The correction is not bounded by the number of cuts.  Consider the
+rectangle $(0,2)\times(0,L)$ cut along $x=1$.  At
+$E=9\pi^2/16$, each cut half has no eigenvalue below $E$, whereas
+the uncut rectangle has
+\[
+ N_\Omega(E)=\left\lfloor\frac{\sqrt5\,L}{4}\right\rfloor.
+\]
+Indeed the only permitted horizontal mode is $m=1$, and its vertical
+indices satisfy $n^2/L^2\le5/16$.
+The zero-area seam can therefore carry arbitrarily large negative
+index.  A rigorous slit argument must recover this correction.
+
+\subsection{A concrete conditional theorem for a holonomy approach}
+
+There is a useful formulation of exactly what a successful comparison
+would need to show.  Let $\mathcal U_k(t)$ be a specified unitary path
+associated with a cut representation or positive sweep of
+$\Omega=D\setminus\overline K$, beginning at the identity.  Assume
+that its generator $L_k(t)=-i\mathcal U_k(t)^*\partial_t\mathcal U_k(t)$
+is positive and trace class, and that
+\begin{equation}\label{eq:general-hol-budget}
+ \int\operatorname{Tr}L_k(t)\,dt=\frac{k^2|\Omega|}{2}.
+\end{equation}
+Write $M_\Omega(k)$ for its completed positive turns.  The usual
+positive spectral-flow estimate gives
+$M_\Omega(k)\le |\Omega|k^2/(4\pi)$.
+For circular relative holonomy these hypotheses and the sharp budget
+were proved explicitly in Section~\ref{subsec:h-relative}.
+Its proposed physical comparison, however, is false by
+Proposition~\ref{prop:relative-counterexample}.  The following
+conditional statement therefore concerns a new construction satisfying
+the displayed index inequality; the circular relative path cannot
+serve as that construction.
+
+\begin{proposition}[A sufficient physical index comparison]
+\label{prop:conditional-holonomy}
+Suppose that, for every finite circular-hole domain and every regular
+$k$, such a path is constructed and the following comparison is proved:
+\begin{equation}\label{eq:missing-index-comparison}
+ \boxed{\displaystyle
+ n_-(\mathcal G_{\Gamma,k^2})
+ \ge N_D(k^2)-N_K(k^2)-M_\Omega(k).}
+\end{equation}
+Then Dirichlet P\'olya holds for all bounded planar open sets.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:boundary-index} and
+\eqref{eq:missing-index-comparison} give
+$N_\Omega(k^2)\le M_\Omega(k)\le |\Omega|k^2/(4\pi)$.
+Approaching exceptional energies from above handles inclusive
+endpoints.  Proposition~\ref{prop:circle-reduction} gives the general
+planar statement.
+\end{proof}
+
+This is a conditional reduction, not a proved comparison.
+Its advantage is that it names a physical quadratic form and a
+separately constructed positive path.  A credible proof could proceed
+by mapping an appropriate relative holonomy index space into a
+negative subspace of $\mathcal G_{\Gamma,k^2}$.  Such a map would have
+to preserve dimension, belong to the actual form domain, and respect
+the seam matching conditions.  The finite Cayley identity supplies
+an algebraic candidate but does not prove those analytic properties.
+
+The scattering route has a different exact remaining statement.
+Writing
+$\mathcal E_A(k)=\mathcal B_A(k)-|A|k^2/(4\pi)$,
+the collective identity becomes
+\begin{equation}\label{eq:exact-deficit}
+ N_\Omega(k^2)-\frac{|\Omega|k^2}{4\pi}
+ =\mathcal E_D(k)-\mathcal E_K(k)-P(W(k)).
+\end{equation}
+Thus its unresolved task is a geometric lower bound for the full
+principal phase, or for a sufficiently strong explicit moment
+minorant.  The pure squared-chord version is false, while the
+degree-two minorant repairs the concrete large-rank obstruction.
+The full identity must not be mistaken for an independent proof of
+the sign of its right side.
+
+\subsection{A soft-barrier limit needs a nonuniform estimate}
+
+A natural idea from quantum mechanics is to replace the holes by
+a large positive potential, prove an estimate for a transmission or
+Schr\"odinger problem, and then take the hard-wall limit.  Monotone
+quadratic-form convergence does recover the Dirichlet problem on
+$\Omega$ from
+\[
+ -\Delta_D+M\mathbf1_{D\setminus\Omega},\qquad M\to\infty.
+\]
+However the putative sharp finite-$M$ phase-space bound
+\begin{equation}\label{eq:false-soft-polya}
+ N_{-\Delta_D+V}(E)
+ \stackrel{?}{\le}\frac1{4\pi}\int_D(E-V(x))_+\,dx
+\end{equation}
+is false, even for a potential taking only the values $0$ and $M$.
+
+To see this, fix $0<M<4$, set $D=B_R$, and let $V=0$ on $B_1$ and
+$V=M$ on $B_R\setminus B_1$.
+For the trial function equal to one on $B_1$ and
+$\log(R/\rho)/\log R$ on $1<\rho<R$,
+\[
+ \int_{B_R}|\nabla f|^2-M\int_{B_1}|f|^2
+ =\frac{2\pi}{\log R}-M\pi<0
+\]
+when $\log R>2/M$.  Thus the first Dirichlet eigenvalue $E_1$ of
+$-\Delta_D+V$ satisfies $0<E_1<M$.  At that energy the right side of
+\eqref{eq:false-soft-polya} is $E_1/4<M/4<1$, whereas the count is
+one.  This is the elementary two-dimensional weak-binding mechanism.
+
+The failure persists when the barrier is supported on finitely many
+strictly internal disjoint round holes.  Keep $0<M<4$ and choose $R$
+as above.  Pack $B_R\setminus\overline{B_1}$ by finitely many such
+closed disks $\overline K_a$ until the complementary circular domain
+$\Omega$ satisfies $|\Omega|<4\pi/M$; the packing argument of
+Proposition~\ref{prop:circle-reduction} permits this because
+$|B_1|=\pi<4\pi/M$.  Put $V=M\mathbf1_K$.  For the same trial
+function,
+\[
+ q_{-\Delta+V}[f]-M\|f\|_2^2
+ =\int|\nabla f|^2-M\int_\Omega|f|^2
+ \le\frac{2\pi}{\log R}-M\pi<0.
+\]
+Thus $0<E_1<M$, while the proposed phase-space upper bound is now
+$|\Omega|E_1/(4\pi)<1$.  The obstruction therefore applies even to
+finite-barrier approximations of the precise circular-hole class
+needed for the general-domain reduction.
+
+A hard-wall proof could still use an error that vanishes as
+$M\to\infty$, after the geometry is fixed.  What fails is the
+uniform sharp inequality at every finite barrier height.  Similarly,
+the zero-index transmission limit in Section~\ref{sec:transmission}
+has to be identified before using it: it gives a buckling boundary
+condition, not a Dirichlet boundary condition.
+
+\subsection{Filling holes is not monotone after area normalization}
+
+Ordinary domain monotonicity controls $\lambda_j$ when a hole is
+filled, but P\'olya involves $|\Omega|\lambda_j$.
+For a disk angular mode $m\ge2$, the small central-hole expansion of
+\eqref{eq:annulus-JY} gives
+\[
+ \lambda_{m,\ell}(B_1\setminus\overline{B_r})
+ =j_{m,\ell}^2+O(r^{2m}).
+\]
+Indeed $J_m(rk)/Y_m(rk)=O(r^{2m})$ and the zero of $J_m(k)$ is simple.
+Consequently its normalized eigenvalue branch satisfies
+\[
+ \pi(1-r^2)\lambda_{m,\ell}(B_1\setminus\overline{B_r})
+ =\pi j_{m,\ell}^2-\pi j_{m,\ell}^2r^2+o(r^2).
+\]
+Thus removing a small hole can \emph{decrease} an area-normalized
+eigenvalue branch.  A shape-optimization reduction excluding holes
+would require a genuine theorem about optimal shapes, not just the
+usual domain monotonicity argument.
+
+\section{Research conclusions and precise next targets}
+\label{sec:conclusions}
+
+The passage from one hole to several does preserve the underlying
+boundary-index mechanism.  What changes is the operator that must be
+estimated: all holes must be treated together.  The exact collective
+identity \eqref{eq:sc-exact} and the finite-moment formula
+\eqref{eq:sc-moments} give a concrete analytic framework for doing so.
+Their coefficients and branch conventions are explicit.  The
+infinite-channel examples explain why a proof must control the
+limiting operation as well as each finite-dimensional approximation.
+
+The most useful additional structures obtained here are the exact
+circular control Gramian, the physical perturbation-determinant
+identities, the Benjamin--Ono Lax connection, and the strict
+transmission counting theorem.  They turn a positivity analogy into
+explicit operators and identifiable boundary-value problems.  The
+small-hole counterexamples disprove the scalar action, relative
+holonomy, and Gramian-increment comparisons.  The transmission and shrinking-hole calculations show
+that another tempting model fails by an unbounded amount.
+
+There are now three sharply formulated directions rather than a
+single unspecified request for a better phase estimate:
+\begin{enumerate}
+\item Prove a physical interface-index comparison of the form
+\eqref{eq:missing-index-comparison}, with a common form domain and a
+dimension-preserving map on the relevant negative spaces, for a new
+positive path or a corrected physical construction.  The three direct
+circular candidates disproved here cannot serve this purpose.
+\item Prove a geometric lower bound for a finite collective moment
+functional strong enough to dominate the exact deficit in
+\eqref{eq:exact-deficit}.  Passivity alone cannot impose that bound;
+the boundary geometry must enter.
+\item Connect the exact Dirac spectral-flow formula of
+Section~\ref{sec:variational} to a positive trace-class evolution
+without changing its Dirichlet realization.  The existing factorization
+has exact spectral detection but an infinite-rank derivative, while
+the area models have the opposite strengths.
+\end{enumerate}
+
+No argument in this note completes any of these comparisons for
+general multiply connected domains.  The established conclusions are
+the stated identities, reductions, finite-moment inequalities,
+transmission theorem, and explicit obstructions.  Together they
+substantially narrow what a successful extension would have to prove.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Supplied}
+\emph{Strict Dirichlet P\'olya inequality for eccentric annuli:
+A simplified argument with explicit computational dependencies}.
+Unpublished supplied manuscript,
+\texttt{eccentric\_annuli\_simplified(1).tex}, 18 October 2026.
+
+\bibitem{FLPS2023}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169.
+\url{https://doi.org/10.1007/s00222-023-01198-1}.
+
+\bibitem{FLPS2026}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. Lond. Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\url{https://doi.org/10.1112/jlms.70425};
+\url{https://arxiv.org/abs/2505.21737}.
+
+\bibitem{TangWang2026}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+preprint, arXiv:2610.13139v1 (9 October 2026).
+\url{https://arxiv.org/abs/2610.13139v1}.
+
+\bibitem{Speciel2026}
+R.~Speciel,
+\emph{Planar Dirichlet eigenvalue bounds from a trace identity},
+preprint, arXiv:2610.05636v1 (5 October 2026).
+\url{https://arxiv.org/abs/2610.05636v1}.
+
+\bibitem{EP1995}
+J.-P.~Eckmann and C.-A.~Pillet,
+\emph{Scattering phases and density of states for exterior domains},
+Ann. Inst. H. Poincar\'e Phys. Th\'eor. \textbf{62} (1995), no.~4,
+383--399.
+\url{https://arxiv.org/abs/chao-dyn/9502002};
+\url{https://archive-ouverte.unige.ch/unige:92359}.
+
+\bibitem{EP1994}
+J.-P.~Eckmann and C.-A.~Pillet,
+\emph{Spectral duality for planar billiards},
+Comm. Math. Phys. \textbf{170} (1995), no.~2, 283--313.
+\url{https://doi.org/10.1007/BF02108330};
+\url{https://arxiv.org/abs/chao-dyn/9405001}.
+
+\bibitem{Vaaler1985}
+J.~D.~Vaaler,
+\emph{Some extremal functions in Fourier analysis},
+Bull. Amer. Math. Soc. (N.S.) \textbf{12} (1985), no.~2, 183--216.
+\url{https://doi.org/10.1090/S0273-0979-1985-15349-2}.
+
+\bibitem{BLG2011}
+A.~Bernland, A.~Luger, and M.~Gustafsson,
+\emph{Sum rules and constraints on passive systems},
+J. Phys. A: Math. Theor. \textbf{44} (2011), no.~14, 145205.
+\url{https://doi.org/10.1088/1751-8113/44/14/145205}.
+
+\bibitem{HSW2020}
+F.~Hanisch, A.~Strohmaier, and A.~Waters,
+\emph{A relative trace formula for obstacle scattering},
+Duke Math. J. \textbf{171} (2022), no.~11, 2233--2274.
+\url{https://doi.org/10.1215/00127094-2022-0053};
+\url{https://arxiv.org/abs/2002.07291}.
+
+\bibitem{GRI2019}
+J.~Gell-Redman and M.~Ingremeau,
+\emph{Equidistribution of phase shifts in obstacle scattering},
+Comm. Partial Differential Equations \textbf{44} (2019), no.~1, 1--19.
+\url{https://doi.org/10.1080/03605302.2018.1499778};
+\url{https://arxiv.org/abs/1704.00966}.
+
+\bibitem{CD2023}
+T.~J.~Christiansen and K.~Datchev,
+\emph{Low energy scattering asymptotics for planar obstacles},
+Pure Appl. Anal. \textbf{5} (2023), 767--794.
+\url{https://doi.org/10.2140/paa.2023.5.767};
+\url{https://arxiv.org/abs/2210.05744}.
+
+\bibitem{PS2014}
+H.~Pham and P.~Stefanov,
+\emph{Weyl asymptotics of the transmission eigenvalues for a constant index
+of refraction},
+Inverse Probl. Imaging \textbf{8} (2014), no.~3, 795--810.
+\url{https://doi.org/10.3934/ipi.2014.8.795};
+\url{https://arxiv.org/abs/1309.3616}.
+
+\bibitem{AGMST2013}
+M.~S.~Ashbaugh, F.~Gesztesy, M.~Mitrea, R.~Shterenberg, and G.~Teschl,
+\emph{A survey on the Krein--von Neumann extension, the corresponding
+abstract buckling problem, and Weyl-type spectral asymptotics for perturbed
+Krein Laplacians in nonsmooth domains},
+in \emph{Mathematical Physics, Spectral Theory and Stochastic Analysis},
+M.~Demuth and W.~Kirsch (eds.),
+Operator Theory: Advances and Applications \textbf{232},
+Birkh\"auser, Basel, 2013, 1--106.
+\url{https://doi.org/10.1007/978-3-0348-0591-9_1};
+\url{https://arxiv.org/abs/1203.5713}.
+
+\bibitem{CoxJonesMarzuola2016}
+G.~Cox, C.~K.~R.~T.~Jones, and J.~L.~Marzuola,
+\emph{Manifold decompositions and indices of Schr\"odinger operators},
+Indiana Univ. Math. J. \textbf{66} (2017), no.~5, 1573--1602.
+\url{https://doi.org/10.1512/iumj.2017.66.6129};
+\url{https://arxiv.org/abs/1506.07431v2}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions},
+Release 1.2.8 of 15 September 2026.
+F.~W.~J.~Olver, A.~B.~Olde Daalhuis, D.~W.~Lozier, B.~I.~Schneider,
+R.~F.~Boisvert, C.~W.~Clark, B.~R.~Miller, B.~V.~Saunders,
+H.~S.~Cohl, and M.~A.~McClain (eds.).
+\url{https://dlmf.nist.gov/}.
+
+\bibitem{ExnerHolzmann2022}
+P.~Exner and M.~Holzmann,
+\emph{Dirac operator spectrum in tubes and layers with a zigzag-type boundary},
+Lett. Math. Phys. \textbf{112} (2022), article~102.
+\url{https://doi.org/10.1007/s11005-022-01594-3}.
+Correction: Lett. Math. Phys. \textbf{113} (2023), article~109,
+\url{https://doi.org/10.1007/s11005-023-01732-5}.
+
+\bibitem{Fialova2025}
+M.~Fialov\'a,
+\emph{Aharonov--Casher theorems for Dirac operators on manifolds with boundary
+and APS boundary condition},
+Ann. Henri Poincar\'e \textbf{26} (2025), 2859--2900.
+\url{https://doi.org/10.1007/s00023-024-01482-7}.
+
+\bibitem{FLW2009}
+R.~L.~Frank, M.~Loss, and T.~Weidl,
+\emph{P\'olya's conjecture in the presence of a constant magnetic field},
+J. Eur. Math. Soc. \textbf{11} (2009), no.~6, 1365--1383.
+\url{https://doi.org/10.4171/JEMS/184};
+\url{https://arxiv.org/abs/0710.1078}.
+
+\bibitem{Gruber2000}
+M.~J.~Gruber,
+\emph{Bloch theory and quantization of magnetic systems},
+J. Geom. Phys. \textbf{34} (2000), no.~2, 137--154.
+\url{https://doi.org/10.1016/S0393-0440(99)00059-5};
+\url{https://arxiv.org/abs/math-ph/9903048}.
+
+\bibitem{GerardKappeler2021}
+P.~G\'erard and T.~Kappeler,
+\emph{On the integrability of the Benjamin--Ono equation on the torus},
+Comm. Pure Appl. Math. \textbf{74} (2021), no.~8, 1685--1747.
+\url{https://doi.org/10.1002/cpa.21896};
+\url{https://arxiv.org/abs/1905.01849}.
+
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{collective-scattering-circular-holonomy-and-transmission-counting}{%
+\section{Collective scattering, circular holonomy and transmission counting}\label{collective-scattering-circular-holonomy-and-transmission-counting}}
+
+Prepared 19 October 2026. This report accounts for the supplied general-domain research manuscript. Its general planar Dirichlet Pólya target remains \textbf{open}. The source supplies exact identities, conditional comparison problems, a disk transmission counting theorem and counterexamples to intermediate mechanisms; it claims neither an unrestricted Dirichlet proof nor a domain counterexample to Pólya.
+
+\hypertarget{intake-and-evidence-boundary}{%
+\subsection{Intake and evidence boundary}\label{intake-and-evidence-boundary}}
+
+
+The complete 3,670-line source was read for this integration. Its statements described as proved or independently checked are \textbf{supplied analytic claims}. The bounded comparisons and checks listed below are not a complete independent proof audit, external-proof audit, numerical replay or novelty determination. Earlier owners retain their original verification dates and scopes.
+
+The source's statement that the eccentric-annulus certificate bundle ``was not attached'' describes its originating investigation. The receiving project now contains the complete unchanged bundle, with partial fresh verification recorded by the \href{../eccentric-annuli/2026-10-18-eccentric-proof-simplification.tex}{current eccentric proof simplification}. The bibliography's \texttt{eccentric\_annuli\_simplified(1).tex} identifies that supplied starting manuscript, not a missing TeX import. The new analytic claims here do not assume successful execution of its numerical certificates. No new scripts, data or computational companions are named as requirements for this manuscript's analytic results.
+
+\hypertarget{complete-source-map}{%
+\subsection{Complete source map}\label{complete-source-map}}
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Source section\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+All retained components\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Status, hypotheses and first remaining implication\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+1. Scope, conventions, and obtained results\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Inclusive count, positive energy \texttt{E=k²}, target, external results, originating-work status and outcome table.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Explicitly no general Dirichlet proof. Most constructions begin on smooth bounded domains with finitely many smooth holes; the later approximation proves only the weak general-open-set reduction.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+2. Finite circular domains suffice\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Finite disjoint closed-disk packing of the exterior, containing-domain monotonicity, and smooth exhaustion of an arbitrary bounded open set.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Supplied reduction with no universal hole-number restriction. Outer approximations need area convergence only. Strict approximating inequalities yield the non-strict limit without a uniform remainder. This overlaps the earlier circular reduction rather than replacing its owner.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+3. Simultaneous boundary index and annulus starting point\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Restricted Green operator; exact physical negative-index formula; inclusive bracketing; ground-state counterexample to adding separate hole indices; collective low-frequency logarithmic channel; annular Green/Cayley congruence, finite Cayley inertia identity, chord correction, Bessel-shift correlations and reflection bound.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Regular-energy identity requires avoidance of the outer, holes' and perforated spectra. Inclusive bracketing itself holds at every energy. Infinite inverse-Cayley/core issues are explicitly distinguished from the finite identity; the annular core passage is imported from its source. Several holes require a collective operator, not a sum of diagonal inertias.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+4. Collective scattering\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact relative scattering/counting identity and principal-log construction; interaction determinant; explicit optimal-mean degree-\texttt{N} minorants and finite-moment trace formulas; infinite-channel counterexample and two repairs; failure of universal pure-chord area control; passive-channel countermodels; half-integer Tauberian obstruction; geometric target.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Smooth filled outer domain and smooth finite obstacle union with connected exteriors, with one shared channel normalization. Regular collective identity avoids only the perforated spectrum; inclusive endpoints use the right limit of the principal phase sum. Finite-moment inequalities survive endpoints by continuity. Geometric moment control sufficient for the area estimate is missing.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+5. Circular holonomy and positive Gramian\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Boundary Herglotz response on its stated trace range; Jacobi representation and finite-section warning; exact disk winding count; positive trace-class control Gramian and Weyl-function/DtN bridge; perturbation determinant for physical annular Green signs; Benjamin--Ono Lax/action interpretation; scalar-action counterexample; actual relative-holonomy budget and counterexample; Gramian-reference counterexample; seam Cayley/Volterra identity and Maslov limitations; Runge, Hilbert-norm and gauge obstructions.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Dimensionless circle radii, common domains for unbounded Jacobi operators, explicit orientation and conjugation conventions. Positive trace identities are supplied with derivations. The proposed annular detection inequalities are refuted on actual concentric domains. Seam identities do not establish closed infinite-dimensional forms or physical data maps.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+6. Disk transmission theorem\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Bilateral weighted-shift Jacobi operator; rank-one commutator and monotone gauge; displacement trace and uniform tails; exact transmission gates, including common Bessel zeros; strict counting theorem; annulus/transmission first-eigenvalue separation; shrinking-hole buckling limit and unbounded detection deficit.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Constant refractive index \texttt{n\textgreater{}0}, \texttt{n≠1}, circular disk, real positive frequencies and \textbf{geometric} multiplicities. No complex-spectrum or algebraic-multiplicity theorem. This is a supplied positive theorem for a different boundary-value problem, not an extension of Dirichlet Pólya.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+7. Magnetic, Dirac and flux routes\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Exact zigzag Dirac encoding and positive Fredholm spectral-flow path; Dirichlet Pauli factorization and nonconstant supertrace; APS-domain caveat; magnetic Landau-level obstruction; character heat decomposition and no uniform sharp-count comparison; two-input Herglotz transmission ODE and response; star-shaped curvature/Rellich signs; zero-index buckling realization.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Smooth connected bounded planar domains; flux result assumes at least one hole. Exact Dirac detection has an infinite-rank derivative rather than a finite area trace. General-boundary transmission counting remains conditional on physical-response estimates, pole charging and singular/common-Dirichlet-frequency treatment. Homothetic positivity is restricted to strictly star-shaped geometry; holes introduce signed swept area.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+8. Positivity and area without detection\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Disk Bergman-shift first-crossing failure; rotational symmetry forced by an exact grading; Fourier concentration trace and absence of eigenvalue one.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Model obstructions preserve the actual operator realizations. They do not disprove the original Dirichlet conjecture, and no grading argument is asserted for arbitrary nonautonomous constructions.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+9. Topology and geometric comparison\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Closed extendable trace graph and its density defect; nonzero slit gluing index despite zero area; conditional physical index theorem for a \textbf{new} positive path; exact scattering deficit; finite soft-barrier counterexamples including round interior obstacles; failure of normalized filling monotonicity.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Entire-wave trace closure uses the stated nonresonance and connected-exterior hypotheses. The displayed physical-index inequality is still unproved and cannot use the refuted circular candidates. Soft-barrier examples are genuine planar Schrödinger operators with potentials, not ordinary Dirichlet Pólya counterexamples.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+10. Conclusions and bibliography\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Three explicit remaining directions and the source's literature register.\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Physical index comparison, geometric collective-moment control, and a trace-budget realization compatible with exact Dirichlet detection remain open. Citations are retained without a new priority or literature-completeness claim.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{precise-contributions-and-limitations}{%
+\subsection{Precise contributions and limitations}\label{precise-contributions-and-limitations}}
+
+\hypertarget{collective-physical-phases-and-finite-moments}{%
+\subsubsection{Collective physical phases and finite moments}\label{collective-physical-phases-and-finite-moments}}
+
+The physical interface identity is
+
+\texttt{N\_Ω(E)=N\_D(E)−N\_K(E)−n₋(G\_(Γ,E))}
+
+at its regular energies. It is an exact identity, not the missing lower bound on the interface index. The scattering successor supplies
+
+\texttt{N\_Ω(k²)=B\_D(k)−B\_K(k)−P(S\_K(k)S\_D(k)*)}.
+
+Here \texttt{P} sums principal arguments in \texttt{{[}0,2π)}, divided by \texttt{2π}, with eigenvalue one assigned zero. Its branch summability is argued through a normalized dissipative boundary operator and an unused phase arc, rather than inferred from trace class alone. The inclusive convention is the right limit at perforated eigenfrequencies. A complete audit of the boundary determinant, stationary scattering identification and external relative trace formula remains outside this bounded review.
+
+The optimal-mean polynomials have mean \texttt{N/{[}2(N+1){]}}, contact the sawtooth at the \texttt{(N+1)}st roots of unity, and give explicit finite moments of the relative scattering matrix. Their signed traces need not converge as the degree increases: \texttt{W=diag(exp(i/n²))} gives trace-class \texttt{W−I} and finite principal phase but \texttt{Tr\ g\_N(W)→−∞}. The source supplies monotone nonpolynomial and nonnegative-polynomial repairs. Neither repair supplies a geometric lower bound for the resulting trace. The required full-phase inequality is exactly Pólya after substitution; a separately controlled finite-moment minorant is a stronger sufficient target.
+
+The universal squared-chord area target fails on \textbf{actual concentric annuli}, with \texttt{μ=2}, \texttt{k=2√(j+1)} and radius ratio \texttt{1/√(j+1)}. Its defect grows like \texttt{(1/2−4/(3π))k}. This does not contradict the receiving project's eccentric proof candidate: that proof combines different mechanisms, and disk subtraction handles this large-rank small-hole family. The new counterexample concerns use of the chord expression alone throughout parameter space. A degree-two moment repairs this particular asymptotic obstruction, without proving universal geometric control.
+
+\hypertarget{three-different-circular-comparison-failures}{%
+\subsubsection{Three different circular comparison failures}\label{three-different-circular-comparison-failures}}
+
+For \texttt{σ=j\_(2,1)} and outer radius \texttt{s\_μ=σ+μ³}, the supplied small-hole arguments give, for every sufficiently small positive \texttt{μ},
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+Object at energy one & Supplied result\tabularnewline
+\midrule
+\endhead
+Actual concentric-annulus Dirichlet count & \texttt{5}\tabularnewline
+Scalar Jacobi action-increment floor count & \texttt{4}\tabularnewline
+Completed turns of the actual common-basepoint relative product & \texttt{≤4}\tabularnewline
+Completed turns of \texttt{exp(−2πi(N−(T\_s−T\_μ)))} & \texttt{3}\tabularnewline
+\bottomrule
+\end{longtable}
+
+These are different operators. Their common correct area budget does not identify their counts. The actual angular-order-two eigenpair shifts at order \texttt{μ⁴}, whereas the adverse model correction appears at order \texttt{μ²}; \texttt{μ³} separates the scales. The arguments retain ordered labels, control the infinite floor tail and avoid isolated-eigenvalue perturbation at the unitary's essential point one. No explicit certified smallness threshold or numerical experiment is supplied.
+
+The \href{../eccentric-annuli/2026-10-12-annular-proof-extension.tex\#f-audit-result-md}{October 12 annular audit} already independently checked a five-versus-four obstruction for its specified relative path and slit. The new source separates scalar action, the actual based product, and a third Gramian reference, and adds the physical perturbation determinant and Benjamin--Ono interpretation. Its operator conventions and the new count of three require their own argument; the earlier audit is not an audit of this entire successor. Earlier \href{2026-10-12-holonomy-extensions.tex}{holonomy-extension} and \href{2026-10-14-hole-continuations.tex}{hole-continuation} owners retain their independent roles.
+
+\hypertarget{transmission-is-a-positive-result-for-a-different-problem}{%
+\subsubsection{Transmission is a positive result for a different problem}\label{transmission-is-a-positive-result-for-a-different-problem}}
+
+The supplied bilateral Jacobi theorem gives
+
+\texttt{N\_(n,R)\^{}tr(k)\textless{}\textbar{}1−n\textbar{}R²k²/4}
+
+for a disk of radius \texttt{R}, constant \texttt{n\textgreater{}0}, \texttt{n≠1}, real positive transmission frequencies up to \texttt{k}, counted by the dimension of the eigenpair space. The proof uses a positive rank-one Gramian, an exact summable displacement identity, and integer gates matching regular \texttt{J} solutions at both frequencies. Common Bessel zeros remain one geometric contribution per signed angular mode even when a determinant zero has higher order. Scaling and interchange of the fields handle \texttt{n\textgreater{}1}. The manuscript expressly disclaims a literature-priority conclusion.
+
+This model does not detect a Dirichlet annulus. At radius ratio \texttt{1/10} and energy \texttt{13}, a conforming radial trial gives an annular Dirichlet state while the transmission count is zero. More strongly, at a fixed frequency away from disk and buckling spectra and then sufficiently small radius ratio, the respective counts become disk Dirichlet and disk buckling counts. Their difference is \texttt{Z₀(k)+Z₁(k)=2k/π+O(1)} in this successive-limit sense. Thus no fixed additive correction per hole repairs the model. This is not a joint uniform asymptotic in hole radius and frequency.
+
+The general-boundary two-input ODE is a separate partial extension. It supplies an identity on stated Herglotz jump data and a positive sweep for strictly star-shaped geometry. It leaves completion of the physical form, distinct-turn charging and ordinary DtN singularities unresolved; common Dirichlet eigenpairs may have zero boundary trace. No general-domain transmission counting theorem follows here.
+
+\hypertarget{which-counterexamples-are-physical-and-which-are-relaxations}{%
+\subsubsection{Which counterexamples are physical, and which are relaxations?}\label{which-counterexamples-are-physical-and-which-are-relaxations}}
+
+\begin{itemize}
+\tightlist
+\item
+  Separate-hole index addition, normalized filling monotonicity, slit-cost bounds by cut number, and the three circular holonomy comparisons fail on actual planar Dirichlet domains. Those domains are not asserted to violate Pólya.
+\item
+  The arbitrary passive-channel phase construction is a matrix Stieltjes model, not a realized planar boundary layer operator. The half-integer spectrum is an abstract compact-resolvent model showing insufficiency of convex trace bounds, not a domain spectrum.
+\item
+  The finite-barrier example is a genuine two-dimensional Schrödinger counterexample to a proposed finite-potential phase-space count, including barriers on finitely many separated round interior holes. Hard-wall Dirichlet convergence survives, but a vanishing-error estimate at fixed geometry is still needed.
+\item
+  Landau levels obstruct a uniform nonmagnetic coefficient for magnetic operators. Dirichlet Pauli and APS boundary conditions are different realizations; their indices cannot be substituted.
+\item
+  Unweighted averaging over flat characters fails to dominate the untwisted sharp count by any finite factor, even on one fixed smooth domain with holes near its ground state. The heat character decomposition itself survives.
+\item
+  Disk Bergman and concentration constructions have exact area traces but fail the required detection. Neither abstract positivity nor a scalar trace budget forces a physical Dirichlet count.
+\end{itemize}
+
+\hypertarget{relationships-to-current-owners}{%
+\subsection{Relationships to current owners}\label{relationships-to-current-owners}}
+
+The \href{2026-10-14-circular-counterexample-reduction.tex}{circular reduction} already owns sufficiency of finite circular-hole domains and the coupled filling obstruction. The new manuscript gives a self-contained packing exposition and simultaneous-index example; no renewed all-domain result is inferred. The \href{../eccentric-annuli/2026-10-15-eccentric-global-record.tex}{October 15 global eccentric record} and \href{../eccentric-annuli/2026-10-16-eccentric-retained-phases.tex}{October 16 retained-phase record} retain the earlier coupled phase, Cayley/core and operator-obstruction material. The new collective moment, determinant and transmission constructions are separate supplied successors.
+
+The references to Speciel's two-thirds bound describe the cited preprint, not the strongest unrestricted coefficient now recorded in this project. They do not supersede the later Doppler coefficient or its certificates. The source's general-domain target is also distinct from the current one-hole eccentric proof candidate and its partial verification.
+
+\hypertarget{checks-actually-completed}{%
+\subsection{Checks actually completed}\label{checks-actually-completed}}
+
+Complete reading covered the incoming source. Bounded comparisons used the current project overview and relevant source-map/failure-register entries, the earlier annular audit's statement and checked small-hole mechanism, and previously inspected holonomy, retained-phase and circular-reduction evidence boundaries. Targeted checks examined the finite packing direction, endpoint/count distinctions, scalar versus physical counterexample regimes, Jacobi integer-gate multiplicities, geometric versus algebraic transmission counts, the successive-limit interpretation, and the distinct Dirac/magnetic/buckling boundary realizations. No concrete mathematical contradiction requiring a source correction was identified in those checks.
+
+This does not certify every external analytic input, operator-domain argument, scattering normalization or new theorem. No new special-function computation, certificate replay, Lean build or full proof audit was performed for this report. The completed source relocation, marked receiving note and compilation checks are recorded separately below.
+
+\hypertarget{completed-integration-and-document-checks}{%
+\subsection{Completed integration and document checks}\label{completed-integration-and-document-checks}}
+
+The source moved from \texttt{polya\_general\_domains\_research.tex} to this package. Its full mathematical body, inline bibliography and figure code are unchanged. Removing the single recorded receiving-project note recovers \textbf{every original byte}; \href{2026-10-19-collective-scattering-transmission/integration_record.json}{integration\_record.json} records the original hash and the exact addition. The note qualifies the originating certificate-availability statements.
+
+The standalone PDF is \textbf{49 pages}. Three scratch-directory pdfLaTeX passes with shell escape disabled completed successfully. Final-log checks found no unresolved references/citations, missing glyphs or overfull boxes. No detailed rendered-page inspection was performed. The frame manuscript has one harmless underfull bibliography line; the standard disabled-shell-escape notice is expected. Missing local TeX packages \texttt{enumitem}, \texttt{xurl} and the \texttt{rsfs} font were supplied in a disposable temporary TeX tree; no source notation or system installation was changed. \href{2026-10-19-collective-scattering-transmission/build_record.json}{build\_record.json} records hashes, reference counts and diagnostics.
+
+Across the nine refreshed guides and three integration reports, all \textbf{1,057 local Markdown links and anchors} resolved. All three sources passed unique-label and defined-reference/citation checks. The existing 12 artifact manifests (\textbf{453 entries}) and the untouched eccentric bundle's \textbf{71 manifest entries} matched. These are structural/file-identity checks, not new mathematical certification. The intake now contains only its persistent README; no auxiliary build files or temporary dependency tree remain in the project.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: account for and incorporate the complete general-domain research manuscript without promoting its identities or alternative spectral theorems to planar Dirichlet Pólya.
+\item
+  Status: supplied analytic results, counterexamples to stated intermediate mechanisms and conditional comparisons; the unrestricted Dirichlet conjecture remains \textbf{open}. No domain counterexample to it is claimed.
+\item
+  Hypotheses, conventions, and domain or data regime: inclusive Dirichlet counts; smooth finite-hole geometry for operator arguments; explicit regular-energy and right-limit conventions; arbitrary bounded open sets only through the weak reduction; disk transmission with real frequencies and geometric multiplicity; separate strictly star-shaped and smooth-connected assumptions where used.
+\item
+  Inputs read and canonical dependencies: complete supplied source, current overview and relevant source-map/failure-register material, and prior owners identified above. The cited eccentric source's absent-at-origin bundle is now present in the receiving project with its own partial-verification record.
+\item
+  Established result or first unresolved implication: collective scattering and physical index identities expose a missing geometric sign; three direct circular positive-budget candidates are refuted; the supplied disk transmission bound detects a different problem. No geometric collective-moment or new physical index comparison is established for general holes.
+\item
+  Attempts ruled out, with the precise obstruction: diagonal hole addition repeats shared negative directions; signed moment traces need channel-tail control; passivity and positive transforms do not control the sharp count; circular action/relative/Gramian models undercount; transmission loses an unbounded buckling deficit; trace budgets without the correct boundary realization do not detect Dirichlet states.
+\item
+  Files created or changed: this report; maintained manuscript location is linked above. Earlier mathematical owners and historical verification records retain their contents and scopes.
+\item
+  Numerical evidence and unavailable material: no numerical experiment or new computational companion is required or supplied for these analytic claims; no explicit numerical small-hole threshold is certified. Historical absence of the eccentric certificate bundle is distinguished from current project availability.
+\item
+  Checks actually completed and their limits: complete source reading and bounded hypothesis/derivation/status comparisons described above; no complete independent analytic audit, external-proof audit or computational/formal verification. Completed build and relocation evidence is recorded above.
+\item
+  Next decisive calculation or lemma: audit a specified physical collective-moment inequality or a new dimension-preserving negative-index comparison that is not one of the three refuted circular constructions; exact reformulation and a correct area trace alone do not supply its sign.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,329 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05, 2026-12-10
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\title{Two Analytic Closures That Do Not Prove P\'olya\\
+\large Holomorphic optimization and exact projection--skew countermodels}
+\author{Working research notes}
+\date{5 September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The holomorphic balancing criterion of Note 13 cannot close P\'olya even
+at the ground state of a disk, and the same obstruction occurs at
+arbitrarily high ranks on disjoint equal disks. Independently, positivity,
+skew symmetry, an exact normalized projection shadow, injectivity, a
+coisometric normalized factor, and the correct weak trace asymptotics
+still do not imply the desired matrix majorization. An explicit infinite
+dimensional countermodel proves this. It is not a realization of the full
+Euclidean coordinate module and is not a domain counterexample. We retain
+two valid diagnostics: a holomorphic first variation and a paired
+singular-value trace inequality.
+\end{abstract}
+
+\section{The precise weighted criterion}
+
+Use a real orthonormal Dirichlet eigenbasis, put $L=\lambda_m$,
+$\rho=\sum_{j\leq m}u_j^2$, $\eta=\sum_{j\leq m}\lambda_ju_j^2$, and
+$S=\sum_{j\leq m}\lambda_j$. For an admissible holomorphic multiplier
+$g=p'$, holomorphic on a neighborhood of $\overline\Omega$, define
+\[
+ W=\int_\Omega|g|^2,\quad R=\int_\Omega\rho|g|^2,\quad
+ Q=\int_\Omega\rho|g'|^2+\int_\Omega\eta|g|^2.
+\]
+Assume $R>0$. The exact weighted inequality in Note 13 would imply
+P\'olya at rank $m$ if some $g$ satisfied
+\begin{equation}\label{eq:F}
+ F_m(g):=\frac RW\left(1+\frac{L}{4Q/R-L}\right)\geq\frac{2m}{A}.
+\end{equation}
+The denominator is positive by that weighted cut identity. We are testing
+existence of such a multiplier, not challenging the sufficient implication.
+
+\begin{theorem}[Ground-state disk clusters]
+\label{thm:diskweights}
+On a disk of area $a$,
+$\sup_{g\ne0}F_1(g)=4/(3a)<2/a$. On a disjoint union of $m$ congruent
+disks, of total area $A=ma$, at the complete ground-state cluster,
+\[
+ \sup_{g:R>0}F_m(g)=\frac{4m}{3A}<\frac{2m}{A}.
+\]
+Thus this proposed sufficient condition fails on actual domains at
+arbitrarily large ranks.
+\end{theorem}
+\begin{proof}
+The squared normalized disk ground state $v^2(r)$ is radial decreasing.
+For $g(z)=\sum_{n\geq0}c_nz^n$, its circular mean is
+$\sum_{n\geq0}|c_n|^2r^{2n}$, an increasing function of $r$.
+For oppositely monotone real functions $f,h$ on a probability space with
+an ordered coordinate, the double-integral identity
+\[
+ 2\left(\int fh-\int f\int h\right)
+ =\iint(f(r)-f(s))(h(r)-h(s))\dd\mu(r)\dd\mu(s)\leq0
+\]
+applies to normalized radial area measure. Since $\int v^2=1$, it gives
+$R/W\leq1/a$. Also $Q\geq\lambda_1R$, so the parenthesis in
+\eqref{eq:F} is at most $4/3$. Constants attain equality. For equal
+disks apply the same inequality componentwise, sum $R\leq W/a$, and
+use $\eta=L\rho$. Piecewise constants are holomorphic on disjoint
+neighborhoods of the closed disks and attain the same supremum.
+\end{proof}
+
+This leaves the weighted theorem intact but rules out this universal
+balancing strategy. Disconnectedness is explicit in the arbitrary-rank
+example; the rank-one obstruction is already connected and smooth.
+
+\section{Useful information that survives weighted optimization}
+
+\begin{proposition}[First variation at a constant]\label{prop:variation}
+Put $t=S/m$, $d=4t-L>0$, and $b=4t/d$. For an admissible holomorphic
+variation $g=1+\epsilon h$, $\epsilon\in\R$,
+\begin{equation}\label{eq:variation}
+ \left.\frac{\dd}{\dd\epsilon}F_m(1+\epsilon h)\right|_{\epsilon=0}
+ =\frac2A\operatorname{Re}\int_\Omega
+ \left[b^2\rho-\frac{4L}{d^2}\eta-\frac{mb}{A}\right]h.
+\end{equation}
+In particular a nonzero holomorphic moment of
+\[
+ 4t^2\rho-L\eta-\frac{mt(4t-L)}A
+\]
+gives a strict improvement over the constant multiplier in one choice of
+complex phase of $h$. It does not assert attainment of \eqref{eq:F}.
+\end{proposition}
+\begin{proof}
+Set $r=R/W$, $q=Q/W$. Then
+$F=4qr/(4q-Lr)=r+Lr^2/(4q-Lr)$. At $g=1$,
+$r=m/A$, $q=S/A$, and the partial derivatives are $b^2$ and
+$-4L/d^2$. Differentiating the normalized integrals gives
+\[
+ r'=\frac2A\operatorname{Re}\int(\rho-m/A)h,\quad
+ q'=\frac2A\operatorname{Re}\int(\eta-S/A)h.
+\]
+The $|g'|^2$ term has zero first variation. Substitution proves the result.
+\end{proof}
+
+All nonconstant holomorphic moments vanish in a radial complete disk cut.
+On a centered nonsquare rectangle of side lengths $a,b$, the rank-one
+diagnostic is nonzero for $h=z^2$:
+\[
+ \int u_1^2z^2-\frac1A\int z^2=-\frac{a^2-b^2}{2\pi^2}.
+\]
+This follows from the one-dimensional normalized sine-square variance
+$a^2(1/12-1/(2\pi^2))$. It proves a strict improvement over a constant
+weight on that rectangle, without proving the sharp coefficient.
+
+For any complete disk cut, $W,R,Q$ are diagonal quadratic forms in the
+monomials. Consequently $(r,q)$ for a general $g$ is a convex combination
+of its values for monomials. The function
+$r+Lr^2/(4q-Lr)$ is convex on $4q-Lr>0$, since quadratic-over-positive-linear
+functions are convex (or directly by their Hessian). Hence
+\begin{equation}\label{eq:monomials}
+ F_m(g)\leq\sup_{n\geq0}F_m(z^n).
+\end{equation}
+For infinite series this follows by truncation; admissibility provides
+convergence. This is an exact diagnostic reduction, not a proof of the
+value of the supremum for general $m$.
+
+An exploratory calculation here examined the first
+35 complete disk levels (ranks at most 65), with monomials of degree at
+most 30. In that finite sample the constant multiplier was best and
+$F_m/(2m/A)$ ranged from $2/3$ to approximately $.965$. These were ordinary
+Bessel evaluations and quadrature, without interval certification; the
+original computational files were not retained. This record is not a
+reproduced computation or a statement about untested degrees or ranks.
+
+A further proposed test joins equal disks by corridors of vanishing width.
+Transferring the disconnected obstruction would require uniform control
+of the low spectral projection density and its holomorphic weighted
+integrals through the necks. A possible boundary-H\"older route was
+considered, but the required uniform estimates have not been established
+here. No connected arbitrary-rank version is claimed.
+
+\section{The exact projection shadow is still insufficient}
+
+In Note 16 the canonical inverse satisfies
+\begin{equation}\label{eq:projection}
+ G=B^*B+Q,\qquad Q=G^{1/2}\Pi G^{1/2},\qquad
+ B^{\mathsf t}=-B,\quad \Pi^2=\Pi=\Pi^*,
+\end{equation}
+with $\mu_j(G)=4/\lambda_j$ and $\Tr Q=A/\pi$.
+The desired conclusion is $m\mu_m(G)\leq\Tr Q$. The next construction
+retains more than the elementary skew counterexample already in that note.
+
+\begin{theorem}[A countermodel with exact projection normalization]
+\label{thm:countermodel}
+On $\ell^2(\mathbb N)$ there are compact injective $B,G$, with $G>0$,
+$B^{\mathsf t}=-B$, dense $\Ran B$, and a rank-one orthogonal projection
+$\Pi$, satisfying \eqref{eq:projection}, such that
+\[
+ \Tr Q=1,\qquad \lim_{n\to\infty}n\mu_n(G)=1,
+ \qquad\mu_1(G)>1.
+\]
+Moreover $BG^{-1/2}$ extends from its natural dense domain to a
+coisometry with initial projection $I-\Pi$.
+\end{theorem}
+\begin{proof}
+On each consecutive pair set
+\[
+ B_j=\begin{pmatrix}0&(2j)^{-1/2}\\-(2j)^{-1/2}&0\end{pmatrix},
+ \quad K=B^*B=\operatorname{diag}(1/2,1/2,1/4,1/4,\ldots).
+\]
+Let $q_n=c/n$, where $c=(\sum_{n\geq1}n^{-2})^{-1/2}$, and put
+$Q=q\otimes q$, $G=K+Q$. Compactness, injectivity, dense range and
+skew symmetry are immediate. Since $\|q\|=1$,
+\[
+ \mu_1(G)\geq\langle Gq,q\rangle=1+\langle Kq,q\rangle>1.
+\]
+Rank-one interlacing gives $\mu_n(K)\leq\mu_n(G)\leq\mu_{n-1}(K)$
+for $n\geq2$, proving $n\mu_n(G)\to1$.
+
+It remains to verify the projection, which an arbitrary positive defect
+would not supply. The series
+$\sum_n|q_n|^2/K_{nn}$ diverges. Thus
+$a(t)=\langle q,(K+tI)^{-1}q\rangle\to\infty$ as $t\downarrow0$.
+The rank-one resolvent formula gives
+\[
+ \langle q,(G+tI)^{-1}q\rangle=\frac{a(t)}{1+a(t)}\longrightarrow1.
+\]
+By the spectral theorem $v=G^{-1/2}q$ exists and has norm one. With
+$\Pi=v\otimes v$, we get $G^{1/2}\Pi G^{1/2}=q\otimes q=Q$.
+Subtracting gives the second equality
+$B^*B=G^{1/2}(I-\Pi)G^{1/2}$.
+For $x\in\Ran G^{1/2}$,
+$\|BG^{-1/2}x\|^2=\langle(I-\Pi)x,x\rangle$.
+Its extension $V$ satisfies $V^*V=I-\Pi$, so is a partial isometry.
+Its range contains $\Ran B$, which is dense; the range of a partial
+isometry is closed. Hence $VV^*=I$, proving coisometry.
+\end{proof}
+
+The countermodel is not a Dirichlet realization. In particular its
+projection has rank one, whereas the actual Bergman shadow projection has
+infinite rank. More decisively, no coordinate module satisfying all the
+relations in the next section has been constructed for it. One must not
+promote this theorem into a no-go theorem for the full Euclidean algebra.
+
+\section{A valid paired trace consequence}
+
+\begin{proposition}\label{prop:pairing}
+If $B$ is compact complex skew symmetric, $G=B^*B+Q$ is compact positive,
+and $Q\geq0$ is trace class, then
+\begin{equation}\label{eq:pairing}
+ \Tr Q\geq\sum_{j\geq1}\bigl(\mu_{2j-1}(G)-\mu_{2j}(G)\bigr).
+\end{equation}
+For the actual domain module this implies
+\[
+ \frac A{4\pi}\geq\sum_{j\geq1}
+ \left(\frac1{\lambda_{2j-1}}-\frac1{\lambda_{2j}}\right).
+\]
+\end{proposition}
+\begin{proof}
+Nonzero eigenvalues of $K=B^*B$ have even multiplicity. One direct
+explanation uses coefficient conjugation $J$: the antilinear operator
+$JB$ satisfies $(JB)^2=-K$ and preserves every eigenspace of $K$.
+After division by the square root of its eigenvalue it is an antiunitary
+map whose square is $-I$, forcing even dimension. Thus, writing the
+eigenvalues of $K$ as $\beta_i$, we have $\beta_{2j-1}=\beta_{2j}$.
+Since $K\leq G$, $\beta_{2j}\leq\mu_{2j}(G)$. If $P$ projects onto
+the first $2n$ eigenvectors of $G$, the variational trace inequality gives
+\[
+ \Tr Q\geq\Tr(PQ)\geq
+ \sum_{i\leq2n}(\mu_i(G)-\beta_i)
+ \geq\sum_{j\leq n}(\mu_{2j-1}(G)-\mu_{2j}(G)).
+\]
+Let $n\to\infty$ and substitute $\mu_j=4/\lambda_j$.
+\end{proof}
+
+This inequality is a proved remnant of the skew structure. The preceding
+countermodel shows that these projection--skew consequences cannot supply
+the desired weak trace bound by themselves.
+
+\section{The full module data that remain to be used}
+
+In the real eigenbasis of Note 16, $G_{jj}=4/\lambda_j$ and
+$T_{ab}=\sqrt{\lambda_a/\lambda_b}\,z_{ab}$. In addition to
+\eqref{eq:projection}, actual coordinates satisfy
+\begin{equation}\label{eq:fullmodule}
+ GT=T^{\mathsf t}G,\quad
+ B=\overline T-T^*,\quad [T,\overline T]=0,\quad [T,B]=Q=[T^*,T].
+\end{equation}
+The first identity follows directly from $z_{ab}=z_{ba}$; it is extra
+information beyond an arbitrary skew inverse. The actual bounded normal
+extension has the form
+\[
+ N=\begin{pmatrix}T&K_0^*\\0&S_0\end{pmatrix},\qquad
+ Q=K_0^*K_0,\quad K_0T=S_0K_0,\quad
+ [S_0,S_0^*]=K_0K_0^*,
+\]
+and $C=(B,-K_0)^{\mathsf t}$ obeys $CT=NC$.
+Here $K_0$ is the shadow map, not the diagonal operator $K$ in the
+countermodel. Normality requires all three displayed block equations;
+positivity of the top commutator alone does not check it.
+
+\status{\StatusGap}
+The first unresolved implication is whether these full module and normal
+extension relations enforce $m\mu_m(G)\leq\Tr Q$ in the actual geometric
+class, or in a usefully broader class with explicit hypotheses. We have
+neither proved that implication nor constructed a countermodel satisfying
+all of its premises. Note 24 also shows that removing long transitions
+produces an empty comparison class. A next finite-window calculation
+should retain the weighted transpose identity, the off-diagonal Bethe
+terms, and the normal extension defect, and should be tested against disk
+and thin-rectangle data. An equivalent operator formulation alone is not
+an improvement in the universal eigenvalue bound.
+
+The spin-two, scalar all-level and unsmoothing counterexamples of
+Notes 19, 15 and 20 remain in force. None is overridden by these partial
+projection or holomorphic calculations.
+\end{document}

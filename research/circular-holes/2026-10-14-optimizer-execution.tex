@@ -1,0 +1,2825 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; capacity_optimizer_execution.tex; robin_topology_execution.tex; spectral_window_surgery.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Capacity--optimizer programme: uniform cell estimates and a global separator bound},
+ pdfauthor={Research execution note}}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\capr}{\operatorname{cap}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ran}{\operatorname{ran}}
+\newtheorem{target}[theorem]{Research target}
+\theoremstyle{remark}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ranZzb}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\distZzb}{dist}
+\DeclareMathOperator{\Dom}{Dom}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{
+ pdftitle={Spectral-window minimization and trace-controlled surgery},
+ pdfsubject={Partial removals, exact cutoff traces, and an unresolved geometric step toward planar Dirichlet Polya}
+}
+\newcommand{\G}{\mathcal G}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ipZzc}[2]{\langle #1,#2\rangle}
+\newcommand{\normZzc}[1]{\lVert #1\rVert}
+\newcommand{\reg}{\mathrm{reg}}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{1D40}{\ensuremath{^{\mathrm{T}}}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^{\mathrm{4}}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{\mathrm{1}}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+}\makeatother
+\begin{document}
+\title{Capacity, Robin response, and spectral-window surgery}
+\author{}\date{}
+\maketitle
+% ==== Part 1: capacity_optimizer_execution.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Executing the capacity--optimizer programme:\\
+uniform cell estimates and a global separator bound}\addcontentsline{toc}{section}{Executing the capacity--optimizer programme:\\
+uniform cell estimates and a global separator bound}
+\begin{abstract}
+We carry out the two-scale spectral-sum calibration and several of the
+subsequent investigations in the supplied roadmap. A direct corrector
+argument gives a norm-resolvent error $C(1+M)^{3/2}\ell$ for arbitrary
+interacting clusters confined to separated cells, provided their full
+relative capacities are at most $M\ell^2$. The estimate is independent
+of the outer domain and yields an $O(k\ell)$ error on a bounded spectral
+range. For a two-phase array this gives an explicit spectral-sum formula
+with error $O(L+k\ell)$, including the regime in which the occupied states
+leave the positive-potential phase. Strongly perforated cells admit a
+full-rank deletion estimate when a transition collar is available.
+For any finite-connectivity planar domain of area $A$ with $h$ holes,
+we construct a cut forest of length at most $4\sqrt{Ah/\pi}$; its spectral
+cutoff cost is $O(\sqrt{AEh}+h)$. Thus sublinear remaining hole number
+suffices for the roadmap's terminal argument. What is not established
+is the optimizer comparison that excludes a positive density of
+wavelength-scale holes, or an alternative construction paying for all
+of them. No proof of all-domain P\'olya is claimed.
+\end{abstract}
+\tableofcontents\newpage
+
+\section{Scope, inputs, and the exact optimizer budget}
+
+This is a companion to \emph{A route to planar Dirichlet P\'olya through
+spectral minimality, capacity, and homogenization} \cite{Roadmap}.
+The supplied source is not modified. We retain its notation
+\[
+ \calS_k(U)=\sum_{j=1}^k\lambda_j(U),\qquad
+ \calF_{k,\varepsilon}(U)=\lambda_k(U)+\frac{\varepsilon}{k}\calS_k(U).
+\]
+All Dirichlet operators are Friedrichs operators on bounded open sets.
+Functions on a perforated set are extended by zero when compared with
+functions on its filled superset. Spectral projections of rank $k$ may
+cut through an eigenvalue cluster; every statement below specifies a
+projection or holds for every such choice.
+
+The existence input is Mazzoleni--Pratelli \cite[Theorem A]{MP}.
+For the translation-invariant penalized objective with positive coordinate
+derivatives, Kriventsov--Lin give connectedness and, in dimension two,
+finitely many analytic boundary curves
+\cite[Theorem 1.1, Lemma 2.6, Theorem 9.4]{KL}.
+The roadmap's scaling argument puts its optimizer in precisely this
+class. These inputs do not give rank-uniform geometry.
+The only external spectral inequality used in Section~\ref{sec:separator}
+is the simply connected theorem stated by Tang--Wang
+\cite[Theorem 1.2]{TW}. We use it as a preprint input, not as a theorem
+independently reproved here. Sections~\ref{sec:cells}--\ref{sec:finite}
+do not depend on that input.
+
+Fix $\delta\in(0,1/2)$ and
+$\varepsilon=\delta/(1-2\delta)$ as in the roadmap. Its replacement and
+replication argument yields normalized global optimizers $D$ with
+\begin{equation}\label{eq:normal}
+ \lambda_k(D)=1,\qquad
+ 2\pi k\le A:=|D|\le4\pi(1-\delta/2)k,
+ \qquad F:=\calF_{k,\varepsilon}(D)\in[1,1+\varepsilon].
+\end{equation}
+The comparison used throughout is
+\begin{equation}\label{eq:product}
+ |V|\calF_{k,\varepsilon}(V)\ge AF.
+\end{equation}
+If $G\supset D$, $|G|=A+a$, and $d_j=\lambda_j(D)-\lambda_j(G)$,
+then domain monotonicity and \eqref{eq:product} give
+\begin{equation}\label{eq:fill}
+ d_k+\frac{\varepsilon}{k}\sum_{j\le k}d_j
+ \le\frac{aF}{A+a},\qquad
+ \calS_k(D)-\calS_k(G)\le C_\delta a,
+ \quad C_\delta=\frac{1+\varepsilon}{2\pi\varepsilon}.
+\end{equation}
+For $V\subset D$ with $|V|=A-b>0$, the corresponding inequality is
+\begin{equation}\label{eq:delete}
+ \calF_{k,\varepsilon}(V)-F\ge\frac{bF}{A-b}.
+\end{equation}
+These are full-rank comparisons. Rank sacrifice is used only in the
+terminal counting argument, not as a substitute for \eqref{eq:delete}.
+
+\section{A uniform comparison for nonperiodic clusters}\label{sec:cells}
+
+The classical relaxed-domain construction of Dal Maso--Malusa
+\cite[Theorems 2.5 and 2.9]{DMM} and the periodic analysis of Jing
+\cite[Theorem 2.2 and Section 6]{Jing} provide the background.
+Operator-norm estimates for the crushed-ice problem are also available
+in Khrabustovskyi--Post \cite[Theorems 2.3, 2.5 and 2.7]{KP}.
+We prove the particular estimate needed here directly. The use of
+cell-relative capacities and the retention of the cellwise potential
+are important: there is no appeal to a fixed-domain convergence theorem
+to justify a growing-rank assertion.
+
+\subsection{Geometry and statement}
+
+Let $G\subset\R^2$ be bounded open, and let $0<\ell\le1$.
+Take finitely many squares $Q_i$ of side $\ell$, with disjoint interiors
+and $\overline{Q_i}\subset G$. They need not form a periodic array.
+Write $x_i$ for the center and
+\[
+ B_i=B_{\ell/4}(x_i).
+\]
+In each cell let $K_i$ be a finite union of pairwise disjoint closures
+of smooth bounded domains, with
+\begin{equation}\label{eq:core}
+ K_i\Subset B_{\ell/8}(x_i),\qquad
+ c_i:=\capr_{B_i}(K_i)\le M\ell^2.
+\end{equation}
+An empty $K_i$ has $c_i=0$. There is no lower separation assumption
+between the holes \emph{within} a cell. Set
+\begin{equation}\label{eq:cellpotential}
+ D=G\setminus\bigcup_iK_i,\qquad
+ W_\ell=\sum_i\frac{c_i}{\ell^2}\ind_{Q_i}.
+\end{equation}
+In particular $W_\ell=0$ in every region not covered by these cells.
+
+\begin{theorem}[Uniform cell comparison]\label{thm:resolvent}
+Let $J:L^2(D)\longrightarrow L^2(G)$ be zero extension. Under
+\eqref{eq:core},
+\begin{equation}\label{eq:resolvent}
+ \norm{J(H_D+1)^{-1}J^*-(H_G+W_\ell+1)^{-1}}
+ \le C(1+M)^{3/2}\ell.
+\end{equation}
+The constant $C$ is universal. In particular it is independent of
+$G$, its boundary regularity, the number of cells, the number and
+separation of holes within a cell, and the spectral rank.
+Moreover,
+\begin{equation}\label{eq:holearea}
+ |G\setminus D|\le C\ell^2\sum_i c_i
+ \le CM\ell^2|G|.
+\end{equation}
+\end{theorem}
+
+The theorem does not assert that a selected optimizer has the geometry
+\eqref{eq:core}. It gives a quantitative comparison once such cells
+have actually been constructed. In particular, it does not replace a
+wavelength-scale obstacle by its zero-energy capacity.
+
+\subsection{The whole cluster, its flux, and cell averages}
+
+Let $p_i\in H_0^1(B_i)$ be the capacitary potential of $K_i$, extended
+as one on $K_i$ and as zero outside $B_i$. Thus $0\le p_i\le1$ and
+\[
+ \int |\nabla p_i|^2=c_i.
+\]
+For a decomposition $K_i=\bigcup_{a=1}^{h_i}K_{i,a}$, let $w_{i,a}$
+be harmonic in $B_i\setminus K_i$, one on $K_{i,a}$ and zero on all
+other hole boundaries and on $\partial B_i$. Then
+\begin{equation}\label{eq:matrix}
+ p_i=\sum_a w_{i,a},\qquad
+ (C_i)_{ab}=\int\nabla w_{i,a}\cdot\nabla w_{i,b},\qquad
+ c_i=\boldsymbol1^TC_i\boldsymbol1.
+\end{equation}
+Thus every interaction within the cluster is retained before
+scalarization. No sum of isolated-hole capacities occurs.
+
+Put $\nu_i=-\partial_n p_i\,ds$ on $\partial B_i$, where $n$ points
+out of $B_i$. The maximum principle gives positivity and
+\begin{equation}\label{eq:flux}
+ \nu_i(\partial B_i)=c_i,\qquad
+ 0\le\frac{d\nu_i}{ds}\le C\frac{c_i}{\ell}.
+\end{equation}
+For completeness, the equilibrium measure $\mu_i=-\Delta p_i$ in
+$B_i$ is positive, supported on $K_i$, and has mass $c_i$.
+The outer flux is its Poisson balayage. The Poisson kernel of a disk
+of radius $R=\ell/4$ is
+\[
+ P_R(y,z)=\frac{R^2-|y|^2}{2\pi R|z-y|^2},\qquad |z|=R.
+\]
+For $|y|\le R/2$ it is bounded by $C/R$. This proves
+\eqref{eq:flux}, including constants independent of the internal
+geometry. Smoothness is used only to make the identities classical;
+the resulting bounds do not involve a smoothness constant.
+
+\begin{lemma}[Bilinear cell averaging]\label{lem:fluxaverage}
+For $u,v\in H^1(G)$,
+\begin{equation}\label{eq:fluxaverage}
+ \left|\sum_i\int_{\partial B_i}uv\dd\nu_i
+              -\int_G W_\ell uv\right|
+ \le CM\ell\norm{u}_{H^1(G)}\norm{v}_{H^1(G)}.
+\end{equation}
+The same statement holds with complex conjugates.
+\end{lemma}
+\begin{proof}
+Let $u_i$ and $v_i$ denote cell averages. The trace inequality on the
+fixed concentric circle in a unit square, after scaling, and Poincar\'e's
+inequality give
+\[
+ \left(\frac1{c_i}\int_{\partial B_i}|u-u_i|^2\dd\nu_i\right)^{1/2}
+ \le C\norm{\nabla u}_{L^2(Q_i)},\qquad
+ |u_i|\le\ell^{-1}\norm{u}_{L^2(Q_i)}.
+\]
+The cells with $c_i=0$ contribute nothing. Subtracting $c_i u_i v_i$
+from both the boundary integral and the cell integral therefore bounds
+their difference by
+\begin{align*}
+ C\frac{c_i}{\ell}
+ \bigl(&\norm{u}_{L^2(Q_i)}\norm{\nabla v}_{L^2(Q_i)}
+       +\norm{v}_{L^2(Q_i)}\norm{\nabla u}_{L^2(Q_i)}\bigr)\\
+ &+Cc_i\norm{\nabla u}_{L^2(Q_i)}\norm{\nabla v}_{L^2(Q_i)}.
+\end{align*}
+Now use $c_i\le M\ell^2$, $\ell\le1$, disjointness of the cells,
+and Cauchy--Schwarz in the cell index.
+\end{proof}
+
+\subsection{Small multipliers without outer-boundary regularity}
+
+Write $p=\sum_i p_i$. Disjoint supports and the scaled embedding
+$H_0^1(B_i)\hookrightarrow L^4(B_i)$ give
+\begin{equation}\label{eq:pL4}
+ \norm{p_i}_{L^4(B_i)}\le C\ell^{1/2}\sqrt{c_i}.
+\end{equation}
+Combining this with the scaled $H^1(Q_i)\hookrightarrow L^4(Q_i)$
+inequality yields
+\begin{equation}\label{eq:pmult}
+ \norm{pz}_{L^2(G)}
+ \le C\sqrt M\,\ell
+       \bigl(\norm z_{L^2(G)}+\ell\norm{\nabla z}_{L^2(G)}\bigr),
+ \qquad z\in H^1(G).
+\end{equation}
+If $u\in H_0^1(G)$ and $\Delta u\in L^2(G)$, interior regularity in
+$B_{\ell/2}(x_i)\subset Q_i$ gives
+\[
+ \norm{\nabla u}_{L^4(B_i)}
+ \le C\left(\ell^{-1/2}\norm{\nabla u}_{L^2(Q_i)}
+            +\ell^{1/2}\norm{\Delta u}_{L^2(Q_i)}\right).
+\]
+One can obtain this estimate by subtracting the mean, inserting a
+cutoff in the larger disk, applying
+$\norm{D^2f}_2\le\norm{\Delta f}_2$ on $\R^2$, and then using the
+scaled $H^1\to L^4$ embedding. No estimate at $\partial G$ is involved.
+Consequently
+\begin{equation}\label{eq:pgrad}
+ \norm{p\nabla u}_{L^2(G)}
+ \le C\sqrt M\,\ell
+       \bigl(\norm{\nabla u}_{L^2(G)}
+                    +\ell\norm{\Delta u}_{L^2(G)}\bigr).
+\end{equation}
+Finally, $p_i=1$ on $K_i$ and the disk Poincar\'e inequality imply
+$|K_i|\le\norm{p_i}_2^2\le C\ell^2c_i$, proving
+\eqref{eq:holearea}.
+
+\subsection{Proof of the resolvent estimate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:resolvent}]
+Take $f\in L^2(G)$ and set
+\[
+ u=(H_G+W_\ell+1)^{-1}f,\qquad
+ u_\ell=J(H_D+1)^{-1}J^*f,\qquad w=1-p.
+\]
+The energy identity and $0\le W_\ell\le M$ give
+\begin{equation}\label{eq:ubounds}
+ \norm u_{H^1(G)}\le\norm f_2,\qquad
+ \norm{\Delta u}_2\le(M+2)\norm f_2.
+\end{equation}
+For each fixed configuration the capacitary functions are Lipschitz,
+and local regularity makes $wu\in H_0^1(D)$ after restriction.
+This inclusion also follows by approximation and vanishing trace on
+each smooth hole. It does not assert a uniform Lipschitz bound.
+
+For real functions, and $v\in H_0^1(D)$ extended by zero, integration
+by parts in the cell condensers gives
+\[
+ \int_G\nabla w\cdot\nabla(uv)
+   =\sum_i\int_{\partial B_i}uv\dd\nu_i.
+\]
+There is no inner-boundary term because $v$ vanishes on every hole.
+Also, by weak integration by parts with the compactly supported
+multiplier $pv$,
+\[
+ \int_G v\nabla w\cdot\nabla u
+       =\int_Gp\nabla v\cdot\nabla u+\int_Gpv\Delta u.
+\]
+The exact residual identity is therefore
+\begin{align}\label{eq:residual}
+ &\int_G\bigl(\nabla(wu)\cdot\nabla v+wu\,v\bigr)-\int_Gfv\\
+ &\quad=\sum_i\int_{\partial B_i}uv\dd\nu_i-\int_GW_\ell uv
+       -2\int_Gp\nabla u\cdot\nabla v
+       -\int_Gpv\Delta u-\int_Gpuv.\notag
+\end{align}
+The complex identity uses conjugates and gives the same estimates.
+By \eqref{eq:fluxaverage}, \eqref{eq:pmult}, \eqref{eq:pgrad}, and
+\eqref{eq:ubounds}, the absolute value of \eqref{eq:residual} is at most
+\[
+ C(1+M)^{3/2}\ell\norm f_2\norm v_{H^1(G)}.
+\]
+Test the difference of the resolvent equations with $v=u_\ell-wu$.
+Coercivity gives
+\[
+ \norm{u_\ell-wu}_{H^1(G)}
+     \le C(1+M)^{3/2}\ell\norm f_2.
+\]
+Adding $\norm{pu}_2$, estimated by \eqref{eq:pmult}, proves
+\eqref{eq:resolvent}. All constants used only the fixed cell ratios.
+\end{proof}
+
+\subsection{Spectral sums and optimizer consequences}
+
+\begin{corollary}[Bounded spectral windows, all ranks]\label{cor:spectral}
+Write $\eta=C(1+M)^{3/2}\ell$. Suppose either
+$\lambda_k(D)\le E$ or $\lambda_k(H_G+W_\ell)\le E$, and
+$\eta\le[2(1+E)]^{-1}$. Then
+\begin{equation}\label{eq:spectral}
+ \max_{j\le k}|\lambda_j(D)-\lambda_j(H_G+W_\ell)|
+       \le2(1+E)^2\eta,
+\end{equation}
+and the difference of the corresponding first $k$ sums is at most
+$2(1+E)^2 k\eta$ in absolute value.
+\end{corollary}
+\begin{proof}
+Regard both compact resolvents as operators on $L^2(G)$.
+The $j$th positive eigenvalues are $(1+\lambda_j)^{-1}$, and their
+difference is at most $\eta$ by min--max. One of them is at least
+$(1+E)^{-1}$ and the other is at least $[2(1+E)]^{-1}$.
+Taking reciprocals proves the claim, with multiplicities included.
+\end{proof}
+
+For a normalized optimizer $D$ satisfying \eqref{eq:normal}, suppose
+filling a specified collection of holes produces the above $G$.
+With $M$ fixed and $\ell\to0$, \eqref{eq:holearea} implies
+$|G\setminus D|=O_M(\ell^2k)$, since
+$|G\setminus D|\le CM\ell^2|G|$ and $|D|=O(k)$.
+For any occupied rank-$k$ projection $\Pi$ of $H_G+W_\ell$, Ky Fan's
+principle gives
+\[
+ \Tr(W_\ell\Pi)
+ \le\calS_k(H_G+W_\ell)-\calS_k(G).
+\]
+Combining this inequality with \eqref{eq:fill} and
+Corollary~\ref{cor:spectral} yields the consequence
+\emph{under the stated cell hypotheses}
+\begin{equation}\label{eq:optimizeractivity}
+ \Tr(W_\ell\Pi)
+ \le C_\delta|G\setminus D|+8k\eta
+ \le C_{\delta,M}\ell k.
+\end{equation}
+In particular, for every fixed $v_0>0$,
+\[
+ \int_{\{W_\ell\ge v_0\}}\rho_\Pi
+       \le C_{\delta,M}\ell k/v_0.
+\]
+Thus cells whose capacity densities are bounded above and away from
+zero cannot carry a fixed positive fraction of occupied mass in an
+optimizer. This proves the dust comparison for this controlled
+nonperiodic class; no covering theorem for all optimizer holes is asserted.
+
+\begin{lemma}[Bounded-potential exceptional sets]\label{lem:exceptional}
+Let $W,W'\ge0$ be bounded on the same bounded open $G$, and suppose
+both $k$th eigenvalues are at most $E>0$. Then
+\begin{equation}\label{eq:exceptional}
+ |\calS_k(H_G+W)-\calS_k(H_G+W')|
+ \le\frac{eE}{4\pi}\norm{W-W'}_{L^1(G)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Heat-kernel domination gives, for any occupied projection with energy
+ceiling $E$,
+\[
+ \rho_\Pi(x)\le e^{tE}p_{G,W}(t,x,x)
+       \le\frac{e^{tE}}{4\pi t};
+\]
+choose $t=E^{-1}$. Use an occupied projection of each operator as a
+competitor for the other Ky Fan minimum and bound the two resulting
+potential expectations by $eE\norm{W-W'}_1/(4\pi)$.
+\end{proof}
+Hence changes on bounded-capacity exceptional cells of total area
+$o(k)$ cost $o(k)$ after both cell comparisons. This statement does not
+cover obstacles with uncontrolled capacity. A small exceptional area
+alone gives no estimate for those obstacles.
+
+\section{The two-phase calibration, with a uniform order of limits}
+\label{sec:calibration}
+
+\subsection{The effective operator}
+
+Fix $a\in(0,1)$ and write $b=1-a$. Let $G_L$ be a smooth convex
+rounded square with
+\[
+ (1,L-1)^2\subset G_L\subset(0,L)^2,\qquad L\ge L_0(a).
+\]
+Its boundary strip of width $s\le1$ has area $O(Ls)$, with a uniform
+constant. Define
+\[
+ W_L(x)=\begin{cases}
+ v_1,&x_1<aL,\\
+ v_2,&x_1>aL,
+ \end{cases}
+ \qquad v_1,v_2\ge0,
+ \qquad k=\lfloor\kappa L^2\rfloor,
+\]
+where $\kappa$ lies in a fixed compact subinterval of $(0,\infty)$.
+The interface has measure zero. Let $\mu$ be the unique solution of
+\begin{equation}\label{eq:fermi}
+ a(\mu-v_1)_++b(\mu-v_2)_+=4\pi\kappa.
+\end{equation}
+For the formulas below put $a_1=a$ and $a_2=b$, and denote the
+geometric phases by
+\[
+ G_{L,1}=G_L\cap\{x_1<aL\},\qquad
+ G_{L,2}=G_L\cap\{x_1>aL\}.
+\]
+
+\begin{proposition}[Effective spectral sum and activity]\label{prop:macro}
+Uniformly for $v_1,v_2$ in a fixed bounded set,
+\begin{align}
+ \lambda_k(H_{G_L}+W_L)&=\mu+O(L^{-1}),\label{eq:macroeigen}\\
+ \calS_k(H_{G_L}+W_L)
+ &=\frac{L^2}{8\pi}\sum_{i=1}^2
+       a_i(\mu^2-v_i^2)\ind_{\{\mu>v_i\}}+O(L).
+       \label{eq:macrosum}
+\end{align}
+For every occupied rank-$k$ projection $\Pi_L$,
+\begin{equation}\label{eq:macromass}
+ \int_{G_{L,i}}\rho_{\Pi_L}
+   =\frac{a_iL^2}{4\pi}(\mu-v_i)_++O(L^{3/2}),
+\end{equation}
+In particular,
+\begin{equation}\label{eq:macroactivity}
+ \Tr(W_L\Pi_L)
+  =\frac{L^2}{4\pi}\sum_i a_i v_i(\mu-v_i)_++O(L^{3/2}).
+\end{equation}
+The estimates for activity require no gap at $\lambda_k$.
+\end{proposition}
+\begin{proof}
+Impose Dirichlet conditions on the interface in $(1,L-1)^2$ for a lower
+count, and impose Neumann conditions on every side of the two rectangles
+in $(0,L)^2$ for an upper count. Counting the rectangular lattice
+spectra gives, uniformly on bounded energy intervals,
+\begin{equation}\label{eq:macrocount}
+ N_{H_{G_L}+W_L}^{\le}(E)
+  =\frac{L^2}{4\pi}\sum_i a_i(E-v_i)_++O(L).
+\end{equation}
+Indeed the lattice error in a rectangle is bounded by a constant times
+its perimeter times the square root of the nonnegative kinetic energy,
+plus a constant. The inner and outer rectangle areas differ by $O(L)$.
+This accounts for both the outer boundary and the interface.
+
+Integrating the count gives the Riesz mean
+\[
+ \sum_j(E-\lambda_j)_+
+   =\frac{L^2}{8\pi}\sum_i a_i(E-v_i)_+^2+O(L).
+\]
+Use the exact identity
+\[
+ \calS_k(H)=\sup_E\left(kE-\sum_j(E-\lambda_j(H))_+\right).
+\]
+The maximizing energies stay in a fixed bounded interval. The maximum
+of the leading expression is attained at \eqref{eq:fermi}; its value is
+\eqref{eq:macrosum}. Near $\mu$ the slope of the leading count is
+bounded below by $\min(a,b)/(4\pi)$, so \eqref{eq:macrocount} also proves
+\eqref{eq:macroeigen}.
+
+To obtain the mass statement, regard the sum as a concave function of
+$(v_1,v_2)$. The expectation of the indicator of a phase in any occupied
+state is a supergradient in that coordinate. The leading energy density
+\[
+ s(v_1,v_2;\kappa)
+   =\kappa\mu-\frac1{8\pi}\sum_i a_i(\mu-v_i)_+^2
+\]
+is continuously differentiable, including at $\mu=v_i$, and
+\[
+ \partial_{v_i}s=\frac{a_i}{4\pi}(\mu-v_i)_+.
+\]
+Its gradient is locally Lipschitz: monotonicity and constant-shift
+covariance give $|\mu(v)-\mu(v')|\le\norm{v-v'}_\infty$.
+Apply the supergradient inequalities at $v_i\pm h$ and the uniform
+$O(L)$ sum error. The error in the mass is bounded by
+$C(L/h+L^2h)$. Taking $h=L^{-1/2}$ proves \eqref{eq:macromass}.
+The same bracketing proof allows small negative values of $v_i$ for
+this finite-difference argument; one then integrates the Riesz mean
+from a fixed common lower spectral bound. This does not change the
+nonnegative-potential hypotheses in the other sections.
+\end{proof}
+
+\subsection{Actual holes and the spectral-sum error}
+
+Start from a square tiling of $\R^2$ of mesh $\ell$. Retain all cells
+whose closures lie inside $G_L$ and a single phase. In a retained cell of phase $i$ with $v_i>0$, remove the
+concentric closed disk of radius
+\begin{equation}\label{eq:criticalradius}
+ r_{i,\ell}=\frac\ell4\exp\left(-\frac{2\pi}{v_i\ell^2}\right).
+\end{equation}
+No hole is placed in a zero-potential cell. Omit cells meeting the outer
+boundary or the interface. For $\ell\le\ell_0(v_1,v_2)$ the holes lie
+inside $B_{\ell/8}$, and their relative capacities in $B_{\ell/4}$ are
+exactly $v_i\ell^2$. Let the resulting domain be $D_{L,\ell}$.
+
+\begin{theorem}[Two-scale spectral-sum calibration]\label{thm:calibration}
+There are $C,L_0,\ell_0>0$, depending only on the fixed macroscopic
+parameters, such that for all $L\ge L_0$ and $0<\ell\le\ell_0$,
+\begin{equation}\label{eq:calibratedsum}
+ \left|\calS_k(D_{L,\ell})
+   -\frac{L^2}{8\pi}\sum_i a_i(\mu^2-v_i^2)
+                           \ind_{\{\mu>v_i\}}\right|
+ \le C(L+k\ell).
+\end{equation}
+If $v_{\max}=\max(v_1,v_2)>0$, the removed area satisfies
+\begin{equation}\label{eq:calibratedarea}
+ |G_L\setminus D_{L,\ell}|
+ \le\frac\pi{16}L^2
+                \exp\left(-\frac{4\pi}{v_{\max}\ell^2}\right).
+\end{equation}
+If $v_{\max}=0$, there are no holes.
+\end{theorem}
+\begin{proof}
+The potential $W_\ell$ in Theorem~\ref{thm:resolvent} agrees with $W_L$
+except on a set of area at most $CL\ell$, and $0\le W_\ell\le W_L$.
+Both effective $k$th eigenvalues have a uniform upper bound by
+Proposition~\ref{prop:macro} and monotonicity. Lemma~\ref{lem:exceptional}
+therefore bounds the change in the effective sum by $CL\ell$.
+Corollary~\ref{cor:spectral} bounds the perforation error by $Ck\ell$.
+Add the $O(L)$ macroscopic error. There are at most $L^2/\ell^2$
+retained cells, so summing their disk areas gives
+\eqref{eq:calibratedarea}.
+\end{proof}
+
+This proves the iterated limit requested in the roadmap, and more:
+any joint choice $L\to\infty$, $\ell\to0$ has relative sum error
+$O(L^{-1}+\ell)$. No implicit diagonal modulus and no exchange of an
+uncontrolled fixed-domain limit with $k\to\infty$ is used.
+The assertion is for this specified array, not for arbitrary optimizers.
+
+\subsection{Relocation can kill endpoint activity without killing the gain}
+
+Take $v_1=0$, $v_2=v>0$. Equation~\eqref{eq:fermi} becomes
+\begin{equation}\label{eq:twophasefermi}
+ \mu=\begin{cases}
+ 4\pi\kappa+bv,& v\le4\pi\kappa/a,\\
+ 4\pi\kappa/a,& v\ge4\pi\kappa/a.
+ \end{cases}
+\end{equation}
+The leading spectral-sum gain relative to the filled domain is
+\begin{equation}\label{eq:gain}
+ \frac{\calS_k(D_{L,\ell})-\calS_k(G_L)}{L^2}
+  =\begin{cases}
+ b\kappa v-\dfrac{abv^2}{8\pi},&v\le4\pi\kappa/a,\\[4pt]
+ \dfrac{2\pi\kappa^2b}{a},&v\ge4\pi\kappa/a
+ \end{cases}
+ +O(L^{-1}+\ell).
+\end{equation}
+For the effective occupied projection, however,
+\begin{equation}\label{eq:endpoint}
+ \frac{\Tr(W_L\Pi_L)}{L^2}
+  =bv\left(\kappa-\frac{av}{4\pi}\right)_++O(L^{-1/2}).
+\end{equation}
+At and above the threshold $v=4\pi\kappa/a$, the occupied mass in the
+positive phase has zero limiting density. The gain remains strictly
+positive. Thus endpoint activity is a useful lower bound, not a complete
+measure of the gain from filling. Integrating the potential-flow
+identity recovers the positive saturated value in \eqref{eq:gain}.
+
+More generally, if $v_1,v_2\ge0$ are not both zero, the leading gain is
+strictly positive. To see this without case distinctions, follow
+$t(v_1,v_2)$ from $t=0$. For small positive $t$ both phases are occupied,
+and the derivative of the leading sum is positive. Monotonicity then
+preserves the positive gain up to $t=1$.
+
+\begin{corollary}[The calibrated arrays are not global optimizers]
+Fix $\varepsilon>0$, $\kappa>0$, and nonzero nonnegative phase data.
+For $L\to\infty$ and $\ell\to0$, the domains $D_{L,\ell}$ cannot be
+global fixed-area minimizers of $\calF_{k,\varepsilon}$.
+\end{corollary}
+\begin{proof}
+If they were minimizers, the unnormalized version of \eqref{eq:fill}
+would give
+\[
+ \calS_k(D_{L,\ell})-\calS_k(G_L)
+ \le\frac{k\calF_{k,\varepsilon}(D_{L,\ell})}
+                {\varepsilon|G_L|}\,|G_L\setminus D_{L,\ell}|.
+\]
+The prefactor stays bounded: $k/|G_L|$ is bounded and the $k$th
+perforated eigenvalue has a uniform upper bound by the cell comparison.
+The right side is $o(L^2)$ by \eqref{eq:calibratedarea}, whereas the
+left side has a strictly positive $L^2$ coefficient. This is a
+full-rank contradiction, also in the relocation regime.
+\end{proof}
+
+\section{Strong cells and a genuine full-rank deletion test}
+\label{sec:inactive}
+
+The capacity upper bound $c_i\le M\ell^2$ is not needed for the next
+local inequality. The central-core condition is retained.
+
+\begin{lemma}[Capacitary Poincar\'e inequality]\label{lem:cellpoincare}
+If $z\in H^1(Q_i)$ vanishes quasi-everywhere on $K_i$, and $c_i>0$, then
+\begin{equation}\label{eq:cellpoincare}
+ \int_{Q_i}|z|^2\le C\frac{\ell^2}{c_i}
+                              \int_{Q_i}|\nabla z|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $z_i$ be the cell mean. Choose a cutoff supported in $B_i$, equal
+to one on $B_{\ell/8}(x_i)$ and with gradient bounded by $C/\ell$.
+Multiplying $z_i-z$ by this cutoff gives admissible capacity data equal
+to $z_i$ on $K_i$. The capacity variational principle and the square
+Poincar\'e inequality give
+\[
+ c_i|z_i|^2\le C\int_{Q_i}|\nabla z|^2.
+\]
+Add the variance estimate. Since
+$c_i\le\capr_{B_{\ell/4}}(\overline B_{\ell/8})=2\pi/\log2$,
+the variance is absorbed into the right side of \eqref{eq:cellpoincare}.
+\end{proof}
+
+Let $Z$ be a union of cells with $c_i/\ell^2\ge v_*>0$.
+For every vector $u$ in an initial spectral subspace of $H_D$ with
+energy ceiling one, \eqref{eq:cellpoincare} gives
+\begin{equation}\label{eq:fullmass}
+ \int_Z|u|^2\le\frac C{v_*}\int_Z|\nabla u|^2
+                  \le\frac C{v_*}\norm u_2^2.
+\end{equation}
+This is an operator-norm estimate on the whole occupied subspace,
+not merely a trace estimate.
+
+\begin{proposition}[Deletion when the transition is inside strong cells]
+\label{prop:strongdelete}
+Let $D$ be a normalized optimizer. Suppose $V\subset D$, $|V|=A-b>0$,
+and a Lipschitz function $0\le\chi\le1$ satisfy
+\[
+ \chi\ran\Pi\subset H_0^1(V),\qquad
+ \operatorname{supp}(1-\chi)\cap D\subset Z,\qquad
+ |\nabla\chi|\le w^{-1},
+\]
+where $Z$ is as above and $\Pi$ is an initial rank-$k$ projection.
+For $v_*$ larger than a universal constant,
+\begin{equation}\label{eq:strongdelete}
+ \frac bA\le\frac C{v_*}
+           \left(1+\frac{1+\varepsilon}{Fw^2}\right).
+\end{equation}
+The cutoff trace is also bounded by
+\begin{equation}\label{eq:strongtrace}
+ \int_D\bigl(1-\chi^2+|\nabla\chi|^2\bigr)\rho_\Pi
+       \le\frac{Ck}{v_*}(1+w^{-2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:fullmass} bounds
+\[
+ \alpha:=\norm{\Pi(1-\chi^2)\Pi}\le C/v_*<1,
+ \qquad
+ \beta:=\norm{\Pi|\nabla\chi|^2\Pi}\le C/(v_*w^2).
+\]
+For $u$ in the first $j\le k$ spectral subspace, the weak product identity
+and Cauchy--Schwarz give
+\[
+ \int|\nabla(\chi u)|^2
+   =\operatorname{Re}\ip{H_Du}{\chi^2u}
+                  +\int|\nabla\chi|^2|u|^2
+   \le(\lambda_j(D)+\beta)\norm u^2.
+\]
+Also $\norm{\chi u}^2\ge(1-\alpha)\norm u^2$, so min--max at every
+$j\le k$ implies
+\[
+ \calF_{k,\varepsilon}(V)
+          \le\frac{F+(1+\varepsilon)\beta}{1-\alpha}.
+\]
+Combine with \eqref{eq:product} to obtain
+\[
+ \frac bA\le
+ \frac{\alpha F+(1+\varepsilon)\beta}{F+(1+\varepsilon)\beta}
+ \le\alpha+\frac{(1+\varepsilon)\beta}{F}.
+\]
+This proves \eqref{eq:strongdelete}. Taking traces proves
+\eqref{eq:strongtrace}.
+\end{proof}
+
+For a long perforated corridor attached at one end, this applies to
+removing its tail when the entire transition buffer lies in the strong
+cells and the cutoff does not meet another part of the domain. With a
+fixed buffer width and $v_*\to\infty$, a tail containing a positive
+fraction of the optimizer's area is excluded. The statement does
+\emph{not} supply such a buffer for an arbitrary collection of cells.
+When the required transition crosses active material, neither
+\eqref{eq:strongdelete} nor \eqref{eq:strongtrace} follows from the
+small mass in the core alone.
+
+\section{Finite-energy cuts: the exact matrix and a nonvanishing cost}
+\label{sec:finite}
+
+\subsection{All channels and Gram corrections}
+
+Let $u_1,\ldots,u_k$ be orthonormal eigenfunctions on $V$ and let
+$\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_k)$.
+For a real Lipschitz cutoff $\chi$, put
+\[
+ G_{ij}=\int\chi^2u_j\overline{u_i},\qquad
+ B_{ij}=\int|\nabla\chi|^2u_j\overline{u_i}.
+\]
+The exact stiffness matrix on the cut family is
+\begin{equation}\label{eq:gram}
+ K_{ij}=\int\nabla(\chi u_j)\cdot\overline{\nabla(\chi u_i)},
+ \qquad
+ K=\frac12(\Lambda G+G\Lambda)+B.
+\end{equation}
+This follows by averaging the two weak eigenfunction identities with
+$\chi^2u_i$ and $\chi^2u_j$ as test functions. If $G$ is positive
+definite, the Ritz matrix is
+\begin{equation}\label{eq:ritz}
+ G^{-1/2}\left[\frac12(\Lambda G+G\Lambda)+B\right]G^{-1/2}.
+\end{equation}
+Neither $G$ nor its commutation with $\Lambda$ may be discarded.
+In particular, $\Lambda\le EI$ alone does not imply
+$(\Lambda G+G\Lambda)/2\le EG$. The positive trace controlling rank
+sacrifice is instead
+\[
+ \Tr(I-G+E^{-1}B)
+   =\int\bigl(1-\chi^2+E^{-1}|\nabla\chi|^2\bigr)\rho_\Pi.
+\]
+Formula~\eqref{eq:ritz} is a finite-dimensional exact identity on the
+entire selected spectral space, not a truncated boundary-response
+approximation.
+
+\subsection{A fixed annular cell cannot be cut at vanishing cost}
+
+Take an annulus $U=\{r<|x|<R\}$, scaled so that $\lambda_1(U)=1$,
+and let $u_1>0$ be its normalized ground state. Simplicity and rotation
+invariance make it radial. Choose $r<r_0<r_1<R$ and put
+$m=\min_{[r_0,r_1]}u_1>0$.
+
+\begin{proposition}[Annular cutoff cost]\label{prop:annulus}
+If a Lipschitz $0\le\chi\le1$ vanishes along a crosscut joining the two
+boundary components, then
+\begin{equation}\label{eq:annuluslower}
+ \int_U\bigl(1-\chi^2+|\nabla\chi|^2\bigr)|u_1|^2
+ \ge2\int_{r_0}^{r_1}u_1(s)^2\tanh(\pi s)\dd s
+ \ge2m^2(r_1-r_0)\tanh(\pi r_0)>0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every circle of radius $s\in[r_0,r_1]$ meets the crosscut. On that
+circle $f=1-\chi$ equals one at some point. Since
+$1-\chi^2\ge(1-\chi)^2$, discard radial derivatives and use the
+one-dimensional inequality on a circle of circumference $2\pi s$,
+\[
+ \int(f^2+|\partial_\tau f|^2)\dd\tau\ge2\tanh(\pi s).
+\]
+To verify this inequality, cut the circle at a point where $f=1$.
+The minimum with endpoint values one on an interval of length $d$ is
+attained by $\cosh(\tau-d/2)/\cosh(d/2)$, with energy
+$2\tanh(d/2)$. Integrate in $s$ and use radiality of $u_1$.
+\end{proof}
+
+For $m_0$ disjoint copies of this cell, the first $m_0$ states consist
+of their ground states. Cutting every annulus in this way costs at
+least $c_Um_0$. These domains are not asserted to be optimizers or
+counterexamples. The calculation identifies why a fixed positive
+per-cell cost cannot be summed over a positive density of
+wavelength-scale holes and then described as negligible. The global
+optimizer comparison must exclude the configuration or pay for its
+cost; the cell calculation alone does neither.
+
+\section{A global separator estimate using material area and hole number}
+\label{sec:separator}
+
+The next construction requires no bound on the diameter, reach,
+curvature, hole area, or distance between boundary components.
+
+\begin{lemma}[A short cut forest]\label{lem:forest}
+Let $V$ be a bounded planar domain of area $A$, with finitely many
+smooth boundary curves and $h$ bounded complementary components.
+There are at most $h$ closed straight segments whose union $\Gamma$
+connects every complementary component to the unbounded one, and
+whose total length $L_\Gamma$ satisfies
+\begin{equation}\label{eq:forestlength}
+ L_\Gamma\le4\sqrt{Ah/\pi}.
+\end{equation}
+Here connectedness is required of $V^c\cup\Gamma$, not of $\Gamma$
+itself. If $h=0$, no segments are needed.
+\end{lemma}
+\begin{proof}
+Write the closed complementary components as $K_0,K_1,\ldots,K_h$,
+with $K_0$ unbounded. Make a complete graph on these components with
+edge weight $\dist(K_i,K_j)$ and choose a minimum spanning tree by
+Kruskal's algorithm. Realize every edge by a segment between nearest
+points; the distances are attained because at least one of the two
+sets is compact.
+
+Let $q(t)$ be the number of graph components after adding every edge
+of weight at most $t$. The sum of the tree edge lengths is
+\begin{equation}\label{eq:kruskal}
+ \sum_e d_e=\int_0^\infty(q(t)-1)\dd t.
+\end{equation}
+The graph at threshold $2s$ has the same components as the union of
+the closed $s$-neighborhoods of the $K_i$. For each component not
+containing $K_0$, let $K$ be the union of its original compact sets.
+The added material $K^s\setminus K$ lies in $V$, and these added sets
+are pairwise disjoint. The planar Brunn--Minkowski inequality gives
+\[
+ |K^s|-|K|\ge\pi s^2.
+\]
+Equivalently, this follows by integrating the planar isoperimetric
+inequality along the parallel sets. Therefore
+\[
+ q(2s)-1\le\min\left(h,\frac A{\pi s^2}\right).
+\]
+Substitute $t=2s$ in \eqref{eq:kruskal} and integrate, splitting at
+$s=\sqrt{A/(\pi h)}$. The result is
+\[
+ \sum_e d_e\le2\int_0^\infty
+       \min\left(h,\frac A{\pi s^2}\right)\dd s
+       =4\sqrt{Ah/\pi}.
+\]
+Possible crossings or overlap of the realizing segments only decrease
+the length of their union. The tree connects all complementary
+components as required.
+\end{proof}
+
+\begin{theorem}[Topological cutoff without a thickness assumption]
+\label{thm:separator}
+Under the hypotheses of Lemma~\ref{lem:forest}, let $\Pi$ be a finite-rank
+spectral projection of $H_V$ with energy ceiling $E>0$. There are a
+bounded open $S\subset V$ with simply connected components and a
+Lipschitz $0\le\chi\le1$ such that
+$\chi\ran\Pi\subset H_0^1(S)$ and
+\begin{align}
+ T&:=\int_V\left(1-\chi^2+E^{-1}|\nabla\chi|^2\right)\rho_\Pi
+       \label{eq:septrace}\\
+ &\le\frac{8e}{\pi\sqrt\pi}\sqrt{AEh}+2eh.\notag
+\end{align}
+\end{theorem}
+\begin{proof}
+If $h=0$, take $S=V$ and $\chi=1$, so $T=0$. Otherwise take the
+forest $\Gamma$ from Lemma~\ref{lem:forest}. For $w>0$ set
+\[
+ S=V\setminus\{\dist(x,\Gamma)\le w\},\qquad
+ \chi(x)=\min\left(1,\frac{(\dist(x,\Gamma)-w)_+}{w}\right).
+\]
+The complement of $S$ is connected: it is the union of $V^c$ and the
+closed $w$-tubes of the segments connecting its components.
+Every component of $S$ is consequently simply connected. For example,
+a Jordan curve in a component cannot enclose a complementary point,
+since that would separate the connected complement from infinity.
+The usual planar Jordan-curve criterion then gives simple connectivity.
+
+Multiplication preserves $H^1$, and the product vanishes on the removed
+collar and on $V^c$. To verify $H_0^1(S)$ directly, replace $\chi$ by
+$(\chi-\eta)_+$ and approximate $u\in H_0^1(V)$ by compactly supported
+smooth functions. The products then have support a positive distance
+from the new boundary. Letting $\eta\downarrow0$ gives convergence in
+$H^1$, proving the required form-domain inclusion.
+
+A tube of radius $2w$ around one segment of length $d$ has area
+$4wd+4\pi w^2$. If the total segment length is $L_\Gamma$, then
+\[
+ |\Gamma^{2w}|\le4wL_\Gamma+4\pi h w^2.
+\]
+Heat-kernel domination gives $\rho_\Pi\le eE/(4\pi)$, hence
+\[
+ T\le\frac e{4\pi}(E+w^{-2})
+                         (4wL_\Gamma+4\pi h w^2).
+\]
+Choose $w=E^{-1/2}$ and insert \eqref{eq:forestlength}.
+A narrow passage can be removed altogether by this fixed-width collar;
+there is no need to make $w$ shrink in order to preserve the passage.
+Disconnected pieces are permitted in the terminal argument.
+\end{proof}
+
+\subsection{Counting, with the simply connected input stated explicitly}
+
+For completeness, the rank-sacrifice step is as follows. On
+$\ran\Pi$ diagonalize
+\[
+ \calW=\Pi(1-\chi^2+E^{-1}|\nabla\chi|^2)\Pi.
+\]
+For $0<t<1$, remove directions with eigenvalue greater than $t$.
+At most $T/t$ dimensions are lost. If $\norm u=1$ in the retained
+space and
+\[
+ m=\int(1-\chi^2)|u|^2,\qquad
+ e_0=E^{-1}\int|\nabla\chi|^2|u|^2,
+\]
+then $m+e_0\le t$, $\norm{\chi u}^2=1-m$, and
+\[
+ \int|\nabla(\chi u)|^2
+  =\operatorname{Re}\ip{H_Vu}{\chi^2u}
+                      +\int|\nabla\chi|^2|u|^2
+  \le E(1+e_0).
+\]
+Since $(1+e_0)(1-t)\le1-m$, the cut space has energy ceiling
+$E/(1-t)$ and dimension at least $\operatorname{rank}\Pi-T/t$.
+No simplicity or spectral gap is used.
+
+Assume now the weak consequence of \cite[Theorem 1.2]{TW},
+\begin{equation}\label{eq:sc}
+ N_S^{\le}(E')\le |S|E'/(4\pi)
+\end{equation}
+for a union of bounded simply connected components. Count additivity
+justifies the union case. Apply the cutoff with
+$\operatorname{rank}\Pi=N_V^{\le}(E)$. If $a_E=AE/(4\pi)$, then
+\[
+ N_V^{\le}(E)\le\frac{a_E}{1-t}+\frac Tt.
+\]
+Minimizing in $t$ gives the useful uniform consequence
+\begin{equation}\label{eq:topcount}
+ N_V^{\le}(E)\le\left(\sqrt{a_E}+\sqrt T\right)^2,
+ \qquad
+ T\le\frac{8e}{\pi\sqrt\pi}\sqrt{AEh}+2eh.
+\end{equation}
+In particular, when $h=o(AE)$ the right side is
+$AE/(4\pi)+o(AE)$, with no geometric constants hidden in the remainder.
+This conclusion is conditional only on the stated simply connected
+input, not on an unproved uniform Weyl law.
+
+\begin{corollary}[Sublinear remaining topology suffices]
+\label{cor:closure}
+Consider the roadmap's normalized optimizer sequence \eqref{eq:normal}.
+Suppose one can fill holes to produce domains $V_k$ with finitely many
+smooth boundary curves such that
+\begin{equation}\label{eq:remainingtarget}
+ |V_k\setminus D_k|=o(k),\qquad
+ h(V_k)=o(k).
+\end{equation}
+Then the global structural target of the roadmap holds. With the
+simply connected input \eqref{eq:sc}, this contradicts the fixed deficit.
+\end{corollary}
+\begin{proof}
+Domain monotonicity gives $\lambda_k(V_k)\le1$, while
+$|V_k|=O(k)$. Theorem~\ref{thm:separator} gives $T_k=o(k)$ for a rank-$k$
+initial projection. Choose $t_k\downarrow0$ with $T_k/t_k=o(k)$.
+The cut space has dimension $k-o(k)$ and energy ceiling $1+o(1)$.
+Equation~\eqref{eq:sc} then gives
+\[
+ k-o(k)\le\frac{|V_k|}{4\pi}(1+o(1))
+       \le(1-\delta/2)k+o(k),
+\]
+a contradiction.
+\end{proof}
+
+There is also a necessary topological condition for a fixed-deficit
+sequence. Without filling, \eqref{eq:topcount} and
+$a_E\le(1-\delta/2)k$ at $E=1$ imply
+\[
+ T\ge\left(\sqrt k-\sqrt{a_E}\right)^2\ge\delta^2k/16.
+\]
+Since the upper bound in \eqref{eq:septrace} can be written as
+$T\le(16e/\pi)\sqrt{a_Eh}+2eh$, it follows that
+\begin{equation}\label{eq:manyholes}
+ h\ge c\,\delta^4 k
+\end{equation}
+for a universal $c>0$. One may take
+$c=[256e^2(16/\pi+2)^2]^{-1}$: if $h/k\le1$, use
+$h/k\le\sqrt{h/k}$; if $h/k>1$, the stated bound is immediate.
+After filling $o(k)$ area the same conclusion holds with an adjusted
+universal constant. Thus the remaining case necessarily has a positive
+density of unfilled holes; a bounded number of macroscopic holes is
+not the outstanding obstruction.
+
+\section{What is proved, and what still prevents the final contradiction}
+
+The two-scale calibration is complete, with the uniform error
+$C(L+k\ell)$ and exponentially small removed area. It distinguishes
+endpoint activity from integrated gain and excludes the calibrated
+arrays as global optimizers even after complete relocation.
+The nonperiodic comparison is complete under \eqref{eq:core}, including
+arbitrary internal cluster interactions, a rank-uniform spectral window,
+and bounded-potential exceptional sets. Strong-cell inactivity has a
+full-rank deletion consequence when its transition collar stays inside
+the controlled cells. The finite-energy cutoff matrix is exact, and
+\eqref{eq:annuluslower} shows that a positive per-cell cost cannot be
+ignored. The global separator estimate is proved; it reduces one
+sufficient route to the concrete condition \eqref{eq:remainingtarget}.
+
+The unresolved passage is from global minimality \eqref{eq:product} to
+that condition, or to a comparably inexpensive weighted cut when
+\eqref{eq:remainingtarget} is false. None of the arguments above proves
+that arbitrary optimizer holes can be grouped into the separated cores
+\eqref{eq:core}; none supplies a low-cost transition collar around every
+inactive collection; and, most decisively, none excludes or compensates
+for the linear number of wavelength-scale holes allowed by
+\eqref{eq:manyholes}. In that regime $\ell$ is not small, the
+$O(k\ell)$ comparison has no vanishing error, and the cut bound is
+only $O(k)$. The annular calculation shows why simply summing a
+positive local cutoff cost cannot fix the problem.
+
+Accordingly, the final fixed-deficit contradiction is not established.
+The missing passage requires a global geometric decomposition and an
+optimizer comparison for the remaining finite-energy topology. The
+estimates do not lose an interaction within a controlled cell or
+exchange uncontrolled limits; they do not furnish that decomposition
+or the required comparison. The results here identify those precise
+obstructions while settling the stated controlled-class estimates.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{Roadmap}
+\emph{A route to planar Dirichlet P\'olya through spectral minimality,
+capacity, and homogenization}, earlier research roadmap,
+14 October 2026, \texttt{capacity\_optimizer\_roadmap.tex}.
+
+\bibitem{MP}
+D.~Mazzoleni and A.~Pratelli,
+\emph{Existence of minimizers for spectral problems},
+J. Math. Pures Appl. \textbf{100} (2013), 433--453.
+Theorem A.
+\href{https://doi.org/10.1016/j.matpur.2013.01.008}{Journal DOI};
+\href{https://cvgmt.sns.it/media/doc/paper/1703/Mazzoleni_Pratelli.pdf}{author manuscript}.
+
+\bibitem{KL}
+D.~Kriventsov and F.~Lin,
+\emph{Regularity for Shape Optimizers: The Nondegenerate Case},
+Comm. Pure Appl. Math. \textbf{71} (2018), 1535--1596.
+Theorem 1.1, Lemma 2.6, Theorem 9.4.
+\href{https://arxiv.org/abs/1609.02624v2}{arXiv:1609.02624v2};
+\href{https://doi.org/10.1002/cpa.21743}{journal DOI}.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint, 2026, Theorem 1.2.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+
+\bibitem{DMM}
+G.~Dal Maso and A.~Malusa,
+\emph{Approximation of relaxed Dirichlet problems by boundary value
+problems in perforated domains},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{125} (1995), 99--114.
+Theorems 2.5 and 2.9.
+\href{https://arxiv.org/abs/funct-an/9303004}{arXiv:funct-an/9303004};
+\href{https://doi.org/10.1017/S0308210500030778}{journal DOI}.
+
+\bibitem{Jing}
+W.~Jing,
+\emph{A unified homogenization approach for the Dirichlet problem in
+perforated domains},
+SIAM J. Math. Anal. \textbf{52} (2020), 1192--1220.
+Theorem 2.2 and Section 6; Theorem 2.4 assumes dimension at least three.
+\href{https://arxiv.org/abs/1901.08251v1}{arXiv:1901.08251v1};
+\href{https://doi.org/10.1137/19M1255525}{journal DOI}.
+
+\bibitem{KP}
+A.~Khrabustovskyi and O.~Post,
+\emph{Operator estimates for the crushed ice problem},
+Asymptot. Anal. \textbf{110} (2018), 137--161.
+Theorems 2.3, 2.5 and 2.7.
+\href{https://arxiv.org/abs/1710.03080v2}{arXiv:1710.03080v2};
+\href{https://doi.org/10.3233/ASY-181480}{journal DOI}.
+\end{thebibliography}
+
+% ==== Part 2: spectral_window_surgery.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Spectral-window minimization and trace-controlled surgery\\
+\large Partial removals with replacement of discarded modes}\addcontentsline{toc}{section}{Spectral-window minimization and trace-controlled surgery\\
+\large Partial removals with replacement of discarded modes}
+\begin{abstract}
+Averaging over a short window of eigenvalue indices converts a hypothetical
+fixed-deficit counterexample to planar Dirichlet P\'olya into a regular
+global optimizer whose marginal spectral weights are bounded independently
+of rank. For a cutoff, the exact energy matrix is the symmetrized product
+of the original spectral matrix and the cutoff Gram matrix, plus the
+cutoff-energy matrix. Its Ritz trace exhibits an exact cancellation of
+mass loss. Discarding directions according to the mass-loss matrix
+preserves this cancellation; replacing those directions by ground states
+on auxiliary squares then gives a full-rank spectral comparison. Global
+minimality consequently bounds the area of any removal by a
+rank-independent multiple of its spectral-density-weighted mass and
+cutoff-energy costs. The removal need not open all holes, and no simply
+connected P\'olya theorem is used. The remaining task is to construct a
+removal that violates this necessary inequality. That geometric selection
+step is not proved here, so the argument does not establish the full
+P\'olya conjecture.
+\end{abstract}
+
+\section{Framework and conventions}
+For a nonempty bounded open set $D\subset\R^2$, let $H_D=-\Delta_D$ be
+the Friedrichs Dirichlet Laplacian associated with $H_0^1(D)$. Its
+eigenvalues are ordered with multiplicity:
+\[
+ 0<\lambda_1(D)\le\lambda_2(D)\le\cdots.
+\]
+The target inequality is
+\begin{equation}\label{p2-eq:polya}
+ |D|\lambda_j(D)\ge4\pi j\qquad(j\ge1).
+\end{equation}
+No regularity or connectedness is imposed on an initial domain. All
+competitors are allowed to be disconnected. Eigenfunctions are real and
+$L^2$-orthonormal, except in Appendix~\ref{p2-app:commutator}, where the
+Hilbert spaces are complex. An orthonormal choice of the first $k$
+eigenfunctions spans an invariant subspace even when $\lambda_k$ is
+multiple; it need not contain the entire eigenspace at that eigenvalue.
+We use the inclusive counting function
+\[
+ N_D(E)=\#\{j:\lambda_j(D)\le E\}.
+\]
+
+There are two distinct uses of rank in the argument. First, averaging over
+a short spectral window retains a deficit at an index $m$ slightly below
+$k$, while the optimization functional continues to involve all first
+$k$ eigenvalues. Second, a cutoff may destroy some directions in that
+$k$-dimensional trial space. These directions are replaced by functions
+on additional components, so the final variational comparison is still
+at the full rank $k$.
+
+The only imported results used in the optimizer construction are the
+classical existence, openness, and regularity theorems cited in
+Section~\ref{p2-sec:window}. The finite-cut estimates are proved directly
+and do not require a sharp inequality on a topologically restricted
+class. Two obstructions to alternative shortcuts are recorded in the
+appendices.
+
+\section{A spectral window retaining a fixed deficit}\label{p2-sec:window}
+\subsection{Replication and the objective}
+Suppose \eqref{p2-eq:polya} fails at an index $k_0$ on a bounded open set
+$U$. Fix $0<\delta<1/2$ such that
+\[
+ |U|\lambda_{k_0}(U)\le4\pi k_0(1-\delta).
+\]
+The union $U_n$ of $n$ disjoint translates of $U$ is bounded for each
+$n$, and its spectrum repeats each eigenvalue of $U$ exactly $n$ times.
+Thus, for $k=nk_0$,
+\begin{equation}\label{p2-eq:replication}
+ |U_n|\lambda_k(U_n)\le4\pi k(1-\delta).
+\end{equation}
+This identity respects all original multiplicities. The diameter need
+not remain bounded as $n$ grows.
+
+Fix such a $k$ with $k\ge16/\delta$, and set
+\begin{equation}\label{p2-eq:windowparameters}
+ \theta=\eta=\frac\delta8,\qquad
+ \ell=\lfloor\theta k\rfloor,\qquad m=k-\ell+1.
+\end{equation}
+Consider the spectral functional
+\begin{equation}\label{p2-eq:objective}
+ \calF_k(D)=\frac1\ell\sum_{j=m}^k\lambda_j(D)
+       +\frac\eta k\sum_{j=1}^k\lambda_j(D)
+       =\sum_{j=1}^k w_j\lambda_j(D),
+ \qquad
+ w_j=\frac\eta k+\frac{\one_{\{m\le j\le k\}}}{\ell}.
+\end{equation}
+It is homogeneous of degree one in the eigenvalues, and its coordinate
+derivatives are the positive constants $w_j$. Since $\theta k\ge2$,
+\begin{equation}\label{p2-eq:weights}
+ \frac{\delta}{8k}\le w_j\le w_{\max}
+ \le\frac1k\left(\frac{16}{\delta}+\frac\delta8\right),
+ \qquad \sum_{j=1}^k w_j=1+\eta.
+\end{equation}
+For every domain,
+\begin{equation}\label{p2-eq:windowbounds}
+ \lambda_m(D)\le\calF_k(D)\le(1+\eta)\lambda_k(D).
+\end{equation}
+The coordinate function is linear on all of $\R^k$. There is therefore
+no extension issue at the edge of the positive spectral cone.
+
+\begin{proposition}[Regular replacement with a retained deficit]
+\label{p2-prop:replacement}
+If a bounded open set $U_k$ satisfies
+$|U_k|\lambda_k(U_k)\le4\pi k(1-\delta)$, then an area-one global
+minimizer $S$ of \eqref{p2-eq:objective} can be chosen bounded, connected,
+and with boundary a finite union of analytic curves. It satisfies
+\begin{equation}\label{p2-eq:retainedS}
+ \lambda_m(S)<4\pi m(1-\delta/2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Mazzoleni--Pratelli \cite[Theorem~A]{p2-MP} gives a bounded area-one
+quasi-open minimizer. The positivity of all weights puts the functional
+in the locally bi-Lipschitz class of Bucur--Mazzoleni--Pratelli--Velichkov
+\cite[Theorem~6.1 and Corollary~6.4]{p2-BMPV}, which supplies an open
+minimizing representative.
+
+Let $f=\calF_k(S)$. Homogeneity and area-one minimality imply
+\begin{equation}\label{p2-eq:productS}
+ |W|\calF_k(W)\ge f
+\end{equation}
+for every nonempty bounded open competitor $W$: apply minimality to
+$|W|^{-1/2}W$. Consequently
+\[
+ \calF_k(W)+|W|\ge2\sqrt f,
+\]
+with equality at the dilate $f^{1/4}S$. Kriventsov--Lin
+\cite[Theorem~1.1, Lemma~2.6, and Theorem~9.4]{p2-KL} applies to this
+translation-invariant penalized problem, since the coordinate derivatives
+are bounded above and below by positive constants. Its two-dimensional
+conclusions give connectedness and finitely many analytic boundary
+curves. Scaling back gives the stated representative of $S$.
+
+Normalize $U_k$ to have area one. Its eigenvalues are multiplied by
+$|U_k|$. Minimality and \eqref{p2-eq:windowbounds} give
+\[
+ \lambda_m(S)\le\calF_k(S)
+ \le(1+\delta/8)|U_k|\lambda_k(U_k)
+ \le4\pi k(1+\delta/8)(1-\delta).
+\]
+Finally, $m/k\ge1-\delta/8$, and
+\[
+ (1-\delta/8)(1-\delta/2)
+ -(1+\delta/8)(1-\delta)
+ =\frac\delta4+\frac{3\delta^2}{16}>0.
+\]
+This proves \eqref{p2-eq:retainedS}.
+\end{proof}
+
+The cited regularity results allow nonsimple selected eigenvalues. We do
+not use a shape derivative of the ordered spectrum or an Euler--Lagrange
+boundary identity. The constants in those regularity theorems may depend
+on $k$; no uniform geometric estimate is inferred from them.
+
+\subsection{A uniform spectral interval}
+We record a complete proof of the particular universal eigenvalue
+inequality needed below. It is the planar Yang inequality in the
+coordinate-commutator formulation; see, for example, the general
+trace-identity framework in \cite{p2-HS}.
+
+\begin{lemma}[Planar Yang inequality]\label{p2-lem:yang}
+For every nonempty bounded open $D\subset\R^2$ and every $L>0$,
+\begin{equation}\label{p2-eq:yang}
+ \sum_{\lambda_i(D)<L}(L-\lambda_i(D))(L-3\lambda_i(D))\le0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppress $D$ from the notation and fix a complete real orthonormal
+eigenbasis. With $z=x_1+ix_2$, put
+\[
+ c_{ij}=\int_D z u_i u_j,\qquad
+ d_{ij}=(\lambda_j-\lambda_i)|c_{ij}|^2=-d_{ji}.
+\]
+Boundedness of $D$ makes multiplication by $z$ a bounded map on
+$H_0^1(D)$. In the weak sense,
+\[
+ (H_D-\lambda_i)(zu_i)=-2(\partial_{x_1}+i\partial_{x_2})u_i.
+\]
+The right side belongs to $L^2$, so $zu_i\in\Dom(H_D)$. Integration
+by parts and the spectral expansion give
+\begin{equation}\label{p2-eq:yangmoments}
+ \sum_jd_{ij}=2,\qquad
+ \sum_j(\lambda_j-\lambda_i)d_{ij}=4\lambda_i.
+\end{equation}
+For the first identity, compute
+$\int_D|\nabla(zu_i)|^2-\lambda_i\int_D|z|^2u_i^2=2$.
+For the second, the squared $L^2$ norm of the displayed commutator is
+$4\int_D|\nabla u_i|^2=4\lambda_i$, since $u_i$ is real.
+
+Let $I=\{i:\lambda_i<L\}$, a finite set. Multiplying the two
+identities in \eqref{p2-eq:yangmoments} by $(L-\lambda_i)^2$ and
+$L-\lambda_i$, respectively, and subtracting gives
+\begin{align*}
+ 2\sum_{i\in I}(L-\lambda_i)(L-3\lambda_i)
+ &=\sum_{i\in I}\sum_j(L-\lambda_i)(L-\lambda_j)d_{ij}\\
+ &=\sum_{i\in I}\sum_{j\notin I}
+       (L-\lambda_i)(L-\lambda_j)d_{ij}\le0.
+\end{align*}
+Terms with both indices in $I$ cancel by antisymmetry. In the last sum,
+$d_{ij}\ge0$ and $L-\lambda_j\le0$. All sums are justified by
+$zu_i\in\Dom(H_D)$ and the finiteness of $I$.
+\end{proof}
+
+\begin{lemma}[Window-to-top comparison]\label{p2-lem:width}
+For the indices in \eqref{p2-eq:windowparameters}, every bounded open $D$
+with $\lambda_m(D)=1$ satisfies
+\begin{equation}\label{p2-eq:width}
+ 1\le\lambda_k(D)<4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\Lambda=\lambda_k(D)$ and suppose $\Lambda\ge4$. For each
+$i\le m$, we have $0<\lambda_i\le1$, and hence
+\[
+ (\Lambda-\lambda_i)(\Lambda-3\lambda_i)
+ \ge(\Lambda-1)(\Lambda-3)\ge\frac{3}{16}\Lambda^2.
+\]
+For every real $x$,
+\[
+ (\Lambda-x)(\Lambda-3x)
+ =3\left(x-\frac{2\Lambda}{3}\right)^2-\frac{\Lambda^2}{3}
+ \ge-\frac{\Lambda^2}{3}.
+\]
+There are fewer than $\ell$ further eigenvalues below $\Lambda$.
+Since
+\[
+ \frac\ell m\le\frac{\theta}{1-\theta}<\frac1{15},
+\]
+the sum in \eqref{p2-eq:yang} at $L=\Lambda$ is strictly positive, a
+contradiction.
+\end{proof}
+
+\subsection{Normalization and the penalized comparison}
+Dilate the minimizer of Proposition~\ref{p2-prop:replacement} by
+$\sqrt{\lambda_m(S)}$ and call the resulting set $D$. Define
+\begin{equation}\label{p2-eq:normalization}
+ A=|D|,\qquad g=\calF_k(D),\qquad c=\frac Ag,\qquad
+ \Lambda=\lambda_k(D).
+\end{equation}
+Then
+\begin{equation}\label{p2-eq:retained}
+ \lambda_m(D)=1,\qquad
+ A<4\pi m(1-\delta/2)<4\pi k,\qquad 1\le\Lambda<4,
+\end{equation}
+and \eqref{p2-eq:productS} becomes
+\begin{equation}\label{p2-eq:globalproduct}
+ |W|\calF_k(W)\ge Ag
+ \quad\text{for every nonempty bounded open }W.
+\end{equation}
+In particular $D$ globally minimizes
+\begin{equation}\label{p2-eq:penalty}
+ \calJ(W)=c\calF_k(W)+|W|,\qquad \calJ(D)=2A.
+\end{equation}
+Indeed, $c\calF_k(W)|W|\ge A^2$, and the arithmetic--geometric mean
+inequality gives \eqref{p2-eq:penalty}. The coefficient $c$ is fixed when
+$W$ varies.
+
+Since $g\ge\lambda_m(D)=1$, \eqref{p2-eq:weights} and \eqref{p2-eq:retained}
+imply
+\begin{equation}\label{p2-eq:marginal}
+ c w_{\max}
+ <4\pi\left(\frac{16}{\delta}+\frac\delta8\right)
+ <\frac{65\pi}{\delta}.
+\end{equation}
+This is the rank-independent spectral bound used in the surgery
+comparison. It is not a rank-independent boundary regularity estimate.
+In the rest of the main argument, a \emph{retained optimizer} means a
+normalized dilate of an area-one minimizer of \eqref{p2-eq:objective} that
+satisfies \eqref{p2-eq:retained}.
+
+\section{The exact cutoff trace}\label{p2-sec:trace}
+In this section $D$ is any nonempty bounded open set. Choose its first
+$k$ real orthonormal eigenfunctions, and identify their span with
+$\R^k$. The diagonal matrix of the restricted operator is denoted by
+\[
+ H=\operatorname{diag}(\lambda_1(D),\ldots,\lambda_k(D)).
+\]
+Let $V\subset D$ be open and let $0\le\chi\le1$ be a bounded Lipschitz
+function on $\R^2$ such that
+\begin{equation}\label{p2-eq:admissible}
+ \chi H_0^1(D)\subset H_0^1(V).
+\end{equation}
+Products and integrals below are understood through zero extension when
+necessary. Define
+\begin{equation}\label{p2-eq:matrices}
+ G_{ij}=\int_D\chi^2u_i u_j,\qquad M=I-G,\qquad
+ Z_{ij}=\int_D|\nabla\chi|^2u_i u_j.
+\end{equation}
+Thus $0\le G\le I$, $0\le M\le I$, and $Z\ge0$.
+
+\begin{lemma}[An elementary admissibility criterion]\label{p2-lem:admissible}
+If $F\subset\R^2$ is closed, $V=D\setminus F$, and $\chi$ vanishes
+on $F$, then \eqref{p2-eq:admissible} holds.
+\end{lemma}
+\begin{proof}
+For $\varphi\in C_c^\infty(D)$, the function
+$(\chi-\varepsilon)_+\varphi$ has compact support in $V$, and belongs
+to $H_0^1(V)$. As $\varepsilon\downarrow0$, these products converge to
+$\chi\varphi$ in $H^1$. The gradient convergence follows from dominated
+convergence and the fact that a Lipschitz function has zero gradient
+almost everywhere on its zero set. Multiplication by $\chi$ is bounded
+on $H^1$, so approximation of an arbitrary $u\in H_0^1(D)$ by such
+$\varphi$ proves the claim.
+\end{proof}
+This argument applies equally to bands, slits, crossings, and endpoints.
+A zero-area slit is not assigned zero spectral cost: its effect is paid
+for through the cutoff.
+
+\begin{lemma}[Exact Gram--energy identity]\label{p2-lem:gram}
+The energy matrix of $\chi u_1,\ldots,\chi u_k$ is
+\begin{equation}\label{p2-eq:energyidentity}
+ \left(\int_D\nabla(\chi u_i)\cdot\nabla(\chi u_j)\right)_{ij}
+ =\frac12(HG+GH)+Z.
+\end{equation}
+If $G$ is invertible, the sum of the $k$ Ritz values on their span is
+\begin{equation}\label{p2-eq:fulltrace}
+ \tr H+\tr(G^{-1}Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Test the equation for $u_i$ against $\chi^2u_j$, and the equation for
+$u_j$ against $\chi^2u_i$. Averaging gives
+\begin{align*}
+ \frac{\lambda_i+\lambda_j}{2}\int_D\chi^2u_i u_j
+ &=\int_D\chi^2\nabla u_i\cdot\nabla u_j\\
+ &\quad+\int_D\chi\nabla\chi\cdot
+                   (u_i\nabla u_j+u_j\nabla u_i).
+\end{align*}
+Adding $\int_D|\nabla\chi|^2u_i u_j$ yields
+\eqref{p2-eq:energyidentity}.
+
+When $G>0$, Gram orthonormalization gives the Ritz matrix
+\[
+ G^{-1/2}\left[\frac12(HG+GH)+Z\right]G^{-1/2}.
+\]
+Its trace is
+\[
+ \frac12\tr(G^{-1}HG+H)+\tr(G^{-1}Z)
+ =\tr H+\tr(G^{-1}Z),
+\]
+by cyclicity of the finite-dimensional trace.
+\end{proof}
+
+Mass loss cancels from the trace of the spectral part. No commutation of
+$H$ and $G$ is assumed. This does not bound each Ritz value separately,
+and the term $\tr(G^{-1}Z)$ can still be large when a cutoff nearly
+annihilates some trial directions.
+
+\section{Replacing discarded directions by auxiliary components}
+\label{p2-sec:replacementcut}
+The discarded directions must be selected using $M$ alone. A projection
+selected from $M+Z$ need not commute with $G$, and then the compressed
+spectral trace need not have the cancellation in \eqref{p2-eq:fulltrace}.
+
+\begin{theorem}[Trace-controlled full-rank replacement]
+\label{p2-thm:repair}
+Use the notation and hypotheses of Section~\ref{p2-sec:trace}, and put
+$\Lambda=\lambda_k(D)$. For $0<t<1$, let
+\begin{equation}\label{p2-eq:projections}
+ Q=\one_{[0,t]}(M),\qquad R=I-Q,\qquad r=\rank R.
+\end{equation}
+Then $r\le\tr M/t$. There are mutually disjoint open squares
+$S_1,\ldots,S_r$, disjoint from $V$, for which the bounded open set
+\[
+ W=V\sqcup S_1\sqcup\cdots\sqcup S_r
+\]
+satisfies
+\begin{equation}\label{p2-eq:repairarea}
+ |W|=|V|+\frac{2\pi^2r}{\Lambda},
+\end{equation}
+\begin{equation}\label{p2-eq:coordinateincrease}
+ \lambda_j(W)\ge\lambda_j(D)\qquad(1\le j\le k),
+\end{equation}
+and
+\begin{equation}\label{p2-eq:repairtrace}
+ \boxed{\quad
+ \sum_{j=1}^k\bigl(\lambda_j(W)-\lambda_j(D)\bigr)
+ \le r\Lambda-\tr(RH)+\tr(G_Q^{-1}QZQ).
+ \quad}
+\end{equation}
+Here $G_Q=QGQ|_{\ranZzb Q}\ge(1-t)I$, and the last trace is taken on
+$\ranZzb Q$. When $Q=0$, that trace is defined to be zero. In particular,
+\begin{equation}\label{p2-eq:repaircoarse}
+ \sum_{j=1}^k\bigl(\lambda_j(W)-\lambda_j(D)\bigr)
+ \le r\Lambda+\frac{\tr Z}{1-t}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Every eigenvalue of $M$ on $\ranZzb R$ is greater than $t$, so
+$r\le\tr M/t$. Since $G=I-M$, the projection $Q$ commutes with $G$.
+It need not commute with $H$. Nevertheless, compressing
+\eqref{p2-eq:energyidentity} gives
+\begin{equation}\label{p2-eq:compressedenergy}
+ Q\left[\frac12(HG+GH)+Z\right]Q
+ =\frac12(H_QG_Q+G_QH_Q)+QZQ,
+\end{equation}
+where $H_Q=QHQ|_{\ranZzb Q}$ and all terms on the right are restricted to
+$\ranZzb Q$.
+
+Multiplication by $\chi$ is injective on the coefficient space
+$\ranZzb Q$, since $G_Q\ge(1-t)I$. Its image is a $(k-r)$-dimensional
+subspace of $H_0^1(V)$. By \eqref{p2-eq:compressedenergy} and the same
+trace calculation as in Lemma~\ref{p2-lem:gram}, its Ritz trace is
+\begin{equation}\label{p2-eq:compressedtrace}
+ \tr(QH)+\tr(G_Q^{-1}QZQ).
+\end{equation}
+
+An open square of side $\pi\sqrt{2/\Lambda}$ has first Dirichlet
+eigenvalue $\Lambda$ and area $2\pi^2/\Lambda$. Place $r$ such squares
+far enough from $V$ and from one another. Their ground states, together
+with the cutoff image just constructed, give a $k$-dimensional trial
+space in $H_0^1(W)$. The variational principle for the sum of the first
+$k$ eigenvalues yields
+\[
+ \sum_{j=1}^k\lambda_j(W)
+ \le\tr(QH)+\tr(G_Q^{-1}QZQ)+r\Lambda.
+\]
+Subtracting $\tr H=\tr(QH)+\tr(RH)$ proves
+\eqref{p2-eq:repairtrace}. This proof includes the cases $r=0$ and $r=k$:
+the family of squares or the cutoff image is then absent. The resulting
+$W$ is nonempty in either case.
+
+For completeness, every eigenvalue introduced by a square is at least
+$\Lambda$. For $E<\lambda_j(D)\le\Lambda$, domain monotonicity and
+counting additivity therefore give
+\[
+ N_W(E)=N_V(E)\le N_D(E)\le j-1.
+\]
+This proves \eqref{p2-eq:coordinateincrease}, including multiplicities at
+$\Lambda$. Finally, $G_Q^{-1}\le(1-t)^{-1}I$ implies
+$\tr(G_Q^{-1}QZQ)\le\tr Z/(1-t)$, and $\tr(RH)\ge0$.
+\end{proof}
+
+\begin{remark}
+The more precise energy term is
+\[
+ r\Lambda-\tr(RH)=\tr\bigl(R(\Lambda I-H)\bigr)\ge0.
+\]
+It is small when the discarded directions have energies close to
+$\Lambda$. Their replacement still incurs the explicit square area.
+The theorem uses no boundary regularity, eigenvalue simplicity, spectral
+gap, or topological condition on $V$. The competitor is not a pure
+removal: the added components are essential to restore the rank.
+\end{remark}
+
+\subsection{The weighted objective comparison}
+\begin{corollary}[Exact area budget]\label{p2-cor:exactbudget}
+Let $D$ globally minimize
+\[
+ c\sum_{j=1}^k w_j\lambda_j(D)+|D|,
+ \qquad c>0,\quad w_j>0,
+\]
+over nonempty bounded open sets. With the notation of
+Theorem~\ref{p2-thm:repair}, let $\beta=|D|-|V|$. Then
+\begin{equation}\label{p2-eq:exactbudget}
+ \boxed{\quad
+ \beta\le\frac{2\pi^2r}{\Lambda}
+   +c w_{\max}\left[
+       r\Lambda-\tr(RH)+\tr(G_Q^{-1}QZQ)
+     \right].
+ \quad}
+\end{equation}
+\end{corollary}
+\begin{proof}
+All differences in \eqref{p2-eq:coordinateincrease} are nonnegative, so
+\[
+ \sum_{j=1}^k w_j\bigl(\lambda_j(W)-\lambda_j(D)\bigr)
+ \le w_{\max}\sum_{j=1}^k
+                    \bigl(\lambda_j(W)-\lambda_j(D)\bigr).
+\]
+Minimality, \eqref{p2-eq:repairarea}, and \eqref{p2-eq:repairtrace} now imply
+\eqref{p2-eq:exactbudget}. The nonnegativity of the coordinate differences
+is needed here: a trace bound alone would not justify this step for
+unequal weights.
+\end{proof}
+
+\begin{theorem}[Rank-independent necessary inequality]
+\label{p2-thm:efficiency}
+Let $D$ be a retained optimizer as in \eqref{p2-eq:retained}, and choose
+any cutoff and removal satisfying \eqref{p2-eq:admissible}. Put
+\[
+ \rho_k(x)=\sum_{j=1}^k|u_j(x)|^2,\qquad\beta=A-|V|.
+\]
+Then
+\begin{equation}\label{p2-eq:efficiency}
+ \boxed{\quad
+ \beta\le\frac{2000}{\delta}
+ \int_D\left[(1-\chi^2)+|\nabla\chi|^2\right]\rho_k(x)\dd x.
+ \quad}
+\end{equation}
+If $\norm M\le1/2$, there is the stronger inequality
+\begin{equation}\label{p2-eq:no-repair}
+ \beta\le 2c w_{\max}\int_D|\nabla\chi|^2\rho_k(x)\dd x.
+\end{equation}
+\end{theorem}
+\begin{proof}
+In Corollary~\ref{p2-cor:exactbudget}, set $t=1/2$. Then
+$r\le2\tr M$ and $G_Q^{-1}\le2I$, and hence
+\begin{equation}\label{p2-eq:twotraces}
+ \beta\le
+ \left(\frac{4\pi^2}{\Lambda}+2c w_{\max}\Lambda\right)\tr M
+ +2c w_{\max}\tr Z.
+\end{equation}
+By \eqref{p2-eq:width} and \eqref{p2-eq:marginal}, the first coefficient is
+at most $4\pi^2+520\pi/\delta$, and the second is less than
+$130\pi/\delta$. Since $0<\delta<1/2$ and
+$2\pi^2+520\pi<2000$, both are at most $2000/\delta$.
+Now use
+\[
+ \tr M=\int_D(1-\chi^2)\rho_k,\qquad
+ \tr Z=\int_D|\nabla\chi|^2\rho_k
+\]
+to obtain \eqref{p2-eq:efficiency}.
+
+If $\norm M\le1/2$, the spectral projection in
+\eqref{p2-eq:projections} is $Q=I$, so $r=0$. Thus
+\eqref{p2-eq:exactbudget} reduces to
+$\beta\le c w_{\max}\tr(G^{-1}Z)\le2c w_{\max}\tr Z$,
+which is \eqref{p2-eq:no-repair}.
+\end{proof}
+
+The numerical constant is inessential. The useful fact is that it does
+not depend on $k$. The estimate concerns the full first-$k$ objective,
+not a sharp inequality at a reduced index. In particular, $V$ may be a
+partial removal that leaves every hole intact.
+
+\section{Spectral density and the meaning of the budget}\label{p2-sec:density}
+The density in \eqref{p2-eq:efficiency} is always that of the original
+optimizer. It is not replaced by the density of the cut domain or of
+one component viewed in isolation.
+
+\begin{lemma}[A rank-independent density bound]\label{p2-lem:density}
+For every nonempty bounded open set $D$ and $\Lambda=\lambda_k(D)$,
+\begin{equation}\label{p2-eq:densitygeneral}
+ \rho_k(x)\le\frac{e\Lambda}{4\pi}
+ \quad\text{for almost every }x\in D.
+\end{equation}
+For a retained optimizer, $\rho_k<e/\pi$ almost everywhere.
+\end{lemma}
+\begin{proof}
+The spectral expansion of the Dirichlet heat kernel gives, for $s>0$,
+\[
+ \rho_k(x)\le e^{s\Lambda}K_D(s,x,x)
+ \le\frac{e^{s\Lambda}}{4\pi s}.
+\]
+The second inequality is Dirichlet heat-kernel domination by the
+free-plane kernel. It follows from the maximum principle on smooth
+exhaustions of $D$, followed by monotone convergence of the Dirichlet
+semigroups. Set $s=1/\Lambda$. The retained bound follows from
+$\Lambda<4$.
+\end{proof}
+
+Thus \eqref{p2-eq:efficiency} also implies the coarser necessary condition
+\[
+ \beta\le\frac{2000e}{\pi\delta}
+ \left[\int_D(1-\chi^2)+\int_D|\nabla\chi|^2\right]
+\]
+in the normalized setting. The actual density can give a substantially
+smaller cost in regions carrying little low-energy mass.
+
+The matrix formulation retains every cross term. Selecting $Q$ according
+to $M$ permits a small number of concentrated directions without
+requiring an operator-norm bound for the entire cutoff. Their energy and
+area expenses are paid in \eqref{p2-eq:exactbudget}. When no direction is
+discarded, mass loss disappears from the spectral trace altogether, as
+\eqref{p2-eq:no-repair} records.
+
+For dimensional clarity, outside the normalization $\lambda_m=1$, the
+quantities $H$, $Z$, and $\Lambda$ have units of length$^{-2}$, $G$ and
+$M$ are dimensionless, and $c$ has units of length$^4$. Every term in
+\eqref{p2-eq:exactbudget} therefore has units of area. The normalized
+integral in \eqref{p2-eq:efficiency} should not be used unchanged at an
+arbitrary energy scale.
+
+\section{The outer layer and the remaining selection problem}
+\label{p2-sec:remaining}
+The necessary inequality just proved is not yet a construction of a
+profitable removal. The independent counting estimate below specifies
+what a retained deficit forces geometrically.
+
+For $R>0$, write $D^R=\{x\in\R^2:\distZzb(x,D)<R\}$.
+\begin{proposition}[Finite-scale square bracketing]\label{p2-prop:outer}
+For every bounded open $D\subset\R^2$, $E>0$, and $R>0$,
+\begin{equation}\label{p2-eq:outercount}
+ N_D(E)\le\frac{|D^R|}{4\pi}
+                 \left(\sqrt E+\frac{2\pi}{R}\right)^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Tile the plane by squares of side $a=R/\sqrt2$, and retain the finitely
+many squares whose closures meet $D$. Their total area is at most
+$|D^R|$, since each square has diameter $R$; possible equality on edges
+is immaterial. Zero extension followed by restriction embeds
+$H_0^1(D)$ isometrically, for both mass and energy, into the direct sum
+of the retained Neumann square form domains. Min--max bounds $N_D(E)$
+by the sum of their Neumann counts.
+
+The Neumann eigenvalues of a square are
+$\pi^2(p^2+q^2)/a^2$, $p,q\in\mathbb N_0$. Attach the unit square
+$[p,p+1]\times[q,q+1]$ to each counted lattice point. Their interiors
+are disjoint, and they lie in the first-quadrant disk of radius
+$a\sqrt E/\pi+\sqrt2$. The count on one square is therefore at most
+\[
+ \frac{a^2}{4\pi}
+ \left(\sqrt E+\frac{\pi\sqrt2}{a}\right)^2.
+\]
+Sum over the squares and use $\pi\sqrt2/a=2\pi/R$.
+\end{proof}
+
+\begin{corollary}[Excess outer layer of every retained optimizer]
+\label{p2-cor:outer}
+For a retained optimizer, set $R_\delta=16\pi/\delta$. Then
+\begin{equation}\label{p2-eq:outerforced}
+ |D^{R_\delta}\setminus D|>\frac{\delta A}{4}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Because $N_D(1)\ge m$, \eqref{p2-eq:outercount} and
+$A<4\pi m(1-\delta/2)$ imply
+\[
+ \frac{|D^{R_\delta}|}{A}
+ >\frac1{(1-\delta/2)(1+\delta/8)^2}>1+\frac\delta4.
+\]
+For the last inequality, note that the denominator equals
+$1-\delta/4-7\delta^2/64-\delta^3/128$, which is positive and less
+than $(1+\delta/4)^{-1}$.
+\end{proof}
+
+The contradiction sought is now a partial removal satisfying
+\begin{equation}\label{p2-eq:cheapcut}
+ \int_D\left[(1-\chi^2)+|\nabla\chi|^2\right]\rho_k(x)\dd x
+ <\frac{\delta}{2000}\,(A-|V|),
+ \qquad 0<A-|V|<A.
+\end{equation}
+No topology-opening condition is attached to this inequality. It directly
+contradicts Theorem~\ref{p2-thm:efficiency}.
+
+\begin{target}[Selection of an inexpensive partial removal]
+\label{p2-target:selection}
+For every $0<\delta<1/2$, there is a finite $K(\delta)$ such that the
+following holds. For each $k\ge K(\delta)$ for which a retained optimizer
+exists, at least one such optimizer admits a bounded open $V\subset D$
+and a Lipschitz cutoff satisfying \eqref{p2-eq:admissible} and
+\eqref{p2-eq:cheapcut}.
+\end{target}
+
+\begin{samepage}
+\begin{theorem}[Conditional all-domain completion]\label{p2-thm:completion}
+If Target~\ref{p2-target:selection} holds, then \eqref{p2-eq:polya} holds for
+every nonempty bounded open planar set and every positive index.
+\end{theorem}
+\begin{proof}
+A strict counterexample supplies $k_0$ and a fixed $\delta$ as in
+\eqref{p2-eq:replication}. Choose a multiple $k=nk_0$ with
+$k\ge\max\{K(\delta),16/\delta\}$. Proposition~\ref{p2-prop:replacement}
+and the normalization in Section~\ref{p2-sec:window} produce a retained
+optimizer. The target selects one satisfying \eqref{p2-eq:cheapcut}, in
+contradiction with Theorem~\ref{p2-thm:efficiency}. The initial set was
+arbitrary; all regularity assumptions belonged only to the replacement.
+\end{proof}
+\end{samepage}
+
+The outer-layer excess \eqref{p2-eq:outerforced} is a possible source of the
+removal, not a proof of its existence. The exact implication still missing
+is that global spectral minimality, together with the retained deficit,
+forces a selected optimizer to admit \eqref{p2-eq:cheapcut}, or a finite
+replacement with an equally strict objective advantage.
+
+Heat domination alone does not supply that implication. In domains with
+propagating passages or extensive bounded-scale perforation, the estimates
+above still permit the weighted cutoff cost to be proportional to $k$.
+The available area advantage can also be only proportional to $k$, with
+no comparison strong enough for \eqref{p2-eq:cheapcut}. Analyticity does not
+resolve this coefficient problem. The trace cancellation, compression,
+and full-rank replacement are complete; the optimizer-dependent geometric
+selection remains unproved.
+
+\appendix
+\section{Filling holes does not improve every normalized eigenvalue}
+\label{p2-app:filling}
+The following example rules out a domain-independent shortcut. It makes
+no assertion about a minimizer of \eqref{p2-eq:objective}.
+
+\begin{proposition}\label{p2-prop:annulus}
+Let $B=\{x:|x|<1\}$ and
+$D_\varepsilon=\{x:\varepsilon<|x|<1\}$. For all sufficiently small
+$\varepsilon>0$,
+\begin{equation}\label{p2-eq:annulusproduct}
+ |D_\varepsilon|\lambda_4(D_\varepsilon)
+ <|B|\lambda_4(B).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Separation of variables gives
+\[
+ \lambda_1(B)=j_{0,1}^2,\qquad
+ \lambda_2(B)=\lambda_3(B)=j_{1,1}^2,\qquad
+ \lambda_4(B)=\lambda_5(B)=j_{2,1}^2,
+\]
+where $j_{n,1}$ is the first positive zero of $J_n$; see
+\cite[Section~10.21]{p2-DLMF} for the zero notation and ordering.
+Put $\lambda_*=j_{2,1}^2$, and choose a normalized eigenfunction of the
+form
+\[
+ u(r,\vartheta)=bJ_2(j_{2,1}r)\cos(2\vartheta).
+\]
+Then $u=O(r^2)$ near the origin. Take a radial Lipschitz cutoff
+$\chi_\varepsilon$ equal to zero for $r\le\varepsilon$ and to one
+for $r\ge2\varepsilon$, with
+$|\nabla\chi_\varepsilon|\le C/\varepsilon$. The exact one-function
+cutoff identity gives
+\[
+ \int_B|\nabla(\chi_\varepsilon u)|^2
+ =\lambda_*\int_B\chi_\varepsilon^2u^2
+   +\int_B|\nabla\chi_\varepsilon|^2u^2.
+\]
+The last integral is at most $C\varepsilon^4$, whereas the lost mass
+is at most $C\varepsilon^6$. Its Rayleigh quotient is therefore at most
+$\lambda_*+C\varepsilon^4$ for small $\varepsilon$.
+
+We also need three independent trial functions with Rayleigh quotients
+bounded strictly below $\lambda_*$. Cut off the two angular-frequency-one
+disk eigenfunctions by $\chi_\varepsilon$. Their cutoff-energy costs
+are $O(\varepsilon^2)$, so their quotients converge to $j_{1,1}^2$.
+For the radial ground state use instead the logarithmic cutoff
+\[
+ h_\varepsilon(r)=
+ \begin{cases}
+ 0,&r\le\varepsilon,\\[2pt]
+ \displaystyle\frac{\log(r/\varepsilon)}{\log(\varepsilon^{-1/2})},
+       &\varepsilon<r<\sqrt\varepsilon,\\[6pt]
+ 1,&r\ge\sqrt\varepsilon.
+ \end{cases}
+\]
+Its cutoff-energy cost is $O(1/|\log\varepsilon|)$, and its lost mass
+tends to zero. The radial Rayleigh quotient thus converges to $j_{0,1}^2$.
+
+These four functions are pairwise orthogonal for both mass and energy,
+by their angular dependence. For small $\varepsilon$ their span is a
+four-dimensional trial space in $H_0^1(D_\varepsilon)$ whose largest
+Rayleigh quotient is at most $\lambda_*+C\varepsilon^4$. Min--max and
+domain monotonicity give
+\[
+ \lambda_*\le\lambda_4(D_\varepsilon)
+ \le\lambda_*+C\varepsilon^4.
+\]
+Consequently
+\[
+ |D_\varepsilon|\lambda_4(D_\varepsilon)
+ \le\pi(1-\varepsilon^2)(\lambda_*+C\varepsilon^4)
+ <\pi\lambda_*=|B|\lambda_4(B)
+\]
+for sufficiently small $\varepsilon$.
+\end{proof}
+
+Because $|D|\lambda_j(D)$ is invariant under dilation, this example also
+rules out monotonic improvement of every eigenvalue by filling holes and
+then rescaling to the original area. An optimizer-specific replacement
+theorem is not excluded by the example.
+
+\section{A low-energy commutator trace cannot have the proposed sharp bound}
+\label{p2-app:commutator}
+This appendix is independent of the surgery argument. Equip
+$\calH=H_0^1(D;\mathbb C)$ with the Dirichlet-energy inner product, and
+let $M_z u=zu$, where $z=x_1+ix_2$. Set
+\[
+ C=[M_z^*,M_z].
+\]
+The trace identity $\tr C=|D|/\pi$ is given in
+\cite[Proposition~2]{p2-Sp}. The obstruction below requires only a direct
+factorization of $C$, not the trace identity itself.
+
+Let $P$ be the $L^2(D)$ orthogonal projection onto the antiholomorphic
+Bergman space
+\[
+ \{f\in L^2(D):\partial_zf=0\text{ in distributions}\}.
+\]
+\begin{proposition}[Exact commutator form]\label{p2-prop:commutator}
+For every $u\in\calH$,
+\begin{equation}\label{p2-eq:commutatorform}
+ \ip{Cu}{u}_{\calH}=4\norm{Pu}_{L^2(D)}^2.
+\end{equation}
+Consequently, if $u_1$ is any $L^2$-normalized first Dirichlet
+eigenfunction and $e_1=u_1/\sqrt{\lambda_1}$, then
+\begin{equation}\label{p2-eq:commutatorobstruction}
+ \ip{Ce_1}{e_1}_{\calH}
+ =\frac4{\lambda_1}\norm{Pu_1}_{L^2(D)}^2
+ <\frac4{\lambda_1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Integration by parts gives
+\[
+ \norm u_{\calH}^2=4\norm{\partial_{\bar z}u}_{L^2(D)}^2.
+\]
+Thus $\mathsf Uu=2\partial_{\bar z}u$ is an isometry with closed range.
+The orthogonal complement of that range is precisely the
+antiholomorphic Bergman space: testing orthogonality against
+$C_c^\infty(D)$ is the distributional equation $\partial_z f=0$.
+Therefore $\mathsf U:\calH\to\ker P$ is unitary.
+
+Let $N$ denote multiplication by $z$ on $L^2(D)$. Since
+$\partial_{\bar z}(zu)=z\partial_{\bar z}u$, the subspace $\ker P$
+is invariant under $N$, and $\mathsf U$ intertwines $M_z$ with
+$T=N|_{\ker P}$. Put $B=P N^*|_{\ker P}$, so
+$Bf=P(\bar zf)$. Normality of $N$ implies
+\[
+ T^*T-TT^*=B^*B.
+\]
+For example, this follows by writing $N$ in block form relative to
+$\ker P\oplus\ranZzb P$: its lower-left block vanishes by invariance,
+and the upper-right block is $B^*$.
+
+For $u\in\calH$,
+\[
+ B\mathsf Uu=P(2\bar z\partial_{\bar z}u)
+ =P\bigl(2\partial_{\bar z}(\bar zu)-2u\bigr)=-2Pu.
+\]
+Here $\bar zu\in H_0^1(D)$, and its $\partial_{\bar z}$ derivative
+is orthogonal to $\ranZzb P$. It follows that
+\[
+ \ip{Cu}{u}_{\calH}=\norm{B\mathsf Uu}_{L^2(D)}^2
+ =4\norm{Pu}_{L^2(D)}^2,
+\]
+which proves \eqref{p2-eq:commutatorform}.
+
+If $\norm{Pu_1}=\norm{u_1}=1$, then $u_1$ is antiholomorphic, hence
+harmonic. This contradicts $H_Du_1=\lambda_1u_1$ with $\lambda_1>0$
+and $u_1\ne0$. Thus $\norm{Pu_1}<1$, proving
+\eqref{p2-eq:commutatorobstruction}.
+\end{proof}
+
+Let $\Pi_k^{\calH}$ be the energy-orthogonal projection onto the span
+of $u_j/\sqrt{\lambda_j}$, $1\le j\le k$. The proposed estimate
+\[
+ \tr(\Pi_k^{\calH}C)\ge\frac{4k}{\lambda_k}
+\]
+therefore fails already at $k=1$, on every nonempty bounded open domain.
+It cannot be used to deduce P\'olya from the total trace identity. Any
+argument through this commutator must account for the complementary
+trace or use a genuinely different estimate.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{p2-MP}
+D.~Mazzoleni and A.~Pratelli,
+\emph{Existence of minimizers for spectral problems},
+J.~Math. Pures Appl. \textbf{100} (2013), 433--453.
+\href{https://doi.org/10.1016/j.matpur.2013.01.008}
+{doi:10.1016/j.matpur.2013.01.008}.
+
+\bibitem{p2-BMPV}
+D.~Bucur, D.~Mazzoleni, A.~Pratelli, and B.~Velichkov,
+\emph{Lipschitz regularity of the eigenfunctions on optimal domains},
+Arch. Ration. Mech. Anal. \textbf{216} (2015), 117--151.
+\href{https://doi.org/10.1007/s00205-014-0801-6}
+{doi:10.1007/s00205-014-0801-6}.
+\href{https://arxiv.org/abs/1312.3449}{arXiv:1312.3449}.
+
+\bibitem{p2-KL}
+D.~Kriventsov and F.~Lin,
+\emph{Regularity for Shape Optimizers: The Nondegenerate Case},
+Comm. Pure Appl. Math. \textbf{71} (2018), 1535--1596.
+\href{https://doi.org/10.1002/cpa.21743}{doi:10.1002/cpa.21743}.
+Theorem numbering as in
+\href{https://arxiv.org/abs/1609.02624v2}{arXiv:1609.02624v2}.
+
+\bibitem{p2-HS}
+E.~M.~Harrell II and J.~Stubbe,
+\emph{Universal bounds and semiclassical estimates for eigenvalues of
+abstract Schr\"odinger operators},
+SIAM J.~Math. Anal. \textbf{42} (2010), 2261--2274.
+\href{https://doi.org/10.1137/090763743}{doi:10.1137/090763743}.
+\href{https://arxiv.org/abs/0808.1133}{arXiv:0808.1133}.
+
+\bibitem{p2-DLMF}
+NIST Digital Library of Mathematical Functions,
+\emph{Chapter~10: Bessel Functions}, Section~10.21 (Zeros).
+\href{https://dlmf.nist.gov/10.21}{dlmf.nist.gov/10.21}.
+
+\bibitem{p2-Sp}
+R.~Speciel,
+\emph{Planar Dirichlet eigenvalue bounds from a trace identity},
+preprint, 2026.
+\href{https://arxiv.org/abs/2610.05636v1}{arXiv:2610.05636v1}.
+\end{thebibliography}
+
+% ==== Part 3: robin_topology_execution.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Curvature--Robin instability and the spectral correction\\
+\large Execution report: a finite harmonic upper certificate}\addcontentsline{toc}{section}{Curvature--Robin instability and the spectral correction\\
+\large Execution report: a finite harmonic upper certificate}
+\begin{abstract}
+We derive one-sided bounds for the spectral correction in the supplied
+roadmap. The multiplier correction has a nonnegative weighted-energy
+representation on positive speeds. The variance and the positive
+spectral Hessian admit a joint bound, and the paired selected-mode
+coefficients admit an explicit one-sided estimate without adverse
+inverse spectral gaps. Together these give an upper certificate for the
+full compensated shape Hessian involving only the first selected
+eigenpairs and harmonic extensions. The certificate applies to any
+finite trial space, including the proposed constant--curvature space.
+We also retain the deficit in the objective itself and derive necessary
+hole-area, perimeter, and boundary-complexity bounds. We do not prove
+that a retained minimizing counterexample satisfies the strict
+certificate. Consequently this report does not prove the transfer
+target or the arbitrary-domain Dirichlet P\'olya inequality.
+\end{abstract}
+
+\section{Reduction, notation, and the retained objective deficit}
+
+The reference point is the supplied roadmap \cite{p3-Roadmap}. Its
+existence input is Mazzoleni--Pratelli \cite[Theorem A]{p3-MP}. The stated
+regularity and connectedness inputs are present in
+Kriventsov--Lin \cite[Theorem 1.1, Lemma 2.6, Theorem 9.4]{p3-KL}; the
+strict derivative drop at a repeated eigenvalue is also the mechanism
+in their Remark 3.5. The simply connected inequality is the assertion
+of Tang--Wang \cite[Theorem 1.2]{p3-TW}, which is used here as an external
+preprint input, not re-proved. Mendes's topological index estimate is
+as stated in \cite[Theorem 1]{p3-Mendes}; the elementary compact Robin
+instability in the roadmap does not require that estimate.
+
+Suppose the initial strict deficit is
+\[
+ |U|\lambda_k(U)\le 4\pi k(1-\delta),\qquad 0<\delta<\tfrac12.
+\]
+Use exactly the roadmap's objective
+\begin{equation}\label{p3-eq:objective}
+ \G(x)=s(x)+\frac{\eta}{k}\sum_{j=1}^k b_jx_j,
+ \qquad s(x)=\left(\sum_{j=1}^k x_j^p\right)^{1/p},
+ \qquad \eta=\delta/8,\quad b_j=2-j/k,
+\end{equation}
+where $p\ge2$ is an integer and $k^{1/p}\le1+\delta/4$.
+Let $D$ be the connected analytic minimizing domain after normalization
+\[
+ x_j=\lambda_j(D),\qquad x_k=1,\qquad A=|D|,
+ \qquad g=\G(x),\qquad c=A/g.
+\]
+The selected spectrum is simple, including the cutoff:
+\begin{equation}\label{p3-eq:simple}
+ 0<x_1<\cdots<x_k<\lambda_{k+1}(D).
+\end{equation}
+The actual functional is $\J(V)=c\G(\lambda(V))+|V|$, with $c$ fixed.
+
+There is a slightly stronger deficit than the one explicitly retained
+for $x_k$ in the roadmap:
+\begin{equation}\label{p3-eq:strongdeficit}
+ Ag\le4\pi k(1+\delta/2)(1-\delta)
+       <4\pi k(1-\delta/2).
+\end{equation}
+Indeed, if $S$ is the area-one minimizer before normalization, then
+$Ag=\G(\lambda(S))$, whereas
+$\G(\lambda(S))\le\G(\lambda(|U|^{-1/2}U))$
+and $\G\le(1+\delta/2)\lambda_k$. In particular $g\ge1$ gives the
+area deficit $A<4\pi k(1-\delta/2)$.
+
+Take real $L^2(D)$-orthonormal eigenfunctions and set
+\[
+ p_j=\partial_\nu u_j,\qquad a_j=c\partial_j\G(x)>0,
+ \qquad H=D^2\G(x).
+\]
+The outward material normal is used, with $D_\tau\nu=\kappa\tau$;
+inner circles therefore have negative curvature. Stationarity and
+homogeneity give
+\begin{equation}\label{p3-eq:Bernoulli}
+ \sum_{j=1}^k a_jp_j^2=1\quad\hbox{on }\partial D,
+ \qquad \sum_{j=1}^k a_jx_j=A.
+\end{equation}
+For a real smooth speed $f$, retain the roadmap's notation
+\[
+ \ell_j(f)=-\int_{\partial D}fp_j^2\dd s,
+ \qquad m(f)=\int_{\partial D}f\dd s,
+ \qquad d_{ij}(f)=\int_{\partial D}fp_ip_j\dd s.
+\]
+Thus $\ell_j=-d_{jj}$ and $\sum a_j\ell_j=-m$.
+
+Write $P_0$ for harmonic extension and $\Lambda_0$ for its
+Dirichlet-to-Neumann map. The exact starting identity is
+\begin{equation}\label{p3-eq:exactstart}
+ \frac12\Q_{\rm eff}(f)=\B(f)+C(f),\qquad
+ \B(f)=\int_D|\nabla P_0f|^2+\int_{\partial D}\kappa f^2\dd s,
+\end{equation}
+where
+\begin{align}\label{p3-eq:exactcorrection}
+ C(f)={}&C_{\rm geom}(f)+V(f)+\frac c2\ell(f)^TH\ell(f)\notag\\
+ &+\sum_{i<j\le k}
+ \frac{a_jx_j^2-a_ix_i^2}{x_ix_j(x_j-x_i)}d_{ij}(f)^2\notag\\
+ &-\sum_{j\le k}\sum_{n>k}
+ \frac{a_jx_j}{\lambda_n(\lambda_n-x_j)}d_{jn}(f)^2,
+\end{align}
+with
+\begin{align*}
+ C_{\rm geom}(f)&=\sum_j a_j\int_D|\nabla P_0(p_jf)|^2
+                          -\int_D|\nabla P_0f|^2,\\
+ V(f)&=\sum_j\frac{a_j\ell_j(f)^2}{x_j}-\frac{m(f)^2}{A}.
+\end{align*}
+The estimates below are deductions from these identities; they do not
+replace the objective by a frozen linear combination.
+
+\section{The multiplier correction on positive speeds}
+
+Set
+\[
+ \mathbf p=(\sqrt{a_1}p_1,\ldots,\sqrt{a_k}p_k),\qquad
+ \mathbf h=P_0\mathbf p,
+ \qquad F=P_0f,\qquad \mathbf h_f=P_0(f\mathbf p).
+\]
+By \eqref{p3-eq:Bernoulli}, $|\mathbf p|=1$ on the entire boundary.
+Vector-valued Dirichlet energies mean sums of component energies.
+
+\begin{proposition}[Weighted-energy representation]\label{p3-prop:positive}
+For every strictly positive smooth boundary speed $f$,
+\begin{equation}\label{p3-eq:weightedminimum}
+ C_{\rm geom}(f)
+ =\int_D F^2\left|\nabla\left(\frac{\mathbf h_f}{F}\right)\right|^2
+ =\min_{\operatorname{Tr}\mathbf v=\mathbf p}
+       \int_D F^2|\nabla\mathbf v|^2\ge0.
+\end{equation}
+Consequently,
+\begin{equation}\label{p3-eq:positivebounds}
+ (\min_{\partial D}f)^2 C_{\rm geom}(1)
+ \le C_{\rm geom}(f)
+ \le(\max_{\partial D}f)^2 C_{\rm geom}(1).
+\end{equation}
+For an arbitrary real smooth $f$, one has the exact identity
+\begin{equation}\label{p3-eq:commutatordefect}
+ C_{\rm geom}(f)
+ =\int_D F^2|\nabla\mathbf h|^2
+       -\int_D|\nabla(F\mathbf h-\mathbf h_f)|^2.
+\end{equation}
+In particular the first integral in \eqref{p3-eq:commutatordefect} is an
+upper bound even for sign-changing speeds.
+\end{proposition}
+
+\begin{proof}
+For any vector field $\mathbf v$ with trace $\mathbf p$, integration
+by parts using $\Delta F=0$ and $|\mathbf p|=1$ gives
+\begin{equation}\label{p3-eq:productenergy}
+ \int_D|\nabla(F\mathbf v)|^2
+ =\int_D|\nabla F|^2+\int_D F^2|\nabla\mathbf v|^2.
+\end{equation}
+When $f>0$, the harmonic function $F$ is bounded away from zero.
+Multiplication by $F$ is a bijection between the trace classes
+$\operatorname{Tr}\mathbf v=\mathbf p$ and
+$\operatorname{Tr}\mathbf w=f\mathbf p$. Minimizing
+\eqref{p3-eq:productenergy} therefore proves
+\eqref{p3-eq:weightedminimum}; the minimizer is $\mathbf h_f/F$.
+The maximum principle gives
+$\min f\le F\le\max f$. Comparing the weighted and unweighted
+minima proves \eqref{p3-eq:positivebounds}.
+
+For arbitrary $f$, the function $F\mathbf h-\mathbf h_f$ has zero
+trace. Harmonicity of $\mathbf h_f$ gives the Dirichlet-energy
+orthogonal decomposition
+\[
+ \int_D|\nabla(F\mathbf h)|^2
+ =\int_D|\nabla\mathbf h_f|^2
+   +\int_D|\nabla(F\mathbf h-\mathbf h_f)|^2.
+\]
+Combining this with \eqref{p3-eq:productenergy} for $\mathbf v=\mathbf h$
+proves \eqref{p3-eq:commutatordefect}.
+\end{proof}
+
+\subsection{The constant--curvature trial}
+For one hole, put $K=P_0\kappa$. The exact specialization is
+\begin{align}\label{p3-eq:geomcurvature}
+ C_{\rm geom}(1-t\kappa)
+ ={}&\int_D(1-tK)^2|\nabla\mathbf h|^2\notag\\
+ &-t^2\int_D
+   |\nabla(K\mathbf h-P_0(\kappa\mathbf p))|^2.
+\end{align}
+In particular, by polarization,
+\begin{equation}\label{p3-eq:crossgeom}
+ C_{\rm geom}(1,\kappa)=\int_D K|\nabla\mathbf h|^2.
+\end{equation}
+If $0<t\normZzc\kappa_\infty<1$, then
+\[
+ C_{\rm geom}(1-t\kappa)
+ \ge (1-t\normZzc\kappa_\infty)^2 C_{\rm geom}(1).
+\]
+Thus the multiplier term does not provide a negative contribution on
+the positive trial family. The negative Robin value
+\[
+ \B(1-t\kappa)=-2t\int_{\partial D}\kappa^2\dd s+t^2\B(\kappa)
+\]
+must compete with this nonnegative term and the positive spectral
+penalties. This does not refute the transfer target: the favorable
+spectral terms have not yet been used.
+
+\section{Combining the finite-dimensional penalties}
+
+\begin{lemma}[One variance controls both penalties]\label{p3-lem:penalty}
+For every real speed $f$,
+\begin{equation}\label{p3-eq:penaltybound}
+ 0\le c\ell(f)^TH\ell(f)\le(p-1)V(f),
+ \qquad
+ V(f)+\frac c2\ell(f)^TH\ell(f)\le\frac{p+1}{2}V(f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set
+\[
+ r=\ell-\frac{\sum_j a_j\ell_j}{A}x.
+\]
+Then $V=\sum_j a_jr_j^2/x_j$ and, since $Hx=0$,
+$\ell^TH\ell=r^THr$. With $\alpha=cs^{1-p}$,
+\[
+ cr^THr
+ =(p-1)\left[
+  \alpha\sum_j x_j^{p-2}r_j^2
+  -cs^{1-2p}\left(\sum_jx_j^{p-1}r_j\right)^2\right]
+ \le(p-1)\sum_j\frac{a_jr_j^2}{x_j},
+\]
+because $a_j\ge\alpha x_j^{p-1}$. The lower bound follows from
+$H\succeq0$.
+\end{proof}
+
+\begin{lemma}[One-sided selected-pair estimate]\label{p3-lem:pair}
+For $i<j\le k$,
+\begin{align}\label{p3-eq:pairbound}
+ \frac{a_jx_j^2-a_ix_i^2}{x_ix_j(x_j-x_i)}
+ \le{}&\frac{p+1}{2}\left(\frac{a_i}{x_j}+\frac{a_j}{x_i}\right)\notag\\
+ &-\frac{c\eta}{k}\frac{(b_i-b_j)x_i}{x_j(x_j-x_i)}.
+\end{align}
+The last term is nonpositive. The first line has no inverse selected
+spectral gap.
+\end{lemma}
+\begin{proof}
+Write $a_j=\alpha x_j^{p-1}+\beta b_j$, where
+$\alpha=cs^{1-p}$ and $\beta=c\eta/k$. Convexity of $t\mapsto t^p$
+gives the trapezoidal estimate
+\[
+ \frac{y^{p+1}-x^{p+1}}{y-x}
+ =(p+1)\int_0^1((1-t)x+ty)^p\dd t
+ \le\frac{p+1}{2}(x^p+y^p),\qquad 0<x<y.
+\]
+After division by $xy$, this proves the claimed bound for the norm
+part. For the linear part the exact identity is
+\[
+ \frac{b_jy^2-b_ix^2}{xy(y-x)}
+ =b_j\left(\frac1x+\frac1y\right)
+     -\frac{(b_i-b_j)x}{y(y-x)}.
+\]
+Since $b_i\ge b_j>0$ and $(p+1)/2\ge1$, its first term is at most
+$\frac{p+1}{2}(b_i/y+b_j/x)$. This proves \eqref{p3-eq:pairbound}.
+\end{proof}
+
+\section{A finite harmonic certificate for the full Hessian}
+
+Let $\Pi_k$ be the $L^2(D)$-orthogonal projection onto
+$\operatorname{span}\{u_1,\ldots,u_k\}$, and set
+\[
+ h_j(f)=P_0(p_jf).
+\]
+All quantities in the following theorem use only the first $k$
+eigenpairs, the geometry, and harmonic Dirichlet problems.
+
+\begin{theorem}[Gap-safe upper certificate]\label{p3-thm:certificate}
+Under \eqref{p3-eq:objective}--\eqref{p3-eq:Bernoulli}, every real smooth
+speed satisfies
+\begin{align}\label{p3-eq:Ccertificate}
+ C(f)\le{}&C_{\rm geom}(f)
+ +\frac{p+1}{2}\left[
+     \sum_{i,j\le k}\frac{a_i}{x_j}d_{ij}(f)^2-\frac{m(f)^2}{A}
+   \right]\notag\\
+ &-\sum_{j\le k}a_jx_j\normZzc{(I-\Pi_k)h_j(f)}_{L^2(D)}^2.
+\end{align}
+Equivalently,
+\begin{align}\label{p3-eq:Qcertificate}
+ \frac12\Q_{\rm eff}(f)\le{}&
+ \sum_{j\le k}a_j\left[
+   \int_D|\nabla h_j(f)|^2
+   -x_j\normZzc{(I-\Pi_k)h_j(f)}_2^2\right]
+ +\int_{\partial D}\kappa f^2\dd s\notag\\
+ &+\frac{p+1}{2}\left[
+   \sum_{i,j\le k}\frac{a_i}{x_j}d_{ij}(f)^2-\frac{m(f)^2}{A}
+   \right].
+\end{align}
+The finite bracket is nonnegative. There is no inverse spectral gap
+on the right-hand side of either estimate.
+\end{theorem}
+
+\begin{proof}
+Apply Lemmas~\ref{p3-lem:penalty} and \ref{p3-lem:pair} to
+\eqref{p3-eq:exactcorrection}. Discarding only the nonpositive last line
+of \eqref{p3-eq:pairbound}, the diagonal and off-diagonal terms combine as
+\begin{align*}
+ &V(f)+\sum_{i<j}\left(\frac{a_i}{x_j}+\frac{a_j}{x_i}\right)d_{ij}(f)^2\\
+ &\hspace{25mm}=
+ \sum_{i,j\le k}\frac{a_i}{x_j}d_{ij}(f)^2-\frac{m(f)^2}{A}.
+\end{align*}
+This also proves nonnegativity of the bracket.
+
+Green's identity gives
+\[
+ \ipZzc{h_j(f)}{u_n}=-\frac{d_{jn}(f)}{\lambda_n}.
+\]
+Since $\lambda_n>x_j$ when $n>k$, the favorable tail obeys
+\begin{align}\label{p3-eq:tailbound}
+ &\sum_{n>k}\frac{a_jx_j}{\lambda_n(\lambda_n-x_j)}d_{jn}(f)^2\notag\\
+ &\qquad=a_jx_j\sum_{n>k}
+  \frac{\lambda_n}{\lambda_n-x_j}|\ipZzc{h_j(f)}{u_n}|^2
+ \ge a_jx_j\normZzc{(I-\Pi_k)h_j(f)}_2^2.
+\end{align}
+Using this lower bound for a subtracted term proves
+\eqref{p3-eq:Ccertificate}. Adding $\B(f)$ and cancelling the harmonic
+energy of $P_0f$ proves \eqref{p3-eq:Qcertificate}.
+\end{proof}
+
+\begin{remark}[Scope of the gap statement]
+The bounds hold along sequences of simple selected spectra with
+shrinking internal gaps; no adverse inverse-gap factor appears. They
+do not assert a Hessian formula at a multiple-spectrum limit. They
+also do not give uniform control as $x_1\downarrow0$, as geometry
+degenerates, or as $p$ and $k$ grow. The finite inverse eigenvalues
+$x_j^{-1}$ and the factor $(p+1)/2$ remain explicit.
+\end{remark}
+
+\subsection{Two optional sharpenings}
+First, one may subtract the additional favorable quantity
+\begin{equation}\label{p3-eq:gapbonus}
+ \frac{c\eta}{k}\sum_{i<j\le k}
+ \frac{(b_i-b_j)x_i}{x_j(x_j-x_i)}d_{ij}(f)^2
+\end{equation}
+from the right-hand sides of \eqref{p3-eq:Ccertificate} and
+\eqref{p3-eq:Qcertificate}. This retains rather than estimates away the
+selected-gap repulsion.
+
+Second, if eigenpairs through $N\ge k$ are available, replace the
+subtracted term for each $j$ in \eqref{p3-eq:Ccertificate} by
+\begin{equation}\label{p3-eq:Ntail}
+ a_jx_j\left[
+ \sum_{k<n\le N}\frac{\lambda_n}{\lambda_n-x_j}
+       |\ipZzc{h_j(f)}{u_n}|^2
+ +\normZzc{(I-\Pi_N)h_j(f)}_2^2\right].
+\end{equation}
+This is an increasing sequence of lower bounds for the favorable tail,
+and converges to it. The base certificate $N=k$ needs neither omitted
+eigenvalues nor reduced Helmholtz resolvents.
+
+\subsection{An explicit trial-space matrix}
+Let $f_0,\ldots,f_q$ be any real smooth boundary speeds. Set
+$h_{j,r}=P_0(p_jf_r)$ and form the symmetric matrix
+\begin{align}\label{p3-eq:matrix}
+ M_{rs}={}&\sum_{j\le k}a_j\left[
+  \int_D\nabla h_{j,r}\cdot\nabla h_{j,s}
+  -x_j\ipZzc{(I-\Pi_k)h_{j,r}}{(I-\Pi_k)h_{j,s}}_{L^2(D)}\right]\notag\\
+ &+\int_{\partial D}\kappa f_rf_s\dd s\notag\\
+ &+\frac{p+1}{2}\left[
+  \sum_{i,j\le k}\frac{a_i}{x_j}d_{ij}(f_r)d_{ij}(f_s)
+  -\frac{m(f_r)m(f_s)}{A}\right].
+\end{align}
+Theorem~\ref{p3-thm:certificate} gives, for every real vector $z$,
+\begin{equation}\label{p3-eq:matrixcertificate}
+ \frac12\Q_{\rm eff}\left(\sum_rz_rf_r\right)\le z^TMz.
+\end{equation}
+A negative eigenvalue of $M$ is therefore a sufficient instability
+certificate. Positivity of $M$ proves neither stability nor failure of
+the original transfer target, because this is only an upper bound.
+
+For one hole choose $f_0=1$, $f_1=\kappa$. The proposed positive
+speed is certified whenever
+\begin{equation}\label{p3-eq:2by2}
+ M_{00}-2tM_{01}+t^2M_{11}<0
+\end{equation}
+for an admissible $t>0$. To retain both positivity and the known
+negative Robin value, one may require
+\[
+ 0<t<1/\normZzc\kappa_\infty,
+ \qquad -2t\int_{\partial D}\kappa^2\dd s+t^2\B(\kappa)<0.
+\]
+For several holes the same matrix construction applies without change
+to componentwise constants, harmonic-measure traces, or Robin
+eigenfunctions. It retains all interactions between boundary
+components.
+
+\begin{remark}[Rank-one control]
+When $k=1$, the selected eigenfunction has a normal derivative of one
+sign, and \eqref{p3-eq:Bernoulli} makes it constant on the boundary.
+Hence $C_{\rm geom}=0$. The finite bracket in
+\eqref{p3-eq:Ccertificate} is also zero, because $A=a_1x_1$ and
+$m=a_1d_{11}$. Therefore $C(f)\le0$ for every speed. A negative
+Robin direction then contradicts stability. This recovers the
+hole-exclusion mechanism at rank one without claiming that the same
+cancellation persists for $k>1$.
+\end{remark}
+
+\section{Geometric restrictions forced by the deficit}
+
+\subsection{The holes cannot have small total area}
+Let $b$ be the total area of all bounded complementary components of
+$D$, and let $\widehat D$ be the domain inside its outer boundary.
+The latter is bounded, analytic, and simply connected. Domain
+monotonicity and the external simply connected input give
+\[
+ \lambda_k(\widehat D)\le\lambda_k(D)=1,
+ \qquad (A+b)\lambda_k(\widehat D)>4\pi k.
+\]
+Consequently
+\begin{equation}\label{p3-eq:holearea}
+ b>4\pi k-A,
+ \qquad \frac bA>\frac{\delta}{2-\delta}.
+\end{equation}
+At fixed positive deficit the removed area is therefore a fixed
+positive fraction of the material area. With $h$ holes, at least one
+has area greater than $(4\pi k-A)/h$. This says nothing by itself
+about its inradius or its separation from the other boundaries.
+
+For any simply connected competitor $V$, the same input gives
+$|V|\G(\lambda(V))>4\pi k>Ag$. Thus merely invoking monotonicity
+for the fully filled domain cannot contradict the minimizing
+comparison. A successful filling argument would need a genuinely
+incompatible quantitative spectral estimate.
+
+\subsection{A stationarity perimeter bound}
+Let $P=|\partial D|$ be the total perimeter. The vector harmonic
+extension $\mathbf h=P_0\mathbf p$ satisfies
+$|\mathbf h|\le1$ by the maximum principle. Green's identity yields
+\[
+ P=\sum_ja_j\int_{\partial D}p_j^2\dd s
+ =-\sum_ja_jx_j\ipZzc{P_0p_j}{u_j}.
+\]
+Cauchy--Schwarz therefore proves
+\begin{equation}\label{p3-eq:perimeter}
+ P^2\le\left(\sum_ja_jx_j^2\right)\int_D|\mathbf h|^2
+ \le A\sum_ja_jx_j^2\le A^2.
+\end{equation}
+The last inequality uses $x_k=1$ and $\sum a_jx_j=A$.
+This is only an extensive bound $P\le A$, not the subextensive bound
+needed for the large-rank geometric alternative.
+
+\subsection{An elementary boundary-complexity obstruction}
+For completeness, a tube estimate requiring no reach or gap bound is
+\begin{equation}\label{p3-eq:tube}
+ |D^R|\le A+2RP+\pi(h+1)R^2,\qquad R>0.
+\end{equation}
+Indeed every point of $D^R\setminus D$ lies within distance $R$ of
+one of its $h+1$ boundary curves. A rectifiable curve of length $L$
+has an $R$-neighborhood of area at most $2RL+\pi R^2$: approximate
+by an ordered polygonal path, start with one radius-$R$ disk, and
+add each segment's radius-$R$ capsule, whose area beyond its initial
+disk is $2R$ times its length. Passage to the limit gives the claimed
+bound. Summing over the curves proves \eqref{p3-eq:tube}.
+
+The roadmap's Neumann-square bracketing estimate is
+\begin{equation}\label{p3-eq:bracketing}
+ k=N_D^{\le}(1)\le\frac{|D^R|}{4\pi}(1+2\pi/R)^2.
+\end{equation}
+One can see the constants directly: squares of side $R/\sqrt2$
+meeting $D$ lie in $D^R$. The number of their nonnegative Neumann
+lattice points in a quarter disk of radius $r$ is at most the area of
+the quarter disk of radius $r+\sqrt2$, by covering each lattice point
+with its unit square. This gives \eqref{p3-eq:bracketing} after summing
+over the squares.
+
+Take $R=16\pi/\delta$. The area deficit gives
+\[
+ \frac{|D^R|}{A}
+ >\frac1{(1-\delta/2)(1+\delta/8)^2}>1+\delta/4.
+\]
+Combining with \eqref{p3-eq:tube} yields the necessary bound
+\begin{equation}\label{p3-eq:complexity}
+ P+\frac{8\pi^2}{\delta}(h+1)
+ >\frac{\delta^2}{128\pi}A.
+\end{equation}
+Thus a retained sequence with fixed deficit cannot have simultaneously
+$P=o(A)$ and $h=o(A)$. This excludes a precise macroscopic-regularity
+regime, but not the unrestricted optimizer family. In particular,
+\eqref{p3-eq:perimeter} is compatible with \eqref{p3-eq:complexity}.
+
+\section{What remains unproved}
+
+The additional analytic result is the one-sided certificate
+\eqref{p3-eq:Qcertificate}, not the original transfer theorem. It provides
+a concrete sufficient task: find a topology-generated speed for which
+the right-hand side is strictly negative. Its finite trial-space
+version is \eqref{p3-eq:matrixcertificate}.
+
+The present deductions do not show that a retained global minimizer
+must satisfy this strict inequality. On the positive trials,
+Proposition~\ref{p3-prop:positive} makes the multiplier term
+nonnegative, while the finite bracket in
+Theorem~\ref{p3-thm:certificate} is also nonnegative. The complementary
+$L^2$ mass is favorable, but neither \eqref{p3-eq:strongdeficit} nor
+\eqref{p3-eq:holearea} gives a lower bound for that mass relative to these
+two costs. Moreover, the coefficient $(p+1)/2$ grows with the chosen
+finite regularization; it cannot be treated as a rank-independent
+constant.
+
+The main upper estimate uses the eigenfunction equations,
+stationarity, and the specified objective. It does not yet exploit the
+full comparison $|V|\G(\lambda(V))\ge Ag$ to force a favorable
+trial. The geometric deductions isolate restrictions on any such
+trial's domain, but do not supply the missing spectral inequality.
+No strict certificate is asserted for all one-hole minimizers, all
+finite topologies, or all sufficiently large ranks. No numerical
+optimizer or numerical Hessian certification is supplied.
+
+The original roadmap has not been altered. The formulas proved here
+can be added as estimates following its paired-mode comparison; the
+logical status of its final transfer target is unchanged.
+
+\appendix
+\section{Checks on the inherited response identities}
+
+\paragraph{An independent finite-part calculation.}
+For smooth boundary $g$, let $h=P_0g$ and
+$h_n=\ipZzc h{u_n}$. Off the Dirichlet spectrum,
+\[
+ P_zg=h+z(-\Delta_D-z)^{-1}h.
+\]
+Since $\int_{\partial D}g p_n\dd s=-\lambda_n h_n$, Green's
+identity gives the convergent $L^2$-resolvent expression
+\[
+ \ipZzc g{(\Lambda(z)-\Lambda_0)g}
+ =-z\sum_n\frac{\lambda_n}{\lambda_n-z}|h_n|^2.
+\]
+At $z=x_j$, the selected summand is
+\[
+ \frac{x_j^2|h_j|^2}{z-x_j}+x_j|h_j|^2.
+\]
+Thus the residue is positive and the finite part is
+\[
+ \ipZzc g{(\Lambda_j^{\reg}-\Lambda_0)g}
+ =x_j|h_j|^2-\sum_{n\ne j}
+          \frac{x_j\lambda_n}{\lambda_n-x_j}|h_n|^2,
+\]
+exactly as in the roadmap. This uses an $L^2$ expansion, not a
+Dirichlet-energy expansion of a nonzero-trace response.
+
+\paragraph{A disk and a simple radial eigenvalue.}
+Let the radius be $R$, let $u$ be an $L^2$-normalized radial
+eigenfunction, and use uniform normal speed $f=1$. Its derivative is
+\[
+ w=-\frac{u+r\partial_ru}{R}.
+\]
+On the boundary, $w=-p$, while $u_{rr}=-p/R$ gives
+$\partial_\nu w=-p/R$. Rellich's identity gives
+$\int_{\partial D}p^2\dd s=2\lambda/R$. Consequently
+\[
+ q(w)=\frac{2\lambda}{R^2},\qquad
+ \int_{\partial D}\kappa p^2\dd s=\frac{2\lambda}{R^2},
+\]
+and $\lambda''=2q(w)+\int\kappa p^2=6\lambda/R^2$, as required.
+
+\paragraph{Dilation and translation.}
+For $d=x\cdot\nu$, differentiating
+$\J(sD_t)=cs^{-2}\G(D_t)+s^2|D_t|$ gives
+$\Q(d,d)=8A$ and $\Q(f,d)=4m(f)$. Hence minimizing over the dilation
+component subtracts $2m(f)^2/A$. Translation gives the response
+$w_j=-e\cdot\nabla u_j$ and $\ell_j=0$. At a stationary domain the
+full Hessian vanishes on $e\cdot\nu$; the normal-graph Hessian of an
+individual eigenvalue need not vanish without the acceleration term.
+
+\begin{thebibliography}{9}
+\bibitem{p3-Roadmap}
+\emph{Dirichlet P\'olya through curvature--Robin instability:
+A complete reduction and a programme for transferring topological
+instability}, supplied research roadmap,
+\texttt{robin\_topology\_roadmap.tex}, 14 October 2026.
+\bibitem{p3-TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar
+Domains}, preprint (2026), Theorem 1.2.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+\bibitem{p3-MP}
+D.~Mazzoleni and A.~Pratelli,
+\emph{Existence of minimizers for spectral problems},
+J. Math. Pures Appl. \textbf{100} (2013), 433--453, Theorem A.
+\href{https://doi.org/10.1016/j.matpur.2013.01.008}{doi:10.1016/j.matpur.2013.01.008}.
+\bibitem{p3-KL}
+D.~Kriventsov and F.~Lin,
+\emph{Regularity for Shape Optimizers: The Nondegenerate Case},
+Comm. Pure Appl. Math. \textbf{71} (2018), 1535--1596.
+Theorem 1.1, Lemma 2.6, Remark 3.5, and Theorem 9.4 in
+\href{https://arxiv.org/abs/1609.02624v2}{arXiv:1609.02624v2}.
+\bibitem{p3-Mendes}
+A.~Mendes,
+\emph{Index estimates for planar domains with Robin boundary
+condition}, preprint (2026), Theorem 1.
+\href{https://arxiv.org/abs/2606.25994}{arXiv:2606.25994}.
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\hypertarget{capacity-robin-response-and-spectral-window-surgery}{%
+\section{Capacity, Robin response, and spectral-window surgery}\label{capacity-robin-response-and-spectral-window-surgery}}
+
+Integrated 14 October 2026 from the three supplied manuscripts in \texttt{}. All three sources are retained \textbf{byte-identically}, with their own notation, complete arguments and bibliographies. Their overlapping setup serves different objectives and is not a redundant copy. This report connects their contributions to the earlier roadmaps; it does not replace those sources or constitute a full independent proof audit.
+
+\textbf{The unrestricted conjecture remains open.} These are supplied analytic advances and conditional completion criteria. No new unrestricted coefficient, domain counterexample, numerical optimizer or executed instability certificate is supplied.
+
+\hypertarget{sources-and-ownership}{%
+\subsection{Sources and ownership}\label{sources-and-ownership}}
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Incoming filename\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Maintained source and readable PDF\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Relationship to earlier work\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{capacity\_optimizer\_execution.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Source · 15-page PDF\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Develops the \href{2026-10-14-capacity-optimizer-roadmap.tex}{capacity roadmap}: controlled-cell comparison, growing-rank calibration, conditional strong-cell deletion and a geometric separator bound.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{robin\_topology\_execution.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Source · 9-page PDF\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Develops the \href{2026-10-14-robin-topology-roadmap.tex}{Robin roadmap}: an upper bound for the complete compensated Hessian, finite trial matrices and necessary geometric restrictions.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{spectral\_window\_surgery.tex}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Source · 12-page PDF\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+A distinct successor to the \href{2026-10-14-surgery-roadmap.tex}{global surgery roadmap}: a linear window objective and full-rank replacement permit partial removals without opening holes or invoking simply connected Pólya.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The earlier roadmaps remain complete owners of their reductions, response identities and original conditional targets. Their historical verification statements are unchanged. The unrestricted shape optimizers here must also be distinguished from the \href{2026-10-14-radius-free-circular.tex}{circular-class minimizer}, whose competitors do not include arbitrary cuts or added squares.
+
+\hypertarget{capacity-execution-what-has-advanced}{%
+\subsection{Capacity execution: what has advanced}\label{capacity-execution-what-has-advanced}}
+
+Section 1 imports the deficit-preserving optimizer and its full-spectrum comparison budgets. The new contributions are:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Section 2, Theorem 2.1 and Corollary 2.3:} a uniform resolvent comparison between perforations and a cell potential, with error \texttt{C(1+M)\^{}(3/2)\ ell}, and first-\texttt{k} spectral-sum error at most \texttt{2(1+E)\^{}2\ k\ eta} on a bounded energy window. The square cells have side \texttt{ell≤1}, lie inside an arbitrary bounded open filled domain, and confine each smooth finite hole cluster to the central disk of radius \texttt{ell/8}. The capacity of the \textbf{whole cluster}, relative to the disk of radius \texttt{ell/4}, is at most \texttt{M\ ell²}. There is no outer-boundary regularity assumption or within-cluster separation constant; the separated central cores and bounded capacity density remain essential. The optimizer consequence is activity \texttt{O\_(δ,M)(ell\ k)} and removed area \texttt{O\_M(ell²\ k)}. Lemma 2.4 separately controls bounded-potential exceptional cells by their area; it does not control arbitrary high-capacity holes that way.
+\item
+  \textbf{Section 3, Proposition 3.1 and Theorem 3.2:} the specified two-phase calibration now has an analytic growing-rank estimate. On expanding rounded squares with \texttt{k=floor(κL²)}, actual exponentially small circular holes realize the effective potential with sum error \texttt{C(L+k\ ell)}. Relative error tends to zero jointly as \texttt{L→∞} and \texttt{ell→0}. The Fermi level solves \texttt{a(μ−v₁)\_+\ +(1−a)(μ−v₂)\_+=4πκ}. The relocation example and Corollary 3.3 distinguish vanishing endpoint activity from positive integrated filling gain, excluding the specified arrays as global minimizers. This is an analytic calculation, not supplied numerical data.
+\item
+  \textbf{Section 4:} capacitary Poincaré gives an operator-norm mass bound for the entire occupied subspace and a conditional full-rank deletion test. Every part of \texttt{supp(1−χ)∩D}, including removed material and transition, must lie in controlled strong cells. Controlling only the transition does not bound lost mass; a collar crossing uncontrolled active material is also unpaid.
+\item
+  \textbf{Section 5:} the exact cutoff stiffness matrix retains the Gram matrix and all cross terms: \texttt{K=(ΛG+GΛ)/2+B}. A fixed normalized annulus has a positive cutoff cost; cutting each of \texttt{m} disjoint copies costs at least \texttt{c\_U\ m}. This rules out treating a positive cost per wavelength-scale cell as negligible across linearly many cells. Those annuli are not asserted to be optimizers or counterexamples.
+\item
+  \textbf{Section 6:} for area \texttt{A} and \texttt{h} smooth holes, a forest of at most \texttt{h} straight segments connects the complement to the exterior with length \texttt{L≤4√(Ah/π)}. Fixed-width collars give simply connected components and spectral cutoff cost \[
+  T\le\frac{8e}{\pi\sqrt\pi}\sqrt{AEh}+2eh.
+  \] Narrow passages may be removed completely and the resulting domain may be disconnected. Thus the roadmap's narrow-gap collar caveat is bypassed for this construction. With the explicitly imported simply connected counting theorem, \texttt{N\_V≤(√(AE/(4π))+√T)²}. Filling \texttt{o(k)} area and leaving \texttt{h=o(k)} holes suffices for the retained fixed-deficit contradiction. Conversely, the argument forces at least \texttt{c\ δ⁴k} holes on a retained optimizer, with an adjusted constant after negligible-area filling.
+\end{itemize}
+
+\textbf{First unresolved implication (Section 7):} arbitrary selected optimizers have not been decomposed into the controlled cells, provided with inactive transition collars, or reduced to \texttt{o(k)} holes by filling \texttt{o(k)} area. A linear density of wavelength-scale holes can still incur order-\texttt{k} cost. The separator and specified two-phase calibration are no longer wholly missing; the optimizer-dependent reduction that makes them effective is missing.
+
+\hypertarget{robin-execution-a-sufficient-instability-test}{%
+\subsection{Robin execution: a sufficient instability test}\label{robin-execution-a-sufficient-instability-test}}
+
+This source uses the finite-power objective and tie-breaking weights of its own roadmap, normalized by \texttt{λ\_k=1}, with a simple selected spectrum and \texttt{λ\_k\textless{}λ\_(k+1)}. It retains the stronger objective deficit \texttt{Ag\textless{}4πk(1−δ/2)}. Its statements about the Hessian do not automatically extend to multiple-spectrum limits.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Proposition 2.1 and Section 2.1:} the multiplier correction on strictly positive smooth boundary speeds is a nonnegative weighted harmonic energy, bounded by the squared extrema of the speed times its constant-speed value. An exact harmonic-product formula also covers general real speeds. In particular the correction cannot contribute the desired negative sign on positive constant--curvature trials.
+\item
+  \textbf{Lemmas 3.1--3.2:} the same variance controls the positive spectral Hessian, \texttt{0≤c\ ellᵀH\ ell≤(p−1)V}; the combined penalty is at most \texttt{(p+1)V/2}. A one-sided selected-pair estimate avoids adverse inverse selected-gap factors while retaining an optional favorable gap contribution.
+\item
+  \textbf{Theorem 4.1 and Sections 4.1--4.2:} an upper bound for the complete compensated Hessian uses the first \texttt{k} eigenpairs and harmonic extensions. It retains favorable complementary harmonic mass, a nonnegative finite penalty bracket, and every interaction in an explicit boundary trial-space matrix. Additional eigenpairs sharpen the favorable tail bound. A negative matrix direction suffices for instability; a nonnegative matrix neither proves stability nor refutes the original transfer target. The constant--curvature two-dimensional trial is explicit, but no negative numerical matrix is supplied. Remark 4.3 recovers the special rank-one mechanism.
+\item
+  \textbf{Section 5:} the filled-hole area satisfies \texttt{b/A\textgreater{}δ/(2−δ)} using the imported simply connected theorem. Stationarity gives total perimeter \texttt{P≤A} at \texttt{λ\_k=1}. A tube estimate and square bracketing give \[
+  P+\frac{8\pi^2}{\delta}(h+1)>\frac{\delta^2 A}{128\pi}.
+  \] These do not provide inradius, separation or a strict instability direction.
+\item
+  \textbf{Appendix A:} analytic finite-part, radial-disk, dilation and translation checks support the inherited response identities. The radial check uses the roadmap's notation \texttt{q(w)=∫\_D\textbar{}∇w\textbar{}²−λ∫\_D\ w²}; the supplied appendix does not redefine it locally.
+\end{itemize}
+
+\textbf{First unresolved implication (Section 6):} global minimality and the fixed deficit have not forced the full upper bound to be negative after accounting for the Robin budget, multiplier energy, finite penalties and favorable harmonic mass. Optional favorable selected-gap terms can also contribute. Absence of adverse inverse gaps in this upper bound is not uniformity as the lowest selected eigenvalue tends to zero, geometry degenerates, or \texttt{p,k} grow. ``Certificate'' names a sufficient analytic criterion, not an executed certificate for an actual optimizer.
+
+\hypertarget{spectral-window-surgery-replace-discarded-directions}{%
+\subsection{Spectral-window surgery: replace discarded directions}\label{spectral-window-surgery-replace-discarded-directions}}
+
+For fixed \texttt{0\textless{}δ\textless{}1/2}, replication permits \texttt{k≥16/δ}. Set \texttt{ell=floor(δk/8)}, \texttt{m=k−ell+1}, and \[
+F_k(D)=\sum_{j=1}^k w_j\lambda_j(D),\qquad
+w_j=\frac{\delta}{8k}+\frac{\mathbf1_{m\le j\le k}}{\ell}.
+\] Section 2 supplies the imported regular-optimizer mapping and retained rank-\texttt{m} deficit. A direct Yang-inequality argument bounds the spectral window. After normalizing \texttt{λ\_m(D)=1}, \[
+A<4\pi m(1-\delta/2),\quad 1\le\Lambda=\lambda_k(D)<4,
+\quad c=A/F_k(D),\quad c w_{\max}<65\pi/\delta,
+\] and \texttt{D} globally minimizes \texttt{cF\_k+\textbar{}·\textbar{}} over all nonempty bounded open competitors. Regularity need not be uniform in \texttt{k}, and no simple-spectrum assumption is made here.
+
+For an admissible Lipschitz cutoff \texttt{0≤χ≤1} with \texttt{χH₀¹(D)⊂H₀¹(V)}, write \[
+H=\operatorname{diag}(\lambda_1,\ldots,\lambda_k),\quad
+G_{ij}=\int_D\chi^2u_i u_j,\quad M=I-G,\quad
+Z_{ij}=\int_D|\nabla\chi|^2u_i u_j.
+\] Section 3 gives energy matrix \texttt{(HG+GH)/2+Z} and, when \texttt{G\textgreater{}0}, exact Ritz trace \texttt{tr\ H+tr(G\ensuremath{^{\mathrm{-1}}}Z)}. This is trace cancellation, not a separate bound for each eigenvalue.
+
+Section 4 chooses \texttt{Q=1\_0,t}, \texttt{R=I−Q}, and \texttt{r=rank\ R≤tr\ M/t}. Selecting from \texttt{M} alone makes \texttt{Q} commute with \texttt{G}; selecting from \texttt{M+Z} would not justify the calculation. Add \texttt{r} disjoint squares with first eigenvalue \texttt{Λ}, paying total area \texttt{2π²r/Λ}. The resulting competitor has \texttt{λ\_j(W)≥λ\_j(D)} for every \texttt{j≤k} and \[
+\sum_{j\le k}(\lambda_j(W)-\lambda_j(D))
+\le r\Lambda-\operatorname{tr}(RH)+\operatorname{tr}(G_Q^{-1}QZQ).
+\] These coordinate signs justify using \texttt{w\_max} despite unequal weights. With \texttt{β=A−\textbar{}V\textbar{}}, minimality gives the exact area budget \[
+\beta\le\frac{2\pi^2r}{\Lambda}
++c w_{\max}\bigl[r\Lambda-\operatorname{tr}(RH)
++\operatorname{tr}(G_Q^{-1}QZQ)\bigr].
+\] At \texttt{t=1/2}, this implies the rank-independent necessary inequality \[
+\beta\le\frac{2000}{\delta}
+\int_D\bigl[(1-\chi^2)+|\nabla\chi|^2\bigr]\rho_k,
+\qquad \rho_k=\sum_{j\le k}|u_j|^2.
+\] If \texttt{‖M‖≤1/2}, no replacement is needed and the stronger budget is \texttt{β≤2c\ w\_max∫\textbar{}∇χ\textbar{}²ρ\_k}. Section 5 supplies \texttt{ρ\_k≤eΛ/(4π)\textless{}e/π}. All densities refer to the original optimizer.
+
+\textbf{First unresolved implication (Section 6):} construct an admissible positive-area partial removal whose weighted cost is strictly less than \texttt{δβ/2000}, for at least one retained optimizer at every sufficiently large replicated rank. The forced outer-layer excess \texttt{\textbar{}D\^{}(16π/δ)\textbackslash{}D\textbar{}\textgreater{}δA/4} does not establish this. The comparison restores all \texttt{k} directions, allows disconnected competitors, need not open any hole, and uses no simply connected Pólya theorem. It is a different target from the earlier topology-opening surgery dichotomy.
+
+Appendix A preserves a complete rank-four small-annulus counterexample to normalized-eigenvalue monotonicity under filling: the spectral change is \texttt{O(ε⁴)} while the area loss is order \texttt{ε²}. This is not a Pólya counterexample. Appendix B gives the exact energy-space commutator form \texttt{⟨Cu,u⟩=4‖P\_anti\ u‖²}; consequently the proposed low-energy trace bound \texttt{tr(Π\_k\ C)≥4k/λ\_k} fails already at rank one on every nonempty bounded open domain. Neither appendix settles the optimizer selection problem.
+
+\hypertarget{source-preservation-and-verification}{%
+\subsection{Source preservation and verification}\label{source-preservation-and-verification}}
+
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Source\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+SHA-256 of both incoming and retained source\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Capacity\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{1aefaf60f50b455513cb80a592d470c9829eb0a22c996b53fc348602e4308680}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Robin\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{c10b8c67a64a8ad39a267467a09acd72dd1942aba1810371439e42e2e93d2103}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Spectral window\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\texttt{2a80de8b257ffc11b317cb01ca8d28689eed771cb75c4037b267d744e49b365c}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Complete incoming-source reading and bounded comparisons with the capacity and Robin roadmaps and the relevant global-surgery arguments found no concrete mathematical error requiring a correction. The window trace/compression, coordinate signs, rank replacement and displayed budgets were checked at the algebraic level. These checks do not independently certify the uniform capacity argument, external optimizer regularity, inherited shape-response identities or every analytic dependency. External citations retain their supplied or previously recorded status; no fresh literature review or external-proof audit was performed.
+
+All three sources compiled in three passes from temporary working directories with shell escape disabled. The retained PDFs have 15, 9 and 12 pages respectively. Final logs contain no errors, undefined references/citations, missing glyphs or box warnings; their only warning concerns disabled shell escape. No detailed visual inspection was required. None of these manuscripts claims a missing computational companion. No eigensolve, spectral experiment, interval certificate, historical certificate replay or Lean build was run. Final checks matched all three retained sources against the pre-move SHA-256 values and checkpoint bytes; validated 756 local file/anchor references across the eight refreshed guides and this report; and found no whitespace errors. The before/after inventory showed only the three intake moves, this package, and the eight intended guide edits, apart from concurrently created files under the unrelated product-modulation investigation, which were left untouched. All other pre-existing project file contents were unchanged.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate every incoming manuscript, preserve its full content and clarify its contribution toward \texttt{\textbar{}Ω\textbar{}λ\_k≥4πk} for every nonempty bounded open planar set.
+\item
+  Status: integration completed; supplied analytic advances and conditional reductions, with full Pólya \textbf{open}.
+\item
+  Hypotheses, conventions, and domain or data regime: Friedrichs Dirichlet spectra with multiplicity; inclusive counts where used. Capacity comparison requires controlled cell cores and capacity density. Robin Hessians require the stated simple spectrum and stationarity. Window surgery allows multiplicities and arbitrary bounded open competitors. These are distinct optimizer classes/objectives.
+\item
+  Inputs read and canonical dependencies: all three complete supplied sources, both complete capacity/Robin roadmaps, relevant global-surgery arguments, their reports, and the project navigation, workflow, failure and handoff records. External inputs are identified above without a new audit.
+\item
+  Established result or first unresolved implication: the new estimates are recorded with their exact regimes; arbitrary optimizer decomposition, a strict Robin instability direction, and an inexpensive partial removal remain unproved.
+\item
+  Attempts ruled out, with the precise obstruction: positive per-cell costs do not vanish across linearly many cells; positive-speed multiplier correction cannot supply a negative sign; trace cancellation is not a coordinatewise bound; restored rank costs area; filling need not improve normalized eigenvalues; the proposed sharp low-energy commutator trace fails at rank one.
+
+\item
+  Numerical evidence and unavailable material: none supplied or generated; no optimizer, negative trial matrix or computational certificate is inferred from the word ``execution.''
+\item
+  Checks actually completed and their limits: full intake reading, bounded dependency/algebra comparisons, exact source identity, standalone three-pass builds, and final local navigation/scope checks. No full independent proof audit or numerical/formal verification.
+\item
+  Next decisive calculation or lemma: use global minimality and the fixed deficit to select a window optimizer admitting \texttt{∫{[}(1−χ²)+\textbar{}∇χ\textbar{}²{]}ρ\_k\textless{}δ(A−\textbar{}V\textbar{})/2000}; outer-layer excess alone does not provide that selection.
+\end{itemize}
+
+\end{document}

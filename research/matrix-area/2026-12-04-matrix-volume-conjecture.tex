@@ -1,0 +1,861 @@
+% Created: 2026-12-04
+% Edited: none
+% Supplied filename: polya_matrix_conjecture.tex
+% Supplied TeX SHA-256: 330539bf6c37104f46bc1b6e2e4191ee97daa68eb64908f5c71a8face068bb99
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{I}
+\newcommand{\nm}{n_-}
+\newcommand{\np}{n_+}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dA}{\,d^2z}
+\newcommand{\avg}{\operatorname{Av}}
+\newcommand{\Plya}{P\'olya}
+\title{A Matrix-Volume Conjecture and the Dirichlet \Plya\ Conjecture}
+\author{Research notes}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formulate a finite-dimensional conjecture concerning the integrated negative index of a quadratic matrix pencil and show that it implies the Dirichlet \Plya\ conjecture in every dimension. In the plane we consider a relaxation involving two matrices, characterized by positivity of a block matrix and of its partial transpose. We prove an exact variance identity, the sharp conjectured estimate in matrix rank two under a weaker hypothesis, and an unrestricted estimate with factor $3/2$. The latter factor is optimal for pointwise additive spectral-potential arguments. We also derive spectral-curve identities, establish local stability near normal equality configurations and compactness at the smallest hypothetical counterexample rank, and formulate dual rational-pencil and Blaschke-product problems. The general conjectures remain open in this investigation.
+\end{abstract}
+
+\section*{Status at intake}\label{sec:intake}
+The original manuscript is reproduced below. Three comparisons with earlier
+project results affect its conjectures and open problems.
+
+\begin{itemize}
+\item For the two-matrix relaxation, the
+\href{2026-11-19-momentum-holonomy.tex}{holonomy theorem} gives finite
+flat magnetic compressions with $A\ge B^*B$, $A\ge BB^*$ and
+$V_E(A,B)>\pi rE$. Scaling gives a counterexample to
+Conjecture~\ref{conj:relaxed} at $E=1$. Thus a bound on the contour
+discrepancy in \eqref{eq:periodtarget} requires additional hypotheses.
+The sharp bound for the positive matrix weights of
+Conjecture~\ref{conj:mv} remains open in the plane.
+\item The \href{2026-11-27-matrix-area-strict-improvement.tex}{integrated
+cubic trace identity} gives a universal $C<3/2$ with
+$V_E(A,B)\le C\pi rE$ under the same two inequalities.
+The pointwise additive-potential argument of
+Proposition~\ref{prop:potentialoptimal} has optimal area factor $3/2$.
+\item When $A=R^2I$ and $B=RT$ for a contraction $T$, a finite unitary
+dilation of $T$ realizes the pencil on sites of modulus $R$.
+The \href{2026-11-19-cyclic-momentum-inertia.tex}{circle theorem}
+therefore gives $V_E\le\pi rE$ at every energy. Combined with
+\eqref{eq:rounding}, this gives the fractional-part inequality
+\eqref{eq:fractionalpart} for the defect-one Blaschke measures in
+\eqref{eq:blaschke_measure}. The question about an arbitrary positive
+measure of integer mass in Section~\ref{sec:blaschke} has broader hypotheses.
+\end{itemize}
+The higher-dimensional results, spectral-curve formulas and variational
+arguments retain the status of supplied proofs. Their intake did not
+include an independent mathematical audit.
+
+\tableofcontents
+
+\section{The matrix conjecture and its spectral consequence}
+For a Hermitian matrix $K$, let $\nm(K)$ be the number of its strictly negative eigenvalues, counted with multiplicity. Write $\omega_d$ for the volume of the unit ball in $\R^d$.
+
+\begin{conjecture}[Matrix-volume conjecture]\label{conj:mv}
+Let $p_1,\ldots,p_m\in\R^d$ and let $M_1,\ldots,M_m$ be positive semidefinite $r\times r$ Hermitian matrices such that $\sum_jM_j=I$. Then
+\begin{equation}\label{eq:mv}
+ \int_{\R^d}\nm\left(\sum_j (|x-p_j|^2-1)M_j\right)\,dx
+ \leq r\omega_d.
+\end{equation}
+\end{conjecture}
+The constant is sharp: if the $M_j$ are mutually orthogonal projections, the integral is the sum of the volumes of unit balls counted with the corresponding ranks. By scaling, the threshold $1$ may be replaced by $E>0$, with right-hand side $r\omega_d E^{d/2}$.
+
+Write
+\begin{equation}\label{eq:generalpencil}
+ H(x)=|x|^2I-2\sum_{i=1}^d x_iB_i+A,\qquad
+ B_i=\sum_j p_{j,i}M_j,\quad A=\sum_j |p_j|^2 M_j.
+\end{equation}
+The moment matrices satisfy
+\begin{equation}\label{eq:variance_general}
+ C:=A-\sum_i B_i^2\geq0.
+\end{equation}
+Indeed, let $U:\C^r\to\bigoplus_j\C^r$ be the isometry $Uv=(M_j^{1/2}v)_j$, and let $D_i$ act on the $j$th summand as multiplication by $p_{j,i}$. Then $B_i=U^*D_iU$ and, putting $K_i=(I-UU^*)D_iU$,
+\begin{equation}\label{eq:dilation}
+ C=\sum_i K_i^*K_i,\qquad [B_i,B_j]=K_j^*K_i-K_i^*K_j.
+\end{equation}
+In particular, the variance and commutators cannot be treated as independent.
+
+\begin{proposition}\label{prop:polya}
+If \eqref{eq:mv} holds in dimension $d$, then for every bounded open $\Omega\subset\R^d$ the Dirichlet eigenvalues satisfy
+\[
+ N_\Omega(E):=\#\{j:\lambda_j(\Omega)\leq E\}
+ \leq \frac{\omega_d}{(2\pi)^d}|\Omega|E^{d/2}.
+\]
+More generally, if \eqref{eq:mv} holds with a factor $K$ on its right, the same factor occurs in the eigenvalue-counting bound.
+\end{proposition}
+\begin{proof}
+It suffices to work with smooth bounded domains: any fixed finite Dirichlet spectral subspace can be approximated in the form norm by compactly supported smooth functions, and hence by functions supported in an interior smooth subdomain.
+
+Let $P_L$ be the orthogonal projection onto the span $V_L$ of the Dirichlet eigenfunctions with eigenvalues at most $L^2$, and let $r_L=\dim V_L$. The form compression of $(-i\nabla-x)^2$ to $V_L$ is denoted by $H_L(x)$. Extending the eigenfunctions by zero and using the unitary Fourier transform, we obtain
+\[
+ H_L(x)=\int_{\R^d}|p-x|^2\,dM_L(p),\qquad
+ (dM_L)_{ij}=\overline{\widehat u_i(p)}\widehat u_j(p)\,dp,
+ \qquad \int dM_L=I.
+\]
+The second moments are finite. Approximation of $p$ by finite-valued functions in the weighted $L^2$ space with measure $\tr dM_L$ gives convergence of the first and second moments. The strict negative index is lower semicontinuous, so Fatou's lemma extends \eqref{eq:mv} to this operator-valued measure. Thus
+\begin{equation}\label{eq:compressedupper}
+ \int_{\R^d}\nm(H_L(x)-EI)\,dx\leq K\omega_dr_LE^{d/2}.
+\end{equation}
+Fix $0<E'<E$ and $0<\delta<1$, and set $m=N_\Omega(E')$. Choose an $m$-dimensional subspace $F\subset C_c^\infty(\Omega)$ on which the maximum Dirichlet Rayleigh quotient is strictly less than $E$. The modulated functions $v=e^{ix\cdot y}u$, $u\in F$, have the same Rayleigh quotients for $(-i\nabla_y-x)^2$ as $u$ has for $-\Delta$. Uniformly for $|x|\leq(1-\delta)L$,
+\[
+ \|(-\Delta_D-|x|^2)^2v\|=O_F(L^2)\|u\|.
+\]
+On $V_L^\perp$ the gap between $-\Delta_D$ and $|x|^2$ is bounded below by a fixed positive multiple of $L^2$. The spectral theorem therefore yields
+\[
+ \|(I-P_L)v\|=O_{F,\delta}(L^{-2})\|u\|,
+ \qquad \|\nabla(I-P_L)v\|=O_{F,\delta}(L^{-1})\|u\|.
+\]
+In particular, the error in the modulated form norm tends to zero uniformly. For sufficiently large $L$, the image $P_L e^{ix\cdot y}F$ has dimension $m$ and lies strictly below the threshold $E$. Hence \eqref{eq:compressedupper} gives
+\[
+ m\omega_d(1-\delta)^dL^d\leq K\omega_dr_LE^{d/2}.
+\]
+Weyl's law, $r_L/L^d\to\omega_d|\Omega|/(2\pi)^d$, and the limits $L\to\infty$, $\delta\downarrow0$, $E\downarrow E'$ give the assertion, including the non-strict counting convention.
+\end{proof}
+
+\section{The planar relaxation}\label{sec:planar}
+In dimension two, identify $\R^2$ with $\C$ and put $B=B_1+iB_2$. The moment conditions imply
+\begin{equation}\label{eq:admissible}
+ A\geq B^*B,\qquad A\geq BB^*.
+\end{equation}
+We call a pair $(A,B)$ satisfying \eqref{eq:admissible} admissible. The corresponding pencil is
+\begin{equation}\label{eq:H}
+ H(z)=|z|^2I-\bar zB-zB^*+A.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:factor}
+ H(z)=(zI-B)^*(zI-B)+A-B^*B
+       =(zI-B)(zI-B)^*+A-BB^*\geq0.
+\end{equation}
+Write $V_E(A,B)=\int_{\C}\nm(H(z)-EI)\dA$ and $V=V_1$.
+
+\begin{conjecture}[Planar two-matrix conjecture]\label{conj:relaxed}
+For every admissible pair of size $r$,
+\begin{equation}\label{eq:relaxed}
+ V(A,B)\leq\pi r.
+\end{equation}
+\end{conjecture}
+Equivalently, $V_E(A,B)\leq\pi rE$ for every $E>0$. By Proposition~\ref{prop:polya}, this implies planar \Plya. There is also a direct verification of admissibility for the spectral compressions: with $D_j=-i\partial_j$, take $A=P_L(-\Delta_D)P_L$ and $B=P_L(D_1+iD_2)P_L$ on $V_L$. For $u\in H^1_0(\Omega)$,
+\[
+ \|(D_1+iD_2)u\|^2=\|(D_1-iD_2)u\|^2=\|\nabla u\|^2,
+\]
+by integration by parts, or by zero extension and Plancherel. Contractivity of $P_L$ gives both inequalities in \eqref{eq:admissible}. Thus the two constraints arise from the two complex first-order factorizations of the planar Laplacian.
+
+We record several invariances and elementary facts. Translation by $z_0$ replaces $B$ by $B-z_0I$ and $A$ by $H(z_0)$, preserving admissibility and the two variance matrices. Unitary conjugation and rotations of the plane also preserve $V$. The function $V$ is nonincreasing in $A$ and additive under direct sums. For fixed $A,B$, the threshold determinant is a nonzero polynomial in $(\Re z,\Im z)$, with leading term $|z|^{2r}$. Its zero set has area zero. On bounded sets of matrix pairs all sublevel sets lie in a common disk, so $V$ is continuous in the matrix entries by dominated convergence. These observations also apply at any positive threshold.
+
+\subsection{Normal dilations and positivity of partial transposes}
+The distinction between Conjectures~\ref{conj:mv} and \ref{conj:relaxed} has a precise interpretation. By Schur complements, \eqref{eq:admissible} is equivalent to
+\begin{equation}\label{eq:ppt}
+ G=\begin{pmatrix}A&B\\B^*&I\end{pmatrix}\geq0,
+ \qquad G^\Gamma=\begin{pmatrix}A&B^*\\B&I\end{pmatrix}\geq0.
+\end{equation}
+Here $\Gamma$ denotes transposition on the first tensor factor of $\C^2\otimes\C^r$. This is the positive-partial-transpose (PPT) condition \cite{Peres,Horodecki}.
+
+If $A=\sum_j|p_j|^2M_j$, $B=\sum_jp_jM_j$ and $\sum_j M_j=I$, then
+\begin{equation}\label{eq:separable}
+ G=\sum_j\begin{pmatrix}|p_j|^2&p_j\\\bar p_j&1\end{pmatrix}\otimes M_j.
+\end{equation}
+Conversely, any separable $G$ of the block form in \eqref{eq:ppt} admits a decomposition of the form \eqref{eq:separable} with a possible additional summand $\diag(1,0)\otimes R$, $R\geq0$. To see this, split the first factors in a separable representation into rank-one terms and normalize their bottom-right entries to one whenever these entries are nonzero. The other terms contribute precisely to $R$. Thus a separable pair is an original moment pair with a possible positive addition to $A$, which only decreases $V$.
+
+The Peres--Horodecki theorem gives equivalence of PPT and separability in dimensions $2\otimes2$ and $2\otimes3$ \cite{Horodecki}, but not in $2\otimes4$ \cite{PHorodecki}. Consequently the two conjectures are equivalent for purposes of the estimate in ranks at most three. In higher rank the relaxation enlarges the admissible class.
+
+\begin{example}[An explicit nonseparable admissible pair]\label{ex:ppt}
+Let $B$ be the $4\times4$ shift with ones on the superdiagonal, and let
+\[
+ A=\begin{pmatrix}2&0&0&\sqrt2\\0&1&0&0\\0&0&1&0\\\sqrt2&0&0&2\end{pmatrix}.
+\]
+Both $C=A-B^*B$ and $C'=A-BB^*$ are rank-one positive matrices, with distinct ranges contained in the span of $e_1,e_4$. In any representation of $A,B$ by moments with a positive remainder $R$, the identities
+\[
+ \begin{split}
+ C'&=R+\sum_j(p_jI-B)M_j(p_jI-B)^*,\\
+ C&=R+\sum_j(p_jI-B)^*M_j(p_jI-B)
+ \end{split}
+\]
+force $R=0$ and, for $v\in\ran M_j$ and $p=p_j$,
+\[
+ (pI-B)v\in\ran C',\qquad (\bar p I-B^*)v\in\ran C.
+\]
+The middle coordinates imply $v_1=\bar p v_2$, $v_3=pv_2$, $v_4=p^2v_2$, and $|p|=1$ if $v\ne0$. But then $(pI-B)v=p^3v_2 e_4$, which cannot lie in $\ran C'$ unless $v=0$. This contradicts $\sum_jM_j=I$. Thus $G$ is PPT but not separable. This is an example of the strict enlargement of the class, not a counterexample to \eqref{eq:relaxed}.
+\end{example}
+
+\subsection{The averaged constraint is insufficient}
+The simultaneous inequalities in \eqref{eq:admissible} are substantially stronger than the single variance inequality $A\geq(B^*B+BB^*)/2$. The latter does not imply the conjectured bound.
+
+\begin{example}\label{ex:averaged}
+Take
+\[
+ B=\sqrt{9/5}\begin{pmatrix}0&1&0\\0&0&\sqrt2\\0&0&0\end{pmatrix},\qquad
+ A=\tfrac12(B^*B+BB^*)=\diag(9/10,27/10,9/5).
+\]
+By rotational covariance, $\det(H(z)-I)$ depends only on $s=|z|^2$, and direct expansion gives
+\[
+ \det(H(z)-I)=s^3-3s^2+\frac3{100}s-\frac{17}{125}.
+\]
+This is strictly negative for $0\leq s\leq3$: the term $s^2(s-3)$ is nonpositive, while the remaining terms have negative sum on that interval. Negativity persists on a slightly larger interval. Hence $V(A,B)>3\pi$.
+\end{example}
+In contrast, the averaged constraint suffices in rank two, as proved in Section~\ref{sec:ranktwo}.
+
+\section{Exact variance identities and dimensional effects}\label{sec:variance}
+We first derive an identity for the general pencil \eqref{eq:generalpencil}, assuming that $A\leq EI$. Write $B_\omega=\sum_i\omega_iB_i$ for $\omega\in S^{d-1}$ and introduce the Hermitian matrix
+\[
+ L_\omega=\begin{pmatrix}2B_\omega&(EI-A)^{1/2}\\(EI-A)^{1/2}&0\end{pmatrix}.
+\]
+For $t>0$, a Schur complement gives
+\[
+ \nm(tI_{2r}-L_\omega)=\nm(t^2I-2tB_\omega+A-EI).
+\]
+Integration in polar coordinates and the unitary equivalence of $L_{-\omega}$ and $-L_\omega$ yield
+\begin{equation}\label{eq:linearization}
+ \int_{\R^d}\nm(H(x)-EI)\,dx
+ =\frac1{2d}\int_{S^{d-1}}\tr |L_\omega|^d\,d\omega.
+\end{equation}
+The formula holds also for singular $EI-A$ (the Schur complement uses $tI$, not $EI-A$).
+
+\begin{theorem}[Planar variance identity]\label{thm:variance}
+For any planar pencil \eqref{eq:H}, with $A$ Hermitian, if $H(z_0)\leq EI$ at some point $z_0$, then
+\begin{equation}\label{eq:variance}
+ V_E(A,B)=\pi rE-\pi\tr(A-B^*B).
+\end{equation}
+In particular the sharp conjectured bound holds under this hypothesis for every admissible pair, and even under the averaged constraint.
+\end{theorem}
+\begin{proof}
+Translate $z_0$ to zero, noting that the variance is unchanged. In dimension two, \eqref{eq:linearization} is an integrated second moment. Since
+\[
+ \tr L_\omega^2=4\tr B_\omega^2+2\tr(EI-A),
+ \qquad \int_{S^1}\tr B_\omega^2\,d\omega
+ =\pi\tr(B_1^2+B_2^2)=\pi\tr B^*B,
+\]
+we obtain \eqref{eq:variance}. The averaged constraint implies $\tr(A-B^*B)\geq0$.
+\end{proof}
+The condition $H(z_0)\leq EI$ means that all spectral sublevel sets have a common point (with non-strict inequalities). This condition is not automatic, even for normal equality configurations with widely separated centers. In particular, the high-energy identity alone is not a proof of the conjecture at a fixed energy.
+
+\begin{proposition}[Four-dimensional identity]\label{prop:four}
+In dimension four, for the moment pencil \eqref{eq:generalpencil} with $A\leq EI$,
+\begin{equation}\label{eq:four}
+ \frac1{\omega_4}\int_{\R^4}\nm(H(x)-EI)\,dx
+ =\tr(EI-C)^2-\frac13\sum_{i<j}\|[B_i,B_j]\|_{\HS}^2.
+\end{equation}
+In particular the conjectured estimate holds.
+\end{proposition}
+\begin{proof}
+Let $D=EI-A$ and $S=\sum_i B_i^2$. The fourth moment of the linearization is
+\[
+ \tr L_\omega^4=16\tr B_\omega^4+16\tr(B_\omega^2D)+2\tr D^2.
+\]
+The normalized spherical averages satisfy $4\avg_{S^3} B_\omega^2=S$ and
+\[
+ 8\avg_{S^3}\tr B_\omega^4
+ =\tr S^2-\frac13\sum_{i<j}\|[B_i,B_j]\|_{\HS}^2.
+\]
+The latter follows by contracting the fourth moment tensor
+$\avg\omega_i\omega_j\omega_k\omega_l=(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})/24$
+and using cyclicity of trace. Substituting in \eqref{eq:linearization} proves \eqref{eq:four}. Since $0\leq C\leq A\leq EI$, its right-hand side is at most $rE^2$.
+\end{proof}
+The distinction between even and odd dimensions is visible in \eqref{eq:linearization}: even dimensions give polynomial trace identities, odd dimensions absolute matrix moments. No general sign decomposition in higher even dimensions is established here.
+
+\subsection{Other cases of the conjecture in general dimension}
+If the $B_i$ commute, then $H(x)\geq\sum_i(x_iI-B_i)^2$, which is simultaneously diagonalizable and gives the bound. In particular the conjecture holds in dimension one. It also holds for arbitrary dimension when the momenta lie in an affine subspace of codimension at least two. Indeed, after a Euclidean motion, write $x=(u,v)\in\R^s\times\R^{d-s}$ and $H(x)=H_s(u)+|v|^2I$. Then
+\[
+ \int_{\R^d}\nm(H(x)-EI)\,dx
+ =\omega_{d-s}\int_{\R^s}\tr(EI-H_s(u))_+^{(d-s)/2}\,du.
+\]
+The exponent is at least one, and the trace Jensen inequality for the convex scalar function $(E-t)_+^{(d-s)/2}$, applied to the moment representation, gives the desired estimate. Here trace Jensen follows by applying ordinary Jensen to the weights $\langle M_jv,v\rangle$ in an orthonormal eigenbasis of $H_s(u)$.
+
+This effective-dimension argument gives a rank-dependent criterion: after translation all $B_i$ may be made traceless, so their real linear span has dimension at most $r^2-1$ (at most $r(r+1)/2-1$ for real symmetric matrices). Rotate coordinates to make the remaining $B_i$ vanish. Projecting the momenta onto the effective directions decreases $A$ while preserving these first moments. The preceding argument proves the conjecture for $d\geq r^2+1$, or for $d\geq r(r+1)/2+1$ in the real symmetric case.
+
+For a fixed configuration, embedding the momenta in two additional dimensions gives the exact identity
+\[
+ V_{d+2}(E)=\pi\int_0^E V_d(s)\,ds,
+ \qquad V_d(E)=\int_{\R^d}\nm(H(x)-EI)\,dx.
+\]
+This is simply transverse integration and expresses dimension raising as a Riesz mean. In particular the supremum of the normalized ratio $V_d(E)/(r\omega_d E^{d/2})$ cannot increase under this embedding.
+
+Finally, suppose $|p_j|=R$ for all $j$, so that $A=R^2I$, and assume $E\geq R^2$. Then \eqref{eq:linearization} reduces to
+\[
+ \frac1{2d}\int_{S^{d-1}}\tr f(B_\omega)\,d\omega,
+ \qquad
+ f(b)=(\sqrt{E-R^2+b^2}+b)^d+(\sqrt{E-R^2+b^2}-b)^d.
+\]
+The function $f$ is convex: expand the even binomial terms, each of which is even and convex (on $b\geq0$ it is a product of nonnegative, nondecreasing convex functions). Trace Jensen and the scalar translated-ball identity now prove the sharp bound. This argument requires the common-sphere assumption and the energy restriction; it does not establish a corresponding theorem for arbitrary unequal radii in a common ball in all dimensions.
+
+\section{The sharp rank-two result}\label{sec:ranktwo}
+\begin{theorem}\label{thm:ranktwo}
+For $2\times2$ matrices, the averaged condition
+\begin{equation}\label{eq:avg}
+ A\geq\tfrac12(B^*B+BB^*)
+\end{equation}
+suffices to imply $V(A,B)\leq2\pi$.
+\end{theorem}
+\begin{proof}
+Translate so that $\tr B=0$. Write $B=X+iY$ with traceless Hermitian $X,Y$. A rotation of the complex plane makes $X,Y$ orthogonal in the Hilbert--Schmidt inner product; unitary conjugation then gives
+\[
+ B=a\sigma_1+ib\sigma_2,\qquad a\geq b\geq0,
+\]
+where $\sigma_1,\sigma_2$ are Pauli matrices. Since $X^2+Y^2=(a^2+b^2)I$, monotonicity allows us to take $A=(a^2+b^2)I$. When $a^2+b^2\leq1$ the result is Theorem~\ref{thm:variance}.
+
+Suppose $a^2+b^2>1$. At $z=te^{i\theta}$, $t\geq0$, the eigenvalues of $H(z)$ are
+\[
+ t^2+a^2+b^2\pm2t\sqrt{a^2\cos^2\theta+b^2\sin^2\theta}.
+\]
+Only the lower branch contributes. Its radial sublevel interval, when nonempty, has endpoints $\beta\pm\sqrt{1-a^2-b^2+\beta^2}$, where $\beta=\sqrt{a^2\cos^2\theta+b^2\sin^2\theta}$. Both endpoints are nonnegative. Integrating gives
+\begin{equation}\label{eq:ranktwoint}
+ V=8\int_0^{\pi/2}
+ \sqrt{a^2\cos^2\theta+b^2\sin^2\theta}
+ \sqrt{(1-a^2\sin^2\theta-b^2\cos^2\theta)_+}\,d\theta.
+\end{equation}
+If $a\leq1$, both radicands are nonnegative and their geometric mean is bounded by their arithmetic mean
+$\tfrac12(1+(a^2-b^2)\cos2\theta)$. Integration gives $V\leq2\pi$.
+
+If $a>1$ and $b\geq1$, the integral vanishes. Otherwise substitute $s=\sqrt{a^2-b^2}\sin\theta$. Then
+\[
+ V=8\int_0^{\sqrt{1-b^2}}
+ \frac{\sqrt{a^2-s^2}}{\sqrt{a^2-b^2-s^2}}
+ \sqrt{1-b^2-s^2}\,ds.
+\]
+Since $a^2>1$,
+\[
+ \frac{a^2-s^2}{a^2-b^2-s^2}
+ =1+\frac{b^2}{a^2-b^2-s^2}
+ \leq1+\frac{b^2}{1-b^2-s^2}
+\]
+in the interior of the integration interval. Thus the integrand is bounded by $\sqrt{1-s^2}$, and $V\leq8\int_0^1\sqrt{1-s^2}\,ds=2\pi$.
+\end{proof}
+Example~\ref{ex:averaged} shows that the weaker hypothesis \eqref{eq:avg} cannot be used in arbitrary rank.
+
+\begin{corollary}\label{cor:clifford}
+In arbitrary rank, the conjectured bound holds under \eqref{eq:avg} if
+\begin{equation}\label{eq:central}
+ [B,B^*B+BB^*]=0.
+\end{equation}
+In particular it holds for normal or square-zero $B$.
+\end{corollary}
+\begin{proof}
+Decrease $A$ to the averaged second moment. The eigenspaces of $B^*B+BB^*$ reduce $B$, and on each we have $B^*B+BB^*=cI$. Hence $[B^2,B^*]=0$ and $B^2$ is normal and commutes with $B,B^*$. Decompose further into reducing spaces on which $B^2$ is scalar. For $B=X+iY$, the operators $X^2,Y^2,XY+YX$ are now scalar. Every irreducible block of two such Hermitian generators has dimension at most two: if $X$ is not scalar, its eigenvalues are $\pm a$ with $a>0$, and subtracting a suitable scalar multiple of $X$ from $Y$ gives a Hermitian operator anticommuting with $X$ and having scalar square. If this operator is nonzero, it pairs the two eigenspaces of $X$ isometrically up to a scalar; choosing orthonormal paired bases yields two-dimensional reducing blocks. The scalar cases are immediate. Apply Theorem~\ref{thm:ranktwo} and add the block estimates.
+\end{proof}
+
+\section{Logarithmic trace potentials}\label{sec:potential}
+Set $\partial=\partial_z$, $\bar\partial=\partial_{\bar z}$, so that $\partial\bar\partial=\Delta/4$. The function
+\[
+ f(t)=\begin{cases}t,&0\leq t\leq1,\\1+\log t,&t\geq1\end{cases}
+\]
+has the property that $\Phi(z)=\tr f(H(z))$ has logarithmic growth $2r\log|z|+r+O(|z|^{-1})$ at infinity. Its total Laplacian is therefore
+\begin{equation}\label{eq:mass}
+ \int_{\C}\partial\bar\partial\Phi\dA=\pi r.
+\end{equation}
+Indeed, outside a large disk $\Phi=r+\log\det H$ and its radial derivative is $2r/|z|+O(|z|^{-2})$. The function is locally $C^{1,1}$, and the Laplacian is integrable. In the scalar case, $H(z)=|z-b|^2+c$ with $c\geq0$, direct differentiation gives $\partial\bar\partial f(H)=1$ below the threshold and $c/H^2$ above it. Thus the scalar count is pointwise dominated by the Laplacian.
+
+For the matrix case, at each fixed $z$ diagonalize $H(z)$, write its eigenvalues as $h_i$, and let $T=B-zI$ in that eigenbasis. Put $g=f'$. The two factorizations \eqref{eq:factor} imply
+\begin{equation}\label{eq:contractions}
+ T^*T\leq H,\quad TT^*\leq H,\qquad
+ TH^{-1}T^*\leq I,\quad T^*H^{-1}T\leq I
+\end{equation}
+where $H$ is invertible. The divided-difference differentiation formula is
+\begin{equation}\label{eq:divdiff}
+ \partial\bar\partial\tr f(H)
+ =\sum_i g(h_i)-\sum_{i,j}\frac{g(h_i)-g(h_j)}{h_j-h_i}|T_{ij}|^2.
+\end{equation}
+Diagonal quotients are interpreted as $-g'(h_i)$. For smooth $f$, this follows by differentiating $\tr g(H)\partial H$ and using $\partial H=-T^*$, $\bar\partial H=-T$, $\partial\bar\partial H=I$. For the piecewise smooth functions used here, the same identity holds almost everywhere by local smooth approximation. The sets where $\det H$ or a threshold determinant vanishes have area zero.
+
+For the first choice of $f$, formula \eqref{eq:divdiff} becomes
+\begin{equation}\label{eq:gap}
+ \partial\bar\partial\Phi-\nm(H-I)
+ =\sum_{h_i>1}\frac1{h_i}-\sum_{i,j}
+ \frac{g(h_i)-g(h_j)}{h_j-h_i}|T_{ij}|^2.
+\end{equation}
+This expression vanishes if all $h_i<1$, and is nonnegative if all $h_i>1$, by \eqref{eq:contractions}. However, mixed-threshold terms prevent pointwise domination. For example, at $z=0$ for
+\begin{equation}\label{eq:localcounter}
+ B=\begin{pmatrix}0&\sqrt3/2\\\sqrt3/2&0\end{pmatrix},\qquad A=\diag(3/4,4),
+\end{equation}
+the admissibility constraints hold, but \eqref{eq:gap} equals $-5/52$. In particular, the conjecture is not a direct consequence of the subharmonicity of $\Phi$. (Subharmonicity itself follows from \eqref{eq:contractions}: the divided difference for $g(t)=\min(1,1/t)$ is bounded by $g(a)/b$, since $tg(t)$ is nondecreasing.)
+
+\begin{theorem}[Universal trace-potential bound]\label{thm:potential}
+For every admissible pair,
+\begin{equation}\label{eq:threehalves}
+ V(A,B)\leq\frac32\pi r.
+\end{equation}
+Consequently, $\lambda_j(\Omega)\geq (2/3)4\pi j/|\Omega|$ for every bounded planar Dirichlet domain.
+\end{theorem}
+\begin{proof}
+We use a different primitive with derivative $g(t)=\min(7/9,1/t)$. If nonnegative functions $u,v$ satisfy, for $a,b>0$,
+\begin{equation}\label{eq:certificate}
+ 2\frac{g(a)-g(b)}{b-a}\leq u(a)+u(b)+\frac{v(a)}b+\frac{v(b)}a,
+\end{equation}
+then multiplying by $|T_{ij}|^2$ and summing, the four contraction inequalities \eqref{eq:contractions} give
+\begin{equation}\label{eq:potentialestimate}
+ \partial\bar\partial\tr f(H)\geq\sum_i\big(g(h_i)-h_i u(h_i)-v(h_i)\big).
+\end{equation}
+Choose
+\[
+ u(t)=\begin{cases}1/(9t),&t<1,\\7/(9t),&1\leq t\leq9/7,\\0,&t>9/7,\end{cases}
+ \qquad v(t)=\begin{cases}0,&t\leq9/7,\\1/t,&t>9/7.\end{cases}
+\]
+Then $g(t)-tu(t)-v(t)=(2/3)\mathbf1_{t<1}$. To check \eqref{eq:certificate}, if both arguments are at most $9/7$ the left side is zero, and if both exceed $9/7$ it is an equality. For $a\leq9/7<b$, multiply by $ab(b-a)$. The difference of right and left sides becomes, respectively,
+\[
+ \begin{cases}
+ b+a+b^2/9-5ab/3,&a<1,\\
+ b+a+7b^2/9-7ab/3,&1\leq a\leq9/7.
+ \end{cases}
+\]
+The first is at least $(b-3)^2/9$, the second at least $(7/9)(b-9/7)^2$, by minimizing in $a$ over the respective intervals. Thus \eqref{eq:potentialestimate} gives the pointwise inequality
+\[
+ \partial\bar\partial\tr f(H)\geq\tfrac23\nm(H-I),\qquad
+ f(t)=\begin{cases}7t/9,&t\leq9/7,\\1+\log(7t/9),&t\geq9/7.\end{cases}
+\]
+Its total Laplacian is again $\pi r$, as in \eqref{eq:mass}. Integrate and apply Proposition~\ref{prop:polya}.
+\end{proof}
+The planar eigenvalue constant in Theorem~\ref{thm:potential} agrees with the bound obtained in \cite{Speciel} by a different trace identity. The theorem here is a bound for the larger finite-dimensional class; it does not improve that eigenvalue constant.
+
+\begin{proposition}[Optimality within additive pointwise potentials]\label{prop:potentialoptimal}
+Suppose $f$ is $C^1$ and piecewise $C^2$ on $[0,\infty)$, with $f(t)=\log t+O(1)$ at infinity. If
+\[
+ \partial\bar\partial\tr f(H)\geq c\,\nm(H-I)
+\]
+for every admissible pair in the distributional sense, with $c\geq0$, then $c\leq2/3$.
+\end{proposition}
+\begin{proof}
+Apply the inequality to $H(z)=|z|^2$. With $g=f'$, this implies that $tg(t)$ is nondecreasing. The logarithmic growth forces $tg(t)\leq1$: any larger value, by monotonicity, would give a larger logarithmic coefficient. For $1/3<a<1$, use
+\[
+ A=\diag(a,3a),\qquad B=\begin{pmatrix}0&\sqrt a\\\sqrt a&0\end{pmatrix}.
+\]
+At $z=0$, one eigenvalue is below one, whereas \eqref{eq:divdiff} gives $\partial\bar\partial\tr f(H)=2g(3a)$. Taking $a$ with $a,3a$ in the smooth intervals (or using the corresponding local limits) yields $c\leq2/(3a)$. Let $a\uparrow1$.
+\end{proof}
+The factor $3/2$ is thus sharp for this method, not necessarily sharp for the global matrix inequality.
+
+\begin{proposition}[Rigidity of spectral potentials]\label{prop:rigidity}
+Fix $r\geq2$. No continuous unitarily invariant function $F$ on positive semidefinite $r\times r$ matrices can satisfy simultaneously, for all admissible pairs,
+\[
+ \partial\bar\partial F(H(z))\geq\nm(H(z)-I),\qquad
+ F(H(z))=2r\log|z|+O(1)
+\]
+in the distributional sense and at infinity, respectively.
+\end{proposition}
+\begin{proof}
+Take $B=\diag(b_1,\ldots,b_r)$ and $A=B^*B$. The function
+\[
+ F\big(\diag(|z-b_j|^2)\big)-\sum_j f_0(|z-b_j|^2),
+ \qquad f_0(t)=\begin{cases}t,&t\leq1,\\1+\log t,&t\geq1,\end{cases}
+\]
+is subharmonic and bounded above on $\C$, hence constant. For arbitrary $h_j\geq0$, choose $R$ large and a point $w$ with $|w|=R$. Choose $b_j$ on the circle of radius $R$ centered at $w$ such that $|b_j|^2=h_j$; this is possible if $\sqrt{h_j}\leq2R$. Evaluating the constant function at $0$ and $w$ shows
+\[
+ F(\diag(h_j))-\sum_j f_0(h_j)=F(R^2I)-rf_0(R^2).
+\]
+Taking all centers coincident shows that the right side is independent of $R$. Unitary invariance forces $F(H)=\tr f_0(H)+\mathrm{const}$. The counterexample \eqref{eq:localcounter}, with diagonal scalar blocks appended if necessary, contradicts the assumed pointwise inequality.
+\end{proof}
+Thus a sharp potential argument must either use additional data beyond the spectrum of $H(z)$, or exploit global compensation rather than pointwise curvature.
+
+\section{Spectral curves and their signed area}\label{sec:curves}
+The boundary of the spectral sublevel sets is contained in the real algebraic curve $\det(H(z)-EI)=0$. Complexify $\bar z$ to an independent variable $w$; the resulting spectral curve is
+\begin{equation}\label{eq:curve}
+ \det\big((zI-B)(wI-B^*)+A-BB^*-EI\big)=0.
+\end{equation}
+Away from $\sigma(B)$, the coordinate $w$ is an eigenvalue of the meromorphic matrix function
+\begin{equation}\label{eq:schwarz}
+ W_E(z)=B^*+(zI-B)^{-1}(EI-A+BB^*).
+\end{equation}
+The real locus $w=\bar z$ is analogous to a Schwarz function, now with multiple algebraic branches. Determinantal Schwarz functions and related positivity constraints occur in the theory of quadrature domains; see, for example, \cite{GustafssonPutinar}. No quadrature-domain representation is assumed here.
+
+At a regular threshold, orient the boundaries of the eigenvalue sublevel sets $\{z:h_j(z)<E\}$ positively, and lift them to the spectral curve, counting multiplicities. If $\gamma_E$ denotes the resulting cycles, Green's formula reads
+\begin{equation}\label{eq:area_curve}
+ V_E(A,B)=\frac1{2i}\int_{\gamma_E}w\,dz.
+\end{equation}
+In contrast, let $\Gamma_\infty$ denote the total lift of a sufficiently large positively oriented circle to the sheets of the meromorphic eigenvalue function \eqref{eq:schwarz}. The expansion
+\[
+ \tr W_E(z)=\tr B^*+\frac{rE-\tr(A-BB^*)}{z}+O(z^{-2})
+\]
+gives
+\begin{equation}\label{eq:residue}
+ \frac1{2i}\int_{\Gamma_\infty}w\,dz=\pi rE-\pi\tr(A-BB^*).
+\end{equation}
+Consequently, the conjecture amounts to controlling the additional contour contribution:
+\begin{equation}\label{eq:periodtarget}
+ \frac1{2i}\left(\int_{\gamma_E}w\,dz-\int_{\Gamma_\infty}w\,dz\right)
+ \leq \pi\tr(A-BB^*).
+\end{equation}
+This is not a formal consequence of the residue theorem. The two cycles need not be homologous on the punctured spectral curve, and both periods and additional pole contributions can occur.
+
+\begin{example}[The residue need not dominate the area]\label{ex:period}
+Let $B=\diag(b,-b)$, $b>1$, and let $A=B^*B+\left(\begin{smallmatrix}c&d\\d&c\end{smallmatrix}\right)$ with $0<d<c$ and $c+d<1$. Then
+\[
+ H(z)-I=\begin{pmatrix}|z-b|^2-(1-c)&d\\d&|z+b|^2-(1-c)\end{pmatrix}.
+\]
+The diagonal negative regions are disjoint disks of total area $2\pi(1-c)$. On either circle the determinant equals $-d^2$, so the negative region extends strictly outside the disks, whereas it contains their interiors. Hence $V(A,B)>2\pi(1-c)$, which is the residue in \eqref{eq:residue}. This occurs even though $0<A-BB^*<I$. The full conjecture still holds because $B$ is normal.
+\end{example}
+
+\subsection{An explicit decomposition by radial roots}
+The contour discrepancy can also be written as a signed sum over the roots of a quadratic polynomial. Set $E=1$, $B_\omega=(\bar\omega B+\omega B^*)/2$ for $\omega\in S^1$, and
+\[
+ Q_\omega(t)=t^2I-2tB_\omega+A-I.
+\]
+Assume initially that $I-A$ is nonsingular and that the $2r$ roots of $\det Q_\omega$ are simple for almost every $\omega$. These generic assumptions suffice for the following rootwise description. At a real root $t_j$ let $v_j$ be a unit null vector and put
+\[
+ \varepsilon_j=\operatorname{sgn}\langle Q_\omega'(t_j)v_j,v_j\rangle.
+\]
+The negative index changes by $-\varepsilon_j$ at the crossing. Polar integration and integration by parts, using both directions on each line, give
+\begin{equation}\label{eq:rootarea}
+ V=\frac14\int_{S^1}\sum_{t_j\in\R}\operatorname{sgn}(t_j)\varepsilon_jt_j^2\,d\omega.
+\end{equation}
+Call a real root unfavorable if $t_j\varepsilon_j<0$; these crossings delimit the inner endpoints of radial negative intervals. The companion matrix
+\[
+ L_\omega=\begin{pmatrix}2B_\omega&I-A\\I&0\end{pmatrix}
+\]
+has all $2r$ roots as its eigenvalues, and $\tr L_\omega^2=4\tr B_\omega^2+2\tr(I-A)$. Thus:
+
+\begin{proposition}[Radial deficit identity]\label{prop:radial}
+Under the generic assumptions above,
+\begin{equation}\label{eq:radialdeficit}
+ \pi r-V=\pi\tr(A-B^*B)
+ +\frac14\int_{S^1}\left(2\sum_{\text{unfavorable real}}t_j^2
+                  +\sum_{\text{nonreal}}t_j^2\right)d\omega.
+\end{equation}
+\end{proposition}
+The nonreal roots occur in conjugate pairs, making the sum real. Only nonreal roots can make the additional term negative. If all roots are real in almost every direction, the conjecture follows from the variance inequality. The identity is obtained by subtracting \eqref{eq:rootarea} from the integrated trace of $L_\omega^2$; no positivity of individual nonreal contributions is asserted.
+
+The number of potentially unfavorable sheets has an invariant interpretation. Put
+\[
+ J_\omega=\begin{pmatrix}0&I\\I&-2B_\omega\end{pmatrix},\qquad
+ K=\begin{pmatrix}I&0\\0&I-A\end{pmatrix}.
+\]
+Then $J_\omega L_\omega=K$ and $L_\omega^*K=KL_\omega$. The companion eigenvector $(tv,v)$ at a real root has $K$-norm $t\langle Q_\omega'(t)v,v\rangle$. A conjugate pair of simple nonreal eigenvalues has a two-dimensional invariant space on which $K$ has one positive and one negative direction: both eigenvectors are isotropic, and the cross pairing is nonzero by nondegeneracy and orthogonality to the remaining eigenspaces. Sylvester's law therefore gives
+\begin{equation}\label{eq:signature}
+ \#\{\text{unfavorable real roots}\}+\#\{\text{nonreal conjugate pairs}\}
+ =\nm(I-A).
+\end{equation}
+This is independent of $\omega$. If $t=a+ib$, $b\ne0$, is a nonreal root with unit null vector $v$, the scalar equation $\langle Q_\omega(t)v,v\rangle=0$ gives
+\[
+ a=\langle B_\omega v,v\rangle,\qquad a^2+b^2=\langle(A-I)v,v\rangle,
+\]
+so the conjugate pair contributes $4\langle B_\omega v,v\rangle^2-2\langle(A-I)v,v\rangle$ to \eqref{eq:radialdeficit}. A difficulty is that these vectors are not in general orthogonal in the original Hilbert-space metric. An estimate of their collective contribution by the variance would prove the conjecture.
+
+\subsection{Two unsuccessful monotonicity principles}
+A tempting strategy is to use Theorem~\ref{thm:variance} at high energy and prove that $V_E/E$ is nondecreasing in $E$. This is false even for original moment pairs. Take $A=I_4$ and let $B$ be the truncated shift of size four (the compression of a five-dimensional cyclic unitary shift). Its radial eigenvalues are $t^2+1-2t\cos(j\pi/5)$, $1\leq j\leq4$. With $b_j=\cos(j\pi/5)$ and $c_j=1-b_j^2$, for $c_1<E<c_2$ only the first branch contributes and
+\[
+ V_E=4\pi b_1\sqrt{E-c_1},\qquad
+ \frac{d}{dE}(V_E/E)=\frac{2\pi b_1(2c_1-E)}{E^2\sqrt{E-c_1}}.
+\]
+Since $2c_1<c_2$, the normalized volume decreases on a nonempty interval.
+
+Nor is there a sharp bound separately on every line. Write $B=X+iY$, $C_0=A-X^2-Y^2$, so $H(x+iy)=(xI-X)^2+(yI-Y)^2+C_0$ and admissibility is equivalent to $C_0\geq\pm i[X,Y]$. The proposed bound
+\[
+ \int_\R\nm(H(x+iy)-I)\,dx
+ \leq2\tr\sqrt{(I-(yI-Y)^2)_+}
+\]
+is false. For $X=\sigma_3/2$, $Y=\sigma_1/10$, $C_0=I/10$, both constraints hold. At $y=9/10$ the lower eigenvalue of $H-I$ is
+$x^2+17/100-\sqrt{x^2+81/2500}$, which is strictly negative on $[-4/5,4/5]$. The left side is at least $8/5$, but the right side equals $6/5$. The planar bound nevertheless holds by Theorem~\ref{thm:ranktwo}.
+
+\section{Local stability near normal equality configurations}\label{sec:local}
+The previous examples show why an exact residue formula does not, in general, give the full area. Near the normal equality class, however, the extra contour contribution is of lower order than the variance.
+
+\begin{theorem}\label{thm:local}
+Let $B_0$ be a fixed normal matrix and $A_0=B_0^*B_0$. As admissible $(A,B)$ tend to $(A_0,B_0)$, writing $\tau=\tr(A-B^*B)$, one has
+\begin{equation}\label{eq:localstability}
+ V(A,B)=\pi r-\pi\tau+o(\tau).
+\end{equation}
+In particular the sharp conjectured inequality holds in a neighborhood of $(A_0,B_0)$. This includes repeated eigenvalues and intersecting or tangent limiting unit circles.
+\end{theorem}
+\begin{proof}
+The case $\tau=0$ is immediate: both variance matrices vanish, so $B$ is normal and equality holds. We may therefore consider sequences with $\tau>0$. The two variance matrices are positive with trace $\tau$, and hence
+\begin{equation}\label{eq:smallcomm}
+ \|B^*B-BB^*\|=O(\tau).
+\end{equation}
+Use ordered Schur decompositions grouping the eigenvalues of $B$ according to the distinct eigenvalues $b_1,\ldots,b_m$ of $B_0$. Write $B=D+R$, where $D$ is block diagonal and $R$ is strictly upper block triangular. The diagonal blocks $D_j$ converge to $b_jI$, and $R\to0$ (after subsequences of the unitary changes of basis, if necessary). The $(i,j)$ block of the commutator in \eqref{eq:smallcomm}, for $i<j$, is
+\[
+ D_i^*R_{ij}-R_{ij}D_j^*+O(\|R\|^2).
+\]
+The limiting Sylvester maps are multiplication by $\bar b_i-\bar b_j\ne0$, so their inverses are uniformly bounded. It follows that $\|R\|=O(\tau)$. Since $A=B^*B+(A-B^*B)$, the off-diagonal blocks of $A$ are also $O(\tau)$.
+
+Let $H^0$ be the block-diagonal part of $H$. Each diagonal block is admissible by compression. Translating the $j$th block by $b_j$ makes its constant coefficient tend to zero, so Theorem~\ref{thm:variance} applies for all sufficiently small perturbations. Summing those identities gives
+\begin{equation}\label{eq:blockvolume}
+ V(H^0)=\pi r-\pi\tau-\pi\|R\|_{\HS}^2=\pi r-\pi\tau+O(\tau^2).
+\end{equation}
+We now show $V(H)-V(H^0)=o(\tau)$. Both sublevel regions are supported in a fixed disk. There $H-H^0$ is off-block-diagonal and has norm $O(\tau)$. By eigenvalue perturbation, the count can differ only in the union of bands in which a block has an eigenvalue within $O(\tau)$ of one. Each such band has area $O(\tau)$: in polar coordinates centered at $b_j$, near the limiting unit circle the radial derivative of the $j$th block pencil is $2tI+o(1)$ uniformly, so all eigenvalues are uniformly strictly increasing in $t$. The same observation gives area $O(s)$ for a band of spectral width $s$ around one, uniformly in the perturbation.
+
+Choose $\eta\to0$ sufficiently slowly that $\tau=o(\eta)$ and the diagonal pencils converge to their limiting scalar pencils by $o(\eta)$ on the fixed disk. At a point where only one block is within $O(\tau)$ of the threshold and every other block is at distance at least $\eta$ from it, the complementary block remains invertible, with inverse norm $O(1/\eta)$. Its inertia is unchanged. The Schur complement changes the active diagonal block by only $O(\tau^2/\eta)$. Thus any count difference in these regions is confined to bands of area $O(\tau^2/\eta)=o(\tau)$.
+
+The remaining points of the original bands approach intersections of distinct limiting unit circles: some other block is within $\eta$ of the threshold there. On the active band, the angular measure of such points tends to zero, because two distinct circles have finitely many intersections, also when tangent. Multiplying by the $O(\tau)$ radial thickness proves that their area is $o(\tau)$. The difference of the counts is uniformly bounded by $r$, so these area estimates give the claimed difference of integrals. Combine with \eqref{eq:blockvolume}.
+\end{proof}
+
+\section{Compactness and variational conditions for counterexamples}\label{sec:compact}
+The admissible set is noncompact. Nevertheless, at the smallest rank where the conjecture might fail, escape to infinity can be excluded without losing the sharp constant.
+
+\begin{theorem}\label{thm:compactness}
+Suppose Conjecture~\ref{conj:relaxed} is false, and let $r$ be the smallest rank admitting a counterexample. Then the supremum of $V(A,B)$ over all admissible pairs of rank $r$ is attained and exceeds $\pi r$.
+\end{theorem}
+\begin{proof}
+Translate each pair so that $\tr B_n=0$. Theorem~\ref{thm:potential} bounds the supremum. Suppose a maximizing sequence is unbounded. Along a subsequence $L_n=\sqrt{\|A_n\|}\to\infty$, since $\|B_n\|^2\leq\|A_n\|$. After rescaling and passing to a further subsequence,
+\[
+ B_n/L_n\to B_\infty,\qquad A_n/L_n^2\to A_\infty,
+\]
+with an admissible limiting pair, $\|A_\infty\|=1$ and $\tr B_\infty=0$. The rescaled pencil is nonnegative in the limit. Its kernel at $\zeta$ is, by both factorizations \eqref{eq:factor}, contained in the common eigenspace
+\[
+ B_\infty v=\zeta v,\qquad B_\infty^*v=\bar\zeta v.
+\]
+These kernels reduce $B_\infty$ and are mutually orthogonal for distinct $\zeta$. Thus there are finitely many kernel centers $\zeta_j$, with multiplicities $m_j$ satisfying $\sum_jm_j\leq r$. No $m_j$ equals $r$: in that case $B_\infty=\zeta_jI$ and $A_\infty=|\zeta_j|^2I$, contradicting trace normalization and $\|A_\infty\|=1$.
+
+The negative-index region of the original pencils lies in $|z|\leq L_n+1$ by \eqref{eq:factor}. Uniform convergence on the rescaled bounded disk then implies that it concentrates in disks $|z-L_n\zeta_j|\leq\varepsilon_n L_n$ with $\varepsilon_n\to0$. If there are no kernel centers the negative index eventually vanishes.
+
+Translate the $j$th cluster to the origin and use the low and high eigenspaces of the translated constant coefficient $A$. These have dimensions $m_j$ and $r-m_j$, because $A/L_n^2$ converges, up to the basis change, to the limiting pencil at $\zeta_j$. In this decomposition,
+\[
+ A=\begin{pmatrix}A_{11}&0\\0&A_{22}\end{pmatrix},\qquad
+ B=\begin{pmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{pmatrix}.
+\]
+Throughout the cluster $|w|\leq\varepsilon_n L_n$, the high block $H_{22}(w)\geq cL_n^2 I$ for a fixed $c>0$. Both constraints give, for every low-block vector $v$,
+\[
+ \|B_{21}v\|^2\leq\langle H_{11}(w)v,v\rangle,\qquad
+ \|B_{12}^*v\|^2\leq\langle H_{11}(w)v,v\rangle.
+\]
+Indeed, these are the squared norms of the high components of $(B-wI)v$ and $(B-wI)^*v$, respectively. Since $H_{21}(w)=-\bar wB_{21}-wB_{12}^*$,
+\[
+ H_{12}(H_{22}-I)^{-1}H_{21}\leq C\frac{|w|^2}{L_n^2}H_{11}(w).
+\]
+The Schur complement of $H-I$ now implies, uniformly in the cluster,
+\begin{equation}\label{eq:relativeSchur}
+ \nm(H-I)\leq\nm(H_{11}-(1+o(1))I).
+\end{equation}
+Here the error is relative to the low pencil, which is essential at fixed energy. The diagonal pencil is admissible, and its size is $m_j<r$. The scaled conjecture at that rank bounds its full planar integral by $\pi m_j(1+o(1))$. Summing over clusters gives $\limsup V(A_n,B_n)\leq\pi\sum_jm_j\leq\pi r$, a contradiction.
+
+Thus a maximizing sequence can be chosen bounded after translation. The admissible set is closed, and the continuity of $V$ noted in Section~\ref{sec:planar} gives a maximizing pair.
+\end{proof}
+
+\subsection{Minimal variance and stationarity}
+By Theorem~\ref{thm:ranktwo}, a smallest-rank counterexample must have $r\geq3$. Its maximizer is irreducible (otherwise direct summation and minimality of rank apply), nonnormal, and separated locally from every fixed normal equality configuration by Theorem~\ref{thm:local}.
+
+We may also choose the maximizer with $A$ minimal in the Loewner order among common upper bounds of $B^*B$ and $BB^*$. Indeed, minimize $\tr A'$ over admissible $A'\leq A$ with $B$ fixed, a compact set. Monotonicity preserves the maximal volume. Set $C=A-B^*B$, $C'=A-BB^*$. Minimality implies
+\begin{equation}\label{eq:ranges}
+ \ran C\cap\ran C'=\{0\},\qquad \operatorname{rank} C+\operatorname{rank} C'\leq r.
+\end{equation}
+If the ranges had a nonzero common vector $v$, a small positive multiple of $vv^*$ could be subtracted from both matrices, contradicting minimality. Conversely, a nonzero common positive subtraction would have range in their intersection.
+
+There are additional first-variation conditions, conditional on regularity of the threshold curves. Assume that the eigenvalues equal to one along those curves are simple and have nonvanishing gradients. Write $\delta(H-I)$ for the matrix-valued coarea measure with the threshold eigenprojections as densities. Define
+\[
+ S=\int_{\C}\delta(H-I)\dA,\quad
+ T=\int_{\C} z\,\delta(H-I)\dA,\quad
+ U=\int_{\C}|z|^2\delta(H-I)\dA.
+\]
+The first variation is
+\begin{equation}\label{eq:firstvariation}
+ dV=-\tr(S\,dA)+2\Re\tr(T^*dB).
+\end{equation}
+The two constraints are convex matrix inequalities (equivalently the affine block constraints \eqref{eq:ppt}), with strictly feasible points. The multiplier conditions for a regular maximizer yield positive matrices $X,Y$ satisfying
+\begin{equation}\label{eq:kkt}
+ S=X+Y,\qquad T=BX+YB,\qquad XC=0,\qquad YC'=0.
+\end{equation}
+For example, these equations follow by adding the terms $\tr X(A-B^*B)+\tr Y(A-BB^*)$ to the objective in the first variation. The signs correspond to maximizing under positive-semidefinite constraints. Complementarity follows from positivity and vanishing of the trace pairings.
+
+Since $H\delta(H-I)=\delta(H-I)$, the moments satisfy $U-BT^*-B^*T+AS=S$. Substituting \eqref{eq:kkt} yields
+\begin{equation}\label{eq:secondmoment}
+ U=S+BXB^*+B^*YB.
+\end{equation}
+Scaling $(A,B)$ to $(t^2A,tB)$ changes $V$ to $t^2 V_{1/t^2}(A,B)$; stationarity at $t=1$ gives
+\begin{equation}\label{eq:scale}
+ V=\tr S.
+\end{equation}
+These are explicit necessary conditions for a regular extremizing spectral curve. No regularity theorem for arbitrary maximizers is proved here, and no rigidity conclusion has yet been deduced from \eqref{eq:ranges}--\eqref{eq:scale}. It would suffice to show that a hypothetical minimal-rank maximizer is normal, or more generally satisfies the centrality condition \eqref{eq:central}.
+
+\section{Blaschke products and circular arc counts}\label{sec:blaschke}
+Consider the scalar-second-moment class $A=R^2I$, $B=RT$, where $T$ is a contraction. The case $R\leq1$ follows from Theorem~\ref{thm:variance}; suppose $R>1$. At $z=te^{i\theta}$ the threshold pencil is
+\[
+ H(z)-I=(t^2+R^2-1)I-2Rt\Re(e^{-i\theta}T),
+\]
+where $\Re T=(T+T^*)/2$. This relates the spectral curves to the Hermitian parts that define numerical-range curves.
+
+Suppose $T$ is completely nonunitary and has defect one, $\operatorname{rank}(I-T^*T)=1$. Let $\lambda_1,\ldots,\lambda_r$ denote its eigenvalues, counted with multiplicity, and introduce the finite Blaschke product
+\[
+ F(\zeta)=\zeta\prod_{j=1}^r\frac{\zeta-\lambda_j}{1-\bar\lambda_j\zeta}.
+\]
+On the unit circle write $F(e^{i\phi})=e^{i\Theta(\phi)}$ with a continuous increasing lift. Then
+\begin{equation}\label{eq:blaschke_measure}
+ d\nu(\phi):=\frac{\Theta'(\phi)}{2\pi}\,d\phi
+ =\frac1{2\pi}\left(1+\sum_{j=1}^r
+ \frac{1-|\lambda_j|^2}{|e^{i\phi}-\lambda_j|^2}\right)d\phi,
+ \qquad \nu(S^1)=r+1.
+\end{equation}
+
+\begin{lemma}[Arc count for a defect-one contraction]\label{lem:arccount}
+For an arc $I_{\theta,\beta}=\{e^{i\phi}:\theta-\beta<\phi<\theta+\beta\}$, with $0<\beta<\pi$, whenever $\nu(I_{\theta,\beta})$ is not an integer,
+\[
+ \np\big(\Re(e^{-i\theta}T)-\cos\beta\,I\big)
+ =\lfloor \nu(I_{\theta,\beta})\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+The usual one-dimensional unitary dilation of a defect-one contraction admits a circle of unitary completions $U_\alpha$, whose eigenvalues solve $F(\zeta)=e^{i\alpha}$, up to reparametrization of $\alpha$. For completeness, take one unitary completion of size $r+1$ (obtained by completing the singular value decomposition of $T$) and multiply its last row by $e^{i\alpha}$. If $p(\zeta)=\det(\zeta I-T)$, the characteristic polynomial of the resulting completion has the form $\zeta p(\zeta)+e^{i\alpha}q(\zeta)$ with $\deg q\leq r$. Its zeros lie on the unit circle and its constant term is $e^{i\alpha}c$, $|c|=1$. Comparing coefficients of $e^{i\alpha}$ in the self-inversive identity for the characteristic polynomial gives $q(\zeta)=c\zeta^r\overline{p(1/\bar\zeta)}$. This proves the asserted Blaschke description.
+
+As $\alpha$ varies, the number of eigenvalues of $U_\alpha$ in the open arc takes both values $\lfloor m\rfloor$ and $\lceil m\rceil$, where $m=\nu(I_{\theta,\beta})$ is not an integer. This follows by counting the equally spaced points $\alpha+2\pi\mathbb Z$ in the lifted interval $(\Theta(\theta-\beta),\Theta(\theta+\beta))$. The Hermitian matrix $\Re(e^{-i\theta}T)$ is a codimension-one compression of $\Re(e^{-i\theta}U_\alpha)$. Interlacing places its count between the dilation count and that count minus one. Choosing the two completions that give the lower and upper counts proves the identity.
+\end{proof}
+
+For $z\in\C$ let $I_z=\{\zeta\in S^1:|R\zeta-z|<1\}$, an arc or the empty set. Applying Lemma~\ref{lem:arccount} yields
+\begin{equation}\label{eq:rounding}
+ \nm(H(z)-I)=\lfloor\nu(I_z)\rfloor\qquad\text{for almost every }z.
+\end{equation}
+The formula is immediate when the arc is empty; elsewhere the exceptional integer-mass loci have area zero, since for each direction $\theta$ the mass increases strictly with the half-width of the arc, which is strictly monotone on each of two radial intervals. By Fubini,
+\[
+ \int_{\C}\nu(I_z)\dA=\pi(r+1).
+\]
+Hence the sharp bound for this class is equivalent to
+\begin{equation}\label{eq:fractionalpart}
+ \int_{\C}\{\nu(I_z)\}\dA\geq\pi,
+\end{equation}
+where $\{t\}=t-\lfloor t\rfloor$ denotes fractional part. This is a geometric rounding problem for a sum of harmonic measures plus the uniform measure on the circle.
+
+One can ask a stronger question without reference to contractions. If $\mu$ is any positive measure of integer mass $r$ on $S^1$ and $\nu=d\phi/(2\pi)+\mu$, does \eqref{eq:fractionalpart} hold for every $R>1$? The answer is not established here, even for the particular measures \eqref{eq:blaschke_measure}. The equivalence above gives a precise scalar problem in harmonic measure and planar geometry, rather than an estimate for individual eigenvalue branches.
+
+\section{Dual rational pencils and determinantal measures}\label{sec:dual}
+The original moment conjecture (rather than its PPT relaxation) admits another useful formulation. Splitting positive matrices into rank-one summands, write
+\[
+ H(z)-I=U^*D(z)U,\qquad
+ D(z)=\diag\big(|z-p_j|^2-1\big)_{j=1}^m,
+\]
+where $U:\C^r\to\C^m$ is an isometry. Let $W:\C^{m-r}\to\C^m$ be an isometry onto the orthogonal complement of $\ran U$. Away from the circles of $D$ and the threshold set of its compression, the inverse Schur-complement formula gives
+\begin{equation}\label{eq:dualinertia}
+ \nm(U^*DU)+\nm(W^*D^{-1}W)=\nm(D).
+\end{equation}
+Indeed, in the decomposition $\ran U\oplus\ran W$, the Schur complement of $U^*DU$ has inverse $W^*D^{-1}W$; taking the inverse preserves the negative index. The exceptional sets have area zero.
+
+Integrating \eqref{eq:dualinertia} and observing that every diagonal entry of $D$ contributes exactly $\pi$ gives
+\begin{equation}\label{eq:dualvolume}
+ V(H)=m\pi-\int_{\C}\nm(W^*D(z)^{-1}W)\dA.
+\end{equation}
+In particular, the following conjecture is equivalent to the original planar moment conjecture.
+
+\begin{conjecture}[Rational-pencil lower bound]\label{conj:dual}
+Let $p_j\in\C$, $N_j\geq0$ be $k\times k$ matrices, and $\sum_jN_j=I_k$. Then
+\begin{equation}\label{eq:dualbound}
+ \int_{\C}\nm\left(\sum_j\frac{N_j}{|z-p_j|^2-1}\right)\dA\geq\pi k.
+\end{equation}
+\end{conjecture}
+The values on the pole circles can be disregarded. For the converse implication, split the $N_j$ into rank-one terms (repeating points if needed) and realize them as $W^*e_je_j^*W$. Complete $W$ to a unitary matrix with columns $U,W$ and apply \eqref{eq:dualvolume}. This also proves the equivalence when some weights vanish, after omitting zero summands.
+
+The codimension-one case is entirely scalar:
+\begin{conjecture}\label{conj:reciprocal}
+For arbitrary $p_j\in\C$, $w_j>0$, $\sum_jw_j=1$,
+\begin{equation}\label{eq:reciprocal}
+ \left|\left\{z\in\C:\sum_j\frac{w_j}{|z-p_j|^2-1}<0\right\}\right|\geq\pi.
+\end{equation}
+\end{conjecture}
+This would establish the original planar conjecture for every compression of a normal matrix of codimension one. It is reminiscent of level-set identities for sums of reciprocal functions on the real line, but here the poles lie on circles and no such identity has been obtained. Even this scalar case is left unresolved in these notes. A proof of the codimension-one case alone would not automatically prove the full matrix-valued bound.
+
+\subsection{Determinantal polynomials}
+The same dilation gives a probabilistic description of the algebraic curve. By Cauchy--Binet,
+\[
+ \det(U^*D(z)U)=\sum_{\substack{S\subset\{1,\ldots,m\}\\ |S|=r}}
+ |\det U_S|^2\prod_{j\in S}(|z-p_j|^2-1),
+ \qquad \sum_{|S|=r}|\det U_S|^2=1,
+\]
+where $U_S$ denotes the submatrix of the rows in $S$. Thus the determinant is the expected product of circle polynomials under a projection determinantal point process. More generally, the same formula with a variable threshold is the expected characteristic polynomial of the sampled scalar entries. Each sample has the exact integrated count $\pi r$, but passing to the zeros of the expectation does not commute with the negative index. An integrated interlacing inequality, if available, would prove the conjecture; ordinary pointwise interlacing does not provide it.
+
+\section{Further observations in general dimension}\label{sec:otherdim}
+The higher-dimensional conjecture cannot in general be relaxed to the operator variance inequality \eqref{eq:variance_general} alone. In dimension three, take the spin-two Hermitian angular momentum matrices $J_1,J_2,J_3$ on $\C^5$, so that $\sum_iJ_i^2=6I$ and $\omega\cdot J$ has eigenvalues $-2,-1,0,1,2$ for every unit vector $\omega$. Set $B_i=J_i$ and $A=6I$. The variance is zero, but at threshold $E=3$ only the lowest branch $(|x|-2)^2+2$ contributes. The negative region is the shell $1<|x|<3$, of volume $26\omega_3>15\sqrt3\,\omega_3=r\omega_3E^{3/2}$. The inequality $26>15\sqrt3$ is exact ($676>675$). These matrices cannot arise from a commuting moment dilation: by \eqref{eq:dilation}, zero variance would force all $K_i=0$ and hence all $B_i$ to commute.
+
+There is a useful differential identity for the integrated count in any dimension. Write $h_j(x)$ for the eigenvalues of a moment pencil, with unit eigenvectors $v_j(x)$, and assume for the computation that the relevant eigenvalue branches and levels are regular. Put $m_{j\ell}=\sum_i|\langle B_iv_j,v_\ell\rangle|^2$ and
+\[
+ \sigma_j=h_j-\tfrac14|\nabla h_j|^2
+ =\langle Cv_j,v_j\rangle+\sum_{\ell\ne j}m_{j\ell}.
+\]
+Differentiation gives $\Delta h_j=2d+8\sum_{\ell\ne j}m_{j\ell}/(h_j-h_\ell)$. The divergence theorem on the sublevel regions, summing over branches (the interactions with both endpoints below the threshold cancel), yields
+\begin{equation}\label{eq:deficitd}
+ 2E V_d'(E)-dV_d(E)
+ =2\int_{\R^d}\sum_j\delta(E-h_j)\sigma_j\,dx
+ -4\int_{\R^d}\sum_{h_j<E<h_\ell}\frac{m_{j\ell}}{h_\ell-h_j}\,dx.
+\end{equation}
+Here the delta terms are coarea integrals. This calculation identifies the two effects: positive variance and cross-threshold eigenvalue mixing. Since $E^{-d/2}V_d(E)\to\omega_dr$ as $E\to\infty$, one may integrate \eqref{eq:deficitd}, weighted by $E^{-1-d/2}$, to express the volume deficit. For a pair of eigenvalues $a<b$ both above the chosen lower integration threshold, the pair contribution has the sign of
+\[
+ a^{-1-d/2}+b^{-1-d/2}-\frac2{b-a}\int_a^b s^{-1-d/2}\,ds\geq0
+\]
+by convexity. If the pair straddles the threshold, the corresponding expression can be negative. The normal-dilation identities \eqref{eq:dilation} might provide the extra compensation, but no such estimate has been derived.
+
+\section{Open problems}
+\emph{The list below records the supplied manuscript's original questions.
+The \hyperref[sec:intake]{status at intake} identifies the counterexample
+to the two-matrix relaxation and the existing bound for the finite Blaschke
+measures. The rational-pencil problem for general positive weights remains open.}
+
+The results here do not prove \Plya's conjecture. The strongest unrestricted estimate for the relaxed planar class proved in these notes is \eqref{eq:threehalves}; the sharp bound is proved for matrix rank two and the Clifford-block extension, and whenever the pencil has a common point below the threshold. The exact high-energy variance identity and the local and compactness theorems suggest studying an actual extremizing spectral curve rather than every admissible curve. At present there are three precise unresolved problems:
+\begin{itemize}
+\item Control the nonreal-root contribution in \eqref{eq:radialdeficit}, equivalently the contour discrepancy in \eqref{eq:periodtarget}. The nonnormal extremizer identified by Theorem~\ref{thm:compactness} would be a natural starting point; regularity and rigidity of its threshold curves remain to be established.
+\item Prove the rational-pencil lower bound \eqref{eq:dualbound}, starting with the scalar problem \eqref{eq:reciprocal}. This retains the normal-dilation structure, unlike the PPT relaxation.
+\item Establish the harmonic-measure rounding inequality \eqref{eq:fractionalpart}, at least for the finite Blaschke measures \eqref{eq:blaschke_measure}.
+\end{itemize}
+The sharp constant is built into the area and trace identities. The main issue is collective compensation between spectral branches, rather than a pointwise bound for each branch. The failure of the sharp pointwise potential method (Propositions~\ref{prop:potentialoptimal} and \ref{prop:rigidity}), of energy monotonicity, and of linewise estimates explains why a global argument is necessary.
+
+\begin{thebibliography}{9}
+\bibitem{Peres}
+A.~Peres, \emph{Separability criterion for density matrices}, Phys. Rev. Lett. \textbf{77} (1996), 1413--1415.
+\href{https://doi.org/10.1103/PhysRevLett.77.1413}{doi:10.1103/PhysRevLett.77.1413}.
+\bibitem{Horodecki}
+M.~Horodecki, P.~Horodecki and R.~Horodecki, \emph{Separability of mixed states: necessary and sufficient conditions}, Phys. Lett. A \textbf{223} (1996), 1--8.
+\href{https://arxiv.org/abs/quant-ph/9605038}{arXiv:quant-ph/9605038}.
+\bibitem{PHorodecki}
+P.~Horodecki, \emph{Separability criterion and inseparable mixed states with positive partial transposition}, Phys. Lett. A \textbf{232} (1997), 333--339.
+\href{https://arxiv.org/abs/quant-ph/9703004}{arXiv:quant-ph/9703004}.
+\bibitem{GustafssonPutinar}
+B.~Gustafsson and M.~Putinar, \emph{Quadrature domains packing}, Constr. Approx. \textbf{64} (2026), 105--143.
+\href{https://doi.org/10.1007/s00365-026-09757-4}{doi:10.1007/s00365-026-09757-4}.
+\bibitem{Speciel}
+R.~Speciel, \emph{Planar Dirichlet eigenvalue bounds from a trace identity}, preprint (2026).
+\href{https://arxiv.org/abs/2610.05636}{arXiv:2610.05636}.
+\end{thebibliography}
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Conjecture~\ref{conj:mv} bounds the
+integrated strict negative index for finite positive matrix weights by
+$r\omega_d E^{d/2}$. Proposition~\ref{prop:polya} gives its implication
+for Dirichlet counting on bounded open sets in dimension $d$.
+\item[Status.] Open for general genuine planar moments. The sharp planar
+two-matrix relaxation is refuted. The higher-dimensional transfer and
+special cases are supplied analytic arguments.
+\item[Hypotheses, conventions, and domain or data regime.] The weights
+sum to $I_r$. The relaxed planar class requires only \eqref{eq:admissible}.
+Matrix counts are strict, with multiplicity. The Dirichlet count in
+Proposition~\ref{prop:polya} includes the endpoint.
+\item[Inputs read and canonical dependencies.] The supplied manuscript,
+the holonomy, cubic trace and circle theorems linked at intake, and the
+\href{2026-11-24-fixed-grid-matrix-area-handoff.tex}{inverse-pencil
+reduction} for positive matrix weights.
+\item[Established result or first unresolved implication.] The rational
+lower bound \eqref{eq:dualbound} is equivalent to the genuine planar
+area conjecture. Even the scalar lower bound \eqref{eq:reciprocal} is
+open for four general sites.
+\item[Attempts ruled out, with the precise obstruction.] Finite flat
+magnetic compressions have a strict area surplus under both relaxed
+moment inequalities. In Proposition~\ref{prop:potentialoptimal}, a
+pointwise additive potential with logarithmic coefficient one can
+dominate at most $2/3$ of the count uniformly.
+\item[Files created or changed.] The incoming manuscript is housed in
+this dated run. Its original filename and source digest are in the TeX
+header.
+\item[Numerical evidence and unavailable material.] The incoming
+manuscript includes analytic calculations and no companion data.
+The clock-cell and arc certificates belong to the linked earlier work.
+\item[Checks actually completed and their limits.] The hypotheses and
+conventions of the three comparisons at intake were matched to their
+sources. The incoming proofs and the earlier certificates retain their
+original verification status.
+\item[Next decisive calculation or lemma.] Test the scalar inverse-area
+bound on the \href{2026-11-27-concentrating-weights-and-four-site-compactness.tex}
+{compact four-site family}, allowing one imbalance in the opposite pairs.
+\end{description}
+\end{document}

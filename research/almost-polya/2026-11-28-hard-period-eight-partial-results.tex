@@ -1,0 +1,1198 @@
+% Created: 2026-11-28
+% Edited: 2026-12-10
+% Supplied return: 2026-11-28-hard-period-eight-partial-results.tex
+% Original TeX SHA-256: 7537877ce0146a5a0a9e28e5e9a262ba1addb4dcb1ee95a8a9d165f6137b5565
+% Embedded check_geometry.py SHA-256: bdf9a50462c70505615b9240a7abdd2bcf48c8031d8fdc44304828b0ad4b98c2
+% Embedded check_fourier_benchmarks.py SHA-256: 5b2ecf910343666b086e5f0308f8f7740dee92939db59163e7e0a9a4c53c01e0
+% Standalone note. The original handoff is unchanged.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathcal N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\emergencystretch}{2em}
+\title{The hard Dirichlet count at period eight:\\ geometric and Fourier reductions}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the inclusive Bloch-averaged Dirichlet count on the square
+flat torus of side eight, we prove the sharp Weyl upper bound at
+energy $9999/10000$ for every open material set of area fraction
+at most $123/250$. The proof combines area-bisecting cuts, the
+motion of the second band, and a scalar comparison on diagonal
+half-cylinders. We also give a pole-free finite Fourier comparison
+using the simultaneous vanishing of a hard function and its first
+derivatives on the obstacle. This comparison is complete for the
+relaxed form and is uniformly complete at the level of the
+variational supremum over material sets. Exact arithmetic verifies
+that it bounds the hard count by one at every twist on both
+benchmarks in the original handoff. Finally, a strict counterexample,
+if one exists, can be taken to be a finite dyadic pixel domain with
+energy slack. The full period-eight conjecture remains open.
+\end{abstract}
+
+\section*{Intake status}
+The geometry, Fourier comparison, compactness, and pixelation
+arguments received independent bounded readings. Both exact
+appendix programs passed on replay. The established scope is the
+sharp hard bound for \(a\le123/250\), plus the two specified
+benchmark certificates and the completeness implications. The full
+period-eight statement and the uniform 81-moment inequality remain
+open. The companion directory records the extracted programs and
+replay results.
+
+
+\section{Setting and status}
+Let $U\subseteq\T_8^2=\R^2/8\Z^2$ be open material and
+$K=\T_8^2\setminus U$. As in the original handoff, put
+\[
+ V_U=\overline{C_c^\infty(U)}^{\,H^1(\T_8^2)},\qquad
+ q_{8,x}(u)=\int_{\T_8^2}
+   |(\nabla+2\pi i x/8)u|^2,
+ \qquad x\in[-1/2,1/2)^2.
+\]
+We use periodic gauge unless working in physical coordinates on a
+cut cylinder. The form is taken on the $L^2$ closure of $V_U$.
+Let $N_{8,U,x}(E)$ count eigenvalues at or below $E$, and set
+$\N_8(U;E)=\int N_{8,U,x}(E)\,dx$, with normalized Haar measure
+on the twist torus. Throughout the note,
+\[
+ E=\frac{9999}{10000},\qquad c_1=1.0032,\qquad
+ a=\frac{|U|}{64},\qquad b=1-a.
+\]
+The conjecture is
+\begin{equation}\label{eq:conj}
+ 4\pi\N_8(U;E)\le c_1|U|.
+\end{equation}
+The sharp bound replaces $c_1$ by $E$.
+The free energies are $(\pi/4)^2|n+x|^2$, $n\in\Z^2$.
+The inclusive free count $F_x(E)$ dominates the hard count,
+$\int F_x(E)\,dx=16E/\pi$, and $F_x(E)\le7$.
+The last assertion follows since the occupied labels fit in a
+$3\times3$ block, and any eight labels in such a block contain two
+opposite corners, whose separation exceeds the diameter of the
+occupied disk.
+
+The following inputs are from the period-eight problem; their earlier computer
+certificates have not been independently replayed in this note:
+\begin{itemize}
+\item the sharp hard bound when $L^2E'\le2\pi^2$;
+\item the ground-state exclusion for $a<a_*:=\pi j_{0,1}^2/(64E)$;
+\item the general bound \eqref{eq:conj} for $b\le0.036$, via the
+signed resolvent comparison, and the two restricted Fourier
+classes in that handoff;
+\item the failures of the positive kinetic cap and signed
+cutoff-four comparisons. These are not hard counterexamples.
+\end{itemize}
+Here $j_{0,1}$ is the first positive zero of $J_0$.
+The free comparison alone gives \eqref{eq:conj} for $a\ge E/c_1$.
+Our new general result is
+\begin{theorem}\label{thm:main}
+For every open $U$ with $a\le123/250$,
+\[
+ 4\pi\N_8(U;E)\le E|U|.
+\]
+\end{theorem}
+Together with the inherited small-obstacle result, this leaves the
+unrestricted interval $123/250<a<241/250$.
+We give the proof in Sections~\ref{sec:cuts}--\ref{sec:range}.
+Sections~\ref{sec:fourier}--\ref{sec:compact} concern a separate
+route to the full conjecture. All new numerical checks used here
+are supplied as executable rational-arithmetic code in the
+appendix. None of the proofs below requires regularity of $\partial U$.
+
+\section{Area-bisecting cuts and second-band exclusion}\label{sec:cuts}
+It is convenient to allow measurable material $M$ and the enlarged
+form domain
+\[
+ W_M=\{u\in H^1(\T_8^2):u=0\text{ a.e. on }M^c\}.
+\]
+The same notation will be used on rectangles, cylinders and other
+flat tori, with the boundary conditions specified separately.
+The weak gradient of a Sobolev function vanishes a.e. on its zero
+set, so both value and first-derivative constraints hold on $M^c$.
+For open $U$, $V_U\subseteq W_U$. Compactness, min--max,
+diamagnetism, and the real positive- and negative-part operations
+are valid for these enlarged forms. Thus it suffices for upper
+bounds to work with the enlarged forms.
+
+For $0<s\le1/2$, define
+\begin{equation}\label{eq:g}
+ g(s)=\frac1{64}\inf_{f(s)=0,\ f\ne0}
+ \frac{\displaystyle\int_0^s\min(4\pi t,4)|f'(t)|^2\,dt}
+ {\displaystyle\int_0^s|f(t)|^2\,dt}.
+\end{equation}
+The infimum is over the weighted Sobolev form domain, with no
+Dirichlet condition at zero. The isoperimetric profile of the
+square torus gives a ground-state lower bound $g(s)$ for material
+of area fraction at most $s$. Indeed, for area at most half the
+torus, the perimeter is at least the minimum of the planar
+isoperimetric perimeter and twice the systole. For a smooth set,
+if there are noncontractible boundary components, their total
+length is at least twice the systole; otherwise the set or its
+complement is contained in a union of contractible disks, and
+planar isoperimetry applies. Approximation gives the same bound
+for finite-perimeter sets. Coarea and decreasing rearrangement
+then give \eqref{eq:g}. For $s\le1/\pi$,
+$g(s)=\pi j_{0,1}^2/(64s)$. The function $g$ is nonincreasing.
+
+\begin{lemma}\label{lem:second}
+For material of fraction $a\le1/2$ on the square torus,
+\[
+ \lambda_1(0)\ge g(a),\qquad \lambda_2(0)\ge g(a/2).
+\]
+\end{lemma}
+\begin{proof}
+The first bound is the rearrangement bound. For the second,
+choose a real second eigenfunction orthogonal to a nonnegative
+ground state. If the second eigenfunction changes sign, its
+positive and negative parts are disjointly supported functions
+of Rayleigh quotient $\lambda_2(0)$. If it has one sign, its
+support is disjoint a.e. from that of the chosen ground state.
+In either case one obtains a nonzero function of support area at
+most half the material area and Rayleigh quotient at most
+$\lambda_2(0)$. Apply the ground-state bound. The argument includes
+multiple ground states and disconnected material.
+\end{proof}
+
+\begin{lemma}[Band motion]\label{lem:motion}
+In periodic gauge with physical twist vector $\theta$, write $q_\theta(u)=\|(\nabla+i\theta)u\|^2$
+for a constant physical twist vector $\theta$. Then
+\[
+ \left|\sqrt{\lambda_j(\theta)-\lambda_1(0)}-
+        \sqrt{\lambda_j(\phi)-\lambda_1(0)}\right|
+ \le |\theta-\phi|.
+\]
+\end{lemma}
+\begin{proof}
+In the polar decomposition of the energy, the amplitude part
+$\|\nabla|u|\|^2$ is independent of twist and is at least
+$\lambda_1(0)\|u\|^2$. The phase part is the squared norm of the
+real vector field $\operatorname{Im}(\bar u\nabla u)/|u|+\theta|u|$,
+with the quotient taken as zero on the zero set. Thus the square
+root of $q_\theta(u)-\lambda_1(0)\|u\|^2$ is the norm in a direct
+sum of a twist-independent nonnegative amplitude term and this
+phase field. The triangle inequality gives the asserted estimate
+for each normalized $u$; min--max gives it for each eigenvalue.
+\end{proof}
+
+For $g(a)\le E<g(a/2)$ define
+\begin{equation}\label{eq:p}
+ d(a)=\frac4\pi\left(\sqrt{g(a/2)-g(a)}-
+                          \sqrt{E-g(a)}\right).
+\end{equation}
+If $g(a)>E$ there are no occupied modes at any twist.
+Otherwise Lemmas~\ref{lem:second} and \ref{lem:motion} imply
+\begin{equation}\label{eq:central}
+ |x|<d(a)\quad\Longrightarrow\quad N_{8,U,x}(E)\le1.
+\end{equation}
+Indeed if the second band is occupied, its motion from zero
+requires a physical twist at least
+$\sqrt{\lambda_2(0)-\lambda_1(0)}-\sqrt{E-\lambda_1(0)}$.
+This expression is increasing in both eigenvalues for
+$\lambda_1(0)\le E<\lambda_2(0)$; if $\lambda_1(0)>E$ no
+band is occupied by diamagnetism. The same argument applies
+with any lower bounds $L\le g(a)$, $M\le g(a/2)$ satisfying
+$L<E<M$ in place of $g(a)$ and $g(a/2)$.
+
+\begin{proposition}[Axial cuts]\label{prop:axial}
+Under the same hypotheses, if $|x_1|<d(a)$ or $|x_2|<d(a)$,
+then $N_{8,U,x}(E)\le2$.
+\end{proposition}
+\begin{proof}
+For example, cut along two horizontal geodesics separated by
+four units. Translate them until the two cylinders contain equal
+material area. The area in a moving half-cylinder is continuous,
+and a translation by four replaces it by the complementary area.
+Remove matching conditions at the cuts (Neumann bracketing).
+Each mixed problem has width four, circumference eight, and
+material area $32a$. Only the tangential twist $x_1$ remains;
+the normal twist can be removed by a gauge on the cylinder.
+Even reflection of the cylinder in its Neumann edges gives a
+square torus with material area $64a$. The cylinder form embeds
+isometrically, up to the common normalization of energy and norm,
+in the reflected form. Lemmas~\ref{lem:second} and
+\ref{lem:motion} exclude a second occupied eigenvalue in the
+reflected form, hence in each cylinder, if $|x_1|<d(a)$.
+The vertical cut gives the other assertion.
+\end{proof}
+
+The same reflection principle works in any primitive direction
+$v\in\Z^2$ with $m=|v|^2$. The reflected torus has side lengths
+$8/\sqrt m$ and $8\sqrt m$, and its isoperimetric lower profile
+uses twice the shorter systole. Define
+\[
+ g_m(s)=\frac1{64}\inf_{f(s)=0,\ f\ne0}
+ \frac{\int_0^s\min(4\pi t,4/m)|f'(t)|^2\,dt}
+      {\int_0^s|f(t)|^2\,dt}.
+\]
+For $a\le1/2$ and $g_m(a)\le E<g_m(a/2)$, the identical
+argument gives
+\begin{equation}\label{eq:primitive}
+ \dist(x\cdot v,\Z)<\frac{4\sqrt m}{\pi}
+ \left(\sqrt{g_m(a/2)-g_m(a)}-\sqrt{E-g_m(a)}\right)
+ \quad\Longrightarrow\quad N_{8,U,x}(E)\le2.
+\end{equation}
+If $g_m(a)>E$, the cut problems have zero count. The geometry is
+as follows: the geodesic has circumference $8\sqrt m$ and
+transverse period $8/\sqrt m$; its half-cylinder has half that
+width. The physical tangential twist has minimum magnitude
+$(\pi/(4\sqrt m))\dist(x\cdot v,\Z)$. The axial estimate is
+$m=1$, and $m=2$ gives an alternative diagonal estimate. The
+scalar method below improves the latter near the endpoint of
+our area theorem.
+
+For later use, a further pointwise bound is
+\begin{equation}\label{eq:four}
+ N_{8,U,x}(E)\le4\quad\text{if }g(a/2)>E,
+\end{equation}
+for all $0<a\le1$ (the profile is only evaluated at $a/2$). Bisect the material area by two vertical cuts;
+then separately bisect the material area of each cylinder by
+two horizontal cuts. This gives four squares of side four and
+material area $16a$ each. Remove matching conditions and reflect
+each square evenly in both directions. The resulting square
+torus has material fraction $a$. Its second eigenvalue at zero
+is at least $g(a/2)$ by the same disjoint-support argument as
+Lemma~\ref{lem:second}, which needs the profile only at fraction
+$a/2$. The twist is removable on each cut square. Each square
+therefore contributes at most one occupied eigenvalue.
+
+\section{Scalar comparison on diagonal half-cylinders}\label{sec:scalar}
+We now strengthen the diagonal-cut estimate. A primitive diagonal
+geodesic has length $\ell=8\sqrt2$; two parallel such geodesics
+separated by half the transverse period cut the torus into two
+cylinders of width $w=2\sqrt2$ and circumference $\ell$.
+Translate the cuts to bisect material area, as above. On either
+cylinder the sole remaining holonomy is the tangential twist
+$x_1+x_2$ (or $x_1-x_2$ for the other diagonal).
+
+The crucial inequality is $\pi^2/w^2=\pi^2/8>E$.
+We use the transverse average, but retain the area-dependent
+kinetic coefficient instead of replacing it by a constant.
+
+\begin{lemma}[Transverse inequality]\label{lem:transverse}
+Let $h\in H^1(0,w;\mathbb C)$, where $w=2\sqrt2$, and suppose
+$h=0$ a.e. outside a measurable subset of length at most $Aw$,
+$0\le A\le1$. Then
+\begin{equation}\label{eq:transverse}
+ \int_0^w(|h'|^2-E|h|^2)\,dz
+ \ge -\frac{51}{50}EA\left|\frac1{\sqrt w}\int_0^w h\,dz\right|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $k=\sqrt E$. For $A=1$ the Neumann mean-zero Poincar\'e
+inequality proves the stronger bound with constant one; the case
+$A=0$ is immediate. Assume $0<A<1$. The continuous representative
+of $h$ has a nonzero set which is a countable union of intervals,
+with total length $s\le Aw<w<\pi/k$. Interior intervals have
+Dirichlet conditions at both ends; intervals touching the ends of
+$(0,w)$ have mixed Neumann--Dirichlet form conditions (we may
+relax an endpoint Dirichlet condition to Neumann).
+If all these shifted forms are nonnegative there is nothing to
+prove. Otherwise there is exactly one potentially negative
+interval, necessarily a mixed interval of length
+$d>\pi/(2k)$. All remaining intervals have total length
+$t=s-d<\pi/(2k)$ and positive shifted forms.
+
+For a mixed interval of length $r$ let
+\[
+ R(r)=\frac1E\left(\frac{\tan(kr)}k-r\right).
+\]
+This is the integral of the solution of $-v''-Ev=1$ with
+Neumann condition at zero and Dirichlet condition at $r$,
+namely $v(z)=(\cos(kz)/\cos(kr)-1)/E$.
+If $r\ne\pi/(2k)$, the shifted form satisfies
+\[
+ \int_0^r(|h'|^2-E|h|^2)\ge\frac{|\int_0^r h|^2}{R(r)}.
+\]
+To see this, subtract $(\int h/R(r))v$; the remainder has mean
+zero, and its shifted energy is nonnegative by the Neumann
+mean-zero inequality since $r<w<\pi/k$. The cross term vanishes.
+For a positive Dirichlet--Dirichlet interval, the positive
+compliance (the squared dual norm of the integral functional) is
+at most $R(r)$ by form inclusion.
+
+On the positive branch $0<r<\pi/(2k)$, $R(0)=0$ and
+$R'(r)=\tan^2(kr)/E$ is increasing; hence $R$ is superadditive.
+The sum of the positive compliances of all other intervals is
+therefore a number $R_+\le R(t)$, with $R_+=0$ if there are
+no other intervals. On the negative branch, since $d+t<\pi/k$,
+\[
+ R(d+t)-R(d)=\frac1E\int_0^t\tan^2(k(d+r))\,dr
+ \ge\frac1E\int_0^t\tan^2(k(t-r))\,dr=R(t).
+\]
+Here $\pi-k(d+r)\ge k(t-r)$ and both arguments lie in
+$[0,\pi/2)$. In particular
+$R(d)+R_+\le R(s)<0$.
+The positive-interval energy is at least the squared modulus of
+the total integral on those intervals divided by $R_+$, by
+Cauchy--Schwarz (and by a limit for countably many intervals).
+Minimizing over the split of the total integral between the
+negative interval and the other intervals yields
+\[
+ \int_0^w(|h'|^2-E|h|^2)
+ \ge\frac{|\int_0^w h|^2}{R(d)+R_+}
+ \ge\frac{|\int_0^w h|^2}{R(s)}.
+\]
+The first minimization is legitimate because the coefficient of
+the squared variable is $1/R(d)+1/R_+>0$ when $R_+>0$;
+the case $R_+=0$ is direct.
+
+Finally, for $\pi/2<z\le\sqrt8$,
+\begin{equation}\label{eq:tan}
+ z(z-\tan z)>\frac8{51/50}.
+\end{equation}
+An elementary rational verification is given in
+Appendix~\ref{app:geometry}. In fact, writing $r=\pi-z$,
+we use the lower polynomial
+\[
+ \tan r\ge r+\frac{r^3}{3}+\frac{2r^5}{15}+
+ \frac{17r^7}{315}+\frac{62r^9}{2835}+\frac{1382r^{11}}{155925}.
+\]
+It is a subsolution of $T'=1+T^2$, $T(0)=0$.
+The rational grid bound in the appendix proves \eqref{eq:tan}
+with positive margin. Since $z=ks\le kw\le\sqrt8$, we obtain
+\[
+ \frac{w}{R(s)}=-\frac{Ew}{s-\tan(ks)/k}
+ \ge -\frac{51}{50}E\frac{s}{w}
+ \ge -\frac{51}{50}EA.
+\]
+This proves \eqref{eq:transverse}.
+\end{proof}
+
+
+\begin{remark}[Sharp section coefficient]
+The proof in fact gives the optimal lower bound at each section
+fraction $A$ without assuming any section geometry. Set
+$k=\sqrt E$ and retain the function $R(r)$ from the proof. For
+$0<A<1$ define $M(A)=w/R(Aw)$, with value zero at $kAw=\pi/2$;
+set $M(1)=-E$. Then
+\[
+ \int_0^w (|h'|^2-E|h|^2)\,dz
+ \ge M(A)\left|w^{-1/2}\int_0^w h\,dz\right|^2.
+\]
+On the negative branch this follows from $s\le Aw$ and the
+monotonicity of $R$. On the positive branch the sum of the
+positive compliances is at most $R(Aw)$ by superadditivity;
+at the transition the shifted energy is nonnegative. Equality
+is attainable on a single mixed interval of length $Aw$ abutting
+an endpoint (and by a constant when $A=1$). Thus in the scalar
+comparison below one can retain the sharper potential $M(A(y))$
+instead of its lower bound $-(51/50)EA(y)$. A useful unresolved
+question is to exploit this full joint dependence of the kinetic
+coefficient and potential, rather than bounding the latter by a
+constant after the material-area change of coordinate.
+\end{remark}
+
+\begin{proposition}[Diagonal cuts]\label{prop:diagonal}
+Set $c=51/50$ and
+\[
+ R_a=\frac{8\sqrt2\,a\sqrt{cE}}{2\pi}.
+\]
+For either diagonal direction $v=(1,1)$ or $v=(1,-1)$,
+\begin{equation}\label{eq:diag-count}
+ N_{8,U,x}(E)\le
+ 2\#\{j\in\Z:|j+x\cdot v|\le R_a\}.
+\end{equation}
+In particular, if $R_a<1$, the count is at most four everywhere
+and at most two whenever $\dist(x\cdot v,\Z)<1-R_a$.
+\end{proposition}
+\begin{proof}
+Use the area-bisecting diagonal cut and Neumann bracketing. On one
+cylinder write $(y,z)\in(0,\ell)\times(0,w)$, and work with
+ordinary derivatives of sections satisfying the tangential
+quasiperiodic condition. Let $A(y)$ be the material fraction of
+its transverse section and
+\[
+ f(y)=\frac1{\sqrt w}\int_0^w u(y,z)\,dz.
+\]
+Since $\partial_y u$ vanishes a.e. outside the material,
+Cauchy--Schwarz gives $\int_0^w|\partial_y u|^2\,dz\ge|f'|^2/A$.
+Together with Lemma~\ref{lem:transverse} this yields
+\begin{equation}\label{eq:1d}
+ q(u)-E\|u\|^2\ge\int_0^\ell
+       \left(\frac{|f'|^2}{A}-cEA|f|^2\right)\,dy.
+\end{equation}
+On $A=0$ both $f$ and $f'$ vanish a.e.; we set the quotient to
+zero there. The map $u\mapsto f$ is injective on every occupied
+subspace, since $f=0$ would force a transverse mean-zero energy
+at least $(\pi^2/w^2)\|u\|^2>E\|u\|^2$.
+
+Now change to the material-area coordinate
+$\tau(y)=\int_0^y A(r)\,dr$. Its total length is
+$\tau(\ell)=32a/w=\ell a$. The estimate
+\[
+ |f(y_2)-f(y_1)|^2\le (\tau(y_2)-\tau(y_1))
+                         \int_{y_1}^{y_2}|f'|^2/A
+\]
+shows that $f$ factors through $\tau$, say $f(y)=F(\tau(y))$.
+The usual substitution for a nondecreasing absolutely continuous
+map gives $F\in H^1(0,\ell a)$ and
+$\int|F'|^2\le\int |f'|^2/A$, $\int|F|^2=\int A|f|^2$.
+For example, the derivative is obtained by transporting $f'/A$
+on $A>0$ by the generalized inverse of $\tau$; intervals on which
+$\tau$ is constant make no contribution. The tangential phase is
+unchanged. Thus the right side of \eqref{eq:1d} dominates the
+shifted scalar circle form of length $\ell a$ and energy $cE$.
+Min--max and injectivity bound the mixed count by the number of
+integers in \eqref{eq:diag-count}. The two cylinders have equal
+area and the same tangential holonomy, so their bounds add.
+\end{proof}
+
+\section{Proof of the area range}\label{sec:range}
+Let $p\le d(a)$ and $q\le1-R_a$, with $0<p\le1/2$ and $q\ge0$.
+Assume $g(a/2)>E$ and $R_a<1$. The preceding estimates give
+count at most one on the central disk of radius $p$, at most two
+on the axial strips $|x_1|<p$ or $|x_2|<p$, and at most two
+on the diagonal strips $\dist(x_1\pm x_2,\Z)<q$.
+The global bound is four. Outside the axial strips each quadrant
+contains a square of side $1/2-p$; one of the diagonal strips
+leaves in that square two triangles of total area at most
+$(1/2-p-q)_+^2$. Integrating yields
+\begin{equation}\label{eq:integrated}
+ \N_8(U;E)\le2-\pi p^2+8(1/2-p-q)_+^2.
+\end{equation}
+The strict inequalities in the pointwise strip tests have no
+effect on integration. If $1/2<p\le1/\sqrt2$, the axial strips
+cover the entire twist square and the central disk contains a
+square of area $2p^2$, giving instead $\N_8(U;E)\le2-2p^2$.
+
+For $a\le.28$, the ground-state bound is strictly above $E$.
+For the remaining interval up to $.492$, the following table gives
+rational lower bounds $L\le g(a)$, $M\le g(a/2)$ at the right
+endpoint of each interval and admissible $p,q$. A zero entry for
+$q$ means no diagonal estimate is needed in that row.
+\[
+\begin{array}{c|rrrr}
+ a& L&M&p&q\\ \hline
+ .350&.8073&1.6221&.580&0\\
+ .420&.6485&1.3517&.310&.236\\
+ .460&.5732&1.2342&.200&.163\\
+ .475&.5476&1.1952&.166&.136\\
+ .485&.53127&1.17064&.1464&.1180\\
+ .489&.52490&1.16106&.1380&.1107\\
+ .490&.52332&1.15869&.1359&.1089\\
+ .491&.52174&1.15633&.1338&.1071\\
+ .492&.52017&1.15398&.1317&.1053
+\end{array}
+\]
+Monotonicity of $g$ and $R_a$ ensures the bounds are valid
+throughout each interval. At every right endpoint the chosen
+$p$ satisfies, with $h=\pi p/4$,
+\[
+ M-E-h^2>0,\qquad (M-E-h^2)^2>4h^2(E-L),
+\]
+which is exactly a sufficient strict test for \eqref{eq:p}.
+The $q$ test is $(1-q)^2\pi^2>32a^2cE$.
+The following table rounds the upper counting bound upward and
+the lower sharp target $16Ea/\pi$ downward:
+\[
+\begin{array}{c|rr}
+ \text{area interval}&\text{upper count}&\text{lower target}\\ \hline
+ { [.28,.350]}&1.3272&1.4258\\
+ { [.350,.420]}&1.6981&1.7823\\
+ { [.420,.460]}&2.0245&2.1388\\
+ { [.460,.475]}&2.2271&2.3425\\
+ { [.475,.485]}&2.3768&2.4189\\
+ { [.485,.489]}&2.4454&2.4698\\
+ { [.489,.490]}&2.4630&2.4902\\
+ { [.490,.491]}&2.4809&2.4952\\
+ { [.491,.492]}&2.4989&2.5003
+\end{array}
+\]
+Thus \eqref{eq:integrated} proves Theorem~\ref{thm:main}.
+All comparisons, including the ground exclusion at $.28$, have
+been checked using the rational code in Appendix~\ref{app:geometry}.
+For clarity, the rearrangement eigenvalue certificate is as follows.
+Put $t_0=1/\pi$ and $k_0=8\sqrt\gamma$ for a proposed lower
+bound $\gamma$ for $g(s)$. The solution of the rearranged
+Sturm--Liouville equation regular at zero is
+\[
+ f(t)=J_0(k_0\sqrt{t/\pi})\quad (t\le t_0),
+\]
+and, for $t\ge t_0$, continuity of function and flux gives
+\[
+ f(t)=J_0(\tau)\cos z-J_1(\tau)\sin z,\qquad
+ \tau=k_0/\pi,\quad z=k_0(t-t_0)/2.
+\]
+Positivity on $[0,s]$ gives the lower bound by the ground-state
+transform. In the table the first Bessel argument has square
+less than eight, where $J_1(r)/r\ge1/2-r^2/16>0$;
+the trigonometric argument has square less than one. Hence
+positivity at the endpoint implies positivity throughout both
+pieces (on the second piece, endpoint positivity first implies
+$J_0(\tau)>0$, and then monotonicity). If only the first piece is
+present, monotonicity alone suffices. The code uses rational
+Taylor enclosures for the endpoint expression, including the
+product $J_1(\tau)\sin z=(\tau z)(J_1(\tau)/\tau)(\sin z/z)$.
+
+\begin{remark}
+The area-only second-eigenvalue bound cannot suffice for the
+entire conjecture. For instance, a half-cylinder can contain two
+disjoint half-disks abutting its Neumann edges, each with mixed
+first eigenvalue $E$ and radius $j_{0,1}/\sqrt E$. This is feasible
+for an axial half-cylinder and gives reflected area fraction
+$2a_*\simeq .568$. Thus independent second-band estimates on
+the two cut pieces discard essential matching information.
+The scalar diagonal comparison remains valid beyond the range
+proved here but its area-only right side is too large to finish
+the middle interval.
+\end{remark}
+
+\section{A pole-free Fourier comparison}\label{sec:fourier}
+Here and below use normalized volume measure and the unit-torus
+Fourier normalization from the handoff. The dimensionless energy
+is $e=16E/\pi^2$, the Fourier labels are $n+x$, and the
+commuting dimensionless momentum operators $D_i$ have symbols
+$n_i+x_i$. Write $H_x=D_1^2+D_2^2$ in this section.
+Let $P$ be a finite Fourier projection containing all modes with
+energy below $\Lambda>e$. On its range set
+\[
+ B=P\ind_KP,\qquad C=B(I-B)^{-1}=(I-B)^{-1}-I.
+\]
+For $0<a<1$, $0<B<I$ because a nonzero trigonometric polynomial
+cannot vanish on a set of positive measure.
+
+\begin{theorem}[Derivative comparison]\label{thm:fourier}
+For $0\le t\le1$ define on $\operatorname{ran}P$
+\begin{equation}\label{eq:matrix}
+ A_x=P(H_x-e)P+t(\Lambda-e)C+
+ (1-t)(1-e/\Lambda)\sum_{i=1}^2 D_i C D_i.
+\end{equation}
+Then the inclusive hard count, and also the count of the enlarged
+form $W_U$, is at most $n_{\le0}(A_x)$.
+\end{theorem}
+\begin{proof}
+For any $v$ vanishing a.e. on $K$, put $f=Pv$, $g=(I-P)v$.
+For every $h\in\operatorname{ran}P$,
+\[
+ |\langle f,h\rangle|^2\le\|v\|^2\langle(I-B)h,h\rangle.
+\]
+Taking $h=(I-B)^{-1}f$ and using orthogonality yields
+$\|g\|^2\ge\langle Cf,f\rangle$. Apply this to $u$ and to
+$D_i u$, all of which vanish a.e. on $K$ for $u\in W_U$.
+The high-frequency part $g$ has energy at least $\Lambda$;
+therefore its shifted energy is at least each of
+$(\Lambda-e)\|g\|^2$ and $(1-e/\Lambda)\sum_i\|D_i g\|^2$.
+Take their convex combination with weights $t,1-t$. Adding the
+low-frequency shifted energy proves
+$\langle(H_x-e)u,u\rangle\ge\langle A_xPu,Pu\rangle$
+in the form sense. The projection $P$ is injective on every
+occupied subspace because $\Lambda>e$. Min--max gives the result,
+including threshold eigenvalues.
+\end{proof}
+
+For the fixed projection onto $n\in\{-2,-1,0,1,2\}^2$, one may
+take $\Lambda=25/4$, uniformly in the twist square. With $t=1/4$,
+put $\mu=(\Lambda-e)/4$, $\nu=(3/4)(1-e/\Lambda)$. Then
+\begin{equation}\label{eq:25}
+ A_x=\operatorname{diag}(|n+x|^2-e)+\mu C+
+                       \nu\sum_i D_i(x)CD_i(x),
+ \qquad B_{nm}=\widehat{\ind_K}(n-m).
+\end{equation}
+This uses 81 real Fourier moment coordinates including the mean.
+There are no free resolvent poles and no twist-dependent changes
+of matrix dimension. A sufficient (not proved) finite-dimensional
+inequality for \eqref{eq:conj} is
+\begin{equation}\label{eq:missing}
+ \int n_{\le0}(A_x)\,dx\le16c_1a/\pi
+ \quad\text{for every admissible moment matrix }B.
+\end{equation}
+
+\begin{lemma}[Twist control of the comparison]\label{lem:matrixmotion}
+For any fixed positive semidefinite $C$ in \eqref{eq:25}, set
+$G=I+\nu C$ and $L_x=G^{-1/2}A_xG^{-1/2}+eI$. Then
+\[
+ |\sqrt{\lambda_j(L_x)}-\sqrt{\lambda_j(L_y)}|\le |x-y|.
+\]
+\end{lemma}
+\begin{proof}
+One has the exact sum-of-squares representation
+\[
+ L_x=\sum_i(G^{1/2}D_i(x)G^{-1/2})^*
+             (G^{1/2}D_i(x)G^{-1/2})+
+             (\mu+e\nu)G^{-1/2}CG^{-1/2}.
+\]
+The first two factors change by $(x_i-y_i)I$, while the final
+positive term is fixed. Take the norm of the associated
+column operator and apply the triangle inequality and min--max.
+\end{proof}
+
+\begin{proposition}[Benchmark certificates]\label{prop:bench}
+For each of the two geometries that defeated the signed
+cutoff-four comparison in the original handoff, the matrix
+comparison \eqref{eq:25} proves $N_{8,U,x}(E)\le1$ at every twist.
+\end{proposition}
+\begin{proof}
+Use the rational energy $e_0=1621/1000>e$, replacing $e$ by
+$e_0$ in \eqref{eq:25}. The pixel obstacle in unit coordinates
+consists of the closed pixels of side $1/48$ centered at
+$(i/48,j/48)$ for $0\le i,j<48$. Write $\delta(i)=\min(i,48-i)$.
+Include a pixel if $\delta(j)\le w_{\delta(i)}$, or if both
+folded indices are at least 21 and their pair is not $(21,21)$,
+where
+\[
+ (w_0,\ldots,w_{24})=(24,24,24,24,17,15,13,12,10,9,
+ 8,7,7,6,5,5,4,4,3,3,3,3,3,3,3).
+\]
+There are 988 pixels, so $a=329/576$. The other geometry is the
+centered material disk of area fraction $117/200$.
+Both obstacles are invariant under the two coordinate reflections.
+
+The code in Appendix~\ref{app:matrix} encloses each Fourier moment
+of $B$ by rational arithmetic with entrywise error at most
+$10^{-12}$. Subtracting $25\cdot10^{-12}I$ gives $B_\mathrm{lo}\le B$.
+We invert $I-B_\mathrm{lo}$ exactly, round its inverse minus the
+identity to denominator $10^8$, and subtract $25\cdot10^{-8}I$.
+This gives a rational matrix $0<\underline C\le C$; positivity
+is tested by integer inertia. Inverse monotonicity justifies the
+lower bound. Since every occurrence of $C$ in \eqref{eq:25} is
+positive in the Loewner order, it suffices to use $\underline C$.
+
+On the $20\times20$ twist grid with spacing $1/20$ and centers
+at odd multiples of $1/40$, the rational matrix
+$\underline A_x-(1/10)(I+\nu\underline C)$ has exactly one
+negative eigenvalue and no zero eigenvalues. The code tests the
+100 centers in the positive quadrant by fraction-free symmetric
+elimination; reflection gives the other centers. Every twist
+is at distance at most $\sqrt2/40$ from a center, and
+\[
+ (\sqrt{e_0}+\sqrt2/40)^2<e_0+1/10.
+\]
+Lemma~\ref{lem:matrixmotion} therefore gives
+$\lambda_2(L_x)>e_0$ for all twists. Apply
+Theorem~\ref{thm:fourier}. The checks passed for both geometries
+in exact arithmetic.
+\end{proof}
+
+For the disk the actual count is one, independently of twist:
+its radius $R=\sqrt{64a/\pi}<4$ gives first eigenvalue
+$j_{0,1}^2/R^2<E$ and second eigenvalue at least
+$5\pi^2/(4R^2)>E$ by inclusion in the square of side $2R$.
+For the pixel example the result is an upper bound, not a
+claim that an occupied band exists at every twist. In either
+case the bound one is well below $16c_1a/\pi$.
+
+\section{Completeness and compactness}\label{sec:compact}
+The derivative comparison is not merely an ad hoc fixed cutoff.
+It has an exact variational completeness property. This section
+also addresses the difference between the hard and relaxed forms
+for irregular material.
+
+\begin{lemma}[Open approximation of relaxed forms]\label{lem:open}
+For every measurable material $M$ and $\varepsilon>0$ there is
+an open set $O$ with $|O\setminus M|<\varepsilon$ such that
+$W_M\subseteq V_O$. In particular, the inclusion is independent
+of the twist.
+\end{lemma}
+\begin{proof}
+Choose a countable dense sequence $u_j$ in $W_M$ for the $H^1$
+norm. For each $j$ choose smooth $u_{jk}\to u_j$ in $H^1$,
+fast enough that for some $\delta_k\downarrow0$,
+\[
+ |\{|u_{jk}|>\delta_k/2\}\setminus M|<\varepsilon 2^{-j-k-1}.
+\]
+This follows from the $L^2$ error on $M^c$ and Chebyshev.
+Let $T_\delta(z)=(1-\delta/|z|)_+z$ on $\mathbb C$ (zero at
+zero). The functions $T_{\delta_k}(u_{jk})$ have compact support
+in the open sets $O_{jk}=\{|u_{jk}|>\delta_k/2\}$ and belong
+to $V_{O_{jk}}$ by smoothing. Moreover they converge in $H^1$
+to $u_j$. Indeed $|T_\delta(z)-z|\le\delta$, the differentials
+of $T_\delta-\mathrm{id}$ are uniformly bounded and tend to zero
+away from zero, and $\nabla u_j=0$ a.e. on $\{u_j=0\}$.
+Using a subsequence with pointwise convergence and strong
+$H^1$ convergence of the approximants gives the claim by
+dominated convergence for the gradient. Now take
+$O=\bigcup_{j,k}O_{jk}$. Its excess area is less than
+$\varepsilon$, and closedness of $V_O$ gives $W_M\subseteq V_O$.
+\end{proof}
+
+Consequently the sharp or nonsharp inequality over all open
+material is equivalent to the same inequality over all measurable
+material with the relaxed form. The possible discrepancy between
+$V_U$ and $W_U$ at individual irregular domains is real, but does
+not alter the variational supremum over material sets.
+
+For an integer $m\ge2$, let $P_m$ project onto
+$\{-m,\ldots,m\}^2$ and take $\Lambda_m=(m+1/2)^2$. Fix
+$0<t<1$ once and for all. For measurable material $M$ let
+$I_m(M,x)$ be the index of \eqref{eq:matrix} with $K=M^c$,
+$P=P_m$, and $\Lambda=\Lambda_m$. At area fractions zero and one,
+define it to be zero and $F_x(E)$, respectively. All the
+indices are between zero and $F_x(E)\le7$.
+
+\begin{proposition}[Fixed-material completeness]\label{prop:point}
+For every measurable $M$ and every twist,
+\[
+ \lim_{m\to\infty} I_m(M,x)=N_{W_M,x}(E).
+\]
+\end{proposition}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:fourier}. For the reverse
+bound, suppose $I_m(M,x)\ge k$ along a sequence. Choose $k$
+orthonormal vectors spanning a nonpositive subspace of the
+matrix. Every $f$ in the subspace satisfies the two inequalities
+\[
+ \langle H_x f,f\rangle\le e\|f\|^2,\qquad
+ t(\Lambda_m-e)\int_{M^c}|f|^2\le e\|f\|^2,
+\]
+where $C\ge B$ was used. Pass to a subsequence on which the
+basis vectors converge strongly in $L^2$ and weakly in $H^1$.
+Their limits are orthonormal, vanish a.e. on $M^c$, and span a
+subspace of Rayleigh quotient at most $e$ by weak lower
+semicontinuity applied to every fixed linear combination.
+Min--max proves the claim. The area endpoints are immediate.
+\end{proof}
+
+The next result strengthens fixed-domain convergence. In
+particular, if there is any strict coefficient margin for the
+hard inequality, then some uniform finite Fourier cutoff can
+certify the weaker coefficient in every area range bounded away
+from zero. The theorem does not provide that cutoff or prove the
+needed margin.
+
+\begin{theorem}[Uniform variational completeness]\label{thm:uniform}
+For $\beta\ge0$ put
+\[
+ S(\beta)=\sup_{U\text{ open}}
+       \left(\N_8(U;E)-\beta\frac{|U|}{64}\right),
+ \qquad
+ S_m(\beta)=\sup_{M\text{ measurable}}
+       \left(\int I_m(M,x)\,dx-\beta\frac{|M|}{64}\right).
+\]
+Then $S_m(\beta)\to S(\beta)$.
+\end{theorem}
+\begin{proof}
+The lower bound $S_m(\beta)\ge S(\beta)$ follows from
+Theorem~\ref{thm:fourier}. For the upper bound choose
+near-maximizers $M_m$ along a subsequence realizing the limsup.
+If an area endpoint occurs infinitely often, its contribution is
+bounded by $S(\beta)$, so we may assume $0<|M_m|<64$.
+Pass to a subsequence such that $\ind_{M_m^c}\rightharpoonup^*\rho$
+in $L^\infty$, where $0\le\rho\le1$. This sequential compactness
+holds on the bounded set because $L^1$ is separable. Put
+$M=\{\rho=0\}$; then
+\[
+ |M|/64\le 1-\int\rho=\lim |M_m|/64,
+\]
+where the integral is normalized.
+
+For each fixed twist,
+$\limsup I_m(M_m,x)\le N_{W_M,x}(E)$. Indeed apply the proof
+of Proposition~\ref{prop:point} along a subsequence on which
+$I_m\ge k$. The limiting functions now satisfy
+$\int\rho|f|^2=0$, since $f_m\to f$ strongly in $L^2$ implies
+$|f_m|^2\to|f|^2$ in $L^1$, and
+$\int\ind_{M_m^c}|f_m|^2\to0$ by the same high-cutoff penalty.
+Thus they vanish a.e. outside $M$. The remaining min--max
+argument is unchanged.
+
+All counts are measurable in the twist (the forms have fixed
+domain and the eigenvalues vary continuously, or are absent),
+and uniformly bounded by seven. Reverse Fatou and the area
+inequality yield
+\[
+ \limsup S_m(\beta)\le \int N_{W_M,x}(E)\,dx-\beta |M|/64
+ \le S(\beta).
+\]
+The last inequality follows from Lemma~\ref{lem:open}, min--max,
+and letting the excess area of the open comparison set tend to zero.
+\end{proof}
+
+\begin{corollary}\label{cor:margin}
+Suppose $\N_8(U;E)\le\beta_0|U|/64$ for every open $U$, with
+$0\le\beta_0<\beta_1$. For each $a_0>0$, all sufficiently large
+$m$ satisfy $\int I_m(M,x)\,dx\le\beta_1|M|/64$ simultaneously
+for every measurable material $M$ of fraction at least $a_0$.
+\end{corollary}
+\begin{proof}
+If not, the same subsequence argument gives a limiting material
+of fraction no greater than $a=\lim |M_m|/64\ge a_0$, and the
+limsup of the counts is at most $\beta_0a$, in contradiction
+with the lower bound $\beta_1a$.
+\end{proof}
+
+At any fixed cutoff, the admissible Fourier moment body also has
+a useful description. Its points are exactly the finite moment
+vectors of densities $0\le\rho\le1$ of prescribed mean $b$.
+To see this, fix such a moment vector. The weak-* compact convex
+fiber of densities realizing it has an extreme point. If that
+point were not an indicator, on a positive-measure set it would
+be bounded away from both zero and one. Split that set into more
+positive-measure pieces than there are real moment constraints;
+a nonzero linear combination of their indicators annihilates all
+constraints. Small positive and negative multiples perturb the
+point within the fiber, a contradiction. The support function
+of the moment body in the direction of a real trigonometric
+polynomial $p$ is the integral of the largest $b$-fraction of its
+values, by the bathtub principle. This makes the finite moment
+constraints explicit, but does not settle the averaged inertia
+inequality \eqref{eq:missing}.
+
+\section{Strict counterexamples can be pixelated}\label{sec:pixels}
+The inclusive counting convention requires care when replacing a
+candidate counterexample by a finite computational domain.
+The following argument removes that difficulty without assuming
+regular boundary or a null set of threshold twists.
+
+\begin{proposition}\label{prop:pixelate}
+If \eqref{eq:conj} fails for an open material set, it fails for
+an open material set which is the interior of a finite union of
+closed dyadic squares in the torus. Moreover the latter set can
+be chosen so that the violation already holds at some energy
+$E'<E$, with the right side $c_1|U|$ unchanged.
+\end{proposition}
+\begin{proof}
+Let $U$ have a strict violation. It has area fraction less than
+one by the free comparison. Enlarge $U$ to a connected open $O$
+with arbitrarily small excess area but $|O\setminus U|>0$.
+One construction is to take a connected dense open set of
+arbitrarily small area, obtained by joining a countable dense set
+of points to a base point with thin open tubes, and adjoin it to
+$U$ together with a small ball meeting $U^c$ in positive area.
+Every component of $U$ and the ball meets the dense connected
+set, so $O$ is connected.
+
+At each twist the strict count of $O$ at $E$ is at least the
+inclusive count of $U$. Otherwise choose a nonzero vector in
+the inclusive occupied subspace of $U$ orthogonal to all
+eigenfunctions of $O$ below $E$. Its Rayleigh quotient in $O$
+is at most $E$ by inclusion and at least $E$ by orthogonality.
+Equality forces it to be an eigenfunction of $O$ at $E$.
+It vanishes a.e. on the positive-measure subset $O\setminus U$,
+contradicting interior analyticity and connectedness of $O$.
+Consequently the strict averaged count of $O$ still violates the
+bound if the added area is small enough.
+
+Exhaust $O$ from inside by interiors of finite unions of closed
+dyadic squares contained in $O$. These sets can be chosen nested,
+and every compact subset of $O$ is eventually contained in them.
+Their form spaces exhaust a dense subspace of $V_O$, so min--max
+approximates every strict occupied eigenvalue of $O$ at every
+twist. Bounded convergence (or monotone convergence for the
+strict counts) gives a finite stage with a strict averaged-count
+violation. Finally let $E'\uparrow E$ from below and use monotone
+convergence again to retain the violation at some $E'<E$.
+\end{proof}
+
+\section{Remaining issue}
+No proof of the full conjecture or hard counterexample has been
+obtained. The reflection and diagonal comparison establish the
+sharp estimate for $a\le .492$. The inherited small-obstacle
+certificate covers $a\ge .964$. The general interval between
+these values remains unresolved.
+
+The principal obstruction on the Fourier side is to bound the
+averaged nonpositive index of \eqref{eq:matrix} uniformly in the
+admissible moments. The diagonal entries and trace of $B$ alone
+do not express how obstacle concentration aligns with the
+kinetic energies. Conversely, the geometric cuts lose matching
+conditions which can be decisive in the intermediate-area regime.
+The exact completeness theorem shows that the Fourier comparison
+has no intrinsic variational defect if the cutoff is allowed to
+increase; it is not a substitute for a uniform quantitative
+inertia estimate. The pixel reduction shows that a strict hard
+counterexample is amenable to finite-domain computation, but
+no such example is known here.
+
+\appendix
+\section{Exact checks for the geometric theorem}\label{app:geometry}
+The following Python 3 code uses only the standard library and
+rational arithmetic for its assertions. Decimal strings denote
+exact rationals. The printed decimals are merely diagnostics.
+The bounds on $\pi$ can be verified by Machin's formula with
+alternating arctangent series (see Appendix~\ref{app:matrix}).
+\begingroup\footnotesize
+\begin{verbatim}
+from fractions import Fraction as F
+from math import factorial
+pi0=F('3.141592653589793'); pi1=F('3.141592653589794')
+E=F(9999,10000); c=F(51,50)
+# T'=1+T^2 coefficient recurrence for polynomial lower bound on tan.
+cs=[F(1),F(1,3),F(2,15),F(17,315),F(62,2835),F(1382,155925)]
+def T(t): return sum(v*t**(2*i+1) for i,v in enumerate(cs))
+# z in [pi/2, sqrt(8)] is covered by these grid intervals.
+assert F(15707,10000)<pi0/2 and F(28285,10000)**2>8
+margin=min((l:=F(i,10000))*(l+T(pi0-F(i+1,10000)))-8/c for i in range(15707,28285))
+assert margin>0
+print('tan margin',float(margin))
+# interval primitives, all intervals rational
+I=lambda x:(F(x),F(x))
+pi=(pi0,pi1)
+def add(a,b):return a[0]+b[0],a[1]+b[1]
+def neg(a):return -a[1],-a[0]
+def sub(a,b):return add(a,neg(b))
+def mul(a,b):
+ v=[x*y for x in a for y in b]; return min(v),max(v)
+def div(a,b):
+ assert b[0]*b[1]>0
+ return mul(a,(1/b[1],1/b[0]))
+def sq(a):
+ assert a[0]>=0
+ return a[0]**2,a[1]**2
+# polynomial with a uniform remainder enclosure; coefficients of signed series
+def ser(u,kind):
+ def coeff(j):
+  if kind=='J0': return F((-1)**j,4**j*factorial(j)**2)
+  if kind=='J1': return F((-1)**j,2*4**j*factorial(j)*factorial(j+1))
+  if kind=='cos': return F((-1)**j,factorial(2*j))
+  if kind=='sin': return F((-1)**j,factorial(2*j+1))
+ assert 0<=u[0]<=u[1]<8
+ v=I(0)
+ for j in range(15,-1,-1):v=add(I(coeff(j)),mul(u,v))
+ rem=abs(coeff(16))*u[1]**16
+ return add(v,(-rem,rem))
+def gcheck(s,g):
+ # physical eigenvalue lower bound on square side 8
+ if s*pi1<=1:
+  u=div(I(64*g*s),pi)
+  assert u[1]<8
+  return ser(u,'J0')[0]
+ assert s*pi0>1
+ tau2=div(I(64*g),sq(pi))
+ d=sub(I(s),div(I(1),pi))
+ z2=mul(I(16*g),sq(d)); tz=div(mul(I(32*g),d),pi)
+ assert tau2[1]<8 and z2[1]<1
+ return sub(mul(ser(tau2,'J0'),ser(z2,'cos')),mul(tz,mul(ser(tau2,'J1'),ser(z2,'sin'))))[0]
+assert gcheck(F('.28'),E)>0
+# endpoint area, lower bounds g(a), g(a/2), radius p, diagonal radius q
+rows='''
+.350 .8073 1.6221 .580 0
+.420 .6485 1.3517 .310 .236
+.460 .5732 1.2342 .200 .163
+.475 .5476 1.1952 .166 .136
+.485 .53127 1.17064 .1464 .1180
+.489 .52490 1.16106 .1380 .1107
+.490 .52332 1.15869 .1359 .1089
+.491 .52174 1.15633 .1338 .1071
+.492 .52017 1.15398 .1317 .1053
+'''
+prev=F('.28')
+for line in rows.strip().splitlines():
+ a,L,M,p,q=map(F,line.split())
+ assert gcheck(a,L)>0 and gcheck(a/2,M)>0
+ assert L<E<M
+ h2=(pi1*p/4)**2
+ assert M-E-h2>0 and (M-E-h2)**2>4*h2*(E-L)
+ if q:
+  # q <= 1 - (8 sqrt(2) a sqrt(cE))/(2pi)
+  assert (1-q)**2*pi0**2>32*a*a*c*E
+ if p>F(1,2):
+  assert p*p<=F(1,2)
+  upper=2-2*p*p
+ else:
+  upper=2-pi0*p*p+8*max(F(0),F(1,2)-p-q)**2
+ lower=16*E*prev/pi1
+ assert upper<lower,(a,float(upper),float(lower))
+ print('row',float(a),float(upper),float(lower),'g margins',float(gcheck(a,L)),float(gcheck(a/2,M)))
+ prev=a
+\end{verbatim}
+\endgroup
+
+\section{Exact checks for the two Fourier benchmarks}\label{app:matrix}
+This is a separate executable Python 3 script. It constructs the
+moment enclosures for each obstacle and checks the comparison
+using only exact rational operations and integer inertia. To
+certify the stated decimal enclosure of $\pi$, one may use
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and the first 80 terms
+of each alternating series. Inertia is obtained from the signs
+of consecutive leading principal minors; the fraction-free
+elimination verifies that none is zero.
+\begingroup\small
+\begin{verbatim}
+from fractions import Fraction as F
+from math import factorial, lcm
+
+pi0=F('3.14159265358979323846264338327950288419716939937510')
+pi1=pi0+F(1,10**50)
+def atan_bounds(q):
+    s=sum(F((-1)**j,(2*j+1)*q**(2*j+1)) for j in range(80))
+    return s,s+F(1,161*q**161)
+u,v=atan_bounds(5); r,s=atan_bounds(239)
+assert pi0<16*u-4*s<16*v-4*r<pi1
+assert F('3.141592653589793')<pi0<pi1<F('3.141592653589794')
+I=lambda x:(F(x),F(x))
+def add(a,b): return a[0]+b[0],a[1]+b[1]
+def mul(a,b):
+    v=[x*y for x in a for y in b]
+    return min(v),max(v)
+def series(u,kind,N):
+    def coeff(j):
+        if kind=='J1':
+            return F((-1)**j,4**j*factorial(j)*factorial(j+1))
+        return F((-1)**j,factorial(2*j+(kind=='sin')))
+    v=I(0)
+    for j in range(N-1,-1,-1):
+        v=add(I(coeff(j)),mul(u,v))
+    rem=abs(coeff(N))*u[1]**N
+    assert abs(coeff(N+1))*u[1]<abs(coeff(N))
+    return add(v,(-rem,rem))
+Q0=10**16; QB=10**12
+def outward(a):
+    return F(a[0]*Q0//1,Q0),F(-((-a[1]*Q0)//1),Q0)
+def trig_pi(r,kind):
+    return outward(series((pi0*pi0*r*r,pi1*pi1*r*r),kind,22))
+def rounded(v):
+    m=(QB*(v[0]+v[1])/2)//1
+    assert F(m-1,QB)<=v[0]<=v[1]<=F(m+1,QB)
+    return m
+
+def pixel_moments():
+    cos=[trig_pi(F(j,24),'cos') for j in range(25)]
+    sinc=[trig_pi(F(j,48),'sin') for j in range(5)]
+    w=(24,24,24,24,17,15,13,12,10,9,8,7,7,6,5,5,
+       4,4,3,3,3,3,3,3,3)
+    def fold(j):
+        j=j%48
+        return min(j,48-j)
+    K=[]
+    for i in range(48):
+        for j in range(48):
+            d,h=fold(i),fold(j)
+            if h<=w[d] or (d>=21 and h>=21 and (d,h)!=(21,21)):
+                K.append((i,j))
+    assert len(K)==988
+    moment={}
+    for r in range(5):
+        for s in range(5):
+            v=I(0)
+            for i,j in K:
+                v=add(v,mul(cos[fold(r*i)],cos[fold(s*j)]))
+            v=mul(mul(mul(v,sinc[r]),sinc[s]),I(F(1,48**2)))
+            moment[r,s]=rounded(v)
+    return moment
+
+def disk_moments():
+    a=F(117,200); moment={}
+    for r in range(5):
+        for s in range(5):
+            if r==s==0:
+                v=I(1-a)
+            else:
+                u=mul(I(4*a*(r*r+s*s)),(pi0,pi1))
+                v=mul(I(-a),series(u,'J1',60))
+            moment[r,s]=rounded(v)
+    return moment
+
+def inverse(A):
+    n=len(A)
+    R=[row[:]+[F(i==j) for j in range(n)]
+       for i,row in enumerate(A)]
+    for i in range(n):
+        assert R[i][i]>0
+        R[i]=[v/R[i][i] for v in R[i]]
+        for j in range(n):
+            if j!=i:
+                t=R[j][i]
+                R[j]=[u-t*v for u,v in zip(R[j],R[i])]
+    return [row[n:] for row in R]
+
+def inertia(A):
+    A=[row[:] for row in A]; prev=1; neg=0; n=len(A)
+    for i in range(n):
+        p=A[i][i]; assert p!=0
+        neg+=(p*prev<0)
+        for j in range(i+1,n):
+            for k in range(j,n):
+                q,r=divmod(p*A[j][k]-A[j][i]*A[i][k],prev)
+                assert r==0
+                A[j][k]=A[k][j]=q
+        prev=p
+    return neg
+
+def check(moment):
+    ns=[(i,j) for i in range(-2,3) for j in range(-2,3)]
+    n=len(ns)
+    B=[[F(moment[abs(i-k),abs(j-l)]-n*(r==s),QB)
+        for s,(k,l) in enumerate(ns)]
+       for r,(i,j) in enumerate(ns)]
+    S=[[F(r==s)-B[r][s] for s in range(n)] for r in range(n)]
+    R=inverse(S); Q=10**8
+    C=[[(Q*(R[i][j]-F(i==j)))//1-n*(i==j)
+        for j in range(n)] for i in range(n)]
+    assert all(C[i][j]==C[j][i] for i in range(n) for j in range(n))
+    assert inertia(C)==0
+    E0=F(1621,1000); L=F(25,4); s=F(1,10)
+    mu=(L-E0)/4; nu=F(3,4)*(1-E0/L)
+    h2=F(2,1600)
+    assert s>h2 and (s-h2)**2>4*E0*h2
+    assert E0*pi0*pi0>16*F(9999,10000)
+    for i in range(10):
+        for j in range(10):
+            p=[(F(k)+F(2*i+1,40),F(l)+F(2*j+1,40)) for k,l in ns]
+            A=[]
+            for r in range(n):
+                row=[]
+                for t in range(n):
+                    diag=sum(v*v for v in p[r])-E0-s if r==t else 0
+                    dot=sum(v*w for v,w in zip(p[r],p[t]))
+                    row.append(diag+(mu-s*nu+nu*dot)*F(C[r][t],Q))
+                A.append(row)
+            D=lcm(*(v.denominator for row in A for v in row))
+            assert inertia([[int(D*v) for v in row] for row in A])==1
+
+check(pixel_moments()); print('pixel checks passed')
+check(disk_moments()); print('disk checks passed')
+\end{verbatim}
+\endgroup
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Establish the unrestricted hard
+period-eight bound at \(E=9999/10000\) with allowance \(1.0032|U|\).
+\item[Status.] The low-area theorem, derivative comparison, benchmark
+certificates and variational statements are established within their
+stated scopes. The unrestricted hard bound is open.
+\item[Hypotheses, conventions, and domain or data regime.]
+Arbitrary open material, normalized twists and inclusive counts.
+For the fixed-material and variational limits use the separately
+defined relaxed form \(W_M\).
+\item[Inputs read and canonical dependencies.]
+The original period-eight handoff supplies the earlier regimes
+and the two failed signed-cutoff examples. The proof and exact
+certificates for the new statements are embedded here.
+\item[Established result or first unresolved implication.]
+The sharp bound holds for \(a\le123/250\). With the inherited
+small-obstacle result, the unrestricted interval is
+\(123/250<a<241/250\). The 25-mode derivative comparison certifies
+a hard count of at most one on both old examples.
+\item[Attempts ruled out, with the precise obstruction.]
+Area-only bracketing loses the matching of cut pieces.
+The fixed cutoff still needs uniform control of the joint moment
+matrix; completeness supplies no rate or effective cutoff.
+\item[Files created or changed.]
+This canonical return, the adjacent extracted certificate files
+and their replay receipt, and the relevant status records.
+\item[Numerical evidence and unavailable material.]
+The estimates used in the stated area and benchmark results
+receive exact arithmetic checks. No violating hard example is known.
+\item[Checks actually completed and their limits.]
+Bounded independent readings covered the analytic arguments
+and both submitted exact scripts were replayed. No new literature
+claim or uniform inertia certificate is made at intake.
+\item[Next decisive calculation or lemma.]
+On the remaining area interval, prove the averaged 25-mode
+nonpositive-index bound or exhibit a failure of this upper
+comparison. A strict hard counterexample can be sought with
+conforming dyadic pixels and energy slack.
+\end{description}
+
+\end{document}

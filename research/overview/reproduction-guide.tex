@@ -1,0 +1,862 @@
+% Created: 2026-09-11
+% Edited: 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-20, 2026-09-23, 2026-09-24, 2026-09-25, 2026-10-04, 2026-10-05, 2026-10-09, 2026-10-14, 2026-10-15, 2026-10-16, 2026-10-18, 2026-10-19, 2026-10-20, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-27, 2026-11-28, 2026-12-08, 2026-12-10
+% Merged from: history/computations-guide.md (formerly computations/README.md)
+% Purpose: Maintained. How the computations in the data folders were run, their requirements, and what each check does and does not establish.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[hidelinks]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\DeclareUrlCommand\C{\urlstyle{tt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}\sloppy
+% D macro: heading for the data folder research/<topic>/<run>/
+\newcommand{\D}[1]{\par\smallskip\noindent\href{../#1/}{\textbf{\nolinkurl{#1/}}}\quad}
+\newcommand{\T}[1]{\href{#1}{\nolinkurl{#1}}}
+\begin{document}
+\section*{Reproduction guide for the data folders}
+
+\subsection*{Conventions (read first)}
+\begin{itemize}\itemsep1pt
+\item Each entry is headed by a data folder \C{research/<topic>/<run>/}; its run file
+\C{research/<topic>/<run>.tex} owns the full commands, parameters and scope. In commands,
+\C{$D} is that folder: first set \C{D=research/<topic>/<run>} and run from the project root.
+\item Use \C{python3 -B} or \C{PYTHONDONTWRITEBYTECODE=1} (no \C{__pycache__} in the
+project). Keep assertions on: never \C{-O} or \C{PYTHONOPTIMIZE}, except where a driver
+says it is safe (0.99 \C{run_checks.py}).
+\item Tags. \textbf{std}: Python standard library only. \textbf{W}: writes receipts,
+JSON, arrays or PDFs into its own folder, overwriting retained evidence. \textbf{cwd}:
+opens files relative to the current directory. Run W and cwd scripts only in a disposable
+copy preserving the layout: \C{X=$(mktemp -d) && cp -R research "$X/" && cd "$X"}, then
+\C{cd $D} for cwd scripts. \textbf{out}: needs a fresh output path, e.g.\
+\C{--output "$(mktemp -d)/r.json"}.
+\item Evidence layers: \textbf{exact} (integer/rational), \textbf{interval} (Arb via
+python-flint, MPFR, mpmath intervals, outward-rounded binary64), \textbf{float}
+(diagnostic, uncertified). A finite certificate is valid only together with the analytic
+inputs in its run file. Conforming Ritz values are upper bounds; no float search excludes
+a continuum domain.
+\item Use the data folder in the heading and a fresh virtual environment. A few older
+scripts fingerprint documents at former paths; only that fingerprint step fails. The
+central \C{computations/check_artifacts.py} and \C{lean/check_investigations.py} cited
+by older records are not in the folder.
+\item \textbf{Frozen copies.}
+\href{../eccentric-annuli/2026-10-18-eccentric-proof-simplification/}{\nolinkurl{eccentric-annuli/2026-10-18-eccentric-proof-simplification/}}
+keeps frozen, unedited copies of the proof documents that the one-hole verification
+scripts check by hash (\C{verification/eccentric_annuli_proof.tex}, \C{proof_*.tex},
+\C{proof_parts/*.tex}, \C{weighted_*_proof.tex}, \C{sharp_*_proof.md}); they are listed
+in
+\T{../eccentric-annuli/2026-10-18-eccentric-proof-simplification/verification/MANIFEST.sha256}
+(71 entries). Never edit them; the readable version is the run's \C{.tex}. Other
+checksummed folders: \C{eccentric-annuli/2026-10-19-eccentric-verification/MANIFEST.sha256},
+\C{counterexample-searches/2026-09-11-counterexample-synthesis/MANIFEST.sha256},
+\C{finite-tests/2026-10-20-polya-099-program/optimized-finite-verification/SHA256SUMS.txt}.
+\item Running a script, compiling and certifying are different claims; see
+\T{argument-audit.tex} for who checked what and when. Nothing below was rerun on 23 Nov
+2026.
+\end{itemize}
+
+\subsection*{Core Lean library (\texttt{lean/})}
+Statement of planar Dirichlet Pólya and 129 supporting theorems; no proof of the
+conjecture. Lean 4.29.1, mathlib \C{5e932f97dd25535344f80f9dd8da3aab83df0fe6}. From
+\C{lean/}: \C{lake exe cache get}, \C{lake build}, \C{lake env lean Polya/Statement.lean}
+(downloads about 650 MB into the git-ignored \C{.lake/}). Pass: no errors, no
+\C{sorry} warnings. See \T{../../lean/README.md}. Keep separate from the 116-theorem
+multishift formalization below.
+
+%======================================================================
+\section{All domains}
+
+\D{all-domains/2026-11-24-sign-line-and-scalar-tail} \C{python3 -B $D/signline_certificate.py}. Standard-library exact arithmetic with assertions enabled.
+The intake replay certified $229993$ of $250000$ parameter boxes for a flat
+sign line. The separate analytic argument transfers the cell bounds to a bounded domain.
+
+\D{all-domains/2026-09-10-shifted-cap-obstruction} Flat original-cap constant
+$B=1.292711391558357\ldots$ and enclosures. \C{python3 -B $D/computations/check_exact.py}.
+std, exact. Not the analytic all-shift proof.
+
+\D{all-domains/2026-09-11-note-13-oscillator-transport-extensions} Note 13 comparison
+with Wang--Xie v1. \C{python3 -B $D/13_counting_deficit_comparison.py}. std; prints JSON.
+Exact fractions for $\beta=3214783021056/4276707746615$ and thresholds; roots and
+exponentials float. At $k=7\cdot10^7$ on the unit disk: hybrid $\approx174556230.15$,
+Note 13 moment $\approx205127156.42$, both below $210474808.95$ and $W_k=2.8\cdot10^8$.
+
+\D{all-domains/2026-09-11-note-24-coordinate-tails-and-local-model-obstruction} Note 24
+tail table. \C{python3 -B $D/24_tail_checks.py}. std, 70-digit decimal series/bisection,
+writes nothing. Reproduces all nine table values; not interval certificates.
+
+\D{all-domains/2026-09-11-proof-synthesis} Multishift witness and earlier exact checks.
+\C{python3 -B $D/certificates/check_multishift_data.py} (pass: \C{EXACT DATA CONSISTENCY
+CHECK PASSED}, cost $4276707746615/3214783021056<4/3$); likewise
+\C{polya_exact_verifier.py}, \C{polya_exterior_checks.py},
+\C{polya_joint_frame_verifier.py --darboux}, \C{polya_gauge_certificate.py} (std). C++:
+\C{X=$(mktemp -d); c++ -O2 -std=c++17 $D/certificates/polya_multishift_certificate.cpp -o $X/check; $X/check; $X/check --endpoint}
+(C++17 with \C{__int128}; no \C{-DNDEBUG}); pass: \C{EXACT CERTIFICATE PASSED}, 2202367
+and 1990135 boxes; the two modes share arithmetic. Three-disk:
+\C{OPENBLAS_NUM_THREADS=1 python3 -B $D/certificates/polya_three_disk_certificate.py}
+(NumPy).
+
+\D{all-domains/2026-09-12-multishift-verification} Audits of the multishift
+$3.00678\ldots\pi$ bound. Independent decimal verifier (W, out):
+\C{python3 -B $D/certificate/independent_decimal_verifier.py --output <fresh>.json}
+(recorded run 198.25 s); \C{export_original_tree.py} (W). Original C++ flags
+\C{clang++ -O3 -std=c++17}; sanitizer runs
+\C{-O2 -g -fsanitize=undefined,integer -fno-sanitize-recover=all}. Lean components (116
+theorems): \C{python3 -B $D/verify_lean.py --prepare --download-cache} (Lean 4.29.1,
+pinned mathlib, public cache download; W: writes fresh evidence into the folder). The
+full eigenvalue theorem is not a Lean theorem.
+
+\D{all-domains/2026-09-26-coefficient-improvement} Coefficient
+$64405182087168/21383538733075$ ($\rho=9997/10000$). Full continuum replays (Python std;
+C++17 with \C{__int128}; sanitizer needs Clang):
+\C{X=$(mktemp -d); python3 -B $D/run_certificate.py --epsilon 3/10000 --mode endpoint --sanitize --max-boxes 100000000 --timeout 300 --output $X/cpp.json}
+and
+\C{python3 -B $D/audit/independent_rho_verifier.py --rho 9997/10000 --enclosure endpoint --max-inspected 25000000 --max-seconds 2500 --output $X/ind.json}
+(recorded about 16 min). Pass: PASS, exact coefficient, complete coverage; 19,304,053
+inspections (C++) and 23,974,737 (independent, empty pending stack); a work or time limit
+is not a certificate. Diagnostics \C{diagnostic/scan_residual.py},
+\C{check_limiting_point.py} (W, derive paths from their location): exact point
+obstruction $\rho\ge499861/500000$; 32,897,022 float evaluations. The 1,000-inspection
+setup receipt is deliberately INCOMPLETE. Keep receipts and sources unchanged
+(hash-identified); do not relabel the 12 September runs as runs at the new threshold.
+
+\D{all-domains/2026-09-26-new-endpoint-ingredients} Interface integer and phase rational
+checks. \C{interfaces/exact_serial_check.py}, \C{exact_phase_bounds.py}: std, W. In a
+disposable copy run both, then \C{cmp} the new \C{serial_check.json},
+\C{phase_bounds.json} with the retained ones; each prints PASS. Six values of $M$ only;
+no spectrum.
+
+\D{all-domains/2026-09-27-bergman-shadow-and-first-open-rank} Thirteen float drivers
+(NumPy, SciPy; \C{conv_check.py} is the degree comparison). Importing
+\C{bergman_union.py} runs its scans. Split eigenspace cuts are included by some drivers
+and excluded by \C{anatomy.py}, \C{cut_vs_polya.py}, \C{annulus.py},
+\C{cb_square_disks.py}; random multiplicities 1--29; the convergence comparison covers
+the square's cut 300 and five projection entries only; annulus tail uses the proposed
+asymptotic above 30000. No interval certification.
+
+\D{all-domains/2026-10-02-doppler-frames} Doppler certificate, $\rho=4095/4096$,
+$C=716879970431/549755813888$.
+\C{X=$(mktemp -d); c++ -O2 -std=c++17 -frounding-math -fno-fast-math $D/code/verify2.cpp -o $X/v; $X/v $D/certificate/doppler_certificate.txt 1 4096 110 64 > $X/receipt.txt}.
+Pass: complete VERIFIED coverage; saved receipt 33,121,434 boxes, 16,562,477 leaves, depth
+26. Audit verifier \C{audit_verify.cpp} uses the format of \C{audit_to_txt.py} with
+arguments \C{1 4096 55 32}; its receipts split columns 0--30 and 31--54 at
+$51/262144$. \C{verify.py} needs NumPy; construction scripts NumPy/SciPy (logs absent).
+Receipt notes: exact $\mu$ minimum $283625969/536870912$ (report's $0.528295$ too high);
+end-to-end receipt $0.8813116565689243$ (report says 0.883); square receipt includes cutoff
+6400, driver covers 400 and 1600.
+
+\D{all-domains/2026-10-02-dyadic-window-reduction} Window and shadow LP diagnostics.
+NumPy/SciPy, float, cwd, W (\C{diskshadow2.py} overwrites both arrays). \C{lp2.py},
+\C{fk_test.py} duplicate the Doppler copies on purpose. \C{multiwin.py},
+\C{multiwin2.py} lack logs; $\kappa(q)$ sampled to $q=2$, LP extends to 2.6 by
+extrapolation. Not continuum certificates.
+
+\D{all-domains/2026-10-04-shadow-perforation-convex} Three rounds
+(\C{polya_completeness_2026_10_04/}, \C{polya_operator_continuation/},
+\C{polya_convex_continuation/}). Exact checks std; probes NumPy/SciPy; most W, cwd. Round
+III from its folder: \C{certify_exact.py}, \C{strip_probe.py}, \C{finite_diagnostics.py},
+\C{adiabatic_probe.py} (in this order). Other commands in the run file.
+
+\D{all-domains/2026-10-12-doppler-coefficient-improvement} Gradient witness and repair.
+\C{python3 -B $D/computations/<name>.py} for \C{<name>} = \C{replay}, \C{point_obstruction},
+\C{verify_new} (intended nonzero exit: unrepaired candidate), \C{repair_gradient},
+\C{repair_exact_checks}; std plus C++17 \C{verify_gradient.cpp}; W. Old witness: both
+C++ implementations at $\delta=51/262144$ (43,287,816 and 40,885,346 boxes) give
+3.066894776\ldots; point obstruction 3.066911652\ldots. Discovery tools
+\C{gradient_polish.py}, \C{signed_pair_scan.py}: NumPy/SciPy, float.
+
+\D{all-domains/2026-10-12-doppler-optimization} Final 43-shift coefficient
+$6596868440064/2150618428331$. Needs the October 2 and both October 12 folders at their
+relative locations (disposable copy); drivers refuse to overwrite outputs. Order:
+\C{certify43.py} (expected to fail on columns 24--26), \C{repair43.py},
+\C{repair43.py --join}. C++17 with \C{-frounding-math -fno-fast-math -ffp-contract=off},
+IEEE binary64, correctly rounded square roots. Recorded: base about 478 s, repairs 9--14 s.
+Pass: 55 columns covered once by 21 receipts (122,332,990 boxes); far field
+$q\ge55/32$ exact. \C{optimize.py}, \C{polish_candidate.py}: NumPy/SciPy discovery.
+
+\D{all-domains/2026-11-19-exterior-conditioning} Rational enclosures of three radial
+Robin impedances on the radius-two disk. \C{python3 -B $D/disk.py}. std, exact.
+Convergence theorem analytic.
+
+\D{all-domains/2026-11-19-four-way-square-networks} \C{python3 -B $D/verify.py}; std,
+exact; bounds 4033 closed intervals.
+
+\D{all-domains/2026-11-19-isotropic-grid-lattice-tail} \C{python3 -B $D/verify.py}; std,
+exact; primitive-vector sums 311692 and 818316.
+
+\D{all-domains/2026-11-19-isotropic-square-grid} \C{python3 -B $D/verify.py}; std,
+exact; 2812037 events, 151 exceptional intervals to 154 leaves, coupled inertia with
+directed integer rounding.
+
+\D{all-domains/2026-11-19-six-sector-eigenvalue} \C{python3 -B $D/verify.py}; std;
+Bessel brackets, heat bounds and Yang inequalities for the rank-three lower bound 37.
+
+\D{all-domains/2026-11-19-six-sector-obstruction} \C{python3 -B $D/verify.py}; std;
+loads the six-sector-eigenvalue script; abstract sequence with third level 37.5.
+
+\D{all-domains/2026-11-20-pentagonal-eigenvalue} \C{python3 -B $D/verify.py}; std;
+disk test, lower bound 37.25, ground-level restriction, abstract doublet at 37.625.
+
+\D{all-domains/2026-11-20-angular-doublet-test} \C{python3 -B $D/verify.py}; std;
+disk modes through radius nine, heat tail at $t=0.0435$, seven-level separation for the
+conditional bound 37.7.
+
+\D{all-domains/2026-11-20-odd-angular-moment} \C{python3 -B $D/verify.py}; std, exact;
+loads two sibling verifiers; paired high modes, three-sector mass imbalance.
+
+\D{all-domains/2026-11-20-yang-heat-window} \C{python3 -B $D/verify.py}; std;
+unrestricted 37.268, disk enclosures, heat-time and Yang conditions for third level
+37.278.
+
+\D{all-domains/2026-11-20-balanced-nodal-gaps} Rank three $|\Omega|\lambda_3\ge37.3701$.
+\C{python3 -B $D/verify.py}; std; loads the yang-heat-window script; nine-level trace
+above $0.69931$ against disk bound below $0.699282$ at $t=0.0476$.
+
+\D{all-domains/2026-11-20-heat-loss-and-gamma-counts} \C{python3 -B $D/verify.py}
+(shape $7/3$: majorant comparison, signed integral $>1/200$) and
+\C{verify_shape_three.py} (Yang slack, heat-deficit ratio $<5$, failure at time $4/5$
+for the abstract measure). std, exact.
+
+\D{all-domains/2026-11-20-resolved-exit-times} \C{python3 -B $D/verify.py}; std; two
+heat-kernel comparisons, signed integral at shape $5/2$.
+
+\D{all-domains/2026-11-20-gaussian-return-and-gamma} Shape $19/7$.
+\C{python3 -B $D/verify.py}; std, exact; two Bessel enclosures, Gaussian
+maximum-transform bounds, two kernel slacks, signed integral $>1/250$. Moving-domain
+inequality analytic.
+
+\D{all-domains/2026-11-20-detection-of-a-single-energy-excess} \C{python3 -B $D/verify.py};
+std; outward-rounded rational Poisson recurrences, geometric tails; parameters
+116782, 116783 against $99/100$.
+
+\D{all-domains/2026-11-20-signed-momentum-crossings-in-a-sector}
+\C{python3 -B $D/verify_square_diagonal.py}; std, exact; all 12623 thresholds through
+51200 in the side-$\pi$ square; higher energies analytic.
+
+\D{all-domains/2026-11-20-renyi-effective-area} \C{python3 -B $D/verify_disk.py}; std;
+first disk doublet and its mass on 32 shells.
+
+%======================================================================
+\section{Circular holes}
+
+\D{circular-holes/2026-11-24-triangular-hole-resolvent-certificate}
+\C{python3 -B $D/disk_verifier.py}. Full integer replay with NumPy and
+Numba. Tests $512^2$ phase boxes, minimum scaled margin $34284224512$
+and a separate zero-twist inequality. Certifies the specified periodic
+triangle through $E=120$ with the run's analytic proof.
+
+\D{circular-holes/2026-11-24-dyadic-resolvent-inertia}
+\C{python3 -B $D/square_verifier.py}. Independent square charge and
+$1024^2$ phase boxes, NumPy and Numba. Full replay through energy bin
+15360 at step $1/128$; minimum relative margin at $E=3775/32$.
+The dyadic reduction is analytic and the verifier addresses the fixed
+triangle only.
+
+
+\D{circular-holes/2026-11-24-relative-zero-obstruction} \C{python3 -B $D/chiral_diagnostic.py}. Floating-point boundary-phase diagnostic using the system Bessel functions. The optional \C{--scan} extends the parameter sample.
+
+\D{circular-holes/2026-10-09-holes-boundary-transport} Annular transport diagnostics.
+\C{cd $D/annulus} then \C{python3 -B computations/relative_transport.py},
+\C{compare_counts.py}, \C{small_hole_check.py}. NumPy, platform \C{jn}/\C{yn}; W; float.
+
+\D{circular-holes/2026-10-14-circular-search-audit} Audit of the broad circular FEM
+search. \C{audit.py} (NumPy, SciPy, scikit-fem, triangle; from the project root),
+\C{cluster_replay.py}, \C{followup_audit.py}; W. Guard-band agreement is not a
+completeness certificate (ARPACK may miss clustered modes).
+
+\D{circular-holes/2026-10-14-circular-search-independent} Polynomial Ritz and FEM
+cross-checks. Python 3.9, NumPy 2.0.2, SciPy 1.13.1 (\C{computations/requirements.txt}),
+\C{OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1}.
+\C{python3 -B $D/computations/polynomial_ritz.py --degree 20 --max-rank 90 --output <fresh>};
+also \C{refinement_checks.py}, \C{high_perimeter_optimize.py}, \C{fem_crosscheck.py},
+\C{fem_prefix_guard.py} (W). Float; no candidate for exact certification.
+
+\D{circular-holes/2026-10-14-circular-search-screen} Disk-spectrum screen and adaptive
+search. \C{python3 -B $D/computations/screen.py --out <fresh>},
+\C{hex_supplement.py --out <fresh>}, \C{verify.py --data <fresh>}; NumPy, SciPy. Adaptive
+drivers refuse nonempty receipts. Float.
+
+\D{circular-holes/2026-10-14-high-perimeter-circular-search} FEM sweeps. Install
+\C{computations/requirements.txt} (NumPy, SciPy, scikit-fem, triangle); set one BLAS
+thread;
+\C{python3 -B $D/computations/circular_fem.py --input $D/computations/high_rank_candidates.json --output <fresh> --prefix highrank --count 512 --area 0.00035 --relative-area --level 1}
+(eight 512-rank cases). The 601-geometry sweep's input \C{high_perimeter_candidates.json}
+named in the run file is not in the folder. Float.
+
+\D{circular-holes/2026-10-14-proof-synthesis} \C{python3 -B $D/transport/computations/dirac_check.py}; std; finite algebra.
+
+\D{circular-holes/2026-10-19-circular-proof-roadmaps} \C{python3 -B $D/computations/check_exact_algebra.py};
+std; prints JSON. \C{phase_minorant_probe.py} float, W. \C{build_roadmaps.py} is a
+document builder (writes PDFs): do not run in the project.
+
+\D{circular-holes/2026-10-19-scattering-growing-rings} \C{ring_probe.py},
+\C{bracketing_probe.py}; std plus libm; W; float records only.
+
+\D{circular-holes/2026-10-19-two-hole-deficit-handoff}
+\C{python3 -B $D/computations/check_structural_constants.py}; std; sector constants,
+separated-mode/area arithmetic for the noncircular rectangle only.
+
+\D{circular-holes/2026-10-20-necklace-certificate} Radial necklace certificate.
+\C{python3 -B $D/computations/radial_certificate.py --output <fresh>}; std, exact. Totals
+646/854. Independent parameters: \C{--steps 160 --order 56 --bits 224}.
+
+\D{circular-holes/2026-10-20-moving-mixed-annulus} Distinct integer implementation of the
+necklace totals. \C{python3 -B $D/computations/certificate.py}; std; stdout only; same
+totals.
+
+\D{circular-holes/2026-10-20-two-hole-screen} 18-dimensional rectangle-gap checker.
+\C{python3 -B $D/computations/certify_rectangle_gap.py --output <fresh>}; std, exact. Low-energy screen only.
+
+\D{circular-holes/2026-10-25-collective-phase-and-variational-advances}
+\C{cd $D && python3 -B computations/two_hole_certificate.py}; std; prints exact finite
+inequalities of the proof. \C{build_documents.py} copies PDFs into the folder: do not run.
+
+\D{circular-holes/2026-10-26-mobius-path-concavity} \C{python3 -B $D/computations/check_exact.py};
+std; exact rational/quadratic-field contact identities, area inequalities, two-disk
+coefficient $-369/250$. No PDE eigenvalues.
+
+\D{circular-holes/2026-11-19-bernoulli-square-count} \C{python3 -B $D/verify.py}; std,
+integer; 669650 jumps up to $4R^2=3240000$.
+
+\D{circular-holes/2026-11-19-bragg-overlap-count} \C{python3 -B $D/verify.py}; std;
+half-angular sector, ground-state estimate, 238 parameter boxes; energies through
+$32\pi^2/25$.
+
+\D{circular-holes/2026-11-20-adaptive-count-at-the-zone-corner} \C{python3 -B $D/verify.py};
+std; small-material bound at $E=2\pi^2$.
+
+\D{circular-holes/2026-11-20-paired-charge-moments-at-the-corner} \C{python3 -B $D/verify.py};
+std; 225 area bins.
+
+\D{circular-holes/2026-11-20-hard-count-through-the-square-corner}
+\C{python3 -B $D/small_area.py} (std; each of nine energy bins needs at least 144 of 432
+shell boxes) and \C{verify.cpp} (compile C++17 in a temporary directory and run). Lower
+energies: the Bragg-overlap certificate.
+
+\D{circular-holes/2026-11-20-adaptive-slab-overcount} \C{python3 -B $D/verify.py}; std,
+exact; five symmetric Fourier trials, 64-piece lower sum; relaxed count exceeds
+$643666/100000$ at area $81\pi/40$. \C{find_trials.py} float, separate.
+
+\D{circular-holes/2026-11-20-six-radii-at-one-energy} \C{python3 -B $D/verify.py}; std;
+localization, cutoff, protected-area, disk-filling inequalities at $n=10^{28}$. Does not
+enumerate configurations or count modes.
+
+%======================================================================
+\section{Unit-disk compression and matrix area}
+The six programs below use exact integer or rational tests. They take no
+arguments and write their results to standard output. For each C++17 file
+build the binary in a temporary directory from the project root, using
+\C{X=$(mktemp -d)} and
+\C{c++ -std=c++17 -O2 "$D/verify.cpp" -o "$X/check" && "$X/check"}.
+For the triangle and center replace the source filename by
+\C{verify_four_site.cpp}. The results below were reproduced on 27 November.
+
+\D{matrix-area/2026-11-19-cyclic-momentum-inertia}
+\C{python3 -B "$D/verify_arc_bounds.py"} checks the two intermediate-range
+circle-support inequalities. The minimum pair and half-mass integer
+residuals are 759800 and 2269480. The C++ checker \C{verify_four_site.cpp}
+covers 7,182 triangle-plus-center boxes with largest radial denominator
+2048 and minimum residual $4608/67108864$.
+
+\D{matrix-area/2026-11-27-boundary-compression}
+\C{python3 -B "$D/verify_octagon.py"} verifies the centered-octagon
+Riesz estimate with eight positive Bernstein rectangles, maximum depth
+seven, plus the central, separation and angular bounds.
+
+\D{matrix-area/2026-11-27-hyperplane-deletion-obstruction}
+\C{verify.cpp} gives 1,693 nodes, 847 leaves and upper numerator
+18924117 at scale 33554432 for the area on a retained two-plane.
+
+\D{matrix-area/2026-11-27-opposite-pair-matrix-area}
+\C{verify.cpp} gives 243,925 radial boxes and 63,263 corner boxes.
+The respective upper numerators are 805306332 at scale 268435456
+and 1048576 at scale 1048576. The proof requires equal omitted weights
+within each opposite pair.
+
+\D{matrix-area/2026-11-27-shifted-number-intervals}
+\C{python3 -B "$D/verify_width_three.py"} checks 2,850 shift/rank pairs
+for width three. The minimum rank minus strict count is one.
+
+\D{matrix-area/2026-11-27-site-energies-and-energy-flow}
+Six Python files using NumPy and SciPy explore site energies and check
+gradients numerically. The TeX run describes the search.
+The three- and five-site counterexamples have analytic proofs.
+
+\section{Counterexample searches}
+
+\D{counterexample-searches/2026-09-08-one-hole-reconstruction} Periodic one-hole
+reconstruction. Python 3.9.6, NumPy 2.0.2, SciPy 1.13.1 (\C{computations/requirements.txt});
+venv outside the project; cwd from \C{computations/}: \C{check_local_exact.py},
+\C{check_global_independent.py}; full runs \C{controls.py}, \C{solver.py --n 3 --g 13}
+\ldots{} \C{--n 12 --g 52} and \C{--n 24 --g 13} (W). The solver,
+mesh recipe and JSON summaries are present. The raw per-phase spectra must
+be regenerated before \C{verify_artifacts.py} and \C{verify_counts.py}
+can check the archives and counts. Best recorded sampled ratio
+$0.988995762840$ for $0<E\le120$ (floating point).
+
+\D{counterexample-searches/2026-09-10-creative-counterexample-ingredients}
+\C{python3 -B $D/computations/shared_chamber_exact.py}; std, W; rank-two coupling, 26
+separated states at zero phase.
+
+\D{counterexample-searches/2026-09-10-two-frequency-conformal} Exact amplitude-uniform
+exclusion for $m\ge24$, ranks 1--139. From \C{computations/}:
+\C{python3 -B screen_certificate.py --output <fresh>}, \C{verify_screen_independent.py}
+(std); \C{check_exact_assembly.py --output <fresh>} and
+\C{run_campaign.py --output-dir <fresh>} need \C{requirements.txt}. Spectra float.
+
+\D{counterexample-searches/2026-09-11-counterexample-synthesis} Stages I--III
+(\C{polya_research/}, \C{polya_continuation/}, \C{polya_boundary_resonators/}): float
+searches; NumPy, SciPy (stage guide pins \C{numpy==2.3.5}, \C{scipy==1.17.0}); sibling
+imports; cwd, W. Copy the whole folder. Invalid real-axis winding files are retained audit
+evidence. \C{MANIFEST.sha256} is the integrity record.
+
+\D{counterexample-searches/2026-09-11-note-29-conformal-polynomial-counterexample-search}
+\C{python3 -B $D/29_disk_count_certificate.py}; std, exact, writes nothing. Pass: count 82
+at 370, 376 and $3767/10$; ratios $1904079121/1852589880$, $1905924951/1887473120$.
+Excludes rank 83 for amplitudes $[0,3/4]$; gives no upper bound.
+
+%======================================================================
+\section{Early investigations}
+
+\D{early-investigations/2026-09-08-two-rectangle-gluing} Mixed-count certificate.
+\C{python3 -B $D/computations/mixed_count_certificate.py > <fresh>.json}, then
+\C{verify_certificate.py}, \C{interface_checks.py}; std. Exact table; matrices float.
+
+\D{early-investigations/2026-09-10-creative-endpoint}
+\C{python3 -B $D/computations/angular-averaging/angular_averaging.py} (std, W) and
+\C{compare_reported.py}; \C{computations/support-windows/support_windows.py --n 22 --factors 1 2}
+(NumPy/SciPy). Float; the original angular program was unavailable, so the angular
+script is a reconstruction whose outputs are kept apart from the reported values.
+
+\D{early-investigations/2026-09-11-endpoint-continuation} \C{phase-tools/exact_checks.py},
+\C{mean-deficit/check_families.py}, \C{interface-tools/check_chain.py},
+\C{interface-tools/certify_signed_example.py}, \C{mixed-profile/check_budget.py}; std;
+most W. Signed eight-feature matrix: certified inertia $(1,7,0)$.
+
+\D{early-investigations/2026-09-11-formal-closure} Lean audit of the core library.
+\C{python3 -B $D/formalization/check.py --project <prepared Lake project> --lake <lean-4.29.1>/bin/lake --full-project}
+(W). Pass: PASS, sixteen integral-module theorems, census of 129 theorems plus two
+conjecture definitions. Also \C{statement-audit/check.py} (same arguments),
+\C{endpoint/check_exact.py}, \C{sources/check_riesz_comparison.py} (std, W).
+
+\D{early-investigations/2026-09-11-gap-closure} \C{grid/check_avp.py},
+\C{canonical/check_exact.py} (std, W), \C{mixed/check_mixed.py}; Lean check
+\C{formalization/check.py --project <...> --lake <...>}.
+
+\D{early-investigations/2026-09-11-new-mechanisms} \C{grid-defect/check_grid_defect.py},
+\C{spectral-flow/check_spectral_flow.py} (W), \C{extremal-domain/check_canonical.py}; std.
+Lean: \C{formalization/check.py --project <...> --lake <...>}; pass: 21 theorems with
+only \C{propext}, \C{Classical.choice}, \C{Quot.sound}; \C{--full-project}: 71
+declarations, 3,291 build jobs. Targeted cache:
+\C{lake exe cache get Mathlib.Data.Real.Sqrt ...} (list in the run file).
+
+\D{early-investigations/2026-09-11-full-proof} \C{AxiomAudit.lean} audits 48 theorem
+declarations; recorded command (from \C{lean/}, former path
+\C{investigations/2026-09-11-full-proof/}): \C{lake build} then
+\C{lake env lean <path to>/AxiomAudit.lean}; untested at the current path. Python:
+\C{proof-corpus/verify_selected.py} (W), \C{operator-corpus/check_hodge_geometry.py},
+\C{inspect_artifacts.py}.
+
+\D{early-investigations/2026-09-13-infinite-tail-repair} In a disposable copy:
+\C{domain_checks.py} (std; then \C{cmp} with retained \C{domain_checks.json}; eight
+summaries, 424 square modes at rank 530), \C{tail_repair_checks.py} (SymPy, mpmath),
+\C{flow_probe.py} (NumPy, SciPy). All W. LP records float; 90-digit runs are finite
+truncations.
+
+\D{early-investigations/2026-09-19-unattended-campaign} Per-cycle checkers in
+\C{cycles/<NNN>/} and auditor replays in \C{cycles/<NNN>/audit/} (former
+\C{campaign/investigations/}, \C{campaign/audits/}). Mostly std exact; some W;
+\C{cut_scan.py} needs \C{--L ... --output}. The run file's decision ledger separates
+completed audits from provisional outputs.
+
+%======================================================================
+\section{Eccentric annuli and one hole}
+14--16 October packages read sibling spectra, hash imported sources and receipts, and
+write beside themselves: replay only in a disposable copy, keep the layer order
+(baseline, phase, audit) or recorded input hashes break, and never run report generators
+over later edited reports. Their finite certificates rely on separately proved angular
+tails; screen improvements add no physical Pólya coverage.
+
+\D{eccentric-annuli/2026-10-12-annular-proof-extension} Replay of the published annulus
+certificate: copy \C{literature/computations/} to temporary storage, install
+\C{python-flint==0.6.0} in a temporary venv, run \C{python -B replay_annuli_certificate.py}
+there (writes \C{replay_receipt.json} beside itself). Pass: 8,473 Arb enclosures, 8,449
+rectangles, 24 triangles, 227 columns, $5/2\le\lambda\le150$, minimum margin
+$977603/279188450$. \C{phase-route/computations/shifted_riesz.py}: NumPy and macOS
+libSystem Bessel, W, float lower approximations (largest ratio $\approx0.98487$).
+
+\D{eccentric-annuli/2026-10-14-eccentric-annuli-baseline} Disk-root catalogs, radius
+cover; \C{annulus_baseline.py --stage}, \C{certify_disk_screen.py --group} (python-flint,
+NumPy, SciPy), \C{certify_radius_cover.py}, \C{refine_cap256.py}; W; no command
+recorded. Radius-$9/10$ receipt incomplete: only the prefix through $17/20$ is claimed.
+
+\D{eccentric-annuli/2026-10-14-eccentric-annuli-fem-search}
+\C{OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -B $D/computations/search.py --output <fresh>};
+NumPy; \C{check_artifacts.py} checks this folder. Float; interrupted 1280-mode case has
+no spectrum.
+
+\D{eccentric-annuli/2026-10-14-eccentric-annuli-search} Conformal solver
+(\C{conformal_spectrum.py --r --eta --output}), sweeps, \C{verify_radius_cover.py},
+\C{replay_core_screen.py}; NumPy, SciPy, matplotlib; W; float except the replays.
+
+\D{eccentric-annuli/2026-10-14-eccentric-annuli-validation} \C{validate.py --cases --tag}
+(NumPy, SciPy, scikit-fem, triangle), \C{replay_disk_screen.py --group} (python-flint),
+\C{audit_conformal.py --family}; W. Independent implementations, float.
+
+\D{eccentric-annuli/2026-10-14-eccentric-annulus-proof-attempt}
+\C{harmonic_fill_diagnostic.py}; NumPy, SciPy; W; eight float tests, 380 modes.
+
+\D{eccentric-annuli/2026-10-14-eccentric-creative-synthesis} \C{certify_small_radius.py}
+(all-rank radius-$41/200$ assembly), \C{audit_phase_receipts.py}; python-flint; W.
+
+\D{eccentric-annuli/2026-10-14-eccentric-spectral-investigation}
+\C{certify_phase_screen.py}, \C{certify_radius_cover.py --left --right --cap},
+\C{certify_phase_obstruction.py}, \C{replay_root_prefix.py},
+\C{review_radius_covers.py} (python-flint; NumPy/SciPy for some); \C{phase_screen.py}
+float; W. The two radius covers are stored as \C{radius_cover_*_certified.json.gz}; in the
+disposable copy run \C{gunzip -k $D/computations/radius_cover_*_certified.json.gz} before
+\C{review_radius_covers.py} or the creative-synthesis \C{audit_phase_receipts.py}.
+
+\D{eccentric-annuli/2026-10-15-eccentric-phase-global} First-64 global rank certificate.
+\C{python3 -B $D/computations/certify_global_ranks.py --cap 64}; python-flint (192-bit
+Arb), NumPy, SciPy; W; about 188 s. 593 radius cells, 36,173 rank/cell tests, 1,195,637
+Bessel pairs. Also \C{certify_uniform_phase_obstruction.py}; \C{search_criterion.py} float.
+
+\D{eccentric-annuli/2026-10-15-eccentric-annuli-continuation} Independent 256-bit replay
+of the first-64 certificate with a different root mesh and sign evaluation:
+\C{python3 -B $D/computations/audit_global_ranks.py}; python-flint; W (receipt
+\C{global_ranks_audit.json}). First run \C{gunzip -k} on
+\C{eccentric-annuli/2026-10-15-eccentric-phase-global/computations/global_ranks_certificate.json.gz}.
+
+\D{eccentric-annuli/2026-10-15-eccentric-phase-comparison} Ten Appendix A Bessel
+enclosures, nine arithmetic tests:
+\C{python3 -B $D/computations/check_bessel_input.py}; std Fraction; reads its parent
+source and writes the receipt beside itself (disposable copy keeping
+source/\C{computations/}).
+
+\D{eccentric-annuli/2026-10-15-eccentric-phase-critical} Degree-eight obstruction:
+\C{certify_polygon_obstruction.py} (256-bit), \C{certify_broad_profile_amplitude.py}
+($P<0.03$, 128 harmonics plus tail); python-flint. Float: \C{glancing_threshold_diagnostic.py --large},
+\C{--crosscheck}, \C{polygon_completion.py}, \C{toeplitz_diagnostic.py} (NumPy, SciPy). W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-glancing-threshold-audit} Independent audit:
+\C{audit_polygon_obstruction.py} (python-flint; 320-bit determinants, exact cyclotomic
+terms); \C{phase_shift_diagnostic.py} float. W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-translation-index}
+\C{python3 -B $D/computations/certify_convolution_gain.py}; python-flint; W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-uniform-audit} Independent determinant audit:
+\C{computations/audit_convolution_threshold.py}; python-flint; W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-convolution-optimization}
+\C{python3 -B $D/computations/certify_rank65_witness.py} (python-flint);
+\C{scan_convolution.py}, \C{search_shift_obstruction.py} float. W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-short-proof-mobius} Absolute-amplitude
+obstruction (16): \C{python3 -B $D/computations/certify_phase_budget_obstruction.py}
+(\C{python-flint==0.6.0}, 128-bit Arb on 4096 subintervals; residual lower endpoint
+$>0.01156685$). \C{optimize_phase_weight.py}: NumPy, SciPy, CVXPY, CLARABEL, float. W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-short-proof-phase}
+\C{certify_average_obstruction.py} (192-bit Arb); \C{threshold_search.py} float; W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-signed-phase-audit} \C{certify_degree_four.py},
+\C{certify_degree_six.py} (python-flint, 192-bit); \C{optimize_degree_three.py}
+(NumPy, SciPy, python-flint; one bounded matrix optimization). W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-effective-strips}
+\C{computations/resonant_pair.py}; exact rational evaluation of (3.6)--(3.7); W.
+
+\D{eccentric-annuli/2026-10-15-eccentric-large-rank-phase} \C{large_rank_search.py --samples},
+\C{trace_asymptotics.py}; SciPy float; W. No certified failure.
+
+\D{eccentric-annuli/2026-10-16-eccentric-retained-phases} Three scripts,
+\C{mpmath==1.3.0}, print JSON, write nothing:
+\C{python3 -B $D/computations/compact_core_verified_progress.py} (180/240 digits; count at
+most 497, rank-513 test), \C{compact_core_scalar_obstruction.py} (80/120; infimum 2 at
+$(77/20,131/50)$), \C{compact_core_retained_phase_certificate.py} (100/160; count bound
+$<7/5$). Trusts mpmath intervals and the analytic inputs.
+
+\D{eccentric-annuli/2026-10-16-eccentric-route-stress-tests} \C{phase/} drivers
+(\C{phase_stress.py}, \C{adversarial_scan.py}, \C{residual_band_certificate.py},
+\C{shift_zero_obstruction.py}) overwrite JSON and import siblings: disposable copy, cwd.
+\C{renewal/half_channel_certificate.py} and \C{local/minorant_probe.py} print only;
+\C{local/verify_local_route.py} hashes seven project-relative sources. mpmath, NumPy,
+SciPy.
+
+\D{eccentric-annuli/2026-10-18-eccentric-global-continuations}
+\C{python3 -B $D/computations/check_scalar_window.py}; std; imports and hash-checks the
+instability folder's rational Bessel engine; scalar obstruction, half-open convention.
+
+\D{eccentric-annuli/2026-10-18-eccentric-instability-execution}
+\C{python3 -B $D/computations/eccentric_concentric_certificate.py} (std, exact; stable
+angular-order-two doublet). Diagnostic (NumPy, SciPy; 180 s cap, one thread):
+\C{OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 python3 -B $D/computations/eccentric_stationary_diagnostic.py};
+finest row rank 14, value $\approx71.730575949$; float.
+
+\D{eccentric-annuli/2026-10-18-eccentric-proof-simplification} Original 72-file bundle
+(frozen; see Conventions). \C{python3 -B $D/computations/check_analytic_simplifications.py}
+(std, polynomial/modal arithmetic). In \C{verification/} (recorded on Linux x86\_64,
+Python 3.12.14, NumPy 2.3.5, GCC 13.3.0, MPFR 4.2.1): build
+\C{gcc -O2 -frounding-math -ffp-contract=off -shared -fPIC certification_disk.c -Wl,-l:libmpfr.so.6 -lm -o certification_disk.so}
+(likewise \C{certification_disk_poly.c}, \C{weighted_phase_quantize.c}); audits
+\C{certification_low_audit.py}, \C{certification_rectangles_audit.py 20_200_slope_3-5 recompute},
+\C{certification_disk_audit.py}; \C{reproduce.py --audit}. These do not repair the
+rounded upper phase-lift comparison; use the 19 October launchers.
+
+\D{eccentric-annuli/2026-10-19-eccentric-verification} One-hole strict Pólya, complete
+regeneration. macOS arm64, Apple clang, Python 3.9.6:
+\C{X=$(mktemp -d); /usr/bin/python3 -m venv $X/env; $X/env/bin/python -m pip install numpy==2.0.2 scipy==1.13.1 gmpy2==2.3.2};
+MPFR from the gmpy2 wheel (\C{gmpy2.libs/libmpfr.6.dylib}). Disk envelopes, prefix,
+rectangle and low covers with the exact phase-lift fix:
+\C{POLYA_ECCENTRIC_OUTPUT=$X/dc $X/env/bin/python -B $D/computations/run_certificates.py};
+pass: \C{PASS disk and compact-region regeneration}. Phase and reflection:
+\C{$X/env/bin/python -B $D/phase-reflection/replay.py --native-dir $X/native --mpfr <libmpfr> --output $X/pr --mode all};
+pass: 13,816 phase cells (130.862 s) and 30,720 reflection cells (769.346 s, matches the
+accepted CSV). Exact low replay \C{operator-audit/check_low_exact.py}: 1,038 anchors,
+90,484 comparisons (about 75.7 s). Not a Lean proof; trusted base Python, NumPy,
+MPFR/GMP, compiler, hardware.
+
+\D{eccentric-annuli/2026-10-21-li-shell-action}
+\C{python3 -B $D/computations/stress_tail.py --quadrature-order 256 --output <fresh>};
+NumPy; float.
+
+%======================================================================
+\section{Checks for the one-percent P\'olya program}
+
+For the \href{../almost-polya/2026-11-28-four-hole-trace-return.tex}
+{four-hole trace return}, the source contains the near-pole geometry,
+the Fourier--Bessel entries, and the positive-tail formula. Its original
+script and matrix enclosures were unavailable. The square counts were
+recomputed by integer lattice enumeration. The reported negative
+matrix indices are floating point and were not replayed at intake.
+
+\D{almost-polya/2026-11-24-perimeter-bounded-polya-test}
+\C{python3 -B $D/count_perimeter.py}. Standard-library exact integer
+arithmetic; writes nothing. Checks the row recurrence against direct
+enumeration through side four. At side twelve with perimeter at most
+$36$, the count of nonempty masks is $2\,048\,036\,237\,057\,008$.
+This is a count of geometric candidates only.
+
+\D{almost-polya/2026-11-24-fixed-threshold-mask-pruning}
+\C{python3 -B $D/prune_masks.py --benchmark}. Standard-library exact
+integer and rational arithmetic; compare standard output with
+\C{$D/benchmark.json}. This checks exhaustive $4$-by-$4$ optima
+with and without perimeter caps and an
+independent low-count Ferrers search at $6$ by $6$. Those thresholds
+are finite lattice examples.
+
+\D{almost-polya/2026-11-24-finite-masks-and-lattice-edge}
+\C{python3 -B $D/replay_block_moves.py}. Python standard library with
+macOS Accelerate, float, writes nothing. The standalone replay
+assembles the stiffness, consistent mass and triangle support element by element.
+The replay checks $65\,535$ masks, the two score maxima and maximizing
+triangle masks, $1\,450$ single-flip maxima, and the block improvement
+counts $122,521,230,737,207$ with union $934$. This checks the reported
+diagnostic at tolerance $10^{-10}$.
+
+\D{almost-polya/2026-11-24-cell-fractions-and-neumann-cuts}
+\C{python3 -B $D/check_cells.py} checks transfer factors, corners and
+full-host counts against \C{receipt.txt}. \C{python3 -B $D/check_radial.py}
+checks the interior radial lower bound against \C{radial_receipt.txt}.
+\C{python3 -B $D/ribbon_count.py} encloses counts for the graded
+ribbon profiles in \C{ribbon_receipt.txt}.
+
+\D{almost-polya/2026-11-24-regular-witness-lattice-test}
+Run \C{python3 -B $D/regular_check.py} for rasterization parameters,
+triangle supports and perimeter caps (\C{receipt.txt}).
+\C{python3 -B $D/weighted_graph.py --benchmark} checks small-box
+weighted optima (\C{weighted_receipt.txt}).
+\C{python3 -B $D/hull_cut.py} checks the family completion against
+exhaustive minimization (\C{hull_receipt.txt}).
+\C{python3 -B $D/rectangle_count.py} checks the enclosing square count
+and perforated-box budgets (\C{rectangle_receipt.txt}).
+
+\D{almost-polya/2026-11-24-count-loss-around-hole-clusters}
+\C{python3 -B $D/cluster_count.py} checks rectangle and collar counts,
+population thresholds and rectangular pins for the stated hole placements.
+
+\D{almost-polya/2026-11-24-local-tests-on-the-full-square}
+\C{python3 -B $D/check_local_tests.py} checks the square moment and
+local contraction obstructions.
+
+\D{almost-polya/2026-11-24-pinned-block-certificates}
+\C{python3 -B $D/check_blocks.py} checks the two-scale block bounds
+and connected stripe obstruction.
+
+\D{almost-polya/2026-11-24-spectral-cutoff-in-the-moment-test}
+\C{python3 -B $D/verify_cutoff.py} checks the enlarged projector and
+scalar moments through degree ten.
+
+\D{almost-polya/2026-11-28-original-cutoff-interior-mass}
+\C{python3 -B $D/check_matching.py} checks the interval enclosure for
+the radial matching problem at the original cutoff. Uses mpmath 1.3.0.
+
+\D{almost-polya/2026-11-28-weighted-faber-krahn-interior}
+\C{python3 -B $D/check_interval.py} checks the rational interval
+bounds for the raised cutoff.
+
+\D{almost-polya/2026-11-28-short-boundary-contacts}
+\C{python3 -B $D/short_boundary_contacts.py} checks the Schur
+complements for all remaining contact placements. NumPy and SciPy are
+required. Run the two preceding radial checkers to reproduce the
+continuum inputs. The boundary replay in \C{receipt.txt} ends with
+8,384 certified leaves and a uniform Schur margin of \(1/10000\).
+
+\D{almost-polya/2026-11-28-collective-loss-from-separated-holes}
+\C{python3 -B $D/check_strips.py} checks the arithmetic for five
+billion holes confined to one outer strip at each of the two widths.
+The November 28 returns record the radial and strip replays at intake.
+The subsequent short-contact run records independent reviews of the
+weighted arguments. The cut and drilling reviews retain their original scope.
+
+\D{almost-polya/2026-11-28-four-wave-periodic-bound}
+Build \C{four_wave_certificate.cpp} with Clang in C++17 mode on a
+platform with signed 128-bit integers. The full command and compiler
+version appear in \C{receipt.txt}. Build and run the executable in a
+temporary directory with assertions enabled. The recorded run with
+undefined-behavior checks reports \C{fail=0} in both ranges and
+ends with \C{CERTIFIED}. This verifies the capped count at period four.
+
+\D{almost-polya/2026-11-28-quadratic-mesh-refinement-obstruction}
+\C{python3 -B $D/check_constants.py} uses standard-library exact
+arithmetic for the host endpoint, boundary stars and summed budget.
+The divergence of the mesh error is an analytic result.
+
+\D{almost-polya/2026-11-28-twelve-period-doublings}
+\C{python3 -B $D/verify_disk.py} certifies a spurious capped mode
+at every twist for the specified period-eight disk. The complete cover
+has 1,219 leaves. The checker uses standard-library integer and rational
+arithmetic. The NumPy script \C{period_eight_samples.py} is exploratory.
+
+\D{almost-polya/2026-11-28-period-eight-signed-counterexamples}
+\C{python3 -B -I $D/period8_certificate.py} gives the exact upper bound
+\(282389/131072\) for the mean negative index of the pixel example.
+\C{python3 -B -I $D/signed_resolvent_certificate.py} requires NumPy
+and correctly rounded binary64 arithmetic. It gives the lower bound
+\(196285/65536\) for the mean positive index of the disk.
+Keep assertions enabled. Both replays and digests are in
+\C{receipt.txt}. These certificates concern the fixed signed
+comparison at cutoff four.
+
+\D{almost-polya/2026-11-28-hard-period-eight-partial-results}
+\C{python3 -B -I $D/check_geometry.py} replays the exact geometric
+constants for the sharp bound through material fraction \(123/250\).
+\C{python3 -B -I $D/check_fourier_benchmarks.py} checks the rational
+Fourier moments and one-negative-direction tests at twist-grid centers
+for the pixel obstacle and centered disk. The twist-motion estimate
+extends each bound of one to all twists. Both scripts use the standard
+library. Their replay and digests are in \C{receipt.txt}.
+
+\D{almost-polya/2026-11-28-signed-window-partial-results}
+\C{python3 -B -I $D/check_signed_window.py} checks the rational
+window counts, Fourier-energy weights, strip constants and the
+abstract Gram countermodel counts. The standard-library replay
+and digests are in \C{receipt.txt}. It supplies arithmetic for the
+restricted families and the abstract obstruction.
+
+\section{Other finite tests}
+
+\D{finite-tests/2026-10-19-finite-epsilon-check} \C{python3 -B $D/computations/check_constants.py},
+\C{check_resolvent_constants.py}, \C{check_round_hole_constants.py}; std; print JSON.
+Constants and Taylor bounds only; no spectral family run.
+
+\D{finite-tests/2026-10-20-filter-relaxation} \C{cd $D && python3 -B computations/scalar_relaxation.py};
+std rational; W (adjacent JSON). Bad point of the scalar/free-exterior relaxation.
+
+\D{finite-tests/2026-10-20-polya-099-program} Optimized bundle:
+\C{cd $D/optimized-finite-verification && python3 run_checks.py} (Python $\ge$3.10;
+invokes checkers with \C{-B -O}, acceptance still enforced); pass: all six exact
+checkers present and pass, parameter packages agree; \C{--benchmark} optional. Early
+bundle: \C{cd $D/early-finite-verification/polya_099_reduction_checks && python -B verify_reductions.py && python -B verify_bulk.py}
+(exact); \C{scripts/} are NumPy/SciPy floats. No universal cover.
+
+\D{finite-tests/2026-10-20-polya-099-reduction}
+\C{python3 -B $D/computations/parameters.py --output <fresh>},
+\C{single_energy_certificate.py --output <fresh>}; std, exact.
+\C{disk_deficit_certificate.py} writes beside itself and hashes project-relative imports
+(disposable copy). None enumerates the universal family.
+
+\D{finite-tests/2026-10-20-shifted-trace-certificate} Exact SDP assembly, no optimization:
+\C{python3 -B $D/bundle/assemble_trace_sdp.py --rotation-invariant --reduce-equalities --compress-common-kernels --output <fresh>/trace_sdp_reduced.json --summary-output <fresh>/summary.json};
+std; base metadata needs \C{--analyze-equalities}. Final model: 96 variables, 230
+blocks, target value unknown; conditioning $2^{-61}$ to $2^{61}$. Not a dual certificate.
+
+%======================================================================
+\section{General routes}
+
+\D{general-routes/2026-11-24-unrestricted-route-tests}
+\C{python3 -B $D/grid_masks.py} enumerates all nonempty four-by-four
+vertex masks and their single-flip local maxima. Uses macOS Accelerate
+LAPACK for floating-point Ritz values with consistent mass. The
+conforming support areas and the padded-square areas are reported separately.
+
+\D{general-routes/2026-11-24-hole-response} \C{python3 -B $D/annular_response.py}. Floating-point radial finite-difference diagnostic for the stationary
+rank-five annular cluster. The mesh and angular-mode cutoff are adjustable.
+
+\D{general-routes/2026-10-07-deformation-barrier}
+\C{python3 -B $D/annulus/computations/check_annulus_bounds.py} (exact consequences of
+trial estimates) and \C{curvature/computations/ellipse_moments.py} (quadrature
+diagnostics; $(a,b)=(2,1)$ gives $L=9.6884482205$); std; print only.
+
+\D{general-routes/2026-10-08-rank-sensitive-deformation} Rank-50 cubic-path certificate:
+\C{python3 -B $D/conformal/computations/check_path.py --rank 50 --cutoff 24 --cells 8 --output <fresh>/path_k50.json}
+and \C{... --baseline-only --output <fresh>/enclosing_disk_k50.json}; std, exact. Pass:
+records match the retained JSON (times excepted); eight cells, 300 modes, nonpositive
+indices 46 (seven cells) and 47 (one).
+
+\D{general-routes/2026-10-14-product-bootstrap}
+\C{python3 -B $D/computations/check_mixed_boost.py}; std, exact boost algebra; W.
+
+\D{general-routes/2026-10-14-product-bootstrap-boundary}
+\C{python3 -B $D/computations/check_tail.py}; std float heat sums on rectangles; W.
+
+\D{general-routes/2026-10-14-product-bootstrap-model-test}
+\C{python3 -B $D/computations/exact_checks.py}; std, exact; W (\C{exact_checks.json}).
+
+\D{general-routes/2026-10-19-five-route-selection}
+\C{python3 -B $D/currents/checks.py}; std; stdout only; matched saved JSON (rational
+regressions, orders 3--40). \C{scattering/} probes write their neighbours (float; 3,146
+cases).
+
+\D{general-routes/2026-10-19-two-route-handoffs} Only \C{computations/build_documents.py},
+a document builder that overwrites PDFs and receipts: do not run.
+
+\D{general-routes/2026-11-19-square-tiled-group} Clock-cell certificate:
+\C{python3 -B $D/verify_clock_cell.py}; std; reads \C{clock_cell_vectors.gz}; 400 strict
+rational comparisons below $83/20$, largest upper bound $4.1417448740$.
+\C{generate_clock_cell.py} (NumPy) optional.
+
+\D{general-routes/2026-11-19-area-of-covered-collars} \C{python3 -B $D/verify.py}
+(center density against $13/10$ of the mean) and \C{verify_source.py} (1728 one-sided
+derivative tests, sine bound with $9/80$, 172800 Poisson-barrier comparisons); std;
+both read the square-tiled-group vectors.
+
+\D{general-routes/2026-11-23-route-triage} Gamma-ladder and rank-route triage; all float,
+not certified. NumPy, SciPy. From the project root:
+\C{PYTHONDONTWRITEBYTECODE=1 python3 $D/heat_tests.py}, \C{annulus_check.py} (imports
+\C{heat_tests}), \C{abstract_cluster.py 0.0} (argument $\beta$, default 0.5),
+\C{ladder_extraction.py}, \C{disk_rank_brackets.py}. Recorded: (H), (H$'$), rung 3 hold on
+rectangles, disk and five annuli, $\max tD'/D\in[-1,-0.5]$, $\min L/J\ge0.789$ (rectangles,
+disk); at
+$\beta=0$ the abstract spectrum has $\max tD'/D=1.55$ and margins $-0.0021,-0.0049,-0.0098$
+at shapes $5/2,19/7,3$; $c=0.368$ ($s=2$), $0.407$ ($s=19/7$); disk $\lambda_4\ge46.12<16\pi$.
+
+\section*{Folders without scripts}
+Receipts or data only:
+\C{circular-holes/2026-10-19-collective-scattering-transmission},
+\C{circular-holes/2026-10-19-torsion-topology-handoff},
+\C{eccentric-annuli/2026-10-19-annuli-conceptual},
+\C{general-routes/2026-10-14-product-modulation-roadmap},
+\C{general-routes/2026-10-19-dirichlet-frame-obstructions},
+\C{general-routes/2026-10-19-full-conjecture-stocktake} (build/integration records);
+\C{counterexample-searches/2026-09-11-note-28-periodic-hexagonal-room-search} (search
+summaries: \textbf{g} phases per direction, \textbf{n} subdivision, \textbf{dof}; solvers
+lost). The
+6 October Doppler and counterexample records list absent companions; obtain them before
+any replay.
+
+\end{document}

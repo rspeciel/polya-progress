@@ -1,0 +1,392 @@
+% Created: 2026-09-08
+% Edited: 2026-10-05, 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; computations/README.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{1D62}{\ensuremath{_{\mathrm{i}}}}
+\DeclareUnicodeCharacter{1D63}{\ensuremath{_{\mathrm{r}}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{208B}{\ensuremath{_{\mathrm{-}}}}
+\DeclareUnicodeCharacter{2095}{\ensuremath{_{\mathrm{h}}}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2C7C}{\ensuremath{_{\mathrm{j}}}}
+}\makeatother
+\begin{document}
+\hypertarget{reconstruction-and-refinement-of-the-one-hole-periodic-candidate}{%
+\section{Reconstruction and refinement of the one-hole periodic candidate}\label{reconstruction-and-refinement-of-the-one-hole-periodic-candidate}}
+
+8 September 2026.
+
+\textbf{Status: numerical search with no sampled surplus; no counterexample certificate and no continuum exclusion.} The solver has been reconstructed, the historical n=4 and n=6 records have been reproduced, and the full count has been tested under separate spatial and phase refinement. The best completed sampled ratio is \textbf{0.988995762840}, at \textbf{E=97.118631254}, on the n=24, g=13 discretization. This is an approximately 1.10\% sampled deficit, not a certified gap for the domain. The densest phase run, n=12,g=52, has maximum \textbf{0.985322446453} near \textbf{E=109.783307502}. These are different spatial resolutions: no n=24,g=52 run or jointly certified limiting count is claimed.
+
+The reproducible bundle is \protect\hyperlink{f-computations-readme-md}{the experiment directory}. 
+
+\hypertarget{question-scope-and-proposed-gain}{%
+\subsection{Question, scope, and proposed gain}\label{question-scope-and-proposed-gain}}
+
+Does the surviving one-hole candidate develop a full periodic occupation surplus after reconstructing the deleted numerical infrastructure and removing some of the spatial and phase-sampling errors in the old record?
+
+The exact fixed parameters are
+
+\[
+B=\begin{pmatrix}2&1\\0&7/4\end{pmatrix},\qquad
+t_+=7/50,\qquad t_-=0.
+\]
+
+The fundamental parallelogram has area A₀=7/2. The only hole is the closed triangle with vertices
+
+\[
+(1,301/600),\qquad(107/100,749/1200),\qquad(93/100,749/1200).
+\]
+
+Its area is Δa=343/40000, and the exact material area is
+
+\[
+a=A_0-\Delta a=139657/40000=3.491425.
+\]
+
+The complement is extended periodically. The hole has Dirichlet boundary conditions; opposite cell sides satisfy u(x+Bℓ)=exp(iθ·ℓ)u(x). The second triangular face is filled, with no artificial Dirichlet node at its centroid. These are polygonal conforming domains; no curved-boundary approximation is involved.
+
+The continuum objective, per primitive cell, is
+
+\[
+D(E)=\frac1{(2\pi)^2}\int_{[0,2\pi)^2}N_<(E,\theta)\,d\theta
+       -\frac{aE}{4\pi}.
+\]
+
+A strict positive value is the promotion target, with an eventual bounded Dirichlet-domain certificate. The proposed benefit is the saved hole area; it must exceed the loss in the \textbf{whole} spectral count. No isolated-band, smoothed, or single-eigenfunction objective is substituted.
+
+The declared search window is \textbf{0\textless E≤120}, including all low energies and all occupied bands. This is narrower than the old budget-64 window, which extended to about 230.35. Both historical maximizing energies reproduced here lie in the declared window; the entire old multi-parameter campaign was not repeated.
+
+\hypertarget{reconstruction-and-observed-results}{%
+\subsection{Reconstruction and observed results}\label{reconstruction-and-observed-results}}
+
+The mesh is the exact rational mesh specified in Note 28: nine coarse pieces around the contracted medial hole, subdivided by n, and a 2n subdivision of the filled face. Continuous quadratic elements give 13n² triangles and 26n²−3n−1 free Bloch unknowns. Hole vertices and edge midpoints vanish. The full stiffness and consistent mass matrices are assembled, with all off-diagonal terms and periodic wraps retained.
+
+The spatial sequence 3→6→12→24 is genuinely nested. The separate n=4 run reproduces another old record and is not treated as nested with n=6. Phases are θ=2π(r,s)/g, with r,s=0,\ldots,g−1. The trial count is the number of all generalized Ritz eigenvalues below the chosen threshold.
+
+The following maxima use the endpoint-inclusive count at every stored spectral jump, with multiplicities included. Between successive jumps the ratio decreases, so this checks the whole declared energy window in the computed discrete spectra.
+
+\begin{longtable}{@{}rrrrr@{}}
+\toprule
+n & g & Free unknowns & Maximum sampled ratio R & Energy at maximum\tabularnewline
+\midrule
+\endhead
+3 & 13 & 224 & 0.973106611068 & 3.436051555\tabularnewline
+4 & 13 & 403 & 0.976254770576 & 24.716511991\tabularnewline
+6 & 13 & 917 & 0.982527656685 & 97.844679021\tabularnewline
+6 & 26 & 917 & 0.980201640434 & 98.435364057\tabularnewline
+12 & 13 & 3707 & 0.988089015868 & 97.207754828\tabularnewline
+12 & 26 & 3707 & 0.985890652454 & 109.861797622\tabularnewline
+12 & 52 & 3707 & 0.985322446453 & 109.783307502\tabularnewline
+24 & 13 & 14903 & 0.988995762840 & 97.118631254\tabularnewline
+\bottomrule
+\end{longtable}
+
+Here R=4π times the sampled mean count divided by aE. The recorded floating-point values are not rigorous enclosures. The maximum at n=24, g=13 has mean count 4510/169=26.6863905325, area budget 26.9833214006, and discrepancy −0.2969308681 states per cell.
+
+At n=4 and n=6 the reconstructed maximizing energies differ from the historical numbers by respectively −1.95×10\ensuremath{^{\mathrm{-12}}} and −1.22×10\ensuremath{^{\mathrm{-12}}}. The mean counts agree exactly as sampled rational counts; ratio differences are below 8×10\ensuremath{^{\mathrm{-14}}}. This is an independent implementation reproducing the surviving summaries, \textbf{not recovery of the deleted historical source or full spectra}.
+
+The eight runs contain \textbf{4901 sampled phase points and 2459 actual fiber eigensolves}, with time reversal used to populate the symmetry partners. Every phase stores the first 52 Ritz eigenvalues and the first 52 analytic free-cell eigenvalues. At least 16 Ritz values lie above 120 in every completed phase, so the largest observed occupied rank is at most 36. This supplies numerical guard coverage, not a certified completeness theorem for the iterative eigensolver. Guard values outside 120 are retained but do not extend the declared search claim.
+
+\hypertarget{what-refinement-does-and-does-not-establish}{%
+\subsection{What refinement does and does not establish}\label{what-refinement-does-and-does-not-establish}}
+
+At g=13, the improvement of the maximum ratio is about 0.00556136 from n=6 to n=12, then 0.00090675 from n=12 to n=24. All 52 ordered Ritz values decrease at every common phase in the nested spatial comparisons. At the latter refinement, the largest absolute eigenvalue movement below 120 is about 0.16065 and the mean movement about 0.03581. The largest relative movement in that whole window is still about 0.762\%, mostly reflecting the sensitivity of low modes. These are observed changes, not estimates bounding the remaining continuum error.
+
+Phase refinement matters separately: at n=12, changing g=13 to g=26 reduces the maximum ratio by about 0.00219836 and changes its maximizing energy. Comparing a moving maximum alone therefore confounds band movement and phase sampling. The machine-readable analysis also gives fixed-energy counts at 1, 3.5, 10, 25, 50, 75, 95, 97, 97.844679021, 98, 100, 110, and 120. For example, D(98) changes from −0.494472 at n=12,g=13 to −0.414590 at n=12,g=26; the sign of this change differs from that of the change in the maximum ratio. Spatial and phase effects cannot be replaced by a single inferred error bar.
+
+At n=12,g=52, the maximum occurs at E=109.7833075017, with mean count 30.0543639053, budget 30.5020595172, and D=−0.4476956119. At fixed E=98, D=−0.4123714097, a change of +0.0022189349 from g=26. The g=52 grid contains four interlaced g=26 grids. Their maximizing ratios range from 0.985375359241 to 0.985890652454; at E=98 their discrepancies range from −0.4175489245 to −0.3997974452. These are an empirical phase-shift spread, not an enclosure of the phase integral. At their common energy 109.7833075017 the discrepancy range is −0.4547222391 to −0.4384500497. All remain negative. The full g=52 average is the arithmetic average of these four sampled subgrid counts, not four independent experiments.
+
+The densest phase run does not remove the residual spatial uncertainty: the n=24 comparison was made on g=13, not g=52. The retained data support separate refinement diagnostics; they do not justify replacing this missing joint comparison by an extrapolation.
+
+Full-count discrepancies under separate spatial and phase refinement
+
+The three material corners are reentrant. If α is a hole angle, the local material angle is ω=2π−α, and separation in a Dirichlet wedge permits the harmonic singularity r\^{}(π/ω)sin(πφ/ω). The corresponding exponents here are approximately 0.60051, 0.60051, and 0.59898. No argument shows the relevant singular coefficients vanish. Thus quadratic elements do not justify assuming fourth-order eigenvalue convergence on these uniformly refined meshes. \textbf{No Richardson extrapolation or continuum error interval is claimed.}
+
+The stored floating-point residuals reach 2.18×10\ensuremath{^{\mathrm{-9}}} on the largest mesh; the requested iterative tolerance 2×10\ensuremath{^{\mathrm{-11}}} is a different quantity. Tightening the worst phase to tolerance 10\ensuremath{^{\mathrm{-13}}} reduces its residual to 3.19×10\ensuremath{^{\mathrm{-12}}} and changes window eigenvalues by less than 9.4×10\ensuremath{^{\mathrm{-13}}}. At the maximizing phase, all stored eigenvalues are unchanged in the tighter solve. This addresses numerical solver sensitivity at those points; it does not bound spatial or phase error. The old Note 10 uniform residual gate 10\ensuremath{^{\mathrm{-10}}} was not satisfied by every original solve and is not claimed as a completed certification pipeline.
+
+\hypertarget{a-full-count-cost-decomposition}{%
+\subsection{A full-count cost decomposition}\label{a-full-count-cost-decomposition}}
+
+Write N₀,g for the analytic free count sampled on the same phase grid and Nₕ,g for the exact finite-dimensional Ritz count. If Nᵣ,g denotes the uncomputed continuum perforated count on that grid, then exactly
+
+\[
+\begin{aligned}
+D_{h,g}(E)
+={}&\left(N_{0,g}(E)-\frac{A_0E}{4\pi}\right)
+ -\left(N_{0,g}(E)-N_{r,g}(E)\right)\\
+&+\frac{\Delta a\,E}{4\pi}
+ -\left(N_{r,g}(E)-N_{h,g}(E)\right).
+\end{aligned}
+\]
+
+The second and fourth terms are nonnegative losses before their minus signs: Dirichlet hole restriction raises eigenvalues, and conforming Ritz restriction raises them further. What is observable is their sum, N₀,g−Nₕ,g. Spatial refinement recovers part of the latter loss but does not bound what remains. In implementation, counts use unvalidated floating eigenvalues, so even the finite-dimensional variational direction has not been numerically enclosed.
+
+At the historical energy and g=13 the free count is 4607/169 and the n=6 hole Ritz count is 4514/169. Numerically,
+
+\[
+D_{6,13}=0.008542467066-0.550295857988+0.066766940778
+         =-0.474986450144.
+\]
+
+The terms are respectively the free-grid sampling error, combined hole and Ritz loss, and exact area saving. The known free-grid error is a calibration; it is \textbf{not} an error bound for phase integration of the perforated bands.
+
+\hypertarget{proved-feasibility-bound-and-the-certification-endpoint}{%
+\subsection{Proved feasibility bound and the certification endpoint}\label{proved-feasibility-bound-and-the-certification-endpoint}}
+
+The following elementary constraint is independent of the computations. At every phase, zero extension embeds the hole Dirichlet space into the free Bloch space. Min--max gives Nᵣ(E,θ)≤N₀(E,θ). Unfolding the reciprocal-lattice translates of the free energy disk gives its phase average A₀E/(4π). Consequently,
+
+\[
+\boxed{D(E)\le\frac{\Delta a\,E}{4\pi}
+       =\frac{343E}{160000\pi}.}
+\]
+
+In particular any positive continuum surplus at the old energy is at most 0.06676694078 states per cell, and throughout this window it is at most 1029/(4000π)=0.08188521822. This is a \textbf{proved upper bound on the possible gain}, not an exclusion: the upper bound is positive.
+
+For this height, physical quasi-momentum is
+
+\[
+q=B^{-T}\theta=(\theta_1/2,(\theta_2-\theta_1/2)/(7/4)).
+\]
+
+For a square phase box of side 2π/g, the maximum distance from its center is
+
+\[
+\rho=\frac{\pi\sqrt{193}}{14g}.
+\]
+
+This follows by maximizing the norm of B\ensuremath{^{\mathrm{-T}}}δ at the four vertices δᵢ=±π/g. Note 28's π√13/(4g) formula is for height 2 and must not be used unchanged here. For the continuum bands, min--max in the fixed periodic gauge and the triangle inequality imply \textbar√λⱼ(q)−√λⱼ(q′)\textbar≤\textbar q−q′\textbar. Thus a \textbf{certified} center Ritz upper bound μⱼ would certify an occupied continuum band throughout a box if (√μⱼ+ρ)²\textless E. This is not automatically a Lipschitz estimate for the phase-dependent nodal-Bloch Ritz spaces themselves. The stored phase-box counts are conditional diagnostics; the center values have not been certified.
+
+For a bounded L×L supercell, let K\_L(E) be the sum of the strict Ritz counts at the L² discrete phases. There are 4nL nodal trace unknowns on each of the two torus cycles that will become the outer boundary; one node belongs to both cycles. Enforcing these zeros loses at most
+
+\[
+b_L=8nL-1
+\]
+
+dimensions of a positive trial subspace. The surviving functions belong to the bounded perforated parallelogram's H₀¹ space, of exact area L²a. Accordingly
+
+\[
+K_L(E)-b_L>\frac{L^2aE}{4\pi}
+\]
+
+would give a bounded-domain violation after certified finite-dimensional inertia. Conjugate phases provide a real subspace of the same dimension. The diagnostics retain this cost explicitly. For example n=24,L=13,E=98 has K\_L=4522, b\_L=2495, surviving-dimension lower bound 2027, versus area budget 4601.56577. The sufficient criterion fails by about 2574.56577. This failure does not exclude a better subspace or the continuum domain.
+
+Even if a positive integrated margin δ existed, paying 8nL by δL² alone would require an asymptotic scale L\textgreater8n/δ. At n=6 and the old energy, the maximal possible δ above already suggests L of order 719 or larger. This is a feasibility estimate for that promotion route, \textbf{not a rigorous finite-L lower bound}: finite-grid fluctuations and convergence must still be treated. A naive full supercell certificate would be very large.
+
+The final rational certificate would instead retain an explicit real conforming coefficient matrix Q on a rational bounded mesh, choose a proved rational π₋\textless π, and verify
+
+\[
+\frac{4k\pi_-}{L^2a}Q^TMQ-Q^TKQ\succ0.
+\]
+
+The same min--max argument as Note 10 applies to rational piecewise-quadratic trial functions: their integrals are rational, and positivity proves both the required full dimension and the strict upper Rayleigh bound. All lower modes, mass and stiffness cross terms, and the entire domain area must stay in that certificate. No positive candidate survived the present discovery test, so no violating Q, interval phase coverage, or global exact LDL certificate was produced. The exact LDL checks retained here concern only local element algebra and cannot be substituted for this success condition.
+
+\hypertarget{checks-actually-completed}{%
+\subsection{Checks actually completed}\label{checks-actually-completed}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Exact internal algebra:} independent reference-polynomial integration checked every P2 mass and stiffness entry on 24 oriented rational triangles; partition of unity, row sums, local mass positivity, and stiffness positivity after fixing one vertex passed exact rational LDL checks. Exact hole area, material area, hole-node membership and periodic trace coordinates were checked.
+\item
+  \textbf{Numerical implementation:} independent full-cell assembly and an explicit Bloch quotient agree with the direct assembly within 9×10\ensuremath{^{\mathrm{-16}}} for stiffness and 7×10\ensuremath{^{\mathrm{-18}}} for mass on the small check mesh. Hermitian symmetry, time reversal, phase periodicity, exact scaling of matrices, the free constant function and mass normalization passed. Dense and sparse n=6 eigenvalues agree within 1.14×10\ensuremath{^{\mathrm{-11}}}; a full small dense spectrum checks lower-mode coverage.
+\item
+  \textbf{Exact-domain controls:} ordered free-torus eigenvalues have the correct variational direction; their reciprocal-vector truncation has an elementary analytic cutoff justification. This certifies the truncation, not the subsequent floating evaluations.
+\item
+  \textbf{Data checks:} historical maxima reproduced; all stored modes tracked under genuinely nested spatial refinement; common phases in refined grids agree; every ungrouped spectral jump independently rechecked against the reported maxima; full-count decompositions and strict-count diagnostics checked. The independent raw-count checker passed all eight final datasets.
+\item
+  \textbf{Evidence boundaries:} no independent finest-mesh continuum discretization, no certified spectral completeness, no a posteriori continuum eigenvalue enclosure, and no rigorous phase-integration error. No external perturbation theorem was used to assign a finite-radius error. Note 30 was read in full for its scope; its external literature was not freshly recertified. No new literature-dependent theorem or novelty claim is made.
+
+
+\end{itemize}
+
+\hypertarget{decision-and-next-test}{%
+\subsection{Decision and next test}\label{decision-and-next-test}}
+
+The reconstruction resolves the reproducibility failure and shows that the surviving value was a real output of the stated discretization. Its movement under refinement gives no observed positive full-count mechanism. There is no basis here for expanding directly into shape optimization or spending effort rationalizing a violating trial space.
+
+\textbf{Next informative test:} keep this exact geometry and a fixed dense phase grid, and use nested conforming refinement graded toward the three hole corners. Recheck the full count in 0\textless E≤120, with particular attention to the retained maxima near E=97 and E=110. This changes the unresolved spatial approximation responsible for the remaining bias. Uniform P2 fourth-order extrapolation would not do so.
+
+Continue this candidate toward certification only if a positive full-count margin survives spatial refinement and phase shifts, then certify center inertias and phase coverage or an explicit bounded trial space. If two successive graded refinements move the near-maximal discrepancies by less than one fifth of their negative margins and denser/interlaced phase grids remain negative, retire this \textbf{fixed-geometry, finite-window} candidate as a numerical priority. That is a resource-allocation criterion, not a mathematical exclusion. No conclusion is drawn about other hole sizes, lattices, growing energy, near-contact growing rank, or general planar Pólya.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Objective and exact claim:} reconstruct and test the one-hole periodic candidate for a strict full-count occupation surplus in 0\textless E≤120.
+\item
+  \textbf{Status:} numerical evidence negative; exact geometry/local algebra and the stated gain/certificate criteria proved internally; continuum sign open.
+\item
+  \textbf{Hypotheses and data regime:} fixed rational polygonal periodic geometry, Dirichlet hole, Bloch outer traces, full P2 mass/stiffness, finite declared window; not a general-domain theorem or a joint asymptotic limit.
+\item
+  \textbf{Inputs:} Notes 28 and 30, the retained Note 28 computations, and the certificate and numerical controls of Note 10.
+\item
+  \textbf{Established result / first unresolved implication:} legacy reproduction and separate refinements are reproducible. Passing from the observed finite Ritz/grid counts to a sign for continuum D(E) remains unsupported.
+\item
+  \textbf{Failed routes and boundaries:} no sampled positive margin; coarse maxima depend on phase sampling; uniform P2 order-four extrapolation is unjustified; the naive sampled supercell criterion does not pay its trace cost. Fixed-energy shrinking-hole asymptotics do not exclude t=0.14.
+\item
+  \textbf{Files created or changed:} only this new research directory and \texttt{research/counterexample-searches/2026-09-08-one-hole-reconstruction.tex}; no canonical rewrites or historical artifact changes.
+\item
+  \textbf{Evidence and unavailable material:} full new spectra, rational meshes, deterministic matrix assembly, selected matrices/vectors, exact and numerical checkers, dependencies, parameters and outputs retained. Historical source, old meshes and old complete spectra remain unavailable.
+\item
+  \textbf{Checks and limits:} exact local checks, independent small global assembly, analytic free controls, dense/sparse agreement, residual sensitivity, full count optimization, nested comparisons and provenance accounting; no counterexample or continuum-exclusion certificate.
+\item
+  \textbf{Next decisive calculation:} graded conforming spatial refinement at fixed dense phases, with every lower band retained and an explicit stopping rule.
+\end{itemize}
+
+\protect\hypertarget{f-computations-readme-md}{}{}
+
+\emph{Originally \texttt{research/overview/reproduction-guide.tex} in the run folder.}
+
+\hypertarget{one-hole-periodic-reconstruction-8-september-2026}{%
+\subsection{One-hole periodic reconstruction, 8 September 2026}\label{one-hole-periodic-reconstruction-8-september-2026}}
+
+This is a new reconstruction of Note 28's solver from its geometric and local matrix specifications. The deleted historical source was not recovered. The historical n=4 and n=6, g=13 maxima are reproduced within approximately 10\^{}-11 in energy. All new spectra are floating-point discovery data. There is no Pólya certificate and no continuum exclusion in this directory.
+
+The interpretation and research decision are in RESULT.md. The experiment fixes h=7/4, t+=7/50, t-=0 and searches every spectral jump in 0 \textless{} E \textless= 120. All lower bands are included. This is a narrower declared energy window than the old budget-64 search, which extended to about 230.35. The historical maximizing energies lie in the new window.
+
+\hypertarget{exact-domain-and-trial-space}{%
+\subsubsection{Exact domain and trial space}\label{exact-domain-and-trial-space}}
+
+The lattice vectors are (2,0),(1,7/4). The cell is their parallelogram. Remove the closed triangle with vertices
+
+\begin{verbatim}
+(1, 301/600), (107/100, 749/1200), (93/100, 749/1200).
+\end{verbatim}
+
+The hole area is 343/40000, and material area is 139657/40000. No hole is imposed on the other triangular face, including no artificial nodal constraint at its centroid. Hole traces vanish; outer edges obey Bloch boundary conditions.
+
+\texttt{solver.py} builds the nine triangles around the hole in the first face and a 2n subdivision of the filled second face, exactly as specified in Note 28. It uses rational lattice coordinates, exact rational local P2 integrals, consistent mass, all stiffness and mass cross terms, and exact periodic wraps. These are converted to complex floating-point sparse matrices for eigensolves. There are 13n² triangles and 26n²−3n−1 free P2 Bloch unknowns. Spaces with n=3, 6,12,24 are nested; n=4 is a separate historical reproduction.
+
+\texttt{data/mesh\_n*.json} records rational coordinates, P2 element incidence, hole-boundary nodes, quotient unknown numbers, and lattice wraps. Together with \texttt{solver.py} this is a deterministic recipe for rational local integrals and numerical Bloch matrix assembly. The retained rational mesh also permits a separate exact global assembly. Local entries are converted to floating point before global summation; phase factors and eigenvalues are floating point. There is no geometry approximation in this polygonal trial domain.
+
+\hypertarget{reproduce}{%
+\subsubsection{Reproduce}\label{reproduce}}
+
+Python 3.9.6 was used with NumPy 2.0.2 and SciPy 1.13.1. \texttt{requirements.txt} pins the complete numerical/plotting environment; \texttt{environment.txt} records the actual platform and numerical-library configuration. No random search is used. The iterative eigensolver has a fixed starting vector.
+
+From this experiment directory, create an isolated environment \textbf{outside the project}, then run:
+
+\begin{verbatim}
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export PYTHONDONTWRITEBYTECODE=1
+.venv/bin/python check_local_exact.py
+.venv/bin/python check_global_independent.py
+\end{verbatim}
+
+For a full fresh reproduction, copy this experiment's source scripts and requirements into a new empty directory outside the project, or use a new results directory. \textbf{Do not delete or overwrite the retained original spectra.} \texttt{solver.py} refuses to replace an existing run archive. In that fresh directory, run the following parameter pairs sequentially:
+
+\begin{verbatim}
+.venv/bin/python controls.py
+.venv/bin/python solver.py --n 3 --g 13
+.venv/bin/python solver.py --n 4 --g 13
+.venv/bin/python solver.py --n 6 --g 13
+.venv/bin/python solver.py --n 6 --g 26
+.venv/bin/python solver.py --n 12 --g 13
+.venv/bin/python solver.py --n 12 --g 26
+.venv/bin/python solver.py --n 12 --g 52
+.venv/bin/python solver.py --n 24 --g 13
+.venv/bin/python analyze.py
+.venv/bin/python compare.py
+.venv/bin/python check_solver_tolerance.py
+.venv/bin/python verify_counts.py --save
+\end{verbatim}
+
+The default window is E\textless=120; every phase stores its first 52 Ritz values, with an assertion of at least five values strictly above the window. Values outside the declared window are guard data and are not a wider search claim. The sparse generalized eigensolver uses shift −1, tolerance 2e−11, and the largest-magnitude transformed eigenvalues, yielding the lowest original ones. Symmetry-related spectra are copied by exact time reversal of the underlying problem; the metadata distinguish phase points from actual eigensolves. Independent time-reversed eigensolves are included in the controls. Only offsets 0 and 1/2 are accepted, as required by the implemented grid symmetry.
+
+Small changes in eigensolver rounding can move endpoint-inclusive counts at a fixed decimal energy equal to a spectral jump. \texttt{analyze.py} groups numerical jumps separated by at most 1e−8 and uses the largest energy in each cluster. It reports the weak count. A positive candidate would require a slightly larger energy preserving strict surplus, then rigorous certification.
+
+\hypertarget{evidence-retained}{%
+\subsubsection{Evidence retained}\label{evidence-retained}}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{verify\_artifacts.py}: run \texttt{python3\ -B\ verify\_artifacts.py} from this directory for a standard-library check of the eight retained runs, paired spectra and jump files, mesh/run metadata, analysis labels and numerical archive CRCs. It uses no recovery copies or source manifests. This checks present file completeness and consistency; \texttt{verify\_counts.py} separately recomputes numerical array/count arithmetic.
+\item
+  \texttt{solver.py}: rational geometry/local integration and complete Bloch assembly.
+\item
+  \texttt{check\_local\_exact.py}, \texttt{local\_checks.json}: independent exact polynomial integration and local rational LDL checks on 24 oriented triangles.
+\item
+  \texttt{check\_global\_independent.py}, \texttt{independent\_global\_checks.json}: a separate full-cell assembly followed by an explicit Bloch quotient, exact trace/hole tests, small dense/sparse comparisons, and the analytic free-mode cutoff.
+\item
+  \texttt{controls.py}, \texttt{global\_checks.json}: free torus spectra, constant function, scaling, Hermitian symmetry, periodicity, time reversal, nested-space tests, and selected dense/sparse eigensolver comparisons.
+\item
+  \texttt{check\_solver\_tolerance.py}, \texttt{tolerance\_checks.json}: tighter solves at the largest mesh's maximizing phase and worst residual; the latter residual falls from 2.18e−9 to 3.19e−12 with an eigenvalue change below 1.2e−12.
+\item
+  \texttt{data/n*\_g*.npz}: all 52 Ritz eigenvalues and analytic free eigenvalues at every sampled phase, plus residual and mass-orthogonality diagnostics.
+\item
+  \texttt{data/n*\_g*.json}: parameters, dimensions, guard coverage, solve counts, elapsed times, and library versions.
+\item
+  \texttt{data/control\_*}: representative assembled matrices, trial vectors, and a complete small dense spectrum. No putative violating trial subspace exists.
+\item
+  \texttt{data/*\_jumps.npz}, \texttt{analysis.json}: every resolved spectral jump, full count, ratio, discrepancy, and selected diagnostic values.
+\item
+  \texttt{refinement\_checks.json}: spatial changes, shared-grid consistency, fixed energy counts and, from the 52-grid, four interlaced shifted 26-grid results.
+\item
+  \texttt{verify\_counts.py}, \texttt{verify\_counts.json}: an independent raw-array checker of every spectral jump, endpoints, guards, free ordering and count formulas; it imports neither the solver nor the analysis implementation.
+\item
+  \texttt{geometry.png/.pdf}, \texttt{discrepancy.png/.pdf}: geometry and numerical plots.
+\end{itemize}
+
+The exact local checks establish local algebra, not interval eigenvalue bounds. Guard eigenvalues and small residuals provide numerical coverage, not a rigorous proof that no low eigenvalue was missed. The independently assembled small matrices validate implementation without providing an independent continuum discretization at the finest mesh.
+
+\hypertarget{certification-boundary}{%
+\subsubsection{Certification boundary}\label{certification-boundary}}
+
+Exact conforming Ritz values overestimate continuum eigenvalues. Their counts therefore underestimate continuum counts. The stored floating approximations have not been enclosed by interval arithmetic. Neither absence of a sampled surplus nor stability under refinement proves a continuum exclusion.
+
+\texttt{analysis.json} includes a \textbf{conditional diagnostic} phase-box lower count using rho=pi*sqrt(193)/(14g). It would be valid for continuum bands after certifying the center Ritz upper bounds. It is not an upper count, and it is not a claim that nodal-Bloch Ritz bands satisfy the continuum Lipschitz bound. The phase-grid averages themselves have no certified integration error.
+
+Origin grids also carry the Note 28 supercell test with L=g and boundary loss 8nL−1. These numerical tests pay every outer trace constraint. No positive supercell margin has been certified. A successful endpoint still requires an explicit bounded rational trial subspace Q and an exact or interval proof that
+
+\begin{verbatim}
+(4*k*pi_minus/(L^2*a))*Q^T*M*Q - Q^T*K*Q
+\end{verbatim}
+
+is positive definite, with pi\_minus\textless pi proved rationally. A positive-definite local mass matrix or a small eigensolver residual does not check this condition.
+
+\hypertarget{september-10-cleanup}{%
+\subsubsection{September 10 cleanup}\label{september-10-cleanup}}
+
+Recovery copies and their obsolete manifests were removed. Redundant logs were also removed: each run's completion record is already in its \texttt{data/*.json} metadata, and all printed analysis values are in \texttt{analysis.json}. The complete numerical arrays, exact mesh descriptions, checker results and reproducibility scripts remain. No numerical algorithm or dataset changed.
+
+\end{document}

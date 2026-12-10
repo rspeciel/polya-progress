@@ -1,0 +1,3063 @@
+% Created: 2026-10-19
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; annuli_conceptual_proof_notes.tex
+% Standalone LaTeX source. Compile with pdfLaTeX twice.
+% All proofs, bibliography entries, and figure code are included.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem,xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{obstruction}[theorem]{Obstruction}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Om}{\Omega}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\nneg}{n_-}
+\newcommand{\npos}{n_+}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Polya}{P\'olya}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\setlist{itemsep=3pt,topsep=5pt}
+\hypersetup{pdftitle={Conceptual proofs and open reductions for Dirichlet Polya on annuli},pdfauthor={}}
+\title{Conceptual proofs and open reductions\\for Dirichlet \Polya\ on annuli\\[5pt]
+\large Exact area, spectral flow, angular pairing, and the eccentric case}
+\author{}
+\date{19 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\paragraph{Receiving-project note (19 October 2026).}
+This supplied research manuscript is retained as an independent argument,
+not as a replacement for the maintained eccentric-annulus proof candidate.
+Its statements about unavailable certificates describe the originating
+investigation: the complete verification bundle is now present in the
+receiving project, with partial independent verification. This integration
+read the complete source and made bounded consistency checks; it did not
+independently audit every proof or regenerate those certificates.
+The unrestricted common-cut inequality in
+\eqref{eq:common-cut-open} is already refuted by
+$k=77/20$, $\mu=131/50$: the minimum is $2$, whereas the area increment is
+$79581/40000<2$. The narrower residual exact-rank question and the larger
+reflection family remain separate questions; the unrestricted displayed
+inequality must not be treated as open.
+
+
+\begin{abstract}
+This note records the results of an attempt to remove the numerical
+certificates from the supplied proof for a disk with an eccentric circular
+hole. Its strongest complete result is a computation-free proof of the
+strict Dirichlet \Polya\ inequality for every concentric annulus. The area
+term is an exact trace identity for a half-line Jacobi operator; a pairing
+of neighboring angular orders compares the annular count with every
+spectral cut of that operator. No zero enclosures, frequency grids, or
+numerical thresholds enter that proof.
+
+For eccentric annuli we prove exact bounds obtained from a common phase
+cut, from reflections pairing angular modes, and from more general
+admissible comparison operators. We also give a qualitative proof that
+the strict inequality holds above one universal, unspecified frequency,
+uniformly over all strictly contained circular holes. Explicit
+counterexamples identify several tempting but false shortcuts. The
+remaining all-frequency eccentric step is stated precisely and is not
+claimed to be proved. The note distinguishes proved statements,
+conditional routes, and exploratory observations throughout.
+\end{abstract}
+
+\section{What has been achieved}
+\label{sec:status}
+
+The requested full theorem is
+\begin{equation}\label{eq:target}
+ (1-r^2)\lambda_j\bigl(B(0,1)\setminus\overline{B(de_1,r)}\bigr)>4j,
+ \qquad 0<r<1,\quad 0\le d<1-r.
+\end{equation}
+The supplied manuscript \cite{Supplied} presents this theorem with retained
+computational dependencies. The present note does not silently replace
+that theorem by a weaker claim. It provides the following rigorously
+derived parts of a possible replacement.
+
+\begin{enumerate}
+\item A complete proof of \eqref{eq:target} when $d=0$, using an exact
+spectral-flow average and neighboring angular orders.
+\item Exact, displacement-independent scalar upper bounds on the count
+for every admissible $d$. They use only boundary inertia and elementary
+spectral-subspace intersections.
+\item A universal high-frequency result for all eccentric annuli, with
+no computed cutoff. This replaces the explicit large-frequency
+certificates by a compactness and oscillation argument.
+\item Exact obstructions to several stronger-looking lattice and
+averaging assertions. These obstructions explain why a proof of the
+remaining eccentric step needs more than generic convexity of phase
+profiles.
+\end{enumerate}
+
+Here ``computation-free'' means that a proof does not depend on numerical
+special-function evaluation, interval arithmetic, a parameter mesh, or a
+finite verification certificate. The complete concentric proof still
+uses a short commutator identity, the Bessel recurrence, and an elementary
+floor-pairing argument. These identities explain the mechanism rather
+than estimate its error.
+
+The conceptual change is to ask for an \emph{exact source of the area}
+before estimating a counting function. A half-line shift has a rank-one
+boundary defect. That defect makes the total downward displacement of a
+Jacobi spectrum exactly $t^2/4$. Randomizing one common spectral cut turns
+this identity into an expected number of boxes in a Young diagram. The
+concentric proof works because every such coupled diagram increment
+dominates the annular eigenvalue count.
+
+The complete supplied verification bundle is not among the files made
+available for this investigation. No assertion below claims to have
+reproduced its certificates. Exploratory numerical observations are
+identified as such and are not used in any theorem proved here.
+
+\paragraph{Reading guide.}
+For the complete concentric proof, read
+Section~\ref{sec:jacobi-concentric}; it is independent of the boundary
+index machinery. The eccentric reductions are in
+Section~\ref{sec:exact-eccentric-cuts}, and the universal large-frequency
+argument is in Section~\ref{sec:high-frequency}. The later geometric
+sections identify the exact row interpretation and explain which
+extensions fail. Section~\ref{sec:remaining} states the remaining
+all-frequency question.
+
+\tableofcontents
+\clearpage
+
+\section{Scaling, phases, and the boundary index}
+\label{sec:setup}
+
+\subsection{The inclusive convention}
+Let
+\[
+ \Omega_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},\qquad
+ N_{r,d}(E)=\#\{j:\lambda_j(r,d)\le E\}.
+\]
+At energy $k^2$ put
+\[
+ \mu=rk,\qquad x=dk,\qquad \delta=k-\mu.
+\]
+Strict containment says $0\le x<\delta$. Equivalently, after scaling
+space by $k$, we count eigenvalues at energy $1$ on
+\[
+ \mathcal A_{k,\mu,x}=B(0,k)\setminus\overline{B(xe_1,\mu)}.
+\]
+The desired bound is
+\begin{equation}\label{eq:count-target}
+ N_{r,d}(k^2)<\frac{k^2-\mu^2}{4}.
+\end{equation}
+To obtain strict eigenvalue inequalities it is enough to establish this
+on the exact rank shells $k^2-\mu^2=4j$. Then the integer count is at
+most $j-1$. All limiting arguments below approach a frequency from above
+so that eigenvalues at the endpoint remain included.
+
+\subsection{Continuous phases}
+For real order $\nu\ge0$ choose the continuous argument
+\[
+ J_\nu(t)+iY_\nu(t)=\abs{J_\nu(t)+iY_\nu(t)}e^{i\theta_\nu(t)},
+ \qquad \theta_\nu(0+)=-\frac\pi2,
+\]
+and define
+\begin{equation}\label{eq:phase-def}
+ b_\nu(t)=\frac{\theta_\nu(t)}\pi+\frac12.
+\end{equation}
+Thus $b_\nu(0+)=0$, and the positive zeros of $J_\nu$ occur exactly
+when $b_\nu$ reaches a positive integer. The Wronskian gives
+\begin{equation}\label{eq:phase-velocity}
+ \partial_t b_\nu(t)
+ =\frac{2}{\pi^2t\{J_\nu(t)^2+Y_\nu(t)^2\}}>0.
+\end{equation}
+For integer $m$ we write $b_m=b_{|m|}$. The disk count and the continuous
+phase sum are
+\begin{equation}\label{eq:disk-phase-sums}
+ D(t)=\sum_{m\in\Z}\floor{b_m(t)},\qquad
+ \B(t)=\sum_{m\in\Z}b_m(t).
+\end{equation}
+The first identity includes disk eigenfrequencies. Fixed-argument
+large-order asymptotics make the second sum finite and locally
+uniformly convergent. The classical identities used here and below can
+be found in \cite{DLMF}; phase normalization and uniform enclosures are
+discussed in \cite{FLPSphase}.
+
+At a frequency avoiding disk eigenvalues set
+\begin{equation}\label{eq:reactance}
+ q_m(t)=\frac{Y_m(t)}{J_m(t)}=-\cot\bigl(\pi b_m(t)\bigr),
+ \qquad Q(t)=\diag(q_m(t))_{m\in\Z}.
+\end{equation}
+This diagonal operator is bounded above and has compact resolvent,
+since $q_m(t)\to-\infty$ as $|m|\to\infty$. Its domain and quadratic
+form must be respected: the inverse of the diagonal matrix of
+$J_m(\mu)$ is not bounded on all of $\ell^2$.
+
+\subsection{Translation and interface inertia}
+On $\ell^2(\Z)$ let $Ue_m=e_{m+1}$ and
+\begin{equation}\label{eq:translation}
+ T_x=\exp\bigl[x(U-U^*)/2\bigr],\qquad (T_x)_{mn}=J_{m-n}(x).
+\end{equation}
+It is unitary. A fixed diagonal change of Fourier phases also represents
+it as multiplication by $e^{ix\cos\theta}$; this change leaves $Q(t)$
+unchanged. We state explicitly when that equivalent gauge is used.
+
+Let $\Gamma=\partial B(de_1,r)$ and let
+\[
+ S_E=\gamma(-\Delta^D_{B(0,1)}-E)^{-1}\gamma^*
+\]
+be the single-layer operator obtained by restricting the disk resolvent
+to $\Gamma$. If the frequency avoids the spectra of the two disks and
+the annulus, then
+\begin{equation}\label{eq:boundary-index}
+ N_{r,d}(k^2)=D(k)-D(\mu)-n_-(S_{k^2}).
+\end{equation}
+Here $n_-$ denotes the maximal dimension of a strictly negative
+subspace. Indeed, imposing zero trace on $\Gamma$ gives the direct sum
+of the annular and inner-disk forms. Its complementary space consists
+of piecewise Helmholtz solutions with common trace. On that space the
+form is the sum of the two outward Dirichlet-to-Neumann maps. The
+single-layer map is its inverse; the two forms have the same negative
+index. Additivity of inertia proves \eqref{eq:boundary-index}.
+
+The addition formula for Bessel functions gives, on finite angular
+sequences,
+\begin{equation}\label{eq:boundary-form}
+ S_{k^2}=\frac{\pi r}{2}\mathsf J_\mu
+ \bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)\mathsf J_\mu,
+ \qquad \mathsf J_\mu=\diag(J_m(\mu)).
+\end{equation}
+For completeness, the free Green kernel contributes
+$-(\pi r/2)J_n(\mu)Y_n(\mu)$ on the diagonal, and the outer-circle
+correction contributes
+\[
+ \frac{\pi r}{2}J_n(\mu)J_\ell(\mu)
+ \sum_m q_m(k)J_{m-n}(x)J_{m-\ell}(x).
+\]
+This gives the sign and normalization in \eqref{eq:boundary-form}.
+For a finite sequence $w$, the form of $Q(k)$ on $T_xw$ converges:
+its tail is a geometric factor $(x/k)^{2|m|}$ times a polynomial.
+The geometric hypothesis $x<k$ is enough. Thus every negative subspace
+constructed from finite Fourier polynomials can be transferred through
+the \emph{finite} inverse of $\mathsf J_\mu$. No inverse on the full
+Hilbert space is needed.
+
+\subsection{Two useful elementary exclusions}
+Dirichlet bracketing gives
+\begin{equation}\label{eq:disk-subtraction}
+ N_{r,d}(k^2)\le D(k)-D(\mu).
+\end{equation}
+Also,
+\begin{equation}\label{eq:radial-bound}
+ \lambda_1(r,d)\ge
+ \frac{\pi^2}{4(1-r)^2}-\frac{1}{4r^2}.
+\end{equation}
+To see the latter, use polar coordinates about the hole center. Every
+radial interval has length at most $1+d-r<2(1-r)$. Substituting
+$v(\rho)=\sqrt\rho\,u(\rho)$ in the radial energy gives the interval
+Dirichlet energy with potential $-1/(4\rho^2)$. The interval Poincare
+inequality and $\rho\ge r$ prove the estimate.
+
+Faber--Krahn and Krahn--Szego settle ranks one and two strictly, since
+$|\Omega|\lambda_1\ge\pi j_{0,1}^2$ and
+$|\Omega|\lambda_2\ge2\pi j_{0,1}^2$, with $j_{0,1}>2$.
+The last strict inequality needs no zero enclosure: comparison with
+the circumscribed square gives $j_{0,1}^2\ge\pi^2/2>4$.
+These facts are not needed in the complete concentric proof below.
+
+\section{A computation-free proof for concentric annuli}
+\label{sec:jacobi-concentric}
+
+For concentric annuli, the numerical estimates can be removed completely.
+The concentric inequality is already established in \cite{FLPSannuli};
+the aim here is a direct proof organized around an exact area identity.
+The useful auxiliary object is a Jacobi operator whose total eigenvalue
+displacement is exactly the Weyl area term.  Averaging one common rounding
+parameter recovers this displacement without an error term.  A local
+comparison of two neighboring angular orders then puts the annular count
+below every rounded auxiliary count.
+
+Throughout this section, eigenvalues at the specified energy are included
+in the counting function.  We write
+\[
+ \mathcal A_{\mu,k}=\{z\in\mathbb R^2:\mu<|z|<k\},
+ \qquad 0<\mu<k,
+\]
+and denote by $N_{\mu,k}^{\mathrm{conc}}(1)$ its Dirichlet eigenvalue count
+at energy $1$.
+
+\subsection{The two order inequalities for the circular phases}
+
+For every real order $\nu\geq0$, let $b_\nu(t)$ be the continuous phase
+specified by
+\begin{equation}\label{eq:jc-phase}
+ J_\nu(t)=\rho_\nu(t)\sin(\pi b_\nu(t)),\qquad
+ Y_\nu(t)=-\rho_\nu(t)\cos(\pi b_\nu(t)),\qquad
+ b_\nu(0+)=0,
+\end{equation}
+where $\rho_\nu(t)=(J_\nu(t)^2+Y_\nu(t)^2)^{1/2}$.
+The Wronskian identity gives
+\begin{equation}\label{eq:jc-phase-velocity}
+ \partial_t b_\nu(t)=
+ \frac{2}{\pi^2t\bigl(J_\nu(t)^2+Y_\nu(t)^2\bigr)}>0.
+\end{equation}
+The classical Bessel identities used below are Nicholson's formula,
+the three-term recurrence, the connection formula for negative order,
+and the fixed-order large-argument asymptotics; see
+\cite[\S\S10.2, 10.5, 10.6, 10.9, 10.17]{DLMF}.
+
+\begin{lemma}[Order comparison]\label{lem:jc-order}
+For $\nu,h\geq0$ and $t>0$,
+\begin{equation}\label{eq:jc-order-lipschitz}
+ 0\leq b_\nu(t)-b_{\nu+h}(t)\leq \frac h2.
+\end{equation}
+For $0<\mu<k$, the function
+$\nu\mapsto b_\nu(k)-b_\nu(\mu)$ is nonincreasing.
+Also, $b_\nu(t)\to0$ as $\nu\to\infty$ for each fixed $t>0$.
+\end{lemma}
+
+\begin{proof}
+Nicholson's positive integral is
+\begin{equation}\label{eq:jc-nicholson}
+ J_\nu(t)^2+Y_\nu(t)^2
+ =\frac8{\pi^2}\int_0^\infty
+ K_0(2t\sinh u)\cosh(2\nu u)\,du.
+\end{equation}
+Its right-hand side is nondecreasing in $\nu\geq0$.
+Consequently $\partial_t b_\nu(t)$ is nonincreasing in $\nu$.
+Integrating over $(\mu,k)$ proves the assertion about the phase advance;
+integrating over $(0,t)$ shows that
+$b_\nu(t)-b_{\nu+h}(t)$ is nonnegative and nondecreasing in $t$.
+The fixed-order asymptotics, with the lift in \eqref{eq:jc-phase}, give
+\[
+ b_\nu(t)=\frac t\pi-\frac\nu2+\frac14+o(1)
+ \qquad(t\to\infty).
+\]
+For completeness, the additive integer in this asymptotic lift is fixed
+by $b_{1/2}(t)=t/\pi$ and continuity in the order; the asymptotic
+expansions are locally uniform in the order.  Thus the increasing
+difference $b_\nu-b_{\nu+h}$ has limit $h/2$, proving
+\eqref{eq:jc-order-lipschitz}.
+
+For each $s>0$, Nicholson's integral tends to infinity as
+$\nu\to\infty$, so $\partial_s b_\nu(s)\to0$.
+Since $0\leq\partial_s b_\nu(s)\leq\partial_s b_0(s)$ and
+$\int_0^t\partial_s b_0(s)\,ds=b_0(t)<\infty$,
+dominated convergence proves the last assertion.
+\end{proof}
+
+\subsection{A Jacobi operator that spends exactly the area}
+
+On $\ell^2(\mathbb N_0)$, let $S e_n=e_{n+1}$, let $N e_n=ne_n$,
+and set
+\begin{equation}\label{eq:jc-operator}
+ A_t=N+\frac t2(S+S^*),\qquad t\geq0.
+\end{equation}
+Its domain is the domain of $N$.  It is selfadjoint, bounded below,
+and has compact resolvent, because $A_t-N$ is bounded.
+Write its increasingly ordered eigenvalues as
+$\lambda_0(t)<\lambda_1(t)<\cdots$ and put
+\[
+ d_n(t)=n-\lambda_n(t).
+\]
+
+\begin{proposition}[Exact displacement identity]\label{prop:jc-area}
+Each $d_n(t)$ is nonnegative and strictly increasing for $t>0$, and
+\begin{equation}\label{eq:jc-exact-trace}
+ \sum_{n=0}^\infty d_n(t)=\frac{t^2}{4}.
+\end{equation}
+For $0<\alpha<1$, the finite integer sum
+\begin{equation}\label{eq:jc-rounded}
+ Q_\alpha(t)=\sum_{n=0}^\infty
+ \left\lfloor d_n(t)+1-\alpha\right\rfloor
+\end{equation}
+therefore satisfies
+\begin{equation}\label{eq:jc-rounded-area}
+ \int_0^1 Q_\alpha(t)\,d\alpha=\frac{t^2}{4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $t>0$, the three-term eigenvector recurrence shows that an eigenvector
+is determined by its first coordinate, which cannot vanish.  Thus the
+eigenvalues are simple.  At $t=0$ they are also simple, with
+$\lambda_n(0)=n$.  Bounded analytic perturbation of $N$ gives analytic
+eigenvalue branches, which retain their order because they cannot meet.
+
+Let $v_n(t)$ be a normalized eigenvector.  The shift preserves the
+domain of $N$, and the elementary commutator identity is
+\[
+ [A_t,S]=S+\frac t2 P_0,
+ \qquad P_0=|e_0\rangle\langle e_0|.
+\]
+Taking its expectation in $v_n(t)$ gives
+\[
+ \langle v_n(t),S v_n(t)\rangle
+ =-\frac t2|\langle e_0,v_n(t)\rangle|^2.
+\]
+Hellmann--Feynman therefore gives the exact velocity
+\begin{equation}\label{eq:jc-velocity}
+ \lambda_n'(t)
+ =\operatorname{Re}\langle v_n(t),S v_n(t)\rangle
+ =-\frac t2|\langle e_0,v_n(t)\rangle|^2<0
+ \qquad(t>0).
+\end{equation}
+All the displacements start at zero.  Tonelli's theorem and completeness
+of the eigenvectors now give
+\[
+ \sum_{n=0}^\infty d_n(t)
+ =\frac12\int_0^t s\sum_{n=0}^\infty
+ |\langle e_0,v_n(s)\rangle|^2\,ds
+ =\frac12\int_0^t s\,ds=\frac{t^2}{4}.
+\]
+This also proves that the sum in \eqref{eq:jc-rounded} is finite:
+a nonzero summand requires $d_n(t)\geq\alpha$.
+Finally, for every $d\geq0$,
+\[
+ \int_0^1\lfloor d+1-\alpha\rfloor\,d\alpha=d.
+\]
+Apply Tonelli once more to obtain \eqref{eq:jc-rounded-area}.
+\end{proof}
+
+\subsection{The exact Bessel formula for the rounded count}
+
+The link between a Jacobi matrix with linear diagonal and zeros in the
+Bessel order is classical; see \cite[Example~13]{StampachStovicek}.
+The recurrence proof below fixes the index shift and the endpoint
+convention needed for the present argument.
+
+\begin{proposition}[Crossing formula]\label{prop:jc-crossings}
+For $t>0$ and $0<\alpha<1$,
+\begin{equation}\label{eq:jc-crossings}
+ Q_\alpha(t)=\sum_{p=0}^\infty
+ \left(
+ \left\lfloor b_{p+\alpha}(t)\right\rfloor
+ +\left\lfloor b_{p+1-\alpha}(t)+1-\alpha\right\rfloor
+ \right).
+\end{equation}
+All crossings at $t$ are included in this identity.
+\end{proposition}
+
+\begin{proof}
+The recurrence for an eigenvector of $A_t$ with eigenvalue $\lambda$ is
+\[
+ (n-\lambda)v_n+\frac t2(v_{n-1}+v_{n+1})=0,
+ \qquad n\geq0,\qquad v_{-1}=0.
+\]
+The Bessel recurrence shows that
+$w_n=(-1)^nJ_{n-\lambda}(t)$ solves the recurrence before the left
+boundary condition is imposed.  For fixed $t$ and $\lambda$, it decays
+factorially as $n\to\infty$ and belongs to the domain of $N$.
+There is at most one square-summable solution, up to scalar multiples:
+the discrete Wronskian of two solutions is constant, and tends to zero
+at infinity if both solutions are square-summable.  The boundary
+condition is consequently equivalent to
+\begin{equation}\label{eq:jc-characteristic}
+ \lambda\in\operatorname{spec}(A_t)
+ \quad\Longleftrightarrow\quad J_{-1-\lambda}(t)=0.
+\end{equation}
+
+By \eqref{eq:jc-velocity}, $Q_\alpha(t)$ counts downward eigenvalue
+crossings, from time $0$ through time $t$, of all the horizontal levels
+$m-\alpha$, $m\in\mathbb Z$.  Indeed, the $n$th eigenvalue begins
+at $n$, and the number of those levels between its final and initial
+positions is exactly $\lfloor n-\lambda_n(t)+1-\alpha\rfloor$.
+The initial endpoint never lies on one of the levels.
+
+For $m=-p-1\leq-1$, \eqref{eq:jc-characteristic} becomes
+$J_{p+\alpha}(t)=0$.  Since $b_{p+\alpha}$ increases from zero,
+these crossings contribute $\lfloor b_{p+\alpha}(t)\rfloor$.
+For $m=p\geq0$, put $\nu=p+1-\alpha$.  The characteristic equation is
+$J_{-\nu}(t)=0$.  The connection formula reads
+\[
+ J_{-\nu}(t)=\cos(\pi\nu)J_\nu(t)-\sin(\pi\nu)Y_\nu(t)
+ =\rho_\nu(t)\sin\bigl(\pi(b_\nu(t)+\nu)\bigr).
+\]
+Its positive zeros through time $t$ are counted by
+\[
+ \lfloor b_\nu(t)+\nu\rfloor-\lfloor\nu\rfloor
+ =\lfloor b_{p+1-\alpha}(t)+1-\alpha\rfloor.
+\]
+Every zero is a downward eigenvalue crossing by
+\eqref{eq:jc-velocity}.  Summing over the levels proves the formula.
+The inequalities in the floor convention include terminal crossings,
+so no avoidance of Bessel zeros is needed.
+\end{proof}
+
+\subsection{A two-channel rounding lemma}
+
+For a function $F(t)$, write
+$\Delta F=F(k)-F(\mu)$, and define
+\[
+ q_p=\lfloor\Delta b_p\rfloor,\qquad p\in\mathbb N_0.
+\]
+
+\begin{lemma}[Neighboring-order pairing]\label{lem:jc-pairing}
+For every $p\geq0$ and $0<\alpha<1$,
+\begin{equation}\label{eq:jc-pairing}
+ q_p+q_{p+1}\leq
+ \Delta\left\lfloor b_{p+\alpha}\right\rfloor
+ +\Delta\left\lfloor b_{p+1-\alpha}+1-\alpha\right\rfloor.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The order comparison gives
+\[
+ 0\leq\Delta b_p-\Delta b_{p+1}\leq\frac12,
+\]
+so $q_p-q_{p+1}$ is either $0$ or $1$.
+Put $u(t)=b_{p+\alpha}(t)$ and
+$v(t)=b_{p+1-\alpha}(t)+1-\alpha$.
+If $q_p=q_{p+1}=n$, monotonicity of the advance gives
+$\Delta u,\Delta v\geq n$, and each floor advances by at least $n$.
+
+Suppose instead that $q_p=n+1$ and $q_{p+1}=n$.
+Using \eqref{eq:jc-order-lipschitz} at the outer endpoint and
+nonnegativity of the corresponding order difference at the inner
+endpoint gives
+\[
+ \Delta u\geq n+1-\frac\alpha2,
+ \qquad
+ \Delta v\geq n+1-\frac{1-\alpha}{2}.
+\]
+Both floors therefore advance by at least $n$.
+If $\{u(\mu)\}\geq\alpha/2$, the first advances by at least $n+1$.
+Otherwise, set $a=\{u(\mu)\}<\alpha/2$ and
+$z=v(\mu)-u(\mu)$.  The same order inequality, applied on whichever
+side of $\alpha=1/2$ is appropriate, gives
+\[
+ \min\{1/2,1-\alpha\}\leq z
+ \leq\max\{1/2,1-\alpha\}.
+\]
+These bounds imply
+\[
+ 0\leq a+z<1,
+ \qquad
+ a+z\geq\frac{1-\alpha}{2}.
+\]
+Hence $\{v(\mu)\}=a+z\geq(1-\alpha)/2$, and the second floor
+advances by at least $n+1$.  In either case the sum of the advances is
+at least $2n+1=q_p+q_{p+1}$.
+\end{proof}
+
+\subsection{Strict P\'olya for every concentric annulus}
+
+\begin{theorem}[Concentric annuli]\label{thm:jc-concentric}
+For every $0<\mu<k$,
+\begin{equation}\label{eq:jc-concentric-strict}
+ N_{\mu,k}^{\mathrm{conc}}(1)<\frac{k^2-\mu^2}{4}.
+\end{equation}
+Equivalently, every concentric planar annulus $\Omega$ satisfies
+$\lambda_j^D(\Omega)>4\pi j/|\Omega|$ for every $j\geq1$.
+\end{theorem}
+
+\begin{proof}
+Separation into angular orders and the one-dimensional oscillation
+theorem give
+\begin{equation}\label{eq:jc-annular-count}
+ N_{\mu,k}^{\mathrm{conc}}(1)
+ =q_0+2\sum_{p=1}^\infty q_p
+ =\sum_{p=0}^\infty(q_p+q_{p+1}).
+\end{equation}
+To see the floor directly, a radial solution vanishing at $\mu$ is
+proportional to
+$\rho_p(t)\sin\bigl(\pi(b_p(t)-b_p(\mu))\bigr)$.
+The relative phase increases from zero, so its zeros in $(\mu,k]$
+number $\lfloor b_p(k)-b_p(\mu)\rfloor$; a zero at $k$ is included.
+The order $0$ has angular multiplicity one, and the positive orders
+have multiplicity two.  The phase decay in Lemma~\ref{lem:jc-order}
+also shows directly that only finitely many terms are nonzero.
+
+Sum Lemma~\ref{lem:jc-pairing} and use
+Proposition~\ref{prop:jc-crossings} to obtain, for every $0<\alpha<1$,
+\begin{equation}\label{eq:jc-pointwise-comparison}
+ N_{\mu,k}^{\mathrm{conc}}(1)\leq Q_\alpha(k)-Q_\alpha(\mu).
+\end{equation}
+Averaging and using \eqref{eq:jc-rounded-area} gives the desired
+inequality with $\leq$.  It remains to explain why it is strict.
+
+Choose an integer $p$ so large that $b_p(k)<1$.
+Then $q_p=q_{p+1}=0$, and
+$\lfloor b_{p+\alpha}(t)\rfloor=0$ for $t\in\{\mu,k\}$ and
+$0<\alpha<1$.  Consider
+\[
+ h_t(\alpha)=b_{p+1-\alpha}(t)-\alpha,
+ \qquad 0\leq\alpha\leq1.
+\]
+This function is continuous, positive at $0$, and negative at $1$.
+For $\alpha_2>\alpha_1$, the order inequality gives
+\[
+ h_t(\alpha_2)-h_t(\alpha_1)
+ \leq-\frac{\alpha_2-\alpha_1}{2}<0.
+\]
+It therefore has a unique zero $\alpha_t\in(0,1)$.
+Strict increase of the phase in $t$ implies $\alpha_\mu<\alpha_k$.
+For every $\alpha\in(\alpha_\mu,\alpha_k)$,
+\[
+ \left\lfloor b_{p+1-\alpha}(k)+1-\alpha\right\rfloor
+ -\left\lfloor b_{p+1-\alpha}(\mu)+1-\alpha\right\rfloor=1.
+\]
+Thus the $p$th paired inequality has a surplus of one on a set of
+positive measure, while every other paired inequality still holds.
+Consequently
+\[
+ Q_\alpha(k)-Q_\alpha(\mu)
+ \geq N_{\mu,k}^{\mathrm{conc}}(1)+1
+ \quad\hbox{for }\alpha_\mu<\alpha<\alpha_k.
+\]
+Its average is strictly greater than the annular count, proving
+\eqref{eq:jc-concentric-strict}.
+Scaling $\mu=r\sqrt\Lambda$, $k=R\sqrt\Lambda$ gives the assertion
+for every annulus with inner radius $r$ and outer radius $R$.
+\end{proof}
+
+\subsection{Nested partitions and a positive integral operator}
+\label{subsec:jc-further-structure}
+
+There are two further exact interpretations of the auxiliary operator.
+They explain why an area identity is available, and indicate what an
+extension to eccentric annuli would have to preserve.
+
+First,
+\begin{equation}\label{eq:jc-compression}
+ S^*A_tS=A_t+I.
+\end{equation}
+Min--max interlacing for compression to the codimension-one subspace
+$e_0^\perp$ gives
+\[
+ \lambda_n(t)+1\leq\lambda_{n+1}(t),
+ \qquad d_n(t)\geq d_{n+1}(t).
+\]
+For each fixed $\alpha$, the integers
+\[
+ \left(\left\lfloor d_n(t)+1-\alpha\right\rfloor\right)_{n\geq0}
+\]
+are consequently the row lengths of a finite Young diagram.  The
+diagrams are nested as $t$ increases, by \eqref{eq:jc-velocity}.
+Their number of boxes is $Q_\alpha(t)$, and its average over a uniform
+$\alpha\in(0,1)$ is exactly $t^2/4$.  The concentric comparison says
+that every such difference of nested diagrams has at least as many
+boxes as there are annular eigenvalues below the chosen energy.
+
+Second, put
+\[
+ G=\frac{S^*-S}{2},\qquad R_t=e^{tG},\qquad v_t=R_t^*e_0.
+\]
+The bounded commutators with $N$ show that $R_t$ preserves its domain.
+Using $A_t'=(S+S^*)/2$ gives
+\[
+ \frac d{dt}(R_t^*A_tR_t)
+ =R_t^*\bigl(A_t'+[A_t,G]\bigr)R_t
+ =-\frac t2|v_t\rangle\langle v_t|.
+\]
+Integration yields the exact operator identity
+\begin{equation}\label{eq:jc-gauged}
+ R_t^*A_tR_t=N-K_t,
+ \qquad
+ K_t=\frac12\int_0^t s|v_s\rangle\langle v_s|\,ds,
+ \qquad \operatorname{Tr}K_t=\frac{t^2}{4}.
+\end{equation}
+Here the integral converges in trace norm, and $K_k-K_\mu$ is positive
+with trace $(k^2-\mu^2)/4$.
+
+The bounded evolution equation for $v_t$ and the Bessel recurrence give
+\begin{equation}\label{eq:jc-vacuum}
+ (v_t)_n=J_n(t)+J_{n+2}(t)
+ =\frac{2(n+1)}{t}J_{n+1}(t).
+\end{equation}
+For example, the first expression has initial value $e_0$ and derivative
+$\tfrac12(S-S^*)v_t$, including the boundary coordinate $n=0$;
+uniqueness of this bounded linear evolution proves the identity.
+The unitary group law then gives the Gram kernel
+\begin{equation}\label{eq:jc-gram}
+ \langle v_s,v_t\rangle
+ =\frac{2J_1(s-t)}{s-t}
+ =\frac2\pi\int_{-1}^1
+ e^{i(s-t)u}\sqrt{1-u^2}\,du,
+\end{equation}
+with its continuous value $1$ on the diagonal.  The last equality is
+the elementary Poisson integral for $J_1$.
+It follows by factoring $K_k-K_\mu=W W^*$, where
+\[
+ Wf=\int_\mu^k\sqrt{t/2}\,v_t f(t)\,dt,
+\]
+that its nonzero eigenvalues are those of the positive integral operator
+on $L^2([\mu,k])$ with kernel
+\begin{equation}\label{eq:jc-semicircle-kernel}
+ \mathcal K(s,t)=\sqrt{st}\,\frac{J_1(s-t)}{s-t}.
+\end{equation}
+Thus the same area term is the trace of a Fourier concentration operator
+with the semicircle weight in \eqref{eq:jc-gram}.
+
+These identities are auxiliary structure, not an eccentric counting
+theorem.  In particular, the individual displacements $d_n(t)$ need
+not be the eigenvalues of $K_t$: the operators $N$ and $K_t$ do not
+commute.  A comparison between the eccentric annular count and this
+positive integral operator would require an additional argument.
+
+\subsection{The exact Hardy-compression link}
+\label{subsec:jc-hardy-link}
+
+The Jacobi model has an exact relation to the same bilateral Bessel
+translation used in the eccentric boundary reduction.
+On $\ell^2(\mathbb Z)$, write $L e_m=me_m$, let $Ue_m=e_{m+1}$,
+and let $P_+$ project onto the modes $m\geq0$.
+The bilateral commutators give the operator identity
+\begin{equation}\label{eq:jc-bilateral-gauge}
+ T_t^*LT_t=L+\frac t2(U+U^*),
+ \qquad T_t=e^{t(U-U^*)/2}.
+\end{equation}
+Indeed, $[L,(U-U^*)/2]=(U+U^*)/2$, and the next commutator vanishes.
+The bounded commutator also ensures preservation of the domain of $L$.
+Compressing \eqref{eq:jc-bilateral-gauge} to
+$P_+\ell^2(\mathbb Z)$ gives exactly
+\[
+ P_+T_t^*LT_tP_+\big|_{P_+\ell^2(\mathbb Z)}=A_t.
+\]
+Thus the auxiliary model is translated angular momentum followed by
+Hardy compression, meaning projection onto the nonnegative Fourier
+modes.  The boundary defect $[S^*,S]=P_0$ arises precisely because
+of this compression.
+
+The projection also identifies the obstruction to a direct use of
+the commuting-threshold principle.  If
+$E_x=T_x^*P_+T_x-P_+$, then the Bessel matrix entries give
+\[
+ \langle e_0,E_xe_0\rangle=-\frac{1-J_0(x)^2}{2},
+ \qquad
+ \langle e_{-1},E_xe_{-1}\rangle=\frac{1-J_0(x)^2}{2}.
+\]
+For $x\ne0$, the number $|J_0(x)|$ is strictly less than $1$:
+$J_0(x)$ is the average of the nonconstant unit phase
+$e^{ix\sin\theta}$.  Hence $E_x$ has both positive and negative
+directions.  The Hardy projection neither commutes with translation
+nor satisfies the one-sided comparison that would insert it into
+the boundary-index bound.  An eccentric extension must control this
+noncommuting defect as well as the exact trace in
+\eqref{eq:jc-gauged}.
+
+
+\section{Exact comparison cuts for the eccentric problem}
+\label{sec:exact-eccentric-cuts}
+
+Write $\mu=rk$, $x=dk$, and $\delta=k-\mu$, so that strict
+containment means $0\leq x<\delta$.  Let
+\[
+ b_m(t)=\frac{\theta_{|m|}(t)}{\pi}+\frac12,
+ \qquad
+ D(t)=\sum_{m\in\mathbb Z}\lfloor b_m(t)\rfloor .
+\]
+The phases are continuous and strictly increasing in $t$, and tend to
+zero as $|m|\to\infty$ at fixed $t$.  Their integer parts give the
+inclusive disk count.  At a regular disk frequency put
+\[
+ Q(t)=\operatorname{diag}_{m\in\mathbb Z}
+       \frac{Y_m(t)}{J_m(t)},
+ \qquad
+ T_x=\exp\!\left(\frac{x}{2}(U-U^*)\right),
+ \qquad Ue_m=e_{m+1}.
+\]
+The two inputs retained from the boundary reduction are
+\begin{align}
+ N_{r,d}(k^2)
+  &=D(k)-D(\mu)-n_-(S_{k^2}),
+  \label{eq:cuts-boundary-index}\\
+ S_{k^2}
+  &=\frac{\pi r}{2}B_\mu
+     \bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)B_\mu,
+ \qquad B_\mu=\operatorname{diag}(J_m(\mu)).
+ \label{eq:cuts-green-congruence}
+\end{align}
+The first identity is initially used away from the spectra of all
+three domains; the second is a quadratic-form identity on finite
+angular sequences.  No bounded inverse of $B_\mu$ is asserted.
+
+\subsection{The finite-dimensional intersection principle}
+
+\begin{lemma}[Comparison cuts]
+\label{lem:comparison-cuts}
+Suppose that self-adjoint comparison operators $M_k,M_\mu$ have the
+following properties.  The operators $Q(t)-M_t$, for $t=k,\mu$, are
+bounded above, their positive spectral subspaces $E_t$ have finite
+dimension and finite angular support, and
+\[
+ T_x^*M_kT_x\leq M_\mu
+\]
+on the finite sequences under consideration.  Suppose also that the
+displayed quadratic forms are defined on their translates under $T_x$.
+Then, at regular frequencies,
+\begin{equation}
+ N_{r,d}(k^2)
+ \leq D(k)-D(\mu)
+       +n_+\bigl(Q(k)-M_k\bigr)
+       -n_+\bigl(Q(\mu)-M_\mu\bigr).
+ \label{eq:general-comparison-cut}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider
+\[
+ W=E_\mu\cap (T_x^*E_k)^\perp.
+\]
+It has dimension at least $\dim E_\mu-\dim E_k$.  For nonzero $w\in W$,
+the spectral theorem and the comparison assumption give
+\begin{align*}
+ \bigl\langle (T_x^*Q(k)T_x-Q(\mu))w,w\bigr\rangle
+ &=\bigl\langle(Q(k)-M_k)T_xw,T_xw\bigr\rangle
+   -\bigl\langle(Q(\mu)-M_\mu)w,w\bigr\rangle\\
+ &\quad +\bigl\langle(T_x^*M_kT_x-M_\mu)w,w\bigr\rangle
+ <0.
+\end{align*}
+Every vector in $W$ has finite angular support.  Since $\mu$ is
+regular, $B_\mu^{-1}$ is defined on this finite-dimensional space.
+Equation~\eqref{eq:cuts-green-congruence} transfers $W$ to a strictly
+negative subspace of $S_{k^2}$.  Hence
+\[
+ n_-(S_{k^2})\geq\dim E_\mu-\dim E_k,
+\]
+and \eqref{eq:cuts-boundary-index} proves the assertion.
+
+For the comparison operators used below, the only unbounded form
+requiring attention is $Q(k)$.  If $w$ has finite support, the
+large-order Bessel estimates show that
+\[
+ |q_m(k)|\,|(T_xw)_m|^2
+ \leq C_w(1+|m|)^{C_w}(x/k)^{2|m|}
+\]
+for large $|m|$, with an immaterial change of the constants.
+Thus $T_xw$ belongs to the form domain of $Q(k)$ because $x<k$.
+When $x=0$ this is immediate.  The same translates belong to the
+domain of the angular momentum operator used below.
+\end{proof}
+
+\subsection{A common scalar cut}
+
+For $0\leq\alpha<1$ define the finite count
+\begin{equation}
+ D_\alpha(t)=\sum_{m\in\mathbb Z}
+                   \lfloor b_m(t)+\alpha\rfloor.
+ \label{eq:scalar-cut-count}
+\end{equation}
+
+\begin{proposition}[All scalar cuts]
+\label{prop:all-scalar-cuts}
+For every admissible eccentric annulus, every $k>0$, and every
+$0\leq\alpha<1$,
+\begin{equation}
+ \boxed{\displaystyle
+ N_{r,d}(k^2)\leq D_\alpha(k)-D_\alpha(\mu).}
+ \label{eq:scalar-cut-bound}
+\end{equation}
+In particular, the right-hand side can be minimized over $\alpha$.
+All counts in this statement are inclusive.
+\end{proposition}
+
+\begin{proof}
+First take $0<\alpha<1$ and avoid physical spectral endpoints and
+shifted phase endpoints.  Put $s=\cot(\pi\alpha)$ and choose
+$M_k=M_\mu=sI$ in Lemma~\ref{lem:comparison-cuts}.  Since
+$q_m(t)\to-\infty$, the subspace spanned by the modes with $q_m(t)>s$
+is finite-dimensional and has finite angular support.  At a regular
+frequency,
+\[
+ \frac12+\frac1\pi\arctan q_m(t)=\{b_m(t)\}.
+\]
+Consequently,
+\[
+ \#\{m:q_m(t)>\cot(\pi\alpha)\}
+ =D_\alpha(t)-D(t).
+\]
+Substitution in \eqref{eq:general-comparison-cut} cancels the ordinary
+disk counts and proves \eqref{eq:scalar-cut-bound}.
+
+Here is the endpoint argument, including poles of $Q$.  Fix $r,d$ and
+$\alpha\in(0,1)$, and let regular frequencies decrease to $k$, avoiding
+also the shifted phase endpoints.  The physical counts converge to
+the inclusive annular count.  Each $b_m(t)$ is continuous and
+increasing in $t$, so its shifted floor is right-continuous.
+The large-order Bessel estimates make the tails uniformly smaller
+than $1-\alpha$ for $t$ in a compact neighborhood of either endpoint.
+Thus only finitely many floors are involved locally, and
+$D_\alpha(t)$ is right-continuous.  The inequality therefore survives
+the limit, even at simultaneous disk and annular eigenfrequencies.
+Finally let $\alpha\downarrow0$.  The same finite-tail observation
+gives $D_\alpha(t)\to D_0(t)=D(t)$.  This also covers $\alpha=0$.
+\end{proof}
+
+\paragraph{What has been removed.}
+The proof uses a dimension count and the exact Green congruence.
+It requires no Cayley inequality, no trace approximation, and no
+estimate of translation correlations.  Proving an area bound for
+the minimum of these scalar cuts is a separate question; ordinary
+averaging in $\alpha$ gives $\mathcal B(k)-\mathcal B(\mu)$, not the
+area difference.
+
+\subsection{Reflection cuts and exact pairing of phases}
+
+For an integer $q$ define
+\begin{equation}
+ R_qe_m=i^q(-1)^m e_{q-m}.
+ \label{eq:reflection-cut-involution}
+\end{equation}
+Then $R_q^*=R_q$, $R_q^2=I$, and $R_qT_x=T_xR_q$.
+Indeed $R_0UR_0=-U^*$, so $R_0$ commutes with $U-U^*$, and
+$R_q=i^qU^qR_0$.  If $q$ is even, the single fixed mode $e_{q/2}$
+has $R_q$-eigenvalue $+1$.
+
+For $0\leq\beta<1$ and $\varepsilon\in\{0,1\}$ put
+\begin{align}
+ P_{q,\beta,\varepsilon}(t)
+ &=\sum_{\substack{m\in\mathbb Z\\m<q/2}}
+      \left\lfloor b_{|m|}(t)+b_{|q-m|}(t)+\beta\right\rfloor
+ \label{eq:reflection-paired-count}\\
+ &\quad+
+ \begin{cases}
+ \left\lfloor b_{|q|/2}(t)+(\beta+\varepsilon)/2\right\rfloor,
+       &q\text{ even},\\
+ 0,&q\text{ odd}.
+ \end{cases}\notag
+\end{align}
+This is finite.  For odd $q$ the parameter $\varepsilon$ has no effect.
+The choice $q=1$ gives the particularly simple adjacent-order count
+\begin{equation}
+ P_{1,\beta}(t)
+   =\sum_{p\geq0}\lfloor b_p(t)+b_{p+1}(t)+\beta\rfloor.
+ \label{eq:adjacent-paired-count}
+\end{equation}
+
+\begin{proposition}[All integer reflection cuts]
+\label{prop:all-reflection-cuts}
+For every admissible eccentric annulus and all the parameters above,
+\begin{equation}
+ \boxed{\displaystyle
+ N_{r,d}(k^2)
+  \leq P_{q,\beta,\varepsilon}(k)
+          -P_{q,\beta,\varepsilon}(\mu).}
+ \label{eq:reflection-cut-bound}
+\end{equation}
+The bound includes physical spectral endpoints and shifted phase
+endpoints.  It can be minimized jointly with
+\eqref{eq:scalar-cut-bound}.
+\end{proposition}
+
+\begin{proof}
+For $0<\beta<1$ choose the same comparison operator at both endpoints,
+\[
+ M=\cot(\pi\beta)I
+       +(-1)^\varepsilon\csc(\pi\beta)R_q.
+\]
+It commutes with $T_x$.  The operator $Q(t)-M$ is a direct sum of
+$2\times2$ blocks indexed by the pairs $\{m,q-m\}$, and one scalar
+block if $q$ is even.  Since both diagonal entries tend to $-\infty$
+along the distant pairs, only finitely many blocks can have positive
+eigenvalues.  Thus its positive spectral subspace has finite angular
+support, exactly as required by Lemma~\ref{lem:comparison-cuts}.
+
+We compute one block.  Write
+$u=\pi\{b_{|m|}(t)\}$, $v=\pi\{b_{|q-m|}(t)\}$ and $w=\pi\beta$.
+At regular endpoints $0<u,v,w<\pi$, and the two diagonal entries of
+$Q(t)$ are $-\cot u,-\cot v$.  After removing an irrelevant off-diagonal
+unit complex factor, the block of $Q(t)-M$ is
+\[
+ \begin{pmatrix}
+ -\cot u-\cot w&-\csc w\\
+ -\csc w&-\cot v-\cot w
+ \end{pmatrix}.
+\]
+Its determinant is
+\begin{equation}
+ \frac{\sin(u+v+w)}{\sin u\,\sin v\,\sin w}.
+ \label{eq:paired-cut-determinant}
+\end{equation}
+The trace, together with this determinant, shows that its positive
+index is $0,1,2$ according as $u+v+w$ lies in $(0,\pi)$,
+$(\pi,2\pi)$, or $(2\pi,3\pi)$.  For completeness, when
+$u+v+w<\pi$ one has $u+w<\pi$ and $v+w<\pi$, so both diagonal
+entries are negative.  When $u+v+w>2\pi$ one has $u+w>\pi$ and
+$v+w>\pi$, so both are positive.  In the middle interval the
+determinant is negative.  Adding the integer parts of the two phases
+therefore gives precisely
+\[
+ \lfloor b_{|m|}(t)+b_{|q-m|}(t)+\beta\rfloor.
+\]
+On the fixed mode, if present,
+\[
+ \cot w+\csc w=\cot(w/2),\qquad
+ \cot w-\csc w=\cot((w+\pi)/2).
+\]
+Its contribution is the fixed-mode term in
+\eqref{eq:reflection-paired-count}.  Consequently,
+\[
+ D(t)+n_+(Q(t)-M)=P_{q,\beta,\varepsilon}(t)
+\]
+away from the cut endpoints.  Lemma~\ref{lem:comparison-cuts} proves
+\eqref{eq:reflection-cut-bound} there.  Decreasing regular frequencies
+to $k$ gives every endpoint because all sums of phases, and the
+fixed-mode phase, are increasing and continuous.  Only finitely many
+floors are active locally.  Letting $\beta\downarrow0$ handles
+$\beta=0$.
+\end{proof}
+
+\paragraph{Why pairing can help.}
+Each reflection combines two angular phases before taking their
+integer part.  It therefore retains information discarded by
+taking two integer parts separately.  Different reflection centers
+combine different pairs.  The method keeps this information through
+an exact two-dimensional inertia computation; it introduces no
+correlation estimate or numerical constant.
+
+\subsection{A positive cone of translating cuts}
+
+Let $Ne_m=me_m$ be angular momentum and let
+$C=(U+U^*)/2$, so $\|C\|=1$.  The exact commutator identity is
+\begin{equation}
+ T_x^*NT_x=N+xC.
+ \label{eq:angular-momentum-translation}
+\end{equation}
+Choose real $a,c$ and $b\geq|a|$, and define
+\[
+ M_t=aN-btI+cI.
+\]
+Then
+\begin{equation}
+ T_x^*M_kT_x-M_\mu
+   =axC-b\delta I
+   \leq (|a|x-b\delta)I\leq0.
+ \label{eq:affine-cut-cone}
+\end{equation}
+Thus containment has become a positive-operator comparison.
+The weaker condition $b\delta\geq|a|x$ suffices for a fixed annulus.
+
+Define
+\[
+ \alpha_m(t)=\frac12-\frac1\pi
+                   \arctan(am-bt+c),
+ \qquad
+ A_{a,b,c}(t)=\sum_{m\in\mathbb Z}
+                  \lfloor b_m(t)+\alpha_m(t)\rfloor.
+\]
+The sum is finite: the phase tails decay faster than factorials,
+whereas $\alpha_m(t)$ can approach $1$ only at a polynomial rate.
+
+\begin{proposition}[Affine angular-momentum cuts]
+\label{prop:affine-angular-cuts}
+For $b\geq|a|$ and all admissible $r,d,k$,
+\begin{equation}
+ N_{r,d}(k^2)
+       \leq A_{a,b,c}(k)-A_{a,b,c}(\mu).
+ \label{eq:affine-angular-cut-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The operator $Q(t)-M_t$ is diagonal, bounded above, and has a finite
+positive spectral subspace supported on angular modes.  Apply
+Lemma~\ref{lem:comparison-cuts}, using
+\eqref{eq:affine-cut-cone}.  At regular cut values,
+\[
+ D(t)+\#\{m:q_m(t)>am-bt+c\}=A_{a,b,c}(t).
+\]
+This proves the assertion away from endpoints.  Since $b\geq0$,
+each $\alpha_m(t)$ is nondecreasing in $t$, and each $b_m(t)$ is
+strictly increasing.  Thus the displayed floor sums are
+right-continuous, with locally uniform finite tails.  Decreasing
+regular frequencies to $k$ proves the inclusive statement.
+\end{proof}
+
+\paragraph{A Hamilton--Jacobi interpretation.}
+The angular momentum changes under translation by the bounded
+quantity $xC$, whose norm is at most $x$.  Moving a comparison cut
+radially by $b\delta$ dominates this change whenever
+$b\delta\geq|a|x$.  This is an exact operator version of a
+characteristic cone or a finite propagation-speed comparison.
+The inequality is proved; an area estimate obtained by choosing or
+averaging these cuts remains an open step.
+
+
+\subsection{All bounded comparison operators}
+\label{subsec:gt-bounded-comparisons}
+
+The finite-support hypothesis on the positive comparison spaces is
+unnecessary when the comparison operators are bounded.  It is enough
+to approximate the inner positive space by finite Fourier polynomials.
+This observation permits continuous families of reflection cuts and
+more general matrix-valued boundary comparisons.
+
+\begin{proposition}[Bounded comparison principle]
+\label{prop:gt-bounded}
+Let $k$ and $\mu=rk$ avoid the disk spectra, and let $x=dk<k-\mu$.
+Suppose $B_k,B_\mu$ are bounded selfadjoint operators on
+$\ell^2(\mathbb Z)$ such that
+\begin{equation}\label{eq:gt-order}
+ T_x^* B_k T_x\leq B_\mu.
+\end{equation}
+At frequencies where the boundary index formula applies,
+\begin{equation}\label{eq:gt-bounded-bound}
+ N_{r,d}(k^2)\leq
+ D(k)-D(\mu)
+ +n_+\bigl(Q(k)-B_k\bigr)
+ -n_+\bigl(Q(\mu)-B_\mu\bigr).
+\end{equation}
+In particular, one may take $B_k=B_\mu=B$ whenever $B$ is bounded,
+selfadjoint, and commutes with $T_x$.
+\end{proposition}
+
+\begin{proof}
+For $t\in\{k,\mu\}$, choose $\sigma_t>\sup_m q_m(t)$ and write
+\[
+ \mathcal V_t=
+ \left\{u:\sum_m(\sigma_t-q_m(t))|u_m|^2<\infty\right\}.
+\]
+This is the form domain of $Q(t)$, and also that of $Q(t)-B_t$.
+Finite Fourier polynomials are a form core, directly from the diagonal
+definition; adding a bounded operator does not change this fact.
+The operator $Q(t)-B_t$ is bounded above and has compact resolvent,
+so its positive spectral subspace $E_t$ is finite-dimensional.
+Put $d_t=\dim E_t$.
+
+Let $P_L$ be projection onto the modes $|m|\leq L$.
+On the finite-dimensional space $E_\mu$, the maps $P_L$ converge to
+the identity uniformly in the $\mathcal V_\mu$ norm.
+The quadratic form of $Q(\mu)-B_\mu$ is strictly positive on
+$E_\mu\setminus\{0\}$.  Hence, for all sufficiently large $L$,
+\[
+ V_L=P_LE_\mu
+\]
+has dimension $d_\mu$ and the same form is strictly positive on
+$V_L\setminus\{0\}$.  Every vector in $V_L$ has finite Fourier
+support.  Now set
+\[
+ W_L=V_L\cap(T_x^*E_k)^\perp.
+\]
+Its dimension is at least $d_\mu-d_k$.  For $w\in W_L$ the translated
+vector $T_xw$ belongs to $\mathcal V_k$: for a finite Fourier
+polynomial, the summands defining that form have a tail bounded by a
+polynomial times $(x/k)^{2|m|}$, and $x<k$.
+Since $T_xw\perp E_k$, the spectral theorem gives
+\[
+ \langle T_xw,(Q(k)-B_k)T_xw\rangle\leq0.
+\]
+For nonzero $w\in W_L$, the inner comparison form is strictly
+positive.  Subtract the two forms and use \eqref{eq:gt-order} to get
+\[
+ \langle T_xw,Q(k)T_xw\rangle
+ -\langle w,Q(\mu)w\rangle<0.
+\]
+Because $W_L$ consists of finite Fourier polynomials, the finite
+inverse of $\operatorname{diag}(J_m(\mu))$ transfers it, through the
+boundary congruence, to a strictly negative space for $S_{k^2}$.
+Thus $n_-(S_{k^2})\geq d_\mu-d_k$, and the boundary index identity
+proves \eqref{eq:gt-bounded-bound}.
+
+No regularity assertion about the eigenvectors of $Q(t)-B_t$ beyond
+membership in its form domain was used.  In particular, the proof
+does not require their Fourier expansions to have finite support.
+\end{proof}
+
+\paragraph{A precise inclusive endpoint convention.}
+For any fixed bounded selfadjoint $B$, define
+\begin{equation}\label{eq:gt-inclusive-count}
+ F_B(t)=\lim_{\substack{s\downarrow t\\s\text{ avoids disk spectra}}}
+ \bigl[D(s)+n_+(Q(s)-B)\bigr].
+\end{equation}
+This finite right limit exists.  Indeed, disk eigenfrequencies are
+locally finite.  Between them, every diagonal entry $q_m(s)$ is
+increasing.  Its form domains enlarge in the increasing direction,
+and the finite-polynomial variational characterization shows that
+$n_+(Q(s)-B)$ is nondecreasing there.  The index is locally bounded:
+outside a sufficiently large fixed set of modes,
+$q_m(s)<-\|B\|-1$ uniformly in a compact neighborhood.
+A bounded monotone integer function has a right limit, also when
+the left endpoint of the interval is a disk pole.
+
+At a disk-regular point, this convention is equivalently
+\[
+ F_B(t)=D(t)+n_+(Q(t)-B)+\dim\ker(Q(t)-B).
+\]
+To justify this last statement, the diagonal resolvents, and hence
+the resolvents after adding $B$, vary continuously in norm locally.
+The nonzero eigenvalues near zero therefore retain their signs.
+Every vector in a zero eigenspace acquires a strictly positive form
+increment when $t$ increases, because all $q_m$ increase strictly.
+Thus the zero eigenspace is included by the right limit.
+
+If $B$ commutes with every $T_y$, $y\in\mathbb R$, the preceding
+proposition, applied at regular frequencies approaching $k$ from
+above with $r,d$ fixed, gives the all-endpoint inequality
+\begin{equation}\label{eq:gt-inclusive-bound}
+ \boxed{\displaystyle
+ N_{r,d}(k^2)\leq F_B(k)-F_B(\mu).}
+\end{equation}
+The annular count is right-continuous, and both endpoint limits in
+\eqref{eq:gt-inclusive-count} are taken from the same side.
+
+\subsection{Continuous reflection cuts and two-component fibers}
+\label{subsec:gt-continuous-reflections}
+
+Use the equivalent plane-wave gauge
+$L^2(( -\pi,\pi),d\theta/(2\pi))$, in which
+\[
+ (T_yf)(\theta)=e^{iy\cos\theta}f(\theta).
+\]
+Let $\varphi$ be any measurable real-valued function satisfying
+$\varphi(-\theta)=-\varphi(\theta)$ modulo $2\pi$, almost everywhere.
+Then
+\begin{equation}\label{eq:gt-twisted-reflection}
+ (R_\varphi f)(\theta)=e^{i\varphi(\theta)}f(-\theta)
+\end{equation}
+is a selfadjoint unitary and commutes with every $T_y$.
+These assertions follow immediately by applying the reflection
+twice and using the evenness of $\cos\theta$.
+Consequently, for any $0<\beta<1$ and either sign, the bounded
+selfadjoint operator
+\begin{equation}\label{eq:gt-reflection-threshold}
+ B_{\beta,\varphi}^{\pm}
+ =\cot(\pi\beta)I\pm\csc(\pi\beta)R_\varphi
+\end{equation}
+is admissible in \eqref{eq:gt-inclusive-bound}.
+This gives an exact family of eccentric comparison counts even when
+no scalar formula for its positive index is available.
+
+In particular, $\varphi(\theta)=q\theta$ is allowed for every real
+$q$, not just for integers.  Writing $R_q$ for this reflection,
+\[
+ \|R_q-R_{q'}\|\leq\pi|q-q'|.
+\]
+Thus the reflections form a continuous family in operator norm.
+In the Fourier basis $e_m(\theta)=e^{im\theta}$ their entries are
+\begin{equation}\label{eq:gt-hankel}
+ (R_q)_{mn}=
+ \frac{\sin\bigl(\pi(q-m-n)\bigr)}{\pi(q-m-n)}.
+\end{equation}
+The value at zero is interpreted as $1$.
+For integral $q$ this reduces to the pairing $m\leftrightarrow q-m$;
+for nonintegral $q$ it is a bounded Hankel operator with a Cauchy-type
+matrix, and it mixes all integer angular orders.
+
+More generally, let $a$ be any bounded real-valued measurable function
+and let $b$ be bounded with $b(-\theta)=\overline{b(\theta)}$.
+The operator
+\begin{equation}\label{eq:gt-fiber-comparison}
+ (Bf)(\theta)=a(\theta)f(\theta)+b(\theta)f(-\theta)
+\end{equation}
+is bounded, selfadjoint, and commutes with every $T_y$.
+On the paired values $(f(\theta),f(-\theta))$, $0<\theta<\pi$,
+it is the Hermitian matrix
+\[
+ \begin{pmatrix}
+ a(\theta)&b(\theta)\\
+ \overline{b(\theta)}&a(-\theta)
+ \end{pmatrix}.
+\]
+This gives a direct two-component interpretation of the comparison
+principle.  The translation acts as the same scalar on both
+components, so any bounded Hermitian comparison on each such fiber
+is admissible.
+
+The nonintegral reflection does not, by itself, turn an integer
+Bessel order into a fractional one.  If $q\notin\mathbb Z$, the
+periodic function represented by $e^{iq\theta}$ has a jump at the
+chosen angular cut.  Thus $R_q$ need not preserve the periodic
+$H^1$ domain of angular momentum: applying it to the constant
+function already exhibits the jump.  This causes no problem for
+the bounded comparison principle, but an identification with a
+fractional-flux angular operator would require a separate domain
+argument.  No such identification, and no exact-area bound for
+the infimum of these general comparison counts, is asserted here.
+
+\begin{proposition}[The small-angle fractional-reflection obstruction]
+\label{prop:gt-fractional-obstruction}
+Fix a disk-regular frequency $t>0$ and $q\in\mathbb R\setminus\mathbb Z$.
+Neither eigenspace of $R_q$ contains a nonzero vector in the form
+domain $\mathcal V_t$ of $Q(t)$.
+Write $B_{\beta,q}^{\pm}=\cot(\pi\beta)I\pm\csc(\pi\beta)R_q$.
+For either choice of sign, there is a number
+$\beta_0=\beta_0(t,q)>0$ such that
+\begin{equation}\label{eq:gt-small-angle-negative}
+ n_+\bigl(Q(t)-B_{\beta,q}^{\pm}\bigr)
+ +\dim\ker\bigl(Q(t)-B_{\beta,q}^{\pm}\bigr)=0
+ \qquad(0<\beta<\beta_0).
+\end{equation}
+In particular, $F_{B_{\beta,q}^{\pm}}(t)=D(t)$ in this range.
+\end{proposition}
+
+\begin{proof}
+The form weights of $Q(t)$ have the large-order behavior
+\[
+ \sigma-q_m(t)\sim
+ \frac{(|m|-1)!\,|m|!}{\pi}
+ \left(\frac2t\right)^{2|m|}.
+\]
+Consequently every $u\in\mathcal V_t$ has Fourier coefficients
+bounded by a factorially decreasing sequence.  Its Fourier series
+defines an entire function $u(z)$ of the complex angular variable,
+with period $2\pi$.
+If $R_qu=\eta u$ for $\eta\in\{1,-1\}$, then on the real interval,
+and hence by analytic continuation for every complex $z$,
+\[
+ u(-z)=\eta e^{-iqz}u(z).
+\]
+Replace $z$ by $z+2\pi$ and use periodicity.  This gives
+$(1-e^{-2\pi iq})u(z)=0$, so $u=0$ because $q$ is not integral.
+
+For the second assertion, absorb the choice of sign into
+$R=\pm R_q$, and write $P_\pm=(I\pm R)/2$.
+The two eigenvalues of the comparison operator are
+\[
+ a_\beta=\cot(\pi\beta/2)\longrightarrow+\infty,
+ \qquad
+ c_\beta=-\tan(\pi\beta/2)\longrightarrow0,
+\]
+so $B_{\beta,q}^{\pm}=a_\beta P_++c_\beta P_-$.
+Suppose \eqref{eq:gt-small-angle-negative} failed along
+$\beta_j\downarrow0$.  There would be unit vectors $u_j$ in
+$\mathcal V_t$ such that
+\[
+ \langle u_j,(Q(t)-B_{\beta_j,q}^{\pm})u_j\rangle\geq0.
+\]
+Choose $\sigma>\sup\operatorname{spec}Q(t)+1$ and set
+$H=\sigma I-Q(t)\geq I$.  Since
+$B_{\beta_j,q}^{\pm}\geq c_{\beta_j}I$,
+\[
+ \langle u_j,H u_j\rangle\leq\sigma-c_{\beta_j}.
+\]
+The vectors are bounded in the form norm of $H$.  Its compact
+resolvent makes the inclusion of that form domain into $\ell^2$
+compact.  After a subsequence, $u_j$ converges strongly in $\ell^2$
+to a unit vector $u\in\mathcal V_t$.
+The same nonnegative-form inequality and the upper bound on $Q(t)$
+give
+\[
+ a_{\beta_j}\|P_+u_j\|^2
+ \leq\sup\operatorname{spec}Q(t)+|c_{\beta_j}|.
+\]
+Since $a_{\beta_j}\to\infty$, one has $P_+u=0$.
+Thus the nonzero vector $u$ belongs both to $\mathcal V_t$ and to
+the $-1$ eigenspace of $R$, contradicting the first assertion.
+This argument rules out nonnegative directions, including kernel
+vectors.  The formula for the inclusive count then gives
+$F_{B_{\beta,q}^{\pm}}(t)=D(t)$.
+\end{proof}
+
+The proposition prevents the limit $\beta\downarrow0$ from producing
+the fractional-order Jacobi counts by a simple compression: for a
+nonintegral reflection, that limit returns the ordinary disk count at
+every fixed regular frequency.  It does not exclude a more elaborate
+identity at finite $\beta$, or a different bounded comparison family.
+
+
+\section{A qualitative high-frequency proof for every displacement}
+\label{sec:high-frequency}
+
+\subsection{The retained-phase inequality without optimized constants}
+Put
+\[
+ c_m(t)=\frac{Y_m(t)-iJ_m(t)}{Y_m(t)+iJ_m(t)}
+       =e^{2\pi i b_m(t)},\qquad C(t)=\diag(c_m(t)),
+\]
+and
+\[
+ L_\ell(k,\mu)=\sum_{m\in\Z}|c_m(k)-c_{m-\ell}(\mu)|^2.
+\]
+The analytic boundary/Cayley argument yields, for some absolute
+$\kappa>0$,
+\begin{equation}\label{eq:retained}
+ N_{r,d}(k^2)\le\B(k)-\B(\mu)
+ -\kappa\norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2.
+\end{equation}
+One can take $\kappa=1/(4\pi)$; its value is immaterial here.
+An analytic justification, including the infinite-dimensional passage,
+is given in Appendix~\ref{app:cayley}. The supplied proof uses a sharper
+constant, which the present qualitative argument does not need.
+
+The exact weighted identity is
+\begin{equation}\label{eq:weighted-correlation}
+ \norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2
+ =\sum_{\ell\in\Z}J_\ell(x)^2L_\ell(k,\mu).
+\end{equation}
+It follows by writing the $(m,n)$ entry and setting $\ell=m-n$.
+Crucially, we retain the weights. Parseval gives
+\begin{equation}\label{eq:bessel-probability}
+ \sum_\ell J_\ell(x)^2=1,\qquad
+ \sum_\ell \ell^2J_\ell(x)^2=\frac{x^2}{2}.
+\end{equation}
+The second identity is just the squared $L^2$ norm of the derivative of
+$e^{ix\sin\theta}$. Thus the weights define a probability law whose
+typical angular shift has size at most a constant times $x$.
+
+\begin{theorem}[Universal eventual strict inequality]
+\label{thm:eventual}
+There is an absolute finite number $K$ such that, for every
+$k\ge K$, every $0<\mu<k$, and every $0\le x<k-\mu$,
+\[
+ N_D^{\le}(\mathcal A_{k,\mu,x};1)<\frac{k^2-\mu^2}{4}.
+\]
+No numerical value of $K$ is asserted.
+\end{theorem}
+
+\begin{proof}
+Suppose there were counterexamples along a sequence $k\to\infty$.
+All parameters below refer to this sequence; subsequences are taken
+when needed.
+
+\paragraph{Any counterexample must be a thin shell on the scale of $k$.}
+The disk and disk scattering-phase Weyl laws are
+\begin{equation}\label{eq:two-weyl-laws}
+ D(t)=\frac{t^2}{4}-\frac t2+o(t),\qquad
+ \B(t)=\frac{t^2}{4}+\frac t2+o(t).
+\end{equation}
+Only these qualitative remainders are used; see \cite{GMWZ} and the
+classical disk asymptotics. The remainders are also bounded on compact
+intervals, so each is $o(k)$ uniformly along arbitrary choices
+$0<\mu\le k$.
+Disk subtraction and the assumed failure imply
+\[
+ 0\le D(k)-D(\mu)-\frac{k^2-\mu^2}{4}
+ =-\frac{k-\mu}{2}+o(k).
+\]
+Consequently $\delta=k-\mu=o(k)$ and $\mu/k\to1$.
+The count is positive at a counterexample. Applying the radial bound
+at energy $1$ in scaled coordinates gives
+\[
+ 1\ge\frac{\pi^2}{4\delta^2}-\frac{1}{4\mu^2},
+ \qquad \liminf\delta\ge\frac\pi2.
+\]
+
+\paragraph{A low-cost translation shift would have to exist.}
+The second Weyl law and \eqref{eq:retained} now imply
+\begin{equation}\label{eq:small-weighted-correlation}
+ \sum_\ell J_\ell(x)^2L_\ell(k,\mu)=o(k).
+\end{equation}
+Since $x<\delta=o(k)$, the moment identity
+\eqref{eq:bessel-probability} gives the single nonnegative average
+\[
+ \sum_\ell J_\ell(x)^2
+ \left(\frac{L_\ell(k,\mu)}k+\frac{\ell^2}{k^2}\right)=o(1).
+\]
+Some index must therefore make both terms small. This gives a choice
+\begin{equation}\label{eq:selected-shift}
+ |\ell|=o(k),\qquad L_\ell(k,\mu)=o(k).
+\end{equation}
+Evenness of $c_m$ implies $L_{-\ell}=L_\ell$, so take $\ell\ge0$.
+
+\paragraph{Use the side where radial and angular changes reinforce.}
+Restrict the defining sum for $L_\ell$ to negative angular modes
+$m=-n$, with $k/4\le n\le3k/4$. The two orders there are $n$ and
+$n+\ell$, so both the smaller radius and the larger order move the
+inner phase in the same direction. We stay a fixed distance from both
+turning points because $\mu/k\to1$ and $\ell/k\to0$.
+The uniform bulk Bessel asymptotics give
+\[
+ c_n(t)=\exp\bigl(i\Psi_t(n)\bigr)+O(k^{-1}),
+ \qquad
+ \Psi_t(u)=2\left(\sqrt{t^2-u^2}-u\arccos\frac ut\right)+\frac\pi2,
+\]
+uniformly on this window for both radii. Define
+\[
+ \Phi(n)=\Psi_k(n)-\Psi_\mu(n+\ell).
+\]
+Its derivative is negative and monotone; on the window,
+\begin{equation}\label{eq:reinforcing-derivative}
+ |\Phi'(n)|\asymp\frac{\delta+\ell}{k},\qquad
+ \Phi''(n)<0.
+\end{equation}
+Indeed,
+\[
+ \Phi'(n)=2\left(\arccos\frac{n+\ell}{\mu}
+                         -\arccos\frac nk\right),
+ \qquad
+ \Phi''(n)=\frac2{\sqrt{k^2-n^2}}
+          -\frac2{\sqrt{\mu^2-(n+\ell)^2}}<0.
+\]
+The constants in $\asymp$ only depend on the fixed window.
+
+If $\delta+\ell\to\infty$, the elementary first-derivative bound for
+exponential sums gives
+\[
+ \sum_{k/4\le n\le3k/4}e^{i\Phi(n)}
+ =O\left(\frac{k}{\delta+\ell}\right)=o(k).
+\]
+There is no aliasing problem: $|\Phi'|=o(1)$ and is bounded away from
+zero by \eqref{eq:reinforcing-derivative}. The first-derivative bound
+itself follows by summation by parts, writing each exponential as
+the difference of two consecutive exponentials divided by
+$e^{i(\Phi(n+1)-\Phi(n))}-1$; monotonicity bounds the total variation
+of the reciprocal denominators by a constant times
+$k/(\delta+\ell)$. Hence the sum of
+$2-2\cos\Phi(n)$ on the window is of order $k$, contradicting
+\eqref{eq:selected-shift}.
+
+Otherwise pass to a subsequence with $\delta\to s\ge\pi/2$ and
+$\ell=h$ a fixed nonnegative integer. Uniformly for
+$u=n/k\in[1/4,3/4]$,
+\[
+ \Phi(n)\longrightarrow
+ 2s\sqrt{1-u^2}+2h\arccos u.
+\]
+This limit is strictly decreasing. Therefore
+\[
+ \liminf\frac{L_\ell(k,\mu)}k
+ \ge\int_{1/4}^{3/4}
+ \left|e^{i(2s\sqrt{1-u^2}+2h\arccos u)}-1\right|^2\dd u>0.
+\]
+The strict positivity follows because a continuous nonconstant phase
+cannot take values in $2\pi\Z$ throughout an interval. This is the
+same contradiction. An unbounded sequence of counterexamples cannot
+exist, which proves the theorem.
+\end{proof}
+
+\subsection{What this removes, and what it does not remove}
+The proof replaces quantitative bounds for phase derivatives,
+nonzero shifts, centered correlations, macroscopic correlations, and
+explicit large-frequency disk remainders by three qualitative inputs:
+the two Weyl laws, the bulk Bessel asymptotics, and one monotone
+exponential-sum estimate. It does not provide an explicit cutoff.
+Compactness alone cannot certify the remaining bounded frequencies.
+Thus Theorem~\ref{thm:eventual} is a genuine simplification of the
+large-frequency argument, but is not a complete replacement for the
+finite certificates in the supplied eccentric proof.
+
+\section{Why positivity alone misses the exact area}
+\label{sec:positive-ode}
+
+\subsection{An explicit nested-circle evolution}
+The positivity behind the eccentric comparison has a direct
+operator-geometric form. Fix $k>\mu$ and $0\le x<k-\mu$, and set
+\[
+ v=\frac{x}{k-\mu}<1,\qquad a(t)=v(k-t),\qquad
+ W(t)=T_{a(t)}C(t)T_{a(t)}^*,\quad \mu\le t\le k.
+\]
+These are the scattering phases of an expanding family of nested
+circles, with $W(\mu)=T_xC(\mu)T_x^*$ and $W(k)=C(k)$.
+Let
+\[
+ \mathsf D_t=\diag\left(
+ \frac{2}{\sqrt{\pi t}\{Y_m(t)+iJ_m(t)\}}
+ \right)_{m\in\Z}.
+\]
+The Wronskian and the neighboring-order recurrence give the factorization
+\begin{equation}\label{eq:positive-circle-generator}
+ -iW(t)^*W'(t)=T_{a(t)}\mathsf D_t^*
+ \left(I-v\frac{U+U^*}{2}\right)\mathsf D_tT_{a(t)}^*\ge0.
+\end{equation}
+The middle factor is bounded below by $(1-v)I$. Its positivity is
+exactly the geometric statement that the expanding radius moves faster
+than the center. One neighboring-order identity verifies the off-diagonal
+entries:
+\[
+ i\{\overline{c_m(t)}c_{m+1}(t)-1\}
+ =\overline{(\mathsf D_t)_{mm}}(\mathsf D_t)_{m+1,m+1}.
+\]
+The diagonal entries are \eqref{eq:phase-velocity} multiplied by $2\pi$.
+
+However, the trace of this positive generator is
+\begin{equation}\label{eq:circle-trace}
+ \Tr[-iW^*W']=2\pi\B'(t).
+\end{equation}
+Its integrated phase budget is $\B(k)-\B(\mu)$, not
+$(k^2-\mu^2)/4$. At large radii the excess is
+$(k-\mu)/2+o(k)$. Positivity explains monotonicity, but does not by
+itself pay for this excess. The half-line Jacobi model succeeds in
+producing the exact area because its rank-one boundary defect uses a
+different spectral organization.
+
+\subsection{A reciprocal-velocity identity}
+There is another exact indication of where the area is hidden. The
+Wronskian gives
+\[
+ q_m'(t)=\frac{2}{\pi tJ_m(t)^2}.
+\]
+Using $\sum_{m\in\Z}J_m(t)^2=1$ yields
+\begin{equation}\label{eq:reciprocal-velocity}
+ \sum_{m\in\Z}\frac{1}{q_m'(t)}=\frac{\pi t}{2}.
+\end{equation}
+Thus the derivative of the area appears in \emph{reciprocal} reactance
+velocities. Ordinary uniform phase averaging instead weights the direct
+velocities $q_m'/(1+q_m^2)$, and gives $\B'(t)$. This explains why
+simply changing an error estimate in the original phase sum does not
+automatically recover the sharp coefficient.
+
+The reciprocal-velocity identity is not, on its own, a winding bound.
+For example, a scalar trajectory $q(s)=-\cot s$ makes one full turn on
+$(0,\pi)$, while $\int_0^\pi 1/q'(s)\dd s=\pi/2$.
+An inequality converting this type of identity into an eigenvalue count
+must use the coupling among angular orders.
+
+\subsection{A projective recurrence that the geometric counterexamples miss}
+\label{subsec:projective-recurrence}
+
+The Bessel phases satisfy a local algebraic constraint that is much
+stronger than convexity or the order slope bound.  The same radial
+parameter occurs in the constraint at every angular order.  This is
+one precise place where a specifically Bessel argument can go beyond
+the failed geometric proposals.
+
+\begin{proposition}[Four-order projective identity]
+\label{prop:projective-four-order}
+At frequencies where the relevant Bessel denominators are nonzero,
+write
+\[
+ q_m(t)=\frac{Y_m(t)}{J_m(t)},\qquad
+ h_m(t)=q_m(t)-q_{m-1}(t).
+\]
+For every integer $m\geq1$,
+\begin{equation}
+ \frac{(q_{m+1}-q_{m-1})(q_{m+2}-q_m)}
+      {(q_m-q_{m-1})(q_{m+2}-q_{m+1})}
+ =\frac{4m(m+1)}{t^2}.
+ \label{eq:projective-four-order}
+\end{equation}
+Equivalently, put
+\[
+ a_m(t)=\pi\bigl(b_{m-1}(t)-b_m(t)\bigr),\qquad m\geq1.
+\]
+Then $0<a_m(t)<\pi/2$, and the identity
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{\sin(a_m+a_{m+1})\sin(a_{m+1}+a_{m+2})}
+      {\sin a_m\,\sin a_{m+2}}
+ =\frac{4m(m+1)}{t^2}}
+ \label{eq:projective-phase-gaps}
+\end{equation}
+holds at every $t>0$, including disk eigenfrequencies.
+\end{proposition}
+
+\begin{proof}
+The adjacent-order Wronskian and the three-term recurrence give
+\[
+ h_m=-\frac{2}{\pi tJ_mJ_{m-1}},\qquad
+ \frac1{h_m}+\frac1{h_{m+1}}
+ =-\frac{\pi t}{2}J_m(J_{m-1}+J_{m+1})
+ =-\pi mJ_m^2.
+\]
+Multiply the last identity at orders $m$ and $m+1$, and use
+$J_m^2J_{m+1}^2=4/(\pi^2t^2h_{m+1}^2)$.  This yields
+\[
+ \frac{(h_m+h_{m+1})(h_{m+1}+h_{m+2})}
+      {h_mh_{m+2}}
+ =\frac{4m(m+1)}{t^2},
+\]
+which is \eqref{eq:projective-four-order}.
+
+Substitute $q_j=-\cot(\pi b_j)$.  The factors
+$\sin(\pi b_j)$ cancel, leaving
+\eqref{eq:projective-phase-gaps}.  Strict Nicholson monotonicity
+and the fixed-order large-argument limit strengthen the order
+comparison to
+$0<b_{m-1}(t)-b_m(t)<1/2$ at every finite positive $t$.
+Thus the denominators in \eqref{eq:projective-phase-gaps} never
+vanish.  Continuity extends this formula through all poles of the
+individual reactances.
+\end{proof}
+
+The quotient on the left of \eqref{eq:projective-four-order} is a
+cross-ratio of four neighboring projective directions.  In
+particular, it is unchanged if every $q_j$ is replaced by the same
+fractional linear function $(Aq_j+B)/(Cq_j+D)$ with
+$AD-BC\ne0$, wherever the expression is defined.  This is useful
+because changing a common phase cut is naturally a projective
+operation.  The phase-gap form makes the content especially clear:
+the successive turns of the Bessel solution vectors are constrained
+by one common value of $t$, rather than being arbitrary decreases
+between $0$ and $\pi/2$.
+
+For example, the outer triangle in the all-reflection counterexample
+has $a_m=\pi/2$ throughout its linear interior.  It makes the
+numerator in \eqref{eq:projective-phase-gaps} zero, which is
+incompatible with its strictly positive right-hand side for
+$m\geq1$.  Thus that obstruction does not satisfy this exact Bessel
+constraint.  Small geometric perturbations do not supply the
+constraint either: an entire sequence of equalities with the same
+parameter must hold.
+
+The projective recurrence, the reciprocal-velocity identity, and the
+Jacobi displacement identity are exact.  What remains unproved is a
+bridge from these identities to the area bound for a common
+eccentric comparison cut.  One concrete target is to show that the
+Bessel profiles constrained by
+\eqref{eq:projective-phase-gaps} admit a cut, or a probability
+distribution of admissible cuts, whose count increment is at most
+$(k^2-\mu^2)/4$.  Such a statement would use information absent
+from the generic convex-profile hypotheses.  No floor inequality
+or spectral-averaging theorem accomplishing this step is asserted
+here.
+
+
+\section{The geometry of the Bessel phase}
+\label{sec:geom-phase}
+
+The angular phase has considerably more structure than mere monotonicity.
+Here is a direct proof of the order geometry that can be used without a
+finite calculation.  For $t>0$ and $\nu\geq0$, write
+\[
+ H_\nu(t)=J_\nu(t)+iY_\nu(t)
+       =|H_\nu(t)|e^{i\theta_\nu(t)},\qquad
+ b_\nu(t)=\frac{\theta_\nu(t)}{\pi}+\frac12,
+\]
+with the continuous lift normalized by $b_\nu(0+)=0$.  In particular,
+$Y_\nu/J_\nu=-\cot(\pi b_\nu)$ wherever the quotient is defined.
+Set
+\[
+ A_\nu(t)=\int_0^\infty K_0(2t\sinh s)e^{-2\nu s}\,ds,
+ \qquad
+ B_\nu(t)=\int_0^\infty K_0(2t\sinh s)e^{2\nu s}\,ds.
+\]
+Both integrals are positive and finite.  Nicholson's identity gives
+\begin{equation}
+ J_\nu(t)^2+Y_\nu(t)^2
+ =\frac{8}{\pi^2}\int_0^\infty
+        K_0(2t\sinh s)\cosh(2\nu s)\,ds
+ =\frac4{\pi^2}(A_\nu(t)+B_\nu(t)).
+ \label{eq:geom-nicholson}
+\end{equation}
+The source is DLMF 10.9.30,
+\url{https://dlmf.nist.gov/10.9.E30}.
+
+\begin{proposition}[Order geometry]
+\label{prop:geom-order}
+For every $t>0$, the function $\nu\mapsto b_\nu(t)$ is strictly
+decreasing and strictly convex on $[0,\infty)$.  More precisely,
+\begin{equation}
+ \partial_\nu b_\nu(t)
+ =-\frac{A_\nu(t)}{A_\nu(t)+B_\nu(t)},
+ \qquad
+ -\frac12\leq\partial_\nu b_\nu(t)<0,
+ \qquad \partial_\nu b_0(t)=-\frac12.
+ \label{eq:geom-order-ratio}
+\end{equation}
+If $k>\mu>0$, then $b_\nu(k)-b_\nu(\mu)$ is positive and strictly
+decreasing for $\nu>0$, and its derivative at $\nu=0$ is zero.
+\end{proposition}
+
+\begin{proof}
+The Wronskian gives
+\[
+ \partial_t b_\nu(t)
+ =\frac{2}{\pi^2t(J_\nu(t)^2+Y_\nu(t)^2)}>0.
+\]
+For a local zero $c(\nu)$ of a cylinder function having an order-independent
+mixing angle, the order derivative formula is
+\[
+ c'(\nu)=2c(\nu)\int_0^\infty
+ K_0(2c(\nu)\sinh s)e^{-2\nu s}\,ds.
+\]
+This is DLMF 10.21.17,
+\url{https://dlmf.nist.gov/10.21.E17}.
+The scope is a zero of an arbitrary fixed cylinder function, not just
+a zero of $J_\nu$ or $Y_\nu$: DLMF 10.21.4 defines that function as
+$J_\nu(z)\cos(\pi\tau)+Y_\nu(z)\sin(\pi\tau)$ with a fixed parameter
+$\tau$, and the sentence immediately preceding 10.21.17 explicitly
+allows any positive zero of this cylinder function.
+Since this combination equals
+$|H_\nu(z)|\sin(\pi(b_\nu(z)-\tau))$, every local constant-phase curve
+$b_\nu(c(\nu))=\text{constant}$ is such a zero curve.
+Implicit differentiation therefore gives
+\[
+ \partial_\nu b_\nu(t)
+ =-\frac{4A_\nu(t)}{\pi^2(J_\nu(t)^2+Y_\nu(t)^2)}.
+\]
+Substitution of \eqref{eq:geom-nicholson} proves the ratio formula.
+Since $A_\nu\leq B_\nu$, with equality at $\nu=0$, the slope bound follows.
+Moreover,
+\[
+ \partial_\nu^2 b_\nu(t)
+ =\frac{A_\nu\partial_\nu B_\nu
+             - (\partial_\nu A_\nu)B_\nu}{(A_\nu+B_\nu)^2}>0,
+\]
+because $\partial_\nu A_\nu<0<\partial_\nu B_\nu$.
+Differentiation under these integrals is justified by their exponential
+decay at infinity and integrable logarithmic behavior at zero.
+
+Finally, Nicholson's formula shows that
+$J_\nu(t)^2+Y_\nu(t)^2$ is strictly increasing in $\nu>0$.
+Thus $\partial_t b_\nu(t)$ is strictly decreasing in $\nu>0$.
+Integrating in $t$ proves the assertion about $b_\nu(k)-b_\nu(\mu)$;
+the derivative at zero follows directly from
+$\partial_\nu b_0(t)=-1/2$.
+\end{proof}
+
+There is also a useful probability interpretation.  If $X_t$ has density
+$2\partial_\nu^2b_\nu(t)$ on $[0,\infty)$, then
+\begin{equation}
+ b_\nu(t)=\frac12\mathbb E[(X_t-\nu)_+],
+ \qquad
+ \mathbb P(X_t>\nu)=-2\partial_\nu b_\nu(t).
+ \label{eq:geom-stoploss}
+\end{equation}
+The density has total mass one because the slope starts at $-1/2$ and
+tends to zero.  Integration by parts proves the first identity.
+Proposition~\ref{prop:geom-order} says that $X_k$ stochastically dominates
+$X_\mu$ when $k>\mu$.  This is an exact interpretation, but the
+counterexamples below show that this level of order geometry alone does
+not prove the desired annular bound.
+
+\section{The exact-area functional as a Young diagram}
+\label{sec:geom-young}
+
+For a nonnegative decreasing function $f$ tending to zero, define
+\begin{equation}
+ \mathcal H(f)=\int_0^\infty
+ \bigl(\lfloor f(x)\rfloor+
+       \lfloor f(x)+\{x\}\rfloor\bigr)\,dx.
+ \label{eq:geom-H}
+\end{equation}
+Assume the displayed expression is finite.  The exact-area Jacobi
+construction in the accompanying argument identifies
+\begin{equation}
+ \mathcal H(b_\cdot(t))=\frac{t^2}{4}.
+ \label{eq:geom-H-area}
+\end{equation}
+The following geometric interpretation of $\mathcal H$ is independent
+of that operator identity.
+
+Define the symmetric continuous Young diagram
+\begin{equation}
+ \mathcal Y_f=
+ \{(u,v)\in[0,\infty)^2:\min(u,v)\leq f(|u-v|)\}.
+ \label{eq:geom-diagram}
+\end{equation}
+Let $L_f(s)$ be the length of its horizontal section at height $u=s$.
+If $f$ is decreasing and $1/2$-Lipschitz, each such section is an interval
+starting on the vertical axis.
+
+\begin{proposition}[Row formula and shifted lattice formula]
+\label{prop:geom-rows}
+For such $f$,
+\begin{equation}
+ \mathcal H(f)=\sum_{n\geq1}L_f(n).
+ \label{eq:geom-rowformula}
+\end{equation}
+For $0<\alpha<1$, put
+\begin{align}
+ \mathcal M_\alpha(f)
+ &=\sum_{p\geq0}\lfloor f(p+\alpha)\rfloor
+   +\sum_{p\geq0}
+       \lfloor f(p+1-\alpha)+1-\alpha\rfloor \\
+ &=\sum_{n\geq1}\lfloor L_f(n)+1-\alpha\rfloor.
+ \label{eq:geom-M-row}
+\end{align}
+Consequently,
+\begin{equation}
+ \int_0^1\mathcal M_\alpha(f)\,d\alpha=\mathcal H(f).
+ \label{eq:geom-M-average}
+\end{equation}
+Values at isolated boundary coincidences can be fixed consistently by
+using the displayed floor convention; they do not affect the integral.
+\end{proposition}
+
+\begin{proof}
+Use
+$\lfloor f(x)+\{x\}\rfloor
+ =\lfloor f(x)+x\rfloor-\lfloor x\rfloor$.
+The layer-cake formula gives
+\[
+ \mathcal H(f)=
+ \sum_{n\geq1}\bigl|\{x\geq0:f(x)\geq n\}\bigr|
+ +\sum_{n\geq1}
+   \bigl|\{0\leq x<n:x+f(x)\geq n\}\bigr|.
+\]
+The first term of each pair is the part of the row $u=n$ with $v\geq n$,
+using $x=v-n$.  The second is the part with $0\leq v<n$, using
+$x=n-v$.  This proves \eqref{eq:geom-rowformula}.
+
+For \eqref{eq:geom-M-row}, count the points
+\[
+ (u,v)=(n,r+\alpha),\qquad n\geq1,\quad r\geq0,
+\]
+inside $\mathcal Y_f$.  Counting by rows gives the last sum in
+\eqref{eq:geom-M-row}.  Above the diagonal $v\geq u$, write
+$v-u=p+\alpha$; the number of points on that diagonal is
+$\lfloor f(p+\alpha)\rfloor$.  Below the diagonal, write
+$u-v=p+1-\alpha$; the number is
+$\lfloor f(p+1-\alpha)+1-\alpha\rfloor$.
+These are the first two sums in \eqref{eq:geom-M-row}.
+Finally, for every $\ell\geq0$,
+$\int_0^1\lfloor\ell+1-\alpha\rfloor\,d\alpha=\ell$.
+Tonelli's theorem proves \eqref{eq:geom-M-average}.
+\end{proof}
+
+\begin{proposition}[Jacobi displacements are the row lengths]
+\label{prop:geom-row-displacement}
+Let $\lambda_n(t)$, $n\geq0$, be the increasingly ordered eigenvalues
+of the Jacobi operator $A_t$ in \eqref{eq:jc-operator}.
+For every $t>0$ and every $n\geq0$,
+\begin{equation}
+ L_{b_\cdot(t)}(n+1)=n-\lambda_n(t)=d_n(t).
+ \label{eq:geom-row-displacement}
+\end{equation}
+Consequently the continuous phase diagram and the Jacobi displacement
+diagram agree row by row, and
+$\mathcal M_\alpha(b_\cdot(t))=Q_\alpha(t)$ for $0<\alpha<1$.
+\end{proposition}
+
+\begin{proof}
+Fix $n$, put $u=n+1$, and write $d=L_{b_\cdot(t)}(u)$.
+The endpoint of this row lies on
+\[
+ \min(u,d)=b_{|u-d|}(t).
+\]
+Set $\lambda=n-d$.  If $d\geq u$, then
+$\nu=d-u=-1-\lambda\geq0$, and the row equation says
+$b_\nu(t)=u=n+1$.  Thus $J_\nu(t)=0$.
+If $d\leq u$, put $\nu=u-d=1+\lambda\geq0$.
+Now the row equation says $b_\nu(t)=d$, whence
+$b_\nu(t)+\nu=u=n+1$.
+The negative-order connection formula gives
+\[
+ J_{-\nu}(t)
+ =|H_\nu(t)|\sin\bigl(\pi(b_\nu(t)+\nu)\bigr)=0.
+\]
+In both cases $J_{-1-\lambda}(t)=0$, so the characteristic identity
+\eqref{eq:jc-characteristic} shows that $\lambda$ is an eigenvalue of
+$A_t$.
+
+This eigenvalue candidate depends continuously on $t$.  Indeed, if
+$b_0(t)\leq u$, the unique $x\geq0$ solving
+$x+b_x(t)=u$ gives $d=u-x$; the left-hand side is strictly increasing
+in $x$, with slope at least $1/2$.
+If $b_0(t)\geq u$, the unique solution of $b_x(t)=u$ gives $d=u+x$;
+the phase is strictly decreasing in its order.  These inverse
+descriptions vary continuously in $t$ and agree at $x=0$ when
+$b_0(t)=u$.
+As $t\downarrow0$, the first description applies and
+$0\leq d\leq b_0(t)\to0$, so the eigenvalue candidate tends to $n$.
+The Jacobi eigenvalue branches are simple and continuous, including
+at $t=0$.  Therefore this candidate starts on the $n$th branch and
+cannot switch to another branch.  It equals $\lambda_n(t)$ for all
+$t>0$, proving \eqref{eq:geom-row-displacement}.
+Substitution in \eqref{eq:geom-M-row} gives the last assertion.
+\end{proof}
+
+For a strictly decreasing smooth convex $f$, the boundary $v=L_f(u)$
+is itself decreasing and convex.  Indeed, if $u\leq f(0)$, it is
+parametrized by
+\[
+ u=f(x),\qquad v=x+f(x),
+ \qquad \frac{dv}{du}=1+\frac1{f'(x)}\leq-1.
+\]
+If $u\geq f(0)$, it is parametrized by
+\[
+ u=x+f(x),\qquad v=f(x),
+ \qquad \frac{dv}{du}=\frac{f'(x)}{1+f'(x)}\in[-1,0].
+\]
+Convexity follows by differentiating, and persists under approximation
+for piecewise linear profiles.  Thus the Jacobi identity
+\eqref{eq:geom-H-area} can be read as an exact formula for the total
+length of the integer rows of a symmetric convex boundary diagram.
+
+For nested profiles $f\geq g$, the difference
+$\mathcal H(f)-\mathcal H(g)$ is the corresponding row size of the
+continuous skew diagram $\mathcal Y_f\setminus\mathcal Y_g$.
+The individual row lengths decrease, but their differences need not
+decrease.  This distinction prevents a direct reduction to the usual
+monotonicity of the rows of a partition.
+
+\subsection{A cell proof and the exact place where subtraction fails}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,>=stealth]
+ \fill[teal!12] (0,0)--(5.4,0)--(0,5.4)--cycle;
+ \fill[black!12] (0,0)--(3.1,0)--(0,3.1)--cycle;
+ \foreach \rowidx in {1,...,5} {
+  \draw[black!20] (0,\rowidx)--({5.4-\rowidx},\rowidx);
+  \node[left,font=\small] at (0,\rowidx) {\rowidx};
+ }
+ \draw[teal!70!black,thick] (0,5.4)--(5.4,0);
+ \draw[black!50,thick] (0,3.1)--(3.1,0);
+ \foreach \rowidx in {1,...,5} {
+  \foreach \colidx in {0,...,4} {
+   \pgfmathsetmacro{\colpos}{\colidx+0.35}
+   \pgfmathtruncatemacro{\inouter}{\rowidx+\colpos<5.4}
+   \pgfmathtruncatemacro{\ininner}{\rowidx+\colpos<3.1}
+   \ifnum\inouter=1
+    \ifnum\ininner=1
+     \fill[black!60] (\colpos,\rowidx) circle (2pt);
+    \else
+     \fill[teal!80!black] (\colpos,\rowidx) circle (2pt);
+    \fi
+   \fi
+  }
+ }
+ \draw[->] (0,0)--(5.9,0) node[right] {$v$};
+ \draw[->] (0,0)--(0,5.9) node[above] {$u$};
+ \draw (0.35,0.07)--(0.35,-0.07)
+       node[below,font=\small] {$\alpha$};
+ \draw (1.35,0.07)--(1.35,-0.07)
+       node[below,font=\small] {$1+\alpha$};
+ \node[anchor=west,text=teal!70!black] at (4.0,4.8)
+       {$\mathcal Y_f\setminus\mathcal Y_g$};
+ \node[anchor=west,text=black!65] at (4.0,4.0)
+       {$\mathcal Y_g$};
+ \node[anchor=west,align=left,font=\small] at (4.0,2.9)
+       {Integer rows\\shifted columns};
+\end{tikzpicture}
+\caption{The row and lattice interpretations on schematic profiles
+$f(x)=(2.7-x/2)_+$ and $g(x)=(1.55-x/2)_+$, with $\alpha=0.35$.
+The dark teal points count
+$\mathcal M_\alpha(f)-\mathcal M_\alpha(g)$.
+Averaging the column shift gives
+$\mathcal H(f)-\mathcal H(g)$, the sum of the shaded lengths on
+the integer rows. These are illustrative profiles, not Bessel phases.}
+\label{fig:young-cuts}
+\end{figure}
+
+
+Define the ordinary angular count at a common cut by
+\begin{equation}
+ \mathcal D_\beta(f)=\lfloor f(0)+\beta\rfloor
+        +2\sum_{m\geq1}\lfloor f(m)+\beta\rfloor,
+ \qquad 0\leq\beta<1.
+ \label{eq:geom-Dcut}
+\end{equation}
+For every decreasing $1/2$-Lipschitz profile,
+\begin{equation}
+ \mathcal H(f)\geq\mathcal D_0(f).
+ \label{eq:geom-cell-lower}
+\end{equation}
+Here is a direct cell proof.  On $[m,m+1]$, let
+\[
+ d_m=\lfloor f(m)\rfloor+\lfloor f(m+1)\rfloor.
+\]
+The endpoint floors are either equal or differ by one.
+If both equal $n$, let $m+\rho$ be the point at which
+$f(x)+x-m=n+1$.  Since $f(x)+x-m$ is strictly increasing,
+\[
+ \int_m^{m+1}
+ [\lfloor f(x)\rfloor+\lfloor f(x)+x-m\rfloor]\,dx
+ =d_m+1-\rho.
+\]
+If the endpoint floors are $n$ and $n-1$, set
+\[
+ \rho=\sup\{x-m:x\in[m,m+1],\ f(x)\geq n\}.
+\]
+This chooses the right endpoint if the level $n$ is attained on a
+plateau.  In this case the same integral is $d_m+\rho$.
+Endpoint crossings have the same formulas with $\rho=0$ or $1$.
+Summing over the cells proves \eqref{eq:geom-cell-lower}.
+
+This proves a one-profile statement.  It does not imply
+\[
+ \mathcal D_0(f)-\mathcal D_0(g)
+ \leq\mathcal H(f)-\mathcal H(g),
+\]
+because the positive cell residual for $g$ can exceed the residual for
+$f$.  The next examples show that minimizing the common cut does not
+repair this subtraction in the full abstract class either.
+
+\section{Exact counterexamples to the simpler lattice conjectures}
+\label{sec:geom-counterexamples}
+
+All profiles in this section are nonnegative, convex, decreasing,
+$1/2$-Lipschitz, and eventually zero.  In every two-profile example,
+$f\geq g$ and $f-g$ is decreasing.  These examples do not disprove a
+Bessel-specific statement.  They identify which general geometric
+statements cannot be used in its proof.
+
+For reference, if $f(x)=(A-px)_+$ with $0<p\leq1/2$, the row formula is
+\begin{equation}
+ L_f(n)=
+ \begin{cases}
+ n+(A-n)/p,&n\leq A,\\[2pt]
+ (A-pn)_+/(1-p),&n>A.
+ \end{cases}
+ \label{eq:geom-triangle-rows}
+\end{equation}
+In particular, when $p=1/2$ and $M=\lfloor2A\rfloor$,
+\begin{equation}
+ \mathcal H((A-x/2)_+)
+ =\sum_{n=1}^M(2A-n)
+ =M\left(2A-\frac{M+1}{2}\right).
+ \label{eq:geom-halftriangle}
+\end{equation}
+
+\subsection{A common cut is insufficient in the abstract class}
+
+Take
+\[
+ f(x)=\frac{(9-x)_+}{2},\qquad
+ g(x)=\frac{(5-x)_+}{10}.
+\]
+Equation \eqref{eq:geom-triangle-rows} gives
+\[
+ \mathcal H(f)=36,\qquad \mathcal H(g)=\frac{10}{9}.
+\]
+Nevertheless,
+\begin{equation}
+ \min_{0\leq\beta<1}
+ [\mathcal D_\beta(f)-\mathcal D_\beta(g)]=36
+ >\frac{314}{9}
+ =\mathcal H(f)-\mathcal H(g).
+ \label{eq:geom-common-counter}
+\end{equation}
+The verification needs only the following cuts.  Before $\beta=1/2$,
+the difference is $36$.  At $1/2$, the outer count increases by $9$
+and the inner count by $1$, so the difference becomes $44$.
+At $3/5,7/10,4/5,9/10$, the inner count increases by $2$ each time.
+The resulting values are $42,40,38,36$.  No smaller value occurs.
+
+Matching the initial slopes, as in the Bessel phases, does not rescue
+this proposed general theorem.  An exact example with that extra
+condition is
+\[
+ f(x)=\left(\frac{227}{50}-\frac{x}{2}\right)_+,
+\qquad
+ g(x)=
+ \begin{cases}
+ \dfrac{27}{50}-\dfrac{x}{2},&0\leq x\leq1/10,\\[3pt]
+ \left(\dfrac12-\dfrac{x}{10}\right)_+,&x\geq1/10.
+ \end{cases}
+\]
+Both initial slopes equal $-1/2$.  On the modified initial interval
+$[0,1/10]$, both floor integrands defining $\mathcal H(g)$ vanish.
+Consequently,
+\[
+ \mathcal H(f)=\frac{918}{25},\qquad
+ \mathcal H(g)=\frac{10}{9},\qquad
+ \mathcal H(f)-\mathcal H(g)=\frac{8012}{225}<36.
+\]
+Using $\alpha=1-\beta$ as the cut parameter, the outer count is $36$
+when $\alpha>27/50$, $45$ when $1/25<\alpha<27/50$, and $55$ when
+$0<\alpha<1/25$.  The inner count is zero in the first range, is at
+most $9$ in the second, and is $9$ in the last.  In particular, it is
+$9$ for $1/25<\alpha<1/10$.  The minimum difference is again $36$.
+
+\subsection{The adjacent-pair cut is insufficient by itself}
+
+For the adjacent-pair family write
+\begin{equation}
+ \mathcal P_\beta(f)
+ =\sum_{m\geq0}\lfloor f(m)+f(m+1)+\beta\rfloor,
+ \qquad 0\leq\beta<1.
+ \label{eq:geom-Padj}
+\end{equation}
+Take $g=0$ and $f(x)=(6/5-x/4)_+$.  Formula
+\eqref{eq:geom-triangle-rows} gives
+\[
+ \mathcal H(f)=\frac{18}{5}.
+\]
+The nonzero adjacent sums are
+\[
+ \frac{43}{20},\quad \frac{33}{20},\quad
+ \frac{23}{20},\quad \frac{13}{20},\quad\frac15.
+\]
+Their floors at $\beta=0$ sum to $4$, and every floor is nondecreasing
+in $\beta$.  Hence
+\[
+ \min_\beta\mathcal P_\beta(f)=4>\frac{18}{5}.
+\]
+For this example $\min_\beta\mathcal D_\beta(f)=1$, so the common cut
+does succeed.
+
+\subsection{Taking the better of the two cuts is still insufficient}
+
+A rational counterexample to the combined scalar/adjacent proposal is
+\[
+ f(x)=\left(\frac{79}{32}-\frac{4x}{11}\right)_+,
+ \qquad
+ g(x)=\left(\frac58-\frac{x}{9}\right)_+.
+\]
+The exact row sums are
+\[
+ \mathcal H(f)=\frac{6075}{448},\qquad
+ \mathcal H(g)=\frac{105}{64},\qquad
+ \mathcal H(f)-\mathcal H(g)=\frac{1335}{112}<12.
+\]
+Yet
+\begin{equation}
+ \min_\beta[\mathcal D_\beta(f)-\mathcal D_\beta(g)]
+ =\min_\beta[\mathcal P_\beta(f)-\mathcal P_\beta(g)]
+ =12.
+ \label{eq:geom-combined-counter}
+\end{equation}
+Here are exact finite verifications, included to make the obstruction
+fully reviewable.  For the common cut the initial value is $12$.
+The outer positive events, written as (threshold, increment), are
+\[
+ (91/352,2),\ (123/352,2),\ (17/32,1),\
+ (219/352,2),\ (251/352,2),\ (315/352,2),\ (347/352,2).
+\]
+The inner events, to be subtracted, are
+\[
+ (3/8,1),\ (35/72,2),\ (43/72,2),\
+ (17/24,2),\ (59/72,2),\ (67/72,2).
+\]
+In their merged order the successive values are
+\[
+ 14,16,15,13,14,12,14,12,14,12,14,12,14.
+\]
+For the adjacent cut the initial value is also $12$.
+All increments have magnitude one.  The outer thresholds are
+\[
+ 1/16,\ 27/176,\ 59/176,\ 75/176,\ 107/176,\ 251/352,\ 155/176,
+\]
+and the inner thresholds are
+\[
+ 1/12,\ 11/36,\ 19/36,\ 3/4,\ 31/36,\ 67/72.
+\]
+The successive merged values are
+\[
+ 13,12,13,12,13,14,13,14,15,14,13,14,13.
+\]
+This proves \eqref{eq:geom-combined-counter} without an approximate
+numerical assertion.
+
+\section{What reflection does and does not improve}
+\label{sec:geom-reflections}
+
+\subsection{Independent ordinary symmetry cuts give the same bound}
+
+The ordinary angular reflection splits the orders into one copy of
+$m\geq0$ and one copy of $m\geq1$.  It is tempting to optimize a cut
+independently in these two sectors.  In fact, this gives exactly the
+same integer bound as a single common cut.
+
+For any nested profiles $f\geq g$, put
+\[
+ G_\beta=\sum_{m\geq1}
+       [\lfloor f(m)+\beta\rfloor-\lfloor g(m)+\beta\rfloor],
+ \qquad
+ h_\beta=\lfloor f(0)+\beta\rfloor-\lfloor g(0)+\beta\rfloor.
+\]
+Then
+\begin{equation}
+ \min_\beta(2G_\beta+h_\beta)
+ =\min_\beta G_\beta+\min_\beta(G_\beta+h_\beta).
+ \label{eq:geom-two-cuts}
+\end{equation}
+To prove this, let $g_* =\min_\beta G_\beta$ and
+$n=\lfloor f(0)-g(0)\rfloor$.  The function $h_\beta$ takes only the
+values $n$ and $n+1$.  If some minimizing cut for $G$ has $h=n$,
+both sides of \eqref{eq:geom-two-cuts} equal $2g_*+n$.
+Otherwise they both equal $2g_*+n+1$: leaving the minimizing set of
+$G$ increases $G$ by at least one and cannot produce a smaller value.
+This argument also applies when only nonresonant cuts are admitted.
+
+\subsection{Shifted angular reflections are genuinely different}
+
+For an arbitrary profile $f$, write $\mathcal P_{q,\beta,s}(f)$ for
+\eqref{eq:reflection-paired-count} with $b_j(t)$ replaced by $f(j)$
+and $\varepsilon=s$.  These cuts pair the angular modes $m$ and $q-m$
+before taking their integer parts.  Proposition~\ref{prop:all-reflection-cuts}
+proves the resulting eccentric-annulus bound.  The choice $q=1$ is
+exactly \eqref{eq:geom-Padj}; changing $q$ changes which angular
+phases can cancel a rounding error.  This is a genuine enlargement
+of the scalar cut family, unlike the independent ordinary symmetry
+cuts in \eqref{eq:geom-two-cuts}.
+
+\subsection{Even all integer reflections are insufficient abstractly}
+
+The larger family \eqref{eq:reflection-paired-count} still does not
+give an exact-area theorem for arbitrary profiles satisfying the
+nonstrict order constraints of Proposition~\ref{prop:geom-order}.  The following exact
+counterexample has matched initial slopes and inner intercept $3/4$:
+\begin{equation}
+ f(x)=\frac{(23-x)_+}{2},\qquad
+ g(x)=
+ \begin{cases}
+ \dfrac34-\dfrac{x}{2},&0\leq x\leq1,\\[3pt]
+ \dfrac{6-x}{20},&1\leq x\leq6,\\[3pt]
+ 0,&x\geq6.
+ \end{cases}
+ \label{eq:geom-all-reflection-profiles}
+\end{equation}
+These profiles are convex and decreasing, have slopes in $[-1/2,0]$,
+satisfy $f\geq g$, and have decreasing difference.  Both initial slopes
+are $-1/2$.  Their exact row sizes are
+\[
+ \mathcal H(f)=253,\qquad
+ \mathcal H(g)=\frac12+\frac4{19}+\frac3{19}
+                  +\frac2{19}+\frac1{19}=\frac{39}{38}.
+\]
+Thus
+\begin{equation}
+ \mathcal H(f)-\mathcal H(g)=\frac{9575}{38}<252,
+ \qquad
+ \inf_{q,\beta,s}
+ [\mathcal P_{q,\beta,s}(f)-\mathcal P_{q,\beta,s}(g)]=252.
+ \label{eq:geom-all-reflection-counter}
+\end{equation}
+
+Here is a proof uniform in every integer reflection parameter $q$.
+Pairing floors can only increase their sum, so
+$\mathcal P_{q,\beta,s}(f)\geq\mathcal D_0(f)=253$.
+If $\beta<1/2$, the only inner angular mode larger than $1/4$ is
+$m=0$, where its value is $3/4$.  A pair avoiding that mode has sum
+at most $1/2$, and a nonzero fixed mode has value at most $1/4$.
+Neither can contribute a floor for $\beta<1/2$, including the
+$s=1$ fixed-mode cut.  Only the orbit containing $m=0$ can contribute,
+and its contribution is at most one.  Hence the difference is at
+least $253-1=252$ in this range.
+
+If $\beta\geq1/2$, the outer profile has exactly $23$ half-integer
+fractional angular modes,
+\[
+ m=0,\ \pm2,\ \pm4,\ldots,\ \pm22.
+\]
+At most one is fixed by a reflection.  At least $22$ therefore lie
+in paired blocks.  Each pair containing one or two of these modes
+has an additional floor beyond the sum of the separate integer
+parts.  There are at least $11$ such pairs, giving
+$\mathcal P_{q,\beta,s}(f)\geq264$.
+The inner profile has only $11$ nonzero angular modes,
+$m=0,\pm1,\ldots,\pm5$, and each of their orbits contributes at
+most one.  Thus $\mathcal P_{q,\beta,s}(g)\leq11$, and the difference
+is at least $253$ in this range.
+Finally, $q=1$ and any sufficiently small positive $\beta$ give
+$\mathcal P_{1,\beta,s}(f)=253$ and
+$\mathcal P_{1,\beta,s}(g)=1$.  This proves the asserted minimum.
+
+\paragraph{An exact-area normalization does not remove the obstruction.}
+Interpolate by $f_a=(1-a)g+af$, $0\leq a\leq1$.
+Every profile remains convex and decreasing, has initial slope $-1/2$,
+and has slopes in $[-1/2,0]$.  Its advance between two values of $a$
+is a positive multiple of the decreasing function $f-g$.
+The map $a\mapsto\mathcal H(f_a)$ is continuous by dominated convergence
+and is strictly increasing.  For the latter assertion, on the cell
+$[21,22]$ the inner profile vanishes and
+$f_a(x)=a(23-x)/2$.  The contribution of this cell to $\mathcal H(f_a)$
+is exactly
+\[
+ \frac{a}{2-a},
+\]
+while every other cell contribution is nondecreasing in $a$.
+Reparametrizing the family by $t=2\sqrt{\mathcal H(f_a)}$ consequently
+gives the exact identity $\mathcal H(f_t)=t^2/4$, without changing
+the failed endpoint comparison.  Thus the exact-area normalization
+together with these qualitative order and evolution properties is
+still insufficient.
+
+\paragraph{Strict one-profile surplus does not remove it either.}
+For a sufficiently small $\eta>0$, let
+\[
+ f_\eta(x)=\frac{23-x}{2}+\eta(x-1)_+^2
+\]
+up to its first positive zero, and set it equal to zero thereafter.
+For $0<\eta<1/1850$, that first zero lies between $23$ and $24$,
+the slope remains negative until the zero, and the truncated function
+is convex.  It has initial slope $-1/2$, dominates $f$, and retains
+$\mathcal D_0(f_\eta)=253$.
+Also, $f_\eta-g$ is decreasing: on $[1,6]$ its derivative is
+$-9/20+2\eta(x-1)<0$, and after $6$ it equals the decreasing
+function $f_\eta$.
+Every reflection count is monotone in its profile, so
+\[
+ \mathcal P_{q,\beta,s}(f_\eta)
+       -\mathcal P_{q,\beta,s}(g)\geq252
+ \qquad\text{for every }q,\beta,s.
+\]
+On a positive interval immediately to the right of $x=21$,
+$f_\eta(x)>1$ whereas $f(x)<1$.  All floor integrands have increased
+or stayed equal, so $\mathcal H(f_\eta)>253$.
+Dominated convergence gives $\mathcal H(f_\eta)\to253$ as
+$\eta\downarrow0$.  Choose $\eta$ small enough that
+\[
+ 0<\mathcal H(f_\eta)-253<\frac1{38}.
+\]
+Then $\mathcal H(f_\eta)-\mathcal H(g)<252$ despite the strict
+one-profile inequality $\mathcal H(f_\eta)>\mathcal D_0(f_\eta)$.
+This also fails for all the integer reflections, and not merely for
+the scalar or adjacent cut.
+
+\subsection{The remaining Bessel-specific question}
+
+For the actual Bessel family, the remaining unproved bridge is
+\eqref{eq:open-bessel-reflection-area}.  No proof of that statement
+is supplied here.
+The rational counterexample \eqref{eq:geom-all-reflection-counter}
+rules out a proof based only on convexity, the slope bound, decreasing
+phase advance, matched initial slopes, and a lower bound $g(0)>1/2$.
+It does not establish or refute the Bessel-specific statement.
+The row interpretation in Proposition~\ref{prop:geom-rows} makes a
+matching or transport argument on a skew Young diagram a concrete
+possibility only if it uses an additional property of the Bessel
+family.  Such an argument must also control a difference of diagrams,
+not only each diagram separately.
+
+The continuous reflection and more general commuting-threshold
+families in Section~\ref{subsec:gt-continuous-reflections} remain
+available.  Their validity is an operator statement; identifying an
+exact-area comparison for one of them is a further problem.  The
+integer-reflection counterexample does not exclude those larger
+families.
+
+\section{Other conceptual routes and their precise limitations}
+\label{sec:geom-alternatives}
+
+\paragraph{A slit and a simply connected theorem.}
+Imposing a Dirichlet condition on a slit reduces the quadratic-form
+domain.  Therefore every Dirichlet eigenvalue increases and the
+counting function decreases.  An upper counting bound for the slit
+annulus therefore bounds a smaller counting function, which is the
+wrong direction for the desired upper bound on the annular count.
+A slit of zero area does not remove this form-domain restriction.
+
+\paragraph{Conformal coordinates.}
+For a conformal map $z=\Phi(w)$ from a concentric annulus, Dirichlet
+energy is unchanged, but the mass becomes
+\[
+ \int |u|^2\,dz=\int |u\circ\Phi|^2|\Phi'(w)|^2\,dw.
+\]
+Consequently the eigenvalue problem is a weighted one.  The area fixes
+only the integral of this weight, which does not give the required
+comparison for every min--max quotient.  A comparison principle for
+this specific conformal weight would be additional mathematics,
+rather than a consequence of conformal invariance of energy.
+
+\paragraph{Entire Helmholtz waves on two boundary components.}
+At a frequency which is not a Dirichlet eigenfrequency of the outer
+disk, let $P_k$ map outer boundary data to the inner trace of its
+unique disk Helmholtz extension.  This is a bounded trace map between
+the appropriate Sobolev spaces.  The two traces of every entire
+Helmholtz wave lie in the closed graph
+\[
+ \{(h,P_kh):h\text{ is outer boundary data}\}.
+\]
+That graph is a proper closed subspace of the product of the two
+boundary trace spaces.  Thus an argument requiring dense independent
+traces on both components cannot use only entire waves.  Singular
+waves with poles in the hole can enlarge the space, but then the
+one-sided regular-power expansion and its elementary rank-one
+commutator argument require a new justification.
+
+\paragraph{Fractional angular orders and magnetic flux.}
+Multiplication by $e^{i\alpha\theta}$ is unitary on an angular $L^2$
+space after a branch is chosen.  For noninteger $\alpha$ it does not
+preserve the periodic Sobolev domain across that branch cut.
+Conjugating an operator together with its domain preserves its
+spectrum and does not replace its integer Bessel orders with
+fractional orders.  Keeping the periodic domain while replacing
+$-i\partial_\theta$ by $-i\partial_\theta+\alpha$ instead introduces
+an Aharonov--Bohm flux.  A comparison between that flux family and the
+original Dirichlet counting function has to be proved; it does not
+follow from the fact that the multipliers commute on $L^2$.
+
+\paragraph{A direct tiling proof.}
+Two congruent annuli of this kind with intersecting outer circles
+have overlapping outer collars, hence cannot be disjoint.  Their
+outer disks must therefore be disjoint in any packing by congruent
+annuli.  The annuli occupy the fixed fraction $1-r^2<1$ of those
+disks, so such a packing cannot fill the plane up to a null set.
+This rules out the direct congruent-domain tiling proof.  It does not
+rule out more elaborate decompositions with a proved spectral
+comparison.
+
+\paragraph{Heat traces and Riesz means.}
+Even the sharp Dirichlet heat-trace estimate
+\[
+ \operatorname{Tr}(e^{t\Delta_\Omega})
+ \leq\frac{|\Omega|}{4\pi t}
+\]
+gives only
+\[
+ N_\Omega(E)
+ \leq\inf_{t>0}\frac{|\Omega|e^{tE}}{4\pi t}
+ =\frac{e|\Omega|E}{4\pi}
+\]
+by direct optimization.  Likewise, a pointwise upper bound on an
+integrated counting function cannot simply be differentiated into a
+pointwise upper bound on its derivative.  An additional oscillation
+or remainder argument is necessary to recover the sharp coefficient
+for the counting function itself.
+
+\paragraph{What a successful continuation must add.}
+The exact-area Jacobi identity, the common-cut inertia inequality,
+and the reflection family are rigorous reductions.  The Bessel
+order geometry is also rigorous.  The missing step is a valid bridge
+between an admissible commuting-threshold count and the exact-area
+row size.  The counterexamples isolate the failure of common cuts,
+adjacent cuts, their minimum, and even all integer reflection cuts in
+the abstract convex class.  They leave open a proof using a genuinely
+Bessel-specific recurrence or radial evolution constraint, or an
+exact-area comparison for a larger admissible threshold family.
+None of these unproved bridges should be
+presented as a completed computation-free proof of the eccentric
+annulus theorem.
+
+
+\section{Further routes and the precise remaining problem}
+\label{sec:remaining}
+
+\subsection{The strongest useful target}
+A particularly direct way to finish the eccentric proof would be to
+show that an admissible comparison family has some member whose count
+increment is strictly below the area increment. For the common cut the
+desired statement is
+\begin{equation}\label{eq:common-cut-open}
+ \inf_{0\le\alpha<1}\{D_\alpha(k)-D_\alpha(\mu)\}
+ <\frac{k^2-\mu^2}{4}.
+\end{equation}
+It is enough to prove such a statement on the residual exact rank
+shells left after the elementary exclusions. The larger reflection
+family, or the admissible comparison operators described earlier,
+can only improve the available upper bound. A proof of the analogous
+strict inequality for that larger family would also complete the task.
+No proof of either assertion for all required Bessel pairs has been
+obtained here.
+
+For reference, the concrete weak version for integer reflections is
+\begin{equation}\label{eq:open-bessel-reflection-area}
+ \inf_{\substack{q\in\Z,\ 0\le\beta<1\\\varepsilon\in\{0,1\}}}
+ \bigl[P_{q,\beta,\varepsilon}(k)-P_{q,\beta,\varepsilon}(\mu)\bigr]
+ \le\frac{k^2-\mu^2}{4}.
+\end{equation}
+Even this weak comparison is unproved here for the required Bessel
+pairs. At a noninteger area value it would imply a strict bound by
+integrality; at an exact integer rank shell a separate strictness
+argument is essential. The analogous inequality for generic convex
+profiles is false by \eqref{eq:geom-all-reflection-counter}, even
+with matched initial slopes, a positive inner intercept, and the
+strengthened normalization properties proved there.
+
+One must distinguish this remaining statement from the already proved
+concentric comparison. The latter concerns differences
+$\lfloor b_p(k)-b_p(\mu)\rfloor$ and controls every Jacobi cut.
+The eccentric bounds concern differences of floors at two endpoints.
+Subtracting two valid one-circle inequalities does not compare those
+differences. The counterexamples in the preceding section make this
+logical distinction concrete.
+
+\subsection{Flux and spin: useful structure, but no free change of domain}
+The neighboring-order pairing resembles the two components of a
+first-order Dirac system. This analogy led to a concrete result: the
+reflection comparison operator pairs consecutive orders and produces
+the exact summed-phase cut. It is therefore more than a change of
+terminology.
+
+Fractional Bessel orders also occur for Aharonov--Bohm flux. They suggest
+trying to realize the Jacobi cuts through a continuous angular twist.
+But multiplication by $e^{i\alpha\theta}$ with noninteger $\alpha$
+changes the periodic angular domain if it is interpreted as a gauge
+for the differential operator. Treating it merely as an $L^2$ unitary
+conjugates both operators and does not create a comparison with the
+ordinary annulus. A flux argument needs an explicit domain or
+spectral-shift theorem; that step has not been supplied. Work on
+Dirac spectral flow on multiply connected planar domains, such as
+\cite{Prokhorova}, provides relevant context rather than the missing
+inequality.
+
+\subsection{Random partitions and deterministic spectral averaging}
+The Young diagrams attached to the Jacobi spectrum are a precise
+probabilistic reformulation: one uniformly distributed cut produces a
+nested pair of partitions with expected size difference
+$(k^2-\mu^2)/4$. The same bilateral Bessel translation is familiar in
+the discrete Bessel kernel and poissonized Plancherel measures
+\cite{Borodin}. This is useful inspiration for an interlacing or
+coupling argument.
+
+The ordinary Poisson growth process cannot itself supply the needed
+pointwise domination: a positive time increment has a positive
+probability of adding no boxes, whereas an annular count may already
+be positive. The relevant construction here uses one common spectral
+cut and its deterministic ordering. Any probabilistic replacement
+must preserve that additional information.
+
+\subsection{Signal concentration and a possible trace argument}
+The positive operator obtained by gauging the Jacobi family is a Gram
+operator of a continuous family of unit vectors. Its restriction to a
+radial interval has trace exactly equal to the annular area divided by
+$4\pi$; the explicit semicircle-kernel realization is given with the
+Jacobi construction. This suggests looking for an eccentric analogue
+$\mathcal K_{k,\mu,x}\ge0$ satisfying
+\[
+ \Tr\mathcal K_{k,\mu,x}=\frac{k^2-\mu^2}{4}
+\]
+and a variational comparison placing the annular eigenspace below a
+suitable spectral threshold of $\mathcal K_{k,\mu,x}$.
+Such a comparison would turn the sharp coefficient into a trace
+identity. The construction and the required comparison are separate
+tasks; neither follows merely by subtracting two positive disk
+operators after an arbitrary translation.
+
+\subsection{The topology still belongs in the comparison step}
+The recent simply connected holonomy approach \cite{TangWang}
+motivates the rank-one viewpoint, but the concentric proof in this
+note is derived directly from the Jacobi recurrence and does not use
+that paper's general theorem. The topology of the hole must be
+handled in the comparison step, rather than erased by a formal gauge
+or by cutting the domain. Nor can a concentric proof be extended by
+assuming that all eigenvalues move in one favorable direction under
+displacement; no such assertion is used here.
+
+\subsection{The residual frequency range}
+The original manuscript's low-frequency verification and its
+explicit disk-deficit bands still provide the stated computational
+completion for eccentric annuli. The present results remove the
+need for those ingredients in the concentric case and replace the
+large-frequency estimates by an existence argument in the eccentric
+case. They do not certify the remaining bounded frequency region.
+An exact reflection-cut or admissible-threshold inequality is the
+most concrete outstanding route developed here.
+
+\appendix
+\section{Exploratory observations, unused in the proofs}
+\label{app:exploratory}
+
+The observations here record what was tried. They are not certificates
+and do not support any theorem in the main text. In particular, the
+exact counterexample in \eqref{eq:geom-all-reflection-counter} supersedes
+the initial impression from the random tests.
+
+Targeted floating-point searches of triangle profiles found no
+counterexample to the full reflection family among the admissible
+pairs from $2{,}000$ random parameter draws.  In these draws the
+outer slope lay between $0.15$ and $0.5$, the inner slope between
+$0.08$ and the outer slope, the inner intercept was at least $0.54$,
+and the initial gap was at least $0.5$; inadmissible draws were
+discarded.  These tests did not detect the obstruction above and
+give no proof of a generic inequality.  For triangles,
+the central reflected sums are constant:
+\[
+ f(m)+f(q-m)=2A-pq
+ \qquad\text{when }f(\nu)=(A-p\nu)_+
+ \text{ and both arguments lie in its support}.
+\]
+Changing the integer $q$ moves this constant through the phase cut
+in steps of size at most $1/2$, which helps explain why a restricted
+family of profiles can make the proposal appear plausible.
+
+A further targeted test used $3{,}000$ random piecewise-linear
+parameter draws and retained $2{,}410$ admissible pairs.  Their
+support lengths lay between $4$ and $30$ and they had between $3$
+and $14$ segments with shared nonuniform knots.  Both slope
+sequences were nonincreasing in magnitude, the outer magnitude
+was pointwise at least the inner magnitude, and the same intercept
+and gap constraints were imposed.  Integrals of floors of linear
+functions were evaluated by their exact antiderivative formulas,
+using floating-point arithmetic.  No counterexample to the full
+reflection family was found.  The exact counterexample above
+shows that these finite random tests missed the decisive
+configuration.  None of these experiments is used in a proof.
+
+These computations also caution against comparing the reflection
+minimum directly with the minimum of the separate Jacobi
+spectral-cut counts.  At $(\mu,k)=(4.5,5.5)$ the tested reflection
+family gave minimum $1$, whereas the computed Jacobi minimum was
+$0$.  This observation is exploratory, including its angular tail
+truncation; it is not offered as a certified counterexample.
+No pointwise comparison between these minima has been proved.
+A direct area comparison, or a suitable averaged comparison, is
+still needed.
+
+
+\section{The analytic Cayley argument used at high frequency}
+\label{app:cayley}
+
+This appendix records the analytic input behind
+\eqref{eq:retained}; it contains no numerical certificate.
+Write
+\[
+ f(s)=\frac12+\frac1\pi\arctan s,\qquad
+ \mathfrak C(A)=(A-iI)(A+iI)^{-1}.
+\]
+At a regular frequency,
+\[
+ \B(t)=D(t)+\Tr f(Q(t)).
+\]
+
+\subsection{Finite matrices: inertia is a phase defect}
+For Hermitian matrices $A,B$, let $\phi_j\in[0,2\pi)$ be the
+eigenphases of $\mathfrak C(B)^*\mathfrak C(A)$, assigning phase zero
+to $1$. Then
+\begin{equation}\label{eq:finite-cayley}
+ n_-(A-B)=\Tr f(B)-\Tr f(A)+\frac1{2\pi}\sum_j\phi_j.
+\end{equation}
+To prove it, move along $A_s=B+s(A-B)$. The resolvent identity shows
+that for $s>0$ the multiplicity of the eigenvalue $1$ of the relative
+Cayley transform is exactly $\dim\ker(A-B)$. Hence no nonconstant
+phase can cross $1$. The initial phase velocity is congruent to
+$A-B$, so each negative direction starts on the $2\pi$ side of the
+chosen branch. The continuous determinant argument is
+$2\Tr(\arctan A_s-\arctan B)$. Comparing it with the principal phase
+sum proves \eqref{eq:finite-cayley}.
+
+For $0\le\phi<2\pi$ one has $1-\cos\phi\le\phi$: use
+$1-\cos\phi\le\phi^2/2$ for $\phi\le2$ and
+$1-\cos\phi\le2$ for $\phi\ge2$. Therefore
+\begin{equation}\label{eq:finite-coarse-cayley}
+ n_-(A-B)\ge\Tr f(B)-\Tr f(A)
+ +\frac1{4\pi}\norm{\mathfrak C(A)-\mathfrak C(B)}_{\rm HS}^2.
+\end{equation}
+The positive coefficient is all that the qualitative argument needs.
+
+\subsection{Why finite Fourier sections are legitimate}
+At regular $k$, choose $\sigma>1+\sup_m q_m(k)$ and put
+$\omega_m=\sigma-q_m(k)$. The form space of $\sigma I-Q(k)$ is
+$\ell^2(\omega)$, with
+\[
+ \omega_m\sim\frac{(|m|-1)!\,|m|!}{\pi}
+                    \left(\frac2k\right)^{2|m|}.
+\]
+For $x<k$, the vectors $T_xc_{00}$ are dense in this weighted space.
+Here is a useful conceptual proof. If $y$ were orthogonal to every
+$T_xe_n$, set $a_m=\omega_my_m$. The growth bound on $a_m$ makes
+\[
+ u(z)=\sum_m a_mJ_m(|z|)e^{im\arg z}
+\]
+a smooth Helmholtz solution in $|z|<k$. Orthogonality says that every
+Fourier coefficient of its expansion about $(x,0)$ vanishes, by the
+Bessel addition formula. Thus it vanishes in a neighborhood of that
+point. Unique continuation forces $u=0$, and then every $a_m=0$.
+This proves the claimed density, or equivalently that $c_{00}$ is a
+form core for $T_x^*Q(k)T_x$.
+
+Let $P_M$ project onto $|m|\le M$ and compress the forms
+\[
+ A=T_x^*Q(k)T_x,\qquad B=Q(\mu)
+\]
+to $A_M,B_M$. By finite congruence in \eqref{eq:boundary-form},
+$n_-(S_{k^2})\ge n_-(A_M-B_M)$. The form-core property gives strong
+convergence of the extended Cayley transforms. For clarity, if
+$H=\sigma I-A\ge I$ and $R_M=H_M^{-1}P_M$, the Galerkin principle
+gives $R_M\to H^{-1}$ strongly, with $0\le R_M\le I$. Apply continuous
+functional calculus on $[0,1]$ to
+\[
+ F(s)=\frac{(\sigma-i)s-1}{(\sigma+i)s-1},\qquad F(0)=1.
+\]
+This identifies $F(R_M)$ with the Cayley transform on the finite
+section and the identity on its complement.
+
+Ordering the eigenvalues from above, min--max and monotonicity of
+$f\ge0$ give
+\[
+ \Tr f(A_M)\le\Tr f(A)=\Tr f(Q(k)),\qquad
+ \Tr f(B_M)\longrightarrow\Tr f(Q(\mu)).
+\]
+Strong convergence also makes the Hilbert--Schmidt norm lower
+semicontinuous. Apply \eqref{eq:finite-coarse-cayley} and pass to the
+limit to obtain
+\[
+ n_-(S_{k^2})\ge\Tr f(Q(\mu))-\Tr f(Q(k))
+ +\frac1{4\pi}\norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2.
+\]
+Together with \eqref{eq:boundary-index}, this is
+\eqref{eq:retained}. No self-adjoint realization of the formal
+difference $A-B$ was required. Finally approach exceptional physical
+frequencies from above. The count is inclusive, $\B$ is continuous,
+$C(t)-I$ is continuous in trace norm, and $T_x$ is norm-continuous.
+This proves the asserted inequality at all endpoints.
+
+\begin{thebibliography}{99}
+
+\bibitem{Supplied}
+\emph{Strict Dirichlet \Polya\ inequality for eccentric annuli:
+A simplified argument with explicit computational dependencies},
+supplied manuscript, dated 18 October 2026,
+\nolinkurl{eccentric_annuli_simplified.tex}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+especially Sections 10.4--10.6, 10.9, 10.17--10.21, and 10.23.
+Nicholson's integral is 10.9.30; the order derivative of cylinder
+zeros is 10.21.17.
+\url{https://dlmf.nist.gov/}.
+
+\bibitem{FLPSphase}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives},
+\url{https://arxiv.org/abs/2402.06956}.
+
+\bibitem{FLPSannuli}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{\Polya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. 113 (2026), e70425.
+\url{https://arxiv.org/abs/2505.21737};
+\url{https://doi.org/10.1112/jlms.70425}.
+
+\bibitem{GMWZ}
+J.~Galkowski, P.~Marchand, J.~Wang, and M.~Zworski,
+\emph{The scattering phase: seen at last},
+\url{https://arxiv.org/abs/2210.09908}.
+
+\bibitem{TangWang}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet \Polya\ Inequality for Simply Connected
+Planar Domains}, preprint, 2026.
+\url{https://arxiv.org/abs/2610.13139}.
+This note uses it as conceptual context, not as an input to its
+concentric theorem.
+
+\bibitem{Prokhorova}
+M.~Prokhorova,
+\emph{The spectral flow for Dirac operators on compact planar
+domains with local boundary conditions},
+\url{https://arxiv.org/abs/1108.0806}.
+
+\bibitem{Borodin}
+A.~Borodin,
+\emph{Riemann--Hilbert problem and the discrete Bessel kernel},
+International Mathematics Research Notices 2000, no.~9, 467--494.
+\url{https://arxiv.org/abs/math/9912093}.
+
+\bibitem{StampachStovicek}
+F.~\v Stampach and P.~\v S\v tov\'i\v cek,
+\emph{Factorization of the characteristic function of a Jacobi matrix},
+Operators and Matrices 11 (2017), no.~1, 147--169.
+\url{https://arxiv.org/abs/1510.01454};
+\url{https://doi.org/10.7153/oam-11-11}.
+
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\hypertarget{annuli-conceptual-jacobi-proof-and-exact-eccentric-reductions}{%
+\section{Annuli: conceptual Jacobi proof and exact eccentric reductions}\label{annuli-conceptual-jacobi-proof-and-exact-eccentric-reductions}}
+
+Integrated 19 October 2026. Complete supplied source · PDF.
+
+The manuscript supplies a computation-free alternative proof of strict Pólya for every concentric annulus, exact eccentric comparison cuts, a short qualitative universal high-frequency argument, and precise counterexamples to several abstract shortcuts. It \textbf{does not claim a computation-free all-frequency eccentric theorem}. The new analytic arguments received complete reading and bounded consistency checks during this integration, not a full independent proof audit. No unrestricted planar coefficient or counterexample status changes.
+
+The \href{2026-10-18-eccentric-proof-simplification.tex}{maintained 40-page proof and its evidence report} remain the owner of the proposed full eccentric theorem and its explicit computational dependencies. Its verification bundle is now present. The new source's statement that the bundle was unavailable describes its originating investigation, not the present project inventory.
+
+\hypertarget{exact-scope-and-contribution}{%
+\subsection{Exact scope and contribution}\label{exact-scope-and-contribution}}
+
+The physical family is \[
+\Omega_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},\qquad
+0<r<1,\quad0\le d<1-r,
+\] with the positive Friedrichs Dirichlet Laplacian, multiplicities and inclusive count. At frequency \(k\), write \(\mu=rk\), \(x=dk\), \(\delta=k-\mu\), so \(0\le x<\delta\). Strictness on exact shells \(k^2-\mu^2=4j\) means an inclusive count at most \(j-1\). Tangency is outside the stated eccentric family.
+
+For the concentric argument, the half-line Jacobi operator is \[
+A_t=N+\frac t2(S+S^*)\quad\hbox{on }\ell^2(\mathbb N_0),
+\qquad d_n(t)=n-\lambda_n(A_t).
+\] The source derives \(\sum_n d_n(t)=t^2/4\) from a rank-one commutator defect and Hellmann--Feynman, then identifies the rounded displacement count with fractional-order Bessel crossings. Its distinct step is a neighboring-order floor-pairing inequality: the concentric annular count is bounded by every common Jacobi cut increment. Averaging gives the exact area, and a positive-measure tail-channel surplus makes the inequality strict. This is an alternative argument for a known concentric theorem, not new coverage of a previously unresolved domain class.
+
+For eccentric annuli, the source supplies upper counts from scalar cuts, every integer angular reflection, affine angular-momentum cuts and general bounded comparison operators satisfying the required translated order. It also gives continuous nonintegral reflections as bounded operators, while explicitly excluding an automatic fractional-flux interpretation on the periodic Sobolev domain. These are comparisons; their validity alone does not provide the sharp area budget.
+
+The qualitative tail proof retains the actual Bessel translation weights in the HS remainder. Disk subtraction forces any hypothetical unbounded counterexample sequence to have \(\delta=o(k)\). The scattering-phase Weyl law forces a small weighted correlation; the Bessel second-moment identity selects \(|\ell|=o(k)\) and \(L_\ell=o(k)\). On negative angular modes, radial and order changes reinforce. Monotone oscillation excludes \(\delta+\ell\to\infty\), and a strictly nonconstant limiting phase excludes the bounded case. The supplied conclusion is a universal \textbf{unevaluated} cutoff, already known through a different project route. No new numerical onset or bounded-frequency cover follows.
+
+\hypertarget{complete-source-accounting}{%
+\subsection{Complete source accounting}\label{complete-source-accounting}}
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Source section\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Retained content and evidence boundary\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact objective, claimed achieved parts, meaning of computation-free and reading guide. The unavailable-bundle sentence is historical provenance.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Scaling, continuous Hankel phases, disk/scattering counts, Bessel translation, boundary-index congruence, endpoint convention, disk subtraction and radial/first-two-rank exclusions. These substantially overlap earlier owners.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+3.1--3.5\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Order monotonicity and half-Lipschitz bound from Nicholson and fixed-order asymptotics; exact Jacobi displacement/rounding average; characteristic equation \(J_{-1-\lambda}(t)=0\); fractional-order crossing formula; neighboring-order floor pairing; strict all-frequency concentric theorem. Complete supplied derivations, boundedly checked here.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+3.6--3.7\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Nested partitions, a gauged positive rank-one integral, explicit vacuum vector \(J_n+J_{n+2}\), semicircle Gram kernel and positive integral operator. Exact Hardy compression of translated angular momentum; its translation defect has both signs. These identities do not supply an eccentric spectral comparison.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+4.1--4.3\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Finite-dimensional intersection principle, all common scalar cuts, and every integer reflection cut. Exact two-channel inertia gives paired sums of phases before taking floors; includes the even fixed mode and inclusive endpoints.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+4.4\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Affine cuts \(aN-bt+c\) with \(b\ge|a|\), or the weaker geometry-specific condition \(b\delta\ge|a|x\). The positive translation cone gives a valid supplied comparison, not an area estimate.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+4.5\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Bounded comparison principle, replacing finite-support positive eigenvectors by finite Fourier approximations in the inner form norm; right-limit count \(F_B\), including comparison kernels. No infinite Bessel inverse is introduced.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+4.6\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Continuous twisted reflections and two-component commuting fibers. For nonintegral reflection parameter, neither eigenspace meets the Bessel form domain nontrivially; compactness forces the small-angle cut limit back to the ordinary disk count. This excludes that limit mechanism, not all finite-angle or bounded comparisons.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Qualitative universal eventual strict eccentric inequality, using disk/scattering Weyl laws, the weighted HS identity, second moment, selected small shift and reinforcing-side bulk oscillation. The cutoff remains unspecified; no finite certificate is replayed or replaced in an assembled all-frequency proof here.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+6\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Nested-circle positive Cayley evolution, its scattering-phase trace rather than area, reciprocal reactance-velocity sum, and a new four-neighbor projective identity. The common radial parameter constrains all orders; the abstract triangle countermodels do not satisfy this constraint. The counting bridge remains missing.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+7\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Bessel order derivative expressed as a ratio of two positive Nicholson integrals; strict decrease/convexity, slope \(-1/2\) at order zero, decreasing radial phase advance, and stop-loss/probability interpretation. The external cylinder-zero formula was spot-checked as described below.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+8\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact-area functional \(\mathcal H\), symmetric Young diagram, integer-row and shifted-lattice formulas, row-by-row identification with Jacobi displacements, and a cell proof of a one-profile inequality. Explains why subtracting two one-profile inequalities does not bound the skew increment. Includes the complete TikZ figure code.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+9\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact rational counterexamples to abstract common cuts, adjacent cuts and their minimum; a common-cut example also matches initial slopes. These are profiles, not physical annuli or counterexamples to Pólya.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Independent ordinary symmetry cuts give the same scalar minimum; shifted reflections enlarge the family. A uniform exact counterexample defeats even all integer reflections under the abstract qualitative constraints. Exact-area reparametrization and a strict one-profile surplus do not rescue that abstract statement.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+11\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Precise limitations of slit/domain inclusion, conformal weights, entire Helmholtz traces, fractional-flux domain changes, congruent tiling, heat traces and differentiation of Riesz means. No new all-domain theorem is inferred.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+12\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Missing exact-area comparison for admissible cuts; separate weak/strict reflection targets and exact-rank strictness issue; flux/spin, random partitions, signal concentration and topology routes. The unrestricted displayed common-cut target requires the correction below.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Appendix A\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exploratory floating tests: 2,000 triangle draws; 3,000 piecewise-linear draws with 2,410 admissible pairs; a sampled reflection/Jacobi-minimum mismatch at \((\mu,k)=(4.5,5.5)\). Explicitly unused in proofs; raw code/data were not supplied.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Appendix B\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Analytic coarse Cayley inequality with coefficient \(1/(4\pi)\), weighted form-core argument, Galerkin passage and inclusive limits. This re-exposes the earlier operator machinery with a smaller sufficient coefficient; it is not a new independent audit of that machinery.\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Bibliography\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Supplied maintained proof; DLMF; FLPS phase/annulus works; Galkowski--Marchand--Wang--Zworski; Tang--Wang; Prokhorova; Borodin; Štampach--Šťovíček. Context-only references remain distinguished from proof inputs.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The half-line Stark trace and Bessel-in-order characteristic equation already appear, with an equivalent sign convention, in the \href{2026-10-18-eccentric-global-continuations.tex}{18 October global-reduction source}. The distinctive concentric continuation is the exact fractional-cut crossing formula plus neighboring-order pairing and strict surplus. The earlier \href{2026-10-16-eccentric-retained-phases.tex}{retained-phase owner} retains the HS/core/shift arguments and scalar obstruction. The new asymptotic proof does not overwrite the older \href{2026-10-15-eccentric-glancing-threshold-audit.tex}{universal-frequency synthesis} or its verification scope.
+
+\hypertarget{correction-unrestricted-scalar-target-already-refuted}{%
+\subsection{Correction: unrestricted scalar target already refuted}\label{correction-unrestricted-scalar-target-already-refuted}}
+
+Section 12 displays \[
+\inf_{0\le\alpha<1}\{D_\alpha(k)-D_\alpha(\mu)\}
+ <\frac{k^2-\mu^2}{4}
+\] and calls it a desired common-cut statement. Its \textbf{unrestricted all-pairs form is false}, rather than merely unproved. At \[
+k=77/20,\qquad\mu=131/50,
+\] the \href{2026-10-16-eccentric-retained-phases/computations/compact_core_scalar_obstruction.json}{16 October all-real scalar certificate and receipt}, with \href{2026-10-16-eccentric-retained-phases/computations/compact_core_scalar_obstruction.py}{checker} and \href{2026-10-16-eccentric-retained-phases.tex}{analytic completion}, give minimum 2, whereas the area is \(79581/40000<2\). For \(0<\alpha<1\), the scalar parameter is \(v=\cot(\pi\alpha)\); \(\alpha=0\) is disk subtraction and also gives 2. The same superlevel-set injection handles inclusive cut equalities. This integration did not rerun that prior certificate.
+
+The source immediately notes that it would be enough to restrict the proposal to residual \textbf{exact integer-rank shells}. That restricted question is not refuted by this example, whose area is noninteger. The stronger reflection and bounded-comparison families are also not refuted by this scalar example. Their required Bessel-specific area inequality remains unproved in this source. At an exact integer shell, a weak upper bound equal to the rank does not suffice for strict Pólya.
+
+\hypertarget{checks-completed-dependencies-and-missing-material}{%
+\subsection{Checks completed, dependencies and missing material}\label{checks-completed-dependencies-and-missing-material}}
+
+Complete source reading checked the principal hypotheses, normalization, multiplicities, strict endpoint conventions, neighboring-order floor pairing, positive-measure strictness, comparison-space construction and the two cases of the qualitative tail argument. No concrete mathematical error was identified in those bounded checks. They do not constitute a full independent audit of every analytic theorem or functional-analytic passage.
+
+The following primary-source spot-checks were actually performed:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://dlmf.nist.gov/10.21.iv}{DLMF §10.21(iv), equation 10.21.17}: its scope includes positive zeros of a cylinder function with fixed mixing parameter. This supports the order-derivative input used in Section 7.
+\item
+  \href{https://arxiv.org/html/2210.09908}{Galkowski--Marchand--Wang--Zworski, equations (1.5) and (3.2)}: the disk scattering-phase derivative is the negative of the manuscript's summed phase derivative. With the zero-frequency normalization, \(\mathcal B=-\sigma\), so the positive boundary term in \(\mathcal B(t)=t^2/4+t/2+o(t)\) has the stated sign. The disk satisfies the smooth nontrapping hypotheses discussed there.
+\item
+  \href{https://arxiv.org/html/1510.01454}{Štampach--Šťovíček, Example 13}: confirms the linear-diagonal Jacobi/Bessel-in-order precedent. The manuscript independently supplies its recurrence and endpoint proof; no novelty conclusion follows from this spot-check.
+\end{itemize}
+
+No scripts or numerical certificates are required by the new source's claimed concentric or qualitative-tail arguments. Its exploratory random tests have no accompanying scripts, seeds, raw samples or receipts; they remain unverified provenance, not mathematical inputs. The current complete verification bundle belongs to the maintained proof and was not replayed by this review. Its presence does not certify the new comparisons, and the new qualitative cutoff does not automatically cover a computable interval joining the existing compact certificates to infinity.
+
+The first genuinely unresolved implication for a computation-free \textbf{eccentric} completion is an admissible Bessel-specific comparison cut, or a distribution of cuts, with enough exact-area control. Convexity, matched slopes, monotone phase advance and area normalization alone cannot provide it, by the source's abstract counterexamples. The projective recurrence is additional exact structure, not a proof of that missing floor/transport inequality. An unspecified cutoff also leaves the bounded residual region unresolved.
+
+\hypertarget{preservation-and-document-checks}{%
+\subsection{Preservation and document checks}\label{preservation-and-document-checks}}
+
+
+The bounded source review ran no certificate, eigenvalue computation or formal proof build. The completed relocation, receiving-note and document checks are recorded below. Existing historical audit dates remain unchanged.
+
+\hypertarget{completed-integration-and-document-checks}{%
+\subsection{Completed integration and document checks}\label{completed-integration-and-document-checks}}
+
+The source moved from \texttt{annuli\_conceptual\_proof\_notes.tex} to this package. Its full mathematical body, inline bibliography and figure code are unchanged. Removing the single recorded receiving-project note recovers \textbf{every original byte}; \href{2026-10-19-annuli-conceptual/integration_record.json}{integration\_record.json} records the original hash and the exact addition. The note qualifies the originating certificate-availability statements. It also identifies the unrestricted scalar-target counterexample explained above without silently rewriting the supplied argument.
+
+The standalone PDF is \textbf{38 pages}. Three scratch-directory pdfLaTeX passes with shell escape disabled completed successfully. Final-log checks found no unresolved references/citations, missing glyphs or overfull boxes. No detailed rendered-page inspection was performed. The frame manuscript has one harmless underfull bibliography line; the standard disabled-shell-escape notice is expected. Missing local TeX packages \texttt{enumitem}, \texttt{xurl} and the \texttt{rsfs} font were supplied in a disposable temporary TeX tree; no source notation or system installation was changed. \href{2026-10-19-annuli-conceptual/build_record.json}{build\_record.json} records hashes, reference counts and diagnostics.
+
+Across the nine refreshed guides and three integration reports, all \textbf{1,057 local Markdown links and anchors} resolved. All three sources passed unique-label and defined-reference/citation checks. The existing 12 artifact manifests (\textbf{453 entries}) and the untouched eccentric bundle's \textbf{71 manifest entries} matched. These are structural/file-identity checks, not new mathematical certification. The intake now contains only its persistent README; no auxiliary build files or temporary dependency tree remain in the project.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: integrate the complete conceptual annuli manuscript while separating its computation-free concentric proof, exact eccentric reductions, qualitative tail and unresolved all-frequency bridge from the maintained computer-assisted candidate.
+\item
+  Status: supplied analytic proofs and exact abstract obstructions with complete reading and bounded checks; unrestricted displayed scalar target \textbf{refuted by prior evidence}; computation-free all-frequency eccentric completion \textbf{open}. No new unrestricted planar theorem, coefficient or domain counterexample.
+\item
+  Hypotheses, conventions, and domain or data regime: concentric annuli at all positive inner/outer radii; eccentric annuli with one strictly interior circular hole; positive Friedrichs Dirichlet spectrum, all multiplicities, inclusive counts. The qualitative tail is uniform in geometry but has no numerical onset. Abstract profile examples are outside the domain-spectrum class.
+\item
+  Inputs read and canonical dependencies: complete 2,818-line manuscript; maintained simplification report and relevant operator/core/endpoint passages; prior global-reduction Stark trace/characteristic argument; retained-phase obstruction report; current eccentric topic guide; the three primary-source spot-checks listed above.
+\item
+  Established result or first unresolved implication: the source supplies a conceptual neighboring-order/Jacobi derivation of the known strict concentric theorem and a shorter qualitative eventual-frequency route. A valid sharp area bound for an admissible eccentric comparison family remains missing; its unrestricted scalar special case is already false.
+\item
+  Attempts ruled out, with the precise obstruction: subtracting one-profile inequalities can lose the positive residual; common, adjacent, combined and all integer-reflection cuts fail in specified abstract convex classes; the Hardy projection's translation defect has both signs; small-angle nonintegral reflections return the disk count; changing angular flux changes the domain; slit bracketing has the wrong counting direction. These are distinct mechanism failures, not Pólya counterexamples.
+\item
+  Files created or changed: this integration report and the supplied source/PDF at the owner linked above, with completed move/build details recorded above. The maintained proof, original verification bundle and earlier evidence owners remain separate.
+\item
+  Numerical evidence and unavailable material: no new numerical evidence was produced. Appendix A's floating explorations lack code, seeds and raw data and are unused in the proofs. The existing full verification bundle is present under its maintained owner; the source's missing-bundle sentence is historical.
+\item
+  Checks actually completed and their limits: complete content accounting, bounded mathematical consistency and dependency/ownership review, and three specified primary-source spot-checks. No full independent proof audit, literature-priority certification, certificate replay or formalization. Completed source-preservation and document checks are recorded above.
+\item
+  Next decisive calculation or lemma: test a precisely restricted Bessel-specific comparison incorporating the projective neighboring-order recurrence or a larger bounded comparison family, with the exact rank-shell and strictness requirements explicit. Merely reasserting the refuted unrestricted scalar target or the exact area trace does not supply that bridge. This cleanup starts no research campaign.
+\end{itemize}
+
+\end{document}

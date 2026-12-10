@@ -1,0 +1,1128 @@
+% Created: 2026-09-08
+% Edited: 2026-11-19
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{gap}[theorem]{Open step}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{sourceblue}{RGB}{35,75,145}
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusWithdrawn}{\textcolor{gapred}{\textsc{Withdrawn mechanism}}}
+\newcommand{\StatusSource}{\textcolor{sourceblue}{\textsc{Audited input}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+
+\hypersetup{
+  pdftitle={Higher-spin and scalar obstructions for convex planar Polya},
+  pdfauthor={Working research notes}
+}
+
+\title{Higher-Spin and Scalar Obstructions for the Convex Planar P\'olya Problem\\
+\large A no-go theorem, exact cut identities, and the remaining matrix route}
+\author{Working research notes}
+\date{10 August 2026; corrected 4 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let
+\(0<\lambda_1\leq\lambda_2\leq\cdots\)
+be the Dirichlet eigenvalues of a bounded smooth convex planar domain
+\(\Omega\), and put \(A=|\Omega|\).  The target is
+\[
+  \lambda_m\geq \frac{4\pi m}{A}.
+\]
+The preceding spin-two note proposed a scalar chiral Reilly module.  File 19
+now refutes its complex isometry and proves that its proposed spectral
+coordinate matrix is not hyponormal, already on the disk.  Thus the
+Berger--Shaw route fails before the trace-budget question.  A hypothetical
+positive operator realization with the claimed coordinate matrix and trace
+budget would give the formal inequality
+\[
+  \frac A\pi\geq \frac m{\lambda_m}
+  \Psi\!\left(4\frac{\overline\lambda_m}{\lambda_m}-1\right),
+  \qquad
+  \Psi(t)=t+1+t^{-1}+t^{-2},
+\]
+and hence \(0.9026796533\ldots\) of the P\'olya constant.  Neither this
+coefficient nor the full P\'olya conjecture is proved here.
+
+The main conclusion of this audit is negative but decisive.  The proposed
+all-spin continuation cannot exist under its stated covariance and pairing
+axioms.  For every eigenfunction \(u_b\), multiplication by
+\(z=x+iy\) produces a function \(zu_b\notin\Dom(-\Delta_D)^{3/2}\), and
+therefore
+\[
+  \sum_a\lambda_a^q\abs{\ip{zu_b}{u_a}}^2=\infty,
+  \qquad q\geq3.
+\]
+Bessel's inequality then rules out every bounded spin-\(q\) normal extension of
+the type previously proposed.  Thus the asserted ``arbitrarily high spin''
+route to \(4\pi\) must be withdrawn, not merely left open.
+
+Several exact facts survive and sharpen the diagnosis.  Conditional on the
+full hypothetical positive realization and trace budget, Weyl asymptotics would force the budget to
+be saturated exactly.  Independently of that condition, the crossing current
+obeys the product identity
+\[
+  \sum_{b\leq m<a}\lambda_a\lambda_b
+  (\lambda_a-\lambda_b)|z_{ab}|^2
+  =6\sum_{j\leq m}\lambda_j^2,
+\]
+which recovers Yang's inequality as a one-line endpoint consequence.  A full
+weighted hierarchy identifies the positive internal transport discarded by the
+previous endpoint reduction.  Conditional on the same joint assumptions, positive
+spectral shifts of the spin-two module are strictly weaker.
+
+Finally, an explicit measure-valued ladder is constructed which satisfies the
+local oscillator laws at every level, the exact spin-one and spin-two trace
+budgets, monotonicity of both diagonal self-commutator fluxes, the product
+moment, and the refined spin-two inequality with equality from the second active cut onward, while violating the
+P\'olya coefficient at infinitely many active cuts.  The model may be arranged
+to satisfy any prescribed finite lower bound on the first eigenvalue, including
+the Faber--Krahn value.  It is not a domain spectrum: it deliberately discards
+the polarized matrix identities and the sharp smooth Weyl remainder.  Hence the
+remaining step must be genuinely matrix-valued or must quantitatively exploit
+boundary spectral spreading; no scalar optimization of the existing cut laws
+can close the convex problem.
+\end{abstract}
+
+\tableofcontents
+
+\begin{warning}[Correction of the spin-two input]
+The scalar inequalities and abstract countermodels below remain meaningful
+as algebra.  Their spin-two application to domains is not conditional merely
+on a missing trace bound: the required positive operator realization itself
+is refuted on the disk in \path{research/general-routes/2026-09-08-note-19-spin-two-nonhyponormality.tex}.  The
+independent oscillator identities and higher-spin obstruction are unaffected.
+\end{warning}
+
+\section{Conclusion and correction of the previous route}
+
+Let \(H=-\Delta_D\) be the positive Dirichlet Laplacian on a bounded
+\(C^\infty\) strictly convex domain \(\Omega\subset\R^2\).  Choose a real
+orthonormal eigenbasis
+\[
+  Hu_j=\lambda_j u_j,
+  \qquad
+  0<\lambda_1\leq\lambda_2\leq\cdots,
+\]
+and write
+\[
+  z=x+iy,
+  \qquad
+  D=\partial_x+i\partial_y,
+  \qquad
+  z_{ab}=\int_\Omega z u_au_b\dd A.
+\]
+Set
+\[
+  S_m=\sum_{j=1}^m\lambda_j,
+  \qquad
+  \overline\lambda_m=\frac{S_m}{m}.
+\]
+
+The current literature still treats the counting endpoint for general convex
+domains as open.  Frank and Larson prove sharp semiclassical inequalities for
+certain positive Riesz exponents below one and explicitly analyze what a
+failure of P\'olya would imply, but do not reach exponent zero
+\cite{FrankLarson2026}.  The purpose of the present note is therefore not to
+rename a gap as a proof.  It is to determine whether the final mechanism in the
+preceding spin-two note can actually be completed.
+
+\begin{theorem}[Outcome of the audit]
+\label{thm:outcome}
+The proposed all-spin continuation is impossible under its stated axioms for
+every integer \(q\geq3\).  Moreover, even if one grants the hypothetical spin-two
+scalar cut and trace budgets from the preceding note, the remaining scalar current information,
+augmented by all weighted consequences of the first two oscillator identities
+and by the exact spin-one and spin-two budgets, does not imply P\'olya's
+inequality.
+\end{theorem}
+
+\status{\StatusProved\ no-go and scalar countermodel; the spin-two estimate
+remains conditional}
+
+The two unconditional assertions are proved in Sections~\ref{sec:no-go} and
+\ref{sec:ladder}.  Section~\ref{sec:spin-two} records only what would follow
+from the full hypothetical positive realization and trace budget.  In particular, the conditional all-spin
+corollary in the preceding note should not be used: its hypotheses are
+inconsistent with the boundary regularity of \(zu_b\).
+
+\section{Conditional spin-two input and trace saturation}
+\label{sec:spin-two}
+
+The preceding note records the proposed Reilly isometry and coordinate
+matrix, the disk complement obstruction, and formal finite-cut algebra.
+File 19 supersedes its former claim that the isometry is exact.  In this
+section we assume, solely for the formal calculation, an orthonormal
+realization of the claimed spectral matrix with positive self-commutator,
+together with
+\begin{equation}
+  C_2=[T_2^*,T_2]\in S_1,
+  \qquad
+  \Tr C_2\leq\frac{2A}{\pi}.
+  \label{eq:BS-bound}
+\end{equation}
+These joint assumptions cannot hold for that spectral matrix on the disk.
+Equation~\eqref{eq:BS-bound} alone is insufficient for what follows.
+
+Under those joint hypotheses, the formal finite-cut algebra recorded in the preceding
+note gives the following estimate, where \(P_m\) projects onto the first \(m\)
+vectors in that hypothetical orthonormal realization:
+\begin{equation}
+  \Tr(P_mC_2P_m)
+  \geq
+  \frac{2m}{\lambda_m}
+  \Psi\!\left(4\frac{\overline\lambda_m}{\lambda_m}-1\right),
+  \qquad
+  \Psi(t)=t+1+t^{-1}+t^{-2}.
+  \label{eq:spin2-lower}
+\end{equation}
+Consequently
+\begin{equation}
+  \frac A\pi\geq
+  \frac m{\lambda_m}
+  \Psi\!\left(4\frac{\overline\lambda_m}{\lambda_m}-1\right),
+  \label{eq:refined}
+\end{equation}
+and the numerical coefficient would be
+\(0.902679653319\ldots\) of the P\'olya constant.  This coefficient remains
+conditional.
+
+\begin{proposition}[Exact spin-two trace]
+\label{prop:exact-trace}
+Under all the joint hypotheses stated at the start of this section,
+including positivity and \eqref{eq:BS-bound},
+\begin{equation}
+  \boxed{\Tr[T_2^*,T_2]=\frac{2A}{\pi}.}
+  \label{eq:exact-trace}
+\end{equation}
+\end{proposition}
+
+\status{\StatusConditional\ on the full hypothetical positive realization
+and \eqref{eq:BS-bound}}
+
+\begin{proof}
+Since \(C_2\geq0\) is trace class and \(P_m\uparrow I\),
+\[
+  \Tr(P_mC_2P_m)\uparrow\Tr C_2.
+\]
+Weyl's law gives
+\[
+  \lambda_m\sim\frac{4\pi m}{A},
+  \qquad
+  \frac{\overline\lambda_m}{\lambda_m}\longrightarrow\frac12.
+\]
+Hence the right side of \eqref{eq:spin2-lower} tends to
+\[
+  2\frac{A}{4\pi}\Psi(1)=\frac{2A}{\pi}.
+\]
+Together with \eqref{eq:BS-bound}, this proves \eqref{eq:exact-trace}.
+\end{proof}
+
+\begin{remark}
+The exact trace does not improve any fixed finite cut.  It says that the
+Berger--Shaw budget is asymptotically exhausted.  Any closing argument must
+control how this trace is distributed among the Dirichlet eigenvectors, not
+merely its total mass.
+\end{remark}
+
+\section{A higher-spin no-go theorem}
+\label{sec:no-go}
+
+The previous note proposed, for each integer \(q\), a Hilbert space \(\cK_q\),
+a bounded normal coordinate multiplier \(N_q\), and a map \(J_q\) satisfying
+\begin{align}
+  e_j^{(q)}&=\lambda_j^{-q/2}J_qu_j
+  \quad\text{orthonormal},
+  \label{eq:q-orth}\\
+  J_q(zu_j)&=N_qJ_qu_j,
+  \label{eq:q-cov}\\
+  \ip{J_q(zu_b)}{J_qu_a}&=\lambda_a^qz_{ab}.
+  \label{eq:q-pair}
+\end{align}
+For \(q=1\), these are the complex-gradient axioms.  The proposed
+\(q=2\) Reilly realization is refuted by file 19.  The next theorem gives
+a separate boundary-domain obstruction for \(q\geq3\).
+
+\begin{lemma}[The coordinate column loses the third Dirichlet half-power]
+\label{lem:domain-obstruction}
+For every Dirichlet eigenfunction \(u_b\),
+\begin{equation}
+  zu_b\in\Dom H,
+  \qquad
+  zu_b\notin\Dom H^{3/2}.
+  \label{eq:not-Dom}
+\end{equation}
+Equivalently,
+\begin{equation}
+  \sum_{a=1}^\infty\lambda_a^3|z_{ab}|^2=\infty.
+  \label{eq:third-column-diverges}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function \(f=zu_b\) is smooth up to the boundary and vanishes there, hence
+\(f\in\Dom H=H^2(\Omega)\cap H_0^1(\Omega)\).  Since
+\[
+  H(zu_b)=\lambda_bzu_b-2Du_b,
+\]
+its boundary trace is
+\begin{equation}
+  \left.H(zu_b)\right|_{\partial\Omega}
+  =-2n\,\partial_\nu u_b,
+  \qquad
+  n=\nu_x+i\nu_y.
+  \label{eq:Hzu-boundary}
+\end{equation}
+The normal derivative \(\partial_\nu u_b\) is not identically zero; otherwise
+the Dirichlet and Neumann data would both vanish and boundary unique
+continuation would give \(u_b\equiv0\).
+
+For a positive self-adjoint operator,
+\[
+  \Dom H^{3/2}
+  =\{f\in\Dom H:Hf\in\Dom H^{1/2}\}.
+\]
+Here \(\Dom H^{1/2}=H_0^1(\Omega)\).  Equation
+\eqref{eq:Hzu-boundary} shows that \(Hf\notin H_0^1(\Omega)\), proving
+\eqref{eq:not-Dom}.  The spectral characterization of \(\Dom H^{3/2}\)
+gives \eqref{eq:third-column-diverges}.
+\end{proof}
+
+\begin{theorem}[No bounded spin-\(q\) coordinate module for \(q\geq3\)]
+\label{thm:no-go}
+There is no Hilbert-space construction satisfying
+\eqref{eq:q-orth}--\eqref{eq:q-pair} with bounded \(N_q\) for any integer
+\(q\geq3\).
+\end{theorem}
+
+\status{\StatusProved}
+
+\begin{proof}
+Fix \(b\).  By covariance and boundedness,
+\[
+  J_q(zu_b)=N_qJ_qu_b\in\cK_q.
+\]
+Taking coefficients against the orthonormal family \(e_a^{(q)}\) and using
+\eqref{eq:q-pair}, Bessel's inequality gives
+\[
+  \sum_a\lambda_a^q|z_{ab}|^2
+  =\sum_a\abs{\ip{J_q(zu_b)}{e_a^{(q)}}}^2
+  \leq\norm{J_q(zu_b)}^2<\infty.
+\]
+For \(q\geq3\), this contradicts
+\eqref{eq:third-column-diverges}.
+\end{proof}
+
+\begin{warning}[What is withdrawn]
+The obstruction is not the indefiniteness of one proposed local spin-three
+boundary form.  It rules out \emph{every} local, nonlocal, or enlarged positive
+boundary channel satisfying the same bounded covariance and Green pairing.
+Thus the former conditional statement ``arbitrarily high spin implies
+P\'olya'' is formally true but unusable: its hypotheses cannot hold once
+\(q\geq3\).  The optimal constant cannot be reached by iterating that module
+axiom.
+\end{warning}
+
+\section{The oscillator current and a new product moment}
+\label{sec:product}
+
+The two exact coordinate sum rules are
+\begin{align}
+  \sum_a(\lambda_a-\lambda_b)|z_{ab}|^2&=2,
+  \label{eq:TRK}\\
+  \sum_a(\lambda_a-\lambda_b)^2|z_{ab}|^2&=4\lambda_b.
+  \label{eq:Bethe}
+\end{align}
+For \(\lambda_b<\lambda_a\), set
+\[
+  J_{ba}=(\lambda_a-\lambda_b)|z_{ab}|^2.
+\]
+At vertex \(b\), \eqref{eq:TRK} is the divergence law
+\begin{equation}
+  \sum_{a:\lambda_a>\lambda_b}J_{ba}
+  -\sum_{a:\lambda_a<\lambda_b}J_{ab}=2,
+  \label{eq:divergence}
+\end{equation}
+and \eqref{eq:Bethe} is
+\begin{equation}
+  \sum_{a:\lambda_a>\lambda_b}(\lambda_a-\lambda_b)J_{ba}
+  +\sum_{a:\lambda_a<\lambda_b}(\lambda_b-\lambda_a)J_{ab}
+  =4\lambda_b.
+  \label{eq:local-Bethe}
+\end{equation}
+Summing over \(b\leq m\) gives the familiar cut laws
+\begin{align}
+  \sum_{b\leq m<a}J_{ba}&=2m,
+  \label{eq:cut-mass}\\
+  \sum_{b\leq m<a}(\lambda_a+\lambda_b)J_{ba}&=8S_m.
+  \label{eq:cut-sum}
+\end{align}
+There is a third exact cut identity which was not used in the previous note.
+
+\begin{proposition}[Exact endpoint-product moment]
+\label{prop:product}
+For every \(m\geq1\),
+\begin{equation}
+  \boxed{
+  \sum_{b\leq m<a}\lambda_a\lambda_bJ_{ba}
+  =6\sum_{j=1}^m\lambda_j^2.}
+  \label{eq:cut-product}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At a vertex of energy \(x\), multiply \eqref{eq:local-Bethe} by \(x\),
+multiply \eqref{eq:divergence} by \(x^2\), and add.  On an outgoing edge
+\(x<y\), the coefficient is
+\[
+  x(y-x)+x^2=xy.
+\]
+On the same edge at its upper endpoint, the coefficient is \(-xy\).  Hence all
+internal edges cancel after summing over \(b\leq m\), while a crossing edge has
+coefficient \(\lambda_a\lambda_b\).  The right side is
+\(4x^2+2x^2=6x^2\), proving \eqref{eq:cut-product}.
+\end{proof}
+
+Normalize the crossing current to a probability measure by
+\[
+  \mu_m\bigl(\{(\lambda_b,\lambda_a)\}\bigr)
+  =\frac{J_{ba}}{2m},
+  \qquad b\leq m<a.
+\]
+If \((X,Y)\) has law \(\mu_m\) and \(L=\lambda_m\), then
+\begin{equation}
+  0<X\leq L\leq Y,
+  \qquad
+  \mathbb E(X+Y)=4\overline\lambda_m,
+  \qquad
+  \mathbb E(XY)=3\,\overline{\lambda^2}_m,
+  \label{eq:three-moments}
+\end{equation}
+where
+\(\overline{\lambda^2}_m=m^{-1}\sum_{j\leq m}\lambda_j^2\).
+
+\begin{corollary}[Yang's inequality from endpoint geometry]
+\label{cor:Yang}
+For every \(m\),
+\begin{equation}
+  3\sum_{j\leq m}\lambda_j^2
+  \leq4\lambda_m\sum_{j\leq m}\lambda_j-m\lambda_m^2,
+  \label{eq:Yang-form}
+\end{equation}
+that is,
+\begin{equation}
+  \sum_{j\leq m}(\lambda_m-\lambda_j)
+  (\lambda_m-3\lambda_j)\leq0.
+  \label{eq:Yang-standard}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Pointwise on the crossing set,
+\[
+  XY\leq L(X+Y-L),
+\]
+because the difference is \(-(X-L)(Y-L)\geq0\).  Take expectations in
+\eqref{eq:three-moments} and rearrange.
+\end{proof}
+
+\begin{remark}
+The inequality is classical; the new point is the exact product-current identity
+\eqref{eq:cut-product}.  It shows that the first two oscillator sum rules already
+contain Yang's quadratic constraint.  Section~\ref{sec:ladder} constructs a
+scalar model satisfying this identity with equality, so it still does not close
+the P\'olya gap.
+\end{remark}
+
+\section{A weighted cut hierarchy and the internal transport term}
+\label{sec:weighted}
+
+The local laws contain more than the first three moments.  The following formula
+keeps track of the contribution of edges lying entirely below the cut.
+
+\begin{proposition}[Weighted cut identity]
+\label{prop:weighted}
+Let \(\alpha,\beta:(0,\infty)\to\R\).  Then
+\begin{align}
+ &\sum_{b\leq m<a}J_{ba}
+ \bigl[\alpha(\lambda_b)(\lambda_a-\lambda_b)
+       +\beta(\lambda_b)\bigr]
+ \notag\\
+ &\quad+
+ \sum_{\substack{b<a\leq m\\ \lambda_b<\lambda_a}}
+ J_{ba}\Bigl[
+ (\lambda_a-\lambda_b)
+ (\alpha(\lambda_b)+\alpha(\lambda_a))
+ -(\beta(\lambda_a)-\beta(\lambda_b))
+ \Bigr]
+ \notag\\
+ &=\sum_{j\leq m}
+ \bigl[4\lambda_j\alpha(\lambda_j)+2\beta(\lambda_j)\bigr].
+ \label{eq:weighted-cut}
+\end{align}
+If \(\beta'=2\alpha\) and \(\alpha\) is convex, the entire internal sum is
+nonnegative.
+\end{proposition}
+
+\begin{proof}
+Multiply \eqref{eq:local-Bethe} at energy \(x\) by \(\alpha(x)\), multiply
+\eqref{eq:divergence} by \(\beta(x)\), and sum over the vertices below the cut.
+A crossing edge is seen only at its lower endpoint.  An internal edge
+\(x<y\) receives the two endpoint contributions displayed in
+\eqref{eq:weighted-cut}.  If \(\beta'=2\alpha\), the internal coefficient is
+\[
+  (y-x)(\alpha(x)+\alpha(y))-2\int_x^y\alpha(t)\dd t,
+\]
+which is the trapezoidal error and is nonnegative for convex \(\alpha\).
+\end{proof}
+
+Take \(\alpha(t)=t^{-2}\) and \(\beta(t)=-2t^{-1}\).  The right side vanishes,
+and Proposition~\ref{prop:weighted} gives
+\begin{equation}
+  \sum_{b\leq m<a}J_{ba}
+  \left(\frac{\lambda_a}{\lambda_b^2}-\frac3{\lambda_b}\right)
+  +I_m=0,
+  \label{eq:reciprocal-identity}
+\end{equation}
+where
+\begin{equation}
+  I_m=
+  \sum_{\substack{b<a\leq m\\ \lambda_b<\lambda_a}}
+  J_{ba}\frac{(\lambda_a-\lambda_b)^3}
+  {\lambda_b^2\lambda_a^2}\geq0.
+  \label{eq:internal-I}
+\end{equation}
+Since
+\[
+  \frac{(y/x)^2-(x/y)^2}{y-x}
+  =\frac y{x^2}+\frac1x+\frac1y+\frac x{y^2},
+\]
+the spin-two cut trace can equivalently be written as
+\begin{equation}
+  \Tr(P_mC_2P_m)
+  =\sum_{b\leq m<a}J_{ba}
+  \left(\frac4{\lambda_b}+\frac1{\lambda_a}
+  +\frac{\lambda_b}{\lambda_a^2}\right)-I_m.
+  \label{eq:spin2-with-internal}
+\end{equation}
+
+\begin{remark}
+The positive quantity \(I_m\) enters \eqref{eq:spin2-with-internal} with a
+minus sign.  Thus retaining this particular internal transport does not repair
+the missing constant.  More generally, Proposition~\ref{prop:weighted} shows
+that every scalar identity obtained by weighting the two local oscillator laws
+has an explicit internal-edge term.  The ladder in Section~\ref{sec:ladder}
+satisfies all of these identities automatically.
+\end{remark}
+
+\section{Positive spectral shifts are strictly weaker}
+\label{sec:shifts}
+
+One possible replacement for higher spin is to move the second-order module away
+from the singular point \(0\).  For \(c\geq0\), define
+\begin{equation}
+  J_{2,c}u=
+  \bigl(D^2u,\partial_\nu u,\sqrt{2c}\,Du,cu\bigr).
+  \label{eq:shifted-J}
+\end{equation}
+The proposed complex Reilly identity would give
+\[
+  \ip{J_{2,c}u}{J_{2,c}v}
+  =\ip{(H+c)u}{(H+c)v}.
+\]
+This norm identity is false: the tangential boundary term in file 19 is
+still missing, and adding the first-order and zeroth-order terms does not
+cancel it.  Every component is covariant under multiplication by \(z\),
+but there is no resulting orthonormal compression identification.  Independently
+of this failed construction, define the bounded spectral coordinate
+$T_{2,c}=(H+c)M_z(H+c)^{-1}$; its matrix is
+\begin{equation}
+  (T_{2,c})_{ab}=\frac{\lambda_a+c}{\lambda_b+c}z_{ab}.
+  \label{eq:shifted-matrix}
+\end{equation}
+
+\begin{proposition}[Shift invariance of the trace]
+\label{prop:shift-trace}
+For every \(c\geq0\),
+\begin{equation}
+  T_{2,c}-T_2\in S_1,
+  \qquad
+  \Tr[T_{2,c}^*,T_{2,c}]=\frac{2A}{\pi}.
+  \label{eq:shift-trace}
+\end{equation}
+\end{proposition}
+
+\status{\StatusConditional\ on the full hypothetical positive realization
+and \eqref{eq:BS-bound}; the trace-class
+perturbation statement itself is unconditional}
+
+\begin{proof}
+On the eigenbasis, the commutator identity
+\((\lambda_a-\lambda_b)z_{ab}=-2\ip{Du_b}{u_a}\) gives
+\[
+  T_{2,c}-T_2
+  =2c\,D H^{-1}(H+c)^{-1}.
+\]
+The operator \(DH^{-1/2}\) is bounded, while
+\(H^{-1/2}(H+c)^{-1}\in S_1\) in dimension two because
+\(\lambda_j\asymp j\).  Thus the difference is trace class.  The difference of
+the two self-commutators is a sum of commutators of bounded and trace-class
+operators and therefore has trace zero.  Proposition~\ref{prop:exact-trace}
+proves \eqref{eq:shift-trace}.
+\end{proof}
+
+Under the full hypothetical positive realization and trace budget for the
+shifted matrix, the same endpoint argument as before gives
+\begin{equation}
+  \frac A\pi\geq
+  \frac m{\lambda_m+c}
+  \Psi\!\left(
+  \frac{4\overline\lambda_m-\lambda_m+c}{\lambda_m+c}
+  \right).
+  \label{eq:shifted-bound}
+\end{equation}
+This entire family is dominated by \(c=0\).
+
+\begin{proposition}[No gain from a positive shift]
+\label{prop:shift-weaker}
+Fix
+\(t=4\overline\lambda_m/\lambda_m-1>0\), put
+\(\alpha=c/\lambda_m\), and define
+\[
+  F_t(\alpha)=\frac1{1+\alpha}
+  \Psi\!\left(\frac{t+\alpha}{1+\alpha}\right).
+\]
+Then
+\begin{equation}
+  F_t'(\alpha)
+  =-\frac{2(u^4+1)}{(1+\alpha)^2u^3}<0,
+  \qquad
+  u=\frac{t+\alpha}{1+\alpha}.
+  \label{eq:shift-derivative}
+\end{equation}
+Hence \eqref{eq:shifted-bound} is strictly weaker than the unshifted spin-two
+bound whenever \(c>0\).
+\end{proposition}
+
+\begin{proof}
+Differentiate and use
+\[
+  (1-u)\Psi'(u)-\Psi(u)=-2\frac{u^4+1}{u^3}.
+\]
+\end{proof}
+
+\begin{remark}
+A negative shift would sharpen the scalar kernel, but the positive Hilbert-space
+completion \eqref{eq:shifted-J} then disappears.  No hyponormal normal extension
+is available in that regime.  Thus shifting does not replace the forbidden
+higher-spin hierarchy.
+\end{remark}
+
+\section{A scalar all-level obstruction}
+\label{sec:ladder}
+
+We now show that the remaining obstruction is not a poor one-variable
+optimization.  The construction below is an algebraic, measure-valued spectral
+model.  Its ``multiplicities'' are positive real masses.  It is not asserted to
+be the spectrum of a domain or even of a differential operator.
+
+Normalize the area budget by \(A/\pi=1\).  For \(r>1\), set
+\begin{equation}
+  \Phi(r)=\frac{r^2-r^{-2}}{r-1}
+  =\frac{(r+1)(r^2+1)}{r^2},
+  \label{eq:Phi}
+\end{equation}
+\begin{equation}
+  G(r)=\frac{3-r}{\Phi(r)}
+  =\frac{r^2(3-r)}{(r+1)(r^2+1)},
+  \qquad
+  H_0(r)=\frac{3r-1}{r^2\Phi(r)}
+  =\frac{3r-1}{(r+1)(r^2+1)}.
+  \label{eq:G-H}
+\end{equation}
+The notation \(H_0\) is unrelated to the Dirichlet Laplacian \(H\).
+Direct differentiation gives
+\begin{align}
+  G'(r)&=-\frac{2r(r-1)(2r^2+3r+3)}
+  {(r+1)^2(r^2+1)^2}<0,
+  \label{eq:Gprime}\\
+  H_0'(r)&=-\frac{2(r-1)(3r^2+3r+2)}
+  {(r+1)^2(r^2+1)^2}<0,
+  \label{eq:Hprime}\\
+  G(r)-H_0(r)&=-\frac{(r-1)^3}{(r+1)(r^2+1)}<0.
+  \label{eq:GminusH}
+\end{align}
+
+\begin{theorem}[Delayed scalar ladder]
+\label{thm:ladder}
+Fix any prescribed first energy
+\begin{equation}
+  \Lambda_1\geq\Phi(3)=\frac{40}{9},
+  \qquad
+  \theta=\frac{\Phi(3)}{\Lambda_1}\in(0,1].
+  \label{eq:first-energy}
+\end{equation}
+There exist increasing active energies \(\Lambda_i\), increasing cumulative
+masses \(M_i\), positive level masses
+\(d_i=M_i-M_{i-1}\) with \(M_0=0\), and adjacent currents \(J_i\) such that:
+\begin{enumerate}
+  \item the current has only the edge \(\Lambda_i\to\Lambda_{i+1}\), with
+  \(J_i=2M_i\);
+  \item at every level, the aggregate divergence law is exact, and for
+  \(i\geq2\) the aggregate Bethe law is exact:
+  \begin{align}
+    J_i-J_{i-1}&=2d_i,
+    \label{eq:model-div}\\
+    (\Lambda_{i+1}-\Lambda_i)J_i
+    +(\Lambda_i-\Lambda_{i-1})J_{i-1}
+    &=4d_i\Lambda_i;
+    \label{eq:model-Bethe}
+  \end{align}
+  with the incoming term in \eqref{eq:model-Bethe} omitted when \(i=1\);
+  \item the spin-two partial flux is nondecreasing and has the exact total
+  budget two:
+  \begin{equation}
+    F_i^{(2)}=
+    J_i\frac{(\Lambda_{i+1}/\Lambda_i)^2
+      -(\Lambda_i/\Lambda_{i+1})^2}
+      {\Lambda_{i+1}-\Lambda_i}
+    =\begin{cases}2\theta,&i=1,\\2,&i\geq2;\end{cases}
+    \label{eq:model-spin2}
+  \end{equation}
+  \item the spin-one partial flux is nondecreasing and tends to its exact total
+  budget one;
+  \item the refined spin-two inequality is an equality at every active cut
+  \(i\geq2\);
+  \item nevertheless,
+  \begin{equation}
+    \Lambda_i<4M_i
+    \label{eq:model-violation}
+  \end{equation}
+  for all sufficiently large \(i\).
+\end{enumerate}
+In the normalization \(A=\pi\), the choice
+\(\Lambda_1=j_{0,1}^2=5.7831859629\ldots\) matches the Faber--Krahn bound.
+\end{theorem}
+
+\status{\StatusProved\ as a scalar measure-valued model, not as a domain spectrum}
+
+\begin{proof}
+Set \(\eta_1=\theta\) and \(\eta_i=1\) for \(i\geq2\).  Let \(r_1=3\).
+For \(i\geq2\), define \(r_i\in(1,r_{i-1})\) by
+\begin{equation}
+  G(r_i)=\frac{\eta_{i-1}}{\eta_i}H_0(r_{i-1}).
+  \label{eq:r-recurrence}
+\end{equation}
+For \(i=2\), existence and uniqueness follow from
+\(G(1)=1/2\), \(G(3)=0\), and
+\(0<\theta H_0(3)\leq1/5\).  For \(i\geq3\),
+\eqref{eq:GminusH} and the strict monotonicity of \(G\) give a unique root in
+\((1,r_{i-1})\).  Hence \(r_i\downarrow r_\infty\geq1\).  Passing to the limit
+in \eqref{eq:r-recurrence} for \(i\geq3\) gives
+\(G(r_\infty)=H_0(r_\infty)\), and \eqref{eq:GminusH} yields
+\begin{equation}
+  r_i\downarrow1.
+  \label{eq:r-to-one}
+\end{equation}
+
+Set \(M_1=1\), retain the prescribed \(\Lambda_1\), and define
+\begin{equation}
+  M_i=M_{i-1}\frac{3-r_{i-1}^{-1}}{3-r_i},
+  \qquad
+  \Lambda_i=r_{i-1}\Lambda_{i-1},
+  \qquad i\geq2.
+  \label{eq:M-Lambda-rec}
+\end{equation}
+Since \(r_i>1>r_{i-1}^{-1}\), one has \(M_i>M_{i-1}\).  Equation
+\eqref{eq:r-recurrence} gives inductively
+\begin{equation}
+  \frac{M_i\Phi(r_i)}{\Lambda_i}=\eta_i.
+  \label{eq:eta-relation}
+\end{equation}
+Define \(d_i=M_i-M_{i-1}\) and \(J_i=2M_i\), with
+\(J_0=0\).  Then \eqref{eq:model-div} is immediate.  For \(i=1\),
+\eqref{eq:model-Bethe} is exactly \(r_1=3\).  For \(i\geq2\), divide
+\eqref{eq:model-Bethe} by \(2\Lambda_i\); it becomes
+\[
+  M_i(3-r_i)=M_{i-1}(3-r_{i-1}^{-1}),
+\]
+which is \eqref{eq:M-Lambda-rec}.
+
+The spin-two kernel on the active edge is \(\Phi(r_i)/\Lambda_i\), so
+\eqref{eq:eta-relation} gives
+\[
+  F_i^{(2)}=2M_i\frac{\Phi(r_i)}{\Lambda_i}=2\eta_i,
+\]
+proving (iii).  The spin-one flux is
+\begin{equation}
+  F_i^{(1)}
+  =2\eta_i\frac{r_i}{r_i^2+1}.
+  \label{eq:model-spin1}
+\end{equation}
+At the first cut it is \(3\theta/5\leq3/5\).  At the second cut,
+\(\eta_2=1\) and \(r_2<3\), so it is larger than \(3/5\).  Thereafter
+\(r_i\downarrow1\), and \(2r/(r^2+1)\) increases as \(r\downarrow1\).
+Thus \(F_i^{(1)}\uparrow1\).
+
+Let
+\(S_i=\sum_{k\leq i}d_k\Lambda_k\).  The endpoint-sum cut law, which follows
+from \eqref{eq:model-div}--\eqref{eq:model-Bethe}, gives
+\begin{equation}
+  S_i=\frac{M_i\Lambda_i(1+r_i)}4.
+  \label{eq:model-average}
+\end{equation}
+For \(i\geq2\), \(\eta_i=1\), and therefore
+\[
+  \frac{M_i}{\Lambda_i}
+  \Psi\!\left(4\frac{S_i}{M_i\Lambda_i}-1\right)
+  =\frac{M_i}{\Lambda_i}\Phi(r_i)=1.
+\]
+This is equality in the refined spin-two estimate.
+
+Finally,
+\begin{equation}
+  \frac{\Lambda_i}{4M_i}=\frac{\Phi(r_i)}{4\eta_i}.
+  \label{eq:model-Polya-ratio}
+\end{equation}
+For \(i\geq2\), \(\eta_i=1\), while
+\begin{equation}
+  \Phi(r)-4=\frac{(r-1)(r^2-2r-1)}{r^2}.
+  \label{eq:Phi-minus-four}
+\end{equation}
+By \eqref{eq:r-to-one}, eventually
+\(1<r_i<1+\sqrt2\), so \(\Phi(r_i)<4\).  This proves
+\eqref{eq:model-violation}.
+\end{proof}
+
+For the Faber--Krahn choice
+\(\Lambda_1=j_{0,1}^2\), the first active levels are:
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(i\)&\(r_i\)&\(M_i\)&\(\Lambda_i\)&
+\(\Lambda_i/(4M_i)\)&\(F_i^{(1)}\)&\(F_i^{(2)}\)\\
+\midrule
+1&3.000000&1.000000&5.783186&1.445796&0.461107&1.537023\\
+2&2.387945&4.356905&17.349558&0.995521&0.712577&2.000000\\
+3&1.984183&11.071058&41.429785&0.935543&0.803804&2.000000\\
+4&1.771469&22.493144&82.204262&0.913659&0.856174&2.000000\\
+5&1.637745&40.214190&145.622328&0.905292&0.889545&2.000000\\
+6&1.545063&66.042687&238.492236&0.902796&0.912290&2.000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[What the ladder proves]
+The construction satisfies every scalar consequence of the local divergence
+and Bethe laws, including Proposition~\ref{prop:product} and the entire weighted
+hierarchy in Proposition~\ref{prop:weighted}.  It also has nonnegative diagonal
+increments for both self-commutator fluxes and the exact total trace budgets.
+Therefore none of those scalar statements, alone or in combination with a
+finite lower bound on \(\lambda_1\), can yield the missing factor.
+\end{remark}
+
+\begin{remark}[What the ladder does not prove]
+The level masses are real rather than integral, and no off-diagonal
+self-commutator matrix is supplied.  Moreover, from
+\eqref{eq:r-recurrence} one obtains
+\[
+  r_i-1\sim\frac4i,
+  \qquad
+  M_i\asymp i^4.
+\]
+Hence the positive counting excess in the model is of order
+\(\Lambda_i^{3/4}\), larger than the \(O(\Lambda^{1/2})\) one-term Weyl
+remainder for a smooth planar domain \cite{Seeley1980,Ivrii2016}.  Thus the
+model does not exclude a closure using sharp spectral-cluster or boundary
+microlocal information.  It excludes only a closure through the scalar cut laws
+and trace budgets presently available.
+\end{remark}
+
+\section{The matrix information that remains unused}
+\label{sec:matrix}
+
+The exact oscillator identities have polarized forms which the ladder ignores.
+The most useful one follows immediately from
+\[
+  (H-\lambda_b)(zu_b)=-2Du_b.
+\]
+
+\begin{proposition}[Polarized Bethe isometry]
+\label{prop:polarized-Bethe}
+For every \(b,c\),
+\begin{equation}
+  \sum_{a=1}^\infty
+  (\lambda_a-\lambda_b)(\lambda_a-\lambda_c)
+  z_{ab}\overline{z_{ac}}
+  =4\lambda_b\delta_{bc}.
+  \label{eq:polarized-Bethe}
+\end{equation}
+Equivalently, the columns
+\begin{equation}
+  V_{ab}=\frac{(\lambda_a-\lambda_b)z_{ab}}
+  {2\sqrt{\lambda_b}}
+  \label{eq:V-isometry}
+\end{equation}
+form an orthonormal family in \(\ell^2\).
+\end{proposition}
+
+\begin{proof}
+Take the inner product of
+\((H-\lambda_b)(zu_b)=-2Du_b\) with the corresponding expression for
+\(u_c\), and use
+\(\ip{Du_b}{Du_c}=\lambda_b\delta_{bc}\).
+\end{proof}
+
+There is also a boundary representation of each off-diagonal column.
+Write \(q_j=\partial_\nu u_j|_{\partial\Omega}\) and
+\(n=\nu_x+i\nu_y\).
+
+\begin{proposition}[Boundary spectral tail identity]
+\label{prop:boundary-tail}
+For all \(a,b\),
+\begin{equation}
+  (\lambda_a-\lambda_b)^2z_{ab}
+  =2\int_{\partial\Omega}n\,q_aq_b\dd s.
+  \label{eq:boundary-tail}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First,
+\[
+  (\lambda_a-\lambda_b)z_{ab}
+  =-2\ip{Du_b}{u_a}.
+\]
+Since \(HDu_b=\lambda_bDu_b\) in the interior, Green's formula gives
+\[
+  (\lambda_a-\lambda_b)\ip{Du_b}{u_a}
+  =-\int_{\partial\Omega}n\,q_bq_a\dd s.
+\]
+Combining the two identities proves \eqref{eq:boundary-tail}.
+\end{proof}
+
+Equations \eqref{eq:polarized-Bethe} and \eqref{eq:boundary-tail} show why the
+higher-spin divergence is unavoidable and, at the same time, identify
+additional matrix information.  The crossing current cannot literally collapse
+to one adjacent scalar edge: its columns are mutually orthogonal gradient
+vectors and their high-frequency tails are boundary spectral coefficients of
+\(nq_b\).
+
+The following spin-two diagnostic retains the hypothetical positive
+realization and trace budget of Section~\ref{sec:spin-two}.  For the actual
+spectral matrix, Note 19 refutes positivity of the full self-commutator,
+and no upper bound by \(2A/\pi\) for its initial spectral cuts is proved here.
+With this qualification, put
+\[
+  F_m=\Tr(P_mC_2P_m),
+  \qquad
+  t_m=4\frac{\overline\lambda_m}{\lambda_m}-1,
+\]
+and define the endpoint defect and formal trace remainder
+\begin{align}
+  \mathfrak d_m
+  &=F_m-\frac{2m}{\lambda_m}\Psi(t_m),
+  \label{eq:defect-d}\\
+  \mathfrak r_m
+  &=\frac{2A}{\pi}-F_m.
+  \label{eq:defect-r}
+\end{align}
+Under the hypothetical input, the scalar argument uses only
+\(\mathfrak d_m,\mathfrak r_m\geq0\).  In the
+remaining window \(1<t_m<1+\sqrt2\), P\'olya would follow from the quantitative
+matrix-spreading estimate
+\begin{equation}
+  \boxed{
+  \mathfrak d_m+\mathfrak r_m
+  \geq\frac{2m}{\lambda_m}\bigl(4-\Psi(t_m)\bigr).}
+  \label{eq:matrix-target}
+\end{equation}
+As written, \eqref{eq:matrix-target} is an exact closure criterion rather than an
+independent theorem: after substituting \eqref{eq:defect-d}--\eqref{eq:defect-r},
+it is equivalent to P\'olya.  Its value is diagnostic.  The ladder has both
+defects equal to zero at its violating active cuts.  Thus a proof must derive a
+strict quantitative lower bound from the polarized isometry
+\eqref{eq:polarized-Bethe}, the boundary representation
+\eqref{eq:boundary-tail}, or another genuinely spatial constraint.
+
+\begin{gap}[Historical spin-two boundary-tail target]
+Prove a lower bound for either \(\mathfrak d_m\) or \(\mathfrak r_m\) in terms
+of the distance of \(t_m\) from the two scalar P\'olya branches, using the
+orthogonality in \eqref{eq:polarized-Bethe} and convex boundary geometry in
+\eqref{eq:boundary-tail}.  A sufficient estimate is exactly
+\eqref{eq:matrix-target}.  No scalar moment inequality can prove it, by
+Theorem~\ref{thm:ladder}.
+\end{gap}
+
+\section{Claim ledger and final assessment}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.31\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.43\textwidth}}
+\toprule
+\textbf{Statement} & \textbf{Status} & \textbf{Content}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Statement} & \textbf{Status} & \textbf{Content}\\
+\midrule
+\endhead
+Spin-two Reilly module
+& \StatusWithdrawn
+& File 19 refutes its complex isometry and the hyponormality of the proposed
+  spectral matrix on the disk.  Scalar covariance alone survives.\\
+\addlinespace
+Refined convex estimate
+& \StatusConditional
+& Equation \eqref{eq:refined}, giving
+  \(0.9026796533\ldots\) of the P\'olya constant, depends on
+  the full hypothetical positive realization and \eqref{eq:BS-bound},
+  or a separately proved spectral-cut upper bound.\\
+\addlinespace
+Exact spin-two trace
+& \StatusConditional
+& Under the full joint hypotheses of Section~\ref{sec:spin-two}, the budget is saturated:
+  \(\Tr C_2=2A/\pi\).\\
+\addlinespace
+Arbitrarily high spin
+& \StatusWithdrawn
+& Bessel's inequality and
+  \(zu_b\notin\Dom H^{3/2}\) make the proposed axioms impossible for
+  every \(q\geq3\).\\
+\addlinespace
+Endpoint-product moment
+& \StatusProved
+& Equation \eqref{eq:cut-product}; Yang's inequality follows immediately.\\
+\addlinespace
+Weighted scalar hierarchy
+& \StatusProved
+& Equation \eqref{eq:weighted-cut}, including the internal transport term
+  \eqref{eq:internal-I}.\\
+\addlinespace
+Positive spectral shifts
+& \StatusConditional\ obstruction
+& The proposed shifted isometry is also false.  Under the full hypothetical
+  input, the spectral-matrix calculation preserves the trace and weakens the
+  finite-cut coefficient.\\
+\addlinespace
+Scalar all-level ladder
+& \StatusProved\ model
+& It satisfies all present scalar laws and trace budgets, can match any finite
+  first-eigenvalue lower bound, and still violates coefficient \(4\).\\
+\addlinespace
+Polarized and boundary identities
+& \StatusProved
+& Equations \eqref{eq:polarized-Bethe} and \eqref{eq:boundary-tail} isolate
+  matrix information absent from the scalar model.\\
+\addlinespace
+Full P\'olya conjecture for smooth convex planar domains
+& \StatusGap
+& No complete proof is obtained.  The remaining route must quantify
+  off-diagonal or boundary-tail spreading.\\
+\bottomrule
+\end{longtable}
+
+File 19 now rules out the positive normal-extension mechanism already at
+spin two.  The higher-spin continuation also has a boundary-domain obstruction,
+and the scalar content is exhausted by an explicit countermodel.  A surviving
+possibility is to estimate the special initial spectral cuts directly, while
+allowing the full self-commutator to be indefinite, and to use the boundary
+normal-derivative frame to control concentration.  No such estimate is proved
+here, so this method does not establish the convex P\'olya inequality.
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G.~P\'olya,
+\emph{On the eigenvalues of vibrating membranes},
+Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433.
+
+\bibitem{Reilly1977}
+R.~C. Reilly,
+\emph{Applications of the Hessian operator in a Riemannian manifold},
+Indiana Univ. Math. J. \textbf{26} (1977), 459--472.
+
+\bibitem{BergerShaw}
+C.~A. Berger and B.~I. Shaw,
+\emph{Selfcommutators of multicyclic hyponormal operators are always trace
+class},
+Bull. Amer. Math. Soc. \textbf{79} (1973), 1193--1199.
+
+\bibitem{Feldman1997}
+N.~S. Feldman,
+\emph{The Berger--Shaw theorem for cyclic subnormal operators},
+Indiana Univ. Math. J. \textbf{46} (1997), 741--751.
+
+\bibitem{Balk1991}
+M.~B. Balk,
+\emph{Polyanalytic Functions},
+Akademie Verlag, Berlin, 1991.
+
+\bibitem{HarrellStubbe1997}
+E.~M. Harrell II and J.~Stubbe,
+\emph{On trace identities and universal eigenvalue estimates for some partial
+differential operators},
+Trans. Amer. Math. Soc. \textbf{349} (1997), 1797--1809.
+
+\bibitem{FrankLarson2026}
+R.~L. Frank and S.~Larson,
+\emph{Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex
+domains},
+Comm. Pure Appl. Math. \textbf{79} (2026), 762--822.
+
+\bibitem{Seeley1980}
+R.~T. Seeley,
+\emph{An estimate near the boundary for the spectral function of the Laplace operator},
+Amer. J. Math. \textbf{102} (1980), 869--902.
+
+\bibitem{Ivrii2016}
+V.~Ivrii,
+\emph{100 years of Weyl's law},
+Bull. Math. Sci. \textbf{6} (2016), 379--452.
+
+\end{thebibliography}
+
+\end{document}

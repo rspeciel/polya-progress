@@ -1,0 +1,2964 @@
+% Created: 2026-10-18
+% Edited: 2026-11-19, 2026-12-10
+% Merged from: RESULT.md; eccentric_route_1_correlations.tex; eccentric_route_3_instability.tex; eccentric_two_routes.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two proof routes for eccentric-annulus Polya},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Unproved research target}
+\newtheorem{inputthm}[theorem]{External input}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Om}{\Omega}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nneg}{n_-}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Polya}{P\'olya}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Route 1: Shifted scattering correlations for eccentric-annulus Polya},pdfauthor={}}
+\hypersetup{pdftitle={Route 3: Threshold-sensitive shape instability for eccentric-annulus Polya},pdfauthor={}}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\title{Two standalone roadmaps for eccentric-annulus Pólya}
+\author{}\date{}
+\maketitle
+% ==== Part 1: eccentric_two_routes.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Two proof routes for Dirichlet \Polya\ on eccentric annuli\\[3pt]
+\large Shifted scattering correlations and threshold-sensitive shape instability}\addcontentsline{toc}{section}{Two proof routes for Dirichlet \Polya\ on eccentric annuli\\[3pt]
+\large Shifted scattering correlations and threshold-sensitive shape instability}
+\begin{abstract}
+The objective is the Dirichlet \Polya\ inequality at every rank for a disk
+with one strictly interior circular hole. This document develops two
+independent routes. Route 1 reduces the problem to a quantitative lower
+bound for distances between shifted Bessel scattering phases. It gives
+the boundary-index argument, its infinite-dimensional justification, a
+precise residual set, explicit sufficient analytic targets, and a finite
+certification scheme after an effective tail. Route 3 reduces any
+fixed-rank violation to an interior local minimum in the two-circle
+family. It proves the required compactification, derives an exact
+two-by-two response criterion at simple stationary eigenvalues, and
+specifies a separate ordered-cluster descent problem. The numbering
+retains the names of the two research routes. Statements called
+\emph{Unproved research target} are proposed closure lemmas, not results.
+Neither route is completed here. All definitions and arguments needed
+to start the investigation are included; no companion source, dataset,
+is required.
+\end{abstract}
+\tableofcontents
+
+\section{Objective, conventions, and how to use the roadmap}
+\label{sec:objective}
+
+Normalize the outer radius to one and set
+\begin{equation}\label{eq:domain}
+ \Om_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},\qquad
+ 0<r<1,\quad 0\le d<1-r,\qquad e_1=(1,0).
+\end{equation}
+The operator is the positive Friedrichs Dirichlet Laplacian, with form
+domain $H^1_0(\Om_{r,d})$. Its eigenvalues, repeated with multiplicity,
+are $0<\lambda_1\le\lambda_2\le\cdots$. Write
+\[
+ q=1-r^2,\quad A=\pi q,\quad h=1-r,\quad g=1-r-d.
+\]
+\[
+ N(E)=\#\{n:\lambda_n\le E\},\qquad
+ N^<(E)=\#\{n:\lambda_n<E\}.
+\]
+The main target is the weak inequality
+\begin{equation}\label{eq:weak}
+ q\lambda_j(r,d)\ge4j\qquad(j\ge1).
+\end{equation}
+The stronger strict inequality is desirable and is the natural output
+of the counting certificates below. For an outer radius $R$, the
+equivalent statement is
+$(R^2-r_{\rm in}^2)\lambda_j\ge4j$.
+
+Set
+\begin{equation}\label{eq:ranktest}
+ E_j(r)=\frac{4j}{q},\qquad
+ k_j(r)=2\sqrt{j/q},\qquad \mu_j(r)=rk_j(r),\qquad
+ F_j(r,d)=q\lambda_j(r,d)-4j.
+\end{equation}
+The endpoint distinctions are exact:
+\begin{align}
+ F_j>0&\iff N(E_j)\le j-1,\label{eq:strict-equivalence}\\
+ F_j\ge0&\iff N^<(E_j)\le j-1.\label{eq:weak-equivalence}
+\end{align}
+In particular, $N(E_j)\le j$ is not a proof of weak \Polya.
+All-rank weak \Polya\ is equivalent to $N(E)\le AE/(4\pi)$ for
+every $E>0$; its strict version is equivalent to $N(E)<AE/(4\pi)$.
+
+\paragraph{Logical organization.}
+Sections~\ref{sec:elementary}--\ref{sec:cayley} supply the exact
+analytic reduction for Route 1. Sections~\ref{sec:correlation}
+and~\ref{sec:routeone-plan} identify the unproved quantitative steps.
+Sections~\ref{sec:compactification}--\ref{sec:clusters} supply the
+geometric reduction and response formulas for Route 3; the
+instability statements themselves are unproved.
+Section~\ref{sec:execution} gives an order of attack and explicit
+stopping rules. A valid counterexample to a sufficient phase screen
+rejects that screen, not \Polya. A certified domain violation would
+resolve the original question and must not be discarded because this
+document concentrates on proof routes.
+
+\subsection{Precisely stated external inputs}
+
+\begin{inputthm}[Concentric annuli]\label{in:concentric}
+For $0<r<1$, the concentric annulus $\{r<|z|<1\}$ satisfies
+$N(k^2)<(1-r^2)k^2/4$ for every $k>0$.
+\end{inputthm}
+This is Filonov--Levitin--Polterovich--Sher
+\cite[Theorem~1.1]{FLPSann}. Their annuli are concentric; no eccentric
+extension is imported.
+
+\begin{inputthm}[Simply connected planar domains]\label{in:simply}
+For every bounded nonempty simply connected planar domain $V$, the
+Friedrichs Dirichlet spectrum satisfies
+$|V|\lambda_j(V)>4\pi j$ for all $j\ge1$.
+\end{inputthm}
+This is the theorem stated in Tang--Wang
+\cite[Theorem~1.2, version~1]{TW}. It is an external preprint input.
+Its absence of a boundary regularity hypothesis is essential when it
+is applied to a tangent crescent. Its proof and reported formalization
+are not independently established by this roadmap.
+
+Classical Faber--Krahn and Krahn--Szeg\H{o} imply
+$A\lambda_1\ge\pi j_{0,1}^2$ and
+$A\lambda_2\ge2\pi j_{0,1}^2$, where $j_{0,1}>2$ is the first
+positive zero of $J_0$. Thus ranks one and two are strictly covered on
+every domain considered here; see also \cite[Section~2]{FLPSann}.
+
+Standard Bessel identities are cited at their individual uses. Standard
+compact embedding, trace theory on smooth arcs, min--max, unique
+continuation for Helmholtz solutions, and analytic perturbation of
+smooth elliptic families are used with their hypotheses specified.
+No finite-rank parameter cover, explicit small-hole radius, or
+uncomputed uniform high-frequency theorem is assumed.
+
+\section{Elementary exclusions and the exact boundary index}
+\label{sec:elementary}
+
+Write
+\[
+ D(t)=N_{B(0,1)}(t^2),\qquad k=\sqrt E,\quad \mu=rk,\quad
+ x=dk,\quad \delta=k-\mu.
+\]
+Physical containment is exactly $0\le x<\delta$.
+The angular index set is $\Z$: order zero occurs once and positive
+orders occur twice. Replacing this by $m\ge0$ without the weights
+$1,2,2,\ldots$ changes every budget.
+
+\begin{lemma}[Disk subtraction]\label{lem:disk}
+For every $k>0$,
+\begin{equation}\label{eq:disk}
+ N_{r,d}(k^2)\le D(k)-D(\mu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Impose an additional Dirichlet condition on the inner circle in the
+outer disk. The resulting operator is the direct sum of the operators
+on $\Om_{r,d}$ and on the removed disk. Its eigenvalues are no smaller
+than the disk eigenvalues by min--max, including multiplicities and
+endpoints. The removed disk has count $D(\mu)$.
+\end{proof}
+
+\begin{lemma}[Radial exclusion]\label{lem:radial}
+For $0<r<1$ and $d\le1-r$,
+\begin{equation}\label{eq:radial}
+ \lambda_1(r,d)\ge\frac{\pi^2}{4(1-r)^2}-\frac1{4r^2}.
+\end{equation}
+Consequently, for every integer $j\ge1$,
+\begin{equation}\label{eq:radialrank}
+ r\ge\frac{j}{j+1}\quad\Longrightarrow\quad q\lambda_1>4j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use polar coordinates about $de_1$. The outer endpoint of a ray is
+$R_d(\theta)=-d\cos\theta+\sqrt{1-d^2\sin^2\theta}$, and its material
+width is at most $1+d-r\le2(1-r)$. For $v=\sqrt\rho\,u$,
+\[
+ \int_r^{R_d}\rho|u_\rho|^2\dd\rho
+ =\int_r^{R_d}\left(|v_\rho|^2-\frac{|v|^2}{4\rho^2}\right)\dd\rho.
+\]
+Apply interval Poincar\'e and discard angular energy. Density proves
+\eqref{eq:radial}. Its normalized right-hand side is
+\[
+ \frac{\pi^2(1+r)}{4(1-r)}-\frac{1-r^2}{4r^2},
+\]
+which increases with $r$. At $r=j/(j+1)$ it equals
+$(2j+1)(\pi^2-1/j^2)/4>4j$, already using $\pi^2>9$.
+\end{proof}
+
+\subsection{An inclusive index identity}
+
+Let $K=B(de_1,r)$ and $\Gamma=\partial K$. For $E$ outside the
+outer-disk spectrum, define the Green single-layer operator
+\begin{equation}\label{eq:singlelayer}
+ S_E=\gamma(-\Delta^D_{B(0,1)}-E)^{-1}\gamma^*
+ \quad\text{on }L^2(\Gamma).
+\end{equation}
+The trace and its adjoint are understood on Sobolev spaces, so
+$\gamma^*f$ is a surface source. This compact self-adjoint operator
+has finite strictly negative index.
+
+\begin{proposition}[Boundary-index identity]\label{prop:index}
+If $k^2$ is outside the outer-disk spectrum, then
+\begin{equation}\label{eq:index}
+ N_{r,d}(k^2)=D(k)-D(\mu)-\nneg(S_{k^2}).
+\end{equation}
+The physical counts are inclusive, even at an annular or inner-disk
+eigenvalue; $\nneg$ counts strictly negative directions.
+\end{proposition}
+\begin{proof}
+First avoid all three spectra. Decompose $H^1_0(B(0,1))$ into the
+zero-interface-trace spaces on the two pieces and their common-trace
+Helmholtz extensions. The decomposition is orthogonal for
+$\int(|\nabla u|^2-E|u|^2)$. The remaining interface form is the sum
+of the two outward Dirichlet-to-Neumann forms. The Green solution with
+source $f$ has trace $S_Ef$ and summed outward flux $f$, so the two
+interface operators are inverses on their natural Sobolev spaces and
+have the same negative index. Smooth densities are dense in their
+finite-dimensional negative spaces. This gives \eqref{eq:index}
+with strict counts away from all resonances.
+
+For $v_E=(-\Delta_D-E)^{-1}\gamma^*f$ one has
+$\ip{f}{S_Ef}=\int(|\nabla v_E|^2-E|v_E|^2)$ and
+\[
+ \ip{f}{S'_Ef}=\norm{v_E}_{L^2(D)}^2\ge0.
+\]
+The first identity bounds the negative index by the finite disk
+negative index. Between disk poles monotonicity prevents its increase
+to the right, and norm continuity preserves its existing negative
+subspace for small positive increments. Hence the index is constant
+immediately to the right of a nonpole. Taking decreasing nonresonant
+energies gives the inclusive identity.
+\end{proof}
+
+In the arclength-normalized basis $e^{in\theta}/\sqrt{2\pi r}$,
+Bessel addition gives
+\begin{equation}\label{eq:greenmatrix}
+\begin{split}
+ (S_{k^2})_{n\ell}=\frac{\pi r}{2}\biggl[&
+ -J_n(\mu)Y_n(\mu)\delta_{n\ell}\\
+ &+J_n(\mu)J_\ell(\mu)\sum_{m\in\Z}
+ \frac{Y_m(k)}{J_m(k)}J_{m-n}(x)J_{m-\ell}(x)\biggr].
+\end{split}
+\end{equation}
+Indeed the real disk Green kernel is the free kernel
+$-Y_0(k|z-w|)/4$ plus the separated correction that cancels its
+outer-boundary values. Expanding
+$J_m(k|d+re^{i\theta}|)e^{im\arg(d+re^{i\theta})}$ about the hole
+center gives the coefficients $J_{m-n}(x)J_n(\mu)$; see
+\cite[Section~10.23(ii)]{DLMF}. This also checks the sign of the free
+term and the factor $\pi r/2$.
+
+For nonpole $t$, set
+\[
+ q_m(t)=Y_m(t)/J_m(t),\quad Q(t)=\diag(q_m(t)),\quad
+ Ue_m=e_{m+1},\quad T_x=e^{x(U-U^*)/2}.
+\]
+The Bessel generating function makes $T_x$ unitary, with entries
+$(T_x)_{mn}=J_{m-n}(x)$. Thus \eqref{eq:greenmatrix} reads
+\begin{equation}\label{eq:congruence}
+ S_{k^2}=\frac{\pi r}{2}B_\mu
+       \bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)B_\mu,
+ \qquad B_\mu=\diag(J_m(\mu)),
+\end{equation}
+as a quadratic-form identity on finite sequences. It is not an
+infinite-dimensional congruence by a boundedly invertible $B_\mu$.
+For fixed finite support the series converges absolutely: the
+large-order formulas in \cite[Section~10.19(i)]{DLMF} give a geometric
+factor $d^{2|m|}$ times a polynomial. Strict containment guarantees
+$d<1$.
+
+\section{Route 1: a pole-free retained-phase inequality}
+\label{sec:cayley}
+
+\subsection{Continuous phases and their exact normalization}
+
+For $n\ge0$, choose the continuous phase of the Hankel function by
+\[
+ J_n(t)+iY_n(t)=|J_n(t)+iY_n(t)|e^{i\theta_n(t)},\qquad
+ \theta_n(0+)=-\pi/2.
+\]
+Define, for $m\in\Z$,
+\begin{equation}\label{eq:phase-defs}
+ b_m(t)=\theta_{|m|}(t)/\pi+\tfrac12,\quad
+ \mathcal B(t)=\sum_m b_m(t),\quad
+ c_m(t)=\frac{Y_m(t)-iJ_m(t)}{Y_m(t)+iJ_m(t)}.
+\end{equation}
+Then
+\begin{equation}\label{eq:phase-identities}
+ c_m(t)=e^{2\pi i b_m(t)},\qquad
+ b_m'(t)=\frac{2}{\pi^2t\bigl(J_m(t)^2+Y_m(t)^2\bigr)}>0.
+\end{equation}
+The Wronskian gives the derivative. The identity for $c_m$ follows
+from $c_m=-(J_m+iY_m)/(J_m-iY_m)$. This minus sign matters.
+All sums in \eqref{eq:phase-defs} converge locally uniformly for
+positive $t$ by fixed-argument large-order Bessel estimates.
+
+With $f(s)=\tfrac12+\pi^{-1}\arctan s$, zero interlacing implies
+\begin{equation}\label{eq:Bregular}
+ \mathcal B(t)=D(t)+\Tr f(Q(t))
+\end{equation}
+away from disk poles. In each angular channel,
+$f(q_m(t))=b_m(t)-\lfloor b_m(t)\rfloor$ away from poles, while its
+disk count is $\lfloor b_m(t)\rfloor$. At a $J_m$-zero the jump in
+the disk count cancels the drop of $f(q_m)$; the continuous sum
+$\mathcal B$ is the unambiguous extension. The zero of $Y_m+iJ_m$
+never occurs at positive real $t$.
+
+\subsection{The finite-dimensional identity}
+
+Write $\mathfrak C(A)=(A-iI)(A+iI)^{-1}$ for the Cayley transform.
+If $A,B$ are Hermitian matrices and $\phi_\nu\in[0,2\pi)$ are the
+eigenphases of $\mathfrak C(B)^*\mathfrak C(A)$, assigning zero to
+the eigenvalue $1$, then
+\begin{equation}\label{eq:finiteidentity}
+ \nneg(A-B)=\Tr f(B)-\Tr f(A)+\frac1{2\pi}\sum_\nu\phi_\nu.
+\end{equation}
+To prove it, put $A_s=B+s(A-B)$. The identity
+\[
+ \mathfrak C(A_s)-\mathfrak C(B)
+ =2is(A_s+iI)^{-1}(A-B)(B+iI)^{-1}
+\]
+shows that for $s>0$ no moving phase crosses $1$; its multiplicity
+there is exactly $\dim\ker(A-B)$. The infinitesimal generator at zero
+is congruent to $A-B$, so negative initial phases contribute
+$2\pi\nneg(A-B)$ when represented in $[0,2\pi)$. The determinant
+has continuous argument $2\Tr(\arctan A_s-\arctan B)$, proving
+\eqref{eq:finiteidentity} including a nontrivial kernel.
+
+The elementary inequality
+\begin{equation}\label{eq:minorant0}
+ 0\le p_0(\phi):=\tfrac43(1-\cos\phi)\le\phi,
+ \qquad 0\le\phi<2\pi,
+\end{equation}
+therefore gives
+\begin{equation}\label{eq:finitebound}
+ \nneg(A-B)\ge\Tr f(B)-\Tr f(A)
+ +\frac1{3\pi}\norm{\mathfrak C(A)-\mathfrak C(B)}_{\rm HS}^2.
+\end{equation}
+For completeness, $\phi-p_0(\phi)$ increases on $[\pi,2\pi]$.
+Its only possible nonendpoint minimum on $[0,\pi]$ is at
+$\beta=\pi-\arcsin(3/4)$, where its value is
+$\beta-(4+\sqrt7)/3>0$. The elementary bounds
+$\arcsin(3/4)<7/8$, $\pi>25/8$, and $\sqrt7<11/4$ verify this.
+
+\subsection{Why the infinite-dimensional passage is legitimate}
+
+The diagonal $Q(t)$ is upper semibounded and has compact resolvent:
+$q_m(t)\to-\infty$. The operator $C(t)=\diag(c_m(t))$ satisfies
+$C(t)-I\in\mathfrak S_1$, since
+\[
+ c_m(t)-1=\frac{-2iJ_m(t)}{Y_m(t)+iJ_m(t)}.
+\]
+It is necessary to approximate the unbounded forms before applying
+\eqref{eq:finitebound}.
+
+\begin{lemma}[A form core]\label{lem:core}
+For regular $k$ and $0\le x<k$, finite angular sequences are a form
+core for $T_x^*Q(k)T_x$.
+\end{lemma}
+\begin{proof}
+Choose $a>1+\sup_mq_m(k)$ and put $\omega_m=a-q_m(k)$. Its form
+space is $\ell^2(\omega)$, with
+\[
+ \omega_m\sim\frac{(|m|-1)!|m|!}{\pi}(2/k)^{2|m|}.
+\]
+The assertion is density of $T_xc_{00}$ in this weighted space.
+Each translated finite sequence belongs to it because $x<k$.
+If $y$ is orthogonal to it, let $a_m=\omega_my_m$. Orthogonality
+gives $\sum_m a_mJ_{m-n}(x)=0$ for all $n$. The bound
+$|a_m|\le\norm y_{\ell^2(\omega)}\sqrt{\omega_m}$ makes
+\[
+ u(z)=\sum_m a_mJ_m(|z|)e^{im\arg z}
+\]
+a smooth Helmholtz solution in $|z|<k$, with termwise derivatives on
+smaller disks. Bessel addition identifies all its regular expansion
+coefficients about $(x,0)$ with the preceding zero sums. It vanishes
+near that point and hence everywhere by unique continuation. All
+$a_m$, and then all $y_m$, vanish.
+\end{proof}
+
+Apply \eqref{eq:finitebound} to the form compressions $A_M,B_M$ of
+$A=T_x^*Q(k)T_x$, $B=Q(\mu)$ to $|m|\le M$. The finite Bessel
+diagonal in \eqref{eq:congruence} is invertible at regular $\mu$, so
+$\nneg(S)\ge\nneg(A_M-B_M)$. The form-core lemma gives strong
+resolvent convergence and hence strong convergence of Cayley transforms
+extended by the identity on the omitted coordinates. Min--max, with
+eigenvalues ordered from above, gives
+\[
+ \Tr f(A_M)\le\Tr f(A)=\Tr f(Q(k)),\qquad
+ \Tr f(B_M)\longrightarrow\Tr f(Q(\mu)).
+\]
+Lower semicontinuity of the Hilbert--Schmidt norm then passes
+\eqref{eq:finitebound} to the limit. This argument does not commute
+compression with functional calculus and does not require a
+self-adjoint realization of the formal difference $A-B$.
+
+\begin{proposition}[Retained-phase count]\label{prop:retained}
+For every strictly contained eccentric annulus and every $k>0$,
+\begin{equation}\label{eq:retained}
+ N_{r,d}(k^2)\le\mathcal B(k)-\mathcal B(\mu)
+ -\frac1{3\pi}\norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The preceding limit argument and \eqref{eq:index} prove the claim at
+regular endpoints. The large-order tails are locally uniform;
+$C(t)-I$ is trace-norm continuous, $\mathcal B$ is continuous, and
+$T_x$ is norm-continuous. Approach any exceptional $k$ from above at
+fixed $r,d$. The physical right limit is the inclusive count.
+\end{proof}
+This proof is included to expose the analytic dependency. Its operator
+core and endpoint steps deserve independent checking before any final
+claim of a completed theorem.
+
+\section{Route 1: the quantitative correlation problem}
+\label{sec:correlation}
+
+Define
+\begin{align}
+ a_m(t)&=c_m(t)-1,&
+ \mathcal A(t)&=\sum_m|a_m(t)|^2,\nonumber\\
+ R_\ell(k,\mu)&=\sum_m a_m(k)\overline{a_{m-\ell}(\mu)},&
+ L_\ell(k,\mu)&=\sum_m|c_m(k)-c_{m-\ell}(\mu)|^2.
+ \label{eq:correlationdefs}
+\end{align}
+These absolutely convergent expressions satisfy
+\begin{equation}\label{eq:Lcorrelation}
+ L_\ell=\mathcal A(k)+\mathcal A(\mu)-2\Rea R_\ell.
+\end{equation}
+Expanding the matrix entries in \eqref{eq:retained} gives the exact
+identity
+\begin{equation}\label{eq:weighted}
+ \norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2
+ =\sum_{\ell\in\Z}J_\ell(x)^2L_\ell(k,\mu)
+ \ge\inf_{\ell\in\Z}L_\ell(k,\mu).
+\end{equation}
+Tonelli applies and $\sum_\ell J_\ell(x)^2=1$.
+
+\subsection{The residual set, without unprovided certificates}
+
+Only the following shells require the new bound:
+\begin{equation}\label{eq:residual}
+ \mathcal R=\left\{(j,r):\ j\ge3,\quad
+ 0<r<\frac{j}{j+1},\quad
+ D(k_j(r))-D(\mu_j(r))\ge j\right\}.
+\end{equation}
+Ranks one and two, the radial exclusion, and disk subtraction settle
+the complement. This definition is preferable to assuming a numerical
+small-hole cutoff: it needs no companion certificate and does not
+require a sufficient phase screen to work where another argument
+already proves the theorem.
+
+\begin{target}[All-shift budget on residual shells]\label{target:shift}
+For every $(j,r)\in\mathcal R$, with $k=k_j(r)$ and $\mu=rk$,
+\begin{equation}\label{eq:shift-target}
+ \inf_\ell L_\ell(k,\mu)
+ >3\pi\bigl(\mathcal B(k)-\mathcal B(\mu)-j\bigr).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:correlation-target}
+ \sup_\ell\Rea R_\ell(k,\mu)
+ <\frac{\mathcal A(k)+\mathcal A(\mu)
+       -3\pi[\mathcal B(k)-\mathcal B(\mu)-j]}2.
+\end{equation}
+\end{target}
+This is a sufficient strengthening of \Polya, not an equivalent
+statement. If the right side of \eqref{eq:shift-target} is negative,
+nonnegativity of the left side already suffices. A nonnegative excess
+is where its quantitative content lies.
+
+\begin{corollary}[Exact conditional completion of Route 1]
+\label{cor:routeone}
+Target~\ref{target:shift}, together with the proved reductions above,
+implies strict \Polya\ for every eccentric annulus at every rank.
+\end{corollary}
+
+\subsection{The new mechanism: two turning edges}
+
+The scattering sequence has transition regions near $m=\pm t$.
+The two factors in $R_\ell$ therefore have edges near
+$\pm k$ and $\ell\pm\mu$. Since $k>\mu$, translating one pair into
+alignment separates the other pair. This geometric observation is a
+heuristic until converted into the size required by
+\eqref{eq:correlation-target}; mere nonalignment proves no budget.
+
+There is, however, an exact reflection inequality that makes a coarse
+version of this intuition rigorous and substantially simplifies the
+recommended order of attack.
+
+\begin{lemma}[Reflection reduction of every nonzero shift]
+\label{lem:reflection}
+For every integer $\ell\ne0$ and $k,\mu>0$,
+\begin{equation}\label{eq:reflection}
+ L_\ell(k,\mu)\ge\frac14
+ \max\{L_{2\ell}(k,k),L_{2\ell}(\mu,\mu)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $a=a(k),b=a(\mu)\in\ell^2(\Z)$, let $S_\ell$ denote the shift
+$(S_\ell b)_m=b_{m-\ell}$, and let $\mathcal R b$ have coefficients
+$b_{-m}$. Both $a$ and $b$ are even. The odd projection of
+$a-S_\ell b$ is $-(S_\ell b-S_{-\ell}b)/2$, whose squared norm is
+$L_{2\ell}(\mu,\mu)/4$. Reflection about the center $\ell$, namely
+$S_\ell\mathcal R S_{-\ell}$, fixes $S_\ell b$ and sends $a$ to
+$S_{2\ell}a$. Its odd projection gives the outer-frequency bound.
+\end{proof}
+Consequently a uniform one-frequency shift gap controls every nonzero
+shift without any mixed turning-point calculation. The remaining
+two-frequency estimate is centered. This is a proved structural
+reduction; the required sizes of its one-frequency and centered terms
+remain unproved. It should be tried before a more elaborate integrable
+operator construction.
+
+In a propagating region define the signed Debye action
+\begin{equation}\label{eq:action}
+ \Psi_t(m)=2\left(\sqrt{t^2-m^2}-m\arccos(m/t)\right)+\frac\pi2,
+ \qquad -t<m<t.
+\end{equation}
+For integer negative $m$ its exponential agrees with the expression
+using $|m|$; the difference is an integer multiple of $2\pi$.
+The leading phase is $c_m(t)\approx e^{i\Psi_t(m)}$.
+For the mixed phase $\Psi_k(m)-\Psi_\mu(m-\ell)$, stationary points
+satisfy
+\[
+ \frac m k=\frac{m-\ell}{\mu},\qquad
+ m_* =\frac{k\ell}{\delta},\quad
+ \Psi_k''(m_*)-\Psi_\mu''(m_*-\ell)
+ =-\frac{2\delta}{k\mu\sqrt{1-(\ell/\delta)^2}}.
+\]
+Thus $|\ell|\approx\delta$ is precisely a collision with a turning
+edge. A stationary-phase estimate uniform only for fixed $\ell$, fixed
+$r$, or separated turning points cannot complete the argument.
+
+\paragraph{Integrable probability as a tool, not an identification.}
+Discrete integrable operators admit Riemann--Hilbert descriptions of
+their resolvents \cite{Borodin}. Bessel kernels in random partition
+models exhibit bulk and Airy-edge transitions \cite{BOO}; merging
+singularities can require uniform special-function parametrices
+\cite{CK}. The present Hankel-quotient sequence has not been shown to
+be any of those kernels. The first algebraic question is whether the
+three-term Bessel recurrence gives a finite displacement-rank or
+Christoffel--Darboux closure for $R_\ell$, possibly after augmenting
+the sequence by neighboring Hankel ratios. Derive that identity before
+committing to a Riemann--Hilbert construction. If the quotient
+normalization prevents closure, direct oscillatory estimates remain
+available and may be simpler.
+
+\subsection{A thin-shell model that can be proved and tested}
+
+For fixed $\delta>0$ and integer $\ell$, the proposed leading model is
+\begin{equation}\label{eq:model}
+ \frac{L_\ell(k,k-\delta)}k\longrightarrow
+ \mathcal L_\ell(\delta)
+ :=4-2\int_0^\pi
+       \cos(2\delta\sin\theta-2\ell\theta)\sin\theta\dd\theta.
+\end{equation}
+The passage from exact Bessel phases to this limit is an analytic task;
+the properties of the displayed model below are elementary.
+
+\begin{lemma}[Model positivity]\label{lem:model}
+For every $\delta>0$ and integer $\ell$, $\mathcal L_\ell(\delta)>0$.
+For each $\delta_0>0$,
+\begin{equation}\label{eq:modeluniform}
+ \inf_{\delta\ge\delta_0,\,\ell\in\Z}
+       \mathcal L_\ell(\delta)>0.
+\end{equation}
+If $0<\delta\le1/4$, then
+\[
+ 5\delta^2\le\mathcal L_0(\delta)\le\tfrac{16}{3}\delta^2,
+ \qquad \mathcal L_\ell(\delta)\ge\tfrac{11}{3}\quad(\ell\ne0).
+\]
+\end{lemma}
+\begin{proof}
+Write $\mathcal L_\ell=2\int(1-\cos\varphi)\sin\theta\dd\theta$.
+Vanishing would make the continuous phase
+$\varphi=2\delta\sin\theta-2\ell\theta$ constant modulo $2\pi$,
+whose derivative would force $\delta\cos\theta-\ell=0$ identically.
+This is impossible for $\delta>0$.
+
+On a compact interval of $\delta$, integration by parts shows that the
+oscillatory integral tends to zero uniformly as $|\ell|\to\infty$;
+one may use $|\varphi'|\ge2(|\ell|-\delta)$ when $|\ell|>\delta$.
+For large $\delta$, remove endpoint intervals of length
+$\varepsilon=\delta^{-1/5}$. Their weighted mass is $O(\varepsilon^2)$.
+On the remaining interval $|\varphi''|=2\delta\sin\theta
+\ge c\delta\varepsilon$, independently of $\ell$. The
+second-derivative oscillatory integral bound, with the bounded
+variation amplitude $\sin\theta$, is $O((\delta\varepsilon)^{-1/2})$.
+The integral is therefore $O(\delta^{-2/5})$, uniformly in $\ell$.
+Compactness and the first part give \eqref{eq:modeluniform}.
+
+For $\ell=0$, use $y^2/2-y^4/24\le1-\cos y\le y^2/2$,
+$\int_0^\pi\sin^3\theta\dd\theta=4/3$, and
+$\int_0^\pi\sin^5\theta\dd\theta=16/15$. The lower coefficient is
+at least $236/45>5$. For $\ell\ne0$,
+$\mathcal L_\ell(0)=4+4/(4\ell^2-1)\ge4$. Symmetry about $\pi/2$
+kills the sine cross term, so
+$|\mathcal L_\ell(\delta)-\mathcal L_\ell(0)|\le16\delta^2/3
+\le1/3$.
+\end{proof}
+An $o(k)$ error in \eqref{eq:model} for fixed $\delta$ does not control
+$\delta\to0$: the quantity needed there is of order $k\delta^2$.
+Nor may one linearize the action in $\delta$ throughout a range where
+$\delta^2/k$ is large.
+
+\section{Route 1: a quantitative program with a verifiable endpoint}
+\label{sec:routeone-plan}
+
+Here is one explicit package of sufficient targets. The numerical
+constants are deliberately nonoptimal and are hypotheses to prove or
+revise, not established Bessel inequalities.
+
+\begin{target}[A phase-sum derivative bound]\label{target:Bprime}
+Find an explicit $T\ge1$ such that
+\begin{equation}\label{eq:Bprime}
+ \mathcal B'(t)\le t/2+1\qquad(t\ge T).
+\end{equation}
+\end{target}
+One can attack this through \eqref{eq:phase-identities}, uniform
+Hankel modulus bounds, and Euler--Maclaurin with an Airy transition
+region. Nicholson-type integral formulas are another option.
+Separate estimates on $\mathcal B(k)$ and $\mathcal B(\mu)$ with
+uncontrolled remainders do not replace a difference estimate on short
+shells.
+
+\begin{target}[Microscopic shells]\label{target:micro}
+Find an explicit $K_0$ such that, for $k\ge K_0$ and
+$0<\delta\le1/4$,
+\begin{equation}\label{eq:micro}
+ \inf_\ell L_\ell(k,k-\delta)\ge2k\delta^2.
+\end{equation}
+\end{target}
+A useful decomposition is to prove, at sufficiently large frequencies,
+\begin{align}
+ \sum_m|c_m'(t)|^2&\le8t,\label{eq:speed-target}\\
+ \inf_{\ell\ne0}L_\ell(k,k)&\ge2k,\label{eq:equal-target}\\
+ L_0(k,k-\delta)&\ge2k\delta^2\quad(0<\delta\le1/4).
+ \label{eq:center-target}
+\end{align}
+These are themselves unproved targets. They imply \eqref{eq:micro}:
+Minkowski bounds the centered difference by $\delta\sqrt{8k}$, while
+for $\ell\ne0$ the triangle inequality gives
+\[
+ \sqrt{L_\ell(k,k-\delta)}
+ \ge\sqrt{2k}-\delta\sqrt{8k}\ge\sqrt{k/2}.
+\]
+The resulting $k/2$ is larger than $2k\delta^2$.
+For \eqref{eq:center-target}, combine lower bounds for the phase
+velocity on a fixed central angular interval with an upper bound on
+its rotation over length $1/4$. This prevents cancellation inside the
+integral of $c'_m$. No false global zero-shift minimization is needed.
+
+\begin{target}[Nonmicroscopic residual shells]\label{target:macro}
+Find explicit $c_0>0$ and $K_1$ such that every disk-residual shell
+with $k\ge K_1$ and $\delta\ge1/4$ satisfies
+\begin{equation}\label{eq:macro}
+ \inf_\ell L_\ell(k,k-\delta)\ge c_0 k.
+\end{equation}
+\end{target}
+The proof should cover bounded $(\delta,\ell)$ by the model above,
+unbounded but sublinear shifts by uniform mixed-phase estimates,
+turning-edge collisions by an Airy analysis, and shifts comparable to
+or larger than $k$ by support separation and evanescent tails. Each
+range needs explicit constants if it is to support a finite
+certificate.
+
+\paragraph{Preferred simpler package after reflection.}
+It is enough to prove the following two estimates instead:
+\begin{align}
+ \inf_{n\ne0}L_n(t,t)&\ge c_Gt\quad(t\ge T_G),\label{eq:Gtarget}\\
+ L_0(k,k-\delta)&\ge c_Ck
+ \quad(\delta_0\le\delta\le8C_Dk^{2/3},\ 0<\delta<k,\ k\ge T_C).
+ \label{eq:Ctarget}
+\end{align}
+Here $c_G,c_C>0$ and all thresholds are explicit; both displayed
+estimates are unproved targets. Choose
+$0<\delta_0\le\min\{1/4,\sqrt{c_G/8}\}$. The reflection lemma gives
+$L_\ell(k,\mu)\ge c_Gk/4$ for $\ell\ne0$. Together with a centered
+microscopic estimate $L_0\ge2k\delta^2$, this yields the microscopic
+all-shift estimate for $\delta\le\delta_0$, and the nonmicroscopic
+estimate with $c_0=\min\{c_C,c_G/4\}$ for $\delta\ge\delta_0$.
+The proof of Proposition~\ref{prop:tail} is unchanged with the split
+$\delta_0$ in place of $1/4$. When using the bulk proof below, take
+its frequency threshold at least
+$\max\{T_G,T_C,20,2T_{\rm bulk},2T,(16C_D)^3,1\}$ and additionally
+require \eqref{eq:effectiveK}. A different proved centered estimate
+may replace $20,2T_{\rm bulk}$ by its own explicit threshold.
+The speed estimate
+\eqref{eq:speed-target} is then optional.
+
+These lower bounds may discard all glancing and evanescent modes,
+because every term of $L$ is nonnegative. For centered shells with
+bounded $\delta$, prove uniform convergence of a fixed propagating
+bulk sum to its model integral. For growing $\delta=o(k)$, the exact
+mixed phase on a fixed bulk interval has derivative of order
+$\delta/k$; a nonstationary sum bound of order $k/\delta$ can leave
+an order-$k$ positive distance. For \eqref{eq:Gtarget}, split fixed
+$n$, growing $n=o(t)$, and $|n|\ge\varepsilon t$, using respectively
+bulk phase limits, nonstationary sums, and support mismatch. The last
+case still needs a proved lower mass on the mismatched region.
+
+A particularly elementary sufficient bulk estimate for the centered
+microscopic step is
+\begin{equation}\label{eq:bulkvelocity}
+ \frac32\le \omega_m(t):=
+ \frac4{\pi t(J_m(t)^2+Y_m(t)^2)}\le3,
+ \qquad |m|\le t/2,\ t\ge T_{\rm bulk}.
+\end{equation}
+This is an explicit uniform Bessel-modulus target, not asserted here
+as a proved bound. If it holds, then for $\delta\le1/4$ and
+$\mu\ge T_{\rm bulk}$ the phase increment in each $|m|\le\mu/2$
+lies in $[3\delta/2,3\delta]$. Since
+$\sin y/y\ge125/128$ for $0\le y\le3/8$,
+\[
+ |c_m(k)-c_m(\mu)|\ge(375/256)\delta.
+\]
+There are at least $\mu-1\ge k-5/4$ such modes. For $k\ge20$,
+their sum alone exceeds $2k\delta^2$. This illustrates why a
+relative short-shell lower bound need not pay a global glancing error.
+
+An available qualitative disk remainder has the form
+\begin{equation}\label{eq:diskremainder}
+ D(t)=t^2/4-t/2+\mathcal E_D(t),\qquad
+ |\mathcal E_D(t)|\le C_D(1+t^{2/3}),\quad t>0,
+\end{equation}
+for some finite $C_D$; see \cite{CdV}. Producing a numerical valid
+$C_D$ is a separate effective task. On the disk-residual set,
+\begin{equation}\label{eq:residualthin}
+ \delta\le4C_D(1+k^{2/3})\le8C_Dk^{2/3}\quad(k\ge1).
+\end{equation}
+Indeed disk subtraction has leading value $j-\delta/2$ on an exact
+shell. Thus residual high-frequency shells become thin; macroscopic
+fixed radii do not remain in the difficult set forever.
+
+\begin{proposition}[A concrete high-frequency closure]\label{prop:tail}
+Assume Targets~\ref{target:Bprime}--\ref{target:macro}. If
+$k\ge\max\{K_0,K_1,2T,(16C_D)^3,1\}$ and
+\begin{equation}\label{eq:effectiveK}
+ k^{1/3}>24\pi C_D/c_0,
+\end{equation}
+then every exact-rank disk-residual shell satisfies strict \Polya.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:residualthin} implies $\mu\ge k/2\ge T$.
+Integrating \eqref{eq:Bprime} gives
+$\mathcal B(k)-\mathcal B(\mu)-j\le\delta$.
+If $\delta\le1/4$, then
+$k\delta=4j/(1+r)>2j\ge6$, and
+$2k\delta^2/(3\pi)>\delta$.
+If $\delta\ge1/4$, then
+$c_0k/(3\pi)>8C_Dk^{2/3}\ge\delta$ by
+\eqref{eq:effectiveK}. In either case \eqref{eq:shift-target} holds.
+\end{proof}
+This proposition identifies a finite list of quantitative obligations.
+It proves none of the three research targets. A different derivative
+constant or correlation coefficient is acceptable if the displayed
+budget is recalculated. An ineffective eventual estimate gives no
+usable finite enumeration.
+
+\subsection{Fallbacks that preserve more information}
+
+If \eqref{eq:shift-target} fails rigorously at an uncovered shell,
+first retain the actual weights in \eqref{eq:weighted}. Their exact
+constraints include
+\begin{equation}\label{eq:walk}
+ \sum_\ell J_\ell(x)^2e^{i\ell\theta}
+ =J_0\bigl(2x\sin(\theta/2)\bigr),\qquad
+ \sum_\ell\ell^2J_\ell(x)^2=x^2/2,\qquad 0\le x<\delta.
+\end{equation}
+The identities follow from Bessel addition and differentiation
+\cite[Section~10.23]{DLMF}. These are the probabilities of a
+nearest-neighbor continuous-time quantum walk, up to a harmless phase
+gauge \cite{Konno}. A moment or positive-definite-function dual may
+bound their weighted correlation more sharply than its worst shift.
+This requires a new inequality; arbitrary probability weights do not
+encode \eqref{eq:walk}.
+
+A second fallback keeps the orientation of the relative eigenphases.
+The continuous minorant
+\begin{equation}\label{eq:minorantstar}
+ p_*(\phi)=\max\{\tfrac43(1-\cos\phi),
+                         (1-\cos\phi)(1-\sin\phi)\}\le\phi
+\end{equation}
+is nonnegative and vanishes at $1$. On $[0,\pi]$ the second term is
+at most $1-\cos\phi\le\phi$. On $[\pi,4]$, writing $t=\phi-\pi$
+bounds it by $2(1+t)\le\pi+t$; on $[4,2\pi]$ it is at most four.
+For $V=C(\mu)^*T_x^*C(k)T_x$, the same positive form-compression
+argument gives
+\begin{equation}\label{eq:oriented}
+ N(k^2)\le\mathcal B(k)-\mathcal B(\mu)
+             -\frac1{2\pi}\Tr p_*(V).
+\end{equation}
+Here functional calculus uses the unit circle; $p_*$ is continuous at
+$1$ and bounded by a constant times $|1-z|^2$, so its positive trace
+is finite. Strong convergence plus lower semicontinuity suffices,
+including one-sided pole limits. Its additional charge has no proved
+uniform size. Higher trigonometric minorants are admissible only after
+their pointwise inequality and trace passage have been established.
+
+\subsection{Finite closure after a genuinely effective tail}
+
+If strict closure is proved whenever $k\ge K$, then only
+$j<K^2/4$ need further attention. For each such rank the radial
+exclusion bounds $r<j/(j+1)$, hence
+\[
+ k_j(r)<2(j+1)\sqrt{\frac{j}{2j+1}}.
+\]
+Only finitely many disk roots enter. A disk eigenfrequency $z$ is
+crossed at the explicit radii
+\[
+ k_j(r)=z:\ r=\sqrt{1-4j/z^2},\qquad
+ \mu_j(r)=z:\ r=\frac{z}{\sqrt{z^2+4j}},
+\]
+where the first formula requires $z>2\sqrt j$. Subdivide at these
+events, including their one-sided endpoints. For each fixed rank a
+small neighborhood of $r=0$ passes disk subtraction by strict disk
+\Polya\ and the gap to the next disk eigenvalue. Moreover, the radial
+estimate excludes $r\ge r_c:=8j/(8j+9)<j/(j+1)$. At $r_c$, replacing
+$\pi^2$ by nine in the normalized lower bound gives
+\[
+ 4j+\frac94-\frac{144j+81}{256j^2}>4j.
+\]
+After these small-hole and strict radial collars are removed, the
+closure of the remaining radius set lies in a compact interior
+interval. The residual set can have half-open components at inner-disk
+root events; cover its closure or assign every event endpoint separately.
+
+For a radius cell $[u,v]$, choose $\kappa\ge k_j(v)$ and certify
+\begin{equation}\label{eq:anchor}
+ \mathcal B(\kappa)-\mathcal B(u\kappa)
+ -\frac1{3\pi}\inf_\ell L_\ell(\kappa,u\kappa)<j.
+\end{equation}
+This proves $N_{u,d}(\kappa^2)\le j-1$ for every $d<1-u$.
+Increasing the hole radius at the same center shrinks the domain, so
+the certificate covers every $r\in[u,v]$ and every admissible offset.
+It is legitimate that the anchor is not an exact-rank shell.
+
+\paragraph{Certified angular and shift tails.}
+Enclose $J_n,Y_n$ by convergent series with remainder bounds or by a
+validated special-function implementation. In a tail $n\ge M>t$,
+use $J_n(t)>0$ because its first positive zero exceeds $n$, as follows
+from the radial disk angular barrier. Also use
+\[
+ |J_n(t)|\le(t/2)^n/n!
+\]
+from Poisson's integral \cite[Equation~10.9.4]{DLMF}.
+Verify $Y_M,Y_{M+1}<0$ and
+$Y_{M+1}/Y_M\ge M/t>1$, with $M(M+1)>t^2$.
+The recurrence propagates these inequalities, and the successive
+ratio of the resulting $|J_n/Y_n|$ majorant is at most
+$t^2/[2n(n+1)]$. This gives explicit geometric tails for
+$\mathcal B$ and $a_m$. For omitted orders $n\ge n_0=M+1$, put
+\[
+ \beta=\frac{(t/2)^{n_0}}{n_0!}\frac{t}{M|Y_M(t)|},\qquad
+ \rho=\frac{t^2}{2n_0(n_0+1)}<1.
+\]
+The positive-order $|J_n/Y_n|$ tail is at most $\beta/(1-\rho)$.
+Including both signs, the omitted $\mathcal B$ tail is at most
+$2\beta/[\pi(1-\rho)]$, and the omitted $\ell^1$ norm of $a$ is
+at most $4\beta/(1-\rho)$. A lower interval bound for $|Y_M|$ and
+outward-rounded arithmetic make these literal numerical enclosures.
+
+If the omitted $\ell^1$ norms of $a(k)$ and $a(\mu)$ are
+$\varepsilon_k,\varepsilon_\mu$, then the finite-support computation
+of each squared distance has the uniform lower bound
+\begin{equation}\label{eq:Ltail}
+ L_\ell\ge L_\ell^{\rm finite}
+                   -4(\varepsilon_k+\varepsilon_\mu).
+\end{equation}
+This follows by retaining the nonnegative omitted self norms and
+bounding the missing correlation by
+$2(\varepsilon_k+\varepsilon_\mu)$, since $|a_m|\le2$.
+When the two retained supports are disjoint after shifting, their
+finite correlation vanishes. Thus one finite overlap range and one
+uniform disjoint-support bound cover \emph{all} integer shifts.
+Interval bounds over a radius cell, or the anchor argument, must
+replace interpolation of sampled values.
+
+\paragraph{If a scalar anchor screen is insufficient.}
+One can instead certify enough negative directions of the exact
+$S_E$ matrix in \eqref{eq:greenmatrix}, using
+\eqref{eq:index}. A negative trial matrix gives a lower bound for
+$\nneg(S_E)$, hence an upper bound for the physical count. Omitted
+trial directions need no sign estimate; the infinite sum inside every
+retained entry does. This alternative depends on displacement and
+requires a parameter-box cover. It is a legitimate fallback, not a
+reason to promote finite Ritz eigenvalues to spectral lower bounds.
+
+\section{Route 3: compactification at each fixed rank}
+\label{sec:compactification}
+
+This route seeks to exclude a minimizing counterexample within the
+two-circle family. It assumes neither monotonicity in eccentricity nor
+minimization at endpoints. No uniform high-frequency cutoff is needed
+for its conceptual reduction.
+
+\subsection{The boundary families and their spectral limits}
+
+At $r=0$ the limiting domain is the disk. At $d=0$ it is a concentric
+annulus. At $d=1-r$, with $0<r<1$, it is the tangent crescent
+\[
+ \Om_r^{\rm tan}=\D\setminus\overline{B((1-r)e_1,r)}.
+\]
+This is a nonempty simply connected domain despite its cusp. In complex
+coordinates, $w=1/(1-z)$ maps it onto
+\[
+ \tfrac12<\Rea w<\tfrac1{2r}.
+\]
+Inputs~\ref{in:concentric} and~\ref{in:simply} therefore give strict
+\Polya\ on all these boundary families. The zero-area vertex $r=1$
+is handled by coercivity, not continuity to an empty-domain spectrum.
+
+\begin{lemma}[Uniform disappearance of a circular hole]
+\label{lem:smallhole}
+For every fixed $j$,
+\begin{equation}\label{eq:smallhole}
+ \lambda_j(\D)\le\lambda_j(r,d)
+ \le\lambda_j(\D)+O_j(|\log r|^{-1})\quad(r\downarrow0),
+\end{equation}
+uniformly over all admissible centers, including those approaching the
+outer boundary.
+\end{lemma}
+\begin{proof}
+About the hole center $z$, take a cutoff zero on $B(z,r)$, one outside
+$B(z,\sqrt r)$, and equal to
+$\log(|x-z|/r)/\log(r^{-1/2})$ in between. Its full-plane Dirichlet
+energy is $4\pi/|\log r|$, and its support defect has area at most
+$\pi r$. Multiply the first $j$ smooth disk eigenfunctions $u_i$ by
+this cutoff $\eta$. The products belong to the punctured Dirichlet
+space. Their mass matrices tend uniformly to the identity, and
+\[
+ \int_\D\nabla(\eta u_i)\cdot\nabla(\eta u_\ell)
+ =\frac{\lambda_i(\D)+\lambda_\ell(\D)}2
+       \int_\D\eta^2u_i u_\ell
+  +\int_\D|\nabla\eta|^2u_i u_\ell.
+\]
+Boundedness on this fixed finite-dimensional disk eigenspace gives
+uniform energy convergence at the stated rate. Min--max gives the
+upper bound; inclusion gives the lower bound.
+\end{proof}
+
+\begin{lemma}[Continuity through tangency]\label{lem:tangent}
+If $r_n\to r_*\in(0,1)$ and $d_n\to1-r_*$ with
+$d_n\le1-r_n$, then every fixed ordered Dirichlet eigenvalue tends to
+the corresponding eigenvalue of $\Om_{r_*}^{\rm tan}$.
+\end{lemma}
+\begin{proof}
+Zero extend into $\D$. The key trace-space fact, also at tangency, is
+\begin{equation}\label{eq:tracespace}
+ H^1_0(\D\setminus\overline{B(z,r)})
+ =\{u\in H^1_0(\D):u=0\text{ a.e. in }B(z,r)\}.
+\end{equation}
+One inclusion is immediate. For the other, the global $H^1$ extension
+has zero trace on both smooth arcs away from contact. First truncate
+$u$ to be bounded. Remove the contact point with a logarithmic cutoff
+zero within distance $\varepsilon^2$ and one beyond $\varepsilon$;
+its energy is $2\pi/\log(1/\varepsilon)$. Boundedness controls the
+product with its gradient, and absolute continuity of the energy
+controls the remaining localized terms. Approximate in smooth boundary
+charts away from contact, then remove the truncation. This proves
+\eqref{eq:tracespace}.
+
+Every compactly supported smooth trial function in the limiting
+crescent eventually belongs to the varying domains. Conversely, weak
+$H^1_0(\D)$ limits from those domains vanish on every compact subset
+of the limiting hole. Equation~\eqref{eq:tracespace} puts them in the
+limiting Dirichlet space. These are the Mosco conditions. Compact
+embedding into $L^2(\D)$ and min--max give ordered eigenvalue
+convergence: the first $j$ zero-extended eigenfunctions have strongly
+converging $L^2$ subsequences and remain orthonormal. No simplicity is
+assumed.
+\end{proof}
+Smooth-domain continuity handles concentricity and separated interior
+parameters. Lemma~\ref{lem:radial} gives
+\begin{equation}\label{eq:thincoercivity}
+ q\lambda_j(r,d)\longrightarrow+\infty\quad(r\uparrow1)
+\end{equation}
+uniformly in $d\le1-r$, for every fixed $j$.
+
+\begin{proposition}[An interior minimizing counterexample]
+\label{prop:minimizer}
+If $F_j<0$ at one eccentric annulus, then $F_j$ has a global minimum
+with negative value at parameters
+\begin{equation}\label{eq:interior}
+ 0<r<1,\qquad 0<d<1-r.
+\end{equation}
+The same assertion holds with ``nonpositive'' in place of ``negative''
+if $F_j\le0$ somewhere.
+\end{proposition}
+\begin{proof}
+A minimizing sequence cannot approach $r=1$ by
+\eqref{eq:thincoercivity}. Every other parameter-boundary subsequence
+has the spectral limit established above, and $F_j>0$ at that limit
+by the external boundary-family inputs. A sequence with nonpositive
+limiting value cannot escape the eccentric interior. Compactness and
+interior continuity give the minimum.
+\end{proof}
+
+\begin{target}[Weak interior-minimum exclusion]\label{target:minweak}
+For every $j$, no $F_j$ has an interior local minimum of negative value.
+\end{target}
+With Proposition~\ref{prop:minimizer}, this proves weak \Polya.
+Replacing ``negative'' by ``nonpositive'' proves the strict version.
+Equality is a separate obligation. This argument works rank by rank
+and requires no simultaneous finite rank cap.
+
+\section{Route 3: exact circle derivatives at a simple eigenvalue}
+\label{sec:simple}
+
+Fix an interior geometry and a real normalized eigenfunction $u$ with
+simple eigenvalue $\lambda=\lambda_j$. On the inner circle write
+\[
+ z=de_1+r(\cos\theta,\sin\theta),\quad
+ \nu=-(\cos\theta,\sin\theta),\quad p=\partial_\nu u.
+\]
+Here $\nu$ is the material's outward normal. Consider the actual affine
+circle path
+\begin{equation}\label{eq:circlepath}
+ r_t=r+t\alpha,\qquad d_t=d+t\beta,\qquad
+ v(\theta)=\alpha+\beta\cos\theta.
+\end{equation}
+Its inner normal speed is $-v$. Set
+\[
+ I_0=\int_\Gamma p^2\dd s,\qquad
+ I_1=\int_\Gamma\cos\theta\,p^2\dd s.
+\]
+Hadamard's formula \cite{Grinfeld} gives
+\begin{equation}\label{eq:firstshape}
+ \lambda'=\alpha I_0+\beta I_1,\qquad
+ F_j'=\alpha(qI_0-2r\lambda)+\beta qI_1.
+\end{equation}
+Simple stationarity is therefore exactly
+\begin{equation}\label{eq:stationarity}
+ I_0=2r\lambda/q,\qquad I_1=0.
+\end{equation}
+Rellich's identity about the outer center reads
+$I_{\rm out}-rI_0-dI_1=2\lambda$. The average squared normal
+derivatives on the two circles thus agree at stationarity. This gives
+neither constant boundary flux nor any rank information.
+
+Let $w=w_{\alpha,\beta}$ be the Eulerian eigenfunction derivative:
+\begin{equation}\label{eq:wproblem}
+ \begin{cases}
+ (-\Delta-\lambda)w=\lambda' u&\text{in }\Om,\\
+ w=vp&\text{on }\Gamma,\\
+ w=0&\text{on }\partial\D,\\
+ \int_\Om uw=0.&
+ \end{cases}
+\end{equation}
+Green's identity gives compatibility, and orthogonality fixes the free
+multiple of $u$. Define
+$q_\lambda(f,g)=\int_\Om(\nabla f\cdot\nabla g-\lambda fg)$.
+
+\begin{proposition}[The exact circle-path Hessian]\label{prop:hessian}
+Along \eqref{eq:circlepath},
+\begin{equation}\label{eq:lambdasecond}
+ \lambda''=2q_\lambda(w,w)
+ -\frac1r\int_\Gamma
+        (\alpha^2+2\alpha\beta\cos\theta+\beta^2)p^2\dd s.
+\end{equation}
+Always,
+\begin{equation}\label{eq:Fsecond}
+ F_j''=q\lambda''-4r\alpha\lambda'-2\alpha^2\lambda.
+\end{equation}
+At simple stationarity,
+\begin{equation}\label{eq:stationaryhessian}
+ F_j''=2q\,q_\lambda(w,w)
+       -\frac{4\lambda(1+r^2)}q\alpha^2-2\lambda\beta^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the fixed angular label and $\tau=(-\sin\theta,\cos\theta)$.
+The material velocity has tangential component $-\beta\sin\theta$.
+The inner normal is constant along this labeling, and the PDE gives
+$\partial_{\nu\nu}u=p/r$ on the boundary. Thus
+\[
+ \dot p=\partial_\nu w-\frac vrp
+                    -\beta\sin\theta\,\partial_\tau p,
+ \qquad \dot{\dd s}=(\alpha/r)\dd s.
+\]
+Differentiate $\lambda'=\int vp^2\dd s$ and integrate the tangential
+term by parts, using $\partial_\tau=r^{-1}\partial_\theta$.
+The geometric terms combine into the integral in
+\eqref{eq:lambdasecond}. Multiplying \eqref{eq:wproblem} by $w$
+gives $q_\lambda(w,w)=\int_\Gamma vp\,\partial_\nu w\dd s$.
+Differentiate $q=1-r^2$ for \eqref{eq:Fsecond}, then use
+\eqref{eq:stationarity} for \eqref{eq:stationaryhessian}.
+\end{proof}
+
+\begin{remark}[Translation acceleration]
+Replacing the moving circle by a normal graph with only first-order
+displacement loses a term. The actual graph is
+\[
+ s(t,\theta)=-t(\alpha+\beta\cos\theta)
+       +\frac{t^2\beta^2\sin^2\theta}{2r}+O(t^3).
+\]
+Together with inner curvature $-1/r$, this accounts for the full
+$\beta^2$ term in \eqref{eq:lambdasecond}.
+\end{remark}
+
+\subsection{A convergent response formula carrying the rank}
+
+Let $H=-\Delta^D_\Om$ and choose a complete real orthonormal
+eigenbasis with $u_j=u$. Let $h_\xi$ be the harmonic extension of
+$vp$ on the inner circle and zero on the outer circle, where
+$\xi=(\alpha,\beta)$. Set
+\[
+ g_n(\xi)=\ip{h_\xi}{u_n}_{L^2},\qquad
+ Q_j=I-u\otimes u,\qquad R_j=Q_j(H-\lambda)^{-1}Q_j.
+\]
+The inverse is taken only on $u^\perp$.
+
+\begin{lemma}[Harmonic-lift representation]\label{lem:lift}
+One has $g_j=-\lambda'/\lambda$ and
+\begin{equation}\label{eq:wrepresentation}
+ w=h_\xi+\lambda R_jh_\xi-g_j u.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:qrepresentation}
+ q_\lambda(w,w)=\int_\Om|\nabla h_\xi|^2
+ +\lambda|g_j|^2
+ +\lambda\sum_{n\ne j}\frac{\lambda_n}{\lambda-\lambda_n}|g_n|^2.
+\end{equation}
+The spectral series converges absolutely.
+\end{lemma}
+\begin{proof}
+Green's identity gives $\lambda g_j=-\int_\Gamma vp^2=-\lambda'$.
+The right side of \eqref{eq:wrepresentation} has the required boundary
+values and orthogonality, and applying $H-\lambda$ in the interior
+gives $-\lambda g_ju=\lambda'u$.
+
+Write $z=w-h_\xi\in H^1_0(\Om)$. Harmonicity gives
+$q_\lambda(h_\xi,z)=-\lambda\ip{h_\xi}{z}$. The coefficients of
+$z$ are $\lambda g_n/(\lambda_n-\lambda)$ for $n\ne j$ and $-g_j$
+at $j$. Substituting in the polarization of $q_\lambda(h_\xi+z)$
+gives \eqref{eq:qrepresentation}. Its high-energy coefficient is
+bounded and $(g_n)\in\ell^2$; the finitely many other denominators
+are nonzero. Spectral limits justify the computation.
+\end{proof}
+
+Let $h_r,h_d$ have inner traces $p,\cos\theta\,p$, respectively,
+and zero outer trace. Define the symmetric matrix
+\begin{equation}\label{eq:responsematrix}
+ \mathcal T_{ab}=\int_\Om\nabla h_a\cdot\nabla h_b
+ +\lambda\sum_{n\ne j}\frac{\lambda_n}{\lambda-\lambda_n}
+                 \ip{h_a}{u_n}\ip{h_b}{u_n},
+ \qquad a,b\in\{r,d\}.
+\end{equation}
+At stationarity $g_j=-2r\alpha/q$. Its contribution in
+\eqref{eq:qrepresentation} cancels the corresponding geometric term,
+and the Hessian becomes
+\begin{equation}\label{eq:matrixhessian}
+ \boxed{\quad \tfrac12D^2F_j
+       =q\mathcal T-\lambda\begin{pmatrix}2&0\\0&1\end{pmatrix}.
+       \quad}
+\end{equation}
+The rank enters through the full resolvent: modes $n<j$ contribute
+positively to $\mathcal T$ and modes $n>j$ negatively.
+
+\begin{target}[Simple subthreshold instability]\label{target:simple}
+At every simple stationary point with $F_j<0$,
+\begin{equation}\label{eq:simpletarget}
+ \lambda_{\min}\bigl(q\mathcal T-\lambda\diag(2,1)\bigr)<0.
+\end{equation}
+\end{target}
+This excludes a negative-valued simple local minimum. The version
+with $F_j\le0$ would also exclude equality minima. Stationarity,
+positivity of a harmonic defect, or instability of an unrelated
+full-boundary functional does not imply this sign.
+
+\subsection{Concrete approaches to the missing sign}
+
+Each item is a proposed mechanism, not a proved implication.
+\begin{enumerate}
+\item \emph{Weighted trace witness.} Construct a nonzero positive
+semidefinite two-by-two $W$ such that
+$\Tr W[q\mathcal T-\lambda\diag(2,1)]<0$ when $q\lambda<4j$.
+A diagonal entry or scalar trace may suffice, but its sign must use
+the deficit rather than topology alone.
+\item \emph{Rank-sensitive response.} Bound the positive lower-mode
+block in \eqref{eq:responsematrix} against harmonic energy and a
+retained negative upper-mode block, using the stationary boundary data.
+Near-coincident eigenvalues require cluster analysis, not omission
+of adverse denominators.
+\item \emph{Nodal deficiency and constrained Morse index.} If $u$ has
+$\nu$ nodal domains, Faber--Krahn gives
+$\nu\pi j_{0,1}^2\le A\lambda$. A subthreshold value forces
+$\nu<4j/j_{0,1}^2$. Relations between nodal deficiency, partition
+Hessians, and Dirichlet-to-Neumann indices suggest rank information
+\cite{BCCM}. The missing transfer is quantitative: negative directions
+for internal nodal interfaces must force a negative direction in the
+actual span of radius and translation motions. A dimension count alone
+does not establish that intersection.
+\item \emph{Exact harmonic geometry.} Compute the harmonic lifts in
+conformal annulus or bipolar coordinates to control their energy.
+Retain the physical Helmholtz resolvent in the other block; harmonic
+filling or angular averaging changes the problem.
+\end{enumerate}
+
+\section{Route 3: ordered clusters and nonsmooth minima}
+\label{sec:clusters}
+
+A simple-eigenvalue Hessian theorem is insufficient. An upper ordered
+eigenvalue can have a stable cusp at a crossing, and generic simplicity
+away from a small set does not remove a minimizer on that set.
+
+\subsection{First derivatives at the correct ordered position}
+
+Suppose $\lambda_a=\cdots=\lambda_b=\lambda$, with multiplicity
+$m=b-a+1$, and $j=a+\ell-1$. Take a real orthonormal basis of the
+entire eigenspace and write $p_s=\partial_\nu u_s$ on $\Gamma$.
+Define
+\[
+ (G_0)_{st}=\int_\Gamma p_sp_t\dd s,\qquad
+ (G_1)_{st}=\int_\Gamma\cos\theta\,p_sp_t\dd s.
+\]
+The normalized first-derivative matrix is
+\begin{equation}\label{eq:clustermatrix}
+ M(\alpha,\beta)=\alpha(qG_0-2r\lambda I)+\beta qG_1.
+\end{equation}
+For $t\downarrow0$ along \eqref{eq:circlepath}, the right derivative
+of $F_j$ is the $\ell$th increasingly ordered eigenvalue of $M$.
+A local minimum must satisfy
+\begin{equation}\label{eq:clusternecessary}
+ \lambda_\ell(M(\xi))\ge0\quad\text{for every }\xi\in\R^2.
+\end{equation}
+It is not legitimate to replace this by $M=0$, pick a convenient
+eigenfunction, or average incompatible branches.
+
+It suffices to study the top of a minimizing cluster. If $F_j$ has a
+local minimum at a cluster ending at $J\ge j$, then nearby
+\[
+ F_J\ge F_j-4(J-j),\qquad
+ F_J=F_j-4(J-j)\text{ at the point}.
+\]
+The point also minimizes $F_J$, with negative value if $F_j<0$.
+One may therefore arrange $\ell=m$ and use $\lambda_{\max}M$.
+The witnessing rank and threshold must both be updated.
+
+\paragraph{Reflection parity.}
+The domains and circle motions commute with reflection across the
+center line. Choose the cluster basis even or odd in the transverse
+coordinate; $G_0,G_1$ are parity block diagonal. An opposite-parity
+double crossing has two scalar slope forms, rather than arbitrary
+conical coupling. Opposed gradients leave a first-order flat direction
+in which second variation can be tested. Higher clusters and
+same-parity multiplicities still require the full argument.
+
+\subsection{An explicit pullback retaining its mass matrix}
+
+Fix a reference domain $\Om_0$ at $r_0,d_0$. Choose a smooth cutoff
+$\eta$ equal to one near the inner circle and zero near the outer
+circle, optionally reflection invariant. Put
+\[
+ V_r(z)=\eta(z)(z-d_0e_1)/r_0,\qquad
+ V_d(z)=\eta(z)e_1,\qquad
+ \Phi_{a,b}(z)=z+aV_r(z)+bV_d(z).
+\]
+For small parameters this diffeomorphism maps the circles exactly to
+the desired circles. On the fixed space $H^1_0(\Om_0)$, along
+$\xi=(\alpha,\beta)$ the energy and mass forms are
+\begin{align}
+ a_t(f,g)&=\int\nabla f^TC_t\nabla g,&
+ C_t&=\det(I+tJ)(I+tJ)^{-1}(I+tJ)^{-T},\nonumber\\
+ b_t(f,g)&=\int fg\det(I+tJ),&
+ J&=D(\alpha V_r+\beta V_d).
+ \label{eq:pullback}
+\end{align}
+With $\tau=\Tr J$ and $\Delta=\det J$,
+\begin{align}
+ C'_0&=\tau I-J-J^T,\label{eq:Cfirst}\\
+ C''_0&=2[\Delta I-\tau(J+J^T)+J^2+(J^T)^2+JJ^T],
+ \label{eq:Csecond}\\
+ b'_0(f,g)&=\int\tau fg,\qquad b''_0(f,g)=2\int\Delta fg.
+ \label{eq:massderivatives}
+\end{align}
+The determinant is exactly quadratic in dimension two.
+
+The normalized spectrum solves
+$A(t)u(t)=\zeta(t)B(t)u(t)$, where $A(t)$ is associated with
+$q(t)a_t$, $B(t)=b_t$, and $q(t)=1-(r_0+t\alpha)^2$.
+If $a_i$ denote derivatives and $q_0=1-r_0^2$, then
+\begin{equation}\label{eq:normalizedderivatives}
+ A_1=-2r_0\alpha a_0+q_0a_1,\qquad
+ A_2=-2\alpha^2a_0-4r_0\alpha a_1+q_0a_2.
+\end{equation}
+One has $B_0=I$. The fixed smooth elliptic realization has common
+operator domain $H^2(\Om_0)\cap H^1_0(\Om_0)$ and bounded mass
+derivatives. The following reduced-resolvent formulas can be
+interpreted between that domain and $L^2$, or derived directly from
+the generalized form problem. Omitting mass derivatives changes the
+Hessian.
+
+\subsection{Second-order cluster matrices}
+
+Let $\zeta=q_0\lambda$ be the normalized cluster, $P$ its full
+$L^2$ projector, $Q=I-P$, and set
+\[
+ R=Q(A_0-\zeta)^{-1}Q,\qquad K_1=A_1-\zeta B_1.
+\]
+The first slopes are the eigenvalues of $PK_1P=M(\xi)$. For each
+slope $s$, let $P_s$ be its eigenspace projector within $P$. The
+second derivatives in this group are the eigenvalues of
+\begin{equation}\label{eq:clustersecond}
+ K_s=P_s[A_2-\zeta B_2-2sB_1-2K_1RK_1]P_s.
+\end{equation}
+The expansion convention is $\zeta+ts+t^2b/2+o(t^2)$.
+To verify it, differentiate the generalized eigenvalue equation:
+the complementary part gives $Qu'=-RK_1u$. Differentiate again,
+project onto $P_s$, and use $P_sK_1P=sP_s$; terms in $Pu'$ cancel.
+This is analytic cluster perturbation \cite{Kato} with the nonconstant
+mass retained.
+
+For $t>0$, sort first slopes increasingly and then second slopes
+inside each equal-slope block. The position $j-a+1$ selects the
+ordered eigenvalue. A negative selected first slope gives descent;
+if it is zero, a negative second slope in its correct position gives
+descent. Parameter acceleration $\xi_2$ adds the matrix
+$P_sM(\xi_2)P_s$ to the second matrix.
+
+\begin{target}[Cluster descent below the threshold]\label{target:cluster}
+At every interior cluster candidate with $F_J<0$, where $J$ is the
+top index of the cluster, some admissible smooth circle path decreases
+the ordered function $F_J$.
+\end{target}
+A first or second-order proof would produce $M(\xi)<0$, or
+$M(\xi)\le0$ with negative-definite second matrix on its zero-slope
+space. A higher-order path is allowed if descent occurs at arbitrarily
+small positive times and its ordered-rank effect is proved. A finite
+comparison reaching a lower value only at a distant endpoint excludes
+a global minimizing counterexample, not necessarily a local minimum;
+it still suffices directly through Proposition~\ref{prop:minimizer}.
+The stated local target and Target~\ref{target:simple} imply
+Target~\ref{target:minweak}, hence weak \Polya.
+
+The upper cone $+\sqrt{a^2+b^2}$ has a strict minimum without any
+nonzero zero-slope direction. Parity rules out that unrestricted
+coupling for an opposite-parity doublet, but does not exclude every
+stable cluster cone. A threshold-sensitive crossing theorem is a
+central obligation. Maslov-form methods \cite{LS} are methodological
+inspiration; their shrinking star-shaped-domain hypotheses do not
+directly apply to an eccentric annulus.
+
+\section{Tests, certification, and known traps}
+\label{sec:tests}
+
+\subsection{Route 1 tests that can reject an estimate}
+\begin{enumerate}
+\item Sweep exact shells $k=2\sqrt{j/(1-r^2)}$, $\mu=rk$ and compute
+the disk residual before testing a new screen. Distinguish failure
+outside $\mathcal R$ from failure on a genuinely required shell.
+\item Verify the reflection inequality as a sign and indexing check,
+then prove the one-frequency gap and centered bounds. Do not replace
+the minimizing shift by zero. An instructive regression shell is
+$j=80,r=49/50$: independently checking $L_0>615$ and $L_1<196$ tests
+the implementation, with analytic tails required before claiming
+these inequalities as a certificate.
+\item Test $\mathcal B'(t)-t/2$, the bulk velocity
+\eqref{eq:bulkvelocity}, and $L_n(t,t)/t$ in transition ranges.
+Sampled success chooses a proof target but proves no uniform bound.
+\item If an all-shift failure survives rigorous enclosure on an
+uncovered shell, test the actual weights and oriented minorant there.
+This separates worst-shift loss, chordal-phase loss, and deeper
+obstructions.
+\end{enumerate}
+
+\subsection{Route 3 tests and certified upper Hessians}
+
+Begin with concentric Bessel branches, whose characteristic is
+\[
+ J_m(kr)Y_m(k)-Y_m(kr)J_m(k)=0.
+\]
+Locate stationary radii of the normalized branch, retain its complete
+ordered rank, and evaluate the harmonic lifts and response matrices.
+Angular doublets and accidental crossings must be kept. Continue
+selected branches into small eccentricity; finite differences provide
+a diagnostic comparison, not a proof of a Hessian sign.
+
+At simple stationarity, retain every $n<j$ and finitely many $n>j$
+in \eqref{eq:responsematrix}. Omitting the remaining upper modes gives
+a matrix \emph{upper} bound for $\mathcal T$: their coefficients are
+negative and their Gram matrices positive semidefinite. A negative
+direction for that upper bound certifies instability. If a two-sided
+tail bound is needed, a certified $\Lambda>\lambda$ gives
+\[
+ 0\le\lambda\sum_{\lambda_n\ge\Lambda}
+ \frac{\lambda_n}{\lambda_n-\lambda}|\ip{h_\xi}{u_n}|^2
+ \le\frac{\lambda\Lambda}{\Lambda-\lambda}\norm{h_\xi}_{L^2}^2.
+\]
+Subtract retained projections from the norm to sharpen it.
+Eigenfunction, harmonic-lift, quadrature, and gap errors still require
+validated bounds.
+
+Away from stationarity, a common-domain self-adjoint pullback
+$\widehat H(\theta)$ including the unitary Jacobian normalization
+gives
+\[
+ \lambda_{\xi\xi}=\ip{u}{\widehat H''_{\xi\xi}u}
+ -2\ip{f_\xi}{(\widehat H-\lambda)^{-1}_{u^\perp}f_\xi},
+ \quad f_\xi=(I-u\otimes u)\widehat H'_\xi u.
+\]
+High modes again have a favorable negative Hessian sign. A parameter
+box can be excluded from containing a bad minimum by a positive lower
+bound for $F_j$, a nonvanishing gradient component, or a uniform
+negative Hessian direction. Multiplicity boxes need the cluster test.
+A numerical verification for finitely many ranks requires a proved
+tail; the structural Route 3 theorem itself would not.
+
+\subsection{Mechanisms that must not be silently reused}
+\begin{enumerate}
+\item \emph{Endpoint minimization.} Small nodal holes can lower
+normalized higher eigenvalues below disk or concentric comparisons.
+Neither unconditional eccentricity monotonicity nor endpoint
+minimization is a permissible premise. Route 3 excludes only minima
+below the rank threshold.
+\item \emph{Scalar phases.} The concentric count minimizes each angular
+phase separately. An eccentric scalar-threshold bound requires one
+common phase; sum and infimum cannot be interchanged. Uniform phase
+averaging and low-degree weights can fail while the physical domain
+passes. Retained relative phases are different data.
+\item \emph{Unpaid operator information.} Positivity of a generator,
+an exact area trace, or a positive remainder supplies no required
+quantitative size. Finite angular rank is infinite rank when the
+radial variable remains unrestricted.
+\item \emph{Return determinants.} The concentric multiplier
+\[
+ \mathcal R_m(k)=
+ \frac{H_m^{(1)}(k)H_m^{(2)}(rk)}
+      {H_m^{(2)}(k)H_m^{(1)}(rk)}
+\]
+tends to one superexponentially with $|m|$. Thus $I-\mathcal R$ is
+compact and not an ordinary Fredholm characteristic on the infinite
+angular space. An Abel regularization does not automatically have a
+finite physical limit. A new normalization and a signed quantitative
+count would both be necessary.
+\item \emph{Stationarity without rank.} Equal average fluxes or a
+negative curvature--Robin direction do not imply
+\eqref{eq:simpletarget}. The actual response, all lower modes, and
+the restricted circle motions matter.
+\item \emph{Numerical direction.} Conforming Ritz eigenvalues are
+upper bounds. Absence of a numerical violation proves no exclusion.
+Negative boundary trial spaces, spectral lower bounds, and upper
+response matrices serve different purposes as specified above.
+\end{enumerate}
+
+\section{Execution order and completion criteria}
+\label{sec:execution}
+
+\subsection{First bounded investigations}
+\begin{enumerate}
+\item Independently check the boundary index, finite Cayley identity,
+form-core passage, reflection reduction, and circle Hessian signs.
+Check resonant counts by the stated one-sided limits.
+\item For Route 1, prove an explicit bulk velocity enclosure such as
+\eqref{eq:bulkvelocity}, derive the microscopic centered estimate,
+then attack the one-frequency shift gap \eqref{eq:Gtarget}.
+\item Prove a centered order-$k$ lower bound on nonmicroscopic residual
+shells. Discard inconvenient modes by positivity before introducing
+a global Airy analysis. Make the phase-sum derivative and disk
+remainder effective, then compute the actual cap in
+Proposition~\ref{prop:tail}.
+\item For Route 3, validate the harmonic lifts and complete low-mode
+response at selected stationary geometries. Try a trace witness for
+\eqref{eq:simpletarget}; require it to permit existing stable points
+above threshold.
+\item Analyze an opposite-parity double crossing with the full mass
+form. If simple instability seems plausible but no cluster mechanism
+emerges, report that gap before claiming a global variational route.
+\end{enumerate}
+
+\subsection{What constitutes completion}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.75\textwidth}}
+\toprule
+Route & Required closure\\
+\midrule
+\endhead
+1, direct & Prove \eqref{eq:shift-target}, or its actual-weight or
+oriented-phase replacement, on every shell in $\mathcal R$.
+The other cases have the stated elementary exclusions.\\[3pt]
+1, hybrid & Prove an effective tail with justified constants, then
+provide a finite closed radius-cell cover of every remaining rank,
+with all Bessel, angular, shift, and endpoint enclosures. Continuity
+alone does not imply that a sufficient-screen verifier terminates.\\[3pt]
+3, weak & Exclude every negative-valued interior local minimum,
+including ordered clusters. Fixed-rank compactification then proves
+weak \Polya\ without a common rank cap.\\[3pt]
+3, strict & Also exclude zero-valued minima, or provide a separate
+equality-impossibility argument.\\
+\bottomrule
+\end{longtable}
+
+The routes may be combined on explicitly stated regions. For example,
+correlation bounds might exclude degenerating scales before shape
+analysis. State the exact union of covered sets. A new label,
+equivalent reformulation, positive remainder without its size, or
+another successful finite sample is not a completion.
+
+\subsection{Required output of the next investigation}
+Return a precise proved lemma or rigorously refuted proposed lemma,
+including hypotheses and constants. For a partial result give the
+first remaining implication and the exact uncovered set. Retain all
+angular and parity sectors, the full mass form, reproduction
+parameters, and truncation bounds in numerical work. Distinguish
+floating diagnostics, interval arithmetic, the analytic comparison,
+and formal verification. An abstract matrix countermodel outside the
+circular-domain class refutes only the stated abstraction.
+
+\section*{Handoff}
+\addcontentsline{toc}{section}{Handoff}
+\begin{description}
+\item[Objective and exact claim.]
+Prove or disprove $\pi(1-r^2)\lambda_j\ge4\pi j$ for every domain
+\eqref{eq:domain} and rank; distinguish the strict strengthening.
+\item[Status.]
+Full eccentric \Polya\ remains open. This document gives reductions
+and identities with proofs, precisely stated external inputs, and
+separately labeled unproved quantitative targets.
+\item[Domain and conventions.]
+One strictly interior circular Dirichlet hole; outer radius one;
+Friedrichs operator; ordered multiplicities; inclusive physical count
+and strictly negative boundary index. Tangency is a limit with its
+Dirichlet space justified.
+\item[Inputs and dependencies.]
+The two external boundary-family theorems, classical low-rank bounds,
+standard Bessel identities, and the explicitly stated analytic
+foundations. No numerical archive or unstated parameter cover is needed.
+\item[First unresolved implications.]
+Route 1 needs effective phase-sum and centered/shift budgets, or a
+stronger physical-phase substitute. Route 3 needs
+\eqref{eq:simpletarget} and exclusion of subthreshold cluster minima.
+\item[Failed mechanisms and scope.]
+Unconditional endpoint minimization, separate angular phase choices,
+zero-shift minimization, unbounded Bessel inversion, mass-free
+Hessians, and unpaid return determinants do not give the desired claims.
+\item[Artifacts and numerical evidence.]
+This standalone roadmap contains and assumes no executed
+all-parameter certificate. Regression parameters are test instructions.
+\item[Checks and limits.]
+Finite identities, reflection reduction, compactness, and response
+formulas are written out for independent checking. Compilation checks
+document construction, not proof correctness. External theorems are
+accepted inputs.
+\item[Next decisive tasks.]
+Prove an explicit one-frequency shift gap and centered microscopic
+bound; seek a deficit-sensitive negative witness for the response
+matrix, with the first cluster case included.
+\end{description}
+
+\begin{thebibliography}{99}
+
+\bibitem{FLPSann}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{\Polya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2}.
+Theorem~1.1 concerns concentric annuli.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet \Polya\ Inequality for Simply Connected Planar
+Domains}, preprint,
+\href{https://arxiv.org/html/2610.13139v1}{arXiv:2610.13139v1}.
+Theorem~1.2 is the simply connected open-domain input.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/}{dlmf.nist.gov}.
+Sections~10.5 (Wronskians), 10.9 (integrals), 10.12 (generating
+functions), 10.19 (large-order asymptotics), 10.21 (zeros), and
+10.23 (addition theorems).
+
+\bibitem{CdV}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+S\'eminaire de th\'eorie spectrale et g\'eom\'etrie
+\textbf{29} (2010--2011), 1--13;
+\href{https://arxiv.org/abs/1104.2233}{arXiv:1104.2233}.
+Only existence of a frequency remainder of order $t^{2/3}$ is used
+before effectivization.
+
+\bibitem{Borodin}
+A.~Borodin, \emph{Riemann--Hilbert problem and the discrete Bessel
+kernel}, \href{https://arxiv.org/abs/math/9912093}{arXiv:math/9912093}.
+No identity with the present correlation is assumed.
+
+\bibitem{BOO}
+A.~Borodin, A.~Okounkov and G.~Olshanski,
+\emph{Asymptotics of Plancherel measures for symmetric groups},
+J. Amer. Math. Soc. \textbf{13} (2000), 481--515;
+\href{https://arxiv.org/abs/math/9905032}{arXiv:math/9905032}.
+
+\bibitem{CK}
+T.~Claeys and I.~Krasovsky,
+\emph{Toeplitz determinants with merging singularities},
+Duke Math. J. \textbf{164} (2015), 2897--2987;
+\href{https://arxiv.org/abs/1403.3639v4}{arXiv:1403.3639v4}.
+Its transition methods are proposed tools rather than an applicable
+eccentric counting theorem.
+
+\bibitem{Konno}
+N.~Konno, \emph{Limit theorem for continuous-time quantum walk on
+the line}, Phys. Rev. E \textbf{72} (2005), 026113;
+\href{https://arxiv.org/abs/quant-ph/0408140}{arXiv:quant-ph/0408140}.
+
+\bibitem{Grinfeld}
+P.~Grinfeld, \emph{Hadamard's Formula Inside and Out},
+J. Optim. Theory Appl. \textbf{146} (2010), 654--690.
+\href{https://doi.org/10.1007/s10957-010-9681-6}{doi:10.1007/s10957-010-9681-6}.
+
+\bibitem{Kato}
+T.~Kato, \emph{Perturbation Theory for Linear Operators},
+second edition, Springer, reprint 1995.
+\href{https://doi.org/10.1007/978-3-642-66282-9}{doi:10.1007/978-3-642-66282-9}.
+
+\bibitem{LS}
+Y.~Latushkin and S.~Sukhtayev,
+\emph{Hadamard-type formulas via the Maslov form},
+\href{https://arxiv.org/abs/1601.07509}{arXiv:1601.07509}.
+Its star-shaped shrinking-domain setting differs from the present one.
+
+\bibitem{BCCM}
+G.~Berkolaiko, Y.~Canzani, G.~Cox and J.~L.~Marzuola,
+\emph{Spectral minimal partitions, nodal deficiency and the
+Dirichlet-to-Neumann map: the generic case}.
+\href{https://marzuola.web.unc.edu/wp-content/uploads/sites/16865/2022/01/Spectral_minimal_partitions__nodal_deficiency_and_the_Dirichlet_to_Neumann_map.pdf}{Authors' manuscript}.
+Its partition hypotheses and admissible variations require a fresh
+check before transfer to circle motions.
+
+\end{thebibliography}
+
+% ==== Part 2: eccentric_route_1_correlations.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Route 1 for Dirichlet \Polya\ on eccentric annuli\\[3pt]
+\large Shifted scattering correlations}\addcontentsline{toc}{section}{Route 1 for Dirichlet \Polya\ on eccentric annuli\\[3pt]
+\large Shifted scattering correlations}
+\begin{abstract}
+The objective is the Dirichlet \Polya\ inequality at every rank for a disk
+with one strictly interior circular hole. This roadmap develops the
+shifted-scattering-correlation route. It includes the boundary-index
+argument, its infinite-dimensional justification, an exact reflection
+reduction, a precise residual set, quantitative analytic targets, and a
+finite certification scheme after an effective tail. Statements called
+\emph{Unproved research target} are proposed closure lemmas, not results.
+The full eccentric-annulus theorem remains open. All definitions and
+arguments needed to start this investigation are included; no companion
+source or dataset is required.
+\end{abstract}
+
+\section{Objective, conventions, and how to use the roadmap}
+\label{p2-sec:objective}
+
+Set
+\begin{equation}\label{p2-eq:ranktest}
+ E_j(r)=\frac{4j}{q},\qquad
+ k_j(r)=2\sqrt{j/q},\qquad \mu_j(r)=rk_j(r),\qquad
+ F_j(r,d)=q\lambda_j(r,d)-4j.
+\end{equation}
+The endpoint distinctions are exact:
+\begin{align}
+ F_j>0&\iff N(E_j)\le j-1,\label{p2-eq:strict-equivalence}\\
+ F_j\ge0&\iff N^<(E_j)\le j-1.\label{p2-eq:weak-equivalence}
+\end{align}
+In particular, $N(E_j)\le j$ is not a proof of weak \Polya.
+All-rank weak \Polya\ is equivalent to $N(E)\le AE/(4\pi)$ for
+every $E>0$; its strict version is equivalent to $N(E)<AE/(4\pi)$.
+
+\paragraph{Logical organization.}
+Sections~\ref{p2-sec:elementary}--\ref{p2-sec:cayley} supply the exact
+boundary and phase reductions. Sections~\ref{p2-sec:correlation}
+and~\ref{p2-sec:routeone-plan} identify the unproved quantitative steps.
+Section~\ref{p2-sec:execution} gives an order of attack and explicit
+completion criteria. A counterexample to a sufficient phase screen
+rejects that screen, not \Polya. A certified domain violation would
+resolve the original question and must not be discarded because this
+roadmap concentrates on a proof route.
+
+\subsection{Precisely stated external inputs}
+
+\begin{inputthm}[Concentric annuli]\label{p2-in:concentric}
+For $0<r<1$, the concentric annulus $\{r<|z|<1\}$ satisfies
+$N(k^2)<(1-r^2)k^2/4$ for every $k>0$.
+\end{inputthm}
+This is Filonov--Levitin--Polterovich--Sher
+\cite[Theorem~1.1]{p2-FLPSann}. Their annuli are concentric; no eccentric
+extension is imported.
+
+\begin{inputthm}[Simply connected planar domains]\label{p2-in:simply}
+For every bounded nonempty simply connected planar domain $V$, the
+Friedrichs Dirichlet spectrum satisfies
+$|V|\lambda_j(V)>4\pi j$ for all $j\ge1$.
+\end{inputthm}
+This is the theorem stated in Tang--Wang
+\cite[Theorem~1.2, version~1]{p2-TW}. It is an external preprint input.
+Only its disk case is needed for the small-radius boundary used in
+the finite closure below; the full statement is recorded for context. Its proof and reported formalization
+are not independently established by this roadmap.
+
+Standard Bessel identities are cited at their individual uses. Standard
+trace theory on smooth arcs, min--max, and unique continuation for
+Helmholtz solutions are used with their hypotheses specified.
+No finite-rank parameter cover, explicit small-hole radius, or
+uncomputed uniform high-frequency theorem is assumed.
+
+\section{Elementary exclusions and the exact boundary index}
+\label{p2-sec:elementary}
+
+\begin{lemma}[Disk subtraction]\label{p2-lem:disk}
+For every $k>0$,
+\begin{equation}\label{p2-eq:disk}
+ N_{r,d}(k^2)\le D(k)-D(\mu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Impose an additional Dirichlet condition on the inner circle in the
+outer disk. The resulting operator is the direct sum of the operators
+on $\Om_{r,d}$ and on the removed disk. Its eigenvalues are no smaller
+than the disk eigenvalues by min--max, including multiplicities and
+endpoints. The removed disk has count $D(\mu)$.
+\end{proof}
+
+\begin{lemma}[Radial exclusion]\label{p2-lem:radial}
+For $0<r<1$ and $d\le1-r$,
+\begin{equation}\label{p2-eq:radial}
+ \lambda_1(r,d)\ge\frac{\pi^2}{4(1-r)^2}-\frac1{4r^2}.
+\end{equation}
+Consequently, for every integer $j\ge1$,
+\begin{equation}\label{p2-eq:radialrank}
+ r\ge\frac{j}{j+1}\quad\Longrightarrow\quad q\lambda_1>4j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use polar coordinates about $de_1$. The outer endpoint of a ray is
+$R_d(\theta)=-d\cos\theta+\sqrt{1-d^2\sin^2\theta}$, and its material
+width is at most $1+d-r\le2(1-r)$. For $v=\sqrt\rho\,u$,
+\[
+ \int_r^{R_d}\rho|u_\rho|^2\dd\rho
+ =\int_r^{R_d}\left(|v_\rho|^2-\frac{|v|^2}{4\rho^2}\right)\dd\rho.
+\]
+Apply interval Poincar\'e and discard angular energy. Density proves
+\eqref{p2-eq:radial}. Its normalized right-hand side is
+\[
+ \frac{\pi^2(1+r)}{4(1-r)}-\frac{1-r^2}{4r^2},
+\]
+which increases with $r$. At $r=j/(j+1)$ it equals
+$(2j+1)(\pi^2-1/j^2)/4>4j$, already using $\pi^2>9$.
+\end{proof}
+
+\subsection{An inclusive index identity}
+
+For nonpole $t$, set
+\[
+ q_m(t)=Y_m(t)/J_m(t),\quad Q(t)=\diag(q_m(t)),\quad
+ Ue_m=e_{m+1},\quad T_x=e^{x(U-U^*)/2}.
+\]
+The Bessel generating function makes $T_x$ unitary, with entries
+$(T_x)_{mn}=J_{m-n}(x)$. Thus \eqref{eq:greenmatrix} reads
+\begin{equation}\label{p2-eq:congruence}
+ S_{k^2}=\frac{\pi r}{2}B_\mu
+       \bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)B_\mu,
+ \qquad B_\mu=\diag(J_m(\mu)),
+\end{equation}
+as a quadratic-form identity on finite sequences. It is not an
+infinite-dimensional congruence by a boundedly invertible $B_\mu$.
+For fixed finite support the series converges absolutely: the
+large-order formulas in \cite[Section~10.19(i)]{p2-DLMF} give a geometric
+factor $d^{2|m|}$ times a polynomial. Strict containment guarantees
+$d<1$.
+
+\section{Route 1: a pole-free retained-phase inequality}
+\label{p2-sec:cayley}
+
+\subsection{Continuous phases and their exact normalization}
+
+For $n\ge0$, choose the continuous phase of the Hankel function by
+\[
+ J_n(t)+iY_n(t)=|J_n(t)+iY_n(t)|e^{i\theta_n(t)},\qquad
+ \theta_n(0+)=-\pi/2.
+\]
+Define, for $m\in\Z$,
+\begin{equation}\label{p2-eq:phase-defs}
+ b_m(t)=\theta_{|m|}(t)/\pi+\tfrac12,\quad
+ \mathcal B(t)=\sum_m b_m(t),\quad
+ c_m(t)=\frac{Y_m(t)-iJ_m(t)}{Y_m(t)+iJ_m(t)}.
+\end{equation}
+Then
+\begin{equation}\label{p2-eq:phase-identities}
+ c_m(t)=e^{2\pi i b_m(t)},\qquad
+ b_m'(t)=\frac{2}{\pi^2t\bigl(J_m(t)^2+Y_m(t)^2\bigr)}>0.
+\end{equation}
+The Wronskian gives the derivative. The identity for $c_m$ follows
+from $c_m=-(J_m+iY_m)/(J_m-iY_m)$. This minus sign matters.
+All sums in \eqref{p2-eq:phase-defs} converge locally uniformly for
+positive $t$ by fixed-argument large-order Bessel estimates.
+
+\subsection{The finite-dimensional identity}
+
+The elementary inequality
+\begin{equation}\label{p2-eq:minorant0}
+ 0\le p_0(\phi):=\tfrac43(1-\cos\phi)\le\phi,
+ \qquad 0\le\phi<2\pi,
+\end{equation}
+therefore gives
+\begin{equation}\label{p2-eq:finitebound}
+ \nneg(A-B)\ge\Tr f(B)-\Tr f(A)
+ +\frac1{3\pi}\norm{\mathfrak C(A)-\mathfrak C(B)}_{\rm HS}^2.
+\end{equation}
+For completeness, $\phi-p_0(\phi)$ increases on $[\pi,2\pi]$.
+Its only possible nonendpoint minimum on $[0,\pi]$ is at
+$\beta=\pi-\arcsin(3/4)$, where its value is
+$\beta-(4+\sqrt7)/3>0$. The elementary bounds
+$\arcsin(3/4)<7/8$, $\pi>25/8$, and $\sqrt7<11/4$ verify this.
+
+\subsection{Why the infinite-dimensional passage is legitimate}
+
+Apply \eqref{p2-eq:finitebound} to the form compressions $A_M,B_M$ of
+$A=T_x^*Q(k)T_x$, $B=Q(\mu)$ to $|m|\le M$. The finite Bessel
+diagonal in \eqref{p2-eq:congruence} is invertible at regular $\mu$, so
+$\nneg(S)\ge\nneg(A_M-B_M)$. The form-core lemma gives strong
+resolvent convergence and hence strong convergence of Cayley transforms
+extended by the identity on the omitted coordinates. Min--max, with
+eigenvalues ordered from above, gives
+\[
+ \Tr f(A_M)\le\Tr f(A)=\Tr f(Q(k)),\qquad
+ \Tr f(B_M)\longrightarrow\Tr f(Q(\mu)).
+\]
+Lower semicontinuity of the Hilbert--Schmidt norm then passes
+\eqref{p2-eq:finitebound} to the limit. This argument does not commute
+compression with functional calculus and does not require a
+self-adjoint realization of the formal difference $A-B$.
+
+\begin{proposition}[Retained-phase count]\label{p2-prop:retained}
+For every strictly contained eccentric annulus and every $k>0$,
+\begin{equation}\label{p2-eq:retained}
+ N_{r,d}(k^2)\le\mathcal B(k)-\mathcal B(\mu)
+ -\frac1{3\pi}\norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The preceding limit argument and \eqref{eq:index} prove the claim at
+regular endpoints. The large-order tails are locally uniform;
+$C(t)-I$ is trace-norm continuous, $\mathcal B$ is continuous, and
+$T_x$ is norm-continuous. Approach any exceptional $k$ from above at
+fixed $r,d$. The physical right limit is the inclusive count.
+\end{proof}
+This proof is included to expose the analytic dependency. Its operator
+core and endpoint steps deserve independent checking before any final
+claim of a completed theorem.
+
+\section{Route 1: the quantitative correlation problem}
+\label{p2-sec:correlation}
+
+Define
+\begin{align}
+ a_m(t)&=c_m(t)-1,&
+ \mathcal A(t)&=\sum_m|a_m(t)|^2,\nonumber\\
+ R_\ell(k,\mu)&=\sum_m a_m(k)\overline{a_{m-\ell}(\mu)},&
+ L_\ell(k,\mu)&=\sum_m|c_m(k)-c_{m-\ell}(\mu)|^2.
+ \label{p2-eq:correlationdefs}
+\end{align}
+These absolutely convergent expressions satisfy
+\begin{equation}\label{p2-eq:Lcorrelation}
+ L_\ell=\mathcal A(k)+\mathcal A(\mu)-2\Rea R_\ell.
+\end{equation}
+Expanding the matrix entries in \eqref{p2-eq:retained} gives the exact
+identity
+\begin{equation}\label{p2-eq:weighted}
+ \norm{C(k)T_x-T_xC(\mu)}_{\rm HS}^2
+ =\sum_{\ell\in\Z}J_\ell(x)^2L_\ell(k,\mu)
+ \ge\inf_{\ell\in\Z}L_\ell(k,\mu).
+\end{equation}
+Tonelli applies and $\sum_\ell J_\ell(x)^2=1$.
+
+\subsection{The residual set, without unprovided certificates}
+
+\begin{target}[All-shift budget on residual shells]\label{p2-target:shift}
+For every $(j,r)\in\mathcal R$, with $k=k_j(r)$ and $\mu=rk$,
+\begin{equation}\label{p2-eq:shift-target}
+ \inf_\ell L_\ell(k,\mu)
+ >3\pi\bigl(\mathcal B(k)-\mathcal B(\mu)-j\bigr).
+\end{equation}
+Equivalently,
+\begin{equation}\label{p2-eq:correlation-target}
+ \sup_\ell\Rea R_\ell(k,\mu)
+ <\frac{\mathcal A(k)+\mathcal A(\mu)
+       -3\pi[\mathcal B(k)-\mathcal B(\mu)-j]}2.
+\end{equation}
+\end{target}
+This is a sufficient strengthening of \Polya, not an equivalent
+statement. If the right side of \eqref{p2-eq:shift-target} is negative,
+nonnegativity of the left side already suffices. A nonnegative excess
+is where its quantitative content lies.
+
+\begin{corollary}[Exact conditional completion of Route 1]
+\label{p2-cor:routeone}
+Target~\ref{p2-target:shift}, together with the proved reductions above,
+implies strict \Polya\ for every eccentric annulus at every rank.
+\end{corollary}
+
+\subsection{The new mechanism: two turning edges}
+
+The scattering sequence has transition regions near $m=\pm t$.
+The two factors in $R_\ell$ therefore have edges near
+$\pm k$ and $\ell\pm\mu$. Since $k>\mu$, translating one pair into
+alignment separates the other pair. This geometric observation is a
+heuristic until converted into the size required by
+\eqref{p2-eq:correlation-target}; mere nonalignment proves no budget.
+
+\paragraph{Integrable probability as a tool, not an identification.}
+Discrete integrable operators admit Riemann--Hilbert descriptions of
+their resolvents \cite{p2-Borodin}. Bessel kernels in random partition
+models exhibit bulk and Airy-edge transitions \cite{p2-BOO}; merging
+singularities can require uniform special-function parametrices
+\cite{p2-CK}. The present Hankel-quotient sequence has not been shown to
+be any of those kernels. The first algebraic question is whether the
+three-term Bessel recurrence gives a finite displacement-rank or
+Christoffel--Darboux closure for $R_\ell$, possibly after augmenting
+the sequence by neighboring Hankel ratios. Derive that identity before
+committing to a Riemann--Hilbert construction. If the quotient
+normalization prevents closure, direct oscillatory estimates remain
+available and may be simpler.
+
+\subsection{A thin-shell model that can be proved and tested}
+
+For fixed $\delta>0$ and integer $\ell$, the proposed leading model is
+\begin{equation}\label{p2-eq:model}
+ \frac{L_\ell(k,k-\delta)}k\longrightarrow
+ \mathcal L_\ell(\delta)
+ :=4-2\int_0^\pi
+       \cos(2\delta\sin\theta-2\ell\theta)\sin\theta\dd\theta.
+\end{equation}
+The passage from exact Bessel phases to this limit is an analytic task;
+the properties of the displayed model below are elementary.
+
+\section{Route 1: a quantitative program with a verifiable endpoint}
+\label{p2-sec:routeone-plan}
+
+\begin{target}[A phase-sum derivative bound]\label{p2-target:Bprime}
+Find an explicit $T\ge1$ such that
+\begin{equation}\label{p2-eq:Bprime}
+ \mathcal B'(t)\le t/2+1\qquad(t\ge T).
+\end{equation}
+\end{target}
+One can attack this through \eqref{p2-eq:phase-identities}, uniform
+Hankel modulus bounds, and Euler--Maclaurin with an Airy transition
+region. Nicholson-type integral formulas are another option.
+Separate estimates on $\mathcal B(k)$ and $\mathcal B(\mu)$ with
+uncontrolled remainders do not replace a difference estimate on short
+shells.
+
+\begin{target}[Microscopic shells]\label{p2-target:micro}
+Find an explicit $K_0$ such that, for $k\ge K_0$ and
+$0<\delta\le1/4$,
+\begin{equation}\label{p2-eq:micro}
+ \inf_\ell L_\ell(k,k-\delta)\ge2k\delta^2.
+\end{equation}
+\end{target}
+A useful decomposition is to prove, at sufficiently large frequencies,
+\begin{align}
+ \sum_m|c_m'(t)|^2&\le8t,\label{p2-eq:speed-target}\\
+ \inf_{\ell\ne0}L_\ell(k,k)&\ge2k,\label{p2-eq:equal-target}\\
+ L_0(k,k-\delta)&\ge2k\delta^2\quad(0<\delta\le1/4).
+ \label{p2-eq:center-target}
+\end{align}
+These are themselves unproved targets. They imply \eqref{p2-eq:micro}:
+Minkowski bounds the centered difference by $\delta\sqrt{8k}$, while
+for $\ell\ne0$ the triangle inequality gives
+\[
+ \sqrt{L_\ell(k,k-\delta)}
+ \ge\sqrt{2k}-\delta\sqrt{8k}\ge\sqrt{k/2}.
+\]
+The resulting $k/2$ is larger than $2k\delta^2$.
+For \eqref{p2-eq:center-target}, combine lower bounds for the phase
+velocity on a fixed central angular interval with an upper bound on
+its rotation over length $1/4$. This prevents cancellation inside the
+integral of $c'_m$. No false global zero-shift minimization is needed.
+
+\begin{target}[Nonmicroscopic residual shells]\label{p2-target:macro}
+Find explicit $c_0>0$ and $K_1$ such that every disk-residual shell
+with $k\ge K_1$ and $\delta\ge1/4$ satisfies
+\begin{equation}\label{p2-eq:macro}
+ \inf_\ell L_\ell(k,k-\delta)\ge c_0 k.
+\end{equation}
+\end{target}
+The proof should cover bounded $(\delta,\ell)$ by the model above,
+unbounded but sublinear shifts by uniform mixed-phase estimates,
+turning-edge collisions by an Airy analysis, and shifts comparable to
+or larger than $k$ by support separation and evanescent tails. Each
+range needs explicit constants if it is to support a finite
+certificate.
+
+\paragraph{Preferred simpler package after reflection.}
+It is enough to prove the following two estimates instead:
+\begin{align}
+ \inf_{n\ne0}L_n(t,t)&\ge c_Gt\quad(t\ge T_G),\label{p2-eq:Gtarget}\\
+ L_0(k,k-\delta)&\ge c_Ck
+ \quad(\delta_0\le\delta\le8C_Dk^{2/3},\ 0<\delta<k,\ k\ge T_C).
+ \label{p2-eq:Ctarget}
+\end{align}
+Here $c_G,c_C>0$ and all thresholds are explicit; both displayed
+estimates are unproved targets. Choose
+$0<\delta_0\le\min\{1/4,\sqrt{c_G/8}\}$. The reflection lemma gives
+$L_\ell(k,\mu)\ge c_Gk/4$ for $\ell\ne0$. Together with a centered
+microscopic estimate $L_0\ge2k\delta^2$, this yields the microscopic
+all-shift estimate for $\delta\le\delta_0$, and the nonmicroscopic
+estimate with $c_0=\min\{c_C,c_G/4\}$ for $\delta\ge\delta_0$.
+The proof of Proposition~\ref{p2-prop:tail} is unchanged with the split
+$\delta_0$ in place of $1/4$. When using the bulk proof below, take
+its frequency threshold at least
+$\max\{T_G,T_C,20,2T_{\rm bulk},2T,(16C_D)^3,1\}$ and additionally
+require \eqref{p2-eq:effectiveK}. A different proved centered estimate
+may replace $20,2T_{\rm bulk}$ by its own explicit threshold.
+The speed estimate
+\eqref{p2-eq:speed-target} is then optional.
+
+An available qualitative disk remainder has the form
+\begin{equation}\label{p2-eq:diskremainder}
+ D(t)=t^2/4-t/2+\mathcal E_D(t),\qquad
+ |\mathcal E_D(t)|\le C_D(1+t^{2/3}),\quad t>0,
+\end{equation}
+for some finite $C_D$; see \cite{p2-CdV}. Producing a numerical valid
+$C_D$ is a separate effective task. On the disk-residual set,
+\begin{equation}\label{p2-eq:residualthin}
+ \delta\le4C_D(1+k^{2/3})\le8C_Dk^{2/3}\quad(k\ge1).
+\end{equation}
+Indeed disk subtraction has leading value $j-\delta/2$ on an exact
+shell. Thus residual high-frequency shells become thin; macroscopic
+fixed radii do not remain in the difficult set forever.
+
+\begin{proposition}[A concrete high-frequency closure]\label{p2-prop:tail}
+Assume Targets~\ref{p2-target:Bprime}--\ref{p2-target:macro}. If
+$k\ge\max\{K_0,K_1,2T,(16C_D)^3,1\}$ and
+\begin{equation}\label{p2-eq:effectiveK}
+ k^{1/3}>24\pi C_D/c_0,
+\end{equation}
+then every exact-rank disk-residual shell satisfies strict \Polya.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{p2-eq:residualthin} implies $\mu\ge k/2\ge T$.
+Integrating \eqref{p2-eq:Bprime} gives
+$\mathcal B(k)-\mathcal B(\mu)-j\le\delta$.
+If $\delta\le1/4$, then
+$k\delta=4j/(1+r)>2j\ge6$, and
+$2k\delta^2/(3\pi)>\delta$.
+If $\delta\ge1/4$, then
+$c_0k/(3\pi)>8C_Dk^{2/3}\ge\delta$ by
+\eqref{p2-eq:effectiveK}. In either case \eqref{p2-eq:shift-target} holds.
+\end{proof}
+This proposition identifies a finite list of quantitative obligations.
+It proves none of the three research targets. A different derivative
+constant or correlation coefficient is acceptable if the displayed
+budget is recalculated. An ineffective eventual estimate gives no
+usable finite enumeration.
+
+\subsection{Fallbacks that preserve more information}
+
+If \eqref{p2-eq:shift-target} fails rigorously at an uncovered shell,
+first retain the actual weights in \eqref{p2-eq:weighted}. Their exact
+constraints include
+\begin{equation}\label{p2-eq:walk}
+ \sum_\ell J_\ell(x)^2e^{i\ell\theta}
+ =J_0\bigl(2x\sin(\theta/2)\bigr),\qquad
+ \sum_\ell\ell^2J_\ell(x)^2=x^2/2,\qquad 0\le x<\delta.
+\end{equation}
+The identities follow from Bessel addition and differentiation
+\cite[Section~10.23]{p2-DLMF}. These are the probabilities of a
+nearest-neighbor continuous-time quantum walk, up to a harmless phase
+gauge \cite{p2-Konno}. A moment or positive-definite-function dual may
+bound their weighted correlation more sharply than its worst shift.
+This requires a new inequality; arbitrary probability weights do not
+encode \eqref{p2-eq:walk}.
+
+\subsection{Finite closure after a genuinely effective tail}
+
+\section{Tests, certification, and known traps}
+\label{p2-sec:tests}
+
+\subsection{Route 1 tests that can reject an estimate}
+\begin{enumerate}
+\item Sweep exact shells $k=2\sqrt{j/(1-r^2)}$, $\mu=rk$ and compute
+the disk residual before testing a new screen. Distinguish failure
+outside $\mathcal R$ from failure on a genuinely required shell.
+\item Verify the reflection inequality as a sign and indexing check,
+then prove the one-frequency gap and centered bounds. Do not replace
+the minimizing shift by zero. An instructive regression shell is
+$j=80,r=49/50$: independently checking $L_0>615$ and $L_1<196$ tests
+the implementation, with analytic tails required before claiming
+these inequalities as a certificate.
+\item Test $\mathcal B'(t)-t/2$, the bulk velocity
+\eqref{eq:bulkvelocity}, and $L_n(t,t)/t$ in transition ranges.
+Sampled success chooses a proof target but proves no uniform bound.
+\item If an all-shift failure survives rigorous enclosure on an
+uncovered shell, test the actual weights and oriented minorant there.
+This separates worst-shift loss, chordal-phase loss, and deeper
+obstructions.
+\end{enumerate}
+
+\subsection{Mechanisms that must not be silently reused}
+\begin{enumerate}
+\item \emph{Scalar phases.} The concentric count minimizes each angular
+phase separately. An eccentric scalar-threshold bound requires one
+common phase; sum and infimum cannot be interchanged. Uniform phase
+averaging and low-degree weights can fail while the physical domain
+passes. Retained relative phases are different data.
+\item \emph{Unpaid operator information.} Positivity of a generator,
+an exact area trace, or a positive remainder supplies no required
+quantitative size. Finite angular rank is infinite rank when the
+radial variable remains unrestricted.
+\item \emph{Return determinants.} The concentric multiplier
+\[
+ \mathcal R_m(k)=
+ \frac{H_m^{(1)}(k)H_m^{(2)}(rk)}
+      {H_m^{(2)}(k)H_m^{(1)}(rk)}
+\]
+tends to one superexponentially with $|m|$. Thus $I-\mathcal R$ is
+compact and not an ordinary Fredholm characteristic on the infinite
+angular space. An Abel regularization does not automatically have a
+finite physical limit. A new normalization and a signed quantitative
+count would both be necessary.
+\item \emph{Numerical direction.} Conforming Ritz eigenvalues are
+upper bounds. Absence of a numerical violation proves no exclusion.
+Negative boundary trial spaces and validated spectral lower bounds
+serve different purposes as specified above.
+\end{enumerate}
+
+\section{Execution order and completion criteria}
+\label{p2-sec:execution}
+
+\subsection{First bounded investigations}
+\begin{enumerate}
+\item Independently check the boundary index, finite Cayley identity,
+form-core passage, and reflection reduction. Check resonant counts by
+the stated one-sided limits.
+\item Prove an explicit bulk velocity enclosure such as
+\eqref{eq:bulkvelocity}, derive the microscopic centered estimate,
+then attack the one-frequency shift gap \eqref{p2-eq:Gtarget}.
+\item Prove a centered order-$k$ lower bound on nonmicroscopic residual
+shells. Discard inconvenient modes by positivity before introducing
+a global Airy analysis. Make the phase-sum derivative and disk
+remainder effective, then compute the actual cap in
+Proposition~\ref{p2-prop:tail}.
+\item Close every remaining radius cell and rank with complete angular,
+shift, and endpoint enclosures. If the all-shift screen fails on a
+required shell, retain the actual weights or oriented relative phases
+and identify which quantitative loss must be repaired.
+\end{enumerate}
+
+\subsection{What constitutes completion}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.75\textwidth}}
+\toprule
+Method & Required closure\\
+\midrule
+\endhead
+Direct & Prove \eqref{p2-eq:shift-target}, or its actual-weight or
+oriented-phase replacement, on every shell in $\mathcal R$.
+The other cases have the stated elementary exclusions.\\[3pt]
+Hybrid & Prove an effective tail with justified constants, then
+provide a finite closed radius-cell cover of every remaining rank,
+with all Bessel, angular, shift, and endpoint enclosures. Continuity
+alone does not imply that a sufficient-screen verifier terminates.\\
+\bottomrule
+\end{longtable}
+A positive remainder without its required size, an equivalent
+reformulation, or another successful finite sample is not a completion.
+
+\subsection{Required output of the next investigation}
+Return a precise proved lemma or rigorously refuted proposed lemma,
+including hypotheses and constants. For a partial result give the
+first remaining implication and exact uncovered set. Retain every
+angular order, all reproduction parameters, and analytic truncation
+bounds. Distinguish floating diagnostics, interval arithmetic,
+the analytic comparison, and formal verification. An abstract matrix
+countermodel outside the circular-domain class refutes only its stated
+abstraction.
+
+\section*{Handoff}
+\addcontentsline{toc}{section}{Handoff}
+\begin{description}
+\item[Objective and exact claim.]
+Prove or disprove $\pi(1-r^2)\lambda_j\ge4\pi j$ for every domain
+\eqref{eq:domain} and rank, distinguishing the strict strengthening.
+\item[Status.]
+Full eccentric \Polya\ remains open. The boundary and reflection
+reductions are supplied with proofs; quantitative correlation budgets
+are explicitly unproved targets.
+\item[Domain and conventions.]
+One strictly interior circular Dirichlet hole; outer radius one;
+Friedrichs operator; all ordered multiplicities; inclusive physical
+count and strictly negative boundary index.
+\item[Inputs and dependencies.]
+The stated external facts, standard Bessel identities, and the
+explicit analytic foundations. No companion source or numerical
+archive is required.
+\item[First unresolved implication.]
+Effective phase-sum, centered-distance, and same-frequency shift
+bounds, or a stronger actual-weight or oriented-phase substitute,
+must pay the exact counting excess.
+\item[Failed mechanisms and scope.]
+Separate angular phase choices, unconditional zero-shift minimization,
+unbounded Bessel inversion, and unpaid return determinants do not
+supply the desired estimate.
+\item[Artifacts and numerical evidence.]
+This standalone roadmap contains and assumes no executed
+all-parameter certificate. Regression parameters are test instructions.
+\item[Checks and limits.]
+The exact reductions and model calculations are written out for
+independent checking. Compilation checks document construction,
+not the unproved targets or the external theorems.
+\item[Next decisive tasks.]
+Prove an effective nonzero-shift gap and centered microscopic bound,
+then an explicit upper phase-sum budget and a usable residual tail.
+\end{description}
+
+\begin{thebibliography}{99}
+
+\bibitem{p2-FLPSann}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{\Polya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2}.
+Theorem~1.1 concerns concentric annuli.
+
+\bibitem{p2-TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet \Polya\ Inequality for Simply Connected Planar
+Domains}, preprint,
+\href{https://arxiv.org/html/2610.13139v1}{arXiv:2610.13139v1}.
+Theorem~1.2 is the simply connected open-domain input.
+
+\bibitem{p2-DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/}{dlmf.nist.gov}.
+Sections~10.5 (Wronskians), 10.9 (integrals), 10.12 (generating
+functions), 10.19 (large-order asymptotics), 10.21 (zeros), and
+10.23 (addition theorems).
+
+\bibitem{p2-CdV}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+S\'eminaire de th\'eorie spectrale et g\'eom\'etrie
+\textbf{29} (2010--2011), 1--13;
+\href{https://arxiv.org/abs/1104.2233}{arXiv:1104.2233}.
+Only existence of a frequency remainder of order $t^{2/3}$ is used
+before effectivization.
+
+\bibitem{p2-Borodin}
+A.~Borodin, \emph{Riemann--Hilbert problem and the discrete Bessel
+kernel}, \href{https://arxiv.org/abs/math/9912093}{arXiv:math/9912093}.
+No identity with the present correlation is assumed.
+
+\bibitem{p2-BOO}
+A.~Borodin, A.~Okounkov and G.~Olshanski,
+\emph{Asymptotics of Plancherel measures for symmetric groups},
+J. Amer. Math. Soc. \textbf{13} (2000), 481--515;
+\href{https://arxiv.org/abs/math/9905032}{arXiv:math/9905032}.
+
+\bibitem{p2-CK}
+T.~Claeys and I.~Krasovsky,
+\emph{Toeplitz determinants with merging singularities},
+Duke Math. J. \textbf{164} (2015), 2897--2987;
+\href{https://arxiv.org/abs/1403.3639v4}{arXiv:1403.3639v4}.
+Its transition methods are proposed tools rather than an applicable
+eccentric counting theorem.
+
+\bibitem{p2-Konno}
+N.~Konno, \emph{Limit theorem for continuous-time quantum walk on
+the line}, Phys. Rev. E \textbf{72} (2005), 026113;
+\href{https://arxiv.org/abs/quant-ph/0408140}{arXiv:quant-ph/0408140}.
+
+\end{thebibliography}
+
+% ==== Part 3: eccentric_route_3_instability.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Route 3 for Dirichlet \Polya\ on eccentric annuli\\[3pt]
+\large Threshold-sensitive shape instability}\addcontentsline{toc}{section}{Route 3 for Dirichlet \Polya\ on eccentric annuli\\[3pt]
+\large Threshold-sensitive shape instability}
+\begin{abstract}
+The objective is the Dirichlet \Polya\ inequality at every rank for a disk
+with one strictly interior circular hole. This roadmap develops the
+threshold-sensitive shape-instability route. It proves a fixed-rank
+compactification, derives an exact two-by-two response criterion at
+simple stationary eigenvalues, and specifies the separate descent
+problem for ordered eigenvalue clusters. Statements called
+\emph{Unproved research target} are proposed closure lemmas, not results.
+The full eccentric-annulus theorem remains open. All definitions and
+arguments needed to start this investigation are included; no companion
+source or dataset is required.
+\end{abstract}
+
+\section{Objective, conventions, and how to use the roadmap}
+\label{p3-sec:objective}
+
+Set
+\begin{equation}\label{p3-eq:ranktest}
+ E_j(r)=\frac{4j}{q},\qquad
+ k_j(r)=2\sqrt{j/q},\qquad \mu_j(r)=rk_j(r),\qquad
+ F_j(r,d)=q\lambda_j(r,d)-4j.
+\end{equation}
+The endpoint distinctions are exact:
+\begin{align}
+ F_j>0&\iff N(E_j)\le j-1,\label{p3-eq:strict-equivalence}\\
+ F_j\ge0&\iff N^<(E_j)\le j-1.\label{p3-eq:weak-equivalence}
+\end{align}
+In particular, $N(E_j)\le j$ is not a proof of weak \Polya.
+All-rank weak \Polya\ is equivalent to $N(E)\le AE/(4\pi)$ for
+every $E>0$; its strict version is equivalent to $N(E)<AE/(4\pi)$.
+
+\paragraph{Logical organization.}
+The radial estimate below and Section~\ref{p3-sec:compactification}
+provide the fixed-rank compactness reduction.
+Sections~\ref{p3-sec:simple}--\ref{p3-sec:clusters} give the exact simple
+and cluster response formulas; their threshold-sensitive instability
+statements remain unproved. Section~\ref{p3-sec:execution} gives an order
+of attack and completion criteria. A failure of a proposed instability
+criterion does not itself disprove \Polya. A certified domain violation
+would resolve the original question and must not be discarded because
+this roadmap concentrates on a proof route.
+
+\subsection{Precisely stated external inputs}
+
+\begin{inputthm}[Concentric annuli]\label{p3-in:concentric}
+For $0<r<1$, the concentric annulus $\{r<|z|<1\}$ satisfies
+$N(k^2)<(1-r^2)k^2/4$ for every $k>0$.
+\end{inputthm}
+This is Filonov--Levitin--Polterovich--Sher
+\cite[Theorem~1.1]{p3-FLPSann}. Their annuli are concentric; no eccentric
+extension is imported.
+
+\begin{inputthm}[Simply connected planar domains]\label{p3-in:simply}
+For every bounded nonempty simply connected planar domain $V$, the
+Friedrichs Dirichlet spectrum satisfies
+$|V|\lambda_j(V)>4\pi j$ for all $j\ge1$.
+\end{inputthm}
+This is the theorem stated in Tang--Wang
+\cite[Theorem~1.2, version~1]{p3-TW}. It is an external preprint input.
+Its absence of a boundary regularity hypothesis is essential when it
+is applied to a tangent crescent. Its proof and reported formalization
+are not independently established by this roadmap.
+
+Standard compact embedding, trace theory on smooth arcs, min--max,
+and analytic perturbation of smooth elliptic families are used with
+their hypotheses specified. Bessel notation in the proposed concentric
+regression tests follows the standard convention in \cite{p3-DLMF}.
+No finite-rank parameter cover, explicit small-hole radius, or
+uncomputed uniform high-frequency theorem is assumed.
+
+\section{A uniform radial bound}
+\label{p3-sec:elementary}
+
+Let $K=B(de_1,r)$ and $\Gamma=\partial K$. The following estimate
+supplies the thin-vertex coercivity needed for fixed-rank compactness.
+
+\begin{lemma}[Radial exclusion]\label{p3-lem:radial}
+For $0<r<1$ and $d\le1-r$,
+\begin{equation}\label{p3-eq:radial}
+ \lambda_1(r,d)\ge\frac{\pi^2}{4(1-r)^2}-\frac1{4r^2}.
+\end{equation}
+Consequently, for every integer $j\ge1$,
+\begin{equation}\label{p3-eq:radialrank}
+ r\ge\frac{j}{j+1}\quad\Longrightarrow\quad q\lambda_1>4j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use polar coordinates about $de_1$. The outer endpoint of a ray is
+$R_d(\theta)=-d\cos\theta+\sqrt{1-d^2\sin^2\theta}$, and its material
+width is at most $1+d-r\le2(1-r)$. For $v=\sqrt\rho\,u$,
+\[
+ \int_r^{R_d}\rho|u_\rho|^2\dd\rho
+ =\int_r^{R_d}\left(|v_\rho|^2-\frac{|v|^2}{4\rho^2}\right)\dd\rho.
+\]
+Apply interval Poincar\'e and discard angular energy. Density proves
+\eqref{p3-eq:radial}. Its normalized right-hand side is
+\[
+ \frac{\pi^2(1+r)}{4(1-r)}-\frac{1-r^2}{4r^2},
+\]
+which increases with $r$. At $r=j/(j+1)$ it equals
+$(2j+1)(\pi^2-1/j^2)/4>4j$, already using $\pi^2>9$.
+\end{proof}
+
+\section{Route 3: compactification at each fixed rank}
+\label{p3-sec:compactification}
+
+\subsection{The boundary families and their spectral limits}
+
+\begin{lemma}[Continuity through tangency]\label{p3-lem:tangent}
+If $r_n\to r_*\in(0,1)$ and $d_n\to1-r_*$ with
+$d_n\le1-r_n$, then every fixed ordered Dirichlet eigenvalue tends to
+the corresponding eigenvalue of $\Om_{r_*}^{\rm tan}$.
+\end{lemma}
+\begin{proof}
+Zero extend into $\D$. The key trace-space fact, also at tangency, is
+\begin{equation}\label{p3-eq:tracespace}
+ H^1_0(\D\setminus\overline{B(z,r)})
+ =\{u\in H^1_0(\D):u=0\text{ a.e. in }B(z,r)\}.
+\end{equation}
+One inclusion is immediate. For the other, the global $H^1$ extension
+has zero trace on both smooth arcs away from contact. First truncate
+$u$ to be bounded. Remove the contact point with a logarithmic cutoff
+zero within distance $\varepsilon^2$ and one beyond $\varepsilon$;
+its energy is $2\pi/\log(1/\varepsilon)$. Boundedness controls the
+product with its gradient, and absolute continuity of the energy
+controls the remaining localized terms. Approximate in smooth boundary
+charts away from contact, then remove the truncation. This proves
+\eqref{p3-eq:tracespace}.
+
+Every compactly supported smooth trial function in the limiting
+crescent eventually belongs to the varying domains. Conversely, weak
+$H^1_0(\D)$ limits from those domains vanish on every compact subset
+of the limiting hole. Equation~\eqref{p3-eq:tracespace} puts them in the
+limiting Dirichlet space. These are the Mosco conditions. Compact
+embedding into $L^2(\D)$ and min--max give ordered eigenvalue
+convergence: the first $j$ zero-extended eigenfunctions have strongly
+converging $L^2$ subsequences and remain orthonormal. No simplicity is
+assumed.
+\end{proof}
+Smooth-domain continuity handles concentricity and separated interior
+parameters. Lemma~\ref{p3-lem:radial} gives
+\begin{equation}\label{p3-eq:thincoercivity}
+ q\lambda_j(r,d)\longrightarrow+\infty\quad(r\uparrow1)
+\end{equation}
+uniformly in $d\le1-r$, for every fixed $j$.
+
+\begin{proposition}[An interior minimizing counterexample]
+\label{p3-prop:minimizer}
+If $F_j<0$ at one eccentric annulus, then $F_j$ has a global minimum
+with negative value at parameters
+\begin{equation}\label{p3-eq:interior}
+ 0<r<1,\qquad 0<d<1-r.
+\end{equation}
+The same assertion holds with ``nonpositive'' in place of ``negative''
+if $F_j\le0$ somewhere.
+\end{proposition}
+\begin{proof}
+A minimizing sequence cannot approach $r=1$ by
+\eqref{p3-eq:thincoercivity}. Every other parameter-boundary subsequence
+has the spectral limit established above, and $F_j>0$ at that limit
+by the external boundary-family inputs. A sequence with nonpositive
+limiting value cannot escape the eccentric interior. Compactness and
+interior continuity give the minimum.
+\end{proof}
+
+\begin{target}[Weak interior-minimum exclusion]\label{p3-target:minweak}
+For every $j$, no $F_j$ has an interior local minimum of negative value.
+\end{target}
+With Proposition~\ref{p3-prop:minimizer}, this proves weak \Polya.
+Replacing ``negative'' by ``nonpositive'' proves the strict version.
+Equality is a separate obligation. This argument works rank by rank
+and requires no simultaneous finite rank cap.
+
+\section{Route 3: exact circle derivatives at a simple eigenvalue}
+\label{p3-sec:simple}
+
+Fix an interior geometry and a real normalized eigenfunction $u$ with
+simple eigenvalue $\lambda=\lambda_j$. On the inner circle write
+\[
+ z=de_1+r(\cos\theta,\sin\theta),\quad
+ \nu=-(\cos\theta,\sin\theta),\quad p=\partial_\nu u.
+\]
+Here $\nu$ is the material's outward normal. Consider the actual affine
+circle path
+\begin{equation}\label{p3-eq:circlepath}
+ r_t=r+t\alpha,\qquad d_t=d+t\beta,\qquad
+ v(\theta)=\alpha+\beta\cos\theta.
+\end{equation}
+Its inner normal speed is $-v$. Set
+\[
+ I_0=\int_\Gamma p^2\dd s,\qquad
+ I_1=\int_\Gamma\cos\theta\,p^2\dd s.
+\]
+Hadamard's formula \cite{p3-Grinfeld} gives
+\begin{equation}\label{p3-eq:firstshape}
+ \lambda'=\alpha I_0+\beta I_1,\qquad
+ F_j'=\alpha(qI_0-2r\lambda)+\beta qI_1.
+\end{equation}
+Simple stationarity is therefore exactly
+\begin{equation}\label{p3-eq:stationarity}
+ I_0=2r\lambda/q,\qquad I_1=0.
+\end{equation}
+Rellich's identity about the outer center reads
+$I_{\rm out}-rI_0-dI_1=2\lambda$. The average squared normal
+derivatives on the two circles thus agree at stationarity. This gives
+neither constant boundary flux nor any rank information.
+
+Let $w=w_{\alpha,\beta}$ be the Eulerian eigenfunction derivative:
+\begin{equation}\label{p3-eq:wproblem}
+ \begin{cases}
+ (-\Delta-\lambda)w=\lambda' u&\text{in }\Om,\\
+ w=vp&\text{on }\Gamma,\\
+ w=0&\text{on }\partial\D,\\
+ \int_\Om uw=0.&
+ \end{cases}
+\end{equation}
+Green's identity gives compatibility, and orthogonality fixes the free
+multiple of $u$. Define
+$q_\lambda(f,g)=\int_\Om(\nabla f\cdot\nabla g-\lambda fg)$.
+
+\begin{proposition}[The exact circle-path Hessian]\label{p3-prop:hessian}
+Along \eqref{p3-eq:circlepath},
+\begin{equation}\label{p3-eq:lambdasecond}
+ \lambda''=2q_\lambda(w,w)
+ -\frac1r\int_\Gamma
+        (\alpha^2+2\alpha\beta\cos\theta+\beta^2)p^2\dd s.
+\end{equation}
+Always,
+\begin{equation}\label{p3-eq:Fsecond}
+ F_j''=q\lambda''-4r\alpha\lambda'-2\alpha^2\lambda.
+\end{equation}
+At simple stationarity,
+\begin{equation}\label{p3-eq:stationaryhessian}
+ F_j''=2q\,q_\lambda(w,w)
+       -\frac{4\lambda(1+r^2)}q\alpha^2-2\lambda\beta^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the fixed angular label and $\tau=(-\sin\theta,\cos\theta)$.
+The material velocity has tangential component $-\beta\sin\theta$.
+The inner normal is constant along this labeling, and the PDE gives
+$\partial_{\nu\nu}u=p/r$ on the boundary. Thus
+\[
+ \dot p=\partial_\nu w-\frac vrp
+                    -\beta\sin\theta\,\partial_\tau p,
+ \qquad \dot{\dd s}=(\alpha/r)\dd s.
+\]
+Differentiate $\lambda'=\int vp^2\dd s$ and integrate the tangential
+term by parts, using $\partial_\tau=r^{-1}\partial_\theta$.
+The geometric terms combine into the integral in
+\eqref{p3-eq:lambdasecond}. Multiplying \eqref{p3-eq:wproblem} by $w$
+gives $q_\lambda(w,w)=\int_\Gamma vp\,\partial_\nu w\dd s$.
+Differentiate $q=1-r^2$ for \eqref{p3-eq:Fsecond}, then use
+\eqref{p3-eq:stationarity} for \eqref{p3-eq:stationaryhessian}.
+\end{proof}
+
+\subsection{A convergent response formula carrying the rank}
+
+\begin{lemma}[Harmonic-lift representation]\label{p3-lem:lift}
+One has $g_j=-\lambda'/\lambda$ and
+\begin{equation}\label{p3-eq:wrepresentation}
+ w=h_\xi+\lambda R_jh_\xi-g_j u.
+\end{equation}
+Moreover,
+\begin{equation}\label{p3-eq:qrepresentation}
+ q_\lambda(w,w)=\int_\Om|\nabla h_\xi|^2
+ +\lambda|g_j|^2
+ +\lambda\sum_{n\ne j}\frac{\lambda_n}{\lambda-\lambda_n}|g_n|^2.
+\end{equation}
+The spectral series converges absolutely.
+\end{lemma}
+\begin{proof}
+Green's identity gives $\lambda g_j=-\int_\Gamma vp^2=-\lambda'$.
+The right side of \eqref{p3-eq:wrepresentation} has the required boundary
+values and orthogonality, and applying $H-\lambda$ in the interior
+gives $-\lambda g_ju=\lambda'u$.
+
+Write $z=w-h_\xi\in H^1_0(\Om)$. Harmonicity gives
+$q_\lambda(h_\xi,z)=-\lambda\ip{h_\xi}{z}$. The coefficients of
+$z$ are $\lambda g_n/(\lambda_n-\lambda)$ for $n\ne j$ and $-g_j$
+at $j$. Substituting in the polarization of $q_\lambda(h_\xi+z)$
+gives \eqref{p3-eq:qrepresentation}. Its high-energy coefficient is
+bounded and $(g_n)\in\ell^2$; the finitely many other denominators
+are nonzero. Spectral limits justify the computation.
+\end{proof}
+
+Let $h_r,h_d$ have inner traces $p,\cos\theta\,p$, respectively,
+and zero outer trace. Define the symmetric matrix
+\begin{equation}\label{p3-eq:responsematrix}
+ \mathcal T_{ab}=\int_\Om\nabla h_a\cdot\nabla h_b
+ +\lambda\sum_{n\ne j}\frac{\lambda_n}{\lambda-\lambda_n}
+                 \ip{h_a}{u_n}\ip{h_b}{u_n},
+ \qquad a,b\in\{r,d\}.
+\end{equation}
+At stationarity $g_j=-2r\alpha/q$. Its contribution in
+\eqref{p3-eq:qrepresentation} cancels the corresponding geometric term,
+and the Hessian becomes
+\begin{equation}\label{p3-eq:matrixhessian}
+ \boxed{\quad \tfrac12D^2F_j
+       =q\mathcal T-\lambda\begin{pmatrix}2&0\\0&1\end{pmatrix}.
+       \quad}
+\end{equation}
+The rank enters through the full resolvent: modes $n<j$ contribute
+positively to $\mathcal T$ and modes $n>j$ negatively.
+
+\begin{target}[Simple subthreshold instability]\label{p3-target:simple}
+At every simple stationary point with $F_j<0$,
+\begin{equation}\label{p3-eq:simpletarget}
+ \lambda_{\min}\bigl(q\mathcal T-\lambda\diag(2,1)\bigr)<0.
+\end{equation}
+\end{target}
+This excludes a negative-valued simple local minimum. The version
+with $F_j\le0$ would also exclude equality minima. Stationarity,
+positivity of a harmonic defect, or instability of an unrelated
+full-boundary functional does not imply this sign.
+
+\subsection{Concrete approaches to the missing sign}
+
+\section{Route 3: ordered clusters and nonsmooth minima}
+\label{p3-sec:clusters}
+
+\subsection{First derivatives at the correct ordered position}
+
+Suppose $\lambda_a=\cdots=\lambda_b=\lambda$, with multiplicity
+$m=b-a+1$, and $j=a+\ell-1$. Take a real orthonormal basis of the
+entire eigenspace and write $p_s=\partial_\nu u_s$ on $\Gamma$.
+Define
+\[
+ (G_0)_{st}=\int_\Gamma p_sp_t\dd s,\qquad
+ (G_1)_{st}=\int_\Gamma\cos\theta\,p_sp_t\dd s.
+\]
+The normalized first-derivative matrix is
+\begin{equation}\label{p3-eq:clustermatrix}
+ M(\alpha,\beta)=\alpha(qG_0-2r\lambda I)+\beta qG_1.
+\end{equation}
+For $t\downarrow0$ along \eqref{p3-eq:circlepath}, the right derivative
+of $F_j$ is the $\ell$th increasingly ordered eigenvalue of $M$.
+A local minimum must satisfy
+\begin{equation}\label{p3-eq:clusternecessary}
+ \lambda_\ell(M(\xi))\ge0\quad\text{for every }\xi\in\R^2.
+\end{equation}
+It is not legitimate to replace this by $M=0$, pick a convenient
+eigenfunction, or average incompatible branches.
+
+\subsection{An explicit pullback retaining its mass matrix}
+
+Fix a reference domain $\Om_0$ at $r_0,d_0$. Choose a smooth cutoff
+$\eta$ equal to one near the inner circle and zero near the outer
+circle, optionally reflection invariant. Put
+\[
+ V_r(z)=\eta(z)(z-d_0e_1)/r_0,\qquad
+ V_d(z)=\eta(z)e_1,\qquad
+ \Phi_{a,b}(z)=z+aV_r(z)+bV_d(z).
+\]
+For small parameters this diffeomorphism maps the circles exactly to
+the desired circles. On the fixed space $H^1_0(\Om_0)$, along
+$\xi=(\alpha,\beta)$ the energy and mass forms are
+\begin{align}
+ a_t(f,g)&=\int\nabla f^TC_t\nabla g,&
+ C_t&=\det(I+tJ)(I+tJ)^{-1}(I+tJ)^{-T},\nonumber\\
+ b_t(f,g)&=\int fg\det(I+tJ),&
+ J&=D(\alpha V_r+\beta V_d).
+ \label{p3-eq:pullback}
+\end{align}
+With $\tau=\Tr J$ and $\Delta=\det J$,
+\begin{align}
+ C'_0&=\tau I-J-J^T,\label{p3-eq:Cfirst}\\
+ C''_0&=2[\Delta I-\tau(J+J^T)+J^2+(J^T)^2+JJ^T],
+ \label{p3-eq:Csecond}\\
+ b'_0(f,g)&=\int\tau fg,\qquad b''_0(f,g)=2\int\Delta fg.
+ \label{p3-eq:massderivatives}
+\end{align}
+The determinant is exactly quadratic in dimension two.
+
+\subsection{Second-order cluster matrices}
+
+\begin{target}[Cluster descent below the threshold]\label{p3-target:cluster}
+At every interior cluster candidate with $F_J<0$, where $J$ is the
+top index of the cluster, some admissible smooth circle path decreases
+the ordered function $F_J$.
+\end{target}
+A first or second-order proof would produce $M(\xi)<0$, or
+$M(\xi)\le0$ with negative-definite second matrix on its zero-slope
+space. A higher-order path is allowed if descent occurs at arbitrarily
+small positive times and its ordered-rank effect is proved. A finite
+comparison reaching a lower value only at a distant endpoint excludes
+a global minimizing counterexample, not necessarily a local minimum;
+it still suffices directly through Proposition~\ref{p3-prop:minimizer}.
+The stated local target and Target~\ref{p3-target:simple} imply
+Target~\ref{p3-target:minweak}, hence weak \Polya.
+
+\section{Tests, certification, and known traps}
+\label{p3-sec:tests}
+
+\subsection{Route 3 tests and certified upper Hessians}
+
+\subsection{Mechanisms that must not be silently reused}
+\begin{enumerate}
+\item \emph{Endpoint minimization.} Small nodal holes can lower
+normalized higher eigenvalues below disk or concentric comparisons.
+Neither unconditional eccentricity monotonicity nor endpoint
+minimization is a permissible premise. This route excludes only minima
+below the rank threshold.
+\item \emph{Stationarity without rank.} Equal average fluxes or a
+negative curvature--Robin direction do not imply
+\eqref{p3-eq:simpletarget}. The actual response, all lower modes, and
+the restricted circle motions matter.
+\item \emph{Numerical direction.} Conforming Ritz eigenvalues are
+upper bounds. Absence of a numerical violation proves no exclusion.
+Negative boundary trial spaces, spectral lower bounds, and upper
+response matrices serve different purposes as specified above.
+\end{enumerate}
+
+\section{Execution order and completion criteria}
+\label{p3-sec:execution}
+
+\subsection{First bounded investigations}
+\begin{enumerate}
+\item Independently check the fixed-rank compactification, circle-path
+acceleration, harmonic-lift representation, and normalized Hessian
+signs. Preserve the distinction between weak and strict targets.
+\item Validate the harmonic lifts and complete low-mode response at
+selected stationary geometries. Try a trace witness for
+\eqref{p3-eq:simpletarget}; require it to permit existing stable points
+above threshold.
+\item Analyze an opposite-parity double crossing with the full mass
+form. If simple instability seems plausible but no cluster mechanism
+emerges, report that gap before claiming a global variational route.
+\item Prove a rank-uniform structural exclusion of subthreshold
+minima, or state precisely which ranks and parameter regions the
+proposed sign theorem covers. Finite numerical checks require an
+independently justified treatment of the remaining ranks.
+\end{enumerate}
+
+\subsection{What constitutes completion}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.75\textwidth}}
+\toprule
+Target & Required closure\\
+\midrule
+\endhead
+Weak & Exclude every negative-valued interior local minimum,
+including ordered clusters. Fixed-rank compactification then proves
+weak \Polya\ without a common rank cap. A finite comparison that
+excludes every global minimizing counterexample also suffices through
+Proposition~\ref{p3-prop:minimizer}.\\[3pt]
+Strict & Also exclude zero-valued minima, or provide a separate
+equality-impossibility argument.\\
+\bottomrule
+\end{longtable}
+Stationarity without rank information, a negative direction outside
+the admissible circle motions, or a simple-eigenvalue theorem without
+cluster treatment is not a completion.
+
+\subsection{Required output of the next investigation}
+Return a precise proved lemma or rigorously refuted proposed lemma,
+including hypotheses and constants. For a partial result give the
+first remaining implication and exact uncovered set. Retain full
+ordered clusters, parity sectors, mass derivatives, reproduction
+parameters, and truncation bounds. Distinguish floating diagnostics,
+interval bounds, analytic sign proofs, and formal verification.
+An abstract matrix countermodel outside the circular-domain class
+refutes only its stated abstraction.
+
+\section*{Handoff}
+\addcontentsline{toc}{section}{Handoff}
+\begin{description}
+\item[Objective and exact claim.]
+Prove or disprove $\pi(1-r^2)\lambda_j\ge4\pi j$ for every domain
+\eqref{eq:domain} and rank, distinguishing the strict strengthening.
+\item[Status.]
+Full eccentric \Polya\ remains open. Fixed-rank compactification and
+response identities are supplied with proofs. The deficit-sensitive
+Hessian sign and cluster-minimum exclusion are unproved targets.
+\item[Domain and conventions.]
+One strictly interior circular Dirichlet hole; outer radius one;
+Friedrichs operator and all ordered multiplicities. Tangency is used
+only through its justified Dirichlet-space limit.
+\item[Inputs and dependencies.]
+The two precisely stated external boundary-family theorems,
+standard elliptic and perturbation foundations, and the supplied
+proofs. No companion source or numerical archive is required.
+\item[First unresolved implications.]
+The sign in \eqref{p3-eq:simpletarget} and a separate exclusion of
+subthreshold ordered-cluster minima.
+\item[Failed mechanisms and scope.]
+Unconditional endpoint minimization, rank-free flux balance,
+omitted mass derivatives, and simple Hessians that ignore cluster
+cusps do not prove the desired exclusion. A distant lower endpoint
+excludes a global minimum, not necessarily a local minimum.
+\item[Artifacts and numerical evidence.]
+This roadmap assumes no executed all-parameter certificate and
+contains no newly computed spectrum.
+\item[Checks and limits.]
+The compactness, response, and cluster formulas are written out for
+independent checking. Compilation is not a proof audit. The external
+boundary-family results are accepted inputs.
+\item[Next decisive tasks.]
+Find a deficit-sensitive negative witness for the two-by-two response
+matrix and settle the first ordered-cluster case with full mass.
+\end{description}
+
+\begin{thebibliography}{99}
+
+\bibitem{p3-FLPSann}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{\Polya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2}.
+Theorem~1.1 concerns concentric annuli.
+
+\bibitem{p3-TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet \Polya\ Inequality for Simply Connected Planar
+Domains}, preprint,
+\href{https://arxiv.org/html/2610.13139v1}{arXiv:2610.13139v1}.
+Theorem~1.2 is the simply connected open-domain input.
+
+\bibitem{p3-DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/}{dlmf.nist.gov}.
+Sections~10.5 (Wronskians), 10.9 (integrals), 10.12 (generating
+functions), 10.19 (large-order asymptotics), 10.21 (zeros), and
+10.23 (addition theorems).
+
+\bibitem{p3-Grinfeld}
+P.~Grinfeld, \emph{Hadamard's Formula Inside and Out},
+J. Optim. Theory Appl. \textbf{146} (2010), 654--690.
+\href{https://doi.org/10.1007/s10957-010-9681-6}{doi:10.1007/s10957-010-9681-6}.
+
+\bibitem{p3-Kato}
+T.~Kato, \emph{Perturbation Theory for Linear Operators},
+second edition, Springer, reprint 1995.
+\href{https://doi.org/10.1007/978-3-642-66282-9}{doi:10.1007/978-3-642-66282-9}.
+
+\bibitem{p3-LS}
+Y.~Latushkin and S.~Sukhtayev,
+\emph{Hadamard-type formulas via the Maslov form},
+\href{https://arxiv.org/abs/1601.07509}{arXiv:1601.07509}.
+Its star-shaped shrinking-domain setting differs from the present one.
+
+\bibitem{p3-BCCM}
+G.~Berkolaiko, Y.~Canzani, G.~Cox and J.~L.~Marzuola,
+\emph{Spectral minimal partitions, nodal deficiency and the
+Dirichlet-to-Neumann map: the generic case}.
+\href{https://marzuola.web.unc.edu/wp-content/uploads/sites/16865/2022/01/Spectral_minimal_partitions__nodal_deficiency_and_the_Dirichlet_to_Neumann_map.pdf}{Authors' manuscript}.
+Its partition hypotheses and admissible variations require a fresh
+check before transfer to circle motions.
+
+\end{thebibliography}
+
+% ==== Run report (converted from Markdown) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\hypertarget{two-standalone-roadmaps-for-eccentric-annulus-puxf3lya}{%
+\section{Two standalone roadmaps for eccentric-annulus Pólya}\label{two-standalone-roadmaps-for-eccentric-annulus-puxf3lya}}
+
+The two approaches are shifted-correlation estimates and threshold-sensitive interior instability. The full eccentric-annulus conjecture remains open.
+
+The current deliverables are two independent documents:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{eccentric\_route\_1\_correlations.tex} and its 16-page PDF.
+\item
+  \texttt{eccentric\_route\_3\_instability.tex} and its 12-page PDF.
+\end{itemize}
+
+Each TeX source has all macros, foundations, proofs, definitions, route-specific plans, handoff, and bibliography inline. Neither refers to other project files or requires its companion document or a numerical archive. The original combined \texttt{eccentric\_two\_routes.tex} and its PDF are preserved unchanged. Existing project sources outside this directory and central status guides were not edited.
+
+\hypertarget{content-and-mathematical-boundaries}{%
+\subsection{Content and mathematical boundaries}\label{content-and-mathematical-boundaries}}
+
+Route 1 includes disk subtraction, the radial exclusion, the inclusive boundary-index identity, a finite Cayley identity and its form-core passage, and the exact shifted-correlation budget. A reflection reduction proves
+
+\[
+L_\ell(k,\mu)\ge\tfrac14\max\{L_{2\ell}(k,k),L_{2\ell}(\mu,\mu)\},
+\]
+
+using evenness of both phase sequences and orthogonal projection onto the odd subspace. It reduces a coarse high-frequency estimate to one-frequency shift gaps and centered two-frequency distances. Explicit quantitative targets and a conditional effective-tail proposition specify what must still be proved. Integrable probability, actual quantum-walk weights, and oriented phase minorants are available refinements, with no automatic identification with a known integrable kernel.
+
+Route 3 proves the fixed-rank compactification using uniform logarithmic small-hole cutoffs, continuity at tangency, and thin-vertex coercivity. Its external boundary-family inputs are the precisely stated FLPS concentric-annulus theorem and the Tang--Wang simply connected theorem. These external proofs are accepted inputs, not independently audited here.
+
+For a simple stationary eigenvalue, a harmonic-lift representation gives the exact circle-family Hessian
+
+\[
+\tfrac12 D^2[(1-r^2)\lambda_j-4j]
+=(1-r^2)\mathcal T-\lambda_j\operatorname{diag}(2,1),
+\]
+
+with the complete convergent spectral response written out in the TeX. The required deficit-sensitive negative sign is unproved. Ordered clusters receive a separate first- and second-order analysis with the mass derivatives retained; simple-eigenvalue instability is explicitly insufficient for full closure.
+
+The roadmap distinguishes weak Pólya from strict Pólya, a finite comparison excluding a global minimizer from local descent, rigorous numerical bounds from floating diagnostics, and a failure of a sufficient phase screen from a counterexample domain.
+
+\hypertarget{inputs-and-review}{%
+\subsection{Inputs and review}\label{inputs-and-review}}
+
+Relevant sources read or revisited include the complete retained-phase argument, the global eccentric record's shape and first-order-system material, the latest stress-test reports and phase minorant, the common-phase and boundary-index arguments, and the curvature--Robin roadmap. The earlier broad folder synthesis supplies context, not fresh proof verification.
+
+Primary-source checks confirmed the two imported boundary-family theorem statements, the disk Weyl-remainder scope, Bessel integral and addition identities, and the scope of the proposed integrable-probability and shape-perturbation methods. The standalone bibliography identifies the sources and hypothesis limits.
+
+Bounded independent model reviews checked Route 1's reflection, model, core, constants, tail closure and certificate directions, and Route 3's compactification, exact circle acceleration, harmonic response, generalized mass-dependent cluster expansion, and parity. Their actionable corrections were incorporated. Agreement among these reviews is not a mathematical certificate or human referee audit.
+
+No historical certificates, numerical eigensolvers, or Lean builds were rerun. No new all-parameter certificate or numerical counterexample is asserted. The document's regression parameters are proposed independent checks.
+
+The original combined source was copied by itself into a temporary directory and compiled there in three pdfLaTeX passes with shell escape disabled. Its PDF has 24 pages. Its final log has no unresolved references or citations, missing characters, errors, or box warnings; its only package warning concerns the deliberately disabled shell escape. Static checks found 103 unique labels, 73 references, and 12 bibliography entries, with no undefined or duplicate targets. A self-containment scan found no project paths, companion-source imports, or references to central guides. Temporary build files were removed. No detailed visual PDF inspection was performed or required.
+
+\hypertarget{split-into-independent-documents}{%
+\subsection{Split into independent documents}\label{split-into-independent-documents}}
+
+The two approaches are also presented separately below.
+
+Each new source was copied alone into a separate temporary directory and compiled in three pdfLaTeX passes with shell escape disabled. The final outputs are 16 pages for Route 1 and 12 pages for Route 3. Both final logs are free of errors, unresolved citations/references, missing characters, and box warnings. The only package warning concerns disabled shell escape. Static checks found 68 unique labels and 8 cited bibliography entries for Route 1, and 49 unique labels and 7 cited entries for Route 3, with no unresolved dependencies. The split involved no new mathematical audit or spectral computation. Temporary build files were removed.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: provide a self-contained research handoff for two possible proofs of Dirichlet Pólya on every strictly contained eccentric circular annulus, at every ordered rank.
+\item
+  Status: roadmap completed; the full mathematical target remains \textbf{open}. Quantitative correlation budgets, the response-matrix sign, and cluster-minimum exclusion are explicit unproved targets.
+\item
+  Hypotheses and conventions: one circular hole in the unit disk; positive Friedrichs Dirichlet spectrum; all multiplicities; inclusive physical counts and strictly negative boundary indices; tangency only through the justified limit.
+\item
+  Inputs read and canonical dependencies: the internal sources listed above informed the construction; the resulting TeX itself depends only on its stated external mathematical inputs and standard foundations.
+\item
+  Established result or first unresolved implication: the exact reductions and supplied proofs expose the remaining quantitative correlation and rank-sensitive instability lemmas. No theorem-status upgrade for earlier project results is claimed.
+\item
+  Attempts ruled out, with precise obstruction: arbitrary scalar averaging loses phases; zero shift need not minimize the distance; the Bessel congruence has no bounded infinite inverse; a finite angular rank is not a finite cylinder rank; simple Hessians miss cluster cusp minima; a distant lower endpoint does not exclude a local minimum.
+\item
+  Files created or changed: only this directory, containing the original combined TeX/PDF, the two independent TeX/PDF pairs, and this updated report. Temporary compilation files were removed after the checks.
+\item
+  Numerical evidence and unavailable material: no new spectral experiment or inherited numerical certificate is used as a premise. The document provides reproduction formulas and certification requirements for future work.
+\item
+  Checks actually completed and limits: source-level derivations and bounded independent reviews, primary statement checks, reference/citation and self-containment scans, and compilation. These do not prove the unproved targets or independently audit external theorems.
+\item
+  Next decisive calculation or lemma: prove an effective same-frequency nonzero-shift gap and centered microscopic bound; separately derive a deficit-sensitive negative witness for the two-by-two response matrix and settle the first ordered-cluster case.
+\end{itemize}
+
+\end{document}

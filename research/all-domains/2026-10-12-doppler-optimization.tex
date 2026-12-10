@@ -1,0 +1,148 @@
+% Created: 2026-10-12
+% Edited: 2026-11-19, 2026-12-10
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\hypertarget{positive-doppler-family-optimization-12-october-2026}{%
+\section{Positive Doppler family optimization, 12 October 2026}\label{positive-doppler-family-optimization-12-october-2026}}
+
+This investigation searches for an improved universal planar Dirichlet coefficient using the already established nonnegative Doppler dual. It does not address the final Pólya constant 4. The numerical search and the continuum verification are separate steps.
+
+\hypertarget{result}{%
+\subsection{Result}\label{result}}
+
+The repaired witness \texttt{polish43\_repaired.json} has complete continuum verification at tolerance 1/32768. Its exact cost and resulting coefficient are
+
+\[
+C_{\rm new}=\frac{2150618428331}{1649267441664},\qquad
+c_{\rm new}=\frac{4(1-1/32768)}{C_{\rm new}}
+=\frac{6596868440064}{2150618428331}
+=3.0674285838718207\ldots.
+\]
+
+The scalar certificate, combined with the existing Doppler analytic reduction reviewed by the root investigation, gives
+
+\[
+\lambda_k(\Omega)\ge c_{\rm new}\frac{\pi k}{|\Omega|}
+\]
+
+for every nonempty bounded open subset of the plane and every k\textgreater=1. The gain over the previous exact coefficient is approximately 0.000685927750136. This is not full Pólya, and no all-domain Lean formalization was completed.
+
+The original frozen search candidate remains \texttt{polish43\_r04.json}. Its exact cost is
+
+\[
+C=\frac{2150579893163}{1649267441664}=1.3039606790474256\ldots.
+\]
+
+It has 43 nonnegative Doppler weight functions, radial knots spaced by 1/32 on {[}0,6.5{]}, 33 multiplier knots on {[}0,1{]}, and integer spline numerators divided by 2\^{}30. The shifts are the 35 values from -3/4 to 7/2 in steps of 1/8 together with the eight odd sixteenths from -7/16 to 7/16. No additional gradient weight is used.
+
+The original candidate failed the proposed tolerance on the group of q columns 24--26. The corresponding interval receipt and numerical diagnostic are preserved. The repair raises only V's knot numerators at indices 24 and 25 by 2\^{}18, adding height 1/4096 to each hat function. It increases the cost by exactly 49/2097152. Every other datum is identical.
+
+Because both added hat functions are nonnegative, the repaired residual is pointwise no smaller. The 18 successful original groups therefore transfer directly. All three columns of the sole failed group were rechecked individually against the repaired data and passed. \texttt{polish43\_repaired\_complete\_verification.json} verifies all hashes, exact array dominance, and coverage of every column 0 through 54 without omissions or repetitions. The common tail completes q\textgreater0.
+
+The final receipt audit also checks the current driver hashes and all 21 successful receipts. They account for 122,332,990 inspected boxes and 61,167,375 accepted leaves, satisfying the exact binary-tree identity for 1,760 initial boxes. The base partitioned run took approximately 478 seconds; the three repair jobs took 9--14 seconds each. These figures and the final hashes are recorded in \texttt{final\_artifact\_audit.json}.
+
+\hypertarget{inputs-and-mathematical-scope}{%
+\subsection{Inputs and mathematical scope}\label{inputs-and-mathematical-scope}}
+
+The canonical inputs read were the October 2 Doppler report and its \texttt{dop.py}, \texttt{make\_cert.py}, \texttt{fasteval.py}, refinement, polishing, and interval-verification routines, and the October 6 full-spectrum Doppler result. The October 6 companion numerical arrays and scripts were not supplied; no improving full-spectrum certificate was inferred from that record.
+
+The nonnegative dual uses
+
+\[
+V(q)+\sum_\kappa K_{\kappa,W_\kappa}(q,s)
+ +\mu(s)(q^2-s^2)-1\ge-\delta,
+\qquad q>0,\quad 0<s\le1.
+\]
+
+The existing analytic reduction gives coefficient \(4(1-\delta)/C\) once this continuum inequality and the exact cost are established. The root investigation owns the analytic theorem proof and its all-domain scope. This directory supplies search data, exact monotone repair, and interval receipts, not a new analytic reduction or a Lean theorem.
+
+\hypertarget{search-outcomes}{%
+\subsection{Search outcomes}\label{search-outcomes}}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{dense85}: a cold 85-family search with shifts spaced by 1/16 from -3/4 to 9/2 and support radius 9 was stopped after its first recorded round. Its severe unresolved feasibility error made further cold refinement unattractive. This does not show the larger family is mathematically unhelpful.
+\item
+  \texttt{grad35}: ten rounds with the 35-shift family and an explicit nonnegative gradient cap. The gradient weight remained exactly zero in the retained rounded candidates. The final sampled/local residual was about -0.001325, so this run supplied no improved certificate.
+\item
+  \texttt{targeted43}: warm-started from the 35-family constraint pool, adding the eight central half-step shifts. After seven recorded rounds its cost was about 1.303777165, but a narrow sampled violation remained about -0.000677. The next full optimization round was interrupted to prioritize certification.
+\item
+  \texttt{polish43}: five rounds fixing the new Doppler weights and optimizing only V and mu. The final cost was about 1.303960680. Its working grid and 100 diverse local starts suggested an error below 10\^{}-6. A separate denser check subsequently found the much sharper valley described above. Thus the initial sampled feasibility estimate was insufficient.
+\end{itemize}
+
+All histories, rounded candidates, and essential constraint pools are retained. The stable current search scripts include later separator improvements, so earlier logged optimization trajectories are historical receipts, not promises of bitwise reproduction with the final driver.
+
+\hypertarget{numerical-arithmetic-checks}{%
+\subsection{Numerical arithmetic checks}\label{numerical-arithmetic-checks}}
+
+For nonzero shifts, the discovery evaluators now use \(BB'=s^2\): compute the small factor by division instead of subtracting two nearly equal numbers. The initial broad and gradient searches were started before this correction; their decisive recorded violations occurred away from s=0. Final candidate diagnostics use the corrected evaluator.
+
+For \texttt{polish43\_r04.json}, vector, sparse-matrix, and native scalar evaluation were compared at 1,000 random points, including s down to 10\^{}-9. Maximum relative discrepancies were below 9e-16; absolute discrepancies where \textbar R\textbar\textless100 were below 3e-14. These are consistency diagnostics, not interval guarantees. The rounded-data receipt is \texttt{polish43\_r04.sampled-check.json}; the sharper minimum obtained from the worst grid point is recorded in \texttt{polish43\_r04.grid-valley.json}.
+
+\hypertarget{continuum-verification-procedure}{%
+\subsection{Continuum verification procedure}\label{continuum-verification-procedure}}
+
+\texttt{certify43.py} invokes the root investigation's \texttt{computations/verify\_gradient.cpp} with G identically zero. The complete checker source was read here. Its arithmetic checks and the outward-rounded interval construction are separate from the floating-point search evaluator. The compiler flags prohibit fast math and fused contraction. As stated in the source, the checker assumes IEEE binary64 arithmetic and correctly rounded square roots.
+
+The run partitions all q columns 0 through 54 into three-column jobs, with four workers. The compact range is {[}0,55/32{]}, and all 32 initial s intervals cover (0,1{]}. The tail is justified independently by exact arithmetic:
+
+\[
+\min\mu=\frac{71375687}{134217728},\qquad
+\min\mu\left((55/32)^2-1\right)-1
+=\frac{5383796215}{137438953472}>0.
+\]
+
+The driver records the candidate, source, driver, converted-input, executable, and per-job receipt hashes. Converted input and compiled executable live in an automatically removed temporary directory. Every requested column must pass; depth-cap failures are unresolved verification, never a proof of feasibility.
+
+The unrepaired run completed with exactly one failed group, columns 24--26. Its final nonzero exit and assertion are expected and retained; that run by itself is not a certificate. \texttt{repair43.py} creates the precise nonnegative repair, checks the three replacement columns, and joins the preserved original passes only after validating complete coverage. The final successful \texttt{-\/-join} run has no numerical optimization component.
+
+The recorded execution commands were \texttt{python3\ research/all-domains/2026-10-12-doppler-optimization/certify43.py}, \texttt{python3\ research/all-domains/2026-10-12-doppler-optimization/repair43.py}, and after both runs finished, \texttt{python3\ research/all-domains/2026-10-12-doppler-optimization/repair43.py\ -\/-join}. Existing receipts are deliberately not overwritten: running these commands again in this populated directory stops before replacing the evidence. Reproduction should use a separate experiment directory with fresh output paths while retaining the exact candidate data and checker source hashes. A different dyadic tolerance for the unrepaired checker uses \texttt{-\/-delta-den}; its output names are distinct.
+
+Discovery scripts require NumPy and SciPy. They import the canonical October 2 Python routines without modifying them. The temporary shared environment used for discovery is a temporary Python environment; it is not a project dependency or proof artifact. The native discovery evaluator can be built from \texttt{fast\_scalar.cpp} with a standard C++ compiler as a shared library. \texttt{check\_candidate.py} and \texttt{polish\_candidate.py} accept its path through \texttt{-\/-native}.
+
+\hypertarget{handoff}{%
+\subsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: improve the existing universal coefficient by a finite nonnegative Doppler witness; certify a specific continuum scalar inequality and exact cost.
+\item
+  Status: complete computational proof of the scalar certificate, under the arithmetic assumptions stated in the checker; the existing analytic reduction gives the improved universal coefficient above.
+\item
+  Hypotheses, conventions, and domain or data regime: existing planar Dirichlet Doppler reduction; q\textgreater0, 0\textless s\textless=1; dyadic compact nonnegative splines and positive multiplier.
+\item
+  Inputs read and canonical dependencies: October 2 Doppler report/code; October 6 full-spectrum result; root investigation's generalized interval checker and verification driver.
+\item
+  Established result or first unresolved implication: the repaired nonnegative 43-family witness has full interval coverage and exact cost. Full Pólya and a complete all-domain Lean theorem remain unresolved.
+\item
+  Attempts ruled out, with the precise obstruction: sampled feasibility estimates miss narrow intersections of spline-kernel break curves; cold broad-family expansion and an explicit gradient cap did not immediately produce a usable witness.
+\item
+  Files created or changed: this directory only; no canonical files modified.
+\item
+  Numerical evidence and unavailable material: all retained candidates, histories, constraint pools, diagnostics, and interval receipts; missing October 6 numerical companions were not reconstructed.
+\item
+  Checks actually completed and their limits: exact rational cost/tail bookkeeping; independent sampled diagnostics and evaluator agreement; complete interval verification by 18 transferred original groups and three replacement columns; exact hash and coverage join. No exhaustive literature novelty audit or Lean build was performed.
+\item
+  Next decisive calculation or lemma: for further progress, determine the limiting strength of the positive Doppler constraint family or supply a genuinely stronger geometric constraint; further sampled coefficient searches alone would not settle the gap to 4.
+\end{itemize}
+
+\end{document}

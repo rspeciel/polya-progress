@@ -1,0 +1,818 @@
+% Created: 2026-09-25
+% Edited: 2026-10-05, 2026-11-19, 2026-12-08, 2026-12-10
+% Merged from: RESULT.md; QUESTION.md; alternative/RESULT.md; audit/AUDIT.md; diagnostic/README.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\hypertarget{a-certified-improvement-to-3011904759596654-pi}{%
+\section{A certified improvement to 3.011904759596654 pi}\label{a-certified-improvement-to-3011904759596654-pi}}
+
+26 September 2026. The objective is to raise the unrestricted coefficient above 3.006.
+
+\hypertarget{result-and-scope}{%
+\subsection{Result and scope}\label{result-and-scope}}
+
+For every nonempty bounded open set Omega in the plane, with area A, the Friedrichs Dirichlet eigenvalues, ordered with multiplicity, satisfy
+
+\[
+\boxed{\displaystyle
+\lambda_k(\Omega)>
+\frac{64405182087168}{21383538733075}\frac{\pi k}{A}
+=3.011904759596654\ldots\frac{\pi k}{A},\qquad k\ge1.}
+\tag{1}
+\]
+
+No connectedness, boundary regularity, convexity, or topology assumption is added. Equivalently, for every E\textgreater0 the closed counting function satisfies
+
+\[
+N_{\le}(E)<\frac{21383538733075}{16101295521792}\frac{AE}{4\pi}.
+\tag{2}
+\]
+
+\textbf{Evidence status:} the strengthened scalar inequality has passed two independently implemented complete integer-arithmetic continuum verifiers, including an arbitrary-precision implementation and a complete C++ run with arithmetic-overflow and undefined-behavior checks. Its analytic implication for arbitrary bounded open sets has been independently reviewed. This is a computer-assisted proof using the existing analytic reduction, not a Lean formalization or a new literature-priority claim.
+
+The previous coefficient was 12859132084224/4276707746615 = 3.006782984972953... . The increase is approximately 0.005121774623701, or 0.17034\%. The change removes unnecessary slack from the existing exact witness. It introduces no new domain estimate and does not settle full Polya, whose target is 4*pi.
+
+\hypertarget{the-precise-change}{%
+\subsection{The precise change}\label{the-precise-change}}
+
+Use the unchanged rational spline data in \href{2026-09-11-proof-synthesis/data/polya_multishift_data.json}{the original witness}, with SHA-256
+
+\begin{verbatim}
+2da25c118cb750b9f1d13983af740526e1ad69ec0bb9ab935a2e0feba6201269
+\end{verbatim}
+
+The shifts are
+
+\[
+\mathcal T=\{0,1/4,9/16,1,25/16,9/4,49/16,4\}.
+\]
+
+The nine nonnegative continuous functions V and W\_tau are affine between knots i/40, 0\textless=i\textless=120, and zero for r\textgreater=3. The multiplier mu is affine between i/40, 0\textless=i\textless=40. All knot values have denominator 2\^{}30. In particular V(0)=2 and mu\textgreater=1/3. For q,s\textgreater0 set
+
+\[
+a=\sqrt{s^2+\tau},\qquad h_\tau(r)=r(r^2+\tau)W_\tau(r),
+\] \[
+K_\tau(q,s)=\frac{h_\tau(q+a)+h_\tau(|q-a|)}{2q(s^2+\tau)},
+\qquad
+R(q,s)=V(q)+\sum_\tau K_\tau(q,s)+\mu(s)(q^2-s^2)-1.
+\]
+
+The new certificate proves
+
+\[
+R(q,s)\ge-\frac3{10000}\qquad(q>0,\ 0<s\le1),
+\tag{3}
+\]
+
+instead of the previously certified lower bound -1/500. Thus rho increases from 499/500 to 9997/10000. The exact integrated cost stays
+
+\[
+C_0=\int_0^\infty2r\left(V(r)+\sum_\tau W_\tau(r)\right)dr
+=\frac{855341549323}{644245094400}.
+\tag{4}
+\]
+
+Equations (1) and (2) use exactly 4*rho/C0 and C0/rho. The displayed rational numbers, rather than rounded decimals, define the result.
+
+\hypertarget{why-the-scalar-certificate-implies-the-domain-theorem}{%
+\subsection{Why the scalar certificate implies the domain theorem}\label{why-the-scalar-certificate-implies-the-domain-theorem}}
+
+The complete analytic construction is in \href{2026-09-11-proof-synthesis.tex}{the synthesis}, Sections 2-\/-6, and its \href{2026-09-12-multishift-verification.tex\#f-analytic-audit-md}{arbitrary-open-set audit}. The \protect\hyperlink{f-audit-audit-md}{new independent review} checked the full applicable derivation and its dependencies. The relevant argument is recalled here to specify every interface changed by (3).
+
+Let u\_j be a real orthonormal Dirichlet eigenbasis and take the complete cut lambda\_j\textless=E, of size m. Put Q=AE/(4\emph{pi), M=A/(4}pi\^{}2), and s\_j=sqrt(lambda\_j/E). With the unitary Fourier convention
+
+\[
+\widehat u(\xi)=(2\pi)^{-1}\int_\Omega e^{-ix\cdot\xi}u(x)\,dx,
+\]
+
+define the nonnegative radial Fourier densities
+
+\[
+f_j(q)=\frac1{2\pi M}\int_0^{2\pi}
+|\widehat u_j(\sqrt E q\,\omega(\alpha))|^2\,d\alpha.
+\]
+
+Zero extension, Plancherel and ordinary Bessel give
+
+\[
+F(q):=\sum_{j\le m}f_j(q)\le1,\qquad
+\int_0^\infty2qf_j(q)\,dq=Q^{-1},\qquad
+\int_0^\infty2q^3f_j(q)\,dq=s_j^2Q^{-1}.
+\tag{5}
+\]
+
+For completeness, the source of each shifted constraint is the orthonormal family in L\^{}2(Omega) direct-sum L\^{}2(Omega)
+
+\[
+\frac1{\sqrt{2(\lambda_j+t)}}
+\begin{pmatrix}
+D(e^{\pm i\sqrt{\lambda_j+t}\,\theta\cdot x}u_j)\\
+\sqrt t\,e^{\pm i\sqrt{\lambda_j+t}\,\theta\cdot x}u_j
+\end{pmatrix},\qquad D=\partial_x+i\partial_y,
+\tag{6}
+\]
+
+for every fixed t\textgreater=0 and unit direction theta. Both signs are members of the same family. In the form h\_t{[}v,w{]}=\textless Dv,Dw\textgreater+t\textless v,w\textgreater, a modulated eigenfunction with modulation a=+/-sqrt(lambda\_j+t) satisfies (H+t)v=2a\emph{p\_theta}v. Symmetry of p\_theta=-i theta dot grad gives orthogonality when the modulation parameters differ. When they coincide, the coordinate commutator {[}H,theta dot x{]}=-2i*p\_theta gives zero momentum matrix elements inside the eigenspace, and the form norm is 2(lambda\_j+t). These identities hold on the Friedrichs domain by weak product rules; they use no boundary traces. Multiplication by the coordinate and by the smooth modulation preserves H\_0\^{}1 on a bounded set.
+
+At each Fourier frequency the two components in (6) lie in a common one-dimensional vector direction. Bessel tested in that direction therefore has budget M, not 2M. Taking t=tau*E, aligning theta with the Fourier frequency, and angularly averaging yields
+
+\[
+G_\tau(r):=\frac{r^2+\tau}{2}\sum_{j\le m}
+\frac{f_j(|r-\sqrt{s_j^2+\tau}|)+f_j(r+\sqrt{s_j^2+\tau})}
+{s_j^2+\tau}\le1.
+\tag{7}
+\]
+
+Different shifts need not give mutually orthogonal families: their individually valid inequalities (7) are integrated and added. Multiply (5)'s cap by 2qV(q), and (7) by 2rW\_tau(r). The substitutions q=\textbar r-a\textbar{} and q=r+a give precisely the two terms in K\_tau. Nonnegative Fubini gives
+
+\[
+\sum_{j\le m}\int_0^\infty2qf_j(q)
+\left(V(q)+\sum_\tau K_\tau(q,s_j)\right)dq\le C_0.
+\tag{8}
+\]
+
+By (3), the expression in parentheses is at least rho+mu(s\_j)(s\_j\textsuperscript{2-q}2). The two exact moments in (5) cancel each individual multiplier term. Hence rho*m/Q\textless=C0.
+
+The inequality in (8) is strict when m\textgreater0. Indeed F(0)=\textbar\textbar P\_E 1\textbar\textbar\_2\^{}2/A\textless1: equality would put the nonzero constant function in the finite eigenspan, hence in H\_0\^{}1(Omega), contradicting Poincare since its weak gradient vanishes. The finite Fourier sum is continuous and V\textgreater0 near zero, so the ordinary-cap integral has positive slack. For m=0, (2) is immediate. This proves (2). Taking E=lambda\_k and using the closed count m\textgreater=k proves (1), with multiplicities included.
+
+\hypertarget{exact-verification-of-the-strengthened-scalar-inequality}{%
+\subsection{Exact verification of the strengthened scalar inequality}\label{exact-verification-of-the-strengthened-scalar-inequality}}
+
+For q\textgreater=2, all kernels are nonnegative and mu\textgreater=1/3, so
+
+\[
+R(q,s)\ge\tfrac13(4-1)-1=0.
+\]
+
+It remains to cover the full rectangle {[}0,2{]} x {[}0,1{]}. The certificate partitions that rectangle into closed boxes by bisection. The claimed inequality concerns their points with q,s\textgreater0; no value at a singular axis is needed and no positive cutoff is imposed.
+
+For a box {[}q\_-,q\_+{]} x {[}s\_-,s\_+{]}, exact spline extrema bound V and mu. If d\_-=q\_-\textsuperscript{2-s\_+}2, a valid lower bound for the multiplier term is mu\_-\emph{d\_- when d\_-\textgreater=0, and mu\_+}d\_- otherwise. Integer square roots enclose a=sqrt(s\^{}2+tau); the resulting intervals enclose q+a and \textbar q-a\textbar. A nonnegative lower numerator is divided by the upper denominator 2q\_+(s\_+\^{}2+tau)\textgreater0, preserving a kernel lower bound even for boxes touching an axis.
+
+The endpoint enclosure used for the final result takes the minimum of h\_tau at the interval endpoints and every intervening spline knot. It is valid because on a positive affine-spline segment, for r\textgreater0,
+
+\[
+(\log h_\tau)''
+=-\frac{3r^4+\tau^2}{r^2(r^2+\tau)^2}
+-\left(\frac{W_\tau'}{W_\tau}\right)^2<0.
+\]
+
+A concave logarithm attains its minimum at an endpoint; zero endpoints and r=0 follow by continuity. The extension for r\textgreater=3 is zero. This avoids the excessive loss from independently minimizing the polynomial factor and the spline. Every rounding in the C++ checker is directed outward. The \href{2026-09-12-multishift-verification.tex\#f-certificate-audit-md}{original arithmetic audit} explains its fixed-point enclosures; the new audit checks the changed threshold.
+
+The \href{2026-09-26-coefficient-improvement/run_certificate.py}{construction driver} pins the complete original C++ source and JSON hashes, independently integrates the cost with rational arithmetic, and changes only the acceptance predicate, work guard and printed result in a temporary compiled derivative. With integer lower bound numerator b and its original scale S, acceptance is exactly
+
+\begin{verbatim}
+10000*b + 3*S >= 0.
+\end{verbatim}
+
+This is (3); it is not a sampled minimum. A run succeeds only when every pending box has been accepted. The temporary source and executable are removed automatically. The canonical C++ checker and witness are unchanged.
+
+\begin{longtable}{@{}lrlrrr@{}}
+\toprule
+\begin{minipage}[b]{0.11\columnwidth}\raggedright
+Check\strut
+\end{minipage} & \begin{minipage}[b]{0.15\columnwidth}\raggedleft
+Exact rho\strut
+\end{minipage} & \begin{minipage}[b]{0.11\columnwidth}\raggedright
+Result\strut
+\end{minipage} & \begin{minipage}[b]{0.15\columnwidth}\raggedleft
+Inspected boxes\strut
+\end{minipage} & \begin{minipage}[b]{0.15\columnwidth}\raggedleft
+Accepted leaves\strut
+\end{minipage} & \begin{minipage}[b]{0.15\columnwidth}\raggedleft
+Maximum depth\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.11\columnwidth}\raggedright
+Initial product enclosure\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+999/1000\strut
+\end{minipage} & \begin{minipage}[t]{0.11\columnwidth}\raggedright
+PASS\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+4,872,283\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+2,436,142\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+32\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.11\columnwidth}\raggedright
+Final endpoint enclosure\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+9997/10000\strut
+\end{minipage} & \begin{minipage}[t]{0.11\columnwidth}\raggedright
+PASS\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+19,304,053\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+9,652,027\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+40\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.11\columnwidth}\raggedright
+Same final run with arithmetic sanitizers\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+9997/10000\strut
+\end{minipage} & \begin{minipage}[t]{0.11\columnwidth}\raggedright
+PASS; no diagnostics\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+19,304,053\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+9,652,027\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+40\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.11\columnwidth}\raggedright
+Independent arbitrary-precision endpoint enclosure\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+9997/10000\strut
+\end{minipage} & \begin{minipage}[t]{0.11\columnwidth}\raggedright
+PASS\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+23,974,737\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+11,987,369\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedleft
+40\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Receipts are \href{2026-09-26-coefficient-improvement/verification/rho999-product.json}{initial}, \href{2026-09-26-coefficient-improvement/verification/rho9997-endpoint.json}{final}, and \href{2026-09-26-coefficient-improvement/verification/rho9997-sanitized-endpoint.json}{sanitized final}. Each records the exact threshold, costs, coefficient, source and derived-source hashes, compilation settings and complete execution output. The first two receipts precede the addition of explicit input-hash assertions to the driver; their recorded source/data hashes match the final pinned values. The sanitized final receipt uses the final driver version.
+
+A fresh \href{2026-09-26-coefficient-improvement/verification/data-consistency.txt}{data-consistency check} matched every spline knot, multiplier knot and shift across the JSON, C++ arrays and original TeX appendix, and recomputed the exact unchanged cost. Its printed rho and coefficient describe the original witness metadata, not the strengthened acceptance threshold. A separate adversarial read of this report, the complete original checker and the changed driver found no mathematical correction: in particular it checked strictness, the closed count, axis coverage, endpoint minima, exact constants and the scope of the obstructions. Such source review complements the execution receipts; agreement alone is not a certificate.
+
+The \href{2026-09-26-coefficient-improvement/audit/independent_rho_verifier.py}{independent Python checker} reads only the JSON and uses arbitrary-size integers, a different coordinate denominator and subdivision order, and exact polynomial/spline numerators before a final directed division. It does not import the C++ checker. Its cost is recomputed in affine intercept/slope form. Its \href{2026-09-26-coefficient-improvement/audit/independent-result.json}{complete receipt} records an empty pending stack and exact full-tree accounting after 979.57 seconds. It accepted 61 leaves touching q=0 and 51 touching s=0. Its smallest accepted lower bound was -37499999216079/125000000000000000, which is greater than -3/10000. The actual script and input hashes match the receipt. An intentionally incomplete setup run checks that an exhausted work budget cannot be mislabeled as a certificate.
+
+Reproduce the main result from the project root, using Python's standard library and an available C++17 compiler:
+
+\begin{verbatim}
+python3 -B research/all-domains/2026-09-26-coefficient-improvement/run_certificate.py \
+  --epsilon 3/10000 --mode endpoint --sanitize \
+  --max-boxes 100000000 --timeout 300 \
+  --output research/all-domains/2026-09-26-coefficient-improvement/verification/rho9997-sanitized-endpoint.json
+\end{verbatim}
+
+The independent command is in \protect\hyperlink{f-audit-audit-md}{the audit}. No eigenvalue numerical solve, new Lean build, or new external-literature audit is part of this result.
+
+\hypertarget{how-far-this-change-can-go}{%
+\subsection{How far this change can go}\label{how-far-this-change-can-go}}
+
+The \protect\hyperlink{f-diagnostic-readme-md}{residual diagnostic} evaluated 32,897,022 points, including approaches to both axes and shifted knot curves. A separate high-precision local refinement suggests the limiting residual is approximately -0.00027845993452 near (q,s)=(0.8028881132,0.8221118868). This is a diagnostic, not a global lower proof.
+
+There is also an exact upper obstruction: at the rational point (8029/10000,8221/10000), rational square-root intervals prove that rho=499861/500000=0.999722, or anything larger, fails for the unchanged witness. Thus merely tightening this witness cannot reach coefficient 3.012. This is a limitation of the chosen functions, not a domain counterexample or an upper bound on the true universal coefficient. The exact pointwise bounds and their checker are retained in \href{2026-09-26-coefficient-improvement/diagnostic/limiting_point.json}{the diagnostic directory}.
+
+An independent \protect\hyperlink{f-alternative-result-md}{spectral-mean assessment} derived a valid conditional combination with the existing refined oscillator inequality. A finite grid suggests a very small additional gain for a particular affine tilt, and an exact two-point obstruction bounds the coefficient from that fixed-witness affine-mean argument by 3.012093647877...\textless3.0121. No continuum certificate for that tilt is claimed. These limits justify stopping threshold and tilt tuning here.
+
+The coefficient improvement above is supported entirely by the tightened multishift certificate. The earlier \href{2026-09-10-shifted-cap-obstruction.tex}{scalar-method obstruction} remains in force, so reopening this calculation as a route to full 4*pi would require a changed premise.
+
+\hypertarget{handoff-and-next-decisive-test}{%
+\subsection{Handoff and next decisive test}\label{handoff-and-next-decisive-test}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Established:} the exact strengthened certificate (3), its unchanged cost (4), and the unrestricted strict eigenvalue bound (1).
+\item
+  \textbf{Verification:} two independently implemented complete integer continuum replays, a full sanitized replay, and independent analytic review. Diagnostic minima and fixed-witness upper obstructions are distinguished above.
+\item
+  \textbf{Remaining gap:} the interval between this coefficient and 4, including the missing quantitative information needed to exceed the known scalar relaxation limits. The existing all-domain Lean assembly is still incomplete.
+\item
+  \textbf{Routes stopped:} further tolerance tuning of this fixed witness, and affine-mean tilting of the same witness as a route to a substantial gain. Their precise limited scope is recorded above; neither failure excludes a new witness.
+\item
+  \textbf{Next informative test:} reoptimize the rational splines against the newly located active constraints, with a preselected target such as 3.02 and the same exact continuum verifier. Success must be an independently checked all-parameter certificate; a better finite-grid objective alone is insufficient. A large gain would require additional information beyond this scalar architecture.
+\item
+  \textbf{Evidence:} The numerical witness and checks are given above.
+\end{itemize}
+
+\protect\hypertarget{f-question-md}{}{}
+
+\emph{Originally \texttt{QUESTION.md} in the run folder.}
+
+\hypertarget{improve-the-unrestricted-coefficient}{%
+\subsection{Improve the unrestricted coefficient}\label{improve-the-unrestricted-coefficient}}
+
+
+\hypertarget{question}{%
+\subsubsection{Question}\label{question}}
+
+For every nonempty bounded open planar set of area A and every Dirichlet eigenvalue index k, improve the audited coefficient c0 = 12859132084224/4276707746615 in lambda\_k \textgreater{} c0\emph{pi}k/A. No connectivity, boundary regularity, convexity, or topology assumption is added.
+
+\hypertarget{central-gap-and-payoff}{%
+\subsubsection{Central gap and payoff}\label{central-gap-and-payoff}}
+
+The audited shifted-frame dual gives lambda\_k \textgreater{} 4\emph{rho}pi\emph{k/(C0}A), with C0 = 855341549323/644245094400 and rho = 499/500. Its exact rational splines are fixed by the September 12 audit. A full continuum certificate for any larger rho, with the same C0, immediately improves the unrestricted coefficient. Sampling is not a certificate; q and s approaching zero and q extending to infinity must remain covered.
+
+Reducing certificate slack can improve the intermediate bound while preserving the scalar-method ceiling.
+
+\hypertarget{alternatives-and-relevance-check}{%
+\subsubsection{Alternatives and relevance check}\label{alternatives-and-relevance-check}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  First test the existing fixed witness with a tighter rational residual threshold. This changes no analytic hypothesis and is the cheapest route to the requested outcome.
+\item
+  Independently assess whether reoptimizing the dual or combining an already proved actual-domain constraint can yield a larger gain. Retain the cycle024 failure and the flat scalar obstruction; do not repeat its unsuccessful positive-tangent family without a changed premise.
+\end{enumerate}
+
+
+\hypertarget{decision}{%
+\subsubsection{Decision}\label{decision}}
+
+A certified rho \textgreater{} 499/500 changes the universal theorem coefficient. A sampled improvement alone is diagnostic. An independent uniform analytic gain would justify a further construction; a restricted polygon result alone would not. Final outputs will state the exact coefficient, full-domain scope, reproducible checks, method limitations, and one next informative test.
+
+\protect\hypertarget{f-alternative-result-md}{}{}
+
+\emph{Originally \texttt{alternative/RESULT.md} in the run folder.}
+
+\hypertarget{a-spectral-mean-alternative-and-its-exact-fixed-witness-ceiling}{%
+\subsection{A spectral-mean alternative and its exact fixed-witness ceiling}\label{a-spectral-mean-alternative-and-its-exact-fixed-witness-ceiling}}
+
+26 September 2026. Bounded alternative assessment for \protect\hyperlink{f-question-md}{the assignment}.
+
+\textbf{Result.} The refined oscillator inequality supplies a valid alternative to the failed cycle024 cubic tangent: retain the spectral mean in an affine lower bound for the existing shifted dual. A finite diagnostic suggests a very small additional gain, but no continuum lower certificate was attempted and no new universal coefficient is proved here. An exact two-point calculation bounds the coefficient obtainable from this particular fixed-witness/affine-mean argument by
+
+\[
+\frac{117345549850098270208}{38958134629321015625}
+=3.012093647876575\ldots<3.0121.
+\]
+
+This is a limitation of the specified argument, not an upper bound on a true Dirichlet eigenvalue or on all possible combinations of the inputs. Reoptimizing the shifted splines, using a nonlinear profile minorant, or retaining more than the spectral mean changes the argument being bounded.
+
+\hypertarget{1-inputs-and-a-valid-conditional-combination}{%
+\subsubsection{1. Inputs and a valid conditional combination}\label{1-inputs-and-a-valid-conditional-combination}}
+
+For a nonempty bounded open planar set of area A, take E=λ\_k and its complete initial cut of rank m=N\_≤(E). Put
+
+\[
+t=\frac{AE}{4\pi m},\qquad
+s_j=\sqrt{\lambda_j/E},\qquad
+r=\frac1m\sum_{j\le m}s_j^2.
+\]
+
+The \href{2026-09-11-note-13-oscillator-transport-extensions.tex}{refined oscillator inequality}, Theorem \texttt{thm:refined}, gives
+
+\[
+t\ge F(r):=\frac12\left(1+\frac1{4r-1}\right)
+=\frac{2r}{4r-1},\qquad \frac14<r\le1. \tag{1}
+\]
+
+Indeed its displayed inequality A/π ≥ 2m(E\ensuremath{^{\mathrm{-1}}}+(4rE−E)\ensuremath{^{\mathrm{-1}}}) gives (1) directly. Its denominator is positive by the crossing-current identities. The complete applicable proof in Note13 and its \href{2026-09-11-note-12-three-halves-polya-bound.tex}{Note12 dependency} were read. The AFJP trace identity remains the previously verified external input recorded in \href{../overview/argument-audit.tex}{the audit register}; no fresh primary-source audit of that identity is claimed.
+
+Let L₀(q,s) be the exact existing shifted dual including the zero-integral term μ(s)(q²−s²), and let
+
+\[
+C_0=\frac{855341549323}{644245094400}.
+\]
+
+The \href{2026-09-12-multishift-verification.tex\#f-analytic-audit-md}{audited shifted-frame integral argument} gives
+
+\[
+\sum_j\int_0^\infty2q f_j(q)L_0(q,s_j)\,dq\le C_0,
+\quad
+\int_0^\infty2qf_j(q)\,dq=(mt)^{-1}. \tag{2}
+\]
+
+If real α,η satisfy the complete continuum inequality
+
+\[
+L_0(q,s)\ge\alpha+\eta s^2
+\quad(q>0,\ 0<s\le1), \tag{3}
+\]
+
+then (2) gives t ≥ (α+ηr)/C₀. Therefore
+
+\[
+t\ge\beta(\alpha,\eta):=
+\inf_{1/4<r\le1}
+\max\left\{F(r),\frac{\alpha+\eta r}{C_0}\right\}. \tag{4}
+\]
+
+This would prove λ\_k ≥ 4βπk/A, since m≥k. All masses and moments are the original finite first-derivative quantities. There is no geometry, connectivity, regularity, topology or lower bound on s\_j added. The spline cost is unchanged. This differs from adding another positive tangent with a new cost.
+
+The complete \href{../early-investigations/2026-09-19-unattended-campaign.tex\#f-cycles-024-combined-frame-dual-attempt-md}{cycle024 attempt}, \href{../early-investigations/2026-09-19-unattended-campaign.tex\#f-cycles-024-combined-frame-dual-audit-audit-md}{audit}, and \href{../early-investigations/2026-09-19-unattended-campaign.tex\#f-cycles-024-combined-frame-dual-decision-md}{decision} were inspected. Their failed tangent family was not reopened. The new conditional inequality uses the spectral-average refinement (1), not that cubic tangent. The original scalar flat obstruction and the stronger joint-frame flat obstruction in \href{2026-09-10-shifted-cap-obstruction.tex}{the September10 result} remain valid; none is contradicted by a possible small intermediate improvement.
+
+\hypertarget{2-one-bounded-diagnostic}{%
+\subsubsection{2. One bounded diagnostic}\label{2-one-bounded-diagnostic}}
+
+The exact historical splines were held fixed. Ordinary floating arithmetic evaluated L₀ at q=k/320 (1≤k≤960), s=ℓ/320 (1≤ℓ≤320), and took the finite minimum α\_grid(η)=min\_grid(L₀−ηs²). The tested weights were exactly 0,1/4000,1/2000,1/1000,1/500. For η≥0, F is decreasing and the affine term is increasing; their intersection gives (4) for these trial values.
+
+\begin{longtable}{@{}rrr@{}}
+\toprule
+η & α\_grid & Optimistic coefficient 4β\tabularnewline
+\midrule
+\endhead
+0 & 0.9997216907208408 & 3.0119701095869913\tabularnewline
+1/4000 & 0.9995528210919346 & 3.0120217657003137\tabularnewline
+1/2000 & 0.9993839514630283 & 3.0120733838548635\tabularnewline
+1/1000 & 0.9989002526174251 & 3.011737404103123\tabularnewline
+1/500 & 0.9979002526174251 & 3.0109689892031244\tabularnewline
+\bottomrule
+\end{longtable}
+
+The first three minima occur at (q,s)=(257/320,263/320), and the last two at (19/80,1). An earlier 80-grid screen was only a preliminary check; the table is the one finer test. These are diagnostics, not certified lower bounds. In exact arithmetic a finite minimum is an upper bound on the continuum infimum. Rounded evaluations have no directed enclosure. In particular the singular axes and the unbounded q tail remain unchecked for any proposed (3).
+
+For reproduction, the numerical evaluator is the \texttt{base} function in the existing \href{../early-investigations/2026-09-19-unattended-campaign/cycles/024-combined-frame-dual/screen.py}{cycle024 screen}; do not execute that whole script because it writes its historical output. Its definitions before \texttt{grid\ =\ {[}{]}} are read-only. The table is reproduced by the specified grid and weights, subtracting ηs² and solving F(r)=(α\_grid+ηr)/C₀ by bisection on (1/4,1{]}.
+
+\hypertarget{3-an-exact-obstruction-for-every-affine-tilt-of-this-witness}{%
+\subsubsection{3. An exact obstruction for every affine tilt of this witness}\label{3-an-exact-obstruction-for-every-affine-tilt-of-this-witness}}
+
+At the two rational points above, exact rational interval arithmetic proves
+
+\[
+L_0(257/320,263/320)<a:=\frac{999721691}{10^9},
+\qquad
+L_0(19/80,1)<b:=\frac{999900253}{10^9}. \tag{5}
+\]
+
+Set σ=(263/320)² and r₀=3/4. Since σ\textless r₀\textless1, every α,η satisfying (3), even with arbitrary real η, satisfies
+
+\[
+\alpha+\eta r_0
+<\frac{(1-r_0)a+(r_0-\sigma)b}{1-\sigma}=:K. \tag{6}
+\]
+
+This follows by taking the convex combination of its two necessary pointwise inequalities; it does not assume the candidate minimizes either point. At r₀, F(r₀)=3/4. Since K/C₀\textgreater3/4, evaluating the infimum in (4) at r₀ gives
+
+\[
+4\beta(\alpha,\eta)
+\le4K/C_0
+=\frac{117345549850098270208}{38958134629321015625}
+<\frac{30121}{10000}. \tag{7}
+\]
+
+Thus an affine-mean tilt of the unchanged witness cannot reach 3.0121 by this two-bound minimization. This does not exclude the tiny diagnostic gain over the untilted same-witness value, nor a larger gain after modifying the splines or adding a genuinely different constraint. The formal choice r₀ is a value in the relaxation used by (4), not a claimed domain realization.
+
+The following standalone standard-library check, run from the project root, reproduces the exact enclosure and rational ceiling without writing any file:
+
+\begin{verbatim}
+from fractions import Fraction as F
+from math import isqrt
+import hashlib, json
+from pathlib import Path
+
+raw = Path('research/all-domains/proof-synthesis/data/polya_multishift_data.json').read_bytes()
+assert hashlib.sha256(raw).hexdigest() == \
+    '2da25c118cb750b9f1d13983af740526e1ad69ec0bb9ab935a2e0feba6201269'
+d = json.loads(raw)
+n, den = d['n'], d['data_denominator']
+values = [[F(z, den) for z in row] for row in d['values']]
+mu = [F(z, den) for z in d['mu']]
+
+def add(x, y):
+    return x[0]+y[0], x[1]+y[1]
+
+def mul(x, y):
+    products = [a*b for a in x for b in y]
+    return min(products), max(products)
+
+def scale(x, c):
+    return mul(x, (c, c))
+
+def root(x):
+    S = 10**50
+    k = isqrt(x.numerator*S*S // x.denominator)
+    return F(k, S), F(k+1, S)
+
+def spline(row, interval):
+    def point(t):
+        if t < 0 or t > F(len(row)-1, n):
+            return F(0)
+        position = t*n
+        k = min(position.numerator//position.denominator, len(row)-2)
+        w = position-k
+        return row[k]*(1-w)+row[k+1]*w
+    lo, hi = interval
+    out = [point(lo), point(hi)]
+    first = max(0, (lo*n).numerator//(lo*n).denominator)
+    last = min(len(row)-1, (hi*n).numerator//(hi*n).denominator+1)
+    for k in range(first, last+1):
+        if lo <= F(k, n) <= hi:
+            out.append(row[k])
+    return min(out), max(out)
+
+def base(q, s):
+    z = add(spline(values[0], (q,q)),
+            scale(spline(mu, (s,s)), q*q-s*s))
+    shifts = [F(t,16) for t in d['shifts_numerators_over_16']]
+    for tau, row in zip(shifts, values[1:]):
+        a = root(s*s+tau)
+        plus = q+a[0], q+a[1]
+        delta = q-a[1], q-a[0]
+        if delta[0] <= 0 <= delta[1]:
+            minus = F(0), max(abs(delta[0]), abs(delta[1]))
+        else:
+            minus = (min(abs(delta[0]), abs(delta[1])),
+                     max(abs(delta[0]), abs(delta[1])))
+        terms = []
+        for x in (plus, minus):
+            terms.append(mul(mul(x, add(mul(x,x), (tau,tau))),
+                             spline(row,x)))
+        z = add(z, scale(add(*terms), 1/(2*q*(s*s+tau))))
+    return z
+
+A = base(F(257,320), F(263,320))
+B = base(F(19,80), F(1))
+a, b = F(999721691,10**9), F(999900253,10**9)
+assert A[1] < a and B[1] < b
+sigma, r = F(263,320)**2, F(3,4)
+K = ((1-r)*a+(r-sigma)*b)/(1-sigma)
+C = F(855341549323,644245094400)
+bound = 4*K/C
+assert K/C > F(3,4)
+assert bound == F(117345549850098270208,38958134629321015625)
+assert bound < F(30121,10000)
+print(bound, float(bound))
+\end{verbatim}
+
+The square-root intervals follow from integer square roots, not rounded decimals. The spline enclosure uses both interval endpoints and every enclosed knot, so it remains valid across knots. Interval products and sums use exact rational arithmetic. The resulting interval widths in (5) were below 1.8×10\ensuremath{^{\mathrm{-49}}} and 5.8×10\ensuremath{^{\mathrm{-50}}} respectively; those decimals merely describe the exact enclosures.
+
+\hypertarget{limits-of-partition-comparisons}{%
+\subsubsection{4. Limits of partition comparisons}\label{limits-of-partition-comparisons}}
+
+Dirichlet partitioning gives the wrong counting direction. Neumann relaxation introduces additional interface modes, and the existing \href{2026-09-11-proof-synthesis.tex}{all-energy two-rectangle argument}, lines 897--918, already displays a rank-sized failure of the relaxed area bound even for a split rectangle.
+
+\hypertarget{handoff}{%
+\subsubsection{Handoff}\label{handoff}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Proved here:} the conditional affine-mean combination (1)--(4), and exact ceiling (7) for that fixed-witness argument.
+\item
+  \textbf{Diagnostic only:} the five finite-grid candidate values. No continuum inequality (3), new eigenvalue coefficient, or new domain realization is claimed.
+\item
+  \textbf{Scope:} every nonempty bounded open planar set for the conditional implication; no extra assumptions. All multiplicities are included by taking the complete cut.
+\item
+  \textbf{Verification:} applicable source derivations read; exact rational two-point interval check executed; one preliminary and one finer diagnostic grid. Existing certificate executions and external AFJP verification retain their historical provenance.
+\item
+  \textbf{Remaining gap:} a uniform lower certificate for an improving profile minorant, or new quantitative information that excludes the intermediate scalar profiles. The exact ceiling makes this alternative a small-gain candidate only.
+\item
+  \textbf{Stop and next test:} stop tilt tuning now. Finish the independently reviewed base-witness tightening first. Only if that leaves a worthwhile margin below (7), test the single η=1/2000 candidate with the full continuum verifier; otherwise reoptimization or additional information is required for a larger gain.
+\item
+  \textbf{Artifacts:} this file only; its exact checker is embedded above.
+\end{itemize}
+
+\protect\hypertarget{f-audit-audit-md}{}{}
+
+\emph{Originally \texttt{audit/AUDIT.md} in the run folder.}
+
+\hypertarget{independent-coefficient-audit}{%
+\subsection{Independent coefficient audit}\label{independent-coefficient-audit}}
+
+26 September 2026. Scope: a larger residual threshold for the unchanged, previously audited multishift witness. The estimate concerns an intermediate coefficient.
+
+\textbf{Verdict: the improved coefficient is proved by the audited analytic reduction and independently verified exact continuum certificate.} The unchanged rational witness admits rho=9997/10000, giving
+
+\[
+\lambda_k(\Omega)>
+\frac{64405182087168}{21383538733075}\frac{\pi k}{|\Omega|}
+=3.011904759596654\ldots\frac{\pi k}{|\Omega|}
+\]
+
+for every nonempty bounded open planar set and every k\textgreater=1. The complete arbitrary-precision verification passed, as did the separately reviewed C++ endpoint execution and its integer/undefined-behavior sanitized replay. No original mathematical source, witness, or campaign control was changed.
+
+\hypertarget{relevance-verdict-and-exact-interface}{%
+\subsubsection{Relevance verdict and exact interface}\label{relevance-verdict-and-exact-interface}}
+
+\textbf{Relevant without any added geometric hypothesis.} For the fixed rational functions in \texttt{research/all-domains/2026-09-11-proof-synthesis/data/polya\_multishift\_data.json}, let
+
+\[
+C_0=\frac{855341549323}{644245094400},\qquad
+R(q,s)=V(q)+\sum_\tau K_{\tau,W_\tau}(q,s)
+                 +\mu(s)(q^2-s^2)-1.
+\]
+
+If a new exact certificate proves
+
+\[
+R(q,s)\ge\rho-1\quad(q>0,\ 0<s\le1),
+\qquad \frac{499}{500}<\rho\le1,
+\]
+
+then every nonempty bounded open planar set, with area A and Friedrichs Dirichlet eigenvalues counted with multiplicity, satisfies
+
+\[
+N_{\le}(E)<\frac{C_0}{\rho}\frac{AE}{4\pi}\quad(E>0),\qquad
+\lambda_k>\frac{4\rho}{C_0}\frac{\pi k}{A}\quad(k\ge1).
+\]
+
+The coefficient strictly improves the original one because C0 is positive and unchanged. No connectedness, boundary regularity, convexity, or topology assumption is introduced.
+
+\hypertarget{analytic-review-performed-now}{%
+\subsubsection{Analytic review performed now}\label{analytic-review-performed-now}}
+
+I read the complete September 12 analytic and scalar-certificate audits, the rough-domain audit, synthesis Sections 2-\/-6, and all Appendix A data. The analytic reduction is parameterized by rho; its proof never depends on the numerical identity rho=499/500. The finite shifted caps are individually valid for each shift, both signs belong to the same orthonormal family, and their vector Fourier budget is A/(4 pi\^{}2), not twice that value. The folding change of variables gives precisely the displayed kernel. Each eigenfunction has both exact radial moments, so its multiplier term cancels after integration. Zero extension and the weak operator-domain characterization avoid boundary regularity assumptions. All normalized eigenvalue ratios s\textgreater0 are retained.
+
+Strictness is unchanged: V(0)=2 and the finite spectral projection of the constant function has squared norm strictly below A, by Poincare. Thus the ordinary-cap integral is strict even at eigenvalue multiplicities. Taking E=lambda\_k uses the closed spectral count, which is at least k.
+
+For q\textgreater=2, nonnegative kernels and mu\textgreater=1/3 imply R\textgreater=0. This proves the entire tail for rho\textless=1. Both singular axes are approached through boxes; no kernel value at q=0 or s=0 is asserted. A rho\textgreater1 would require a stronger tail argument and is deliberately rejected by this bounded checker.
+
+This review confirms the mathematical implication from the successful new scalar certificate. The complete executions below establish its premise at rho=9997/10000. This is not a literature or novelty audit and does not complete the outstanding Lean formalization.
+
+\hypertarget{independent-checker-and-setup-verification}{%
+\subsubsection{Independent checker and setup verification}\label{independent-checker-and-setup-verification}}
+
+\texttt{independent\_rho\_verifier.py} is adapted from the separately implemented September 12 \texttt{certificate/independent\_decimal\_verifier.py}. The underlying product enclosure is unchanged. It reads the JSON, imports no C++ certificate code, uses arbitrary-size Python integers, coordinates with denominator 10\^{}12 and final lower bounds with denominator 10\^{}18. Spline extrema and polynomial products are exact before each completed dual term is rounded down. Integer square roots have their defining inequalities checked.
+
+The optional endpoint enclosure is independently implemented here using exact values of h(r)=r(r\^{}2+tau)W(r) at the interval endpoints and every interior spline knot. On each positive affine-spline segment,
+
+Hence the minimum is at an endpoint; zero endpoints and r=0 follow by continuity. Beyond r=3 the value is exactly zero. Since the coordinate scale is divisible by 40, every interior knot is exactly representable. All h values have the common exact denominator D*S\^{}4 before final kernel rounding. This differs from the C++ endpoint mode's intermediate fixed-point floors.
+
+The exact acceptance condition is
+
+\begin{verbatim}
+bound * rho.denominator >= (rho.numerator - rho.denominator) * bound_scale
+\end{verbatim}
+
+so no divisibility or rounded-threshold assumption is used. S-side splitting at a length tie differs from the original C++ partition. The full initial rectangle is {[}0,2{]} x {[}0,1{]}; every split covers its parent. PASS requires an empty pending stack and the complete binary-tree accounting identity. Explicit inspection/time limits yield INCOMPLETE, a null certified coefficient, and exit status 2. Time arithmetic affects stopping only, never acceptance.
+
+The unchanged witness is pinned to SHA-256 \texttt{2da25c118cb750b9f1d13983af740526e1ad69ec0bb9ab935a2e0feba6201269}, matching the September 12 independent receipt. All knot dimensions, nonnegativity, zero outer endpoints, the exact shifts, mu\textgreater=1/3, and V(0)=2 are rechecked. The checker independently integrates each affine segment using intercept and slope and recovers exactly C0; the original rho and stored effective cost are checked separately from the new candidate coefficient.
+
+The setup run used rho=999/1000 with a deliberate 1,000-inspection cap and correctly returned INCOMPLETE with 11 pending boxes. This checks the refusal to certify an unfinished run; it is not evidence that this rho is feasible. Its receipt is \texttt{setup-incomplete-check.json}. The input hash was confirmed before and after adaptation. That receipt describes the setup version of the script; the endpoint mode and uniform progress reporting were added after this deliberate incomplete check.
+
+\hypertarget{completed-independent-continuum-verification}{%
+\subsubsection{Completed independent continuum verification}\label{completed-independent-continuum-verification}}
+
+The fixed final target rho=9997/10000 passed the independent endpoint replay within the prescribed 25,000,000-inspection and 2,500-second limits. \texttt{independent-run.txt} records progress and the complete final result; \texttt{independent-result.json} is the execution receipt.
+
+\begin{longtable}{@{}lr@{}}
+\toprule
+Field & Verified result\tabularnewline
+\midrule
+\endhead
+Inspected boxes & 23,974,737\tabularnewline
+Accepted leaves & 11,987,369\tabularnewline
+Maximum depth & 40\tabularnewline
+Leaves touching q=0 & 61\tabularnewline
+Leaves touching s=0 & 51\tabularnewline
+Pending boxes at completion & 0\tabularnewline
+Elapsed seconds & 979.570961833\tabularnewline
+\bottomrule
+\end{longtable}
+
+The exact lowest accepted box lower bound was
+
+\[
+-\frac{37499999216079}{125000000000000000}>-\frac3{10000}.
+\]
+
+This is the lowest certified enclosure among the accepted boxes, not a claim that the actual residual attains that value. The finite binary-tree identity \texttt{inspected=2*accepted-1} passed. The full positive portion of {[}0,2{]} x {[}0,1{]} is covered, including both axis neighborhoods, and q\textgreater=2 is covered by the unchanged analytic tail argument.
+
+The final receipt's exact raw cost, effective cost, and coefficient are
+
+\begin{verbatim}
+C0 = 855341549323/644245094400
+C0/rho = 21383538733075/16101295521792
+4*rho/C0 = 64405182087168/21383538733075
+\end{verbatim}
+
+The receipt was read after normal exit status 0. Its complete flag, empty pending stack, tree count, exact threshold comparison, exact coefficient, and current input/script hashes were independently checked. No further full run was performed after PASS.
+
+Execution identities:
+
+\begin{verbatim}
+input SHA256:
+2da25c118cb750b9f1d13983af740526e1ad69ec0bb9ab935a2e0feba6201269
+script SHA256:
+7ec248cc804d20884265a318cba16061c9e995b934fdc032a3c40b1895547a44
+accepted partition SHA256:
+81d8365233289b090190decf4f59254ee78c0617f6ee7ce0c9f8645b60722062
+\end{verbatim}
+
+The partition digest identifies the ordered accepted boxes; it is not a standalone replay tree or a Lean certificate. Reproduction reruns the exact checker from the pinned rational data.
+
+Reproduction from the project root:
+
+\begin{verbatim}
+python3 research/all-domains/2026-09-26-coefficient-improvement/audit/independent_rho_verifier.py \
+  --rho 9997/10000 --enclosure endpoint \
+  --max-inspected 25000000 --max-seconds 2500 \
+  --output research/all-domains/2026-09-26-coefficient-improvement/audit/independent-result.json
+\end{verbatim}
+
+All new writes are confined to this audit directory.
+
+\hypertarget{review-of-the-parameterized-c-construction}{%
+\subsubsection{Review of the parameterized C++ construction}\label{review-of-the-parameterized-c-construction}}
+
+The construction driver \texttt{../run\_certificate.py} and the complete original 161-line checker were read independently. The driver pins both original source and witness hashes. Its changes affect only the rational acceptance threshold, the work guard, and reporting text; the enclosures, data, subdivision, and failure behavior remain unchanged. For epsilon=3/10000, acceptance is exactly \texttt{10000*bound\ +\ 3*SCALE\ \textgreater{}=\ 0}, equivalent to the required lower bound R\textgreater=-3/10000. The first multiplication is explicitly promoted to signed 128-bit arithmetic; even the entire signed-64-bit range for bound makes this particular new expression smaller than 2\^{}78 in magnitude. Thus threshold tightening introduces no arithmetic overflow risk there.
+
+The endpoint receipt reports successful exhaustion of the stack after 19,304,053 inspections, 9,652,027 leaves and depth 40. Its exact independently recomputed cost gives coefficient \texttt{64405182087168/21383538733075} times pi. The original code still checks the old cost identity internally; this is a witness-integrity check and does not substitute the old rho into the new acceptance threshold. The driver recomputes the new coefficient with Fraction arithmetic. The original arithmetic audit's coordinate/range bounds remain applicable. The completed new sanitized endpoint execution was independently inspected: it passed with identical 19,304,053/9,652,027 inspection/leaf counts, depth 40, the same derived-source hash, and no integer or undefined-behavior diagnostics. Its receipt is \texttt{../verification/rho9997-sanitized-endpoint.json}; its elapsed time was 44.97 seconds. This verifies the executed finite-width arithmetic at the new threshold separately from the arbitrary-precision replay.
+
+\protect\hypertarget{f-diagnostic-readme-md}{}{}
+
+\emph{Originally \texttt{diagnostic/README.md} in the run folder.}
+
+\hypertarget{fixed-witness-residual-diagnostic}{%
+\subsection{Fixed-witness residual diagnostic}\label{fixed-witness-residual-diagnostic}}
+
+This directory studies the unchanged rational witness in \texttt{research/all-domains/2026-09-11-proof-synthesis/data/polya\_multishift\_data.json}. The residual is exactly the one in the September 12 analytic audit:
+
+\[
+R(q,s)=V(q)+\sum_\tau
+\frac{h_\tau(q+\sqrt{s^2+\tau})+
+h_\tau(|q-\sqrt{s^2+\tau}|)}{2q(s^2+\tau)}
++\mu(s)(q^2-s^2)-1,
+\qquad h_\tau(r)=r(r^2+\tau)W_\tau(r).
+\]
+
+The desired continuum condition for a proposed rho is \texttt{R\ \textgreater{}=\ rho-1} for every \texttt{q\textgreater{}0,\ 0\textless{}s\textless{}=1}. The existing nonnegative-kernel argument gives \texttt{R\textgreater{}=0} for \texttt{q\textgreater{}=2}.
+
+\hypertarget{numerical-result-initial-recommendation-and-achieved-certificate}{%
+\subsubsection{Numerical result, initial recommendation, and achieved certificate}\label{numerical-result-initial-recommendation-and-achieved-certificate}}
+
+\texttt{scan\_residual.py} made 32,897,022 floating evaluations: a rectangular grid of spacing 1/2000 in each variable, logarithmic scans approaching both positive axes, every translated-weight knot curve sampled in \texttt{s}, and local searches from the 100 best grid cells. Ordinary and multiplier knots are included by the grid. These are diagnostics, not a continuum lower enclosure.
+
+The lowest value occurs on the tau=0 weight-knot curve \texttt{q+s=65/40}. Independent 85-digit Decimal minimization on that curve gives
+
+\begin{verbatim}
+q   = 0.80288811323156309684651099457828...
+s   = 0.82211188676843690315348900542172...
+R   = -0.00027845993451977228684854654186...
+rho = 0.99972154006548022771315145345814...
+\end{verbatim}
+
+This last rho is only a numerical estimate of the maximum compatible with the fixed witness, not a proved global minimum. The initial conservative recommendation was \texttt{rho=1999/2000=0.9995}, leaving approximately 0.00022154 numerical residual slack. Its corresponding coefficient is
+
+\[
+\frac{4\rho}{C_0}=\frac{12878459437056}{4276707746615}
+=3.0113021978762187\ldots,
+\qquad C_0=\frac{855341549323}{644245094400}.
+\]
+
+The separate endpoint certificate subsequently succeeded at the stronger \texttt{rho=9997/10000=0.9997}. Its \href{2026-09-26-coefficient-improvement/verification/rho9997-sanitized-endpoint.json}{sanitized replay receipt} records 19,304,053 inspected boxes, 9,652,027 accepted leaves, maximum depth 40, and PASS with no sanitizer error. It certifies all positive \texttt{q,s} in \texttt{{[}0,2{]}x{[}0,1{]}}, with the unchanged analytic tail for \texttt{q\textgreater{}=2}. The achieved coefficient is
+
+\[
+\frac{4\rho}{C_0}=\frac{64405182087168}{21383538733075}
+=3.011904759596654\ldots.
+\]
+
+The numerical scans in this directory did not supply that continuum certificate; their role was to choose useful thresholds. The achieved certificate also implies the weaker initial target.
+
+\hypertarget{exact-fixed-witness-obstruction}{%
+\subsubsection{Exact fixed-witness obstruction}\label{exact-fixed-witness-obstruction}}
+
+\texttt{check\_limiting\_point.py} also evaluates the single rational point \texttt{q=8029/10000,\ s=8221/10000} with exact Fraction arithmetic and integer square-root enclosures of width \texttt{10\^{}-35}. On each root interval, it encloses the spline by endpoint/interior-knot extrema and multiplies by the nonnegative increasing factor \texttt{r(r\^{}2+tau)}. The exact denominator \texttt{2q(s\^{}2+tau)} is positive. This proves a pointwise upper enclosure
+
+\begin{verbatim}
+R < -0.0002784595551656918888161149576667...
+\end{verbatim}
+
+The displayed decimal is explanatory; \texttt{limiting\_point.json} retains the exact rational bounds. Exact comparison proves that \texttt{rho=499861/500000=0.999722}, and every larger rho, fails for this unchanged witness. This is not a domain counterexample and does not exclude improving the witness itself.
+
+In particular, any coefficient obtained solely by raising rho with these unchanged splines and cost must satisfy
+
+\[
+\frac{4\rho}{C_0}
+<\frac{1610164985659392}{534588468326875}
+<\frac{753}{250}=3.012.
+\]
+
+The second strict comparison is exact: its positive difference is \texttt{30961882311/1069176936653750}. The upper coefficient displayed here is approximately \texttt{3.011971041385902}; it is an obstruction, not an attained coefficient or a proved optimum.
+
+\hypertarget{reproduction-and-limits}{%
+\subsubsection{Reproduction and limits}\label{reproduction-and-limits}}
+
+From the project root:
+
+\begin{verbatim}
+python3 research/all-domains/2026-09-26-coefficient-improvement/diagnostic/scan_residual.py
+python3 research/all-domains/2026-09-26-coefficient-improvement/diagnostic/check_limiting_point.py
+\end{verbatim}
+
+Only Python standard-library modules and a C++ compiler are used. The first script compiles in automatically deleted scratch storage; \texttt{scan\_result.txt} records the platform's floating mantissa precision. The second script records the Decimal local diagnostic separately from the exact rational pointwise obstruction. Both preserve the source-data SHA-256. No eigenvalue solve, mathematical source edit, campaign restart, or global continuum certificate was performed here.
+
+\end{document}

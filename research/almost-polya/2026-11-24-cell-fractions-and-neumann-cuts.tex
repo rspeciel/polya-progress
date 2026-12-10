@@ -1,0 +1,536 @@
+% Created: 2026-11-24
+% Edited: 2026-11-28
+% Merged from: 2026-11-24-cell-fractions-and-neumann-cuts.tex; 2026-11-24-one-mode-with-fractional-cells.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\cost}{\mathcal A}
+\title{A one-percent test on a 23,000-square using cell area fractions}
+\author{}\date{24 November 2026}
+\begin{document}\maketitle
+% ==== Part 1: 2026-11-24-cell-fractions-and-neumann-cuts.tex ====
+For each nonempty bounded open planar set $D$, let $N_D(E)$ count the
+Friedrichs Dirichlet eigenvalues through $E$ with multiplicity. Set
+$\Ga=\sup_{D,E>0}4\pi N_D(E)/(|D|E)$. We give a sufficient finite test for $\Ga<100/99$.
+It retains the occupied fraction of each coarse cell and charges
+artificial Neumann sides only where they meet occupied cells.
+Its matrix has at most $529\,000\,000$ vertices. A failing local
+configuration need not be a continuum counterexample. The
+\href{2026-11-24-regular-witness-lattice-test.tex}{conforming test}
+retains that implication in its larger box. Section~\ref{sec:interior-modes}
+proves the bound for the first two interior levels with real fractions.
+
+\section{The finite inequality}
+On the $m$-by-$m$ host, let $p_z$ take values in
+$\{0,1/Q,\ldots,1\}$, with $Q=4096$, and put $J=\{p_z>0\}$.
+Write $K^{\mathrm N}_J$ for the principal compression of the
+host's Neumann graph Laplacian: its form counts each unoriented
+edge inside the host once and extends by zero on missing vertices.
+Thus a missing neighbor inside the host costs energy, while a host
+exit costs none. Let $B$ count occupied incidences with the four
+host sides, and $C$ the number of occupied host corners.
+Set
+\[
+ \begin{gathered}
+ m=23\,000,\qquad h=1/10,\qquad g=7200/718301,\qquad v=9/799,\\
+ \alpha=10027/10000,\qquad d=25,\qquad c=1300 .
+ \end{gathered}
+\]
+Only positive entries occur in the diagonal below.
+\begin{theorem}\label{main}
+If every such array satisfies
+\begin{equation}\label{test}
+ 4\pi N_{K^{\mathrm N}_J+v\operatorname{diag}(p_z^{-1}-1)}(g)
+ \ \le\ g\left(\alpha\sum_z p_z+dB+cC\right),
+\end{equation}
+then $\Ga\le1228078352667/1215939932800<100/99$.
+The inequality holds for every constant positive weight on an
+axis-aligned rectangular mask, at every position in the host, and
+for vertex-disconnected unions of such rectangles.
+\end{theorem}
+Here and below touching pieces must be combined if an axial
+edge joins their sites. Comparisons use all modes through the
+specified threshold with multiplicity.
+
+\begin{proof}[Proof of the implication]
+Use the energy-one connected smooth regular witnesses with perimeter
+$P\le A=|D|$ and score approaching $\Ga$ from the
+\href{../finite-tests/2026-10-20-polya-099-program.tex}{October program}.
+The witness reduction applies to the unrestricted supremum. The original
+domain in the target need not be regular or connected.
+Rotate the grid uniformly, translate it uniformly modulo $mh$, and
+tile the plane by aligned fine $h$-squares and coarse $m$-squares of
+fine cells. If $J_{\rm all}$ is the set of fine cells meeting $D$, then
+the oriented parallel-set estimate in the
+\href{2026-11-24-regular-witness-lattice-test.tex}{regular-witness run} gives
+\[
+ \mathbb E h^2|J_{\rm all}|\le k A,\qquad
+ k=1+(637/1000)h+h^2/12 .
+\]
+Indeed, after averaging the fine translation the occupied-cell area is
+the area of $D+[-h,0]^2$. Its linear increment after rotation is at
+most $(2/\pi)hP$, and the quadratic increment is at most $h^2$.
+Here $2/\pi<0.637$ and $A>12$. Given the fine phase, each coarse
+index is uniform modulo $m$ in its axis. The expected totals of $B$ and
+$C$ conditional on the fine grid are $4|J_{\rm all}|/m$ and
+$4|J_{\rm all}|/m^2$ respectively.
+
+For a vector $u$ in the full Dirichlet spectral subspace through one,
+extend by zero and write $f_z$ for its average on the fine cell.
+Write $r_z=|D\cap\mathrm{cell}_z|/h^2$. Cauchy--Schwarz on its
+occupied part and the Neumann Poincar\'e inequality on the whole cell give
+\[
+ h^2(r_z^{-1}-1)|f_z|^2
+ \le\int_{\mathrm{cell}_z}|u-f_z|^2
+ \le (h^2/\pi^2)\int_{\mathrm{cell}_z}|\nabla u|^2
+ \quad(r_z>0).
+\]
+Zero occupied area implies $f_z=0$. Summing the right inequality and
+using orthogonality of cell averaging gives
+$h^2\sum|f_z|^2\ge(1-h^2/9)\|u\|^2$. Jensen's inequality applied
+to translations by one mesh step gives
+$\sum_{zz'}|f_z-f_{z'}|^2\le\|\nabla u\|^2$ on all fine edges:
+in each direction integrate the directional derivative on each segment
+of length $h$, apply Cauchy--Schwarz, and sum over the partition.
+Dropping edges between coarse boxes reduces this energy.
+
+Round $p_z=\lceil Q r_z\rceil/Q$ and take $\delta=1/800$. A convex
+combination of the edge and cell-variance bounds gives
+\[
+ (1-\delta)\sum_{\rm coarse\ boxes}\langle K^{\rm N}_J f,f\rangle
+       +9\delta\sum_{p_z>0}(p_z^{-1}-1)|f_z|^2
+       \le \|\nabla u\|^2\le\|u\|^2.
+\]
+With $g=h^2/[(1-\delta)(1-h^2/9)]$ and $v=9\delta/(1-\delta)$,
+min--max now bounds $N_D(1)$ by the sum of the local counts.
+The cell-average map is injective on the whole occupied subspace.
+In particular no trace regularity at a coarse cut is needed.
+The price of rounding satisfies
+$h^2\sum p_z\le A+h^2|J_{\rm all}|/Q$ in each realization.
+Sum \eqref{test}, average, and take the supremizing sequence to obtain
+\[
+ \Ga\le \frac{g}{h^2}\left[\alpha(1+k/Q)
+               +k(4d/m+4c/m^2)\right].
+\]
+Direct substitution gives the stated fraction.
+\end{proof}
+
+\section{Rectangles touching any combination of artificial sides}
+For a rectangle $W$ by $H$ with constant weight $p>0$ put
+$q=g-v(1/p-1)$. If $q<0$ its count is zero. Equality would require
+$p=899/1699$, outside the alphabet. Since $v\ge g$, we have
+$q\le gp$. Suppose $q>0$ and write $r=q/g$ and $\theta=1-q/4$.
+Let $a,b\in\{0,1,2\}$ count the free ends in each direction, so
+$B=aH+bW$, $C=ab$. Write $X=W+1-a/2$, $Y=H+1-b/2$ and
+$R_x=X\sqrt{q/\theta}/\pi$, $R_y=Y\sqrt{q/\theta}/\pi$.
+The path frequencies are $\pi(i-a/2)/X$, $1\le i\le W$:
+a Dirichlet end reflects oddly about the first missing site and a
+Neumann end evenly about the endpoint half-step. Substitution into
+the three path recurrences, including their endpoint rows, gives
+$4\sin^2(\pi(i-a/2)/(2X))$. Thus each counted pair lies in
+\[
+ (i-a/2)^2/R_x^2+(j-b/2)^2/R_y^2\le1 .
+\]
+Indeed $x\le\sin x/\sqrt\theta$ for either half frequency, by
+integrating the derivative of $\arcsin$ up to $\sqrt q/2$.
+If any pair is counted, $W,H\ge14$: for zero or one free end the
+effective length is at least $\pi\sqrt{(1-g/4)/g}/2>15$, and two
+free ends require the full host width.
+
+For $a,b>0$ attach the southwest unit cell to each counted point after
+the shift $(a/2,b/2)$. The part in the positive quadrant lies in
+the ellipse. The negative strips and their overlap rectangle give
+\[
+ N\le \pi R_xR_y/4+(a/2)R_y+(b/2)R_x+ab/4 .
+\]
+After multiplication by $4\pi/g$ the area term is $rXY/\theta$,
+whose $WH$ contribution is at most $\alpha pWH$ since
+$(1-g/4)^{-1}<1.003$ and also $(1-g/4)^{-1}<\alpha$.
+For $S=aH+bW$, we have $S\ge W+H$ and $S\ge14(a+b)$.
+The remaining area is at most $1.003[(W+H)/2+1/4]<0.52S$.
+The strip terms are at most
+$20.1[S+(a+b)/2]<20.82S$ because $2/\sqrt{g(1-g/4)}<20.1$.
+The corner term is at most $c ab$, since $\pi/g<c$. This proves
+\eqref{test} when both directions have free ends.
+
+When $b=0$ and there is a counted pair we have $R_y\ge1$.
+For $f(x)=\sqrt{1-(x/R_y)^2}$,
+\[
+ \sum_{j=1}^{\lfloor R_y\rfloor} f(j)
+ \le \pi R_y/4-0.06 .
+\]
+In fact the trapezoids under the concave graph to $\lfloor R_y\rfloor$
+already save $[1-f(\lfloor R_y\rfloor)]/2
+\ge (1-\sqrt3/2)/2>0.06$ over the right sums. The unsummed last
+interval has nonnegative area. Counting each row from the ellipse then
+gives $N\le\pi R_xR_y/4-0.06R_x+(a/2)R_y$.
+After normalization, the saving exceeds $2.39rX$, by
+$0.24/\sqrt{q\theta}>2.39$. For $a>0$ it absorbs $rX/\theta$ in the
+extra area $r[ X+(1-a/2)H]/\theta$. The remaining ghost area is at
+most $0.502H$ and the strip at most $20.1a(H+1)$, together less
+than $25aH$. Exchanging axes covers $a=0,b>0$. For $a=b=0$ use the
+stronger of the two orientations. Then $XY-WH\le2\max(X,Y)$ and
+$2.39>2/\theta$ absorbs the excess. This proves the rectangle
+assertion. Additivity proves the stated union result.
+
+\section{Computations which avoid individual mask enumeration}
+The full host spectrum is the sum of two Neumann path spectra.
+Separate all definitely counted lattice points using the inner radius
+$m\sqrt g/\pi$ and the outer radius $m\sqrt{g/(1-g/4)}/\pi$.
+Row sums need integer square roots; rational Taylor bounds on sines
+separate the remaining shell. This gives exactly $422\,977$ occupied
+modes without constructing the $529\,000\,000$-vertex matrix.
+
+Deleting sites or lowering positive weights only increases the operator
+in the min--max comparison, with zero coordinates enforced at deleted
+sites. Hence any field whose cost is within $2\,459\,185$ of the full
+host's cost passes, by the same one-time count. In particular the
+theorem's local bound holds with $2\,452\,563$ arbitrary interior sites
+deleted and all other weights one. The same parent comparison works
+on any rectangle or disconnected union if a lower bound on the cost
+of every completion is known. It uses no regularity assumptions
+on the shape or positions of the vacancies.
+
+An alternative binary test uses the occupied cells only and $v=0$.
+Take $h=1/128$, $g=9/147455$, $m=230400$, $\alpha=10003/10000$,
+$d=270$, $c=210000$. The transfer factor is
+$(g/h^2)k(\alpha+4d/m+4c/m^2)=980398208003693/970675200000000$.
+The same rectangle proof works with $p=r=1$, $W,H\ge190$ when counted,
+$2/\sqrt{g(1-g/4)}<257$ and $0.24/\sqrt g>30$. The full square has
+$258\,396$ modes and permits a cost loss of $149\,633\,254$.
+In contrast, taking only $d=128$ and $c=0$ makes the local test false.
+A $288$-square attached to a host corner has ground energy
+$8\sin^2(\pi/1154)<g$ while
+$g(\alpha\,288^2+256\cdot288)<4\pi$.
+This obstruction concerns the auxiliary boundary condition.
+
+\paragraph{Graded ribbons between opposite free sides.}
+For a full-height ribbon strictly between the two vertical sides, the
+operator separates into a Dirichlet path with the column potential
+and the vertical Neumann path. The
+\href{2026-11-24-cell-fractions-and-neumann-cuts/ribbon_count.py}{ribbon checker}
+uses rational Sturm counts and outward bounds on the vertical path
+frequencies. Its \href{2026-11-24-cell-fractions-and-neumann-cuts/ribbon_receipt.txt}{receipt}
+gives inclusive counts for five specified profiles. For example, the
+width-80 ribbon with two 20-column ramps has 926 modes and a budget
+of 1106. If each row shifts independently by 0 to 10 sites and stays
+strictly between the vertical sides, the columnwise maximum has 1101
+modes and dominates all those fields by min--max. At shifts up to 11
+this upper count becomes 1112, so the same comparison is inconclusive.
+
+\paragraph{Literature and dependencies.}
+The October program, in the architecture for mixed pieces near its end,
+proposed charging artificial cuts by the occupied area near them;
+the \href{../finite-tests/2026-10-20-polya-099-reduction.tex}{October
+reduction} exhibits the excess of independent Neumann strips without a
+cut allowance. The \href{2026-11-24-pinned-block-certificates.tex}
+{two-scale run} gives Neumann upper counts inside a Dirichlet host.
+The present transfer uses the regular-witness and oriented parallel-set
+inputs of the cited program and the cell-average energy estimate
+of the regular-witness run. Its finite alphabet, explicit potential
+and boundary prices follow from the calculation above. The
+\href{2026-11-24-cell-fractions-and-neumann-cuts/check_cells.py}
+{exact checker} and its
+\href{2026-11-24-cell-fractions-and-neumann-cuts/receipt.txt}{receipt}
+give the rational transfer factors, host spectra and cost reserves.
+
+% ==== Part 2: 2026-11-24-one-mode-with-fractional-cells.tex ====
+\section{The cost of one or two interior modes}\label{sec:interior-modes}
+For components away from the free sides, the weights may vary over the
+whole interval $[0,1]$.
+
+\begin{theorem}\label{result}
+Let $p$ have finite support $J\subset\Z^2$. Extend every vector by zero
+off $J$, count each unoriented axial edge once in
+$q(f)=\sum_{z\sim w}|f_z-f_w|^2$, and put
+\[
+ g=\frac{7200}{718301},\qquad v=\frac9{799},\qquad
+ \alpha=\frac{10027}{10000},\qquad
+ K_p=4I-A_J+v\operatorname{diag}_{z\in J}(1/p_z-1).
+\]
+If $K_p$ has an eigenvalue at most $g$, then
+$\alpha g\sum_zp_z>4\pi$. If a connected $J$ has at least two eigenvalues
+at most $g$, then $\alpha g\sum_zp_z>8\pi$.
+Consequently the finite test holds on any union of interior components
+each having at most two levels through $g$. Multiplicities and threshold
+equalities are included. The fractions can take arbitrary real values.
+\end{theorem}
+
+A component with no occupied site on an artificial host side has precisely
+this zero-extension form. A component meeting a side has a different
+diagonal on that side. The one-mode statement also applies to any trial
+vector supported away from those sides.
+
+\subsection{A continuum problem with the same paid area}
+For a nonzero trial vector of quotient at most $g$, take its absolute
+value and interpolate it and $p$ affinely on unit squares split along
+southwest--northeast diagonals. Denote the interpolants by $u,P$.
+The integrals of a vertex hat and of its mass-lumped diagonal weight
+are both one, so $\int P=\sum p_z$. Convexity of the perspective
+$(x,s)\mapsto x^2/s$ gives, triangle by triangle,
+\[
+ \int u^2/P\le\sum_{p_z>0} f_z^2/p_z .
+\]
+At $s=0$ the perspective is zero for $x=0$ and infinite otherwise.
+In particular a triangle on which $P$ vanishes carries zero $u$.
+The triangle stiffness identity gives $\int|\nabla u|^2=q(f)$.
+The consistent mass is
+$\int u^2=\sum f_z^2-(q(f)+q_d(f))/12$, with
+$q_d=\sum_z|f_{z+(1,1)}-f_z|^2\le2q(f)$ by an axial two-step path.
+Since $q(f)\le g\sum f_z^2$, this implies
+\[
+ \int|\nabla u|^2+v\int u^2/P
+ \le(g+v)\sum f_z^2\le \frac{g+v}{1-g/4}\int u^2 .
+\]
+Set
+\[
+ e=\frac{g(1+v/4)}{1-g/4}=\frac{5769000}{572484299},\quad
+ a=\frac ve=\frac{716501}{641000},\quad
+ b=\frac{e}{\alpha g}=\frac{7203237500}{7184355527}.
+\]
+In the spatial variables $y=\sqrt e\,x$ the area is $e\sum p_z$.
+Thus an underpaid first mode would give a continuum pair with
+$0\le P\le1$, $f\in H^1(\R^2)$, $\|f\|_2=1$, and
+\begin{equation}\label{pair}
+ E(f,P):=\int|\nabla f|^2+a\int(1/P-1)f^2\le1,
+ \qquad \int P\le4\pi b .
+\end{equation}
+Here $1.117<a<1.119$ and $1<b<1.003$.
+
+\subsection{Existence and first variation of an extremal pair}
+Assume \eqref{pair} is feasible and minimize $A=\int P$ among its feasible
+pairs. We may use nonnegative, radially decreasing $f,P$ with a common
+center. Indeed the Schwarz rearrangement lowers the Dirichlet integral.
+For the potential write $1/P-1=\int_0^1\mathbf1_{\{P<s\}}\,ds/s^2$.
+For each $s$, the integral of $f^2$ on $\{P\ge s\}$ is maximized by
+the concentric rearrangements, by layer cake. The usual rearrangement
+inequality for the gradient follows from coarea, Cauchy--Schwarz on
+each level curve and the planar isoperimetric inequality, followed by
+$H^1$ approximation.
+
+A minimizing sequence satisfies $P(r)\le4b/r^2$ and
+$\int f^2/P\le(1+a)/a$. Its second moments $\int |x|^2 f^2$ are uniformly
+bounded. Local compactness and this tail bound give a subsequence converging
+strongly in $L^2$ and weakly in $H^1$. The radial monotone $P$ have an
+almost everywhere convergent subsequence by the selection principle for
+bounded monotone functions. Lower semicontinuity of the perspective and
+Fatou give feasibility of the limiting pair and attainment of the area.
+It has positive area since $\|f\|_2=1$. Its energy equals one. Indeed,
+the dilation $P_l(x)=P(x/l)$, $f_l(x)=l^{-1}f(x/l)$ multiplies the
+kinetic term by $l^{-2}$, leaves the other term and norm fixed, and
+multiplies area by $l^2$. A strict energy margin would allow $l<1$.
+The same argument shows that $f,P$ minimize energy at this fixed area.
+
+If $|\{f>0\}|\le A$, then the radial $f$ is supported in the closed disk
+of radius $\sqrt{A/\pi}$ and has zero trace on its boundary. The disk's
+first Dirichlet eigenvalue gives $\int|\nabla f|^2\ge\pi j_{0,1}^2/A>1$,
+since $j_{0,1}>2.01$ and $4b<2.01^2$. The elementary Bessel bounds below
+also show $J_0>0$ on $[0,2.01]$. Hence $|\{f>0\}|>A$.
+We have $f\in L^1$ by Cauchy--Schwarz using $\int P$ and $\int f^2/P$.
+
+For completeness, eliminating $P$ gives the following free-boundary
+conditions. At fixed $f,A$ there is a unique $\mu>0$ such that
+\[
+ \int\min(1,\sqrt{a/\mu}\,|f|)=A .
+\]
+The integral is continuous in $\mu$, tends to $|\{f>0\}|$ at zero
+and to zero at infinity, and is strictly decreasing below the former
+value. The minimizing density is $P=\min(1,\sqrt{a/\mu}\,|f|)$.
+This follows by minimizing $ax^2/s+\mu s$ over $0\le s\le1$ pointwise.
+The minimum $G_\mu(x)$ is $2\sqrt{a\mu}\,|x|$ when
+$|x|\le\sqrt{\mu/a}$ and $ax^2+\mu$ otherwise. The reduced potential
+at area $A$ is the maximum in $\mu$ of $\int G_\mu(f)-\mu A$.
+
+For a smooth compactly supported perturbation $f+\epsilon\phi$, its
+multiplier tends to $\mu$: the mass equation is continuous in $L^1$ for
+fixed positive multiplier, and two multipliers bracketing $\mu$ trap
+the perturbed one. In particular the perturbed support still has measure
+larger than $A$ for small $\epsilon$. Bound the difference quotients
+of the maximized functional using the maximizing multipliers at the
+two ends. Dominated convergence on the support of $\phi$ gives the
+ordinary derivative at points where $f>0$ and the one-sided term
+$2\sqrt{a\mu}\,|\phi|$ on $\{f=0\}$. The fixed-area minimum of
+$\int|\nabla f|^2+\int G_\mu(f)-\mu A-(1+a)\int f^2$, with the
+maximum taken in $\mu$ for each competitor, is zero by homogeneity
+and the energy equality. The two variations $\pm\phi$ therefore give
+\[
+ \left|\int \nabla f\cdot\nabla\phi-(1+a)\int f\phi+
+  \tfrac12\int_{f>0}G'_\mu(f)\phi\right|
+ \le\sqrt{a\mu}\int_{f=0}|\phi|.
+\]
+The residual distribution is represented by a bounded function supported
+on $\{f=0\}$ by $L^1$ duality. Since $f\in L^s_{\rm loc}$ for every finite
+$s$ in dimension two and $|G'_\mu(f)|\le 2af+2\sqrt{a\mu}$,
+interior Poisson regularity yields $f\in W^{2,s}_{\rm loc}$, hence $C^1$.
+In particular the normal derivative cannot jump at the outer zero set.
+
+\subsection{The two radii}
+Write $F=\sqrt{a/\mu}\,f$ so $P=\min(1,F)$. In the positive set
+the Euler equation becomes
+\[
+ -\Delta F=F\quad(F\ge1),\qquad
+ -\Delta F=(1+a)F-a\quad(0<F\le1).
+\]
+The right sides agree at one. A plateau equal to one on an open
+annulus is impossible. At large radius $F\to0$ by monotonicity
+and integrability. If it stayed positive for all $r$, the second
+equation would give $(rF')'\ge ar/2$ eventually, contradicting
+monotonicity. Thus there is a finite outer radius $R$, with
+$F(R)=F'(R)=0$.
+
+Put $k=1+a$. In the soft annulus $H=kF-a$ solves
+$H''+H'/r+kH=0$. Its energy $H'^2+k H^2$ has derivative
+$-2H'^2/r$. If $F(0)\le1$, then $H(0)\in[0,1]$: negative
+$H(0)$ would imply $(rH')'>0$ near zero and contradict monotonicity.
+The regular radial derivative at zero vanishes, and decreasing energy
+would preclude $H(R)=-a$ since $a>1$. Hence there is a core radius
+$c>0$, with $F(c)=1$. In this core the regular radial solution is
+$J_0(r)/J_0(c)$, with $J_0>0$ by positivity of $F$.
+Writing $d(c)=J_1(c)/J_0(c)=-J_0'(c)/J_0(c)$, the necessary equations are
+\begin{equation}\label{ends}
+ H(c)=1,\quad H'(c)=-k d(c),\qquad H(R)=-a,\quad H'(R)=0.
+\end{equation}
+Integration of $(rF')'=r(a-kF)$ over the soft region gives
+\begin{equation}\label{area}
+ \frac1{4\pi}\int P
+ =M(c,R):=\frac{c^2+aR^2-2c d(c)}{4k}\le b .
+\end{equation}
+Core area gives $c<2.01$. Since $J_0$ decreases there,
+$J_0(2.01)>1/5$ and $|J_1|\le1$, we have $d(c)<5$; \eqref{area}
+then gives $R<6$. The Bessel alternating series gives $J_1>0$ on
+$(0,2.01]$ and $d(c)\le(c/2)/(1-c^2/4)\le4/15$ for $c\le1/2$.
+Energy decrease in \eqref{ends} gives $a^2\le1+kd(c)^2$,
+which excludes this last range. The checker verifies the scalar
+bounds with rational arithmetic.
+
+\subsection{A finite exclusion of all possible radii}
+The \href{2026-11-24-cell-fractions-and-neumann-cuts/check_radial.py}{checker}
+covers $1/2\le c\le 2.01$, $c\le R\le6$. It rejects boxes by failure
+of either endpoint in \eqref{ends} or by \eqref{area}. The following
+details specify the calculation independently of its implementation.
+
+For the equation with coefficient $k$, set
+\[
+ z=-kr^2/4,\quad J(r)=\sum_{j\ge0}\frac{z^j}{(j!)^2},\quad
+ S(r)=-\sum_{j\ge1}\left(\sum_{i=1}^ji^{-1}\right)\frac{z^j}{(j!)^2}.
+\]
+The functions $J$ and $J\log(r/c)+S$ solve the homogeneous equation,
+by termwise differentiation, and their Wronskian is $1/r$ by its
+small-radius asymptotic. Put
+\[
+ D=c[-k d(c)J(c)-J'(c)],\qquad
+ E=c[J(c)/c+S'(c)+k d(c)S(c)] .
+\]
+Then $H(r)=[E+D\log(r/c)]J(r)+DS(r)$, and direct
+differentiation gives $H'$. The same regular series at coefficient
+one gives $J_0(c)$ and $-J_1(c)$. Series through $j=44$ suffice.
+For $1/2\le r\le6$ and $|z|<20$, each omitted term, also after
+one derivative and harmonic weighting, has absolute value at most
+$4j^2 20^j/(j!)^2$. Its successive majorants have ratio $20/j^2<1/2$
+for $j\ge45$. After dyadic range reduction the log uses
+$2\sum_{j=0}^{29}w^{2j+1}/(2j+1)$ with $0\le w\le1/3$ and
+tail at most $2(1/3)^{61}/[61(1-1/9)]$. Each tail is below $10^{-20}$.
+All retained terms use integer intervals at scale $10^{22}$, with
+outward rounding of multiplication and division.
+
+In a box $[c_0,c_1]\times[r_0,r_1]$ discard $r_1<c_0$. Since
+$d'=1-d/c+d^2$, we have $\partial_c M=-c d^2/(2k)$, while
+$\partial_R M=aR/(2k)>0$. Thus $M(c_1,r_0)>b$ excludes the box.
+For the remaining tests take $c$ at the midpoint and $r$ the greater
+of $c$ and the midpoint of the radial interval. The segment to each
+feasible point stays in $r\ge c$. Bound $d$ throughout the parameter
+interval by
+\[
+ D_0=\min(1,J_1(c)+(c_1-c_0)/2)/J_0(c_1).
+\]
+Here $|J_1|,|J'_1|\le1$ by the integral formula for $J_0$ and
+$J_1=-J_0'$. Energy decay gives
+$|H|\le1+\sqrt{k}D_0$ and $|H'|\le\sqrt{k}+kD_0$.
+At fixed $r$, $V=\partial_cH$ solves the homogeneous equation with
+$V(c)=kd(c)$ and $V'(c)=-kd(c)^2$, by differentiating the moving
+initial data. Hence
+\[
+ |V|\le kD_0+\sqrt{k}D_0^2,qquad
+ |V'|\le k\sqrt{k}D_0+kD_0^2.
+\]
+Finally $|H''|\le k|H|+|H'|/c_0$. These bounds with $\sqrt{k}<3/2$
+enclose each endpoint residual throughout the box by the mean-value
+theorem. If neither residual excludes zero, bisect a longest edge.
+The entire calculation terminates after 643 boxes, as recorded in the
+\href{2026-11-24-cell-fractions-and-neumann-cuts/radial_receipt.txt}{receipt}.
+This contradicts \eqref{pair} and proves the first assertion.
+
+\subsection{The second level}
+On a connected finite graph the first eigenvector is strictly positive
+and the first eigenvalue simple by Perron--Frobenius. A real second
+eigenvector $u=u_+-u_-$ has nonzero positive and negative parts.
+The off-diagonals of $K_p$ are nonpositive, so
+$\langle K_p u_+,u_-\rangle\le0$. Testing the eigenvalue equation
+with each part gives
+$\langle K_pu_\pm,u_\pm\rangle\le\lambda_2\|u_\pm\|^2$.
+The zero extension preserves the two separate Rayleigh quotients
+when $p$ is restricted to each sign support. The one-mode result
+applied twice proves $\alpha g\sum p_z>8\pi$. Additivity over
+disconnected components proves the last assertion of Theorem~\ref{result}.
+
+\paragraph{Sources and scope.}
+The lattice constants and finite-test interpretation come from the
+finite test in Theorem~\ref{main}. The affine mass identity is also proved
+in the \href{2026-11-24-regular-witness-lattice-test.tex}{regular-witness
+lattice run}. The classical rearrangement input is the planar
+P\'olya--Szeg\H{o} inequality, as in G.~P\'olya and G.~Szeg\H{o},
+\emph{Isoperimetric Inequalities in Mathematical Physics} (1951).
+The Bessel equations and certificate are derived here.
+The literature comparison is confined to these dependencies.
+
+\section*{Handoff}
+\begin{description}\raggedright
+\item[Objective and exact claim.] Theorem~\ref{main} transfers a finite
+counting inequality on the $23\,000$-square to the one-percent bound.
+Theorem~\ref{result} pays for the first two interior modes.
+\item[Status.] The transfer and the stated families are proved. The
+counting inequality on arbitrary fields remains open.
+\item[Hypotheses, conventions, and domain or data regime.] The continuum
+target covers every nonempty bounded planar open set. All counts include
+the threshold with multiplicity. The finite transfer uses 4096 positive
+fractions and free host sides. The interior estimate allows real
+fractions and uses zero extension across every edge of the support.
+\item[Inputs read and canonical dependencies.] The regular-witness
+program and lattice estimates, the mixed-patch obstruction, the two-scale
+Neumann estimates, and the rearrangement, disk and regularity inputs
+cited in Section~\ref{sec:interior-modes}.
+\item[Established result or first unresolved implication.] Cell variance
+pays a potential on partially occupied cells. The full test holds for
+constant-weight rectangles, the indicated perturbations, and interior
+components carrying at most two modes. In the latter case, the nodal
+parts of a second eigenvector have disjoint costs.
+\item[Attempts ruled out, with the precise obstruction.] The cheaper
+binary boundary price fails at the first mode of a $288$-square at a
+corner. An underpaid interior first mode would give an excluded pair of
+radii. An underpaid Neumann field could exploit artificial sides or
+fractions that cannot be jointly realized on a continuum domain.
+\item[Files created or changed.] This combined run links the cell, ribbon
+and radial checkers to their receipts in its adjacent directory.
+\item[Numerical evidence and unavailable material.] The transfer constants,
+host counts and radial exclusions have arithmetic certificates. The
+ribbon benchmarks cover the stated families. A complete covering tree
+and end-to-end running time remain unknown.
+\item[Checks actually completed and their limits.] Prior independent
+audits covered the continuum injection, rounding, and rectangle estimates.
+The radial checker excluded 643 boxes for the coefficients in
+Theorem~\ref{result}. The regular-witness theorem is an input.
+\item[Next decisive calculation or lemma.] The
+\href{2026-11-28-short-boundary-contacts.tex}{free-host proof}
+has since extended the cost bound to all boundary configurations
+through two modes per component. A component supporting three or more
+modes still requires a counting bound.
+\end{description}
+\end{document}
