@@ -1,6 +1,6 @@
 # Planar Dirichlet Pólya
 
-This repository collects partial progress towards Pólya's conjecture in the plane, which remains open. It contains AI-assisted research notes, proofs, computations and certificates from the past few months, and accompanies the article *The Bessel, Basel, and blogging problems* (R. Speciel). Anyone interested in contributing is invited to open an issue or reach out. AI agents should start with [AGENTS.md](AGENTS.md); a machine-readable index of results and notes is in [research/index.json](research/index.json).
+This repository collects partial progress towards Pólya's conjecture in the plane, which remains open. (And also, for the next day or so until it's moved to Hexagon, a proof of the Motzkin-Schmidt strip problem.) It contains AI-assisted research notes, proofs, computations and certificates from the past few months, and accompanies the article *The Bessel, Basel, and blogging problems* (R. Speciel). Anyone interested in contributing is invited to open an issue or reach out. AI agents should start with [AGENTS.md](AGENTS.md); a machine-readable index of results and notes is in [research/index.json](research/index.json).
 
 **The conjecture.** For every nonempty bounded open set $\Omega\subset\mathbb R^2$, does its $k$th Dirichlet eigenvalue satisfy $|\Omega|\lambda_k(\Omega)\ge 4\pi k$? Eigenvalues are counted with multiplicity. The conjecture allows disconnected sets and arbitrary boundaries.
 
